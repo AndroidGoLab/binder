@@ -47,6 +47,14 @@ func (p *AppClipsServiceProxy) CanLaunchCaptureContentActivityForNote(
 	ctx context.Context,
 	taskId int32,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppClipsService, MethodIAppClipsServiceCanLaunchCaptureContentActivityForNote)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAppClipsService+"."+MethodIAppClipsServiceCanLaunchCaptureContentActivityForNote, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAppClipsService+"."+MethodIAppClipsServiceCanLaunchCaptureContentActivityForNote, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -54,19 +62,13 @@ func (p *AppClipsServiceProxy) CanLaunchCaptureContentActivityForNote(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAppClipsService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppClipsService, MethodIAppClipsServiceCanLaunchCaptureContentActivityForNote)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(taskId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppClipsService+"."+MethodIAppClipsServiceCanLaunchCaptureContentActivityForNote, _di, _err)
 				}
 			case 0:
@@ -74,13 +76,7 @@ func (p *AppClipsServiceProxy) CanLaunchCaptureContentActivityForNote(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppClipsService, MethodIAppClipsServiceCanLaunchCaptureContentActivityForNote)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppClipsService, MethodIAppClipsServiceCanLaunchCaptureContentActivityForNote, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -112,6 +108,14 @@ func (p *AppClipsServiceProxy) CanLaunchCaptureContentActivityForNoteInternal(
 	ctx context.Context,
 	taskId int32,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppClipsService, MethodIAppClipsServiceCanLaunchCaptureContentActivityForNoteInternal)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAppClipsService+"."+MethodIAppClipsServiceCanLaunchCaptureContentActivityForNoteInternal, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAppClipsService+"."+MethodIAppClipsServiceCanLaunchCaptureContentActivityForNoteInternal, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -119,19 +123,13 @@ func (p *AppClipsServiceProxy) CanLaunchCaptureContentActivityForNoteInternal(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAppClipsService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppClipsService, MethodIAppClipsServiceCanLaunchCaptureContentActivityForNoteInternal)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(taskId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppClipsService+"."+MethodIAppClipsServiceCanLaunchCaptureContentActivityForNoteInternal, _di, _err)
 				}
 			case 0:
@@ -139,13 +137,7 @@ func (p *AppClipsServiceProxy) CanLaunchCaptureContentActivityForNoteInternal(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppClipsService, MethodIAppClipsServiceCanLaunchCaptureContentActivityForNoteInternal)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppClipsService, MethodIAppClipsServiceCanLaunchCaptureContentActivityForNoteInternal, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -181,9 +173,33 @@ type AppClipsServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*AppClipsServiceStub)(nil)
+var _ binder.MethodResolver = (*AppClipsServiceStub)(nil)
 
 func (s *AppClipsServiceStub) Descriptor() string {
 	return DescriptorIAppClipsService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*AppClipsServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIAppClipsService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIAppClipsService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIAppClipsServiceCanLaunchCaptureContentActivityForNote:
+		return binder.MethodMetadata{Code: TransactionIAppClipsServiceCanLaunchCaptureContentActivityForNote, Signature: []string{"I"}}, nil
+	case MethodIAppClipsServiceCanLaunchCaptureContentActivityForNoteInternal:
+		return binder.MethodMetadata{Code: TransactionIAppClipsServiceCanLaunchCaptureContentActivityForNoteInternal, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *AppClipsServiceStub) OnTransaction(

@@ -74,6 +74,14 @@ func (p *PipProxy) StartSwipePipToHome(
 	launcherRotation int32,
 	hotseatKeepClearArea graphics.Rect,
 ) (_result graphics.Rect, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPip, MethodIPipStartSwipePipToHome)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPip+"."+MethodIPipStartSwipePipToHome, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;", "Landroid/content/pm/ActivityInfo;", "Landroid/app/PictureInPictureParams;", "I", "Landroid/graphics/Rect;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPip+"."+MethodIPipStartSwipePipToHome, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -81,16 +89,7 @@ func (p *PipProxy) StartSwipePipToHome(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPip)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPip, MethodIPipStartSwipePipToHome)
-	_compiledDescs := []string{
-		"Landroid/content/ComponentName;",
-		"Landroid/content/pm/ActivityInfo;",
-		"Landroid/app/PictureInPictureParams;",
-		"I",
-		"Landroid/graphics/Rect;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := componentName.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -109,11 +108,10 @@ func (p *PipProxy) StartSwipePipToHome(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPip+"."+MethodIPipStartSwipePipToHome, _di, _err)
 				}
 			case 0:
@@ -141,13 +139,7 @@ func (p *PipProxy) StartSwipePipToHome(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPip, MethodIPipStartSwipePipToHome)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPip, MethodIPipStartSwipePipToHome, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -189,6 +181,14 @@ func (p *PipProxy) StopSwipePipToHome(
 	appBounds graphics.Rect,
 	sourceRectHint graphics.Rect,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPip, MethodIPipStopSwipePipToHome)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPip+"."+MethodIPipStopSwipePipToHome, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/content/ComponentName;", "Landroid/graphics/Rect;", "Landroid/view/SurfaceControl;", "Landroid/graphics/Rect;", "Landroid/graphics/Rect;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPip+"."+MethodIPipStopSwipePipToHome, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -196,17 +196,7 @@ func (p *PipProxy) StopSwipePipToHome(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPip)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPip, MethodIPipStopSwipePipToHome)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/content/ComponentName;",
-		"Landroid/graphics/Rect;",
-		"Landroid/view/SurfaceControl;",
-		"Landroid/graphics/Rect;",
-		"Landroid/graphics/Rect;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(taskId)
 		_data.WriteInt32(1)
 		if _err := componentName.MarshalParcel(ctx, _data); _err != nil {
@@ -229,11 +219,10 @@ func (p *PipProxy) StopSwipePipToHome(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPip+"."+MethodIPipStopSwipePipToHome, _di, _err)
 				}
 			case 0:
@@ -266,13 +255,7 @@ func (p *PipProxy) StopSwipePipToHome(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPip, MethodIPipStopSwipePipToHome)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPip, MethodIPipStopSwipePipToHome, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -289,6 +272,14 @@ func (p *PipProxy) AbortSwipePipToHome(
 	taskId int32,
 	componentName content.ComponentName,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPip, MethodIPipAbortSwipePipToHome)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPip+"."+MethodIPipAbortSwipePipToHome, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/content/ComponentName;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPip+"."+MethodIPipAbortSwipePipToHome, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -296,24 +287,17 @@ func (p *PipProxy) AbortSwipePipToHome(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPip)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPip, MethodIPipAbortSwipePipToHome)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/content/ComponentName;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(taskId)
 		_data.WriteInt32(1)
 		if _err := componentName.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPip+"."+MethodIPipAbortSwipePipToHome, _di, _err)
 				}
 			case 0:
@@ -326,13 +310,7 @@ func (p *PipProxy) AbortSwipePipToHome(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPip, MethodIPipAbortSwipePipToHome)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPip, MethodIPipAbortSwipePipToHome, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -348,33 +326,35 @@ func (p *PipProxy) SetPipAnimationListener(
 	ctx context.Context,
 	listener IPipAnimationListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPip, MethodIPipSetPipAnimationListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPip+"."+MethodIPipSetPipAnimationListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/wm/shell/common/pip/IPipAnimationListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPip+"."+MethodIPipSetPipAnimationListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPip+"."+MethodIPipSetPipAnimationListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPip)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPip, MethodIPipSetPipAnimationListener)
-	_compiledDescs := []string{
-		"Lcom/android/wm/shell/common/pip/IPipAnimationListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPip+"."+MethodIPipSetPipAnimationListener, _di, _err)
 				}
 			case 0:
@@ -384,13 +364,7 @@ func (p *PipProxy) SetPipAnimationListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPip, MethodIPipSetPipAnimationListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPip, MethodIPipSetPipAnimationListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -407,6 +381,14 @@ func (p *PipProxy) SetShelfHeight(
 	visible bool,
 	shelfHeight int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPip, MethodIPipSetShelfHeight)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPip+"."+MethodIPipSetShelfHeight, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPip+"."+MethodIPipSetShelfHeight, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -414,21 +396,14 @@ func (p *PipProxy) SetShelfHeight(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPip)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPip, MethodIPipSetShelfHeight)
-	_compiledDescs := []string{
-		"Z",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(visible)
 		_data.WriteInt32(shelfHeight)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPip+"."+MethodIPipSetShelfHeight, _di, _err)
 				}
 			case 0:
@@ -438,13 +413,7 @@ func (p *PipProxy) SetShelfHeight(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPip, MethodIPipSetShelfHeight)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPip, MethodIPipSetShelfHeight, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -459,6 +428,14 @@ func (p *PipProxy) SetShelfHeight(
 func (p *PipProxy) SetPipAnimationTypeToAlpha(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPip, MethodIPipSetPipAnimationTypeToAlpha)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPip+"."+MethodIPipSetPipAnimationTypeToAlpha, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPip+"."+MethodIPipSetPipAnimationTypeToAlpha, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -466,13 +443,18 @@ func (p *PipProxy) SetPipAnimationTypeToAlpha(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPip)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPip, MethodIPipSetPipAnimationTypeToAlpha)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPip, MethodIPipSetPipAnimationTypeToAlpha, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPip+"."+MethodIPipSetPipAnimationTypeToAlpha, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -489,6 +471,14 @@ func (p *PipProxy) SetLauncherKeepClearAreaHeight(
 	visible bool,
 	height int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPip, MethodIPipSetLauncherKeepClearAreaHeight)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPip+"."+MethodIPipSetLauncherKeepClearAreaHeight, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPip+"."+MethodIPipSetLauncherKeepClearAreaHeight, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -496,21 +486,14 @@ func (p *PipProxy) SetLauncherKeepClearAreaHeight(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPip)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPip, MethodIPipSetLauncherKeepClearAreaHeight)
-	_compiledDescs := []string{
-		"Z",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(visible)
 		_data.WriteInt32(height)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPip+"."+MethodIPipSetLauncherKeepClearAreaHeight, _di, _err)
 				}
 			case 0:
@@ -520,13 +503,7 @@ func (p *PipProxy) SetLauncherKeepClearAreaHeight(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPip, MethodIPipSetLauncherKeepClearAreaHeight)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPip, MethodIPipSetLauncherKeepClearAreaHeight, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -542,6 +519,14 @@ func (p *PipProxy) SetLauncherAppIconSize(
 	ctx context.Context,
 	iconSizePx int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPip, MethodIPipSetLauncherAppIconSize)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPip+"."+MethodIPipSetLauncherAppIconSize, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPip+"."+MethodIPipSetLauncherAppIconSize, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -549,19 +534,13 @@ func (p *PipProxy) SetLauncherAppIconSize(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPip)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPip, MethodIPipSetLauncherAppIconSize)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(iconSizePx)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPip+"."+MethodIPipSetLauncherAppIconSize, _di, _err)
 				}
 			case 0:
@@ -569,13 +548,7 @@ func (p *PipProxy) SetLauncherAppIconSize(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPip, MethodIPipSetLauncherAppIconSize)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPip, MethodIPipSetLauncherAppIconSize, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -595,9 +568,45 @@ type PipStub struct {
 }
 
 var _ binder.TransactionReceiver = (*PipStub)(nil)
+var _ binder.MethodResolver = (*PipStub)(nil)
 
 func (s *PipStub) Descriptor() string {
 	return DescriptorIPip
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*PipStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIPip {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIPip, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIPipStartSwipePipToHome:
+		return binder.MethodMetadata{Code: TransactionIPipStartSwipePipToHome, Signature: []string{"Landroid/content/ComponentName;", "Landroid/content/pm/ActivityInfo;", "Landroid/app/PictureInPictureParams;", "I", "Landroid/graphics/Rect;"}}, nil
+	case MethodIPipStopSwipePipToHome:
+		return binder.MethodMetadata{Code: TransactionIPipStopSwipePipToHome, Signature: []string{"I", "Landroid/content/ComponentName;", "Landroid/graphics/Rect;", "Landroid/view/SurfaceControl;", "Landroid/graphics/Rect;", "Landroid/graphics/Rect;"}}, nil
+	case MethodIPipAbortSwipePipToHome:
+		return binder.MethodMetadata{Code: TransactionIPipAbortSwipePipToHome, Signature: []string{"I", "Landroid/content/ComponentName;"}}, nil
+	case MethodIPipSetPipAnimationListener:
+		return binder.MethodMetadata{Code: TransactionIPipSetPipAnimationListener, Signature: []string{"Lcom/android/wm/shell/common/pip/IPipAnimationListener;"}}, nil
+	case MethodIPipSetShelfHeight:
+		return binder.MethodMetadata{Code: TransactionIPipSetShelfHeight, Signature: []string{"Z", "I"}}, nil
+	case MethodIPipSetPipAnimationTypeToAlpha:
+		return binder.MethodMetadata{Code: TransactionIPipSetPipAnimationTypeToAlpha, Signature: []string{}}, nil
+	case MethodIPipSetLauncherKeepClearAreaHeight:
+		return binder.MethodMetadata{Code: TransactionIPipSetLauncherKeepClearAreaHeight, Signature: []string{"Z", "I"}}, nil
+	case MethodIPipSetLauncherAppIconSize:
+		return binder.MethodMetadata{Code: TransactionIPipSetLauncherAppIconSize, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *PipStub) OnTransaction(

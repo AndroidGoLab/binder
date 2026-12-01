@@ -50,26 +50,27 @@ func (p *ResumeOnRebootServiceProxy) WrapSecret(
 	lifeTimeInMillis int64,
 	resultCallback os.RemoteCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIResumeOnRebootService, MethodIResumeOnRebootServiceWrapSecret)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIResumeOnRebootService+"."+MethodIResumeOnRebootServiceWrapSecret, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "J", "Landroid/os/RemoteCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIResumeOnRebootService+"."+MethodIResumeOnRebootServiceWrapSecret, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResumeOnRebootService+"."+MethodIResumeOnRebootServiceWrapSecret, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIResumeOnRebootService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIResumeOnRebootService, MethodIResumeOnRebootServiceWrapSecret)
-	_compiledDescs := []string{
-		"[B",
-		"J",
-		"Landroid/os/RemoteCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteByteArray(unwrappedBlob)
 		_data.WriteInt64(lifeTimeInMillis)
 		_data.WriteInt32(1)
@@ -77,11 +78,10 @@ func (p *ResumeOnRebootServiceProxy) WrapSecret(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIResumeOnRebootService+"."+MethodIResumeOnRebootServiceWrapSecret, _di, _err)
 				}
 			case 0:
@@ -96,13 +96,7 @@ func (p *ResumeOnRebootServiceProxy) WrapSecret(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIResumeOnRebootService, MethodIResumeOnRebootServiceWrapSecret)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIResumeOnRebootService, MethodIResumeOnRebootServiceWrapSecret, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -119,36 +113,37 @@ func (p *ResumeOnRebootServiceProxy) Unwrap(
 	wrappedBlob []byte,
 	resultCallback os.RemoteCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIResumeOnRebootService, MethodIResumeOnRebootServiceUnwrap)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIResumeOnRebootService+"."+MethodIResumeOnRebootServiceUnwrap, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "Landroid/os/RemoteCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIResumeOnRebootService+"."+MethodIResumeOnRebootServiceUnwrap, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIResumeOnRebootService+"."+MethodIResumeOnRebootServiceUnwrap, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIResumeOnRebootService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIResumeOnRebootService, MethodIResumeOnRebootServiceUnwrap)
-	_compiledDescs := []string{
-		"[B",
-		"Landroid/os/RemoteCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteByteArray(wrappedBlob)
 		_data.WriteInt32(1)
 		if _err := resultCallback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIResumeOnRebootService+"."+MethodIResumeOnRebootServiceUnwrap, _di, _err)
 				}
 			case 0:
@@ -161,13 +156,7 @@ func (p *ResumeOnRebootServiceProxy) Unwrap(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIResumeOnRebootService, MethodIResumeOnRebootServiceUnwrap)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIResumeOnRebootService, MethodIResumeOnRebootServiceUnwrap, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -187,9 +176,33 @@ type ResumeOnRebootServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ResumeOnRebootServiceStub)(nil)
+var _ binder.MethodResolver = (*ResumeOnRebootServiceStub)(nil)
 
 func (s *ResumeOnRebootServiceStub) Descriptor() string {
 	return DescriptorIResumeOnRebootService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ResumeOnRebootServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIResumeOnRebootService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIResumeOnRebootService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIResumeOnRebootServiceWrapSecret:
+		return binder.MethodMetadata{Code: TransactionIResumeOnRebootServiceWrapSecret, Signature: []string{"[B", "J", "Landroid/os/RemoteCallback;"}}, nil
+	case MethodIResumeOnRebootServiceUnwrap:
+		return binder.MethodMetadata{Code: TransactionIResumeOnRebootServiceUnwrap, Signature: []string{"[B", "Landroid/os/RemoteCallback;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ResumeOnRebootServiceStub) OnTransaction(

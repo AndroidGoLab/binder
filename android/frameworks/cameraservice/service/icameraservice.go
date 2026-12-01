@@ -58,33 +58,35 @@ func (p *CameraServiceProxy) AddListener(
 	ctx context.Context,
 	listener ICameraServiceListener,
 ) (_result []CameraStatusAndId, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICameraService, MethodICameraServiceAddListener, binder.MethodMetadata{Code: TransactionICameraServiceAddListener, Signature: []string{"Landroid/frameworks/cameraservice/service/ICameraServiceListener;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorICameraService+"."+MethodICameraServiceAddListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/frameworks/cameraservice/service/ICameraServiceListener;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorICameraService+"."+MethodICameraServiceAddListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraService+"."+MethodICameraServiceAddListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorICameraService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraService, MethodICameraServiceAddListener)
-	_compiledDescs := []string{
-		"Landroid/frameworks/cameraservice/service/ICameraServiceListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraService+"."+MethodICameraServiceAddListener, _di, _err)
 				}
 			case 0:
@@ -94,13 +96,7 @@ func (p *CameraServiceProxy) AddListener(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraService, MethodICameraServiceAddListener, TransactionICameraServiceAddListener)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraService, MethodICameraServiceAddListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -159,35 +155,36 @@ func (p *CameraServiceProxy) ConnectDevice(
 	callback device.ICameraDeviceCallback,
 	cameraId string,
 ) (_result device.ICameraDeviceUser, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICameraService, MethodICameraServiceConnectDevice, binder.MethodMetadata{Code: TransactionICameraServiceConnectDevice, Signature: []string{"Landroid/frameworks/cameraservice/device/ICameraDeviceCallback;", "Ljava/lang/String;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorICameraService+"."+MethodICameraServiceConnectDevice, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/frameworks/cameraservice/device/ICameraDeviceCallback;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorICameraService+"."+MethodICameraServiceConnectDevice, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraService+"."+MethodICameraServiceConnectDevice, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorICameraService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraService, MethodICameraServiceConnectDevice)
-	_compiledDescs := []string{
-		"Landroid/frameworks/cameraservice/device/ICameraDeviceCallback;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(cameraId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraService+"."+MethodICameraServiceConnectDevice, _di, _err)
 				}
 			case 0:
@@ -199,13 +196,7 @@ func (p *CameraServiceProxy) ConnectDevice(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraService, MethodICameraServiceConnectDevice, TransactionICameraServiceConnectDevice)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraService, MethodICameraServiceConnectDevice, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -248,6 +239,14 @@ func (p *CameraServiceProxy) GetCameraCharacteristics(
 	ctx context.Context,
 	cameraId string,
 ) (_result device.CameraMetadata, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICameraService, MethodICameraServiceGetCameraCharacteristics, binder.MethodMetadata{Code: TransactionICameraServiceGetCameraCharacteristics, Signature: []string{"Ljava/lang/String;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorICameraService+"."+MethodICameraServiceGetCameraCharacteristics, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorICameraService+"."+MethodICameraServiceGetCameraCharacteristics, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -255,19 +254,13 @@ func (p *CameraServiceProxy) GetCameraCharacteristics(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICameraService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraService, MethodICameraServiceGetCameraCharacteristics)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(cameraId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraService+"."+MethodICameraServiceGetCameraCharacteristics, _di, _err)
 				}
 			case 0:
@@ -275,13 +268,7 @@ func (p *CameraServiceProxy) GetCameraCharacteristics(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraService, MethodICameraServiceGetCameraCharacteristics, TransactionICameraServiceGetCameraCharacteristics)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraService, MethodICameraServiceGetCameraCharacteristics, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -317,6 +304,14 @@ func (p *CameraServiceProxy) GetCameraCharacteristics(
 func (p *CameraServiceProxy) GetCameraVendorTagSections(
 	ctx context.Context,
 ) (_result []common.ProviderIdAndVendorTagSections, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICameraService, MethodICameraServiceGetCameraVendorTagSections, binder.MethodMetadata{Code: TransactionICameraServiceGetCameraVendorTagSections, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorICameraService+"."+MethodICameraServiceGetCameraVendorTagSections, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorICameraService+"."+MethodICameraServiceGetCameraVendorTagSections, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -324,13 +319,18 @@ func (p *CameraServiceProxy) GetCameraVendorTagSections(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICameraService)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraService, MethodICameraServiceGetCameraVendorTagSections, TransactionICameraServiceGetCameraVendorTagSections)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraService, MethodICameraServiceGetCameraVendorTagSections, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraService+"."+MethodICameraServiceGetCameraVendorTagSections, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -380,33 +380,35 @@ func (p *CameraServiceProxy) RemoveListener(
 	ctx context.Context,
 	listener ICameraServiceListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICameraService, MethodICameraServiceRemoveListener, binder.MethodMetadata{Code: TransactionICameraServiceRemoveListener, Signature: []string{"Landroid/frameworks/cameraservice/service/ICameraServiceListener;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICameraService+"."+MethodICameraServiceRemoveListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/frameworks/cameraservice/service/ICameraServiceListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICameraService+"."+MethodICameraServiceRemoveListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraService+"."+MethodICameraServiceRemoveListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorICameraService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraService, MethodICameraServiceRemoveListener)
-	_compiledDescs := []string{
-		"Landroid/frameworks/cameraservice/service/ICameraServiceListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraService+"."+MethodICameraServiceRemoveListener, _di, _err)
 				}
 			case 0:
@@ -416,13 +418,7 @@ func (p *CameraServiceProxy) RemoveListener(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraService, MethodICameraServiceRemoveListener, TransactionICameraServiceRemoveListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraService, MethodICameraServiceRemoveListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -461,9 +457,39 @@ type CameraServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*CameraServiceStub)(nil)
+var _ binder.MethodResolver = (*CameraServiceStub)(nil)
 
 func (s *CameraServiceStub) Descriptor() string {
 	return DescriptorICameraService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*CameraServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorICameraService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorICameraService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodICameraServiceAddListener:
+		return binder.MethodMetadata{Code: TransactionICameraServiceAddListener, Signature: []string{"Landroid/frameworks/cameraservice/service/ICameraServiceListener;"}}, nil
+	case MethodICameraServiceConnectDevice:
+		return binder.MethodMetadata{Code: TransactionICameraServiceConnectDevice, Signature: []string{"Landroid/frameworks/cameraservice/device/ICameraDeviceCallback;", "Ljava/lang/String;"}}, nil
+	case MethodICameraServiceGetCameraCharacteristics:
+		return binder.MethodMetadata{Code: TransactionICameraServiceGetCameraCharacteristics, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodICameraServiceGetCameraVendorTagSections:
+		return binder.MethodMetadata{Code: TransactionICameraServiceGetCameraVendorTagSections, Signature: []string{}}, nil
+	case MethodICameraServiceRemoveListener:
+		return binder.MethodMetadata{Code: TransactionICameraServiceRemoveListener, Signature: []string{"Landroid/frameworks/cameraservice/service/ICameraServiceListener;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *CameraServiceStub) OnTransaction(

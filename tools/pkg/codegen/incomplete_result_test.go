@@ -77,6 +77,9 @@ func (*modeTransport) ResolveCode(context.Context, string, string) (binder.Trans
 //
 // Example: no runtime descriptor adjustment is needed.
 func (*modeTransport) ResolveMethodSignature(context.Context, string, string) []string { return nil }
+func (*modeTransport) ResolveMethod(context.Context, binder.Descriptor, binder.MethodName) (binder.MethodMetadata, error) {
+	return binder.MethodMetadata{Code: binder.FirstCallTransaction}, nil
+}
 
 // Transact counts calls and returns the handwritten reply.
 //

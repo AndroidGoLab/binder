@@ -48,6 +48,14 @@ func (p *GnssPsdsProxy) InjectPsdsData(
 	psdsType PsdsType,
 	psdsData []byte,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIGnssPsds, MethodIGnssPsdsInjectPsdsData, binder.MethodMetadata{Code: TransactionIGnssPsdsInjectPsdsData, Signature: []string{"I", "[B"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGnssPsds+"."+MethodIGnssPsdsInjectPsdsData, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGnssPsds+"."+MethodIGnssPsdsInjectPsdsData, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -55,13 +63,7 @@ func (p *GnssPsdsProxy) InjectPsdsData(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGnssPsds)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssPsds, MethodIGnssPsdsInjectPsdsData)
-	_compiledDescs := []string{
-		"I",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(psdsType))
 		if psdsData == nil {
 			_data.WriteInt32(0)
@@ -69,11 +71,10 @@ func (p *GnssPsdsProxy) InjectPsdsData(
 			_data.WriteByteArray(psdsData)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnssPsds+"."+MethodIGnssPsdsInjectPsdsData, _di, _err)
 				}
 			case 0:
@@ -87,13 +88,7 @@ func (p *GnssPsdsProxy) InjectPsdsData(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssPsds, MethodIGnssPsdsInjectPsdsData, TransactionIGnssPsdsInjectPsdsData)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssPsds, MethodIGnssPsdsInjectPsdsData, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -120,33 +115,35 @@ func (p *GnssPsdsProxy) SetCallback(
 	ctx context.Context,
 	callback IGnssPsdsCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIGnssPsds, MethodIGnssPsdsSetCallback, binder.MethodMetadata{Code: TransactionIGnssPsdsSetCallback, Signature: []string{"Landroid/hardware/gnss/IGnssPsdsCallback;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGnssPsds+"."+MethodIGnssPsdsSetCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/gnss/IGnssPsdsCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGnssPsds+"."+MethodIGnssPsdsSetCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssPsds+"."+MethodIGnssPsdsSetCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIGnssPsds)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssPsds, MethodIGnssPsdsSetCallback)
-	_compiledDescs := []string{
-		"Landroid/hardware/gnss/IGnssPsdsCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnssPsds+"."+MethodIGnssPsdsSetCallback, _di, _err)
 				}
 			case 0:
@@ -156,13 +153,7 @@ func (p *GnssPsdsProxy) SetCallback(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssPsds, MethodIGnssPsdsSetCallback, TransactionIGnssPsdsSetCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssPsds, MethodIGnssPsdsSetCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -201,9 +192,33 @@ type GnssPsdsStub struct {
 }
 
 var _ binder.TransactionReceiver = (*GnssPsdsStub)(nil)
+var _ binder.MethodResolver = (*GnssPsdsStub)(nil)
 
 func (s *GnssPsdsStub) Descriptor() string {
 	return DescriptorIGnssPsds
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*GnssPsdsStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIGnssPsds {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIGnssPsds, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIGnssPsdsInjectPsdsData:
+		return binder.MethodMetadata{Code: TransactionIGnssPsdsInjectPsdsData, Signature: []string{"I", "[B"}}, nil
+	case MethodIGnssPsdsSetCallback:
+		return binder.MethodMetadata{Code: TransactionIGnssPsdsSetCallback, Signature: []string{"Landroid/hardware/gnss/IGnssPsdsCallback;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *GnssPsdsStub) OnTransaction(

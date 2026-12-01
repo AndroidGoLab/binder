@@ -60,9 +60,27 @@ type InputConstantsStub struct {
 }
 
 var _ binder.TransactionReceiver = (*InputConstantsStub)(nil)
+var _ binder.MethodResolver = (*InputConstantsStub)(nil)
 
 func (s *InputConstantsStub) Descriptor() string {
 	return DescriptorIInputConstants
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*InputConstantsStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIInputConstants {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIInputConstants, descriptor, binder.ErrUnknownMethod)
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *InputConstantsStub) OnTransaction(

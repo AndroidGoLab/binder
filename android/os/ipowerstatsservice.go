@@ -55,34 +55,36 @@ func (p *PowerStatsServiceProxy) GetSupportedPowerMonitors(
 	ctx context.Context,
 	resultReceiver ResultReceiver,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPowerStatsService, MethodIPowerStatsServiceGetSupportedPowerMonitors)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPowerStatsService+"."+MethodIPowerStatsServiceGetSupportedPowerMonitors, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/ResultReceiver;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPowerStatsService+"."+MethodIPowerStatsServiceGetSupportedPowerMonitors, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerStatsService+"."+MethodIPowerStatsServiceGetSupportedPowerMonitors, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPowerStatsService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPowerStatsService, MethodIPowerStatsServiceGetSupportedPowerMonitors)
-	_compiledDescs := []string{
-		"Landroid/os/ResultReceiver;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := resultReceiver.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPowerStatsService+"."+MethodIPowerStatsServiceGetSupportedPowerMonitors, _di, _err)
 				}
 			case 0:
@@ -93,13 +95,7 @@ func (p *PowerStatsServiceProxy) GetSupportedPowerMonitors(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerStatsService, MethodIPowerStatsServiceGetSupportedPowerMonitors)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerStatsService, MethodIPowerStatsServiceGetSupportedPowerMonitors, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -116,25 +112,27 @@ func (p *PowerStatsServiceProxy) GetPowerMonitorReadings(
 	powerMonitorIndices []int32,
 	resultReceiver ResultReceiver,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPowerStatsService, MethodIPowerStatsServiceGetPowerMonitorReadings)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPowerStatsService+"."+MethodIPowerStatsServiceGetPowerMonitorReadings, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[I", "Landroid/os/ResultReceiver;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPowerStatsService+"."+MethodIPowerStatsServiceGetPowerMonitorReadings, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPowerStatsService+"."+MethodIPowerStatsServiceGetPowerMonitorReadings, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPowerStatsService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPowerStatsService, MethodIPowerStatsServiceGetPowerMonitorReadings)
-	_compiledDescs := []string{
-		"[I",
-		"Landroid/os/ResultReceiver;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if powerMonitorIndices == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -148,11 +146,10 @@ func (p *PowerStatsServiceProxy) GetPowerMonitorReadings(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPowerStatsService+"."+MethodIPowerStatsServiceGetPowerMonitorReadings, _di, _err)
 				}
 			case 0:
@@ -172,13 +169,7 @@ func (p *PowerStatsServiceProxy) GetPowerMonitorReadings(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPowerStatsService, MethodIPowerStatsServiceGetPowerMonitorReadings)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerStatsService, MethodIPowerStatsServiceGetPowerMonitorReadings, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -198,9 +189,33 @@ type PowerStatsServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*PowerStatsServiceStub)(nil)
+var _ binder.MethodResolver = (*PowerStatsServiceStub)(nil)
 
 func (s *PowerStatsServiceStub) Descriptor() string {
 	return DescriptorIPowerStatsService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*PowerStatsServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIPowerStatsService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIPowerStatsService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIPowerStatsServiceGetSupportedPowerMonitors:
+		return binder.MethodMetadata{Code: TransactionIPowerStatsServiceGetSupportedPowerMonitors, Signature: []string{"Landroid/os/ResultReceiver;"}}, nil
+	case MethodIPowerStatsServiceGetPowerMonitorReadings:
+		return binder.MethodMetadata{Code: TransactionIPowerStatsServiceGetPowerMonitorReadings, Signature: []string{"[I", "Landroid/os/ResultReceiver;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *PowerStatsServiceStub) OnTransaction(

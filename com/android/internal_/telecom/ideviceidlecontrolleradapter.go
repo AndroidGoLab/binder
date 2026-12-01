@@ -46,6 +46,14 @@ func (p *DeviceIdleControllerAdapterProxy) ExemptAppTemporarilyForEvent(
 	duration int64,
 	reason string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDeviceIdleControllerAdapter, MethodIDeviceIdleControllerAdapterExemptAppTemporarilyForEvent)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDeviceIdleControllerAdapter+"."+MethodIDeviceIdleControllerAdapterExemptAppTemporarilyForEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "J", "I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDeviceIdleControllerAdapter+"."+MethodIDeviceIdleControllerAdapterExemptAppTemporarilyForEvent, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -54,25 +62,16 @@ func (p *DeviceIdleControllerAdapterProxy) ExemptAppTemporarilyForEvent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleControllerAdapter)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDeviceIdleControllerAdapter, MethodIDeviceIdleControllerAdapterExemptAppTemporarilyForEvent)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"J",
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt64(duration)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(reason)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleControllerAdapter+"."+MethodIDeviceIdleControllerAdapterExemptAppTemporarilyForEvent, _di, _err)
 				}
 			case 0:
@@ -86,13 +85,7 @@ func (p *DeviceIdleControllerAdapterProxy) ExemptAppTemporarilyForEvent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleControllerAdapter, MethodIDeviceIdleControllerAdapterExemptAppTemporarilyForEvent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleControllerAdapter, MethodIDeviceIdleControllerAdapterExemptAppTemporarilyForEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -123,9 +116,31 @@ type DeviceIdleControllerAdapterStub struct {
 }
 
 var _ binder.TransactionReceiver = (*DeviceIdleControllerAdapterStub)(nil)
+var _ binder.MethodResolver = (*DeviceIdleControllerAdapterStub)(nil)
 
 func (s *DeviceIdleControllerAdapterStub) Descriptor() string {
 	return DescriptorIDeviceIdleControllerAdapter
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*DeviceIdleControllerAdapterStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIDeviceIdleControllerAdapter {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIDeviceIdleControllerAdapter, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIDeviceIdleControllerAdapterExemptAppTemporarilyForEvent:
+		return binder.MethodMetadata{Code: TransactionIDeviceIdleControllerAdapterExemptAppTemporarilyForEvent, Signature: []string{"Ljava/lang/String;", "J", "I", "Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *DeviceIdleControllerAdapterStub) OnTransaction(

@@ -60,33 +60,35 @@ func (p *TunerLnbProxy) SetCallback(
 	ctx context.Context,
 	tunerLnbCallback ITunerLnbCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITunerLnb, MethodITunerLnbSetCallback)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITunerLnb+"."+MethodITunerLnbSetCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/tv/tuner/ITunerLnbCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITunerLnb+"."+MethodITunerLnbSetCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerLnb+"."+MethodITunerLnbSetCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITunerLnb)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITunerLnb, MethodITunerLnbSetCallback)
-	_compiledDescs := []string{
-		"Landroid/media/tv/tuner/ITunerLnbCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(tunerLnbCallback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerLnb+"."+MethodITunerLnbSetCallback, _di, _err)
 				}
 			case 0:
@@ -96,13 +98,7 @@ func (p *TunerLnbProxy) SetCallback(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerLnb, MethodITunerLnbSetCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerLnb, MethodITunerLnbSetCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -137,6 +133,14 @@ func (p *TunerLnbProxy) SetVoltage(
 	ctx context.Context,
 	voltage tvTuner.LnbVoltage,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITunerLnb, MethodITunerLnbSetVoltage)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITunerLnb+"."+MethodITunerLnbSetVoltage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITunerLnb+"."+MethodITunerLnbSetVoltage, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -144,19 +148,13 @@ func (p *TunerLnbProxy) SetVoltage(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITunerLnb)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITunerLnb, MethodITunerLnbSetVoltage)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(voltage))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerLnb+"."+MethodITunerLnbSetVoltage, _di, _err)
 				}
 			case 0:
@@ -164,13 +162,7 @@ func (p *TunerLnbProxy) SetVoltage(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerLnb, MethodITunerLnbSetVoltage)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerLnb, MethodITunerLnbSetVoltage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -197,6 +189,14 @@ func (p *TunerLnbProxy) SetTone(
 	ctx context.Context,
 	tone tvTuner.LnbTone,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITunerLnb, MethodITunerLnbSetTone)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITunerLnb+"."+MethodITunerLnbSetTone, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITunerLnb+"."+MethodITunerLnbSetTone, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -204,19 +204,13 @@ func (p *TunerLnbProxy) SetTone(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITunerLnb)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITunerLnb, MethodITunerLnbSetTone)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(tone))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerLnb+"."+MethodITunerLnbSetTone, _di, _err)
 				}
 			case 0:
@@ -224,13 +218,7 @@ func (p *TunerLnbProxy) SetTone(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerLnb, MethodITunerLnbSetTone)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerLnb, MethodITunerLnbSetTone, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -257,6 +245,14 @@ func (p *TunerLnbProxy) SetSatellitePosition(
 	ctx context.Context,
 	position tvTuner.LnbPosition,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITunerLnb, MethodITunerLnbSetSatellitePosition)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITunerLnb+"."+MethodITunerLnbSetSatellitePosition, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITunerLnb+"."+MethodITunerLnbSetSatellitePosition, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -264,19 +260,13 @@ func (p *TunerLnbProxy) SetSatellitePosition(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITunerLnb)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITunerLnb, MethodITunerLnbSetSatellitePosition)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(position))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerLnb+"."+MethodITunerLnbSetSatellitePosition, _di, _err)
 				}
 			case 0:
@@ -284,13 +274,7 @@ func (p *TunerLnbProxy) SetSatellitePosition(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerLnb, MethodITunerLnbSetSatellitePosition)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerLnb, MethodITunerLnbSetSatellitePosition, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -317,6 +301,14 @@ func (p *TunerLnbProxy) SendDiseqcMessage(
 	ctx context.Context,
 	diseqcMessage []byte,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITunerLnb, MethodITunerLnbSendDiseqcMessage)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITunerLnb+"."+MethodITunerLnbSendDiseqcMessage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITunerLnb+"."+MethodITunerLnbSendDiseqcMessage, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -324,23 +316,17 @@ func (p *TunerLnbProxy) SendDiseqcMessage(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITunerLnb)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITunerLnb, MethodITunerLnbSendDiseqcMessage)
-	_compiledDescs := []string{
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if diseqcMessage == nil {
 			_data.WriteInt32(0)
 		} else {
 			_data.WriteByteArray(diseqcMessage)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerLnb+"."+MethodITunerLnbSendDiseqcMessage, _di, _err)
 				}
 			case 0:
@@ -352,13 +338,7 @@ func (p *TunerLnbProxy) SendDiseqcMessage(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerLnb, MethodITunerLnbSendDiseqcMessage)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerLnb, MethodITunerLnbSendDiseqcMessage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -384,6 +364,14 @@ func (p *TunerLnbProxy) SendDiseqcMessage(
 func (p *TunerLnbProxy) Close(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITunerLnb, MethodITunerLnbClose)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITunerLnb+"."+MethodITunerLnbClose, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITunerLnb+"."+MethodITunerLnbClose, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -391,13 +379,18 @@ func (p *TunerLnbProxy) Close(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITunerLnb)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerLnb, MethodITunerLnbClose)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerLnb, MethodITunerLnbClose, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerLnb+"."+MethodITunerLnbClose, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -428,9 +421,41 @@ type TunerLnbStub struct {
 }
 
 var _ binder.TransactionReceiver = (*TunerLnbStub)(nil)
+var _ binder.MethodResolver = (*TunerLnbStub)(nil)
 
 func (s *TunerLnbStub) Descriptor() string {
 	return DescriptorITunerLnb
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*TunerLnbStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorITunerLnb {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorITunerLnb, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodITunerLnbSetCallback:
+		return binder.MethodMetadata{Code: TransactionITunerLnbSetCallback, Signature: []string{"Landroid/media/tv/tuner/ITunerLnbCallback;"}}, nil
+	case MethodITunerLnbSetVoltage:
+		return binder.MethodMetadata{Code: TransactionITunerLnbSetVoltage, Signature: []string{"I"}}, nil
+	case MethodITunerLnbSetTone:
+		return binder.MethodMetadata{Code: TransactionITunerLnbSetTone, Signature: []string{"I"}}, nil
+	case MethodITunerLnbSetSatellitePosition:
+		return binder.MethodMetadata{Code: TransactionITunerLnbSetSatellitePosition, Signature: []string{"I"}}, nil
+	case MethodITunerLnbSendDiseqcMessage:
+		return binder.MethodMetadata{Code: TransactionITunerLnbSendDiseqcMessage, Signature: []string{"[B"}}, nil
+	case MethodITunerLnbClose:
+		return binder.MethodMetadata{Code: TransactionITunerLnbClose, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *TunerLnbStub) OnTransaction(

@@ -63,30 +63,27 @@ func (p *PermissionCheckerProxy) CheckPermission(
 	fromDatasource bool,
 	attributedOp int32,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPermissionChecker, MethodIPermissionCheckerCheckPermission)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPermissionChecker+"."+MethodIPermissionCheckerCheckPermission, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/content/AttributionSourceState;", "Ljava/lang/String;", "Z", "Z", "Z", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPermissionChecker+"."+MethodIPermissionCheckerCheckPermission, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionChecker+"."+MethodIPermissionCheckerCheckPermission, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPermissionChecker)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionChecker, MethodIPermissionCheckerCheckPermission)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/content/AttributionSourceState;",
-		"Ljava/lang/String;",
-		"Z",
-		"Z",
-		"Z",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(permission)
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
@@ -98,11 +95,10 @@ func (p *PermissionCheckerProxy) CheckPermission(
 		_data.WriteBool(fromDatasource)
 		_data.WriteInt32(attributedOp)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionChecker+"."+MethodIPermissionCheckerCheckPermission, _di, _err)
 				}
 			case 0:
@@ -125,13 +121,7 @@ func (p *PermissionCheckerProxy) CheckPermission(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionChecker, MethodIPermissionCheckerCheckPermission)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionChecker, MethodIPermissionCheckerCheckPermission, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -173,26 +163,27 @@ func (p *PermissionCheckerProxy) FinishDataDelivery(
 	attributionSource content.AttributionSourceState,
 	fromDatasource bool,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPermissionChecker, MethodIPermissionCheckerFinishDataDelivery)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPermissionChecker+"."+MethodIPermissionCheckerFinishDataDelivery, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/content/AttributionSourceState;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPermissionChecker+"."+MethodIPermissionCheckerFinishDataDelivery, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionChecker+"."+MethodIPermissionCheckerFinishDataDelivery, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPermissionChecker)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionChecker, MethodIPermissionCheckerFinishDataDelivery)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/content/AttributionSourceState;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(op)
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
@@ -200,11 +191,10 @@ func (p *PermissionCheckerProxy) FinishDataDelivery(
 		}
 		_data.WriteBool(fromDatasource)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionChecker+"."+MethodIPermissionCheckerFinishDataDelivery, _di, _err)
 				}
 			case 0:
@@ -219,13 +209,7 @@ func (p *PermissionCheckerProxy) FinishDataDelivery(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionChecker, MethodIPermissionCheckerFinishDataDelivery)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionChecker, MethodIPermissionCheckerFinishDataDelivery, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -264,28 +248,27 @@ func (p *PermissionCheckerProxy) CheckOp(
 	forDataDelivery bool,
 	startDataDelivery bool,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPermissionChecker, MethodIPermissionCheckerCheckOp)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPermissionChecker+"."+MethodIPermissionCheckerCheckOp, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/content/AttributionSourceState;", "Ljava/lang/String;", "Z", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPermissionChecker+"."+MethodIPermissionCheckerCheckOp, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionChecker+"."+MethodIPermissionCheckerCheckOp, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPermissionChecker)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionChecker, MethodIPermissionCheckerCheckOp)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/content/AttributionSourceState;",
-		"Ljava/lang/String;",
-		"Z",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(op)
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
@@ -295,11 +278,10 @@ func (p *PermissionCheckerProxy) CheckOp(
 		_data.WriteBool(forDataDelivery)
 		_data.WriteBool(startDataDelivery)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionChecker+"."+MethodIPermissionCheckerCheckOp, _di, _err)
 				}
 			case 0:
@@ -318,13 +300,7 @@ func (p *PermissionCheckerProxy) CheckOp(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionChecker, MethodIPermissionCheckerCheckOp)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionChecker, MethodIPermissionCheckerCheckOp, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -368,9 +344,35 @@ type PermissionCheckerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*PermissionCheckerStub)(nil)
+var _ binder.MethodResolver = (*PermissionCheckerStub)(nil)
 
 func (s *PermissionCheckerStub) Descriptor() string {
 	return DescriptorIPermissionChecker
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*PermissionCheckerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIPermissionChecker {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIPermissionChecker, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIPermissionCheckerCheckPermission:
+		return binder.MethodMetadata{Code: TransactionIPermissionCheckerCheckPermission, Signature: []string{"Ljava/lang/String;", "Landroid/content/AttributionSourceState;", "Ljava/lang/String;", "Z", "Z", "Z", "I"}}, nil
+	case MethodIPermissionCheckerFinishDataDelivery:
+		return binder.MethodMetadata{Code: TransactionIPermissionCheckerFinishDataDelivery, Signature: []string{"I", "Landroid/content/AttributionSourceState;", "Z"}}, nil
+	case MethodIPermissionCheckerCheckOp:
+		return binder.MethodMetadata{Code: TransactionIPermissionCheckerCheckOp, Signature: []string{"I", "Landroid/content/AttributionSourceState;", "Ljava/lang/String;", "Z", "Z"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *PermissionCheckerStub) OnTransaction(

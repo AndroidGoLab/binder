@@ -18,7 +18,7 @@ import (
 type proxyCodecTransport struct {
 	binder.VersionAwareTransport
 	reply *parcel.Parcel
-	data []byte
+	data  []byte
 	calls int
 }
 
@@ -180,4 +180,12 @@ func TestIncompleteStubDispatch(t *testing.T) {
 	}
 	require.Equal(t, 1, receiver.calls)
 	require.Nil(t, receiver.value)
+}
+
+func (t *proxyCodecTransport) ResolveMethod(ctx context.Context, descriptor binder.Descriptor, method binder.MethodName) (binder.MethodMetadata, error) {
+	code, err := t.ResolveCode(ctx, string(descriptor), string(method))
+	if err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	return binder.MethodMetadata{Code: code, Signature: t.ResolveMethodSignature(ctx, string(descriptor), string(method))}, nil
 }

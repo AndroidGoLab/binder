@@ -55,6 +55,14 @@ var _ IPresentationSession = (*PresentationSessionProxy)(nil)
 func (p *PresentationSessionProxy) GetEphemeralKeyPair(
 	ctx context.Context,
 ) (_result []byte, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIPresentationSession, MethodIPresentationSessionGetEphemeralKeyPair, binder.MethodMetadata{Code: TransactionIPresentationSessionGetEphemeralKeyPair, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPresentationSession+"."+MethodIPresentationSessionGetEphemeralKeyPair, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPresentationSession+"."+MethodIPresentationSessionGetEphemeralKeyPair, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -62,13 +70,18 @@ func (p *PresentationSessionProxy) GetEphemeralKeyPair(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPresentationSession)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPresentationSession, MethodIPresentationSessionGetEphemeralKeyPair, TransactionIPresentationSessionGetEphemeralKeyPair)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPresentationSession, MethodIPresentationSessionGetEphemeralKeyPair, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPresentationSession+"."+MethodIPresentationSessionGetEphemeralKeyPair, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -99,6 +112,14 @@ func (p *PresentationSessionProxy) GetEphemeralKeyPair(
 func (p *PresentationSessionProxy) GetAuthChallenge(
 	ctx context.Context,
 ) (_result int64, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIPresentationSession, MethodIPresentationSessionGetAuthChallenge, binder.MethodMetadata{Code: TransactionIPresentationSessionGetAuthChallenge, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPresentationSession+"."+MethodIPresentationSessionGetAuthChallenge, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPresentationSession+"."+MethodIPresentationSessionGetAuthChallenge, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -106,13 +127,18 @@ func (p *PresentationSessionProxy) GetAuthChallenge(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPresentationSession)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPresentationSession, MethodIPresentationSessionGetAuthChallenge, TransactionIPresentationSessionGetAuthChallenge)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPresentationSession, MethodIPresentationSessionGetAuthChallenge, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPresentationSession+"."+MethodIPresentationSessionGetAuthChallenge, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -144,6 +170,14 @@ func (p *PresentationSessionProxy) SetReaderEphemeralPublicKey(
 	ctx context.Context,
 	publicKey []byte,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIPresentationSession, MethodIPresentationSessionSetReaderEphemeralPublicKey, binder.MethodMetadata{Code: TransactionIPresentationSessionSetReaderEphemeralPublicKey, Signature: []string{"[B"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPresentationSession+"."+MethodIPresentationSessionSetReaderEphemeralPublicKey, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPresentationSession+"."+MethodIPresentationSessionSetReaderEphemeralPublicKey, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -151,23 +185,17 @@ func (p *PresentationSessionProxy) SetReaderEphemeralPublicKey(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPresentationSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPresentationSession, MethodIPresentationSessionSetReaderEphemeralPublicKey)
-	_compiledDescs := []string{
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if publicKey == nil {
 			_data.WriteInt32(0)
 		} else {
 			_data.WriteByteArray(publicKey)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPresentationSession+"."+MethodIPresentationSessionSetReaderEphemeralPublicKey, _di, _err)
 				}
 			case 0:
@@ -179,13 +207,7 @@ func (p *PresentationSessionProxy) SetReaderEphemeralPublicKey(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPresentationSession, MethodIPresentationSessionSetReaderEphemeralPublicKey, TransactionIPresentationSessionSetReaderEphemeralPublicKey)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPresentationSession, MethodIPresentationSessionSetReaderEphemeralPublicKey, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -212,6 +234,14 @@ func (p *PresentationSessionProxy) SetSessionTranscript(
 	ctx context.Context,
 	sessionTranscript []byte,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIPresentationSession, MethodIPresentationSessionSetSessionTranscript, binder.MethodMetadata{Code: TransactionIPresentationSessionSetSessionTranscript, Signature: []string{"[B"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPresentationSession+"."+MethodIPresentationSessionSetSessionTranscript, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPresentationSession+"."+MethodIPresentationSessionSetSessionTranscript, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -219,23 +249,17 @@ func (p *PresentationSessionProxy) SetSessionTranscript(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPresentationSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPresentationSession, MethodIPresentationSessionSetSessionTranscript)
-	_compiledDescs := []string{
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if sessionTranscript == nil {
 			_data.WriteInt32(0)
 		} else {
 			_data.WriteByteArray(sessionTranscript)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPresentationSession+"."+MethodIPresentationSessionSetSessionTranscript, _di, _err)
 				}
 			case 0:
@@ -247,13 +271,7 @@ func (p *PresentationSessionProxy) SetSessionTranscript(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPresentationSession, MethodIPresentationSessionSetSessionTranscript, TransactionIPresentationSessionSetSessionTranscript)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPresentationSession, MethodIPresentationSessionSetSessionTranscript, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -280,35 +298,37 @@ func (p *PresentationSessionProxy) GetCredential(
 	ctx context.Context,
 	credentialData []byte,
 ) (_result IIdentityCredential, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIPresentationSession, MethodIPresentationSessionGetCredential, binder.MethodMetadata{Code: TransactionIPresentationSessionGetCredential, Signature: []string{"[B"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPresentationSession+"."+MethodIPresentationSessionGetCredential, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPresentationSession+"."+MethodIPresentationSessionGetCredential, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPresentationSession+"."+MethodIPresentationSessionGetCredential, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPresentationSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPresentationSession, MethodIPresentationSessionGetCredential)
-	_compiledDescs := []string{
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if credentialData == nil {
 			_data.WriteInt32(0)
 		} else {
 			_data.WriteByteArray(credentialData)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPresentationSession+"."+MethodIPresentationSessionGetCredential, _di, _err)
 				}
 			case 0:
@@ -320,13 +340,7 @@ func (p *PresentationSessionProxy) GetCredential(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPresentationSession, MethodIPresentationSessionGetCredential, TransactionIPresentationSessionGetCredential)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPresentationSession, MethodIPresentationSessionGetCredential, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -373,9 +387,39 @@ type PresentationSessionStub struct {
 }
 
 var _ binder.TransactionReceiver = (*PresentationSessionStub)(nil)
+var _ binder.MethodResolver = (*PresentationSessionStub)(nil)
 
 func (s *PresentationSessionStub) Descriptor() string {
 	return DescriptorIPresentationSession
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*PresentationSessionStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIPresentationSession {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIPresentationSession, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIPresentationSessionGetEphemeralKeyPair:
+		return binder.MethodMetadata{Code: TransactionIPresentationSessionGetEphemeralKeyPair, Signature: []string{}}, nil
+	case MethodIPresentationSessionGetAuthChallenge:
+		return binder.MethodMetadata{Code: TransactionIPresentationSessionGetAuthChallenge, Signature: []string{}}, nil
+	case MethodIPresentationSessionSetReaderEphemeralPublicKey:
+		return binder.MethodMetadata{Code: TransactionIPresentationSessionSetReaderEphemeralPublicKey, Signature: []string{"[B"}}, nil
+	case MethodIPresentationSessionSetSessionTranscript:
+		return binder.MethodMetadata{Code: TransactionIPresentationSessionSetSessionTranscript, Signature: []string{"[B"}}, nil
+	case MethodIPresentationSessionGetCredential:
+		return binder.MethodMetadata{Code: TransactionIPresentationSessionGetCredential, Signature: []string{"[B"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *PresentationSessionStub) OnTransaction(

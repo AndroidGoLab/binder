@@ -121,6 +121,14 @@ func (p *PrintManagerProxy) GetPrintJobInfos(
 	ctx context.Context,
 	appId int32,
 ) (_result []PrintJobInfo, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPrintManager, MethodIPrintManagerGetPrintJobInfos)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintJobInfos, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintJobInfos, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -129,21 +137,14 @@ func (p *PrintManagerProxy) GetPrintJobInfos(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPrintManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintManager, MethodIPrintManagerGetPrintJobInfos)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(appId)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintJobInfos, _di, _err)
 				}
 			case 0:
@@ -153,13 +154,7 @@ func (p *PrintManagerProxy) GetPrintJobInfos(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintManager, MethodIPrintManagerGetPrintJobInfos)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintManager, MethodIPrintManagerGetPrintJobInfos, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -210,6 +205,14 @@ func (p *PrintManagerProxy) GetPrintJobInfo(
 	printJobId PrintJobId,
 	appId int32,
 ) (_result PrintJobInfo, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPrintManager, MethodIPrintManagerGetPrintJobInfo)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintJobInfo, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/print/PrintJobId;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintJobInfo, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -218,14 +221,7 @@ func (p *PrintManagerProxy) GetPrintJobInfo(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPrintManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintManager, MethodIPrintManagerGetPrintJobInfo)
-	_compiledDescs := []string{
-		"Landroid/print/PrintJobId;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := printJobId.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -233,11 +229,10 @@ func (p *PrintManagerProxy) GetPrintJobInfo(
 		_data.WriteInt32(appId)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintJobInfo, _di, _err)
 				}
 			case 0:
@@ -252,13 +247,7 @@ func (p *PrintManagerProxy) GetPrintJobInfo(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintManager, MethodIPrintManagerGetPrintJobInfo)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintManager, MethodIPrintManagerGetPrintJobInfo, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -299,6 +288,15 @@ func (p *PrintManagerProxy) Print(
 	packageName string,
 	appId int32,
 ) (_result os.Bundle, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPrintManager, MethodIPrintManagerPrint)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerPrint, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/print/IPrintDocumentAdapter;", "Landroid/print/PrintAttributes;", "Ljava/lang/String;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerPrint, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -306,23 +304,12 @@ func (p *PrintManagerProxy) Print(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerPrint, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPrintManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintManager, MethodIPrintManagerPrint)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/print/IPrintDocumentAdapter;",
-		"Landroid/print/PrintAttributes;",
-		"Ljava/lang/String;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(printJobName)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(printAdapter), p.Remote.Transport()); _err != nil {
 			return _result, _err
@@ -335,11 +322,10 @@ func (p *PrintManagerProxy) Print(
 		_data.WriteInt32(appId)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintManager+"."+MethodIPrintManagerPrint, _di, _err)
 				}
 			case 0:
@@ -362,13 +348,7 @@ func (p *PrintManagerProxy) Print(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintManager, MethodIPrintManagerPrint)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintManager, MethodIPrintManagerPrint, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -414,6 +394,14 @@ func (p *PrintManagerProxy) CancelPrintJob(
 	printJobId PrintJobId,
 	appId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPrintManager, MethodIPrintManagerCancelPrintJob)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerCancelPrintJob, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/print/PrintJobId;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerCancelPrintJob, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -422,14 +410,7 @@ func (p *PrintManagerProxy) CancelPrintJob(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPrintManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintManager, MethodIPrintManagerCancelPrintJob)
-	_compiledDescs := []string{
-		"Landroid/print/PrintJobId;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := printJobId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -437,11 +418,10 @@ func (p *PrintManagerProxy) CancelPrintJob(
 		_data.WriteInt32(appId)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintManager+"."+MethodIPrintManagerCancelPrintJob, _di, _err)
 				}
 			case 0:
@@ -456,13 +436,7 @@ func (p *PrintManagerProxy) CancelPrintJob(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintManager, MethodIPrintManagerCancelPrintJob)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintManager, MethodIPrintManagerCancelPrintJob, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -490,6 +464,14 @@ func (p *PrintManagerProxy) RestartPrintJob(
 	printJobId PrintJobId,
 	appId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPrintManager, MethodIPrintManagerRestartPrintJob)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerRestartPrintJob, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/print/PrintJobId;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerRestartPrintJob, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -498,14 +480,7 @@ func (p *PrintManagerProxy) RestartPrintJob(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPrintManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintManager, MethodIPrintManagerRestartPrintJob)
-	_compiledDescs := []string{
-		"Landroid/print/PrintJobId;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := printJobId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -513,11 +488,10 @@ func (p *PrintManagerProxy) RestartPrintJob(
 		_data.WriteInt32(appId)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintManager+"."+MethodIPrintManagerRestartPrintJob, _di, _err)
 				}
 			case 0:
@@ -532,13 +506,7 @@ func (p *PrintManagerProxy) RestartPrintJob(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintManager, MethodIPrintManagerRestartPrintJob)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintManager, MethodIPrintManagerRestartPrintJob, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -566,6 +534,15 @@ func (p *PrintManagerProxy) AddPrintJobStateChangeListener(
 	listener IPrintJobStateChangeListener,
 	appId int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPrintManager, MethodIPrintManagerAddPrintJobStateChangeListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerAddPrintJobStateChangeListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/print/IPrintJobStateChangeListener;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerAddPrintJobStateChangeListener, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -573,31 +550,22 @@ func (p *PrintManagerProxy) AddPrintJobStateChangeListener(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerAddPrintJobStateChangeListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPrintManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintManager, MethodIPrintManagerAddPrintJobStateChangeListener)
-	_compiledDescs := []string{
-		"Landroid/print/IPrintJobStateChangeListener;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(appId)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintManager+"."+MethodIPrintManagerAddPrintJobStateChangeListener, _di, _err)
 				}
 			case 0:
@@ -611,13 +579,7 @@ func (p *PrintManagerProxy) AddPrintJobStateChangeListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintManager, MethodIPrintManagerAddPrintJobStateChangeListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintManager, MethodIPrintManagerAddPrintJobStateChangeListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -652,6 +614,15 @@ func (p *PrintManagerProxy) RemovePrintJobStateChangeListener(
 	ctx context.Context,
 	listener IPrintJobStateChangeListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPrintManager, MethodIPrintManagerRemovePrintJobStateChangeListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerRemovePrintJobStateChangeListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/print/IPrintJobStateChangeListener;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerRemovePrintJobStateChangeListener, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -659,29 +630,21 @@ func (p *PrintManagerProxy) RemovePrintJobStateChangeListener(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerRemovePrintJobStateChangeListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPrintManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintManager, MethodIPrintManagerRemovePrintJobStateChangeListener)
-	_compiledDescs := []string{
-		"Landroid/print/IPrintJobStateChangeListener;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintManager+"."+MethodIPrintManagerRemovePrintJobStateChangeListener, _di, _err)
 				}
 			case 0:
@@ -693,13 +656,7 @@ func (p *PrintManagerProxy) RemovePrintJobStateChangeListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintManager, MethodIPrintManagerRemovePrintJobStateChangeListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintManager, MethodIPrintManagerRemovePrintJobStateChangeListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -734,6 +691,15 @@ func (p *PrintManagerProxy) AddPrintServicesChangeListener(
 	ctx context.Context,
 	listener IPrintServicesChangeListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPrintManager, MethodIPrintManagerAddPrintServicesChangeListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerAddPrintServicesChangeListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/print/IPrintServicesChangeListener;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerAddPrintServicesChangeListener, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -741,29 +707,21 @@ func (p *PrintManagerProxy) AddPrintServicesChangeListener(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerAddPrintServicesChangeListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPrintManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintManager, MethodIPrintManagerAddPrintServicesChangeListener)
-	_compiledDescs := []string{
-		"Landroid/print/IPrintServicesChangeListener;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintManager+"."+MethodIPrintManagerAddPrintServicesChangeListener, _di, _err)
 				}
 			case 0:
@@ -775,13 +733,7 @@ func (p *PrintManagerProxy) AddPrintServicesChangeListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintManager, MethodIPrintManagerAddPrintServicesChangeListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintManager, MethodIPrintManagerAddPrintServicesChangeListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -816,6 +768,15 @@ func (p *PrintManagerProxy) RemovePrintServicesChangeListener(
 	ctx context.Context,
 	listener IPrintServicesChangeListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPrintManager, MethodIPrintManagerRemovePrintServicesChangeListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerRemovePrintServicesChangeListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/print/IPrintServicesChangeListener;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerRemovePrintServicesChangeListener, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -823,29 +784,21 @@ func (p *PrintManagerProxy) RemovePrintServicesChangeListener(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerRemovePrintServicesChangeListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPrintManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintManager, MethodIPrintManagerRemovePrintServicesChangeListener)
-	_compiledDescs := []string{
-		"Landroid/print/IPrintServicesChangeListener;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintManager+"."+MethodIPrintManagerRemovePrintServicesChangeListener, _di, _err)
 				}
 			case 0:
@@ -857,13 +810,7 @@ func (p *PrintManagerProxy) RemovePrintServicesChangeListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintManager, MethodIPrintManagerRemovePrintServicesChangeListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintManager, MethodIPrintManagerRemovePrintServicesChangeListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -898,6 +845,15 @@ func (p *PrintManagerProxy) GetPrintServices(
 	ctx context.Context,
 	selectionFlags int32,
 ) (_result []printservice.PrintServiceInfo, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPrintManager, MethodIPrintManagerGetPrintServices)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintServices, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintServices, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -905,27 +861,19 @@ func (p *PrintManagerProxy) GetPrintServices(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintServices, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPrintManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintManager, MethodIPrintManagerGetPrintServices)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(selectionFlags)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintServices, _di, _err)
 				}
 			case 0:
@@ -935,13 +883,7 @@ func (p *PrintManagerProxy) GetPrintServices(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintManager, MethodIPrintManagerGetPrintServices)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintManager, MethodIPrintManagerGetPrintServices, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1000,6 +942,14 @@ func (p *PrintManagerProxy) SetPrintServiceEnabled(
 	service content.ComponentName,
 	isEnabled bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPrintManager, MethodIPrintManagerSetPrintServiceEnabled)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerSetPrintServiceEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;", "Z", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerSetPrintServiceEnabled, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1008,14 +958,7 @@ func (p *PrintManagerProxy) SetPrintServiceEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPrintManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintManager, MethodIPrintManagerSetPrintServiceEnabled)
-	_compiledDescs := []string{
-		"Landroid/content/ComponentName;",
-		"Z",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := service.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -1023,11 +966,10 @@ func (p *PrintManagerProxy) SetPrintServiceEnabled(
 		_data.WriteBool(isEnabled)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintManager+"."+MethodIPrintManagerSetPrintServiceEnabled, _di, _err)
 				}
 			case 0:
@@ -1042,13 +984,7 @@ func (p *PrintManagerProxy) SetPrintServiceEnabled(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintManager, MethodIPrintManagerSetPrintServiceEnabled)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintManager, MethodIPrintManagerSetPrintServiceEnabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1075,6 +1011,14 @@ func (p *PrintManagerProxy) IsPrintServiceEnabled(
 	ctx context.Context,
 	service content.ComponentName,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPrintManager, MethodIPrintManagerIsPrintServiceEnabled)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerIsPrintServiceEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerIsPrintServiceEnabled, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1083,24 +1027,17 @@ func (p *PrintManagerProxy) IsPrintServiceEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPrintManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintManager, MethodIPrintManagerIsPrintServiceEnabled)
-	_compiledDescs := []string{
-		"Landroid/content/ComponentName;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := service.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintManager+"."+MethodIPrintManagerIsPrintServiceEnabled, _di, _err)
 				}
 			case 0:
@@ -1113,13 +1050,7 @@ func (p *PrintManagerProxy) IsPrintServiceEnabled(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintManager, MethodIPrintManagerIsPrintServiceEnabled)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintManager, MethodIPrintManagerIsPrintServiceEnabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1151,6 +1082,15 @@ func (p *PrintManagerProxy) AddPrintServiceRecommendationsChangeListener(
 	ctx context.Context,
 	listener recommendation.IRecommendationsChangeListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPrintManager, MethodIPrintManagerAddPrintServiceRecommendationsChangeListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerAddPrintServiceRecommendationsChangeListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/printservice/recommendation/IRecommendationsChangeListener;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerAddPrintServiceRecommendationsChangeListener, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1158,29 +1098,21 @@ func (p *PrintManagerProxy) AddPrintServiceRecommendationsChangeListener(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerAddPrintServiceRecommendationsChangeListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPrintManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintManager, MethodIPrintManagerAddPrintServiceRecommendationsChangeListener)
-	_compiledDescs := []string{
-		"Landroid/printservice/recommendation/IRecommendationsChangeListener;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintManager+"."+MethodIPrintManagerAddPrintServiceRecommendationsChangeListener, _di, _err)
 				}
 			case 0:
@@ -1192,13 +1124,7 @@ func (p *PrintManagerProxy) AddPrintServiceRecommendationsChangeListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintManager, MethodIPrintManagerAddPrintServiceRecommendationsChangeListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintManager, MethodIPrintManagerAddPrintServiceRecommendationsChangeListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1233,6 +1159,15 @@ func (p *PrintManagerProxy) RemovePrintServiceRecommendationsChangeListener(
 	ctx context.Context,
 	listener recommendation.IRecommendationsChangeListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPrintManager, MethodIPrintManagerRemovePrintServiceRecommendationsChangeListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerRemovePrintServiceRecommendationsChangeListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/printservice/recommendation/IRecommendationsChangeListener;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerRemovePrintServiceRecommendationsChangeListener, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1240,29 +1175,21 @@ func (p *PrintManagerProxy) RemovePrintServiceRecommendationsChangeListener(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerRemovePrintServiceRecommendationsChangeListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPrintManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintManager, MethodIPrintManagerRemovePrintServiceRecommendationsChangeListener)
-	_compiledDescs := []string{
-		"Landroid/printservice/recommendation/IRecommendationsChangeListener;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintManager+"."+MethodIPrintManagerRemovePrintServiceRecommendationsChangeListener, _di, _err)
 				}
 			case 0:
@@ -1274,13 +1201,7 @@ func (p *PrintManagerProxy) RemovePrintServiceRecommendationsChangeListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintManager, MethodIPrintManagerRemovePrintServiceRecommendationsChangeListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintManager, MethodIPrintManagerRemovePrintServiceRecommendationsChangeListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1314,6 +1235,14 @@ func (p *PrintManagerProxy) RemovePrintServiceRecommendationsChangeListener(
 func (p *PrintManagerProxy) GetPrintServiceRecommendations(
 	ctx context.Context,
 ) (_result []recommendation.RecommendationInfo, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPrintManager, MethodIPrintManagerGetPrintServiceRecommendations)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintServiceRecommendations, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintServiceRecommendations, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1322,19 +1251,13 @@ func (p *PrintManagerProxy) GetPrintServiceRecommendations(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPrintManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintManager, MethodIPrintManagerGetPrintServiceRecommendations)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetPrintServiceRecommendations, _di, _err)
 				}
 			case 0:
@@ -1342,13 +1265,7 @@ func (p *PrintManagerProxy) GetPrintServiceRecommendations(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintManager, MethodIPrintManagerGetPrintServiceRecommendations)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintManager, MethodIPrintManagerGetPrintServiceRecommendations, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1398,6 +1315,15 @@ func (p *PrintManagerProxy) CreatePrinterDiscoverySession(
 	ctx context.Context,
 	observer IPrinterDiscoveryObserver,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPrintManager, MethodIPrintManagerCreatePrinterDiscoverySession)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerCreatePrinterDiscoverySession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/print/IPrinterDiscoveryObserver;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerCreatePrinterDiscoverySession, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1405,29 +1331,21 @@ func (p *PrintManagerProxy) CreatePrinterDiscoverySession(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerCreatePrinterDiscoverySession, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPrintManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintManager, MethodIPrintManagerCreatePrinterDiscoverySession)
-	_compiledDescs := []string{
-		"Landroid/print/IPrinterDiscoveryObserver;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintManager+"."+MethodIPrintManagerCreatePrinterDiscoverySession, _di, _err)
 				}
 			case 0:
@@ -1439,13 +1357,7 @@ func (p *PrintManagerProxy) CreatePrinterDiscoverySession(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintManager, MethodIPrintManagerCreatePrinterDiscoverySession)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintManager, MethodIPrintManagerCreatePrinterDiscoverySession, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1481,6 +1393,15 @@ func (p *PrintManagerProxy) StartPrinterDiscovery(
 	observer IPrinterDiscoveryObserver,
 	priorityList []PrinterId,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPrintManager, MethodIPrintManagerStartPrinterDiscovery)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerStartPrinterDiscovery, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/print/IPrinterDiscoveryObserver;", "Ljava/util/List;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerStartPrinterDiscovery, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1488,20 +1409,12 @@ func (p *PrintManagerProxy) StartPrinterDiscovery(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerStartPrinterDiscovery, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPrintManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintManager, MethodIPrintManagerStartPrinterDiscovery)
-	_compiledDescs := []string{
-		"Landroid/print/IPrinterDiscoveryObserver;",
-		"Ljava/util/List;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -1518,11 +1431,10 @@ func (p *PrintManagerProxy) StartPrinterDiscovery(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintManager+"."+MethodIPrintManagerStartPrinterDiscovery, _di, _err)
 				}
 			case 0:
@@ -1546,13 +1458,7 @@ func (p *PrintManagerProxy) StartPrinterDiscovery(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintManager, MethodIPrintManagerStartPrinterDiscovery)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintManager, MethodIPrintManagerStartPrinterDiscovery, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1587,6 +1493,15 @@ func (p *PrintManagerProxy) StopPrinterDiscovery(
 	ctx context.Context,
 	observer IPrinterDiscoveryObserver,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPrintManager, MethodIPrintManagerStopPrinterDiscovery)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerStopPrinterDiscovery, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/print/IPrinterDiscoveryObserver;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerStopPrinterDiscovery, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1594,29 +1509,21 @@ func (p *PrintManagerProxy) StopPrinterDiscovery(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerStopPrinterDiscovery, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPrintManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintManager, MethodIPrintManagerStopPrinterDiscovery)
-	_compiledDescs := []string{
-		"Landroid/print/IPrinterDiscoveryObserver;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintManager+"."+MethodIPrintManagerStopPrinterDiscovery, _di, _err)
 				}
 			case 0:
@@ -1628,13 +1535,7 @@ func (p *PrintManagerProxy) StopPrinterDiscovery(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintManager, MethodIPrintManagerStopPrinterDiscovery)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintManager, MethodIPrintManagerStopPrinterDiscovery, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1669,6 +1570,14 @@ func (p *PrintManagerProxy) ValidatePrinters(
 	ctx context.Context,
 	printerIds []PrinterId,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPrintManager, MethodIPrintManagerValidatePrinters)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerValidatePrinters, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerValidatePrinters, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1677,13 +1586,7 @@ func (p *PrintManagerProxy) ValidatePrinters(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPrintManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintManager, MethodIPrintManagerValidatePrinters)
-	_compiledDescs := []string{
-		"Ljava/util/List;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if printerIds == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -1697,11 +1600,10 @@ func (p *PrintManagerProxy) ValidatePrinters(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintManager+"."+MethodIPrintManagerValidatePrinters, _di, _err)
 				}
 			case 0:
@@ -1721,13 +1623,7 @@ func (p *PrintManagerProxy) ValidatePrinters(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintManager, MethodIPrintManagerValidatePrinters)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintManager, MethodIPrintManagerValidatePrinters, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1754,6 +1650,14 @@ func (p *PrintManagerProxy) StartPrinterStateTracking(
 	ctx context.Context,
 	printerId PrinterId,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPrintManager, MethodIPrintManagerStartPrinterStateTracking)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerStartPrinterStateTracking, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/print/PrinterId;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerStartPrinterStateTracking, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1762,24 +1666,17 @@ func (p *PrintManagerProxy) StartPrinterStateTracking(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPrintManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintManager, MethodIPrintManagerStartPrinterStateTracking)
-	_compiledDescs := []string{
-		"Landroid/print/PrinterId;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := printerId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintManager+"."+MethodIPrintManagerStartPrinterStateTracking, _di, _err)
 				}
 			case 0:
@@ -1792,13 +1689,7 @@ func (p *PrintManagerProxy) StartPrinterStateTracking(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintManager, MethodIPrintManagerStartPrinterStateTracking)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintManager, MethodIPrintManagerStartPrinterStateTracking, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1825,6 +1716,14 @@ func (p *PrintManagerProxy) GetCustomPrinterIcon(
 	ctx context.Context,
 	printerId PrinterId,
 ) (_result drawable.Icon, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPrintManager, MethodIPrintManagerGetCustomPrinterIcon)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetCustomPrinterIcon, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/print/PrinterId;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetCustomPrinterIcon, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1833,24 +1732,17 @@ func (p *PrintManagerProxy) GetCustomPrinterIcon(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPrintManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintManager, MethodIPrintManagerGetCustomPrinterIcon)
-	_compiledDescs := []string{
-		"Landroid/print/PrinterId;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := printerId.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetCustomPrinterIcon, _di, _err)
 				}
 			case 0:
@@ -1863,13 +1755,7 @@ func (p *PrintManagerProxy) GetCustomPrinterIcon(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintManager, MethodIPrintManagerGetCustomPrinterIcon)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintManager, MethodIPrintManagerGetCustomPrinterIcon, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1906,6 +1792,14 @@ func (p *PrintManagerProxy) StopPrinterStateTracking(
 	ctx context.Context,
 	printerId PrinterId,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPrintManager, MethodIPrintManagerStopPrinterStateTracking)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerStopPrinterStateTracking, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/print/PrinterId;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerStopPrinterStateTracking, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1914,24 +1808,17 @@ func (p *PrintManagerProxy) StopPrinterStateTracking(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPrintManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintManager, MethodIPrintManagerStopPrinterStateTracking)
-	_compiledDescs := []string{
-		"Landroid/print/PrinterId;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := printerId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintManager+"."+MethodIPrintManagerStopPrinterStateTracking, _di, _err)
 				}
 			case 0:
@@ -1944,13 +1831,7 @@ func (p *PrintManagerProxy) StopPrinterStateTracking(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintManager, MethodIPrintManagerStopPrinterStateTracking)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintManager, MethodIPrintManagerStopPrinterStateTracking, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1977,6 +1858,15 @@ func (p *PrintManagerProxy) DestroyPrinterDiscoverySession(
 	ctx context.Context,
 	observer IPrinterDiscoveryObserver,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPrintManager, MethodIPrintManagerDestroyPrinterDiscoverySession)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerDestroyPrinterDiscoverySession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/print/IPrinterDiscoveryObserver;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerDestroyPrinterDiscoverySession, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1984,29 +1874,21 @@ func (p *PrintManagerProxy) DestroyPrinterDiscoverySession(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPrintManager+"."+MethodIPrintManagerDestroyPrinterDiscoverySession, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPrintManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintManager, MethodIPrintManagerDestroyPrinterDiscoverySession)
-	_compiledDescs := []string{
-		"Landroid/print/IPrinterDiscoveryObserver;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintManager+"."+MethodIPrintManagerDestroyPrinterDiscoverySession, _di, _err)
 				}
 			case 0:
@@ -2018,13 +1900,7 @@ func (p *PrintManagerProxy) DestroyPrinterDiscoverySession(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintManager, MethodIPrintManagerDestroyPrinterDiscoverySession)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintManager, MethodIPrintManagerDestroyPrinterDiscoverySession, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2058,6 +1934,14 @@ func (p *PrintManagerProxy) DestroyPrinterDiscoverySession(
 func (p *PrintManagerProxy) GetBindInstantServiceAllowed(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPrintManager, MethodIPrintManagerGetBindInstantServiceAllowed)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetBindInstantServiceAllowed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetBindInstantServiceAllowed, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2066,19 +1950,13 @@ func (p *PrintManagerProxy) GetBindInstantServiceAllowed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPrintManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintManager, MethodIPrintManagerGetBindInstantServiceAllowed)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintManager+"."+MethodIPrintManagerGetBindInstantServiceAllowed, _di, _err)
 				}
 			case 0:
@@ -2086,13 +1964,7 @@ func (p *PrintManagerProxy) GetBindInstantServiceAllowed(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintManager, MethodIPrintManagerGetBindInstantServiceAllowed)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintManager, MethodIPrintManagerGetBindInstantServiceAllowed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2124,6 +1996,14 @@ func (p *PrintManagerProxy) SetBindInstantServiceAllowed(
 	ctx context.Context,
 	allowed bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPrintManager, MethodIPrintManagerSetBindInstantServiceAllowed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerSetBindInstantServiceAllowed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPrintManager+"."+MethodIPrintManagerSetBindInstantServiceAllowed, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2132,21 +2012,14 @@ func (p *PrintManagerProxy) SetBindInstantServiceAllowed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPrintManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintManager, MethodIPrintManagerSetBindInstantServiceAllowed)
-	_compiledDescs := []string{
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(allowed)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintManager+"."+MethodIPrintManagerSetBindInstantServiceAllowed, _di, _err)
 				}
 			case 0:
@@ -2156,13 +2029,7 @@ func (p *PrintManagerProxy) SetBindInstantServiceAllowed(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintManager, MethodIPrintManagerSetBindInstantServiceAllowed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintManager, MethodIPrintManagerSetBindInstantServiceAllowed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2193,9 +2060,79 @@ type PrintManagerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*PrintManagerStub)(nil)
+var _ binder.MethodResolver = (*PrintManagerStub)(nil)
 
 func (s *PrintManagerStub) Descriptor() string {
 	return DescriptorIPrintManager
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*PrintManagerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIPrintManager {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIPrintManager, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIPrintManagerGetPrintJobInfos:
+		return binder.MethodMetadata{Code: TransactionIPrintManagerGetPrintJobInfos, Signature: []string{"I", "I"}}, nil
+	case MethodIPrintManagerGetPrintJobInfo:
+		return binder.MethodMetadata{Code: TransactionIPrintManagerGetPrintJobInfo, Signature: []string{"Landroid/print/PrintJobId;", "I", "I"}}, nil
+	case MethodIPrintManagerPrint:
+		return binder.MethodMetadata{Code: TransactionIPrintManagerPrint, Signature: []string{"Ljava/lang/String;", "Landroid/print/IPrintDocumentAdapter;", "Landroid/print/PrintAttributes;", "Ljava/lang/String;", "I", "I"}}, nil
+	case MethodIPrintManagerCancelPrintJob:
+		return binder.MethodMetadata{Code: TransactionIPrintManagerCancelPrintJob, Signature: []string{"Landroid/print/PrintJobId;", "I", "I"}}, nil
+	case MethodIPrintManagerRestartPrintJob:
+		return binder.MethodMetadata{Code: TransactionIPrintManagerRestartPrintJob, Signature: []string{"Landroid/print/PrintJobId;", "I", "I"}}, nil
+	case MethodIPrintManagerAddPrintJobStateChangeListener:
+		return binder.MethodMetadata{Code: TransactionIPrintManagerAddPrintJobStateChangeListener, Signature: []string{"Landroid/print/IPrintJobStateChangeListener;", "I", "I"}}, nil
+	case MethodIPrintManagerRemovePrintJobStateChangeListener:
+		return binder.MethodMetadata{Code: TransactionIPrintManagerRemovePrintJobStateChangeListener, Signature: []string{"Landroid/print/IPrintJobStateChangeListener;", "I"}}, nil
+	case MethodIPrintManagerAddPrintServicesChangeListener:
+		return binder.MethodMetadata{Code: TransactionIPrintManagerAddPrintServicesChangeListener, Signature: []string{"Landroid/print/IPrintServicesChangeListener;", "I"}}, nil
+	case MethodIPrintManagerRemovePrintServicesChangeListener:
+		return binder.MethodMetadata{Code: TransactionIPrintManagerRemovePrintServicesChangeListener, Signature: []string{"Landroid/print/IPrintServicesChangeListener;", "I"}}, nil
+	case MethodIPrintManagerGetPrintServices:
+		return binder.MethodMetadata{Code: TransactionIPrintManagerGetPrintServices, Signature: []string{"I", "I"}}, nil
+	case MethodIPrintManagerSetPrintServiceEnabled:
+		return binder.MethodMetadata{Code: TransactionIPrintManagerSetPrintServiceEnabled, Signature: []string{"Landroid/content/ComponentName;", "Z", "I"}}, nil
+	case MethodIPrintManagerIsPrintServiceEnabled:
+		return binder.MethodMetadata{Code: TransactionIPrintManagerIsPrintServiceEnabled, Signature: []string{"Landroid/content/ComponentName;", "I"}}, nil
+	case MethodIPrintManagerAddPrintServiceRecommendationsChangeListener:
+		return binder.MethodMetadata{Code: TransactionIPrintManagerAddPrintServiceRecommendationsChangeListener, Signature: []string{"Landroid/printservice/recommendation/IRecommendationsChangeListener;", "I"}}, nil
+	case MethodIPrintManagerRemovePrintServiceRecommendationsChangeListener:
+		return binder.MethodMetadata{Code: TransactionIPrintManagerRemovePrintServiceRecommendationsChangeListener, Signature: []string{"Landroid/printservice/recommendation/IRecommendationsChangeListener;", "I"}}, nil
+	case MethodIPrintManagerGetPrintServiceRecommendations:
+		return binder.MethodMetadata{Code: TransactionIPrintManagerGetPrintServiceRecommendations, Signature: []string{"I"}}, nil
+	case MethodIPrintManagerCreatePrinterDiscoverySession:
+		return binder.MethodMetadata{Code: TransactionIPrintManagerCreatePrinterDiscoverySession, Signature: []string{"Landroid/print/IPrinterDiscoveryObserver;", "I"}}, nil
+	case MethodIPrintManagerStartPrinterDiscovery:
+		return binder.MethodMetadata{Code: TransactionIPrintManagerStartPrinterDiscovery, Signature: []string{"Landroid/print/IPrinterDiscoveryObserver;", "Ljava/util/List;", "I"}}, nil
+	case MethodIPrintManagerStopPrinterDiscovery:
+		return binder.MethodMetadata{Code: TransactionIPrintManagerStopPrinterDiscovery, Signature: []string{"Landroid/print/IPrinterDiscoveryObserver;", "I"}}, nil
+	case MethodIPrintManagerValidatePrinters:
+		return binder.MethodMetadata{Code: TransactionIPrintManagerValidatePrinters, Signature: []string{"Ljava/util/List;", "I"}}, nil
+	case MethodIPrintManagerStartPrinterStateTracking:
+		return binder.MethodMetadata{Code: TransactionIPrintManagerStartPrinterStateTracking, Signature: []string{"Landroid/print/PrinterId;", "I"}}, nil
+	case MethodIPrintManagerGetCustomPrinterIcon:
+		return binder.MethodMetadata{Code: TransactionIPrintManagerGetCustomPrinterIcon, Signature: []string{"Landroid/print/PrinterId;", "I"}}, nil
+	case MethodIPrintManagerStopPrinterStateTracking:
+		return binder.MethodMetadata{Code: TransactionIPrintManagerStopPrinterStateTracking, Signature: []string{"Landroid/print/PrinterId;", "I"}}, nil
+	case MethodIPrintManagerDestroyPrinterDiscoverySession:
+		return binder.MethodMetadata{Code: TransactionIPrintManagerDestroyPrinterDiscoverySession, Signature: []string{"Landroid/print/IPrinterDiscoveryObserver;", "I"}}, nil
+	case MethodIPrintManagerGetBindInstantServiceAllowed:
+		return binder.MethodMetadata{Code: TransactionIPrintManagerGetBindInstantServiceAllowed, Signature: []string{"I"}}, nil
+	case MethodIPrintManagerSetBindInstantServiceAllowed:
+		return binder.MethodMetadata{Code: TransactionIPrintManagerSetBindInstantServiceAllowed, Signature: []string{"I", "Z"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *PrintManagerStub) OnTransaction(

@@ -62,6 +62,14 @@ func (p *VolumeControllerProxy) DisplaySafeVolumeWarning(
 	ctx context.Context,
 	flags int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVolumeController, MethodIVolumeControllerDisplaySafeVolumeWarning)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVolumeController+"."+MethodIVolumeControllerDisplaySafeVolumeWarning, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVolumeController+"."+MethodIVolumeControllerDisplaySafeVolumeWarning, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -69,19 +77,13 @@ func (p *VolumeControllerProxy) DisplaySafeVolumeWarning(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVolumeController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVolumeController, MethodIVolumeControllerDisplaySafeVolumeWarning)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(flags)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVolumeController+"."+MethodIVolumeControllerDisplaySafeVolumeWarning, _di, _err)
 				}
 			case 0:
@@ -89,13 +91,7 @@ func (p *VolumeControllerProxy) DisplaySafeVolumeWarning(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVolumeController, MethodIVolumeControllerDisplaySafeVolumeWarning)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVolumeController, MethodIVolumeControllerDisplaySafeVolumeWarning, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -112,6 +108,14 @@ func (p *VolumeControllerProxy) VolumeChanged(
 	streamType int32,
 	flags int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVolumeController, MethodIVolumeControllerVolumeChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVolumeController+"."+MethodIVolumeControllerVolumeChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVolumeController+"."+MethodIVolumeControllerVolumeChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -119,21 +123,14 @@ func (p *VolumeControllerProxy) VolumeChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVolumeController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVolumeController, MethodIVolumeControllerVolumeChanged)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(streamType)
 		_data.WriteInt32(flags)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVolumeController+"."+MethodIVolumeControllerVolumeChanged, _di, _err)
 				}
 			case 0:
@@ -143,13 +140,7 @@ func (p *VolumeControllerProxy) VolumeChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVolumeController, MethodIVolumeControllerVolumeChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVolumeController, MethodIVolumeControllerVolumeChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -165,6 +156,14 @@ func (p *VolumeControllerProxy) MasterMuteChanged(
 	ctx context.Context,
 	flags int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVolumeController, MethodIVolumeControllerMasterMuteChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVolumeController+"."+MethodIVolumeControllerMasterMuteChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVolumeController+"."+MethodIVolumeControllerMasterMuteChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -172,19 +171,13 @@ func (p *VolumeControllerProxy) MasterMuteChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVolumeController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVolumeController, MethodIVolumeControllerMasterMuteChanged)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(flags)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVolumeController+"."+MethodIVolumeControllerMasterMuteChanged, _di, _err)
 				}
 			case 0:
@@ -192,13 +185,7 @@ func (p *VolumeControllerProxy) MasterMuteChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVolumeController, MethodIVolumeControllerMasterMuteChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVolumeController, MethodIVolumeControllerMasterMuteChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -214,6 +201,14 @@ func (p *VolumeControllerProxy) SetLayoutDirection(
 	ctx context.Context,
 	layoutDirection int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVolumeController, MethodIVolumeControllerSetLayoutDirection)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVolumeController+"."+MethodIVolumeControllerSetLayoutDirection, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVolumeController+"."+MethodIVolumeControllerSetLayoutDirection, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -221,19 +216,13 @@ func (p *VolumeControllerProxy) SetLayoutDirection(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVolumeController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVolumeController, MethodIVolumeControllerSetLayoutDirection)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(layoutDirection)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVolumeController+"."+MethodIVolumeControllerSetLayoutDirection, _di, _err)
 				}
 			case 0:
@@ -241,13 +230,7 @@ func (p *VolumeControllerProxy) SetLayoutDirection(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVolumeController, MethodIVolumeControllerSetLayoutDirection)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVolumeController, MethodIVolumeControllerSetLayoutDirection, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -262,6 +245,14 @@ func (p *VolumeControllerProxy) SetLayoutDirection(
 func (p *VolumeControllerProxy) Dismiss(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVolumeController, MethodIVolumeControllerDismiss)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVolumeController+"."+MethodIVolumeControllerDismiss, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVolumeController+"."+MethodIVolumeControllerDismiss, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -269,13 +260,18 @@ func (p *VolumeControllerProxy) Dismiss(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVolumeController)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVolumeController, MethodIVolumeControllerDismiss)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVolumeController, MethodIVolumeControllerDismiss, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVolumeController+"."+MethodIVolumeControllerDismiss, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -291,6 +287,14 @@ func (p *VolumeControllerProxy) SetA11yMode(
 	ctx context.Context,
 	mode int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVolumeController, MethodIVolumeControllerSetA11yMode)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVolumeController+"."+MethodIVolumeControllerSetA11yMode, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVolumeController+"."+MethodIVolumeControllerSetA11yMode, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -298,19 +302,13 @@ func (p *VolumeControllerProxy) SetA11yMode(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVolumeController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVolumeController, MethodIVolumeControllerSetA11yMode)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(mode)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVolumeController+"."+MethodIVolumeControllerSetA11yMode, _di, _err)
 				}
 			case 0:
@@ -318,13 +316,7 @@ func (p *VolumeControllerProxy) SetA11yMode(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVolumeController, MethodIVolumeControllerSetA11yMode)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVolumeController, MethodIVolumeControllerSetA11yMode, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -341,6 +333,14 @@ func (p *VolumeControllerProxy) DisplayCsdWarning(
 	warning int32,
 	displayDurationMs int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVolumeController, MethodIVolumeControllerDisplayCsdWarning)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVolumeController+"."+MethodIVolumeControllerDisplayCsdWarning, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVolumeController+"."+MethodIVolumeControllerDisplayCsdWarning, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -348,21 +348,14 @@ func (p *VolumeControllerProxy) DisplayCsdWarning(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVolumeController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVolumeController, MethodIVolumeControllerDisplayCsdWarning)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(warning)
 		_data.WriteInt32(displayDurationMs)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVolumeController+"."+MethodIVolumeControllerDisplayCsdWarning, _di, _err)
 				}
 			case 0:
@@ -372,13 +365,7 @@ func (p *VolumeControllerProxy) DisplayCsdWarning(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVolumeController, MethodIVolumeControllerDisplayCsdWarning)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVolumeController, MethodIVolumeControllerDisplayCsdWarning, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -398,9 +385,43 @@ type VolumeControllerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*VolumeControllerStub)(nil)
+var _ binder.MethodResolver = (*VolumeControllerStub)(nil)
 
 func (s *VolumeControllerStub) Descriptor() string {
 	return DescriptorIVolumeController
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*VolumeControllerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIVolumeController {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIVolumeController, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIVolumeControllerDisplaySafeVolumeWarning:
+		return binder.MethodMetadata{Code: TransactionIVolumeControllerDisplaySafeVolumeWarning, Signature: []string{"I"}}, nil
+	case MethodIVolumeControllerVolumeChanged:
+		return binder.MethodMetadata{Code: TransactionIVolumeControllerVolumeChanged, Signature: []string{"I", "I"}}, nil
+	case MethodIVolumeControllerMasterMuteChanged:
+		return binder.MethodMetadata{Code: TransactionIVolumeControllerMasterMuteChanged, Signature: []string{"I"}}, nil
+	case MethodIVolumeControllerSetLayoutDirection:
+		return binder.MethodMetadata{Code: TransactionIVolumeControllerSetLayoutDirection, Signature: []string{"I"}}, nil
+	case MethodIVolumeControllerDismiss:
+		return binder.MethodMetadata{Code: TransactionIVolumeControllerDismiss, Signature: []string{}}, nil
+	case MethodIVolumeControllerSetA11yMode:
+		return binder.MethodMetadata{Code: TransactionIVolumeControllerSetA11yMode, Signature: []string{"I"}}, nil
+	case MethodIVolumeControllerDisplayCsdWarning:
+		return binder.MethodMetadata{Code: TransactionIVolumeControllerDisplayCsdWarning, Signature: []string{"I", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *VolumeControllerStub) OnTransaction(

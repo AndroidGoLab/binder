@@ -45,6 +45,14 @@ func (p *DisplayPortAltModeInfoListenerProxy) OnDisplayPortAltModeInfoChanged(
 	portId string,
 	DisplayPortAltModeInfo DisplayPortAltModeInfo,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDisplayPortAltModeInfoListener, MethodIDisplayPortAltModeInfoListenerOnDisplayPortAltModeInfoChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDisplayPortAltModeInfoListener+"."+MethodIDisplayPortAltModeInfoListenerOnDisplayPortAltModeInfoChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/hardware/usb/DisplayPortAltModeInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDisplayPortAltModeInfoListener+"."+MethodIDisplayPortAltModeInfoListenerOnDisplayPortAltModeInfoChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -52,24 +60,17 @@ func (p *DisplayPortAltModeInfoListenerProxy) OnDisplayPortAltModeInfoChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayPortAltModeInfoListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayPortAltModeInfoListener, MethodIDisplayPortAltModeInfoListenerOnDisplayPortAltModeInfoChanged)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/hardware/usb/DisplayPortAltModeInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(portId)
 		_data.WriteInt32(1)
 		if _err := DisplayPortAltModeInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayPortAltModeInfoListener+"."+MethodIDisplayPortAltModeInfoListenerOnDisplayPortAltModeInfoChanged, _di, _err)
 				}
 			case 0:
@@ -82,13 +83,7 @@ func (p *DisplayPortAltModeInfoListenerProxy) OnDisplayPortAltModeInfoChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayPortAltModeInfoListener, MethodIDisplayPortAltModeInfoListenerOnDisplayPortAltModeInfoChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayPortAltModeInfoListener, MethodIDisplayPortAltModeInfoListenerOnDisplayPortAltModeInfoChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -108,9 +103,31 @@ type DisplayPortAltModeInfoListenerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*DisplayPortAltModeInfoListenerStub)(nil)
+var _ binder.MethodResolver = (*DisplayPortAltModeInfoListenerStub)(nil)
 
 func (s *DisplayPortAltModeInfoListenerStub) Descriptor() string {
 	return DescriptorIDisplayPortAltModeInfoListener
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*DisplayPortAltModeInfoListenerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIDisplayPortAltModeInfoListener {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIDisplayPortAltModeInfoListener, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIDisplayPortAltModeInfoListenerOnDisplayPortAltModeInfoChanged:
+		return binder.MethodMetadata{Code: TransactionIDisplayPortAltModeInfoListenerOnDisplayPortAltModeInfoChanged, Signature: []string{"Ljava/lang/String;", "Landroid/hardware/usb/DisplayPortAltModeInfo;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *DisplayPortAltModeInfoListenerStub) OnTransaction(

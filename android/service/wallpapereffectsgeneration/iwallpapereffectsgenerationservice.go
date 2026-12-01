@@ -45,6 +45,14 @@ func (p *WallpaperEffectsGenerationServiceProxy) OnGenerateCinematicEffect(
 	ctx context.Context,
 	request appWallpapereffectsgeneration.CinematicEffectRequest,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWallpaperEffectsGenerationService, MethodIWallpaperEffectsGenerationServiceOnGenerateCinematicEffect)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWallpaperEffectsGenerationService+"."+MethodIWallpaperEffectsGenerationServiceOnGenerateCinematicEffect, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/wallpapereffectsgeneration/CinematicEffectRequest;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWallpaperEffectsGenerationService+"."+MethodIWallpaperEffectsGenerationServiceOnGenerateCinematicEffect, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -52,22 +60,16 @@ func (p *WallpaperEffectsGenerationServiceProxy) OnGenerateCinematicEffect(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWallpaperEffectsGenerationService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWallpaperEffectsGenerationService, MethodIWallpaperEffectsGenerationServiceOnGenerateCinematicEffect)
-	_compiledDescs := []string{
-		"Landroid/app/wallpapereffectsgeneration/CinematicEffectRequest;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWallpaperEffectsGenerationService+"."+MethodIWallpaperEffectsGenerationServiceOnGenerateCinematicEffect, _di, _err)
 				}
 			case 0:
@@ -78,13 +80,7 @@ func (p *WallpaperEffectsGenerationServiceProxy) OnGenerateCinematicEffect(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperEffectsGenerationService, MethodIWallpaperEffectsGenerationServiceOnGenerateCinematicEffect)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperEffectsGenerationService, MethodIWallpaperEffectsGenerationServiceOnGenerateCinematicEffect, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -104,9 +100,31 @@ type WallpaperEffectsGenerationServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*WallpaperEffectsGenerationServiceStub)(nil)
+var _ binder.MethodResolver = (*WallpaperEffectsGenerationServiceStub)(nil)
 
 func (s *WallpaperEffectsGenerationServiceStub) Descriptor() string {
 	return DescriptorIWallpaperEffectsGenerationService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*WallpaperEffectsGenerationServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIWallpaperEffectsGenerationService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIWallpaperEffectsGenerationService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIWallpaperEffectsGenerationServiceOnGenerateCinematicEffect:
+		return binder.MethodMetadata{Code: TransactionIWallpaperEffectsGenerationServiceOnGenerateCinematicEffect, Signature: []string{"Landroid/app/wallpapereffectsgeneration/CinematicEffectRequest;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *WallpaperEffectsGenerationServiceStub) OnTransaction(

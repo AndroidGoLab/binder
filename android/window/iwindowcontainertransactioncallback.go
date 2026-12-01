@@ -46,6 +46,14 @@ func (p *WindowContainerTransactionCallbackProxy) OnTransactionReady(
 	id int32,
 	t types.SurfaceControlTransaction,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWindowContainerTransactionCallback, MethodIWindowContainerTransactionCallbackOnTransactionReady)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWindowContainerTransactionCallback+"."+MethodIWindowContainerTransactionCallbackOnTransactionReady, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/view/SurfaceControl$Transaction;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWindowContainerTransactionCallback+"."+MethodIWindowContainerTransactionCallbackOnTransactionReady, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -53,24 +61,17 @@ func (p *WindowContainerTransactionCallbackProxy) OnTransactionReady(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWindowContainerTransactionCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowContainerTransactionCallback, MethodIWindowContainerTransactionCallbackOnTransactionReady)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/view/SurfaceControl$Transaction;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(id)
 		_data.WriteInt32(1)
 		if _err := t.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowContainerTransactionCallback+"."+MethodIWindowContainerTransactionCallbackOnTransactionReady, _di, _err)
 				}
 			case 0:
@@ -83,13 +84,7 @@ func (p *WindowContainerTransactionCallbackProxy) OnTransactionReady(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowContainerTransactionCallback, MethodIWindowContainerTransactionCallbackOnTransactionReady)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowContainerTransactionCallback, MethodIWindowContainerTransactionCallbackOnTransactionReady, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -109,9 +104,31 @@ type WindowContainerTransactionCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*WindowContainerTransactionCallbackStub)(nil)
+var _ binder.MethodResolver = (*WindowContainerTransactionCallbackStub)(nil)
 
 func (s *WindowContainerTransactionCallbackStub) Descriptor() string {
 	return DescriptorIWindowContainerTransactionCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*WindowContainerTransactionCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIWindowContainerTransactionCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIWindowContainerTransactionCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIWindowContainerTransactionCallbackOnTransactionReady:
+		return binder.MethodMetadata{Code: TransactionIWindowContainerTransactionCallbackOnTransactionReady, Signature: []string{"I", "Landroid/view/SurfaceControl$Transaction;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *WindowContainerTransactionCallbackStub) OnTransaction(

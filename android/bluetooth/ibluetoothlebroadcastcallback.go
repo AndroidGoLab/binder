@@ -69,6 +69,14 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastStarted(
 	reason int32,
 	broadcastId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnBroadcastStarted)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnBroadcastStarted, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnBroadcastStarted, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -76,21 +84,14 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastStarted(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothLeBroadcastCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnBroadcastStarted)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(reason)
 		_data.WriteInt32(broadcastId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnBroadcastStarted, _di, _err)
 				}
 			case 0:
@@ -100,13 +101,7 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastStarted(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnBroadcastStarted)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnBroadcastStarted, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -122,6 +117,14 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastStartFailed(
 	ctx context.Context,
 	reason int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnBroadcastStartFailed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnBroadcastStartFailed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnBroadcastStartFailed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -129,19 +132,13 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastStartFailed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothLeBroadcastCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnBroadcastStartFailed)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(reason)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnBroadcastStartFailed, _di, _err)
 				}
 			case 0:
@@ -149,13 +146,7 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastStartFailed(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnBroadcastStartFailed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnBroadcastStartFailed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -172,6 +163,14 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastStopped(
 	reason int32,
 	broadcastId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnBroadcastStopped)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnBroadcastStopped, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnBroadcastStopped, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -179,21 +178,14 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastStopped(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothLeBroadcastCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnBroadcastStopped)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(reason)
 		_data.WriteInt32(broadcastId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnBroadcastStopped, _di, _err)
 				}
 			case 0:
@@ -203,13 +195,7 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastStopped(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnBroadcastStopped)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnBroadcastStopped, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -225,6 +211,14 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastStopFailed(
 	ctx context.Context,
 	reason int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnBroadcastStopFailed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnBroadcastStopFailed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnBroadcastStopFailed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -232,19 +226,13 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastStopFailed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothLeBroadcastCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnBroadcastStopFailed)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(reason)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnBroadcastStopFailed, _di, _err)
 				}
 			case 0:
@@ -252,13 +240,7 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastStopFailed(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnBroadcastStopFailed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnBroadcastStopFailed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -275,6 +257,14 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnPlaybackStarted(
 	reason int32,
 	broadcastId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnPlaybackStarted)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnPlaybackStarted, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnPlaybackStarted, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -282,21 +272,14 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnPlaybackStarted(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothLeBroadcastCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnPlaybackStarted)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(reason)
 		_data.WriteInt32(broadcastId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnPlaybackStarted, _di, _err)
 				}
 			case 0:
@@ -306,13 +289,7 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnPlaybackStarted(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnPlaybackStarted)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnPlaybackStarted, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -329,6 +306,14 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnPlaybackStopped(
 	reason int32,
 	broadcastId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnPlaybackStopped)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnPlaybackStopped, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnPlaybackStopped, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -336,21 +321,14 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnPlaybackStopped(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothLeBroadcastCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnPlaybackStopped)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(reason)
 		_data.WriteInt32(broadcastId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnPlaybackStopped, _di, _err)
 				}
 			case 0:
@@ -360,13 +338,7 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnPlaybackStopped(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnPlaybackStopped)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnPlaybackStopped, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -383,6 +355,14 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastUpdated(
 	reason int32,
 	broadcastId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnBroadcastUpdated)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnBroadcastUpdated, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnBroadcastUpdated, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -390,21 +370,14 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastUpdated(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothLeBroadcastCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnBroadcastUpdated)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(reason)
 		_data.WriteInt32(broadcastId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnBroadcastUpdated, _di, _err)
 				}
 			case 0:
@@ -414,13 +387,7 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastUpdated(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnBroadcastUpdated)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnBroadcastUpdated, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -437,6 +404,14 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastUpdateFailed(
 	reason int32,
 	broadcastId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnBroadcastUpdateFailed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnBroadcastUpdateFailed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnBroadcastUpdateFailed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -444,21 +419,14 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastUpdateFailed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothLeBroadcastCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnBroadcastUpdateFailed)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(reason)
 		_data.WriteInt32(broadcastId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnBroadcastUpdateFailed, _di, _err)
 				}
 			case 0:
@@ -468,13 +436,7 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastUpdateFailed(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnBroadcastUpdateFailed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnBroadcastUpdateFailed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -491,6 +453,14 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastMetadataChanged(
 	broadcastId int32,
 	metadata BluetoothLeBroadcastMetadata,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnBroadcastMetadataChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnBroadcastMetadataChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/bluetooth/BluetoothLeBroadcastMetadata;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnBroadcastMetadataChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -498,24 +468,17 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastMetadataChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothLeBroadcastCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnBroadcastMetadataChanged)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/bluetooth/BluetoothLeBroadcastMetadata;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(broadcastId)
 		_data.WriteInt32(1)
 		if _err := metadata.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothLeBroadcastCallback+"."+MethodIBluetoothLeBroadcastCallbackOnBroadcastMetadataChanged, _di, _err)
 				}
 			case 0:
@@ -528,13 +491,7 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastMetadataChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnBroadcastMetadataChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLeBroadcastCallback, MethodIBluetoothLeBroadcastCallbackOnBroadcastMetadataChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -554,9 +511,47 @@ type BluetoothLeBroadcastCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*BluetoothLeBroadcastCallbackStub)(nil)
+var _ binder.MethodResolver = (*BluetoothLeBroadcastCallbackStub)(nil)
 
 func (s *BluetoothLeBroadcastCallbackStub) Descriptor() string {
 	return DescriptorIBluetoothLeBroadcastCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*BluetoothLeBroadcastCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIBluetoothLeBroadcastCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIBluetoothLeBroadcastCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIBluetoothLeBroadcastCallbackOnBroadcastStarted:
+		return binder.MethodMetadata{Code: TransactionIBluetoothLeBroadcastCallbackOnBroadcastStarted, Signature: []string{"I", "I"}}, nil
+	case MethodIBluetoothLeBroadcastCallbackOnBroadcastStartFailed:
+		return binder.MethodMetadata{Code: TransactionIBluetoothLeBroadcastCallbackOnBroadcastStartFailed, Signature: []string{"I"}}, nil
+	case MethodIBluetoothLeBroadcastCallbackOnBroadcastStopped:
+		return binder.MethodMetadata{Code: TransactionIBluetoothLeBroadcastCallbackOnBroadcastStopped, Signature: []string{"I", "I"}}, nil
+	case MethodIBluetoothLeBroadcastCallbackOnBroadcastStopFailed:
+		return binder.MethodMetadata{Code: TransactionIBluetoothLeBroadcastCallbackOnBroadcastStopFailed, Signature: []string{"I"}}, nil
+	case MethodIBluetoothLeBroadcastCallbackOnPlaybackStarted:
+		return binder.MethodMetadata{Code: TransactionIBluetoothLeBroadcastCallbackOnPlaybackStarted, Signature: []string{"I", "I"}}, nil
+	case MethodIBluetoothLeBroadcastCallbackOnPlaybackStopped:
+		return binder.MethodMetadata{Code: TransactionIBluetoothLeBroadcastCallbackOnPlaybackStopped, Signature: []string{"I", "I"}}, nil
+	case MethodIBluetoothLeBroadcastCallbackOnBroadcastUpdated:
+		return binder.MethodMetadata{Code: TransactionIBluetoothLeBroadcastCallbackOnBroadcastUpdated, Signature: []string{"I", "I"}}, nil
+	case MethodIBluetoothLeBroadcastCallbackOnBroadcastUpdateFailed:
+		return binder.MethodMetadata{Code: TransactionIBluetoothLeBroadcastCallbackOnBroadcastUpdateFailed, Signature: []string{"I", "I"}}, nil
+	case MethodIBluetoothLeBroadcastCallbackOnBroadcastMetadataChanged:
+		return binder.MethodMetadata{Code: TransactionIBluetoothLeBroadcastCallbackOnBroadcastMetadataChanged, Signature: []string{"I", "Landroid/bluetooth/BluetoothLeBroadcastMetadata;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *BluetoothLeBroadcastCallbackStub) OnTransaction(

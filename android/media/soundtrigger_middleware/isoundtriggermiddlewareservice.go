@@ -57,6 +57,14 @@ func (p *SoundTriggerMiddlewareServiceProxy) ListModulesAsOriginator(
 	ctx context.Context,
 	identity permission.Identity,
 ) (_result []SoundTriggerModuleDescriptor, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISoundTriggerMiddlewareService, MethodISoundTriggerMiddlewareServiceListModulesAsOriginator)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceListModulesAsOriginator, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/permission/Identity;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceListModulesAsOriginator, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -64,22 +72,16 @@ func (p *SoundTriggerMiddlewareServiceProxy) ListModulesAsOriginator(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISoundTriggerMiddlewareService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerMiddlewareService, MethodISoundTriggerMiddlewareServiceListModulesAsOriginator)
-	_compiledDescs := []string{
-		"Landroid/media/permission/Identity;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := identity.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceListModulesAsOriginator, _di, _err)
 				}
 			case 0:
@@ -90,13 +92,7 @@ func (p *SoundTriggerMiddlewareServiceProxy) ListModulesAsOriginator(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerMiddlewareService, MethodISoundTriggerMiddlewareServiceListModulesAsOriginator)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerMiddlewareService, MethodISoundTriggerMiddlewareServiceListModulesAsOriginator, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -147,6 +143,14 @@ func (p *SoundTriggerMiddlewareServiceProxy) ListModulesAsMiddleman(
 	middlemanIdentity permission.Identity,
 	originatorIdentity permission.Identity,
 ) (_result []SoundTriggerModuleDescriptor, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISoundTriggerMiddlewareService, MethodISoundTriggerMiddlewareServiceListModulesAsMiddleman)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceListModulesAsMiddleman, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/permission/Identity;", "Landroid/media/permission/Identity;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceListModulesAsMiddleman, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -154,13 +158,7 @@ func (p *SoundTriggerMiddlewareServiceProxy) ListModulesAsMiddleman(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISoundTriggerMiddlewareService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerMiddlewareService, MethodISoundTriggerMiddlewareServiceListModulesAsMiddleman)
-	_compiledDescs := []string{
-		"Landroid/media/permission/Identity;",
-		"Landroid/media/permission/Identity;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := middlemanIdentity.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -170,11 +168,10 @@ func (p *SoundTriggerMiddlewareServiceProxy) ListModulesAsMiddleman(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceListModulesAsMiddleman, _di, _err)
 				}
 			case 0:
@@ -190,13 +187,7 @@ func (p *SoundTriggerMiddlewareServiceProxy) ListModulesAsMiddleman(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerMiddlewareService, MethodISoundTriggerMiddlewareServiceListModulesAsMiddleman)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerMiddlewareService, MethodISoundTriggerMiddlewareServiceListModulesAsMiddleman, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -248,26 +239,27 @@ func (p *SoundTriggerMiddlewareServiceProxy) AttachAsOriginator(
 	identity permission.Identity,
 	callback ISoundTriggerCallback,
 ) (_result ISoundTriggerModule, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISoundTriggerMiddlewareService, MethodISoundTriggerMiddlewareServiceAttachAsOriginator)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceAttachAsOriginator, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/media/permission/Identity;", "Landroid/media/soundtrigger_middleware/ISoundTriggerCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceAttachAsOriginator, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceAttachAsOriginator, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISoundTriggerMiddlewareService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerMiddlewareService, MethodISoundTriggerMiddlewareServiceAttachAsOriginator)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/media/permission/Identity;",
-		"Landroid/media/soundtrigger_middleware/ISoundTriggerCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(handle)
 		_data.WriteInt32(1)
 		if _err := identity.MarshalParcel(ctx, _data); _err != nil {
@@ -277,11 +269,10 @@ func (p *SoundTriggerMiddlewareServiceProxy) AttachAsOriginator(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceAttachAsOriginator, _di, _err)
 				}
 			case 0:
@@ -298,13 +289,7 @@ func (p *SoundTriggerMiddlewareServiceProxy) AttachAsOriginator(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerMiddlewareService, MethodISoundTriggerMiddlewareServiceAttachAsOriginator)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerMiddlewareService, MethodISoundTriggerMiddlewareServiceAttachAsOriginator, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -351,28 +336,27 @@ func (p *SoundTriggerMiddlewareServiceProxy) AttachAsMiddleman(
 	callback ISoundTriggerCallback,
 	isTrusted bool,
 ) (_result ISoundTriggerModule, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISoundTriggerMiddlewareService, MethodISoundTriggerMiddlewareServiceAttachAsMiddleman)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceAttachAsMiddleman, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/media/permission/Identity;", "Landroid/media/permission/Identity;", "Landroid/media/soundtrigger_middleware/ISoundTriggerCallback;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceAttachAsMiddleman, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceAttachAsMiddleman, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISoundTriggerMiddlewareService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerMiddlewareService, MethodISoundTriggerMiddlewareServiceAttachAsMiddleman)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/media/permission/Identity;",
-		"Landroid/media/permission/Identity;",
-		"Landroid/media/soundtrigger_middleware/ISoundTriggerCallback;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(handle)
 		_data.WriteInt32(1)
 		if _err := middlemanIdentity.MarshalParcel(ctx, _data); _err != nil {
@@ -387,11 +371,10 @@ func (p *SoundTriggerMiddlewareServiceProxy) AttachAsMiddleman(
 		}
 		_data.WriteBool(isTrusted)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceAttachAsMiddleman, _di, _err)
 				}
 			case 0:
@@ -415,13 +398,7 @@ func (p *SoundTriggerMiddlewareServiceProxy) AttachAsMiddleman(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerMiddlewareService, MethodISoundTriggerMiddlewareServiceAttachAsMiddleman)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerMiddlewareService, MethodISoundTriggerMiddlewareServiceAttachAsMiddleman, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -464,33 +441,35 @@ func (p *SoundTriggerMiddlewareServiceProxy) AttachFakeHalInjection(
 	ctx context.Context,
 	injection ISoundTriggerInjection,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISoundTriggerMiddlewareService, MethodISoundTriggerMiddlewareServiceAttachFakeHalInjection)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceAttachFakeHalInjection, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/soundtrigger_middleware/ISoundTriggerInjection;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceAttachFakeHalInjection, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceAttachFakeHalInjection, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISoundTriggerMiddlewareService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerMiddlewareService, MethodISoundTriggerMiddlewareServiceAttachFakeHalInjection)
-	_compiledDescs := []string{
-		"Landroid/media/soundtrigger_middleware/ISoundTriggerInjection;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(injection), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundTriggerMiddlewareService+"."+MethodISoundTriggerMiddlewareServiceAttachFakeHalInjection, _di, _err)
 				}
 			case 0:
@@ -500,13 +479,7 @@ func (p *SoundTriggerMiddlewareServiceProxy) AttachFakeHalInjection(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerMiddlewareService, MethodISoundTriggerMiddlewareServiceAttachFakeHalInjection)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerMiddlewareService, MethodISoundTriggerMiddlewareServiceAttachFakeHalInjection, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -545,9 +518,39 @@ type SoundTriggerMiddlewareServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SoundTriggerMiddlewareServiceStub)(nil)
+var _ binder.MethodResolver = (*SoundTriggerMiddlewareServiceStub)(nil)
 
 func (s *SoundTriggerMiddlewareServiceStub) Descriptor() string {
 	return DescriptorISoundTriggerMiddlewareService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SoundTriggerMiddlewareServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISoundTriggerMiddlewareService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISoundTriggerMiddlewareService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISoundTriggerMiddlewareServiceListModulesAsOriginator:
+		return binder.MethodMetadata{Code: TransactionISoundTriggerMiddlewareServiceListModulesAsOriginator, Signature: []string{"Landroid/media/permission/Identity;"}}, nil
+	case MethodISoundTriggerMiddlewareServiceListModulesAsMiddleman:
+		return binder.MethodMetadata{Code: TransactionISoundTriggerMiddlewareServiceListModulesAsMiddleman, Signature: []string{"Landroid/media/permission/Identity;", "Landroid/media/permission/Identity;"}}, nil
+	case MethodISoundTriggerMiddlewareServiceAttachAsOriginator:
+		return binder.MethodMetadata{Code: TransactionISoundTriggerMiddlewareServiceAttachAsOriginator, Signature: []string{"I", "Landroid/media/permission/Identity;", "Landroid/media/soundtrigger_middleware/ISoundTriggerCallback;"}}, nil
+	case MethodISoundTriggerMiddlewareServiceAttachAsMiddleman:
+		return binder.MethodMetadata{Code: TransactionISoundTriggerMiddlewareServiceAttachAsMiddleman, Signature: []string{"I", "Landroid/media/permission/Identity;", "Landroid/media/permission/Identity;", "Landroid/media/soundtrigger_middleware/ISoundTriggerCallback;", "Z"}}, nil
+	case MethodISoundTriggerMiddlewareServiceAttachFakeHalInjection:
+		return binder.MethodMetadata{Code: TransactionISoundTriggerMiddlewareServiceAttachFakeHalInjection, Signature: []string{"Landroid/media/soundtrigger_middleware/ISoundTriggerInjection;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SoundTriggerMiddlewareServiceStub) OnTransaction(

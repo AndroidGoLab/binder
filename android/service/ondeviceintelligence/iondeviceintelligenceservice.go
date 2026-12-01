@@ -68,34 +68,36 @@ func (p *OnDeviceIntelligenceServiceProxy) GetVersion(
 	ctx context.Context,
 	remoteCallback os.RemoteCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceGetVersion)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceGetVersion, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/RemoteCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceGetVersion, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceGetVersion, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIOnDeviceIntelligenceService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceGetVersion)
-	_compiledDescs := []string{
-		"Landroid/os/RemoteCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := remoteCallback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceGetVersion, _di, _err)
 				}
 			case 0:
@@ -106,13 +108,7 @@ func (p *OnDeviceIntelligenceServiceProxy) GetVersion(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceGetVersion)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceGetVersion, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -129,35 +125,36 @@ func (p *OnDeviceIntelligenceServiceProxy) GetFeature(
 	featureId int32,
 	featureCallback appOndeviceintelligence.IFeatureCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceGetFeature)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceGetFeature, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/app/ondeviceintelligence/IFeatureCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceGetFeature, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceGetFeature, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIOnDeviceIntelligenceService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceGetFeature)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/app/ondeviceintelligence/IFeatureCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(featureId)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(featureCallback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceGetFeature, _di, _err)
 				}
 			case 0:
@@ -169,13 +166,7 @@ func (p *OnDeviceIntelligenceServiceProxy) GetFeature(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceGetFeature)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceGetFeature, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -191,33 +182,35 @@ func (p *OnDeviceIntelligenceServiceProxy) ListFeatures(
 	ctx context.Context,
 	listFeaturesCallback appOndeviceintelligence.IListFeaturesCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceListFeatures)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceListFeatures, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/ondeviceintelligence/IListFeaturesCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceListFeatures, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceListFeatures, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIOnDeviceIntelligenceService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceListFeatures)
-	_compiledDescs := []string{
-		"Landroid/app/ondeviceintelligence/IListFeaturesCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listFeaturesCallback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceListFeatures, _di, _err)
 				}
 			case 0:
@@ -227,13 +220,7 @@ func (p *OnDeviceIntelligenceServiceProxy) ListFeatures(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceListFeatures)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceListFeatures, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -250,25 +237,27 @@ func (p *OnDeviceIntelligenceServiceProxy) GetFeatureDetails(
 	feature appOndeviceintelligence.Feature,
 	featureDetailsCallback appOndeviceintelligence.IFeatureDetailsCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceGetFeatureDetails)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceGetFeatureDetails, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/ondeviceintelligence/Feature;", "Landroid/app/ondeviceintelligence/IFeatureDetailsCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceGetFeatureDetails, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceGetFeatureDetails, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIOnDeviceIntelligenceService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceGetFeatureDetails)
-	_compiledDescs := []string{
-		"Landroid/app/ondeviceintelligence/Feature;",
-		"Landroid/app/ondeviceintelligence/IFeatureDetailsCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := feature.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -277,11 +266,10 @@ func (p *OnDeviceIntelligenceServiceProxy) GetFeatureDetails(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceGetFeatureDetails, _di, _err)
 				}
 			case 0:
@@ -296,13 +284,7 @@ func (p *OnDeviceIntelligenceServiceProxy) GetFeatureDetails(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceGetFeatureDetails)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceGetFeatureDetails, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -319,6 +301,14 @@ func (p *OnDeviceIntelligenceServiceProxy) GetReadOnlyFileDescriptor(
 	fileName string,
 	future infra.AndroidFuture,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceGetReadOnlyFileDescriptor)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceGetReadOnlyFileDescriptor, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Lcom/android/internal/infra/AndroidFuture;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceGetReadOnlyFileDescriptor, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -326,24 +316,17 @@ func (p *OnDeviceIntelligenceServiceProxy) GetReadOnlyFileDescriptor(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOnDeviceIntelligenceService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceGetReadOnlyFileDescriptor)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Lcom/android/internal/infra/AndroidFuture;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(fileName)
 		_data.WriteInt32(1)
 		if _err := future.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceGetReadOnlyFileDescriptor, _di, _err)
 				}
 			case 0:
@@ -356,13 +339,7 @@ func (p *OnDeviceIntelligenceServiceProxy) GetReadOnlyFileDescriptor(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceGetReadOnlyFileDescriptor)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceGetReadOnlyFileDescriptor, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -379,25 +356,27 @@ func (p *OnDeviceIntelligenceServiceProxy) GetReadOnlyFeatureFileDescriptorMap(
 	feature appOndeviceintelligence.Feature,
 	remoteCallback os.RemoteCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceGetReadOnlyFeatureFileDescriptorMap)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceGetReadOnlyFeatureFileDescriptorMap, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/ondeviceintelligence/Feature;", "Landroid/os/RemoteCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceGetReadOnlyFeatureFileDescriptorMap, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceGetReadOnlyFeatureFileDescriptorMap, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIOnDeviceIntelligenceService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceGetReadOnlyFeatureFileDescriptorMap)
-	_compiledDescs := []string{
-		"Landroid/app/ondeviceintelligence/Feature;",
-		"Landroid/os/RemoteCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := feature.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -407,11 +386,10 @@ func (p *OnDeviceIntelligenceServiceProxy) GetReadOnlyFeatureFileDescriptorMap(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceGetReadOnlyFeatureFileDescriptorMap, _di, _err)
 				}
 			case 0:
@@ -427,13 +405,7 @@ func (p *OnDeviceIntelligenceServiceProxy) GetReadOnlyFeatureFileDescriptorMap(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceGetReadOnlyFeatureFileDescriptorMap)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceGetReadOnlyFeatureFileDescriptorMap, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -451,26 +423,27 @@ func (p *OnDeviceIntelligenceServiceProxy) RequestFeatureDownload(
 	cancellationSignal os.ICancellationSignal,
 	downloadCallback appOndeviceintelligence.IDownloadCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceRequestFeatureDownload)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceRequestFeatureDownload, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/ondeviceintelligence/Feature;", "Landroid/os/ICancellationSignal;", "Landroid/app/ondeviceintelligence/IDownloadCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceRequestFeatureDownload, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceRequestFeatureDownload, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIOnDeviceIntelligenceService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceRequestFeatureDownload)
-	_compiledDescs := []string{
-		"Landroid/app/ondeviceintelligence/Feature;",
-		"Landroid/os/ICancellationSignal;",
-		"Landroid/app/ondeviceintelligence/IDownloadCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := feature.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -482,11 +455,10 @@ func (p *OnDeviceIntelligenceServiceProxy) RequestFeatureDownload(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceRequestFeatureDownload, _di, _err)
 				}
 			case 0:
@@ -505,13 +477,7 @@ func (p *OnDeviceIntelligenceServiceProxy) RequestFeatureDownload(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceRequestFeatureDownload)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceRequestFeatureDownload, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -527,33 +493,35 @@ func (p *OnDeviceIntelligenceServiceProxy) RegisterRemoteServices(
 	ctx context.Context,
 	remoteProcessingService IRemoteProcessingService,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceRegisterRemoteServices)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceRegisterRemoteServices, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/ondeviceintelligence/IRemoteProcessingService;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceRegisterRemoteServices, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceRegisterRemoteServices, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIOnDeviceIntelligenceService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceRegisterRemoteServices)
-	_compiledDescs := []string{
-		"Landroid/service/ondeviceintelligence/IRemoteProcessingService;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(remoteProcessingService), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOnDeviceIntelligenceService+"."+MethodIOnDeviceIntelligenceServiceRegisterRemoteServices, _di, _err)
 				}
 			case 0:
@@ -563,13 +531,7 @@ func (p *OnDeviceIntelligenceServiceProxy) RegisterRemoteServices(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceRegisterRemoteServices)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnDeviceIntelligenceService, MethodIOnDeviceIntelligenceServiceRegisterRemoteServices, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -589,9 +551,45 @@ type OnDeviceIntelligenceServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*OnDeviceIntelligenceServiceStub)(nil)
+var _ binder.MethodResolver = (*OnDeviceIntelligenceServiceStub)(nil)
 
 func (s *OnDeviceIntelligenceServiceStub) Descriptor() string {
 	return DescriptorIOnDeviceIntelligenceService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*OnDeviceIntelligenceServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIOnDeviceIntelligenceService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIOnDeviceIntelligenceService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIOnDeviceIntelligenceServiceGetVersion:
+		return binder.MethodMetadata{Code: TransactionIOnDeviceIntelligenceServiceGetVersion, Signature: []string{"Landroid/os/RemoteCallback;"}}, nil
+	case MethodIOnDeviceIntelligenceServiceGetFeature:
+		return binder.MethodMetadata{Code: TransactionIOnDeviceIntelligenceServiceGetFeature, Signature: []string{"I", "Landroid/app/ondeviceintelligence/IFeatureCallback;"}}, nil
+	case MethodIOnDeviceIntelligenceServiceListFeatures:
+		return binder.MethodMetadata{Code: TransactionIOnDeviceIntelligenceServiceListFeatures, Signature: []string{"Landroid/app/ondeviceintelligence/IListFeaturesCallback;"}}, nil
+	case MethodIOnDeviceIntelligenceServiceGetFeatureDetails:
+		return binder.MethodMetadata{Code: TransactionIOnDeviceIntelligenceServiceGetFeatureDetails, Signature: []string{"Landroid/app/ondeviceintelligence/Feature;", "Landroid/app/ondeviceintelligence/IFeatureDetailsCallback;"}}, nil
+	case MethodIOnDeviceIntelligenceServiceGetReadOnlyFileDescriptor:
+		return binder.MethodMetadata{Code: TransactionIOnDeviceIntelligenceServiceGetReadOnlyFileDescriptor, Signature: []string{"Ljava/lang/String;", "Lcom/android/internal/infra/AndroidFuture;"}}, nil
+	case MethodIOnDeviceIntelligenceServiceGetReadOnlyFeatureFileDescriptorMap:
+		return binder.MethodMetadata{Code: TransactionIOnDeviceIntelligenceServiceGetReadOnlyFeatureFileDescriptorMap, Signature: []string{"Landroid/app/ondeviceintelligence/Feature;", "Landroid/os/RemoteCallback;"}}, nil
+	case MethodIOnDeviceIntelligenceServiceRequestFeatureDownload:
+		return binder.MethodMetadata{Code: TransactionIOnDeviceIntelligenceServiceRequestFeatureDownload, Signature: []string{"Landroid/app/ondeviceintelligence/Feature;", "Landroid/os/ICancellationSignal;", "Landroid/app/ondeviceintelligence/IDownloadCallback;"}}, nil
+	case MethodIOnDeviceIntelligenceServiceRegisterRemoteServices:
+		return binder.MethodMetadata{Code: TransactionIOnDeviceIntelligenceServiceRegisterRemoteServices, Signature: []string{"Landroid/service/ondeviceintelligence/IRemoteProcessingService;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *OnDeviceIntelligenceServiceStub) OnTransaction(

@@ -66,6 +66,15 @@ func (p *UriGrantsManagerProxy) TakePersistableUriPermission(
 	modeFlags int32,
 	toPackage string,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUriGrantsManager, MethodIUriGrantsManagerTakePersistableUriPermission)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUriGrantsManager+"."+MethodIUriGrantsManagerTakePersistableUriPermission, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/Uri;", "I", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUriGrantsManager+"."+MethodIUriGrantsManagerTakePersistableUriPermission, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -73,21 +82,12 @@ func (p *UriGrantsManagerProxy) TakePersistableUriPermission(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUriGrantsManager+"."+MethodIUriGrantsManagerTakePersistableUriPermission, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUriGrantsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUriGrantsManager, MethodIUriGrantsManagerTakePersistableUriPermission)
-	_compiledDescs := []string{
-		"Landroid/net/Uri;",
-		"I",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -96,11 +96,10 @@ func (p *UriGrantsManagerProxy) TakePersistableUriPermission(
 		_data.WriteString16(toPackage)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUriGrantsManager+"."+MethodIUriGrantsManagerTakePersistableUriPermission, _di, _err)
 				}
 			case 0:
@@ -117,13 +116,7 @@ func (p *UriGrantsManagerProxy) TakePersistableUriPermission(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUriGrantsManager, MethodIUriGrantsManagerTakePersistableUriPermission)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUriGrantsManager, MethodIUriGrantsManagerTakePersistableUriPermission, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -160,6 +153,15 @@ func (p *UriGrantsManagerProxy) ReleasePersistableUriPermission(
 	modeFlags int32,
 	toPackage string,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUriGrantsManager, MethodIUriGrantsManagerReleasePersistableUriPermission)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUriGrantsManager+"."+MethodIUriGrantsManagerReleasePersistableUriPermission, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/Uri;", "I", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUriGrantsManager+"."+MethodIUriGrantsManagerReleasePersistableUriPermission, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -167,21 +169,12 @@ func (p *UriGrantsManagerProxy) ReleasePersistableUriPermission(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUriGrantsManager+"."+MethodIUriGrantsManagerReleasePersistableUriPermission, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUriGrantsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUriGrantsManager, MethodIUriGrantsManagerReleasePersistableUriPermission)
-	_compiledDescs := []string{
-		"Landroid/net/Uri;",
-		"I",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -190,11 +183,10 @@ func (p *UriGrantsManagerProxy) ReleasePersistableUriPermission(
 		_data.WriteString16(toPackage)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUriGrantsManager+"."+MethodIUriGrantsManagerReleasePersistableUriPermission, _di, _err)
 				}
 			case 0:
@@ -211,13 +203,7 @@ func (p *UriGrantsManagerProxy) ReleasePersistableUriPermission(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUriGrantsManager, MethodIUriGrantsManagerReleasePersistableUriPermission)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUriGrantsManager, MethodIUriGrantsManagerReleasePersistableUriPermission, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -258,30 +244,27 @@ func (p *UriGrantsManagerProxy) GrantUriPermissionFromOwner(
 	sourceUserId int32,
 	targetUserId int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUriGrantsManager, MethodIUriGrantsManagerGrantUriPermissionFromOwner)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUriGrantsManager+"."+MethodIUriGrantsManagerGrantUriPermissionFromOwner, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I", "Ljava/lang/String;", "Landroid/net/Uri;", "I", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUriGrantsManager+"."+MethodIUriGrantsManagerGrantUriPermissionFromOwner, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUriGrantsManager+"."+MethodIUriGrantsManagerGrantUriPermissionFromOwner, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUriGrantsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUriGrantsManager, MethodIUriGrantsManagerGrantUriPermissionFromOwner)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"I",
-		"Ljava/lang/String;",
-		"Landroid/net/Uri;",
-		"I",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, owner, p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -295,11 +278,10 @@ func (p *UriGrantsManagerProxy) GrantUriPermissionFromOwner(
 		_data.WriteInt32(sourceUserId)
 		_data.WriteInt32(targetUserId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUriGrantsManager+"."+MethodIUriGrantsManagerGrantUriPermissionFromOwner, _di, _err)
 				}
 			case 0:
@@ -324,13 +306,7 @@ func (p *UriGrantsManagerProxy) GrantUriPermissionFromOwner(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUriGrantsManager, MethodIUriGrantsManagerGrantUriPermissionFromOwner)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUriGrantsManager, MethodIUriGrantsManagerGrantUriPermissionFromOwner, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -365,6 +341,14 @@ func (p *UriGrantsManagerProxy) GetGrantedUriPermissions(
 	ctx context.Context,
 	packageName string,
 ) (_result types.ParceledListSlice, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUriGrantsManager, MethodIUriGrantsManagerGetGrantedUriPermissions)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUriGrantsManager+"."+MethodIUriGrantsManagerGetGrantedUriPermissions, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUriGrantsManager+"."+MethodIUriGrantsManagerGetGrantedUriPermissions, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -373,21 +357,14 @@ func (p *UriGrantsManagerProxy) GetGrantedUriPermissions(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUriGrantsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUriGrantsManager, MethodIUriGrantsManagerGetGrantedUriPermissions)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUriGrantsManager+"."+MethodIUriGrantsManagerGetGrantedUriPermissions, _di, _err)
 				}
 			case 0:
@@ -397,13 +374,7 @@ func (p *UriGrantsManagerProxy) GetGrantedUriPermissions(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUriGrantsManager, MethodIUriGrantsManagerGetGrantedUriPermissions)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUriGrantsManager, MethodIUriGrantsManagerGetGrantedUriPermissions, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -440,6 +411,14 @@ func (p *UriGrantsManagerProxy) ClearGrantedUriPermissions(
 	ctx context.Context,
 	packageName string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUriGrantsManager, MethodIUriGrantsManagerClearGrantedUriPermissions)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUriGrantsManager+"."+MethodIUriGrantsManagerClearGrantedUriPermissions, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUriGrantsManager+"."+MethodIUriGrantsManagerClearGrantedUriPermissions, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -448,21 +427,14 @@ func (p *UriGrantsManagerProxy) ClearGrantedUriPermissions(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUriGrantsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUriGrantsManager, MethodIUriGrantsManagerClearGrantedUriPermissions)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUriGrantsManager+"."+MethodIUriGrantsManagerClearGrantedUriPermissions, _di, _err)
 				}
 			case 0:
@@ -472,13 +444,7 @@ func (p *UriGrantsManagerProxy) ClearGrantedUriPermissions(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUriGrantsManager, MethodIUriGrantsManagerClearGrantedUriPermissions)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUriGrantsManager, MethodIUriGrantsManagerClearGrantedUriPermissions, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -507,6 +473,14 @@ func (p *UriGrantsManagerProxy) GetUriPermissions(
 	incoming bool,
 	persistedOnly bool,
 ) (_result types.ParceledListSlice, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUriGrantsManager, MethodIUriGrantsManagerGetUriPermissions)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUriGrantsManager+"."+MethodIUriGrantsManagerGetUriPermissions, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Z", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUriGrantsManager+"."+MethodIUriGrantsManagerGetUriPermissions, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -514,23 +488,15 @@ func (p *UriGrantsManagerProxy) GetUriPermissions(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUriGrantsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUriGrantsManager, MethodIUriGrantsManagerGetUriPermissions)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Z",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteBool(incoming)
 		_data.WriteBool(persistedOnly)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUriGrantsManager+"."+MethodIUriGrantsManagerGetUriPermissions, _di, _err)
 				}
 			case 0:
@@ -542,13 +508,7 @@ func (p *UriGrantsManagerProxy) GetUriPermissions(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUriGrantsManager, MethodIUriGrantsManagerGetUriPermissions)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUriGrantsManager, MethodIUriGrantsManagerGetUriPermissions, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -588,6 +548,15 @@ func (p *UriGrantsManagerProxy) CheckGrantUriPermission_ignoreNonSystem(
 	uri net.Uri,
 	modeFlags int32,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUriGrantsManager, MethodIUriGrantsManagerCheckGrantUriPermission_ignoreNonSystem)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUriGrantsManager+"."+MethodIUriGrantsManagerCheckGrantUriPermission_ignoreNonSystem, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Landroid/net/Uri;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUriGrantsManager+"."+MethodIUriGrantsManagerCheckGrantUriPermission_ignoreNonSystem, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -595,22 +564,12 @@ func (p *UriGrantsManagerProxy) CheckGrantUriPermission_ignoreNonSystem(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUriGrantsManager+"."+MethodIUriGrantsManagerCheckGrantUriPermission_ignoreNonSystem, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUriGrantsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUriGrantsManager, MethodIUriGrantsManagerCheckGrantUriPermission_ignoreNonSystem)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-		"Landroid/net/Uri;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(sourceUid)
 		_data.WriteString16(targetPkg)
 		_data.WriteInt32(1)
@@ -620,11 +579,10 @@ func (p *UriGrantsManagerProxy) CheckGrantUriPermission_ignoreNonSystem(
 		_data.WriteInt32(modeFlags)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUriGrantsManager+"."+MethodIUriGrantsManagerCheckGrantUriPermission_ignoreNonSystem, _di, _err)
 				}
 			case 0:
@@ -643,13 +601,7 @@ func (p *UriGrantsManagerProxy) CheckGrantUriPermission_ignoreNonSystem(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUriGrantsManager, MethodIUriGrantsManagerCheckGrantUriPermission_ignoreNonSystem)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUriGrantsManager, MethodIUriGrantsManagerCheckGrantUriPermission_ignoreNonSystem, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -693,9 +645,43 @@ type UriGrantsManagerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*UriGrantsManagerStub)(nil)
+var _ binder.MethodResolver = (*UriGrantsManagerStub)(nil)
 
 func (s *UriGrantsManagerStub) Descriptor() string {
 	return DescriptorIUriGrantsManager
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*UriGrantsManagerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIUriGrantsManager {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIUriGrantsManager, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIUriGrantsManagerTakePersistableUriPermission:
+		return binder.MethodMetadata{Code: TransactionIUriGrantsManagerTakePersistableUriPermission, Signature: []string{"Landroid/net/Uri;", "I", "Ljava/lang/String;", "I"}}, nil
+	case MethodIUriGrantsManagerReleasePersistableUriPermission:
+		return binder.MethodMetadata{Code: TransactionIUriGrantsManagerReleasePersistableUriPermission, Signature: []string{"Landroid/net/Uri;", "I", "Ljava/lang/String;", "I"}}, nil
+	case MethodIUriGrantsManagerGrantUriPermissionFromOwner:
+		return binder.MethodMetadata{Code: TransactionIUriGrantsManagerGrantUriPermissionFromOwner, Signature: []string{"Landroid/os/IBinder;", "I", "Ljava/lang/String;", "Landroid/net/Uri;", "I", "I", "I"}}, nil
+	case MethodIUriGrantsManagerGetGrantedUriPermissions:
+		return binder.MethodMetadata{Code: TransactionIUriGrantsManagerGetGrantedUriPermissions, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIUriGrantsManagerClearGrantedUriPermissions:
+		return binder.MethodMetadata{Code: TransactionIUriGrantsManagerClearGrantedUriPermissions, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIUriGrantsManagerGetUriPermissions:
+		return binder.MethodMetadata{Code: TransactionIUriGrantsManagerGetUriPermissions, Signature: []string{"Ljava/lang/String;", "Z", "Z"}}, nil
+	case MethodIUriGrantsManagerCheckGrantUriPermission_ignoreNonSystem:
+		return binder.MethodMetadata{Code: TransactionIUriGrantsManagerCheckGrantUriPermission_ignoreNonSystem, Signature: []string{"I", "Ljava/lang/String;", "Landroid/net/Uri;", "I", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *UriGrantsManagerStub) OnTransaction(

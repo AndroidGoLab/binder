@@ -50,6 +50,15 @@ func (p *CompanionDeviceDiscoveryServiceProxy) StartDiscovery(
 	applicationCallback IAssociationRequestCallback,
 	serviceCallback infra.AndroidFuture,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICompanionDeviceDiscoveryService, MethodICompanionDeviceDiscoveryServiceStartDiscovery)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICompanionDeviceDiscoveryService+"."+MethodICompanionDeviceDiscoveryServiceStartDiscovery, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/companion/AssociationRequest;", "Ljava/lang/String;", "Landroid/companion/IAssociationRequestCallback;", "Lcom/android/internal/infra/AndroidFuture;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICompanionDeviceDiscoveryService+"."+MethodICompanionDeviceDiscoveryServiceStartDiscovery, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -57,21 +66,12 @@ func (p *CompanionDeviceDiscoveryServiceProxy) StartDiscovery(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICompanionDeviceDiscoveryService+"."+MethodICompanionDeviceDiscoveryServiceStartDiscovery, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorICompanionDeviceDiscoveryService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICompanionDeviceDiscoveryService, MethodICompanionDeviceDiscoveryServiceStartDiscovery)
-	_compiledDescs := []string{
-		"Landroid/companion/AssociationRequest;",
-		"Ljava/lang/String;",
-		"Landroid/companion/IAssociationRequestCallback;",
-		"Lcom/android/internal/infra/AndroidFuture;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -85,11 +85,10 @@ func (p *CompanionDeviceDiscoveryServiceProxy) StartDiscovery(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICompanionDeviceDiscoveryService+"."+MethodICompanionDeviceDiscoveryServiceStartDiscovery, _di, _err)
 				}
 			case 0:
@@ -111,13 +110,7 @@ func (p *CompanionDeviceDiscoveryServiceProxy) StartDiscovery(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompanionDeviceDiscoveryService, MethodICompanionDeviceDiscoveryServiceStartDiscovery)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICompanionDeviceDiscoveryService, MethodICompanionDeviceDiscoveryServiceStartDiscovery, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -132,6 +125,14 @@ func (p *CompanionDeviceDiscoveryServiceProxy) StartDiscovery(
 func (p *CompanionDeviceDiscoveryServiceProxy) OnAssociationCreated(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICompanionDeviceDiscoveryService, MethodICompanionDeviceDiscoveryServiceOnAssociationCreated)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICompanionDeviceDiscoveryService+"."+MethodICompanionDeviceDiscoveryServiceOnAssociationCreated, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICompanionDeviceDiscoveryService+"."+MethodICompanionDeviceDiscoveryServiceOnAssociationCreated, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -139,13 +140,18 @@ func (p *CompanionDeviceDiscoveryServiceProxy) OnAssociationCreated(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICompanionDeviceDiscoveryService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICompanionDeviceDiscoveryService, MethodICompanionDeviceDiscoveryServiceOnAssociationCreated)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICompanionDeviceDiscoveryService, MethodICompanionDeviceDiscoveryServiceOnAssociationCreated, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICompanionDeviceDiscoveryService+"."+MethodICompanionDeviceDiscoveryServiceOnAssociationCreated, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -165,9 +171,33 @@ type CompanionDeviceDiscoveryServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*CompanionDeviceDiscoveryServiceStub)(nil)
+var _ binder.MethodResolver = (*CompanionDeviceDiscoveryServiceStub)(nil)
 
 func (s *CompanionDeviceDiscoveryServiceStub) Descriptor() string {
 	return DescriptorICompanionDeviceDiscoveryService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*CompanionDeviceDiscoveryServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorICompanionDeviceDiscoveryService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorICompanionDeviceDiscoveryService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodICompanionDeviceDiscoveryServiceStartDiscovery:
+		return binder.MethodMetadata{Code: TransactionICompanionDeviceDiscoveryServiceStartDiscovery, Signature: []string{"Landroid/companion/AssociationRequest;", "Ljava/lang/String;", "Landroid/companion/IAssociationRequestCallback;", "Lcom/android/internal/infra/AndroidFuture;"}}, nil
+	case MethodICompanionDeviceDiscoveryServiceOnAssociationCreated:
+		return binder.MethodMetadata{Code: TransactionICompanionDeviceDiscoveryServiceOnAssociationCreated, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *CompanionDeviceDiscoveryServiceStub) OnTransaction(

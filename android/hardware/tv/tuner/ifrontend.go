@@ -80,33 +80,35 @@ func (p *FrontendProxy) SetCallback(
 	ctx context.Context,
 	callback IFrontendCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIFrontend, MethodIFrontendSetCallback, binder.MethodMetadata{Code: TransactionIFrontendSetCallback, Signature: []string{"Landroid/hardware/tv/tuner/IFrontendCallback;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFrontend+"."+MethodIFrontendSetCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/tv/tuner/IFrontendCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFrontend+"."+MethodIFrontendSetCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFrontend+"."+MethodIFrontendSetCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFrontend)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFrontend, MethodIFrontendSetCallback)
-	_compiledDescs := []string{
-		"Landroid/hardware/tv/tuner/IFrontendCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFrontend+"."+MethodIFrontendSetCallback, _di, _err)
 				}
 			case 0:
@@ -116,13 +118,7 @@ func (p *FrontendProxy) SetCallback(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFrontend, MethodIFrontendSetCallback, TransactionIFrontendSetCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFrontend, MethodIFrontendSetCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -157,6 +153,14 @@ func (p *FrontendProxy) Tune(
 	ctx context.Context,
 	settings FrontendSettings,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIFrontend, MethodIFrontendTune, binder.MethodMetadata{Code: TransactionIFrontendTune, Signature: []string{"Landroid/hardware/tv/tuner/FrontendSettings;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFrontend+"."+MethodIFrontendTune, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/tv/tuner/FrontendSettings;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFrontend+"."+MethodIFrontendTune, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -164,22 +168,16 @@ func (p *FrontendProxy) Tune(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFrontend)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFrontend, MethodIFrontendTune)
-	_compiledDescs := []string{
-		"Landroid/hardware/tv/tuner/FrontendSettings;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := settings.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFrontend+"."+MethodIFrontendTune, _di, _err)
 				}
 			case 0:
@@ -190,13 +188,7 @@ func (p *FrontendProxy) Tune(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFrontend, MethodIFrontendTune, TransactionIFrontendTune)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFrontend, MethodIFrontendTune, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -222,6 +214,14 @@ func (p *FrontendProxy) Tune(
 func (p *FrontendProxy) StopTune(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIFrontend, MethodIFrontendStopTune, binder.MethodMetadata{Code: TransactionIFrontendStopTune, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFrontend+"."+MethodIFrontendStopTune, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFrontend+"."+MethodIFrontendStopTune, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -229,13 +229,18 @@ func (p *FrontendProxy) StopTune(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFrontend)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFrontend, MethodIFrontendStopTune, TransactionIFrontendStopTune)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFrontend, MethodIFrontendStopTune, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFrontend+"."+MethodIFrontendStopTune, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -261,6 +266,14 @@ func (p *FrontendProxy) StopTune(
 func (p *FrontendProxy) Close(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIFrontend, MethodIFrontendClose, binder.MethodMetadata{Code: TransactionIFrontendClose, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFrontend+"."+MethodIFrontendClose, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFrontend+"."+MethodIFrontendClose, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -268,13 +281,18 @@ func (p *FrontendProxy) Close(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFrontend)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFrontend, MethodIFrontendClose, TransactionIFrontendClose)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFrontend, MethodIFrontendClose, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFrontend+"."+MethodIFrontendClose, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -302,6 +320,14 @@ func (p *FrontendProxy) Scan(
 	settings FrontendSettings,
 	type_ FrontendScanType,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIFrontend, MethodIFrontendScan, binder.MethodMetadata{Code: TransactionIFrontendScan, Signature: []string{"Landroid/hardware/tv/tuner/FrontendSettings;", "I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFrontend+"."+MethodIFrontendScan, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/tv/tuner/FrontendSettings;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFrontend+"."+MethodIFrontendScan, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -309,24 +335,17 @@ func (p *FrontendProxy) Scan(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFrontend)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFrontend, MethodIFrontendScan)
-	_compiledDescs := []string{
-		"Landroid/hardware/tv/tuner/FrontendSettings;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := settings.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(int32(type_))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFrontend+"."+MethodIFrontendScan, _di, _err)
 				}
 			case 0:
@@ -339,13 +358,7 @@ func (p *FrontendProxy) Scan(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFrontend, MethodIFrontendScan, TransactionIFrontendScan)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFrontend, MethodIFrontendScan, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -371,6 +384,14 @@ func (p *FrontendProxy) Scan(
 func (p *FrontendProxy) StopScan(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIFrontend, MethodIFrontendStopScan, binder.MethodMetadata{Code: TransactionIFrontendStopScan, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFrontend+"."+MethodIFrontendStopScan, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFrontend+"."+MethodIFrontendStopScan, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -378,13 +399,18 @@ func (p *FrontendProxy) StopScan(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFrontend)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFrontend, MethodIFrontendStopScan, TransactionIFrontendStopScan)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFrontend, MethodIFrontendStopScan, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFrontend+"."+MethodIFrontendStopScan, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -411,6 +437,14 @@ func (p *FrontendProxy) GetStatus(
 	ctx context.Context,
 	statusTypes []FrontendStatusType,
 ) (_result []FrontendStatus, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIFrontend, MethodIFrontendGetStatus, binder.MethodMetadata{Code: TransactionIFrontendGetStatus, Signature: []string{"[I"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIFrontend+"."+MethodIFrontendGetStatus, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIFrontend+"."+MethodIFrontendGetStatus, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -418,12 +452,7 @@ func (p *FrontendProxy) GetStatus(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFrontend)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFrontend, MethodIFrontendGetStatus)
-	_compiledDescs := []string{
-		"[I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		{
 			_data.WriteInt32(int32(len(statusTypes)))
 			for _, _item := range statusTypes {
@@ -431,11 +460,10 @@ func (p *FrontendProxy) GetStatus(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFrontend+"."+MethodIFrontendGetStatus, _di, _err)
 				}
 			case 0:
@@ -448,13 +476,7 @@ func (p *FrontendProxy) GetStatus(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFrontend, MethodIFrontendGetStatus, TransactionIFrontendGetStatus)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFrontend, MethodIFrontendGetStatus, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -504,6 +526,14 @@ func (p *FrontendProxy) SetLnb(
 	ctx context.Context,
 	lnbId int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIFrontend, MethodIFrontendSetLnb, binder.MethodMetadata{Code: TransactionIFrontendSetLnb, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFrontend+"."+MethodIFrontendSetLnb, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFrontend+"."+MethodIFrontendSetLnb, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -511,19 +541,13 @@ func (p *FrontendProxy) SetLnb(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFrontend)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFrontend, MethodIFrontendSetLnb)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(lnbId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFrontend+"."+MethodIFrontendSetLnb, _di, _err)
 				}
 			case 0:
@@ -531,13 +555,7 @@ func (p *FrontendProxy) SetLnb(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFrontend, MethodIFrontendSetLnb, TransactionIFrontendSetLnb)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFrontend, MethodIFrontendSetLnb, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -564,6 +582,14 @@ func (p *FrontendProxy) LinkCiCam(
 	ctx context.Context,
 	ciCamId int32,
 ) (_result int32, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIFrontend, MethodIFrontendLinkCiCam, binder.MethodMetadata{Code: TransactionIFrontendLinkCiCam, Signature: []string{"I"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIFrontend+"."+MethodIFrontendLinkCiCam, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIFrontend+"."+MethodIFrontendLinkCiCam, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -571,19 +597,13 @@ func (p *FrontendProxy) LinkCiCam(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFrontend)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFrontend, MethodIFrontendLinkCiCam)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(ciCamId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFrontend+"."+MethodIFrontendLinkCiCam, _di, _err)
 				}
 			case 0:
@@ -591,13 +611,7 @@ func (p *FrontendProxy) LinkCiCam(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFrontend, MethodIFrontendLinkCiCam, TransactionIFrontendLinkCiCam)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFrontend, MethodIFrontendLinkCiCam, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -629,6 +643,14 @@ func (p *FrontendProxy) UnlinkCiCam(
 	ctx context.Context,
 	ciCamId int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIFrontend, MethodIFrontendUnlinkCiCam, binder.MethodMetadata{Code: TransactionIFrontendUnlinkCiCam, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFrontend+"."+MethodIFrontendUnlinkCiCam, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFrontend+"."+MethodIFrontendUnlinkCiCam, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -636,19 +658,13 @@ func (p *FrontendProxy) UnlinkCiCam(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFrontend)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFrontend, MethodIFrontendUnlinkCiCam)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(ciCamId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFrontend+"."+MethodIFrontendUnlinkCiCam, _di, _err)
 				}
 			case 0:
@@ -656,13 +672,7 @@ func (p *FrontendProxy) UnlinkCiCam(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFrontend, MethodIFrontendUnlinkCiCam, TransactionIFrontendUnlinkCiCam)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFrontend, MethodIFrontendUnlinkCiCam, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -688,6 +698,14 @@ func (p *FrontendProxy) UnlinkCiCam(
 func (p *FrontendProxy) GetHardwareInfo(
 	ctx context.Context,
 ) (_result string, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIFrontend, MethodIFrontendGetHardwareInfo, binder.MethodMetadata{Code: TransactionIFrontendGetHardwareInfo, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIFrontend+"."+MethodIFrontendGetHardwareInfo, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIFrontend+"."+MethodIFrontendGetHardwareInfo, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -695,13 +713,18 @@ func (p *FrontendProxy) GetHardwareInfo(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFrontend)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFrontend, MethodIFrontendGetHardwareInfo, TransactionIFrontendGetHardwareInfo)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFrontend, MethodIFrontendGetHardwareInfo, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFrontend+"."+MethodIFrontendGetHardwareInfo, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -733,6 +756,14 @@ func (p *FrontendProxy) RemoveOutputPid(
 	ctx context.Context,
 	pid int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIFrontend, MethodIFrontendRemoveOutputPid, binder.MethodMetadata{Code: TransactionIFrontendRemoveOutputPid, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFrontend+"."+MethodIFrontendRemoveOutputPid, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFrontend+"."+MethodIFrontendRemoveOutputPid, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -740,19 +771,13 @@ func (p *FrontendProxy) RemoveOutputPid(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFrontend)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFrontend, MethodIFrontendRemoveOutputPid)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(pid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFrontend+"."+MethodIFrontendRemoveOutputPid, _di, _err)
 				}
 			case 0:
@@ -760,13 +785,7 @@ func (p *FrontendProxy) RemoveOutputPid(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFrontend, MethodIFrontendRemoveOutputPid, TransactionIFrontendRemoveOutputPid)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFrontend, MethodIFrontendRemoveOutputPid, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -793,6 +812,14 @@ func (p *FrontendProxy) GetFrontendStatusReadiness(
 	ctx context.Context,
 	statusTypes []FrontendStatusType,
 ) (_result []FrontendStatusReadiness, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIFrontend, MethodIFrontendGetFrontendStatusReadiness, binder.MethodMetadata{Code: TransactionIFrontendGetFrontendStatusReadiness, Signature: []string{"[I"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIFrontend+"."+MethodIFrontendGetFrontendStatusReadiness, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIFrontend+"."+MethodIFrontendGetFrontendStatusReadiness, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -800,12 +827,7 @@ func (p *FrontendProxy) GetFrontendStatusReadiness(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFrontend)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFrontend, MethodIFrontendGetFrontendStatusReadiness)
-	_compiledDescs := []string{
-		"[I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		{
 			_data.WriteInt32(int32(len(statusTypes)))
 			for _, _item := range statusTypes {
@@ -813,11 +835,10 @@ func (p *FrontendProxy) GetFrontendStatusReadiness(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFrontend+"."+MethodIFrontendGetFrontendStatusReadiness, _di, _err)
 				}
 			case 0:
@@ -830,13 +851,7 @@ func (p *FrontendProxy) GetFrontendStatusReadiness(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFrontend, MethodIFrontendGetFrontendStatusReadiness, TransactionIFrontendGetFrontendStatusReadiness)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFrontend, MethodIFrontendGetFrontendStatusReadiness, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -886,9 +901,55 @@ type FrontendStub struct {
 }
 
 var _ binder.TransactionReceiver = (*FrontendStub)(nil)
+var _ binder.MethodResolver = (*FrontendStub)(nil)
 
 func (s *FrontendStub) Descriptor() string {
 	return DescriptorIFrontend
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*FrontendStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIFrontend {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIFrontend, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIFrontendSetCallback:
+		return binder.MethodMetadata{Code: TransactionIFrontendSetCallback, Signature: []string{"Landroid/hardware/tv/tuner/IFrontendCallback;"}}, nil
+	case MethodIFrontendTune:
+		return binder.MethodMetadata{Code: TransactionIFrontendTune, Signature: []string{"Landroid/hardware/tv/tuner/FrontendSettings;"}}, nil
+	case MethodIFrontendStopTune:
+		return binder.MethodMetadata{Code: TransactionIFrontendStopTune, Signature: []string{}}, nil
+	case MethodIFrontendClose:
+		return binder.MethodMetadata{Code: TransactionIFrontendClose, Signature: []string{}}, nil
+	case MethodIFrontendScan:
+		return binder.MethodMetadata{Code: TransactionIFrontendScan, Signature: []string{"Landroid/hardware/tv/tuner/FrontendSettings;", "I"}}, nil
+	case MethodIFrontendStopScan:
+		return binder.MethodMetadata{Code: TransactionIFrontendStopScan, Signature: []string{}}, nil
+	case MethodIFrontendGetStatus:
+		return binder.MethodMetadata{Code: TransactionIFrontendGetStatus, Signature: []string{"[I"}}, nil
+	case MethodIFrontendSetLnb:
+		return binder.MethodMetadata{Code: TransactionIFrontendSetLnb, Signature: []string{"I"}}, nil
+	case MethodIFrontendLinkCiCam:
+		return binder.MethodMetadata{Code: TransactionIFrontendLinkCiCam, Signature: []string{"I"}}, nil
+	case MethodIFrontendUnlinkCiCam:
+		return binder.MethodMetadata{Code: TransactionIFrontendUnlinkCiCam, Signature: []string{"I"}}, nil
+	case MethodIFrontendGetHardwareInfo:
+		return binder.MethodMetadata{Code: TransactionIFrontendGetHardwareInfo, Signature: []string{}}, nil
+	case MethodIFrontendRemoveOutputPid:
+		return binder.MethodMetadata{Code: TransactionIFrontendRemoveOutputPid, Signature: []string{"I"}}, nil
+	case MethodIFrontendGetFrontendStatusReadiness:
+		return binder.MethodMetadata{Code: TransactionIFrontendGetFrontendStatusReadiness, Signature: []string{"[I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *FrontendStub) OnTransaction(

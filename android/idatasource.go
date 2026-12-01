@@ -39,9 +39,27 @@ type DataSourceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*DataSourceStub)(nil)
+var _ binder.MethodResolver = (*DataSourceStub)(nil)
 
 func (s *DataSourceStub) Descriptor() string {
 	return DescriptorIDataSource
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*DataSourceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIDataSource {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIDataSource, descriptor, binder.ErrUnknownMethod)
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *DataSourceStub) OnTransaction(

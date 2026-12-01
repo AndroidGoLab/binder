@@ -62,6 +62,14 @@ func (p *WifiChipEventCallbackProxy) OnChipReconfigureFailure(
 	ctx context.Context,
 	status WifiStatusCode,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiChipEventCallback, MethodIWifiChipEventCallbackOnChipReconfigureFailure, binder.MethodMetadata{Code: TransactionIWifiChipEventCallbackOnChipReconfigureFailure, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnChipReconfigureFailure, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnChipReconfigureFailure, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -69,19 +77,13 @@ func (p *WifiChipEventCallbackProxy) OnChipReconfigureFailure(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiChipEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiChipEventCallback, MethodIWifiChipEventCallbackOnChipReconfigureFailure)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(status))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnChipReconfigureFailure, _di, _err)
 				}
 			case 0:
@@ -89,13 +91,7 @@ func (p *WifiChipEventCallbackProxy) OnChipReconfigureFailure(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiChipEventCallback, MethodIWifiChipEventCallbackOnChipReconfigureFailure, TransactionIWifiChipEventCallbackOnChipReconfigureFailure)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiChipEventCallback, MethodIWifiChipEventCallbackOnChipReconfigureFailure, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -111,6 +107,14 @@ func (p *WifiChipEventCallbackProxy) OnChipReconfigured(
 	ctx context.Context,
 	modeId int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiChipEventCallback, MethodIWifiChipEventCallbackOnChipReconfigured, binder.MethodMetadata{Code: TransactionIWifiChipEventCallbackOnChipReconfigured, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnChipReconfigured, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnChipReconfigured, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -118,19 +122,13 @@ func (p *WifiChipEventCallbackProxy) OnChipReconfigured(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiChipEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiChipEventCallback, MethodIWifiChipEventCallbackOnChipReconfigured)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(modeId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnChipReconfigured, _di, _err)
 				}
 			case 0:
@@ -138,13 +136,7 @@ func (p *WifiChipEventCallbackProxy) OnChipReconfigured(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiChipEventCallback, MethodIWifiChipEventCallbackOnChipReconfigured, TransactionIWifiChipEventCallbackOnChipReconfigured)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiChipEventCallback, MethodIWifiChipEventCallbackOnChipReconfigured, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -161,6 +153,14 @@ func (p *WifiChipEventCallbackProxy) OnDebugErrorAlert(
 	errorCode int32,
 	debugData []byte,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiChipEventCallback, MethodIWifiChipEventCallbackOnDebugErrorAlert, binder.MethodMetadata{Code: TransactionIWifiChipEventCallbackOnDebugErrorAlert, Signature: []string{"I", "[B"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnDebugErrorAlert, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnDebugErrorAlert, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -168,13 +168,7 @@ func (p *WifiChipEventCallbackProxy) OnDebugErrorAlert(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiChipEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiChipEventCallback, MethodIWifiChipEventCallbackOnDebugErrorAlert)
-	_compiledDescs := []string{
-		"I",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(errorCode)
 		if debugData == nil {
 			_data.WriteInt32(0)
@@ -182,11 +176,10 @@ func (p *WifiChipEventCallbackProxy) OnDebugErrorAlert(
 			_data.WriteByteArray(debugData)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnDebugErrorAlert, _di, _err)
 				}
 			case 0:
@@ -200,13 +193,7 @@ func (p *WifiChipEventCallbackProxy) OnDebugErrorAlert(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiChipEventCallback, MethodIWifiChipEventCallbackOnDebugErrorAlert, TransactionIWifiChipEventCallbackOnDebugErrorAlert)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiChipEventCallback, MethodIWifiChipEventCallbackOnDebugErrorAlert, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -223,6 +210,14 @@ func (p *WifiChipEventCallbackProxy) OnDebugRingBufferDataAvailable(
 	status WifiDebugRingBufferStatus,
 	data []byte,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiChipEventCallback, MethodIWifiChipEventCallbackOnDebugRingBufferDataAvailable, binder.MethodMetadata{Code: TransactionIWifiChipEventCallbackOnDebugRingBufferDataAvailable, Signature: []string{"Landroid/hardware/wifi/WifiDebugRingBufferStatus;", "[B"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnDebugRingBufferDataAvailable, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/wifi/WifiDebugRingBufferStatus;", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnDebugRingBufferDataAvailable, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -230,13 +225,7 @@ func (p *WifiChipEventCallbackProxy) OnDebugRingBufferDataAvailable(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiChipEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiChipEventCallback, MethodIWifiChipEventCallbackOnDebugRingBufferDataAvailable)
-	_compiledDescs := []string{
-		"Landroid/hardware/wifi/WifiDebugRingBufferStatus;",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := status.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -247,11 +236,10 @@ func (p *WifiChipEventCallbackProxy) OnDebugRingBufferDataAvailable(
 			_data.WriteByteArray(data)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnDebugRingBufferDataAvailable, _di, _err)
 				}
 			case 0:
@@ -268,13 +256,7 @@ func (p *WifiChipEventCallbackProxy) OnDebugRingBufferDataAvailable(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiChipEventCallback, MethodIWifiChipEventCallbackOnDebugRingBufferDataAvailable, TransactionIWifiChipEventCallbackOnDebugRingBufferDataAvailable)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiChipEventCallback, MethodIWifiChipEventCallbackOnDebugRingBufferDataAvailable, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -291,6 +273,14 @@ func (p *WifiChipEventCallbackProxy) OnIfaceAdded(
 	type_ IfaceType,
 	name string,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiChipEventCallback, MethodIWifiChipEventCallbackOnIfaceAdded, binder.MethodMetadata{Code: TransactionIWifiChipEventCallbackOnIfaceAdded, Signature: []string{"I", "Ljava/lang/String;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnIfaceAdded, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnIfaceAdded, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -298,21 +288,14 @@ func (p *WifiChipEventCallbackProxy) OnIfaceAdded(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiChipEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiChipEventCallback, MethodIWifiChipEventCallbackOnIfaceAdded)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(type_))
 		_data.WriteString16(name)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnIfaceAdded, _di, _err)
 				}
 			case 0:
@@ -322,13 +305,7 @@ func (p *WifiChipEventCallbackProxy) OnIfaceAdded(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiChipEventCallback, MethodIWifiChipEventCallbackOnIfaceAdded, TransactionIWifiChipEventCallbackOnIfaceAdded)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiChipEventCallback, MethodIWifiChipEventCallbackOnIfaceAdded, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -345,6 +322,14 @@ func (p *WifiChipEventCallbackProxy) OnIfaceRemoved(
 	type_ IfaceType,
 	name string,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiChipEventCallback, MethodIWifiChipEventCallbackOnIfaceRemoved, binder.MethodMetadata{Code: TransactionIWifiChipEventCallbackOnIfaceRemoved, Signature: []string{"I", "Ljava/lang/String;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnIfaceRemoved, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnIfaceRemoved, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -352,21 +337,14 @@ func (p *WifiChipEventCallbackProxy) OnIfaceRemoved(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiChipEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiChipEventCallback, MethodIWifiChipEventCallbackOnIfaceRemoved)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(type_))
 		_data.WriteString16(name)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnIfaceRemoved, _di, _err)
 				}
 			case 0:
@@ -376,13 +354,7 @@ func (p *WifiChipEventCallbackProxy) OnIfaceRemoved(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiChipEventCallback, MethodIWifiChipEventCallbackOnIfaceRemoved, TransactionIWifiChipEventCallbackOnIfaceRemoved)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiChipEventCallback, MethodIWifiChipEventCallbackOnIfaceRemoved, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -398,6 +370,14 @@ func (p *WifiChipEventCallbackProxy) OnRadioModeChange(
 	ctx context.Context,
 	radioModeInfos []IWifiChipEventCallbackRadioModeInfo,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiChipEventCallback, MethodIWifiChipEventCallbackOnRadioModeChange, binder.MethodMetadata{Code: TransactionIWifiChipEventCallbackOnRadioModeChange, Signature: []string{"[Landroid/hardware/wifi/IWifiChipEventCallback$RadioModeInfo;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnRadioModeChange, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[Landroid/hardware/wifi/IWifiChipEventCallback$RadioModeInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnRadioModeChange, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -405,12 +385,7 @@ func (p *WifiChipEventCallbackProxy) OnRadioModeChange(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiChipEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiChipEventCallback, MethodIWifiChipEventCallbackOnRadioModeChange)
-	_compiledDescs := []string{
-		"[Landroid/hardware/wifi/IWifiChipEventCallback$RadioModeInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		{
 			_data.WriteInt32(int32(len(radioModeInfos)))
 			for _, _item := range radioModeInfos {
@@ -421,11 +396,10 @@ func (p *WifiChipEventCallbackProxy) OnRadioModeChange(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiChipEventCallback+"."+MethodIWifiChipEventCallbackOnRadioModeChange, _di, _err)
 				}
 			case 0:
@@ -441,13 +415,7 @@ func (p *WifiChipEventCallbackProxy) OnRadioModeChange(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiChipEventCallback, MethodIWifiChipEventCallbackOnRadioModeChange, TransactionIWifiChipEventCallbackOnRadioModeChange)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiChipEventCallback, MethodIWifiChipEventCallbackOnRadioModeChange, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -467,9 +435,43 @@ type WifiChipEventCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*WifiChipEventCallbackStub)(nil)
+var _ binder.MethodResolver = (*WifiChipEventCallbackStub)(nil)
 
 func (s *WifiChipEventCallbackStub) Descriptor() string {
 	return DescriptorIWifiChipEventCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*WifiChipEventCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIWifiChipEventCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIWifiChipEventCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIWifiChipEventCallbackOnChipReconfigureFailure:
+		return binder.MethodMetadata{Code: TransactionIWifiChipEventCallbackOnChipReconfigureFailure, Signature: []string{"I"}}, nil
+	case MethodIWifiChipEventCallbackOnChipReconfigured:
+		return binder.MethodMetadata{Code: TransactionIWifiChipEventCallbackOnChipReconfigured, Signature: []string{"I"}}, nil
+	case MethodIWifiChipEventCallbackOnDebugErrorAlert:
+		return binder.MethodMetadata{Code: TransactionIWifiChipEventCallbackOnDebugErrorAlert, Signature: []string{"I", "[B"}}, nil
+	case MethodIWifiChipEventCallbackOnDebugRingBufferDataAvailable:
+		return binder.MethodMetadata{Code: TransactionIWifiChipEventCallbackOnDebugRingBufferDataAvailable, Signature: []string{"Landroid/hardware/wifi/WifiDebugRingBufferStatus;", "[B"}}, nil
+	case MethodIWifiChipEventCallbackOnIfaceAdded:
+		return binder.MethodMetadata{Code: TransactionIWifiChipEventCallbackOnIfaceAdded, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodIWifiChipEventCallbackOnIfaceRemoved:
+		return binder.MethodMetadata{Code: TransactionIWifiChipEventCallbackOnIfaceRemoved, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodIWifiChipEventCallbackOnRadioModeChange:
+		return binder.MethodMetadata{Code: TransactionIWifiChipEventCallbackOnRadioModeChange, Signature: []string{"[Landroid/hardware/wifi/IWifiChipEventCallback$RadioModeInfo;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *WifiChipEventCallbackStub) OnTransaction(

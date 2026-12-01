@@ -54,33 +54,35 @@ func (p *CallStreamingServiceProxy) SetStreamingCallAdapter(
 	ctx context.Context,
 	streamingCallAdapter IStreamingCallAdapter,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICallStreamingService, MethodICallStreamingServiceSetStreamingCallAdapter)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICallStreamingService+"."+MethodICallStreamingServiceSetStreamingCallAdapter, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/telecom/IStreamingCallAdapter;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICallStreamingService+"."+MethodICallStreamingServiceSetStreamingCallAdapter, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallStreamingService+"."+MethodICallStreamingServiceSetStreamingCallAdapter, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorICallStreamingService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICallStreamingService, MethodICallStreamingServiceSetStreamingCallAdapter)
-	_compiledDescs := []string{
-		"Lcom/android/internal/telecom/IStreamingCallAdapter;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(streamingCallAdapter), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICallStreamingService+"."+MethodICallStreamingServiceSetStreamingCallAdapter, _di, _err)
 				}
 			case 0:
@@ -90,13 +92,7 @@ func (p *CallStreamingServiceProxy) SetStreamingCallAdapter(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallStreamingService, MethodICallStreamingServiceSetStreamingCallAdapter)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallStreamingService, MethodICallStreamingServiceSetStreamingCallAdapter, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -112,6 +108,14 @@ func (p *CallStreamingServiceProxy) OnCallStreamingStarted(
 	ctx context.Context,
 	call androidTelecom.StreamingCall,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICallStreamingService, MethodICallStreamingServiceOnCallStreamingStarted)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICallStreamingService+"."+MethodICallStreamingServiceOnCallStreamingStarted, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telecom/StreamingCall;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICallStreamingService+"."+MethodICallStreamingServiceOnCallStreamingStarted, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -119,22 +123,16 @@ func (p *CallStreamingServiceProxy) OnCallStreamingStarted(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICallStreamingService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICallStreamingService, MethodICallStreamingServiceOnCallStreamingStarted)
-	_compiledDescs := []string{
-		"Landroid/telecom/StreamingCall;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := call.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICallStreamingService+"."+MethodICallStreamingServiceOnCallStreamingStarted, _di, _err)
 				}
 			case 0:
@@ -145,13 +143,7 @@ func (p *CallStreamingServiceProxy) OnCallStreamingStarted(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallStreamingService, MethodICallStreamingServiceOnCallStreamingStarted)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallStreamingService, MethodICallStreamingServiceOnCallStreamingStarted, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -166,6 +158,14 @@ func (p *CallStreamingServiceProxy) OnCallStreamingStarted(
 func (p *CallStreamingServiceProxy) OnCallStreamingStopped(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICallStreamingService, MethodICallStreamingServiceOnCallStreamingStopped)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICallStreamingService+"."+MethodICallStreamingServiceOnCallStreamingStopped, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICallStreamingService+"."+MethodICallStreamingServiceOnCallStreamingStopped, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -173,13 +173,18 @@ func (p *CallStreamingServiceProxy) OnCallStreamingStopped(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICallStreamingService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallStreamingService, MethodICallStreamingServiceOnCallStreamingStopped)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallStreamingService, MethodICallStreamingServiceOnCallStreamingStopped, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICallStreamingService+"."+MethodICallStreamingServiceOnCallStreamingStopped, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -195,6 +200,14 @@ func (p *CallStreamingServiceProxy) OnCallStreamingStateChanged(
 	ctx context.Context,
 	state int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICallStreamingService, MethodICallStreamingServiceOnCallStreamingStateChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICallStreamingService+"."+MethodICallStreamingServiceOnCallStreamingStateChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICallStreamingService+"."+MethodICallStreamingServiceOnCallStreamingStateChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -202,19 +215,13 @@ func (p *CallStreamingServiceProxy) OnCallStreamingStateChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICallStreamingService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICallStreamingService, MethodICallStreamingServiceOnCallStreamingStateChanged)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(state)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICallStreamingService+"."+MethodICallStreamingServiceOnCallStreamingStateChanged, _di, _err)
 				}
 			case 0:
@@ -222,13 +229,7 @@ func (p *CallStreamingServiceProxy) OnCallStreamingStateChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallStreamingService, MethodICallStreamingServiceOnCallStreamingStateChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallStreamingService, MethodICallStreamingServiceOnCallStreamingStateChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -248,9 +249,37 @@ type CallStreamingServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*CallStreamingServiceStub)(nil)
+var _ binder.MethodResolver = (*CallStreamingServiceStub)(nil)
 
 func (s *CallStreamingServiceStub) Descriptor() string {
 	return DescriptorICallStreamingService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*CallStreamingServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorICallStreamingService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorICallStreamingService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodICallStreamingServiceSetStreamingCallAdapter:
+		return binder.MethodMetadata{Code: TransactionICallStreamingServiceSetStreamingCallAdapter, Signature: []string{"Lcom/android/internal/telecom/IStreamingCallAdapter;"}}, nil
+	case MethodICallStreamingServiceOnCallStreamingStarted:
+		return binder.MethodMetadata{Code: TransactionICallStreamingServiceOnCallStreamingStarted, Signature: []string{"Landroid/telecom/StreamingCall;"}}, nil
+	case MethodICallStreamingServiceOnCallStreamingStopped:
+		return binder.MethodMetadata{Code: TransactionICallStreamingServiceOnCallStreamingStopped, Signature: []string{}}, nil
+	case MethodICallStreamingServiceOnCallStreamingStateChanged:
+		return binder.MethodMetadata{Code: TransactionICallStreamingServiceOnCallStreamingStateChanged, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *CallStreamingServiceStub) OnTransaction(

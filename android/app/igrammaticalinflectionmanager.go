@@ -52,6 +52,14 @@ func (p *GrammaticalInflectionManagerProxy) SetRequestedApplicationGrammaticalGe
 	appPackageName string,
 	gender int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGrammaticalInflectionManager, MethodIGrammaticalInflectionManagerSetRequestedApplicationGrammaticalGender)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGrammaticalInflectionManager+"."+MethodIGrammaticalInflectionManagerSetRequestedApplicationGrammaticalGender, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGrammaticalInflectionManager+"."+MethodIGrammaticalInflectionManagerSetRequestedApplicationGrammaticalGender, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -60,23 +68,15 @@ func (p *GrammaticalInflectionManagerProxy) SetRequestedApplicationGrammaticalGe
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGrammaticalInflectionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGrammaticalInflectionManager, MethodIGrammaticalInflectionManagerSetRequestedApplicationGrammaticalGender)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(appPackageName)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(gender)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGrammaticalInflectionManager+"."+MethodIGrammaticalInflectionManagerSetRequestedApplicationGrammaticalGender, _di, _err)
 				}
 			case 0:
@@ -88,13 +88,7 @@ func (p *GrammaticalInflectionManagerProxy) SetRequestedApplicationGrammaticalGe
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGrammaticalInflectionManager, MethodIGrammaticalInflectionManagerSetRequestedApplicationGrammaticalGender)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGrammaticalInflectionManager, MethodIGrammaticalInflectionManagerSetRequestedApplicationGrammaticalGender, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -121,6 +115,14 @@ func (p *GrammaticalInflectionManagerProxy) SetSystemWideGrammaticalGender(
 	ctx context.Context,
 	gender int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGrammaticalInflectionManager, MethodIGrammaticalInflectionManagerSetSystemWideGrammaticalGender)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGrammaticalInflectionManager+"."+MethodIGrammaticalInflectionManagerSetSystemWideGrammaticalGender, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGrammaticalInflectionManager+"."+MethodIGrammaticalInflectionManagerSetSystemWideGrammaticalGender, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -129,21 +131,14 @@ func (p *GrammaticalInflectionManagerProxy) SetSystemWideGrammaticalGender(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGrammaticalInflectionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGrammaticalInflectionManager, MethodIGrammaticalInflectionManagerSetSystemWideGrammaticalGender)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(gender)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGrammaticalInflectionManager+"."+MethodIGrammaticalInflectionManagerSetSystemWideGrammaticalGender, _di, _err)
 				}
 			case 0:
@@ -153,13 +148,7 @@ func (p *GrammaticalInflectionManagerProxy) SetSystemWideGrammaticalGender(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGrammaticalInflectionManager, MethodIGrammaticalInflectionManagerSetSystemWideGrammaticalGender)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGrammaticalInflectionManager, MethodIGrammaticalInflectionManagerSetSystemWideGrammaticalGender, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -186,6 +175,15 @@ func (p *GrammaticalInflectionManagerProxy) GetSystemGrammaticalGender(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGrammaticalInflectionManager, MethodIGrammaticalInflectionManagerGetSystemGrammaticalGender)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGrammaticalInflectionManager+"."+MethodIGrammaticalInflectionManagerGetSystemGrammaticalGender, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/AttributionSource;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIGrammaticalInflectionManager+"."+MethodIGrammaticalInflectionManagerGetSystemGrammaticalGender, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -193,30 +191,22 @@ func (p *GrammaticalInflectionManagerProxy) GetSystemGrammaticalGender(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGrammaticalInflectionManager+"."+MethodIGrammaticalInflectionManagerGetSystemGrammaticalGender, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIGrammaticalInflectionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGrammaticalInflectionManager, MethodIGrammaticalInflectionManagerGetSystemGrammaticalGender)
-	_compiledDescs := []string{
-		"Landroid/content/AttributionSource;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGrammaticalInflectionManager+"."+MethodIGrammaticalInflectionManagerGetSystemGrammaticalGender, _di, _err)
 				}
 			case 0:
@@ -229,13 +219,7 @@ func (p *GrammaticalInflectionManagerProxy) GetSystemGrammaticalGender(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGrammaticalInflectionManager, MethodIGrammaticalInflectionManagerGetSystemGrammaticalGender)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGrammaticalInflectionManager, MethodIGrammaticalInflectionManagerGetSystemGrammaticalGender, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -279,9 +263,35 @@ type GrammaticalInflectionManagerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*GrammaticalInflectionManagerStub)(nil)
+var _ binder.MethodResolver = (*GrammaticalInflectionManagerStub)(nil)
 
 func (s *GrammaticalInflectionManagerStub) Descriptor() string {
 	return DescriptorIGrammaticalInflectionManager
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*GrammaticalInflectionManagerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIGrammaticalInflectionManager {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIGrammaticalInflectionManager, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIGrammaticalInflectionManagerSetRequestedApplicationGrammaticalGender:
+		return binder.MethodMetadata{Code: TransactionIGrammaticalInflectionManagerSetRequestedApplicationGrammaticalGender, Signature: []string{"Ljava/lang/String;", "I", "I"}}, nil
+	case MethodIGrammaticalInflectionManagerSetSystemWideGrammaticalGender:
+		return binder.MethodMetadata{Code: TransactionIGrammaticalInflectionManagerSetSystemWideGrammaticalGender, Signature: []string{"I", "I"}}, nil
+	case MethodIGrammaticalInflectionManagerGetSystemGrammaticalGender:
+		return binder.MethodMetadata{Code: TransactionIGrammaticalInflectionManagerGetSystemGrammaticalGender, Signature: []string{"Landroid/content/AttributionSource;", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *GrammaticalInflectionManagerStub) OnTransaction(

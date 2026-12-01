@@ -47,6 +47,14 @@ func (p *GnssVisibilityControlCallbackProxy) NfwNotifyCb(
 	ctx context.Context,
 	notification IGnssVisibilityControlCallbackNfwNotification,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIGnssVisibilityControlCallback, MethodIGnssVisibilityControlCallbackNfwNotifyCb, binder.MethodMetadata{Code: TransactionIGnssVisibilityControlCallbackNfwNotifyCb, Signature: []string{"Landroid/hardware/gnss/visibility_control/IGnssVisibilityControlCallback$NfwNotification;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGnssVisibilityControlCallback+"."+MethodIGnssVisibilityControlCallbackNfwNotifyCb, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/gnss/visibility_control/IGnssVisibilityControlCallback$NfwNotification;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGnssVisibilityControlCallback+"."+MethodIGnssVisibilityControlCallbackNfwNotifyCb, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -54,22 +62,16 @@ func (p *GnssVisibilityControlCallbackProxy) NfwNotifyCb(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGnssVisibilityControlCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssVisibilityControlCallback, MethodIGnssVisibilityControlCallbackNfwNotifyCb)
-	_compiledDescs := []string{
-		"Landroid/hardware/gnss/visibility_control/IGnssVisibilityControlCallback$NfwNotification;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := notification.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnssVisibilityControlCallback+"."+MethodIGnssVisibilityControlCallbackNfwNotifyCb, _di, _err)
 				}
 			case 0:
@@ -80,13 +82,7 @@ func (p *GnssVisibilityControlCallbackProxy) NfwNotifyCb(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssVisibilityControlCallback, MethodIGnssVisibilityControlCallbackNfwNotifyCb, TransactionIGnssVisibilityControlCallbackNfwNotifyCb)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssVisibilityControlCallback, MethodIGnssVisibilityControlCallbackNfwNotifyCb, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -112,6 +108,14 @@ func (p *GnssVisibilityControlCallbackProxy) NfwNotifyCb(
 func (p *GnssVisibilityControlCallbackProxy) IsInEmergencySession(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIGnssVisibilityControlCallback, MethodIGnssVisibilityControlCallbackIsInEmergencySession, binder.MethodMetadata{Code: TransactionIGnssVisibilityControlCallbackIsInEmergencySession, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGnssVisibilityControlCallback+"."+MethodIGnssVisibilityControlCallbackIsInEmergencySession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIGnssVisibilityControlCallback+"."+MethodIGnssVisibilityControlCallbackIsInEmergencySession, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -119,13 +123,18 @@ func (p *GnssVisibilityControlCallbackProxy) IsInEmergencySession(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGnssVisibilityControlCallback)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssVisibilityControlCallback, MethodIGnssVisibilityControlCallbackIsInEmergencySession, TransactionIGnssVisibilityControlCallbackIsInEmergencySession)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssVisibilityControlCallback, MethodIGnssVisibilityControlCallbackIsInEmergencySession, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnssVisibilityControlCallback+"."+MethodIGnssVisibilityControlCallbackIsInEmergencySession, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -161,9 +170,33 @@ type GnssVisibilityControlCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*GnssVisibilityControlCallbackStub)(nil)
+var _ binder.MethodResolver = (*GnssVisibilityControlCallbackStub)(nil)
 
 func (s *GnssVisibilityControlCallbackStub) Descriptor() string {
 	return DescriptorIGnssVisibilityControlCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*GnssVisibilityControlCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIGnssVisibilityControlCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIGnssVisibilityControlCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIGnssVisibilityControlCallbackNfwNotifyCb:
+		return binder.MethodMetadata{Code: TransactionIGnssVisibilityControlCallbackNfwNotifyCb, Signature: []string{"Landroid/hardware/gnss/visibility_control/IGnssVisibilityControlCallback$NfwNotification;"}}, nil
+	case MethodIGnssVisibilityControlCallbackIsInEmergencySession:
+		return binder.MethodMetadata{Code: TransactionIGnssVisibilityControlCallbackIsInEmergencySession, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *GnssVisibilityControlCallbackStub) OnTransaction(

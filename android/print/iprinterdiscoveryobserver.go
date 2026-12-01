@@ -48,6 +48,14 @@ func (p *PrinterDiscoveryObserverProxy) OnPrintersAdded(
 	ctx context.Context,
 	printers pm.ParceledListSlice,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPrinterDiscoveryObserver, MethodIPrinterDiscoveryObserverOnPrintersAdded)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPrinterDiscoveryObserver+"."+MethodIPrinterDiscoveryObserverOnPrintersAdded, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/pm/ParceledListSlice;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPrinterDiscoveryObserver+"."+MethodIPrinterDiscoveryObserverOnPrintersAdded, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -55,22 +63,16 @@ func (p *PrinterDiscoveryObserverProxy) OnPrintersAdded(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPrinterDiscoveryObserver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrinterDiscoveryObserver, MethodIPrinterDiscoveryObserverOnPrintersAdded)
-	_compiledDescs := []string{
-		"Landroid/content/pm/ParceledListSlice;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := printers.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrinterDiscoveryObserver+"."+MethodIPrinterDiscoveryObserverOnPrintersAdded, _di, _err)
 				}
 			case 0:
@@ -81,13 +83,7 @@ func (p *PrinterDiscoveryObserverProxy) OnPrintersAdded(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrinterDiscoveryObserver, MethodIPrinterDiscoveryObserverOnPrintersAdded)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrinterDiscoveryObserver, MethodIPrinterDiscoveryObserverOnPrintersAdded, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -103,6 +99,14 @@ func (p *PrinterDiscoveryObserverProxy) OnPrintersRemoved(
 	ctx context.Context,
 	printerIds pm.ParceledListSlice,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPrinterDiscoveryObserver, MethodIPrinterDiscoveryObserverOnPrintersRemoved)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPrinterDiscoveryObserver+"."+MethodIPrinterDiscoveryObserverOnPrintersRemoved, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/pm/ParceledListSlice;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPrinterDiscoveryObserver+"."+MethodIPrinterDiscoveryObserverOnPrintersRemoved, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -110,22 +114,16 @@ func (p *PrinterDiscoveryObserverProxy) OnPrintersRemoved(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPrinterDiscoveryObserver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrinterDiscoveryObserver, MethodIPrinterDiscoveryObserverOnPrintersRemoved)
-	_compiledDescs := []string{
-		"Landroid/content/pm/ParceledListSlice;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := printerIds.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrinterDiscoveryObserver+"."+MethodIPrinterDiscoveryObserverOnPrintersRemoved, _di, _err)
 				}
 			case 0:
@@ -136,13 +134,7 @@ func (p *PrinterDiscoveryObserverProxy) OnPrintersRemoved(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrinterDiscoveryObserver, MethodIPrinterDiscoveryObserverOnPrintersRemoved)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrinterDiscoveryObserver, MethodIPrinterDiscoveryObserverOnPrintersRemoved, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -162,9 +154,33 @@ type PrinterDiscoveryObserverStub struct {
 }
 
 var _ binder.TransactionReceiver = (*PrinterDiscoveryObserverStub)(nil)
+var _ binder.MethodResolver = (*PrinterDiscoveryObserverStub)(nil)
 
 func (s *PrinterDiscoveryObserverStub) Descriptor() string {
 	return DescriptorIPrinterDiscoveryObserver
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*PrinterDiscoveryObserverStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIPrinterDiscoveryObserver {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIPrinterDiscoveryObserver, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIPrinterDiscoveryObserverOnPrintersAdded:
+		return binder.MethodMetadata{Code: TransactionIPrinterDiscoveryObserverOnPrintersAdded, Signature: []string{"Landroid/content/pm/ParceledListSlice;"}}, nil
+	case MethodIPrinterDiscoveryObserverOnPrintersRemoved:
+		return binder.MethodMetadata{Code: TransactionIPrinterDiscoveryObserverOnPrintersRemoved, Signature: []string{"Landroid/content/pm/ParceledListSlice;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *PrinterDiscoveryObserverStub) OnTransaction(

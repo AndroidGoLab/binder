@@ -70,6 +70,14 @@ func (p *NfcFCardEmulationProxy) GetSystemCodeForService(
 	ctx context.Context,
 	service content.ComponentName,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINfcFCardEmulation, MethodINfcFCardEmulationGetSystemCodeForService)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorINfcFCardEmulation+"."+MethodINfcFCardEmulationGetSystemCodeForService, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/content/ComponentName;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorINfcFCardEmulation+"."+MethodINfcFCardEmulationGetSystemCodeForService, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -78,24 +86,17 @@ func (p *NfcFCardEmulationProxy) GetSystemCodeForService(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINfcFCardEmulation)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcFCardEmulation, MethodINfcFCardEmulationGetSystemCodeForService)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/content/ComponentName;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
 		if _err := service.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINfcFCardEmulation+"."+MethodINfcFCardEmulationGetSystemCodeForService, _di, _err)
 				}
 			case 0:
@@ -108,13 +109,7 @@ func (p *NfcFCardEmulationProxy) GetSystemCodeForService(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcFCardEmulation, MethodINfcFCardEmulationGetSystemCodeForService)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcFCardEmulation, MethodINfcFCardEmulationGetSystemCodeForService, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -147,6 +142,14 @@ func (p *NfcFCardEmulationProxy) RegisterSystemCodeForService(
 	service content.ComponentName,
 	systemCode string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINfcFCardEmulation, MethodINfcFCardEmulationRegisterSystemCodeForService)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorINfcFCardEmulation+"."+MethodINfcFCardEmulationRegisterSystemCodeForService, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/content/ComponentName;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorINfcFCardEmulation+"."+MethodINfcFCardEmulationRegisterSystemCodeForService, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -155,14 +158,7 @@ func (p *NfcFCardEmulationProxy) RegisterSystemCodeForService(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINfcFCardEmulation)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcFCardEmulation, MethodINfcFCardEmulationRegisterSystemCodeForService)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/content/ComponentName;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
 		if _err := service.MarshalParcel(ctx, _data); _err != nil {
@@ -170,11 +166,10 @@ func (p *NfcFCardEmulationProxy) RegisterSystemCodeForService(
 		}
 		_data.WriteString16(systemCode)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINfcFCardEmulation+"."+MethodINfcFCardEmulationRegisterSystemCodeForService, _di, _err)
 				}
 			case 0:
@@ -189,13 +184,7 @@ func (p *NfcFCardEmulationProxy) RegisterSystemCodeForService(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcFCardEmulation, MethodINfcFCardEmulationRegisterSystemCodeForService)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcFCardEmulation, MethodINfcFCardEmulationRegisterSystemCodeForService, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -227,6 +216,14 @@ func (p *NfcFCardEmulationProxy) RemoveSystemCodeForService(
 	ctx context.Context,
 	service content.ComponentName,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINfcFCardEmulation, MethodINfcFCardEmulationRemoveSystemCodeForService)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorINfcFCardEmulation+"."+MethodINfcFCardEmulationRemoveSystemCodeForService, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/content/ComponentName;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorINfcFCardEmulation+"."+MethodINfcFCardEmulationRemoveSystemCodeForService, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -235,24 +232,17 @@ func (p *NfcFCardEmulationProxy) RemoveSystemCodeForService(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINfcFCardEmulation)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcFCardEmulation, MethodINfcFCardEmulationRemoveSystemCodeForService)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/content/ComponentName;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
 		if _err := service.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINfcFCardEmulation+"."+MethodINfcFCardEmulationRemoveSystemCodeForService, _di, _err)
 				}
 			case 0:
@@ -265,13 +255,7 @@ func (p *NfcFCardEmulationProxy) RemoveSystemCodeForService(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcFCardEmulation, MethodINfcFCardEmulationRemoveSystemCodeForService)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcFCardEmulation, MethodINfcFCardEmulationRemoveSystemCodeForService, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -303,6 +287,14 @@ func (p *NfcFCardEmulationProxy) GetNfcid2ForService(
 	ctx context.Context,
 	service content.ComponentName,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINfcFCardEmulation, MethodINfcFCardEmulationGetNfcid2ForService)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorINfcFCardEmulation+"."+MethodINfcFCardEmulationGetNfcid2ForService, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/content/ComponentName;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorINfcFCardEmulation+"."+MethodINfcFCardEmulationGetNfcid2ForService, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -311,24 +303,17 @@ func (p *NfcFCardEmulationProxy) GetNfcid2ForService(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINfcFCardEmulation)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcFCardEmulation, MethodINfcFCardEmulationGetNfcid2ForService)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/content/ComponentName;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
 		if _err := service.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINfcFCardEmulation+"."+MethodINfcFCardEmulationGetNfcid2ForService, _di, _err)
 				}
 			case 0:
@@ -341,13 +326,7 @@ func (p *NfcFCardEmulationProxy) GetNfcid2ForService(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcFCardEmulation, MethodINfcFCardEmulationGetNfcid2ForService)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcFCardEmulation, MethodINfcFCardEmulationGetNfcid2ForService, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -380,6 +359,14 @@ func (p *NfcFCardEmulationProxy) SetNfcid2ForService(
 	service content.ComponentName,
 	nfcid2 string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINfcFCardEmulation, MethodINfcFCardEmulationSetNfcid2ForService)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorINfcFCardEmulation+"."+MethodINfcFCardEmulationSetNfcid2ForService, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/content/ComponentName;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorINfcFCardEmulation+"."+MethodINfcFCardEmulationSetNfcid2ForService, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -388,14 +375,7 @@ func (p *NfcFCardEmulationProxy) SetNfcid2ForService(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINfcFCardEmulation)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcFCardEmulation, MethodINfcFCardEmulationSetNfcid2ForService)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/content/ComponentName;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
 		if _err := service.MarshalParcel(ctx, _data); _err != nil {
@@ -403,11 +383,10 @@ func (p *NfcFCardEmulationProxy) SetNfcid2ForService(
 		}
 		_data.WriteString16(nfcid2)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINfcFCardEmulation+"."+MethodINfcFCardEmulationSetNfcid2ForService, _di, _err)
 				}
 			case 0:
@@ -422,13 +401,7 @@ func (p *NfcFCardEmulationProxy) SetNfcid2ForService(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcFCardEmulation, MethodINfcFCardEmulationSetNfcid2ForService)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcFCardEmulation, MethodINfcFCardEmulationSetNfcid2ForService, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -460,6 +433,14 @@ func (p *NfcFCardEmulationProxy) EnableNfcFForegroundService(
 	ctx context.Context,
 	service content.ComponentName,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINfcFCardEmulation, MethodINfcFCardEmulationEnableNfcFForegroundService)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorINfcFCardEmulation+"."+MethodINfcFCardEmulationEnableNfcFForegroundService, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorINfcFCardEmulation+"."+MethodINfcFCardEmulationEnableNfcFForegroundService, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -467,22 +448,16 @@ func (p *NfcFCardEmulationProxy) EnableNfcFForegroundService(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINfcFCardEmulation)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcFCardEmulation, MethodINfcFCardEmulationEnableNfcFForegroundService)
-	_compiledDescs := []string{
-		"Landroid/content/ComponentName;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := service.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINfcFCardEmulation+"."+MethodINfcFCardEmulationEnableNfcFForegroundService, _di, _err)
 				}
 			case 0:
@@ -493,13 +468,7 @@ func (p *NfcFCardEmulationProxy) EnableNfcFForegroundService(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcFCardEmulation, MethodINfcFCardEmulationEnableNfcFForegroundService)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcFCardEmulation, MethodINfcFCardEmulationEnableNfcFForegroundService, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -530,6 +499,14 @@ func (p *NfcFCardEmulationProxy) EnableNfcFForegroundService(
 func (p *NfcFCardEmulationProxy) DisableNfcFForegroundService(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINfcFCardEmulation, MethodINfcFCardEmulationDisableNfcFForegroundService)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorINfcFCardEmulation+"."+MethodINfcFCardEmulationDisableNfcFForegroundService, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorINfcFCardEmulation+"."+MethodINfcFCardEmulationDisableNfcFForegroundService, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -537,13 +514,18 @@ func (p *NfcFCardEmulationProxy) DisableNfcFForegroundService(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINfcFCardEmulation)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcFCardEmulation, MethodINfcFCardEmulationDisableNfcFForegroundService)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcFCardEmulation, MethodINfcFCardEmulationDisableNfcFForegroundService, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINfcFCardEmulation+"."+MethodINfcFCardEmulationDisableNfcFForegroundService, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -574,6 +556,15 @@ func (p *NfcFCardEmulationProxy) DisableNfcFForegroundService(
 func (p *NfcFCardEmulationProxy) GetNfcFServices(
 	ctx context.Context,
 ) (_result []cardemulation.NfcFServiceInfo, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINfcFCardEmulation, MethodINfcFCardEmulationGetNfcFServices)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorINfcFCardEmulation+"."+MethodINfcFCardEmulationGetNfcFServices, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorINfcFCardEmulation+"."+MethodINfcFCardEmulationGetNfcFServices, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -581,25 +572,18 @@ func (p *NfcFCardEmulationProxy) GetNfcFServices(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfcFCardEmulation+"."+MethodINfcFCardEmulationGetNfcFServices, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorINfcFCardEmulation)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcFCardEmulation, MethodINfcFCardEmulationGetNfcFServices)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINfcFCardEmulation+"."+MethodINfcFCardEmulationGetNfcFServices, _di, _err)
 				}
 			case 0:
@@ -607,13 +591,7 @@ func (p *NfcFCardEmulationProxy) GetNfcFServices(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcFCardEmulation, MethodINfcFCardEmulationGetNfcFServices)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcFCardEmulation, MethodINfcFCardEmulationGetNfcFServices, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -670,6 +648,14 @@ func (p *NfcFCardEmulationProxy) GetNfcFServices(
 func (p *NfcFCardEmulationProxy) GetMaxNumOfRegisterableSystemCodes(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINfcFCardEmulation, MethodINfcFCardEmulationGetMaxNumOfRegisterableSystemCodes)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorINfcFCardEmulation+"."+MethodINfcFCardEmulationGetMaxNumOfRegisterableSystemCodes, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorINfcFCardEmulation+"."+MethodINfcFCardEmulationGetMaxNumOfRegisterableSystemCodes, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -677,13 +663,18 @@ func (p *NfcFCardEmulationProxy) GetMaxNumOfRegisterableSystemCodes(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINfcFCardEmulation)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcFCardEmulation, MethodINfcFCardEmulationGetMaxNumOfRegisterableSystemCodes)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfcFCardEmulation, MethodINfcFCardEmulationGetMaxNumOfRegisterableSystemCodes, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINfcFCardEmulation+"."+MethodINfcFCardEmulationGetMaxNumOfRegisterableSystemCodes, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -719,9 +710,47 @@ type NfcFCardEmulationStub struct {
 }
 
 var _ binder.TransactionReceiver = (*NfcFCardEmulationStub)(nil)
+var _ binder.MethodResolver = (*NfcFCardEmulationStub)(nil)
 
 func (s *NfcFCardEmulationStub) Descriptor() string {
 	return DescriptorINfcFCardEmulation
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*NfcFCardEmulationStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorINfcFCardEmulation {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorINfcFCardEmulation, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodINfcFCardEmulationGetSystemCodeForService:
+		return binder.MethodMetadata{Code: TransactionINfcFCardEmulationGetSystemCodeForService, Signature: []string{"I", "Landroid/content/ComponentName;"}}, nil
+	case MethodINfcFCardEmulationRegisterSystemCodeForService:
+		return binder.MethodMetadata{Code: TransactionINfcFCardEmulationRegisterSystemCodeForService, Signature: []string{"I", "Landroid/content/ComponentName;", "Ljava/lang/String;"}}, nil
+	case MethodINfcFCardEmulationRemoveSystemCodeForService:
+		return binder.MethodMetadata{Code: TransactionINfcFCardEmulationRemoveSystemCodeForService, Signature: []string{"I", "Landroid/content/ComponentName;"}}, nil
+	case MethodINfcFCardEmulationGetNfcid2ForService:
+		return binder.MethodMetadata{Code: TransactionINfcFCardEmulationGetNfcid2ForService, Signature: []string{"I", "Landroid/content/ComponentName;"}}, nil
+	case MethodINfcFCardEmulationSetNfcid2ForService:
+		return binder.MethodMetadata{Code: TransactionINfcFCardEmulationSetNfcid2ForService, Signature: []string{"I", "Landroid/content/ComponentName;", "Ljava/lang/String;"}}, nil
+	case MethodINfcFCardEmulationEnableNfcFForegroundService:
+		return binder.MethodMetadata{Code: TransactionINfcFCardEmulationEnableNfcFForegroundService, Signature: []string{"Landroid/content/ComponentName;"}}, nil
+	case MethodINfcFCardEmulationDisableNfcFForegroundService:
+		return binder.MethodMetadata{Code: TransactionINfcFCardEmulationDisableNfcFForegroundService, Signature: []string{}}, nil
+	case MethodINfcFCardEmulationGetNfcFServices:
+		return binder.MethodMetadata{Code: TransactionINfcFCardEmulationGetNfcFServices, Signature: []string{"I"}}, nil
+	case MethodINfcFCardEmulationGetMaxNumOfRegisterableSystemCodes:
+		return binder.MethodMetadata{Code: TransactionINfcFCardEmulationGetMaxNumOfRegisterableSystemCodes, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *NfcFCardEmulationStub) OnTransaction(

@@ -53,6 +53,14 @@ func (p *EffectClientProxy) ControlStatusChanged(
 	ctx context.Context,
 	controlGranted bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIEffectClient, MethodIEffectClientControlStatusChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIEffectClient+"."+MethodIEffectClientControlStatusChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIEffectClient+"."+MethodIEffectClientControlStatusChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -60,19 +68,13 @@ func (p *EffectClientProxy) ControlStatusChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIEffectClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEffectClient, MethodIEffectClientControlStatusChanged)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(controlGranted)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEffectClient+"."+MethodIEffectClientControlStatusChanged, _di, _err)
 				}
 			case 0:
@@ -80,13 +82,7 @@ func (p *EffectClientProxy) ControlStatusChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEffectClient, MethodIEffectClientControlStatusChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEffectClient, MethodIEffectClientControlStatusChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -102,6 +98,14 @@ func (p *EffectClientProxy) EnableStatusChanged(
 	ctx context.Context,
 	enabled bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIEffectClient, MethodIEffectClientEnableStatusChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIEffectClient+"."+MethodIEffectClientEnableStatusChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIEffectClient+"."+MethodIEffectClientEnableStatusChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -109,19 +113,13 @@ func (p *EffectClientProxy) EnableStatusChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIEffectClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEffectClient, MethodIEffectClientEnableStatusChanged)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEffectClient+"."+MethodIEffectClientEnableStatusChanged, _di, _err)
 				}
 			case 0:
@@ -129,13 +127,7 @@ func (p *EffectClientProxy) EnableStatusChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEffectClient, MethodIEffectClientEnableStatusChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEffectClient, MethodIEffectClientEnableStatusChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -153,6 +145,14 @@ func (p *EffectClientProxy) CommandExecuted(
 	cmdData []byte,
 	replyData []byte,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIEffectClient, MethodIEffectClientCommandExecuted)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIEffectClient+"."+MethodIEffectClientCommandExecuted, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "[B", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIEffectClient+"."+MethodIEffectClientCommandExecuted, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -160,14 +160,7 @@ func (p *EffectClientProxy) CommandExecuted(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIEffectClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEffectClient, MethodIEffectClientCommandExecuted)
-	_compiledDescs := []string{
-		"I",
-		"[B",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(cmdCode)
 		if cmdData == nil {
 			_data.WriteInt32(0)
@@ -180,11 +173,10 @@ func (p *EffectClientProxy) CommandExecuted(
 			_data.WriteByteArray(replyData)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEffectClient+"."+MethodIEffectClientCommandExecuted, _di, _err)
 				}
 			case 0:
@@ -204,13 +196,7 @@ func (p *EffectClientProxy) CommandExecuted(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEffectClient, MethodIEffectClientCommandExecuted)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEffectClient, MethodIEffectClientCommandExecuted, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -226,6 +212,14 @@ func (p *EffectClientProxy) FramesProcessed(
 	ctx context.Context,
 	frames int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIEffectClient, MethodIEffectClientFramesProcessed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIEffectClient+"."+MethodIEffectClientFramesProcessed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIEffectClient+"."+MethodIEffectClientFramesProcessed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -233,19 +227,13 @@ func (p *EffectClientProxy) FramesProcessed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIEffectClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEffectClient, MethodIEffectClientFramesProcessed)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(frames)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEffectClient+"."+MethodIEffectClientFramesProcessed, _di, _err)
 				}
 			case 0:
@@ -253,13 +241,7 @@ func (p *EffectClientProxy) FramesProcessed(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEffectClient, MethodIEffectClientFramesProcessed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEffectClient, MethodIEffectClientFramesProcessed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -279,9 +261,37 @@ type EffectClientStub struct {
 }
 
 var _ binder.TransactionReceiver = (*EffectClientStub)(nil)
+var _ binder.MethodResolver = (*EffectClientStub)(nil)
 
 func (s *EffectClientStub) Descriptor() string {
 	return DescriptorIEffectClient
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*EffectClientStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIEffectClient {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIEffectClient, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIEffectClientControlStatusChanged:
+		return binder.MethodMetadata{Code: TransactionIEffectClientControlStatusChanged, Signature: []string{"Z"}}, nil
+	case MethodIEffectClientEnableStatusChanged:
+		return binder.MethodMetadata{Code: TransactionIEffectClientEnableStatusChanged, Signature: []string{"Z"}}, nil
+	case MethodIEffectClientCommandExecuted:
+		return binder.MethodMetadata{Code: TransactionIEffectClientCommandExecuted, Signature: []string{"I", "[B", "[B"}}, nil
+	case MethodIEffectClientFramesProcessed:
+		return binder.MethodMetadata{Code: TransactionIEffectClientFramesProcessed, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *EffectClientStub) OnTransaction(

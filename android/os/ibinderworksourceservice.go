@@ -55,6 +55,14 @@ var _ IBinderWorkSourceService = (*BinderWorkSourceServiceProxy)(nil)
 func (p *BinderWorkSourceServiceProxy) GetIncomingWorkSourceUid(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBinderWorkSourceService, MethodIBinderWorkSourceServiceGetIncomingWorkSourceUid)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceGetIncomingWorkSourceUid, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceGetIncomingWorkSourceUid, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -62,13 +70,18 @@ func (p *BinderWorkSourceServiceProxy) GetIncomingWorkSourceUid(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBinderWorkSourceService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBinderWorkSourceService, MethodIBinderWorkSourceServiceGetIncomingWorkSourceUid)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBinderWorkSourceService, MethodIBinderWorkSourceServiceGetIncomingWorkSourceUid, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceGetIncomingWorkSourceUid, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -99,6 +112,14 @@ func (p *BinderWorkSourceServiceProxy) GetIncomingWorkSourceUid(
 func (p *BinderWorkSourceServiceProxy) GetBinderCallingUid(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBinderWorkSourceService, MethodIBinderWorkSourceServiceGetBinderCallingUid)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceGetBinderCallingUid, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceGetBinderCallingUid, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -106,13 +127,18 @@ func (p *BinderWorkSourceServiceProxy) GetBinderCallingUid(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBinderWorkSourceService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBinderWorkSourceService, MethodIBinderWorkSourceServiceGetBinderCallingUid)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBinderWorkSourceService, MethodIBinderWorkSourceServiceGetBinderCallingUid, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceGetBinderCallingUid, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -143,6 +169,14 @@ func (p *BinderWorkSourceServiceProxy) GetBinderCallingUid(
 func (p *BinderWorkSourceServiceProxy) GetThreadLocalWorkSourceUid(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBinderWorkSourceService, MethodIBinderWorkSourceServiceGetThreadLocalWorkSourceUid)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceGetThreadLocalWorkSourceUid, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceGetThreadLocalWorkSourceUid, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -150,13 +184,18 @@ func (p *BinderWorkSourceServiceProxy) GetThreadLocalWorkSourceUid(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBinderWorkSourceService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBinderWorkSourceService, MethodIBinderWorkSourceServiceGetThreadLocalWorkSourceUid)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBinderWorkSourceService, MethodIBinderWorkSourceServiceGetThreadLocalWorkSourceUid, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceGetThreadLocalWorkSourceUid, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -188,6 +227,14 @@ func (p *BinderWorkSourceServiceProxy) SetWorkSourceProvider(
 	ctx context.Context,
 	uid int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBinderWorkSourceService, MethodIBinderWorkSourceServiceSetWorkSourceProvider)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceSetWorkSourceProvider, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceSetWorkSourceProvider, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -195,19 +242,13 @@ func (p *BinderWorkSourceServiceProxy) SetWorkSourceProvider(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBinderWorkSourceService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBinderWorkSourceService, MethodIBinderWorkSourceServiceSetWorkSourceProvider)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceSetWorkSourceProvider, _di, _err)
 				}
 			case 0:
@@ -215,13 +256,7 @@ func (p *BinderWorkSourceServiceProxy) SetWorkSourceProvider(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBinderWorkSourceService, MethodIBinderWorkSourceServiceSetWorkSourceProvider)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBinderWorkSourceService, MethodIBinderWorkSourceServiceSetWorkSourceProvider, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -247,6 +282,14 @@ func (p *BinderWorkSourceServiceProxy) SetWorkSourceProvider(
 func (p *BinderWorkSourceServiceProxy) ClearWorkSourceProvider(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBinderWorkSourceService, MethodIBinderWorkSourceServiceClearWorkSourceProvider)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceClearWorkSourceProvider, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceClearWorkSourceProvider, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -254,13 +297,18 @@ func (p *BinderWorkSourceServiceProxy) ClearWorkSourceProvider(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBinderWorkSourceService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBinderWorkSourceService, MethodIBinderWorkSourceServiceClearWorkSourceProvider)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBinderWorkSourceService, MethodIBinderWorkSourceServiceClearWorkSourceProvider, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBinderWorkSourceService+"."+MethodIBinderWorkSourceServiceClearWorkSourceProvider, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -291,9 +339,39 @@ type BinderWorkSourceServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*BinderWorkSourceServiceStub)(nil)
+var _ binder.MethodResolver = (*BinderWorkSourceServiceStub)(nil)
 
 func (s *BinderWorkSourceServiceStub) Descriptor() string {
 	return DescriptorIBinderWorkSourceService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*BinderWorkSourceServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIBinderWorkSourceService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIBinderWorkSourceService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIBinderWorkSourceServiceGetIncomingWorkSourceUid:
+		return binder.MethodMetadata{Code: TransactionIBinderWorkSourceServiceGetIncomingWorkSourceUid, Signature: []string{}}, nil
+	case MethodIBinderWorkSourceServiceGetBinderCallingUid:
+		return binder.MethodMetadata{Code: TransactionIBinderWorkSourceServiceGetBinderCallingUid, Signature: []string{}}, nil
+	case MethodIBinderWorkSourceServiceGetThreadLocalWorkSourceUid:
+		return binder.MethodMetadata{Code: TransactionIBinderWorkSourceServiceGetThreadLocalWorkSourceUid, Signature: []string{}}, nil
+	case MethodIBinderWorkSourceServiceSetWorkSourceProvider:
+		return binder.MethodMetadata{Code: TransactionIBinderWorkSourceServiceSetWorkSourceProvider, Signature: []string{"I"}}, nil
+	case MethodIBinderWorkSourceServiceClearWorkSourceProvider:
+		return binder.MethodMetadata{Code: TransactionIBinderWorkSourceServiceClearWorkSourceProvider, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *BinderWorkSourceServiceStub) OnTransaction(

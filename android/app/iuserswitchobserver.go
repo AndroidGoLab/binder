@@ -57,6 +57,14 @@ func (p *UserSwitchObserverProxy) OnBeforeUserSwitching(
 	ctx context.Context,
 	newUserId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnBeforeUserSwitching)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUserSwitchObserver+"."+MethodIUserSwitchObserverOnBeforeUserSwitching, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUserSwitchObserver+"."+MethodIUserSwitchObserverOnBeforeUserSwitching, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -64,19 +72,13 @@ func (p *UserSwitchObserverProxy) OnBeforeUserSwitching(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserSwitchObserver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnBeforeUserSwitching)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(newUserId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserSwitchObserver+"."+MethodIUserSwitchObserverOnBeforeUserSwitching, _di, _err)
 				}
 			case 0:
@@ -84,13 +86,7 @@ func (p *UserSwitchObserverProxy) OnBeforeUserSwitching(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnBeforeUserSwitching)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnBeforeUserSwitching, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -107,35 +103,36 @@ func (p *UserSwitchObserverProxy) OnUserSwitching(
 	newUserId int32,
 	reply os.IRemoteCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnUserSwitching)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUserSwitchObserver+"."+MethodIUserSwitchObserverOnUserSwitching, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/os/IRemoteCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUserSwitchObserver+"."+MethodIUserSwitchObserverOnUserSwitching, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserSwitchObserver+"."+MethodIUserSwitchObserverOnUserSwitching, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUserSwitchObserver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnUserSwitching)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/os/IRemoteCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(newUserId)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(reply), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserSwitchObserver+"."+MethodIUserSwitchObserverOnUserSwitching, _di, _err)
 				}
 			case 0:
@@ -147,13 +144,7 @@ func (p *UserSwitchObserverProxy) OnUserSwitching(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnUserSwitching)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnUserSwitching, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -169,6 +160,14 @@ func (p *UserSwitchObserverProxy) OnUserSwitchComplete(
 	ctx context.Context,
 	newUserId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnUserSwitchComplete)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUserSwitchObserver+"."+MethodIUserSwitchObserverOnUserSwitchComplete, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUserSwitchObserver+"."+MethodIUserSwitchObserverOnUserSwitchComplete, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -176,19 +175,13 @@ func (p *UserSwitchObserverProxy) OnUserSwitchComplete(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserSwitchObserver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnUserSwitchComplete)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(newUserId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserSwitchObserver+"."+MethodIUserSwitchObserverOnUserSwitchComplete, _di, _err)
 				}
 			case 0:
@@ -196,13 +189,7 @@ func (p *UserSwitchObserverProxy) OnUserSwitchComplete(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnUserSwitchComplete)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnUserSwitchComplete, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -218,6 +205,14 @@ func (p *UserSwitchObserverProxy) OnForegroundProfileSwitch(
 	ctx context.Context,
 	newProfileId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnForegroundProfileSwitch)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUserSwitchObserver+"."+MethodIUserSwitchObserverOnForegroundProfileSwitch, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUserSwitchObserver+"."+MethodIUserSwitchObserverOnForegroundProfileSwitch, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -225,19 +220,13 @@ func (p *UserSwitchObserverProxy) OnForegroundProfileSwitch(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserSwitchObserver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnForegroundProfileSwitch)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(newProfileId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserSwitchObserver+"."+MethodIUserSwitchObserverOnForegroundProfileSwitch, _di, _err)
 				}
 			case 0:
@@ -245,13 +234,7 @@ func (p *UserSwitchObserverProxy) OnForegroundProfileSwitch(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnForegroundProfileSwitch)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnForegroundProfileSwitch, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -267,6 +250,14 @@ func (p *UserSwitchObserverProxy) OnLockedBootComplete(
 	ctx context.Context,
 	newUserId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnLockedBootComplete)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUserSwitchObserver+"."+MethodIUserSwitchObserverOnLockedBootComplete, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUserSwitchObserver+"."+MethodIUserSwitchObserverOnLockedBootComplete, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -274,19 +265,13 @@ func (p *UserSwitchObserverProxy) OnLockedBootComplete(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserSwitchObserver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnLockedBootComplete)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(newUserId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserSwitchObserver+"."+MethodIUserSwitchObserverOnLockedBootComplete, _di, _err)
 				}
 			case 0:
@@ -294,13 +279,7 @@ func (p *UserSwitchObserverProxy) OnLockedBootComplete(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnLockedBootComplete)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnLockedBootComplete, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -320,9 +299,39 @@ type UserSwitchObserverStub struct {
 }
 
 var _ binder.TransactionReceiver = (*UserSwitchObserverStub)(nil)
+var _ binder.MethodResolver = (*UserSwitchObserverStub)(nil)
 
 func (s *UserSwitchObserverStub) Descriptor() string {
 	return DescriptorIUserSwitchObserver
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*UserSwitchObserverStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIUserSwitchObserver {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIUserSwitchObserver, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIUserSwitchObserverOnBeforeUserSwitching:
+		return binder.MethodMetadata{Code: TransactionIUserSwitchObserverOnBeforeUserSwitching, Signature: []string{"I"}}, nil
+	case MethodIUserSwitchObserverOnUserSwitching:
+		return binder.MethodMetadata{Code: TransactionIUserSwitchObserverOnUserSwitching, Signature: []string{"I", "Landroid/os/IRemoteCallback;"}}, nil
+	case MethodIUserSwitchObserverOnUserSwitchComplete:
+		return binder.MethodMetadata{Code: TransactionIUserSwitchObserverOnUserSwitchComplete, Signature: []string{"I"}}, nil
+	case MethodIUserSwitchObserverOnForegroundProfileSwitch:
+		return binder.MethodMetadata{Code: TransactionIUserSwitchObserverOnForegroundProfileSwitch, Signature: []string{"I"}}, nil
+	case MethodIUserSwitchObserverOnLockedBootComplete:
+		return binder.MethodMetadata{Code: TransactionIUserSwitchObserverOnLockedBootComplete, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *UserSwitchObserverStub) OnTransaction(

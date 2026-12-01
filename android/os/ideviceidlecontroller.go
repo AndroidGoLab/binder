@@ -107,6 +107,14 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveWhitelistApp(
 	ctx context.Context,
 	name string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveWhitelistApp)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveWhitelistApp, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveWhitelistApp, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -114,19 +122,13 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveWhitelistApp(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveWhitelistApp)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(name)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveWhitelistApp, _di, _err)
 				}
 			case 0:
@@ -134,13 +136,7 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveWhitelistApp(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveWhitelistApp)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveWhitelistApp, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -167,6 +163,14 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveWhitelistApps(
 	ctx context.Context,
 	packageNames []string,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveWhitelistApps)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveWhitelistApps, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveWhitelistApps, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -174,12 +178,7 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveWhitelistApps(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveWhitelistApps)
-	_compiledDescs := []string{
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if packageNames == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -189,11 +188,10 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveWhitelistApps(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveWhitelistApps, _di, _err)
 				}
 			case 0:
@@ -208,13 +206,7 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveWhitelistApps(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveWhitelistApps)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveWhitelistApps, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -246,6 +238,14 @@ func (p *DeviceIdleControllerProxy) RemovePowerSaveWhitelistApp(
 	ctx context.Context,
 	name string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerRemovePowerSaveWhitelistApp)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerRemovePowerSaveWhitelistApp, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerRemovePowerSaveWhitelistApp, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -253,19 +253,13 @@ func (p *DeviceIdleControllerProxy) RemovePowerSaveWhitelistApp(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerRemovePowerSaveWhitelistApp)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(name)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerRemovePowerSaveWhitelistApp, _di, _err)
 				}
 			case 0:
@@ -273,13 +267,7 @@ func (p *DeviceIdleControllerProxy) RemovePowerSaveWhitelistApp(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerRemovePowerSaveWhitelistApp)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerRemovePowerSaveWhitelistApp, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -306,6 +294,14 @@ func (p *DeviceIdleControllerProxy) RemoveSystemPowerWhitelistApp(
 	ctx context.Context,
 	name string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerRemoveSystemPowerWhitelistApp)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerRemoveSystemPowerWhitelistApp, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerRemoveSystemPowerWhitelistApp, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -313,19 +309,13 @@ func (p *DeviceIdleControllerProxy) RemoveSystemPowerWhitelistApp(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerRemoveSystemPowerWhitelistApp)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(name)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerRemoveSystemPowerWhitelistApp, _di, _err)
 				}
 			case 0:
@@ -333,13 +323,7 @@ func (p *DeviceIdleControllerProxy) RemoveSystemPowerWhitelistApp(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerRemoveSystemPowerWhitelistApp)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerRemoveSystemPowerWhitelistApp, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -366,6 +350,14 @@ func (p *DeviceIdleControllerProxy) RestoreSystemPowerWhitelistApp(
 	ctx context.Context,
 	name string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerRestoreSystemPowerWhitelistApp)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerRestoreSystemPowerWhitelistApp, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerRestoreSystemPowerWhitelistApp, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -373,19 +365,13 @@ func (p *DeviceIdleControllerProxy) RestoreSystemPowerWhitelistApp(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerRestoreSystemPowerWhitelistApp)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(name)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerRestoreSystemPowerWhitelistApp, _di, _err)
 				}
 			case 0:
@@ -393,13 +379,7 @@ func (p *DeviceIdleControllerProxy) RestoreSystemPowerWhitelistApp(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerRestoreSystemPowerWhitelistApp)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerRestoreSystemPowerWhitelistApp, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -425,6 +405,14 @@ func (p *DeviceIdleControllerProxy) RestoreSystemPowerWhitelistApp(
 func (p *DeviceIdleControllerProxy) GetRemovedSystemPowerWhitelistApps(
 	ctx context.Context,
 ) (_result []string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetRemovedSystemPowerWhitelistApps)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetRemovedSystemPowerWhitelistApps, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetRemovedSystemPowerWhitelistApps, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -432,13 +420,18 @@ func (p *DeviceIdleControllerProxy) GetRemovedSystemPowerWhitelistApps(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetRemovedSystemPowerWhitelistApps)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetRemovedSystemPowerWhitelistApps, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetRemovedSystemPowerWhitelistApps, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -482,6 +475,14 @@ func (p *DeviceIdleControllerProxy) GetRemovedSystemPowerWhitelistApps(
 func (p *DeviceIdleControllerProxy) GetSystemPowerWhitelistExceptIdle(
 	ctx context.Context,
 ) (_result []string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetSystemPowerWhitelistExceptIdle)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetSystemPowerWhitelistExceptIdle, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetSystemPowerWhitelistExceptIdle, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -489,13 +490,18 @@ func (p *DeviceIdleControllerProxy) GetSystemPowerWhitelistExceptIdle(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetSystemPowerWhitelistExceptIdle)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetSystemPowerWhitelistExceptIdle, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetSystemPowerWhitelistExceptIdle, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -539,6 +545,14 @@ func (p *DeviceIdleControllerProxy) GetSystemPowerWhitelistExceptIdle(
 func (p *DeviceIdleControllerProxy) GetSystemPowerWhitelist(
 	ctx context.Context,
 ) (_result []string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetSystemPowerWhitelist)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetSystemPowerWhitelist, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetSystemPowerWhitelist, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -546,13 +560,18 @@ func (p *DeviceIdleControllerProxy) GetSystemPowerWhitelist(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetSystemPowerWhitelist)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetSystemPowerWhitelist, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetSystemPowerWhitelist, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -596,6 +615,14 @@ func (p *DeviceIdleControllerProxy) GetSystemPowerWhitelist(
 func (p *DeviceIdleControllerProxy) GetUserPowerWhitelist(
 	ctx context.Context,
 ) (_result []string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetUserPowerWhitelist)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetUserPowerWhitelist, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetUserPowerWhitelist, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -603,13 +630,18 @@ func (p *DeviceIdleControllerProxy) GetUserPowerWhitelist(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetUserPowerWhitelist)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetUserPowerWhitelist, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetUserPowerWhitelist, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -653,6 +685,14 @@ func (p *DeviceIdleControllerProxy) GetUserPowerWhitelist(
 func (p *DeviceIdleControllerProxy) GetFullPowerWhitelistExceptIdle(
 	ctx context.Context,
 ) (_result []string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetFullPowerWhitelistExceptIdle)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetFullPowerWhitelistExceptIdle, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetFullPowerWhitelistExceptIdle, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -660,13 +700,18 @@ func (p *DeviceIdleControllerProxy) GetFullPowerWhitelistExceptIdle(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetFullPowerWhitelistExceptIdle)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetFullPowerWhitelistExceptIdle, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetFullPowerWhitelistExceptIdle, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -710,6 +755,14 @@ func (p *DeviceIdleControllerProxy) GetFullPowerWhitelistExceptIdle(
 func (p *DeviceIdleControllerProxy) GetFullPowerWhitelist(
 	ctx context.Context,
 ) (_result []string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetFullPowerWhitelist)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetFullPowerWhitelist, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetFullPowerWhitelist, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -717,13 +770,18 @@ func (p *DeviceIdleControllerProxy) GetFullPowerWhitelist(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetFullPowerWhitelist)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetFullPowerWhitelist, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetFullPowerWhitelist, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -767,6 +825,14 @@ func (p *DeviceIdleControllerProxy) GetFullPowerWhitelist(
 func (p *DeviceIdleControllerProxy) GetAppIdWhitelistExceptIdle(
 	ctx context.Context,
 ) (_result []int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetAppIdWhitelistExceptIdle)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdWhitelistExceptIdle, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdWhitelistExceptIdle, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -774,13 +840,18 @@ func (p *DeviceIdleControllerProxy) GetAppIdWhitelistExceptIdle(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetAppIdWhitelistExceptIdle)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetAppIdWhitelistExceptIdle, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdWhitelistExceptIdle, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -824,6 +895,14 @@ func (p *DeviceIdleControllerProxy) GetAppIdWhitelistExceptIdle(
 func (p *DeviceIdleControllerProxy) GetAppIdWhitelist(
 	ctx context.Context,
 ) (_result []int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetAppIdWhitelist)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdWhitelist, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdWhitelist, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -831,13 +910,18 @@ func (p *DeviceIdleControllerProxy) GetAppIdWhitelist(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetAppIdWhitelist)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetAppIdWhitelist, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdWhitelist, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -881,6 +965,14 @@ func (p *DeviceIdleControllerProxy) GetAppIdWhitelist(
 func (p *DeviceIdleControllerProxy) GetAppIdUserWhitelist(
 	ctx context.Context,
 ) (_result []int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetAppIdUserWhitelist)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdUserWhitelist, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdUserWhitelist, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -888,13 +980,18 @@ func (p *DeviceIdleControllerProxy) GetAppIdUserWhitelist(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetAppIdUserWhitelist)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetAppIdUserWhitelist, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdUserWhitelist, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -938,6 +1035,14 @@ func (p *DeviceIdleControllerProxy) GetAppIdUserWhitelist(
 func (p *DeviceIdleControllerProxy) GetAppIdTempWhitelist(
 	ctx context.Context,
 ) (_result []int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetAppIdTempWhitelist)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdTempWhitelist, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdTempWhitelist, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -945,13 +1050,18 @@ func (p *DeviceIdleControllerProxy) GetAppIdTempWhitelist(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetAppIdTempWhitelist)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerGetAppIdTempWhitelist, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerGetAppIdTempWhitelist, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -996,6 +1106,14 @@ func (p *DeviceIdleControllerProxy) IsPowerSaveWhitelistExceptIdleApp(
 	ctx context.Context,
 	name string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerIsPowerSaveWhitelistExceptIdleApp)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerIsPowerSaveWhitelistExceptIdleApp, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerIsPowerSaveWhitelistExceptIdleApp, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1003,19 +1121,13 @@ func (p *DeviceIdleControllerProxy) IsPowerSaveWhitelistExceptIdleApp(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerIsPowerSaveWhitelistExceptIdleApp)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(name)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerIsPowerSaveWhitelistExceptIdleApp, _di, _err)
 				}
 			case 0:
@@ -1023,13 +1135,7 @@ func (p *DeviceIdleControllerProxy) IsPowerSaveWhitelistExceptIdleApp(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerIsPowerSaveWhitelistExceptIdleApp)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerIsPowerSaveWhitelistExceptIdleApp, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1061,6 +1167,14 @@ func (p *DeviceIdleControllerProxy) IsPowerSaveWhitelistApp(
 	ctx context.Context,
 	name string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerIsPowerSaveWhitelistApp)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerIsPowerSaveWhitelistApp, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerIsPowerSaveWhitelistApp, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1068,19 +1182,13 @@ func (p *DeviceIdleControllerProxy) IsPowerSaveWhitelistApp(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerIsPowerSaveWhitelistApp)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(name)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerIsPowerSaveWhitelistApp, _di, _err)
 				}
 			case 0:
@@ -1088,13 +1196,7 @@ func (p *DeviceIdleControllerProxy) IsPowerSaveWhitelistApp(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerIsPowerSaveWhitelistApp)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerIsPowerSaveWhitelistApp, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1129,6 +1231,14 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveTempWhitelistApp(
 	reasonCode int32,
 	reason string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveTempWhitelistApp)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveTempWhitelistApp, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "J", "I", "I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveTempWhitelistApp, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1137,27 +1247,17 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveTempWhitelistApp(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveTempWhitelistApp)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"J",
-		"I",
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(name)
 		_data.WriteInt64(duration)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(reasonCode)
 		_data.WriteString16(reason)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveTempWhitelistApp, _di, _err)
 				}
 			case 0:
@@ -1173,13 +1273,7 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveTempWhitelistApp(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveTempWhitelistApp)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveTempWhitelistApp, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1208,6 +1302,14 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveTempWhitelistAppForMms(
 	reasonCode int32,
 	reason string,
 ) (_result int64, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveTempWhitelistAppForMms)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveTempWhitelistAppForMms, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveTempWhitelistAppForMms, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1216,25 +1318,16 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveTempWhitelistAppForMms(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveTempWhitelistAppForMms)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(name)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(reasonCode)
 		_data.WriteString16(reason)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveTempWhitelistAppForMms, _di, _err)
 				}
 			case 0:
@@ -1248,13 +1341,7 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveTempWhitelistAppForMms(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveTempWhitelistAppForMms)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveTempWhitelistAppForMms, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1288,6 +1375,14 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveTempWhitelistAppForSms(
 	reasonCode int32,
 	reason string,
 ) (_result int64, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveTempWhitelistAppForSms)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveTempWhitelistAppForSms, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveTempWhitelistAppForSms, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1296,25 +1391,16 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveTempWhitelistAppForSms(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveTempWhitelistAppForSms)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(name)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(reasonCode)
 		_data.WriteString16(reason)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerAddPowerSaveTempWhitelistAppForSms, _di, _err)
 				}
 			case 0:
@@ -1328,13 +1414,7 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveTempWhitelistAppForSms(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveTempWhitelistAppForSms)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerAddPowerSaveTempWhitelistAppForSms, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1368,6 +1448,14 @@ func (p *DeviceIdleControllerProxy) WhitelistAppTemporarily(
 	reasonCode int32,
 	reason string,
 ) (_result int64, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerWhitelistAppTemporarily)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerWhitelistAppTemporarily, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerWhitelistAppTemporarily, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1376,25 +1464,16 @@ func (p *DeviceIdleControllerProxy) WhitelistAppTemporarily(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerWhitelistAppTemporarily)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(name)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(reasonCode)
 		_data.WriteString16(reason)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerWhitelistAppTemporarily, _di, _err)
 				}
 			case 0:
@@ -1408,13 +1487,7 @@ func (p *DeviceIdleControllerProxy) WhitelistAppTemporarily(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerWhitelistAppTemporarily)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerWhitelistAppTemporarily, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1446,6 +1519,14 @@ func (p *DeviceIdleControllerProxy) ExitIdle(
 	ctx context.Context,
 	reason string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerExitIdle)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerExitIdle, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerExitIdle, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1453,19 +1534,13 @@ func (p *DeviceIdleControllerProxy) ExitIdle(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDeviceIdleController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerExitIdle)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(reason)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDeviceIdleController+"."+MethodIDeviceIdleControllerExitIdle, _di, _err)
 				}
 			case 0:
@@ -1473,13 +1548,7 @@ func (p *DeviceIdleControllerProxy) ExitIdle(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDeviceIdleController, MethodIDeviceIdleControllerExitIdle)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDeviceIdleController, MethodIDeviceIdleControllerExitIdle, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1510,9 +1579,73 @@ type DeviceIdleControllerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*DeviceIdleControllerStub)(nil)
+var _ binder.MethodResolver = (*DeviceIdleControllerStub)(nil)
 
 func (s *DeviceIdleControllerStub) Descriptor() string {
 	return DescriptorIDeviceIdleController
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*DeviceIdleControllerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIDeviceIdleController {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIDeviceIdleController, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIDeviceIdleControllerAddPowerSaveWhitelistApp:
+		return binder.MethodMetadata{Code: TransactionIDeviceIdleControllerAddPowerSaveWhitelistApp, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIDeviceIdleControllerAddPowerSaveWhitelistApps:
+		return binder.MethodMetadata{Code: TransactionIDeviceIdleControllerAddPowerSaveWhitelistApps, Signature: []string{"Ljava/util/List;"}}, nil
+	case MethodIDeviceIdleControllerRemovePowerSaveWhitelistApp:
+		return binder.MethodMetadata{Code: TransactionIDeviceIdleControllerRemovePowerSaveWhitelistApp, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIDeviceIdleControllerRemoveSystemPowerWhitelistApp:
+		return binder.MethodMetadata{Code: TransactionIDeviceIdleControllerRemoveSystemPowerWhitelistApp, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIDeviceIdleControllerRestoreSystemPowerWhitelistApp:
+		return binder.MethodMetadata{Code: TransactionIDeviceIdleControllerRestoreSystemPowerWhitelistApp, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIDeviceIdleControllerGetRemovedSystemPowerWhitelistApps:
+		return binder.MethodMetadata{Code: TransactionIDeviceIdleControllerGetRemovedSystemPowerWhitelistApps, Signature: []string{}}, nil
+	case MethodIDeviceIdleControllerGetSystemPowerWhitelistExceptIdle:
+		return binder.MethodMetadata{Code: TransactionIDeviceIdleControllerGetSystemPowerWhitelistExceptIdle, Signature: []string{}}, nil
+	case MethodIDeviceIdleControllerGetSystemPowerWhitelist:
+		return binder.MethodMetadata{Code: TransactionIDeviceIdleControllerGetSystemPowerWhitelist, Signature: []string{}}, nil
+	case MethodIDeviceIdleControllerGetUserPowerWhitelist:
+		return binder.MethodMetadata{Code: TransactionIDeviceIdleControllerGetUserPowerWhitelist, Signature: []string{}}, nil
+	case MethodIDeviceIdleControllerGetFullPowerWhitelistExceptIdle:
+		return binder.MethodMetadata{Code: TransactionIDeviceIdleControllerGetFullPowerWhitelistExceptIdle, Signature: []string{}}, nil
+	case MethodIDeviceIdleControllerGetFullPowerWhitelist:
+		return binder.MethodMetadata{Code: TransactionIDeviceIdleControllerGetFullPowerWhitelist, Signature: []string{}}, nil
+	case MethodIDeviceIdleControllerGetAppIdWhitelistExceptIdle:
+		return binder.MethodMetadata{Code: TransactionIDeviceIdleControllerGetAppIdWhitelistExceptIdle, Signature: []string{}}, nil
+	case MethodIDeviceIdleControllerGetAppIdWhitelist:
+		return binder.MethodMetadata{Code: TransactionIDeviceIdleControllerGetAppIdWhitelist, Signature: []string{}}, nil
+	case MethodIDeviceIdleControllerGetAppIdUserWhitelist:
+		return binder.MethodMetadata{Code: TransactionIDeviceIdleControllerGetAppIdUserWhitelist, Signature: []string{}}, nil
+	case MethodIDeviceIdleControllerGetAppIdTempWhitelist:
+		return binder.MethodMetadata{Code: TransactionIDeviceIdleControllerGetAppIdTempWhitelist, Signature: []string{}}, nil
+	case MethodIDeviceIdleControllerIsPowerSaveWhitelistExceptIdleApp:
+		return binder.MethodMetadata{Code: TransactionIDeviceIdleControllerIsPowerSaveWhitelistExceptIdleApp, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIDeviceIdleControllerIsPowerSaveWhitelistApp:
+		return binder.MethodMetadata{Code: TransactionIDeviceIdleControllerIsPowerSaveWhitelistApp, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIDeviceIdleControllerAddPowerSaveTempWhitelistApp:
+		return binder.MethodMetadata{Code: TransactionIDeviceIdleControllerAddPowerSaveTempWhitelistApp, Signature: []string{"Ljava/lang/String;", "J", "I", "I", "Ljava/lang/String;"}}, nil
+	case MethodIDeviceIdleControllerAddPowerSaveTempWhitelistAppForMms:
+		return binder.MethodMetadata{Code: TransactionIDeviceIdleControllerAddPowerSaveTempWhitelistAppForMms, Signature: []string{"Ljava/lang/String;", "I", "I", "Ljava/lang/String;"}}, nil
+	case MethodIDeviceIdleControllerAddPowerSaveTempWhitelistAppForSms:
+		return binder.MethodMetadata{Code: TransactionIDeviceIdleControllerAddPowerSaveTempWhitelistAppForSms, Signature: []string{"Ljava/lang/String;", "I", "I", "Ljava/lang/String;"}}, nil
+	case MethodIDeviceIdleControllerWhitelistAppTemporarily:
+		return binder.MethodMetadata{Code: TransactionIDeviceIdleControllerWhitelistAppTemporarily, Signature: []string{"Ljava/lang/String;", "I", "I", "Ljava/lang/String;"}}, nil
+	case MethodIDeviceIdleControllerExitIdle:
+		return binder.MethodMetadata{Code: TransactionIDeviceIdleControllerExitIdle, Signature: []string{"Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *DeviceIdleControllerStub) OnTransaction(

@@ -46,6 +46,14 @@ var _ IScreenshotProxy = (*ScreenshotProxyProxy)(nil)
 func (p *ScreenshotProxyProxy) IsNotificationShadeExpanded(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIScreenshotProxy, MethodIScreenshotProxyIsNotificationShadeExpanded)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIScreenshotProxy+"."+MethodIScreenshotProxyIsNotificationShadeExpanded, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIScreenshotProxy+"."+MethodIScreenshotProxyIsNotificationShadeExpanded, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -53,13 +61,18 @@ func (p *ScreenshotProxyProxy) IsNotificationShadeExpanded(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIScreenshotProxy)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIScreenshotProxy, MethodIScreenshotProxyIsNotificationShadeExpanded)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIScreenshotProxy, MethodIScreenshotProxyIsNotificationShadeExpanded, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIScreenshotProxy+"."+MethodIScreenshotProxyIsNotificationShadeExpanded, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -91,33 +104,35 @@ func (p *ScreenshotProxyProxy) DismissKeyguard(
 	ctx context.Context,
 	callback IOnDoneCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIScreenshotProxy, MethodIScreenshotProxyDismissKeyguard)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIScreenshotProxy+"."+MethodIScreenshotProxyDismissKeyguard, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/systemui/screenshot/IOnDoneCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIScreenshotProxy+"."+MethodIScreenshotProxyDismissKeyguard, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIScreenshotProxy+"."+MethodIScreenshotProxyDismissKeyguard, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIScreenshotProxy)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIScreenshotProxy, MethodIScreenshotProxyDismissKeyguard)
-	_compiledDescs := []string{
-		"Lcom/android/systemui/screenshot/IOnDoneCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIScreenshotProxy+"."+MethodIScreenshotProxyDismissKeyguard, _di, _err)
 				}
 			case 0:
@@ -127,13 +142,7 @@ func (p *ScreenshotProxyProxy) DismissKeyguard(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIScreenshotProxy, MethodIScreenshotProxyDismissKeyguard)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIScreenshotProxy, MethodIScreenshotProxyDismissKeyguard, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -172,9 +181,33 @@ type ScreenshotProxyStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ScreenshotProxyStub)(nil)
+var _ binder.MethodResolver = (*ScreenshotProxyStub)(nil)
 
 func (s *ScreenshotProxyStub) Descriptor() string {
 	return DescriptorIScreenshotProxy
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ScreenshotProxyStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIScreenshotProxy {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIScreenshotProxy, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIScreenshotProxyIsNotificationShadeExpanded:
+		return binder.MethodMetadata{Code: TransactionIScreenshotProxyIsNotificationShadeExpanded, Signature: []string{}}, nil
+	case MethodIScreenshotProxyDismissKeyguard:
+		return binder.MethodMetadata{Code: TransactionIScreenshotProxyDismissKeyguard, Signature: []string{"Lcom/android/systemui/screenshot/IOnDoneCallback;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ScreenshotProxyStub) OnTransaction(

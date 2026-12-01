@@ -55,26 +55,27 @@ func (p *HintManagerProxy) CreateHintSession(
 	tids []int32,
 	durationNanos int64,
 ) (_result IHintSession, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIHintManager, MethodIHintManagerCreateHintSession)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIHintManager+"."+MethodIHintManagerCreateHintSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "[I", "J"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIHintManager+"."+MethodIHintManagerCreateHintSession, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHintManager+"."+MethodIHintManagerCreateHintSession, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIHintManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHintManager, MethodIHintManagerCreateHintSession)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"[I",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
@@ -88,11 +89,10 @@ func (p *HintManagerProxy) CreateHintSession(
 		}
 		_data.WriteInt64(durationNanos)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHintManager+"."+MethodIHintManagerCreateHintSession, _di, _err)
 				}
 			case 0:
@@ -113,13 +113,7 @@ func (p *HintManagerProxy) CreateHintSession(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHintManager, MethodIHintManagerCreateHintSession)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHintManager, MethodIHintManagerCreateHintSession, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -161,6 +155,14 @@ func (p *HintManagerProxy) CreateHintSession(
 func (p *HintManagerProxy) GetHintSessionPreferredRate(
 	ctx context.Context,
 ) (_result int64, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIHintManager, MethodIHintManagerGetHintSessionPreferredRate)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIHintManager+"."+MethodIHintManagerGetHintSessionPreferredRate, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIHintManager+"."+MethodIHintManagerGetHintSessionPreferredRate, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -168,13 +170,18 @@ func (p *HintManagerProxy) GetHintSessionPreferredRate(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHintManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHintManager, MethodIHintManagerGetHintSessionPreferredRate)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHintManager, MethodIHintManagerGetHintSessionPreferredRate, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHintManager+"."+MethodIHintManagerGetHintSessionPreferredRate, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -207,25 +214,27 @@ func (p *HintManagerProxy) SetHintSessionThreads(
 	hintSession IHintSession,
 	tids []int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIHintManager, MethodIHintManagerSetHintSessionThreads)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIHintManager+"."+MethodIHintManagerSetHintSessionThreads, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IHintSession;", "[I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIHintManager+"."+MethodIHintManagerSetHintSessionThreads, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHintManager+"."+MethodIHintManagerSetHintSessionThreads, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIHintManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHintManager, MethodIHintManagerSetHintSessionThreads)
-	_compiledDescs := []string{
-		"Landroid/os/IHintSession;",
-		"[I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(hintSession), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -238,11 +247,10 @@ func (p *HintManagerProxy) SetHintSessionThreads(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHintManager+"."+MethodIHintManagerSetHintSessionThreads, _di, _err)
 				}
 			case 0:
@@ -261,13 +269,7 @@ func (p *HintManagerProxy) SetHintSessionThreads(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHintManager, MethodIHintManagerSetHintSessionThreads)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHintManager, MethodIHintManagerSetHintSessionThreads, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -302,33 +304,35 @@ func (p *HintManagerProxy) GetHintSessionThreadIds(
 	ctx context.Context,
 	hintSession IHintSession,
 ) (_result []int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIHintManager, MethodIHintManagerGetHintSessionThreadIds)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIHintManager+"."+MethodIHintManagerGetHintSessionThreadIds, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IHintSession;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIHintManager+"."+MethodIHintManagerGetHintSessionThreadIds, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHintManager+"."+MethodIHintManagerGetHintSessionThreadIds, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIHintManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHintManager, MethodIHintManagerGetHintSessionThreadIds)
-	_compiledDescs := []string{
-		"Landroid/os/IHintSession;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(hintSession), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHintManager+"."+MethodIHintManagerGetHintSessionThreadIds, _di, _err)
 				}
 			case 0:
@@ -338,13 +342,7 @@ func (p *HintManagerProxy) GetHintSessionThreadIds(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHintManager, MethodIHintManagerGetHintSessionThreadIds)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHintManager, MethodIHintManagerGetHintSessionThreadIds, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -401,9 +399,37 @@ type HintManagerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*HintManagerStub)(nil)
+var _ binder.MethodResolver = (*HintManagerStub)(nil)
 
 func (s *HintManagerStub) Descriptor() string {
 	return DescriptorIHintManager
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*HintManagerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIHintManager {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIHintManager, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIHintManagerCreateHintSession:
+		return binder.MethodMetadata{Code: TransactionIHintManagerCreateHintSession, Signature: []string{"Landroid/os/IBinder;", "[I", "J"}}, nil
+	case MethodIHintManagerGetHintSessionPreferredRate:
+		return binder.MethodMetadata{Code: TransactionIHintManagerGetHintSessionPreferredRate, Signature: []string{}}, nil
+	case MethodIHintManagerSetHintSessionThreads:
+		return binder.MethodMetadata{Code: TransactionIHintManagerSetHintSessionThreads, Signature: []string{"Landroid/os/IHintSession;", "[I"}}, nil
+	case MethodIHintManagerGetHintSessionThreadIds:
+		return binder.MethodMetadata{Code: TransactionIHintManagerGetHintSessionThreadIds, Signature: []string{"Landroid/os/IHintSession;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *HintManagerStub) OnTransaction(

@@ -45,6 +45,14 @@ func (p *DisplayManagerCallbackProxy) OnDisplayEvent(
 	displayId int32,
 	event int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDisplayManagerCallback, MethodIDisplayManagerCallbackOnDisplayEvent)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDisplayManagerCallback+"."+MethodIDisplayManagerCallbackOnDisplayEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDisplayManagerCallback+"."+MethodIDisplayManagerCallbackOnDisplayEvent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -52,21 +60,14 @@ func (p *DisplayManagerCallbackProxy) OnDisplayEvent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayManagerCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayManagerCallback, MethodIDisplayManagerCallbackOnDisplayEvent)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(displayId)
 		_data.WriteInt32(event)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayManagerCallback+"."+MethodIDisplayManagerCallbackOnDisplayEvent, _di, _err)
 				}
 			case 0:
@@ -76,13 +77,7 @@ func (p *DisplayManagerCallbackProxy) OnDisplayEvent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayManagerCallback, MethodIDisplayManagerCallbackOnDisplayEvent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayManagerCallback, MethodIDisplayManagerCallbackOnDisplayEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -102,9 +97,31 @@ type DisplayManagerCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*DisplayManagerCallbackStub)(nil)
+var _ binder.MethodResolver = (*DisplayManagerCallbackStub)(nil)
 
 func (s *DisplayManagerCallbackStub) Descriptor() string {
 	return DescriptorIDisplayManagerCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*DisplayManagerCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIDisplayManagerCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIDisplayManagerCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIDisplayManagerCallbackOnDisplayEvent:
+		return binder.MethodMetadata{Code: TransactionIDisplayManagerCallbackOnDisplayEvent, Signature: []string{"I", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *DisplayManagerCallbackStub) OnTransaction(

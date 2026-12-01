@@ -227,6 +227,10 @@ func (*local) ResolveCode(_ context.Context, _ string, method string) (binder.Tr
  if method == "sendList" { return binder.FirstCallTransaction + 1, nil }
  return binder.FirstCallTransaction, nil
 }
+func (b *local) ResolveMethod(ctx context.Context, descriptor binder.Descriptor, method binder.MethodName) (binder.MethodMetadata, error) {
+ code, err := b.ResolveCode(ctx, string(descriptor), string(method))
+ return binder.MethodMetadata{Code: code}, err
+}
 func (*local) Transport() binder.VersionAwareTransport { return nil }
 func (b *local) Transact(ctx context.Context, code binder.TransactionCode, _ binder.TransactionFlags, data *parcel.Parcel) (*parcel.Parcel, error) {
  data.SetPosition(0)

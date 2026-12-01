@@ -45,6 +45,14 @@ func (p *GetEuiccInfoCallbackProxy) OnSuccess(
 	ctx context.Context,
 	euiccInfo telephonyEuicc.EuiccInfo,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGetEuiccInfoCallback, MethodIGetEuiccInfoCallbackOnSuccess)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGetEuiccInfoCallback+"."+MethodIGetEuiccInfoCallbackOnSuccess, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/euicc/EuiccInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGetEuiccInfoCallback+"."+MethodIGetEuiccInfoCallbackOnSuccess, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -52,22 +60,16 @@ func (p *GetEuiccInfoCallbackProxy) OnSuccess(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGetEuiccInfoCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGetEuiccInfoCallback, MethodIGetEuiccInfoCallbackOnSuccess)
-	_compiledDescs := []string{
-		"Landroid/telephony/euicc/EuiccInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := euiccInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGetEuiccInfoCallback+"."+MethodIGetEuiccInfoCallbackOnSuccess, _di, _err)
 				}
 			case 0:
@@ -78,13 +80,7 @@ func (p *GetEuiccInfoCallbackProxy) OnSuccess(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGetEuiccInfoCallback, MethodIGetEuiccInfoCallbackOnSuccess)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGetEuiccInfoCallback, MethodIGetEuiccInfoCallbackOnSuccess, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -104,9 +100,31 @@ type GetEuiccInfoCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*GetEuiccInfoCallbackStub)(nil)
+var _ binder.MethodResolver = (*GetEuiccInfoCallbackStub)(nil)
 
 func (s *GetEuiccInfoCallbackStub) Descriptor() string {
 	return DescriptorIGetEuiccInfoCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*GetEuiccInfoCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIGetEuiccInfoCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIGetEuiccInfoCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIGetEuiccInfoCallbackOnSuccess:
+		return binder.MethodMetadata{Code: TransactionIGetEuiccInfoCallbackOnSuccess, Signature: []string{"Landroid/telephony/euicc/EuiccInfo;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *GetEuiccInfoCallbackStub) OnTransaction(

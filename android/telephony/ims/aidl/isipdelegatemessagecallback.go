@@ -51,6 +51,14 @@ func (p *SipDelegateMessageCallbackProxy) OnMessageReceived(
 	ctx context.Context,
 	message ims.SipMessage,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISipDelegateMessageCallback, MethodISipDelegateMessageCallbackOnMessageReceived)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISipDelegateMessageCallback+"."+MethodISipDelegateMessageCallbackOnMessageReceived, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/ims/SipMessage;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISipDelegateMessageCallback+"."+MethodISipDelegateMessageCallbackOnMessageReceived, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -58,22 +66,16 @@ func (p *SipDelegateMessageCallbackProxy) OnMessageReceived(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISipDelegateMessageCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISipDelegateMessageCallback, MethodISipDelegateMessageCallbackOnMessageReceived)
-	_compiledDescs := []string{
-		"Landroid/telephony/ims/SipMessage;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := message.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISipDelegateMessageCallback+"."+MethodISipDelegateMessageCallbackOnMessageReceived, _di, _err)
 				}
 			case 0:
@@ -84,13 +86,7 @@ func (p *SipDelegateMessageCallbackProxy) OnMessageReceived(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISipDelegateMessageCallback, MethodISipDelegateMessageCallbackOnMessageReceived)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISipDelegateMessageCallback, MethodISipDelegateMessageCallbackOnMessageReceived, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -106,6 +102,14 @@ func (p *SipDelegateMessageCallbackProxy) OnMessageSent(
 	ctx context.Context,
 	viaTransactionId string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISipDelegateMessageCallback, MethodISipDelegateMessageCallbackOnMessageSent)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISipDelegateMessageCallback+"."+MethodISipDelegateMessageCallbackOnMessageSent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISipDelegateMessageCallback+"."+MethodISipDelegateMessageCallbackOnMessageSent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -113,19 +117,13 @@ func (p *SipDelegateMessageCallbackProxy) OnMessageSent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISipDelegateMessageCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISipDelegateMessageCallback, MethodISipDelegateMessageCallbackOnMessageSent)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(viaTransactionId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISipDelegateMessageCallback+"."+MethodISipDelegateMessageCallbackOnMessageSent, _di, _err)
 				}
 			case 0:
@@ -133,13 +131,7 @@ func (p *SipDelegateMessageCallbackProxy) OnMessageSent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISipDelegateMessageCallback, MethodISipDelegateMessageCallbackOnMessageSent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISipDelegateMessageCallback, MethodISipDelegateMessageCallbackOnMessageSent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -156,6 +148,14 @@ func (p *SipDelegateMessageCallbackProxy) OnMessageSendFailure(
 	viaTransactionId string,
 	reason int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISipDelegateMessageCallback, MethodISipDelegateMessageCallbackOnMessageSendFailure)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISipDelegateMessageCallback+"."+MethodISipDelegateMessageCallbackOnMessageSendFailure, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISipDelegateMessageCallback+"."+MethodISipDelegateMessageCallbackOnMessageSendFailure, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -163,21 +163,14 @@ func (p *SipDelegateMessageCallbackProxy) OnMessageSendFailure(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISipDelegateMessageCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISipDelegateMessageCallback, MethodISipDelegateMessageCallbackOnMessageSendFailure)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(viaTransactionId)
 		_data.WriteInt32(reason)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISipDelegateMessageCallback+"."+MethodISipDelegateMessageCallbackOnMessageSendFailure, _di, _err)
 				}
 			case 0:
@@ -187,13 +180,7 @@ func (p *SipDelegateMessageCallbackProxy) OnMessageSendFailure(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISipDelegateMessageCallback, MethodISipDelegateMessageCallbackOnMessageSendFailure)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISipDelegateMessageCallback, MethodISipDelegateMessageCallbackOnMessageSendFailure, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -213,9 +200,35 @@ type SipDelegateMessageCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SipDelegateMessageCallbackStub)(nil)
+var _ binder.MethodResolver = (*SipDelegateMessageCallbackStub)(nil)
 
 func (s *SipDelegateMessageCallbackStub) Descriptor() string {
 	return DescriptorISipDelegateMessageCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SipDelegateMessageCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISipDelegateMessageCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISipDelegateMessageCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISipDelegateMessageCallbackOnMessageReceived:
+		return binder.MethodMetadata{Code: TransactionISipDelegateMessageCallbackOnMessageReceived, Signature: []string{"Landroid/telephony/ims/SipMessage;"}}, nil
+	case MethodISipDelegateMessageCallbackOnMessageSent:
+		return binder.MethodMetadata{Code: TransactionISipDelegateMessageCallbackOnMessageSent, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodISipDelegateMessageCallbackOnMessageSendFailure:
+		return binder.MethodMetadata{Code: TransactionISipDelegateMessageCallbackOnMessageSendFailure, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SipDelegateMessageCallbackStub) OnTransaction(

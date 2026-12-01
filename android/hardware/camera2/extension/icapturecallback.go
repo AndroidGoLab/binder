@@ -67,6 +67,14 @@ func (p *CaptureCallbackProxy) OnCaptureStarted(
 	captureSequenceId int32,
 	timestamp int64,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureStarted)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureStarted, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureStarted, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -74,21 +82,14 @@ func (p *CaptureCallbackProxy) OnCaptureStarted(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICaptureCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureStarted)
-	_compiledDescs := []string{
-		"I",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(captureSequenceId)
 		_data.WriteInt64(timestamp)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureStarted, _di, _err)
 				}
 			case 0:
@@ -98,13 +99,7 @@ func (p *CaptureCallbackProxy) OnCaptureStarted(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureStarted)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureStarted, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -131,6 +126,14 @@ func (p *CaptureCallbackProxy) OnCaptureProcessStarted(
 	ctx context.Context,
 	captureSequenceId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureProcessStarted)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureProcessStarted, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureProcessStarted, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -138,19 +141,13 @@ func (p *CaptureCallbackProxy) OnCaptureProcessStarted(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICaptureCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureProcessStarted)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(captureSequenceId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureProcessStarted, _di, _err)
 				}
 			case 0:
@@ -158,13 +155,7 @@ func (p *CaptureCallbackProxy) OnCaptureProcessStarted(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureProcessStarted)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureProcessStarted, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -191,6 +182,14 @@ func (p *CaptureCallbackProxy) OnCaptureFailed(
 	ctx context.Context,
 	captureSequenceId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureFailed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureFailed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureFailed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -198,19 +197,13 @@ func (p *CaptureCallbackProxy) OnCaptureFailed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICaptureCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureFailed)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(captureSequenceId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureFailed, _di, _err)
 				}
 			case 0:
@@ -218,13 +211,7 @@ func (p *CaptureCallbackProxy) OnCaptureFailed(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureFailed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureFailed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -251,6 +238,14 @@ func (p *CaptureCallbackProxy) OnCaptureSequenceCompleted(
 	ctx context.Context,
 	captureSequenceId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureSequenceCompleted)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureSequenceCompleted, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureSequenceCompleted, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -258,19 +253,13 @@ func (p *CaptureCallbackProxy) OnCaptureSequenceCompleted(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICaptureCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureSequenceCompleted)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(captureSequenceId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureSequenceCompleted, _di, _err)
 				}
 			case 0:
@@ -278,13 +267,7 @@ func (p *CaptureCallbackProxy) OnCaptureSequenceCompleted(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureSequenceCompleted)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureSequenceCompleted, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -311,6 +294,14 @@ func (p *CaptureCallbackProxy) OnCaptureSequenceAborted(
 	ctx context.Context,
 	captureSequenceId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureSequenceAborted)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureSequenceAborted, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureSequenceAborted, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -318,19 +309,13 @@ func (p *CaptureCallbackProxy) OnCaptureSequenceAborted(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICaptureCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureSequenceAborted)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(captureSequenceId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureSequenceAborted, _di, _err)
 				}
 			case 0:
@@ -338,13 +323,7 @@ func (p *CaptureCallbackProxy) OnCaptureSequenceAborted(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureSequenceAborted)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureSequenceAborted, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -373,6 +352,14 @@ func (p *CaptureCallbackProxy) OnCaptureCompleted(
 	requestId int32,
 	results impl.CameraMetadataNative,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureCompleted)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureCompleted, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "I", "Landroid/hardware/camera2/impl/CameraMetadataNative;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureCompleted, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -380,14 +367,7 @@ func (p *CaptureCallbackProxy) OnCaptureCompleted(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICaptureCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureCompleted)
-	_compiledDescs := []string{
-		"J",
-		"I",
-		"Landroid/hardware/camera2/impl/CameraMetadataNative;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(shutterTimestamp)
 		_data.WriteInt32(requestId)
 		_data.WriteInt32(1)
@@ -395,11 +375,10 @@ func (p *CaptureCallbackProxy) OnCaptureCompleted(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureCompleted, _di, _err)
 				}
 			case 0:
@@ -414,13 +393,7 @@ func (p *CaptureCallbackProxy) OnCaptureCompleted(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureCompleted)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureCompleted, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -447,6 +420,14 @@ func (p *CaptureCallbackProxy) OnCaptureProcessProgressed(
 	ctx context.Context,
 	progress int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureProcessProgressed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureProcessProgressed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureProcessProgressed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -454,19 +435,13 @@ func (p *CaptureCallbackProxy) OnCaptureProcessProgressed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICaptureCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureProcessProgressed)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(progress)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureProcessProgressed, _di, _err)
 				}
 			case 0:
@@ -474,13 +449,7 @@ func (p *CaptureCallbackProxy) OnCaptureProcessProgressed(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureProcessProgressed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureProcessProgressed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -508,6 +477,14 @@ func (p *CaptureCallbackProxy) OnCaptureProcessFailed(
 	captureSequenceId int32,
 	captureFailureReason int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureProcessFailed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureProcessFailed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureProcessFailed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -515,21 +492,14 @@ func (p *CaptureCallbackProxy) OnCaptureProcessFailed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICaptureCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureProcessFailed)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(captureSequenceId)
 		_data.WriteInt32(captureFailureReason)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICaptureCallback+"."+MethodICaptureCallbackOnCaptureProcessFailed, _di, _err)
 				}
 			case 0:
@@ -539,13 +509,7 @@ func (p *CaptureCallbackProxy) OnCaptureProcessFailed(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureProcessFailed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICaptureCallback, MethodICaptureCallbackOnCaptureProcessFailed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -576,9 +540,45 @@ type CaptureCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*CaptureCallbackStub)(nil)
+var _ binder.MethodResolver = (*CaptureCallbackStub)(nil)
 
 func (s *CaptureCallbackStub) Descriptor() string {
 	return DescriptorICaptureCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*CaptureCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorICaptureCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorICaptureCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodICaptureCallbackOnCaptureStarted:
+		return binder.MethodMetadata{Code: TransactionICaptureCallbackOnCaptureStarted, Signature: []string{"I", "J"}}, nil
+	case MethodICaptureCallbackOnCaptureProcessStarted:
+		return binder.MethodMetadata{Code: TransactionICaptureCallbackOnCaptureProcessStarted, Signature: []string{"I"}}, nil
+	case MethodICaptureCallbackOnCaptureFailed:
+		return binder.MethodMetadata{Code: TransactionICaptureCallbackOnCaptureFailed, Signature: []string{"I"}}, nil
+	case MethodICaptureCallbackOnCaptureSequenceCompleted:
+		return binder.MethodMetadata{Code: TransactionICaptureCallbackOnCaptureSequenceCompleted, Signature: []string{"I"}}, nil
+	case MethodICaptureCallbackOnCaptureSequenceAborted:
+		return binder.MethodMetadata{Code: TransactionICaptureCallbackOnCaptureSequenceAborted, Signature: []string{"I"}}, nil
+	case MethodICaptureCallbackOnCaptureCompleted:
+		return binder.MethodMetadata{Code: TransactionICaptureCallbackOnCaptureCompleted, Signature: []string{"J", "I", "Landroid/hardware/camera2/impl/CameraMetadataNative;"}}, nil
+	case MethodICaptureCallbackOnCaptureProcessProgressed:
+		return binder.MethodMetadata{Code: TransactionICaptureCallbackOnCaptureProcessProgressed, Signature: []string{"I"}}, nil
+	case MethodICaptureCallbackOnCaptureProcessFailed:
+		return binder.MethodMetadata{Code: TransactionICaptureCallbackOnCaptureProcessFailed, Signature: []string{"I", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *CaptureCallbackStub) OnTransaction(

@@ -71,33 +71,35 @@ func (p *CameraProviderProxy) SetCallback(
 	ctx context.Context,
 	callback ICameraProviderCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICameraProvider, MethodICameraProviderSetCallback, binder.MethodMetadata{Code: TransactionICameraProviderSetCallback, Signature: []string{"Landroid/hardware/camera/provider/ICameraProviderCallback;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICameraProvider+"."+MethodICameraProviderSetCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/camera/provider/ICameraProviderCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICameraProvider+"."+MethodICameraProviderSetCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraProvider+"."+MethodICameraProviderSetCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorICameraProvider)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraProvider, MethodICameraProviderSetCallback)
-	_compiledDescs := []string{
-		"Landroid/hardware/camera/provider/ICameraProviderCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraProvider+"."+MethodICameraProviderSetCallback, _di, _err)
 				}
 			case 0:
@@ -107,13 +109,7 @@ func (p *CameraProviderProxy) SetCallback(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraProvider, MethodICameraProviderSetCallback, TransactionICameraProviderSetCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraProvider, MethodICameraProviderSetCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -147,6 +143,14 @@ func (p *CameraProviderProxy) SetCallback(
 func (p *CameraProviderProxy) GetVendorTags(
 	ctx context.Context,
 ) (_result []common.VendorTagSection, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICameraProvider, MethodICameraProviderGetVendorTags, binder.MethodMetadata{Code: TransactionICameraProviderGetVendorTags, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorICameraProvider+"."+MethodICameraProviderGetVendorTags, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorICameraProvider+"."+MethodICameraProviderGetVendorTags, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -154,13 +158,18 @@ func (p *CameraProviderProxy) GetVendorTags(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICameraProvider)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraProvider, MethodICameraProviderGetVendorTags, TransactionICameraProviderGetVendorTags)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraProvider, MethodICameraProviderGetVendorTags, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraProvider+"."+MethodICameraProviderGetVendorTags, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -209,6 +218,14 @@ func (p *CameraProviderProxy) GetVendorTags(
 func (p *CameraProviderProxy) GetCameraIdList(
 	ctx context.Context,
 ) (_result []string, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICameraProvider, MethodICameraProviderGetCameraIdList, binder.MethodMetadata{Code: TransactionICameraProviderGetCameraIdList, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorICameraProvider+"."+MethodICameraProviderGetCameraIdList, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorICameraProvider+"."+MethodICameraProviderGetCameraIdList, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -216,13 +233,18 @@ func (p *CameraProviderProxy) GetCameraIdList(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICameraProvider)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraProvider, MethodICameraProviderGetCameraIdList, TransactionICameraProviderGetCameraIdList)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraProvider, MethodICameraProviderGetCameraIdList, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraProvider+"."+MethodICameraProviderGetCameraIdList, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -267,31 +289,33 @@ func (p *CameraProviderProxy) GetCameraDeviceInterface(
 	ctx context.Context,
 	cameraDeviceName string,
 ) (_result device.ICameraDevice, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICameraProvider, MethodICameraProviderGetCameraDeviceInterface, binder.MethodMetadata{Code: TransactionICameraProviderGetCameraDeviceInterface, Signature: []string{"Ljava/lang/String;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorICameraProvider+"."+MethodICameraProviderGetCameraDeviceInterface, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorICameraProvider+"."+MethodICameraProviderGetCameraDeviceInterface, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraProvider+"."+MethodICameraProviderGetCameraDeviceInterface, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorICameraProvider)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraProvider, MethodICameraProviderGetCameraDeviceInterface)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(cameraDeviceName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraProvider+"."+MethodICameraProviderGetCameraDeviceInterface, _di, _err)
 				}
 			case 0:
@@ -299,13 +323,7 @@ func (p *CameraProviderProxy) GetCameraDeviceInterface(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraProvider, MethodICameraProviderGetCameraDeviceInterface, TransactionICameraProviderGetCameraDeviceInterface)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraProvider, MethodICameraProviderGetCameraDeviceInterface, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -348,6 +366,14 @@ func (p *CameraProviderProxy) NotifyDeviceStateChange(
 	ctx context.Context,
 	deviceState int64,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICameraProvider, MethodICameraProviderNotifyDeviceStateChange, binder.MethodMetadata{Code: TransactionICameraProviderNotifyDeviceStateChange, Signature: []string{"J"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICameraProvider+"."+MethodICameraProviderNotifyDeviceStateChange, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICameraProvider+"."+MethodICameraProviderNotifyDeviceStateChange, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -355,19 +381,13 @@ func (p *CameraProviderProxy) NotifyDeviceStateChange(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICameraProvider)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraProvider, MethodICameraProviderNotifyDeviceStateChange)
-	_compiledDescs := []string{
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(deviceState)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraProvider+"."+MethodICameraProviderNotifyDeviceStateChange, _di, _err)
 				}
 			case 0:
@@ -375,13 +395,7 @@ func (p *CameraProviderProxy) NotifyDeviceStateChange(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraProvider, MethodICameraProviderNotifyDeviceStateChange, TransactionICameraProviderNotifyDeviceStateChange)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraProvider, MethodICameraProviderNotifyDeviceStateChange, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -407,6 +421,14 @@ func (p *CameraProviderProxy) NotifyDeviceStateChange(
 func (p *CameraProviderProxy) GetConcurrentCameraIds(
 	ctx context.Context,
 ) (_result []ConcurrentCameraIdCombination, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICameraProvider, MethodICameraProviderGetConcurrentCameraIds, binder.MethodMetadata{Code: TransactionICameraProviderGetConcurrentCameraIds, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorICameraProvider+"."+MethodICameraProviderGetConcurrentCameraIds, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorICameraProvider+"."+MethodICameraProviderGetConcurrentCameraIds, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -414,13 +436,18 @@ func (p *CameraProviderProxy) GetConcurrentCameraIds(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICameraProvider)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraProvider, MethodICameraProviderGetConcurrentCameraIds, TransactionICameraProviderGetConcurrentCameraIds)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraProvider, MethodICameraProviderGetConcurrentCameraIds, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraProvider+"."+MethodICameraProviderGetConcurrentCameraIds, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -470,6 +497,14 @@ func (p *CameraProviderProxy) IsConcurrentStreamCombinationSupported(
 	ctx context.Context,
 	configs []CameraIdAndStreamCombination,
 ) (_result bool, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICameraProvider, MethodICameraProviderIsConcurrentStreamCombinationSupported, binder.MethodMetadata{Code: TransactionICameraProviderIsConcurrentStreamCombinationSupported, Signature: []string{"[Landroid/hardware/camera/provider/CameraIdAndStreamCombination;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorICameraProvider+"."+MethodICameraProviderIsConcurrentStreamCombinationSupported, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[Landroid/hardware/camera/provider/CameraIdAndStreamCombination;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorICameraProvider+"."+MethodICameraProviderIsConcurrentStreamCombinationSupported, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -477,12 +512,7 @@ func (p *CameraProviderProxy) IsConcurrentStreamCombinationSupported(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICameraProvider)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraProvider, MethodICameraProviderIsConcurrentStreamCombinationSupported)
-	_compiledDescs := []string{
-		"[Landroid/hardware/camera/provider/CameraIdAndStreamCombination;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		{
 			_data.WriteInt32(int32(len(configs)))
 			for _, _item := range configs {
@@ -493,11 +523,10 @@ func (p *CameraProviderProxy) IsConcurrentStreamCombinationSupported(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraProvider+"."+MethodICameraProviderIsConcurrentStreamCombinationSupported, _di, _err)
 				}
 			case 0:
@@ -513,13 +542,7 @@ func (p *CameraProviderProxy) IsConcurrentStreamCombinationSupported(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraProvider, MethodICameraProviderIsConcurrentStreamCombinationSupported, TransactionICameraProviderIsConcurrentStreamCombinationSupported)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraProvider, MethodICameraProviderIsConcurrentStreamCombinationSupported, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -555,9 +578,43 @@ type CameraProviderStub struct {
 }
 
 var _ binder.TransactionReceiver = (*CameraProviderStub)(nil)
+var _ binder.MethodResolver = (*CameraProviderStub)(nil)
 
 func (s *CameraProviderStub) Descriptor() string {
 	return DescriptorICameraProvider
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*CameraProviderStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorICameraProvider {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorICameraProvider, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodICameraProviderSetCallback:
+		return binder.MethodMetadata{Code: TransactionICameraProviderSetCallback, Signature: []string{"Landroid/hardware/camera/provider/ICameraProviderCallback;"}}, nil
+	case MethodICameraProviderGetVendorTags:
+		return binder.MethodMetadata{Code: TransactionICameraProviderGetVendorTags, Signature: []string{}}, nil
+	case MethodICameraProviderGetCameraIdList:
+		return binder.MethodMetadata{Code: TransactionICameraProviderGetCameraIdList, Signature: []string{}}, nil
+	case MethodICameraProviderGetCameraDeviceInterface:
+		return binder.MethodMetadata{Code: TransactionICameraProviderGetCameraDeviceInterface, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodICameraProviderNotifyDeviceStateChange:
+		return binder.MethodMetadata{Code: TransactionICameraProviderNotifyDeviceStateChange, Signature: []string{"J"}}, nil
+	case MethodICameraProviderGetConcurrentCameraIds:
+		return binder.MethodMetadata{Code: TransactionICameraProviderGetConcurrentCameraIds, Signature: []string{}}, nil
+	case MethodICameraProviderIsConcurrentStreamCombinationSupported:
+		return binder.MethodMetadata{Code: TransactionICameraProviderIsConcurrentStreamCombinationSupported, Signature: []string{"[Landroid/hardware/camera/provider/CameraIdAndStreamCombination;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *CameraProviderStub) OnTransaction(

@@ -47,6 +47,14 @@ func (p *PooledGraphicBufferAllocatorProxy) Allocate(
 	ctx context.Context,
 	desc IPooledGraphicBufferAllocatorDescription,
 ) (_result IPooledGraphicBufferAllocatorAllocation, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIPooledGraphicBufferAllocator, MethodIPooledGraphicBufferAllocatorAllocate, binder.MethodMetadata{Code: TransactionIPooledGraphicBufferAllocatorAllocate, Signature: []string{"Landroid/hardware/media/c2/IPooledGraphicBufferAllocator$Description;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPooledGraphicBufferAllocator+"."+MethodIPooledGraphicBufferAllocatorAllocate, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/media/c2/IPooledGraphicBufferAllocator$Description;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPooledGraphicBufferAllocator+"."+MethodIPooledGraphicBufferAllocatorAllocate, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -54,22 +62,16 @@ func (p *PooledGraphicBufferAllocatorProxy) Allocate(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPooledGraphicBufferAllocator)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPooledGraphicBufferAllocator, MethodIPooledGraphicBufferAllocatorAllocate)
-	_compiledDescs := []string{
-		"Landroid/hardware/media/c2/IPooledGraphicBufferAllocator$Description;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := desc.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPooledGraphicBufferAllocator+"."+MethodIPooledGraphicBufferAllocatorAllocate, _di, _err)
 				}
 			case 0:
@@ -80,13 +82,7 @@ func (p *PooledGraphicBufferAllocatorProxy) Allocate(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPooledGraphicBufferAllocator, MethodIPooledGraphicBufferAllocatorAllocate, TransactionIPooledGraphicBufferAllocatorAllocate)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPooledGraphicBufferAllocator, MethodIPooledGraphicBufferAllocatorAllocate, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -123,6 +119,14 @@ func (p *PooledGraphicBufferAllocatorProxy) Deallocate(
 	ctx context.Context,
 	id int32,
 ) (_result bool, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIPooledGraphicBufferAllocator, MethodIPooledGraphicBufferAllocatorDeallocate, binder.MethodMetadata{Code: TransactionIPooledGraphicBufferAllocatorDeallocate, Signature: []string{"I"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPooledGraphicBufferAllocator+"."+MethodIPooledGraphicBufferAllocatorDeallocate, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPooledGraphicBufferAllocator+"."+MethodIPooledGraphicBufferAllocatorDeallocate, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -130,19 +134,13 @@ func (p *PooledGraphicBufferAllocatorProxy) Deallocate(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPooledGraphicBufferAllocator)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPooledGraphicBufferAllocator, MethodIPooledGraphicBufferAllocatorDeallocate)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(id)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPooledGraphicBufferAllocator+"."+MethodIPooledGraphicBufferAllocatorDeallocate, _di, _err)
 				}
 			case 0:
@@ -150,13 +148,7 @@ func (p *PooledGraphicBufferAllocatorProxy) Deallocate(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPooledGraphicBufferAllocator, MethodIPooledGraphicBufferAllocatorDeallocate, TransactionIPooledGraphicBufferAllocatorDeallocate)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPooledGraphicBufferAllocator, MethodIPooledGraphicBufferAllocatorDeallocate, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -192,9 +184,33 @@ type PooledGraphicBufferAllocatorStub struct {
 }
 
 var _ binder.TransactionReceiver = (*PooledGraphicBufferAllocatorStub)(nil)
+var _ binder.MethodResolver = (*PooledGraphicBufferAllocatorStub)(nil)
 
 func (s *PooledGraphicBufferAllocatorStub) Descriptor() string {
 	return DescriptorIPooledGraphicBufferAllocator
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*PooledGraphicBufferAllocatorStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIPooledGraphicBufferAllocator {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIPooledGraphicBufferAllocator, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIPooledGraphicBufferAllocatorAllocate:
+		return binder.MethodMetadata{Code: TransactionIPooledGraphicBufferAllocatorAllocate, Signature: []string{"Landroid/hardware/media/c2/IPooledGraphicBufferAllocator$Description;"}}, nil
+	case MethodIPooledGraphicBufferAllocatorDeallocate:
+		return binder.MethodMetadata{Code: TransactionIPooledGraphicBufferAllocatorDeallocate, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *PooledGraphicBufferAllocatorStub) OnTransaction(

@@ -56,6 +56,14 @@ func (p *ContentCaptureServiceCallbackProxy) SetContentCaptureWhitelist(
 	packages []string,
 	activities []content.ComponentName,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentCaptureServiceCallback, MethodIContentCaptureServiceCallbackSetContentCaptureWhitelist)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIContentCaptureServiceCallback+"."+MethodIContentCaptureServiceCallbackSetContentCaptureWhitelist, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;", "Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIContentCaptureServiceCallback+"."+MethodIContentCaptureServiceCallbackSetContentCaptureWhitelist, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -63,13 +71,7 @@ func (p *ContentCaptureServiceCallbackProxy) SetContentCaptureWhitelist(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContentCaptureServiceCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentCaptureServiceCallback, MethodIContentCaptureServiceCallbackSetContentCaptureWhitelist)
-	_compiledDescs := []string{
-		"Ljava/util/List;",
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if packages == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -90,11 +92,10 @@ func (p *ContentCaptureServiceCallbackProxy) SetContentCaptureWhitelist(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentCaptureServiceCallback+"."+MethodIContentCaptureServiceCallbackSetContentCaptureWhitelist, _di, _err)
 				}
 			case 0:
@@ -121,13 +122,7 @@ func (p *ContentCaptureServiceCallbackProxy) SetContentCaptureWhitelist(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentCaptureServiceCallback, MethodIContentCaptureServiceCallbackSetContentCaptureWhitelist)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentCaptureServiceCallback, MethodIContentCaptureServiceCallbackSetContentCaptureWhitelist, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -144,6 +139,14 @@ func (p *ContentCaptureServiceCallbackProxy) SetContentCaptureConditions(
 	packageName string,
 	conditions []viewContentcapture.ContentCaptureCondition,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentCaptureServiceCallback, MethodIContentCaptureServiceCallbackSetContentCaptureConditions)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIContentCaptureServiceCallback+"."+MethodIContentCaptureServiceCallbackSetContentCaptureConditions, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIContentCaptureServiceCallback+"."+MethodIContentCaptureServiceCallbackSetContentCaptureConditions, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -151,13 +154,7 @@ func (p *ContentCaptureServiceCallbackProxy) SetContentCaptureConditions(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContentCaptureServiceCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentCaptureServiceCallback, MethodIContentCaptureServiceCallbackSetContentCaptureConditions)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		if conditions == nil {
 			_data.WriteInt32(-1)
@@ -171,11 +168,10 @@ func (p *ContentCaptureServiceCallbackProxy) SetContentCaptureConditions(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentCaptureServiceCallback+"."+MethodIContentCaptureServiceCallbackSetContentCaptureConditions, _di, _err)
 				}
 			case 0:
@@ -195,13 +191,7 @@ func (p *ContentCaptureServiceCallbackProxy) SetContentCaptureConditions(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentCaptureServiceCallback, MethodIContentCaptureServiceCallbackSetContentCaptureConditions)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentCaptureServiceCallback, MethodIContentCaptureServiceCallbackSetContentCaptureConditions, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -216,6 +206,14 @@ func (p *ContentCaptureServiceCallbackProxy) SetContentCaptureConditions(
 func (p *ContentCaptureServiceCallbackProxy) DisableSelf(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentCaptureServiceCallback, MethodIContentCaptureServiceCallbackDisableSelf)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIContentCaptureServiceCallback+"."+MethodIContentCaptureServiceCallbackDisableSelf, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIContentCaptureServiceCallback+"."+MethodIContentCaptureServiceCallbackDisableSelf, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -223,13 +221,18 @@ func (p *ContentCaptureServiceCallbackProxy) DisableSelf(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContentCaptureServiceCallback)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentCaptureServiceCallback, MethodIContentCaptureServiceCallbackDisableSelf)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentCaptureServiceCallback, MethodIContentCaptureServiceCallbackDisableSelf, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentCaptureServiceCallback+"."+MethodIContentCaptureServiceCallbackDisableSelf, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -249,6 +252,14 @@ func (p *ContentCaptureServiceCallbackProxy) WriteSessionFlush(
 	options content.ContentCaptureOptions,
 	flushReason int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentCaptureServiceCallback, MethodIContentCaptureServiceCallbackWriteSessionFlush)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIContentCaptureServiceCallback+"."+MethodIContentCaptureServiceCallbackWriteSessionFlush, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/content/ComponentName;", "Landroid/service/contentcapture/FlushMetrics;", "Landroid/content/ContentCaptureOptions;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIContentCaptureServiceCallback+"."+MethodIContentCaptureServiceCallbackWriteSessionFlush, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -256,16 +267,7 @@ func (p *ContentCaptureServiceCallbackProxy) WriteSessionFlush(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContentCaptureServiceCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentCaptureServiceCallback, MethodIContentCaptureServiceCallbackWriteSessionFlush)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/content/ComponentName;",
-		"Landroid/service/contentcapture/FlushMetrics;",
-		"Landroid/content/ContentCaptureOptions;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(sessionId)
 		_data.WriteInt32(1)
 		if _err := app.MarshalParcel(ctx, _data); _err != nil {
@@ -281,11 +283,10 @@ func (p *ContentCaptureServiceCallbackProxy) WriteSessionFlush(
 		}
 		_data.WriteInt32(flushReason)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentCaptureServiceCallback+"."+MethodIContentCaptureServiceCallbackWriteSessionFlush, _di, _err)
 				}
 			case 0:
@@ -310,13 +311,7 @@ func (p *ContentCaptureServiceCallbackProxy) WriteSessionFlush(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentCaptureServiceCallback, MethodIContentCaptureServiceCallbackWriteSessionFlush)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentCaptureServiceCallback, MethodIContentCaptureServiceCallbackWriteSessionFlush, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -336,9 +331,37 @@ type ContentCaptureServiceCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ContentCaptureServiceCallbackStub)(nil)
+var _ binder.MethodResolver = (*ContentCaptureServiceCallbackStub)(nil)
 
 func (s *ContentCaptureServiceCallbackStub) Descriptor() string {
 	return DescriptorIContentCaptureServiceCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ContentCaptureServiceCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIContentCaptureServiceCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIContentCaptureServiceCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIContentCaptureServiceCallbackSetContentCaptureWhitelist:
+		return binder.MethodMetadata{Code: TransactionIContentCaptureServiceCallbackSetContentCaptureWhitelist, Signature: []string{"Ljava/util/List;", "Ljava/util/List;"}}, nil
+	case MethodIContentCaptureServiceCallbackSetContentCaptureConditions:
+		return binder.MethodMetadata{Code: TransactionIContentCaptureServiceCallbackSetContentCaptureConditions, Signature: []string{"Ljava/lang/String;", "Ljava/util/List;"}}, nil
+	case MethodIContentCaptureServiceCallbackDisableSelf:
+		return binder.MethodMetadata{Code: TransactionIContentCaptureServiceCallbackDisableSelf, Signature: []string{}}, nil
+	case MethodIContentCaptureServiceCallbackWriteSessionFlush:
+		return binder.MethodMetadata{Code: TransactionIContentCaptureServiceCallbackWriteSessionFlush, Signature: []string{"I", "Landroid/content/ComponentName;", "Landroid/service/contentcapture/FlushMetrics;", "Landroid/content/ContentCaptureOptions;", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ContentCaptureServiceCallbackStub) OnTransaction(

@@ -46,6 +46,14 @@ func (p *GetAllProfilesCallbackProxy) OnComplete(
 	resultCode int32,
 	profiles []serviceEuicc.EuiccProfileInfo,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGetAllProfilesCallback, MethodIGetAllProfilesCallbackOnComplete)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGetAllProfilesCallback+"."+MethodIGetAllProfilesCallbackOnComplete, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "[Landroid/service/euicc/EuiccProfileInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGetAllProfilesCallback+"."+MethodIGetAllProfilesCallbackOnComplete, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -53,13 +61,7 @@ func (p *GetAllProfilesCallbackProxy) OnComplete(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGetAllProfilesCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGetAllProfilesCallback, MethodIGetAllProfilesCallbackOnComplete)
-	_compiledDescs := []string{
-		"I",
-		"[Landroid/service/euicc/EuiccProfileInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(resultCode)
 		if profiles == nil {
 			_data.WriteInt32(-1)
@@ -73,11 +75,10 @@ func (p *GetAllProfilesCallbackProxy) OnComplete(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGetAllProfilesCallback+"."+MethodIGetAllProfilesCallbackOnComplete, _di, _err)
 				}
 			case 0:
@@ -97,13 +98,7 @@ func (p *GetAllProfilesCallbackProxy) OnComplete(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGetAllProfilesCallback, MethodIGetAllProfilesCallbackOnComplete)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGetAllProfilesCallback, MethodIGetAllProfilesCallbackOnComplete, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -123,9 +118,31 @@ type GetAllProfilesCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*GetAllProfilesCallbackStub)(nil)
+var _ binder.MethodResolver = (*GetAllProfilesCallbackStub)(nil)
 
 func (s *GetAllProfilesCallbackStub) Descriptor() string {
 	return DescriptorIGetAllProfilesCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*GetAllProfilesCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIGetAllProfilesCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIGetAllProfilesCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIGetAllProfilesCallbackOnComplete:
+		return binder.MethodMetadata{Code: TransactionIGetAllProfilesCallbackOnComplete, Signature: []string{"I", "[Landroid/service/euicc/EuiccProfileInfo;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *GetAllProfilesCallbackStub) OnTransaction(

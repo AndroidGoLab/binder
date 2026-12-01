@@ -47,6 +47,14 @@ func (p *TvInputCallbackProxy) Notify(
 	ctx context.Context,
 	event TvInputEvent,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorITvInputCallback, MethodITvInputCallbackNotify, binder.MethodMetadata{Code: TransactionITvInputCallbackNotify, Signature: []string{"Landroid/hardware/tv/input/TvInputEvent;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvInputCallback+"."+MethodITvInputCallbackNotify, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/tv/input/TvInputEvent;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvInputCallback+"."+MethodITvInputCallbackNotify, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -54,22 +62,16 @@ func (p *TvInputCallbackProxy) Notify(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITvInputCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputCallback, MethodITvInputCallbackNotify)
-	_compiledDescs := []string{
-		"Landroid/hardware/tv/input/TvInputEvent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInputCallback+"."+MethodITvInputCallbackNotify, _di, _err)
 				}
 			case 0:
@@ -80,13 +82,7 @@ func (p *TvInputCallbackProxy) Notify(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITvInputCallback, MethodITvInputCallbackNotify, TransactionITvInputCallbackNotify)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputCallback, MethodITvInputCallbackNotify, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -113,6 +109,14 @@ func (p *TvInputCallbackProxy) NotifyTvMessageEvent(
 	ctx context.Context,
 	event TvMessageEvent,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorITvInputCallback, MethodITvInputCallbackNotifyTvMessageEvent, binder.MethodMetadata{Code: TransactionITvInputCallbackNotifyTvMessageEvent, Signature: []string{"Landroid/hardware/tv/input/TvMessageEvent;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvInputCallback+"."+MethodITvInputCallbackNotifyTvMessageEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/tv/input/TvMessageEvent;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvInputCallback+"."+MethodITvInputCallbackNotifyTvMessageEvent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -120,22 +124,16 @@ func (p *TvInputCallbackProxy) NotifyTvMessageEvent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITvInputCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputCallback, MethodITvInputCallbackNotifyTvMessageEvent)
-	_compiledDescs := []string{
-		"Landroid/hardware/tv/input/TvMessageEvent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInputCallback+"."+MethodITvInputCallbackNotifyTvMessageEvent, _di, _err)
 				}
 			case 0:
@@ -146,13 +144,7 @@ func (p *TvInputCallbackProxy) NotifyTvMessageEvent(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITvInputCallback, MethodITvInputCallbackNotifyTvMessageEvent, TransactionITvInputCallbackNotifyTvMessageEvent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputCallback, MethodITvInputCallbackNotifyTvMessageEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -183,9 +175,33 @@ type TvInputCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*TvInputCallbackStub)(nil)
+var _ binder.MethodResolver = (*TvInputCallbackStub)(nil)
 
 func (s *TvInputCallbackStub) Descriptor() string {
 	return DescriptorITvInputCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*TvInputCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorITvInputCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorITvInputCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodITvInputCallbackNotify:
+		return binder.MethodMetadata{Code: TransactionITvInputCallbackNotify, Signature: []string{"Landroid/hardware/tv/input/TvInputEvent;"}}, nil
+	case MethodITvInputCallbackNotifyTvMessageEvent:
+		return binder.MethodMetadata{Code: TransactionITvInputCallbackNotifyTvMessageEvent, Signature: []string{"Landroid/hardware/tv/input/TvMessageEvent;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *TvInputCallbackStub) OnTransaction(

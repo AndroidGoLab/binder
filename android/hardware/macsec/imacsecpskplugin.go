@@ -58,6 +58,14 @@ func (p *MacsecPskPluginProxy) AddTestKey(
 	CAK []byte,
 	CKN []byte,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIMacsecPskPlugin, MethodIMacsecPskPluginAddTestKey, binder.MethodMetadata{Code: TransactionIMacsecPskPluginAddTestKey, Signature: []string{"[B", "[B", "[B"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginAddTestKey, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "[B", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginAddTestKey, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -65,14 +73,7 @@ func (p *MacsecPskPluginProxy) AddTestKey(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMacsecPskPlugin)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMacsecPskPlugin, MethodIMacsecPskPluginAddTestKey)
-	_compiledDescs := []string{
-		"[B",
-		"[B",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if keyId == nil {
 			_data.WriteInt32(0)
 		} else {
@@ -89,11 +90,10 @@ func (p *MacsecPskPluginProxy) AddTestKey(
 			_data.WriteByteArray(CKN)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginAddTestKey, _di, _err)
 				}
 			case 0:
@@ -117,13 +117,7 @@ func (p *MacsecPskPluginProxy) AddTestKey(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIMacsecPskPlugin, MethodIMacsecPskPluginAddTestKey, TransactionIMacsecPskPluginAddTestKey)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMacsecPskPlugin, MethodIMacsecPskPluginAddTestKey, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -151,6 +145,14 @@ func (p *MacsecPskPluginProxy) CalcIcv(
 	keyId []byte,
 	data []byte,
 ) (_result []byte, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIMacsecPskPlugin, MethodIMacsecPskPluginCalcIcv, binder.MethodMetadata{Code: TransactionIMacsecPskPluginCalcIcv, Signature: []string{"[B", "[B"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginCalcIcv, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginCalcIcv, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -158,13 +160,7 @@ func (p *MacsecPskPluginProxy) CalcIcv(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMacsecPskPlugin)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMacsecPskPlugin, MethodIMacsecPskPluginCalcIcv)
-	_compiledDescs := []string{
-		"[B",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if keyId == nil {
 			_data.WriteInt32(0)
 		} else {
@@ -176,11 +172,10 @@ func (p *MacsecPskPluginProxy) CalcIcv(
 			_data.WriteByteArray(data)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginCalcIcv, _di, _err)
 				}
 			case 0:
@@ -198,13 +193,7 @@ func (p *MacsecPskPluginProxy) CalcIcv(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIMacsecPskPlugin, MethodIMacsecPskPluginCalcIcv, TransactionIMacsecPskPluginCalcIcv)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMacsecPskPlugin, MethodIMacsecPskPluginCalcIcv, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -238,6 +227,14 @@ func (p *MacsecPskPluginProxy) GenerateSak(
 	data []byte,
 	sakLength int32,
 ) (_result []byte, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIMacsecPskPlugin, MethodIMacsecPskPluginGenerateSak, binder.MethodMetadata{Code: TransactionIMacsecPskPluginGenerateSak, Signature: []string{"[B", "[B", "I"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginGenerateSak, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "[B", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginGenerateSak, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -245,14 +242,7 @@ func (p *MacsecPskPluginProxy) GenerateSak(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMacsecPskPlugin)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMacsecPskPlugin, MethodIMacsecPskPluginGenerateSak)
-	_compiledDescs := []string{
-		"[B",
-		"[B",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if keyId == nil {
 			_data.WriteInt32(0)
 		} else {
@@ -265,11 +255,10 @@ func (p *MacsecPskPluginProxy) GenerateSak(
 		}
 		_data.WriteInt32(sakLength)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginGenerateSak, _di, _err)
 				}
 			case 0:
@@ -289,13 +278,7 @@ func (p *MacsecPskPluginProxy) GenerateSak(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIMacsecPskPlugin, MethodIMacsecPskPluginGenerateSak, TransactionIMacsecPskPluginGenerateSak)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMacsecPskPlugin, MethodIMacsecPskPluginGenerateSak, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -328,6 +311,14 @@ func (p *MacsecPskPluginProxy) WrapSak(
 	keyId []byte,
 	sak []byte,
 ) (_result []byte, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIMacsecPskPlugin, MethodIMacsecPskPluginWrapSak, binder.MethodMetadata{Code: TransactionIMacsecPskPluginWrapSak, Signature: []string{"[B", "[B"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginWrapSak, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginWrapSak, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -335,13 +326,7 @@ func (p *MacsecPskPluginProxy) WrapSak(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMacsecPskPlugin)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMacsecPskPlugin, MethodIMacsecPskPluginWrapSak)
-	_compiledDescs := []string{
-		"[B",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if keyId == nil {
 			_data.WriteInt32(0)
 		} else {
@@ -353,11 +338,10 @@ func (p *MacsecPskPluginProxy) WrapSak(
 			_data.WriteByteArray(sak)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginWrapSak, _di, _err)
 				}
 			case 0:
@@ -375,13 +359,7 @@ func (p *MacsecPskPluginProxy) WrapSak(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIMacsecPskPlugin, MethodIMacsecPskPluginWrapSak, TransactionIMacsecPskPluginWrapSak)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMacsecPskPlugin, MethodIMacsecPskPluginWrapSak, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -414,6 +392,14 @@ func (p *MacsecPskPluginProxy) UnwrapSak(
 	keyId []byte,
 	sak []byte,
 ) (_result []byte, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIMacsecPskPlugin, MethodIMacsecPskPluginUnwrapSak, binder.MethodMetadata{Code: TransactionIMacsecPskPluginUnwrapSak, Signature: []string{"[B", "[B"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginUnwrapSak, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginUnwrapSak, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -421,13 +407,7 @@ func (p *MacsecPskPluginProxy) UnwrapSak(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMacsecPskPlugin)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMacsecPskPlugin, MethodIMacsecPskPluginUnwrapSak)
-	_compiledDescs := []string{
-		"[B",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if keyId == nil {
 			_data.WriteInt32(0)
 		} else {
@@ -439,11 +419,10 @@ func (p *MacsecPskPluginProxy) UnwrapSak(
 			_data.WriteByteArray(sak)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMacsecPskPlugin+"."+MethodIMacsecPskPluginUnwrapSak, _di, _err)
 				}
 			case 0:
@@ -461,13 +440,7 @@ func (p *MacsecPskPluginProxy) UnwrapSak(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIMacsecPskPlugin, MethodIMacsecPskPluginUnwrapSak, TransactionIMacsecPskPluginUnwrapSak)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMacsecPskPlugin, MethodIMacsecPskPluginUnwrapSak, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -503,9 +476,39 @@ type MacsecPskPluginStub struct {
 }
 
 var _ binder.TransactionReceiver = (*MacsecPskPluginStub)(nil)
+var _ binder.MethodResolver = (*MacsecPskPluginStub)(nil)
 
 func (s *MacsecPskPluginStub) Descriptor() string {
 	return DescriptorIMacsecPskPlugin
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*MacsecPskPluginStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIMacsecPskPlugin {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIMacsecPskPlugin, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIMacsecPskPluginAddTestKey:
+		return binder.MethodMetadata{Code: TransactionIMacsecPskPluginAddTestKey, Signature: []string{"[B", "[B", "[B"}}, nil
+	case MethodIMacsecPskPluginCalcIcv:
+		return binder.MethodMetadata{Code: TransactionIMacsecPskPluginCalcIcv, Signature: []string{"[B", "[B"}}, nil
+	case MethodIMacsecPskPluginGenerateSak:
+		return binder.MethodMetadata{Code: TransactionIMacsecPskPluginGenerateSak, Signature: []string{"[B", "[B", "I"}}, nil
+	case MethodIMacsecPskPluginWrapSak:
+		return binder.MethodMetadata{Code: TransactionIMacsecPskPluginWrapSak, Signature: []string{"[B", "[B"}}, nil
+	case MethodIMacsecPskPluginUnwrapSak:
+		return binder.MethodMetadata{Code: TransactionIMacsecPskPluginUnwrapSak, Signature: []string{"[B", "[B"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *MacsecPskPluginStub) OnTransaction(

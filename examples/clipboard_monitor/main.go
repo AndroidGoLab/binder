@@ -123,6 +123,11 @@ func setPrimaryClipText(
 	label string,
 	text string,
 ) (_err error) {
+	metadata, err := remote.ResolveMethod(ctx, content.DescriptorIClipboard, content.MethodIClipboardSetPrimaryClip)
+	if err != nil {
+		return fmt.Errorf("resolving setPrimaryClip: %w", err)
+	}
+	sig := metadata.Signature
 	identity := remote.Identity()
 
 	data := parcel.New()
@@ -135,13 +140,6 @@ func setPrimaryClipText(
 	}()
 
 	data.WriteInterfaceToken(content.DescriptorIClipboard)
-
-	// Resolve the method signature to handle version-aware parameter ordering.
-	sig := binder.ResolveMethodSignature(
-		remote, ctx,
-		content.DescriptorIClipboard,
-		content.MethodIClipboardSetPrimaryClip,
-	)
 
 	compiledDescs := []string{
 		"Landroid/content/ClipData;",
@@ -191,18 +189,7 @@ func setPrimaryClipText(
 		}
 	}
 
-	code, err := remote.ResolveCode(
-		ctx,
-		content.DescriptorIClipboard,
-		content.MethodIClipboardSetPrimaryClip,
-	)
-	if err != nil {
-		return fmt.Errorf("resolving %s.%s: %w",
-			content.DescriptorIClipboard,
-			content.MethodIClipboardSetPrimaryClip, err)
-	}
-
-	reply, err := remote.Transact(ctx, code, 0, data)
+	reply, err := remote.Transact(ctx, metadata.Code, 0, data)
 	switch {
 	case reply != nil && reply != data:
 		defer
@@ -229,6 +216,11 @@ func getPrimaryClipText(
 	remote binder.IBinder,
 ) (_ content.ClipData, _err error) {
 	var empty content.ClipData
+	metadata, err := remote.ResolveMethod(ctx, content.DescriptorIClipboard, content.MethodIClipboardGetPrimaryClip)
+	if err != nil {
+		return empty, fmt.Errorf("resolving getPrimaryClip: %w", err)
+	}
+	sig := metadata.Signature
 	identity := remote.Identity()
 
 	data := parcel.New()
@@ -241,12 +233,6 @@ func getPrimaryClipText(
 	}()
 
 	data.WriteInterfaceToken(content.DescriptorIClipboard)
-
-	sig := binder.ResolveMethodSignature(
-		remote, ctx,
-		content.DescriptorIClipboard,
-		content.MethodIClipboardGetPrimaryClip,
-	)
 
 	compiledDescs := []string{
 		"Ljava/lang/String;",
@@ -276,18 +262,7 @@ func getPrimaryClipText(
 		}
 	}
 
-	code, err := remote.ResolveCode(
-		ctx,
-		content.DescriptorIClipboard,
-		content.MethodIClipboardGetPrimaryClip,
-	)
-	if err != nil {
-		return empty, fmt.Errorf("resolving %s.%s: %w",
-			content.DescriptorIClipboard,
-			content.MethodIClipboardGetPrimaryClip, err)
-	}
-
-	reply, err := remote.Transact(ctx, code, 0, data)
+	reply, err := remote.Transact(ctx, metadata.Code, 0, data)
 	switch {
 	case reply != nil && reply != data:
 		defer

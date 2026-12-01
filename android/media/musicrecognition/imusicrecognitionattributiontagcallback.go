@@ -43,6 +43,14 @@ var _ IMusicRecognitionAttributionTagCallback = (*MusicRecognitionAttributionTag
 func (p *MusicRecognitionAttributionTagCallbackProxy) OnAttributionTag(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMusicRecognitionAttributionTagCallback, MethodIMusicRecognitionAttributionTagCallbackOnAttributionTag)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMusicRecognitionAttributionTagCallback+"."+MethodIMusicRecognitionAttributionTagCallbackOnAttributionTag, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMusicRecognitionAttributionTagCallback+"."+MethodIMusicRecognitionAttributionTagCallbackOnAttributionTag, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -51,19 +59,13 @@ func (p *MusicRecognitionAttributionTagCallbackProxy) OnAttributionTag(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMusicRecognitionAttributionTagCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMusicRecognitionAttributionTagCallback, MethodIMusicRecognitionAttributionTagCallbackOnAttributionTag)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(_identity.AttributionTag)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMusicRecognitionAttributionTagCallback+"."+MethodIMusicRecognitionAttributionTagCallbackOnAttributionTag, _di, _err)
 				}
 			case 0:
@@ -71,13 +73,7 @@ func (p *MusicRecognitionAttributionTagCallbackProxy) OnAttributionTag(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMusicRecognitionAttributionTagCallback, MethodIMusicRecognitionAttributionTagCallbackOnAttributionTag)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMusicRecognitionAttributionTagCallback, MethodIMusicRecognitionAttributionTagCallbackOnAttributionTag, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -97,9 +93,31 @@ type MusicRecognitionAttributionTagCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*MusicRecognitionAttributionTagCallbackStub)(nil)
+var _ binder.MethodResolver = (*MusicRecognitionAttributionTagCallbackStub)(nil)
 
 func (s *MusicRecognitionAttributionTagCallbackStub) Descriptor() string {
 	return DescriptorIMusicRecognitionAttributionTagCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*MusicRecognitionAttributionTagCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIMusicRecognitionAttributionTagCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIMusicRecognitionAttributionTagCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIMusicRecognitionAttributionTagCallbackOnAttributionTag:
+		return binder.MethodMetadata{Code: TransactionIMusicRecognitionAttributionTagCallbackOnAttributionTag, Signature: []string{"Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *MusicRecognitionAttributionTagCallbackStub) OnTransaction(

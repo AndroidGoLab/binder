@@ -78,27 +78,27 @@ func (p *SliceManagerProxy) PinSlice(
 	specs []SliceSpec,
 	token binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISliceManager, MethodISliceManagerPinSlice)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISliceManager+"."+MethodISliceManagerPinSlice, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/net/Uri;", "[Landroid/app/slice/SliceSpec;", "Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISliceManager+"."+MethodISliceManagerPinSlice, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerPinSlice, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISliceManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISliceManager, MethodISliceManagerPinSlice)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/net/Uri;",
-		"[Landroid/app/slice/SliceSpec;",
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(pkg)
 		_data.WriteInt32(1)
 		if _err := uri.MarshalParcel(ctx, _data); _err != nil {
@@ -119,11 +119,10 @@ func (p *SliceManagerProxy) PinSlice(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISliceManager+"."+MethodISliceManagerPinSlice, _di, _err)
 				}
 			case 0:
@@ -152,13 +151,7 @@ func (p *SliceManagerProxy) PinSlice(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISliceManager, MethodISliceManagerPinSlice)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISliceManager, MethodISliceManagerPinSlice, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -195,26 +188,27 @@ func (p *SliceManagerProxy) UnpinSlice(
 	uri net.Uri,
 	token binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISliceManager, MethodISliceManagerUnpinSlice)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISliceManager+"."+MethodISliceManagerUnpinSlice, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/net/Uri;", "Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISliceManager+"."+MethodISliceManagerUnpinSlice, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerUnpinSlice, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISliceManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISliceManager, MethodISliceManagerUnpinSlice)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/net/Uri;",
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(pkg)
 		_data.WriteInt32(1)
 		if _err := uri.MarshalParcel(ctx, _data); _err != nil {
@@ -224,11 +218,10 @@ func (p *SliceManagerProxy) UnpinSlice(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISliceManager+"."+MethodISliceManagerUnpinSlice, _di, _err)
 				}
 			case 0:
@@ -245,13 +238,7 @@ func (p *SliceManagerProxy) UnpinSlice(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISliceManager, MethodISliceManagerUnpinSlice)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISliceManager, MethodISliceManagerUnpinSlice, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -286,6 +273,14 @@ func (p *SliceManagerProxy) HasSliceAccess(
 	ctx context.Context,
 	pkg string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISliceManager, MethodISliceManagerHasSliceAccess)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISliceManager+"."+MethodISliceManagerHasSliceAccess, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISliceManager+"."+MethodISliceManagerHasSliceAccess, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -293,19 +288,13 @@ func (p *SliceManagerProxy) HasSliceAccess(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISliceManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISliceManager, MethodISliceManagerHasSliceAccess)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(pkg)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISliceManager+"."+MethodISliceManagerHasSliceAccess, _di, _err)
 				}
 			case 0:
@@ -313,13 +302,7 @@ func (p *SliceManagerProxy) HasSliceAccess(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISliceManager, MethodISliceManagerHasSliceAccess)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISliceManager, MethodISliceManagerHasSliceAccess, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -352,36 +335,37 @@ func (p *SliceManagerProxy) GetPinnedSpecs(
 	uri net.Uri,
 	pkg string,
 ) (_result []SliceSpec, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISliceManager, MethodISliceManagerGetPinnedSpecs)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISliceManager+"."+MethodISliceManagerGetPinnedSpecs, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/Uri;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISliceManager+"."+MethodISliceManagerGetPinnedSpecs, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerGetPinnedSpecs, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISliceManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISliceManager, MethodISliceManagerGetPinnedSpecs)
-	_compiledDescs := []string{
-		"Landroid/net/Uri;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(pkg)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISliceManager+"."+MethodISliceManagerGetPinnedSpecs, _di, _err)
 				}
 			case 0:
@@ -394,13 +378,7 @@ func (p *SliceManagerProxy) GetPinnedSpecs(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISliceManager, MethodISliceManagerGetPinnedSpecs)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISliceManager, MethodISliceManagerGetPinnedSpecs, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -458,31 +436,33 @@ func (p *SliceManagerProxy) GetPinnedSlices(
 	ctx context.Context,
 	pkg string,
 ) (_result []net.Uri, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISliceManager, MethodISliceManagerGetPinnedSlices)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISliceManager+"."+MethodISliceManagerGetPinnedSlices, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISliceManager+"."+MethodISliceManagerGetPinnedSlices, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerGetPinnedSlices, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISliceManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISliceManager, MethodISliceManagerGetPinnedSlices)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(pkg)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISliceManager+"."+MethodISliceManagerGetPinnedSlices, _di, _err)
 				}
 			case 0:
@@ -490,13 +470,7 @@ func (p *SliceManagerProxy) GetPinnedSlices(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISliceManager, MethodISliceManagerGetPinnedSlices)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISliceManager, MethodISliceManagerGetPinnedSlices, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -554,6 +528,14 @@ func (p *SliceManagerProxy) GetBackupPayload(
 	ctx context.Context,
 	user int32,
 ) (_result []byte, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISliceManager, MethodISliceManagerGetBackupPayload)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISliceManager+"."+MethodISliceManagerGetBackupPayload, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISliceManager+"."+MethodISliceManagerGetBackupPayload, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -561,19 +543,13 @@ func (p *SliceManagerProxy) GetBackupPayload(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISliceManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISliceManager, MethodISliceManagerGetBackupPayload)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(user)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISliceManager+"."+MethodISliceManagerGetBackupPayload, _di, _err)
 				}
 			case 0:
@@ -581,13 +557,7 @@ func (p *SliceManagerProxy) GetBackupPayload(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISliceManager, MethodISliceManagerGetBackupPayload)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISliceManager, MethodISliceManagerGetBackupPayload, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -620,6 +590,14 @@ func (p *SliceManagerProxy) ApplyRestore(
 	payload []byte,
 	user int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISliceManager, MethodISliceManagerApplyRestore)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISliceManager+"."+MethodISliceManagerApplyRestore, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISliceManager+"."+MethodISliceManagerApplyRestore, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -627,21 +605,14 @@ func (p *SliceManagerProxy) ApplyRestore(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISliceManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISliceManager, MethodISliceManagerApplyRestore)
-	_compiledDescs := []string{
-		"[B",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteByteArray(payload)
 		_data.WriteInt32(user)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISliceManager+"."+MethodISliceManagerApplyRestore, _di, _err)
 				}
 			case 0:
@@ -651,13 +622,7 @@ func (p *SliceManagerProxy) ApplyRestore(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISliceManager, MethodISliceManagerApplyRestore)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISliceManager, MethodISliceManagerApplyRestore, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -686,26 +651,27 @@ func (p *SliceManagerProxy) GrantSlicePermission(
 	toPkg string,
 	uri net.Uri,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISliceManager, MethodISliceManagerGrantSlicePermission)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISliceManager+"."+MethodISliceManagerGrantSlicePermission, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Landroid/net/Uri;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISliceManager+"."+MethodISliceManagerGrantSlicePermission, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerGrantSlicePermission, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISliceManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISliceManager, MethodISliceManagerGrantSlicePermission)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Landroid/net/Uri;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(callingPkg)
 		_data.WriteString16(toPkg)
 		_data.WriteInt32(1)
@@ -713,11 +679,10 @@ func (p *SliceManagerProxy) GrantSlicePermission(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISliceManager+"."+MethodISliceManagerGrantSlicePermission, _di, _err)
 				}
 			case 0:
@@ -732,13 +697,7 @@ func (p *SliceManagerProxy) GrantSlicePermission(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISliceManager, MethodISliceManagerGrantSlicePermission)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISliceManager, MethodISliceManagerGrantSlicePermission, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -775,26 +734,27 @@ func (p *SliceManagerProxy) RevokeSlicePermission(
 	toPkg string,
 	uri net.Uri,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISliceManager, MethodISliceManagerRevokeSlicePermission)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISliceManager+"."+MethodISliceManagerRevokeSlicePermission, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Landroid/net/Uri;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISliceManager+"."+MethodISliceManagerRevokeSlicePermission, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerRevokeSlicePermission, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISliceManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISliceManager, MethodISliceManagerRevokeSlicePermission)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Landroid/net/Uri;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(callingPkg)
 		_data.WriteString16(toPkg)
 		_data.WriteInt32(1)
@@ -802,11 +762,10 @@ func (p *SliceManagerProxy) RevokeSlicePermission(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISliceManager+"."+MethodISliceManagerRevokeSlicePermission, _di, _err)
 				}
 			case 0:
@@ -821,13 +780,7 @@ func (p *SliceManagerProxy) RevokeSlicePermission(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISliceManager, MethodISliceManagerRevokeSlicePermission)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISliceManager, MethodISliceManagerRevokeSlicePermission, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -866,28 +819,27 @@ func (p *SliceManagerProxy) CheckSlicePermission(
 	uid int32,
 	autoGrantPermissions []string,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISliceManager, MethodISliceManagerCheckSlicePermission)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISliceManager+"."+MethodISliceManagerCheckSlicePermission, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/Uri;", "Ljava/lang/String;", "I", "I", "[Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISliceManager+"."+MethodISliceManagerCheckSlicePermission, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerCheckSlicePermission, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISliceManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISliceManager, MethodISliceManagerCheckSlicePermission)
-	_compiledDescs := []string{
-		"Landroid/net/Uri;",
-		"Ljava/lang/String;",
-		"I",
-		"I",
-		"[Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -904,11 +856,10 @@ func (p *SliceManagerProxy) CheckSlicePermission(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISliceManager+"."+MethodISliceManagerCheckSlicePermission, _di, _err)
 				}
 			case 0:
@@ -934,13 +885,7 @@ func (p *SliceManagerProxy) CheckSlicePermission(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISliceManager, MethodISliceManagerCheckSlicePermission)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISliceManager, MethodISliceManagerCheckSlicePermission, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -983,27 +928,27 @@ func (p *SliceManagerProxy) GrantPermissionFromUser(
 	callingPkg string,
 	allSlices bool,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISliceManager, MethodISliceManagerGrantPermissionFromUser)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISliceManager+"."+MethodISliceManagerGrantPermissionFromUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/Uri;", "Ljava/lang/String;", "Ljava/lang/String;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISliceManager+"."+MethodISliceManagerGrantPermissionFromUser, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISliceManager+"."+MethodISliceManagerGrantPermissionFromUser, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISliceManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISliceManager, MethodISliceManagerGrantPermissionFromUser)
-	_compiledDescs := []string{
-		"Landroid/net/Uri;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -1012,11 +957,10 @@ func (p *SliceManagerProxy) GrantPermissionFromUser(
 		_data.WriteString16(callingPkg)
 		_data.WriteBool(allSlices)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISliceManager+"."+MethodISliceManagerGrantPermissionFromUser, _di, _err)
 				}
 			case 0:
@@ -1033,13 +977,7 @@ func (p *SliceManagerProxy) GrantPermissionFromUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISliceManager, MethodISliceManagerGrantPermissionFromUser)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISliceManager, MethodISliceManagerGrantPermissionFromUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1078,9 +1016,51 @@ type SliceManagerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SliceManagerStub)(nil)
+var _ binder.MethodResolver = (*SliceManagerStub)(nil)
 
 func (s *SliceManagerStub) Descriptor() string {
 	return DescriptorISliceManager
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SliceManagerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISliceManager {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISliceManager, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISliceManagerPinSlice:
+		return binder.MethodMetadata{Code: TransactionISliceManagerPinSlice, Signature: []string{"Ljava/lang/String;", "Landroid/net/Uri;", "[Landroid/app/slice/SliceSpec;", "Landroid/os/IBinder;"}}, nil
+	case MethodISliceManagerUnpinSlice:
+		return binder.MethodMetadata{Code: TransactionISliceManagerUnpinSlice, Signature: []string{"Ljava/lang/String;", "Landroid/net/Uri;", "Landroid/os/IBinder;"}}, nil
+	case MethodISliceManagerHasSliceAccess:
+		return binder.MethodMetadata{Code: TransactionISliceManagerHasSliceAccess, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodISliceManagerGetPinnedSpecs:
+		return binder.MethodMetadata{Code: TransactionISliceManagerGetPinnedSpecs, Signature: []string{"Landroid/net/Uri;", "Ljava/lang/String;"}}, nil
+	case MethodISliceManagerGetPinnedSlices:
+		return binder.MethodMetadata{Code: TransactionISliceManagerGetPinnedSlices, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodISliceManagerGetBackupPayload:
+		return binder.MethodMetadata{Code: TransactionISliceManagerGetBackupPayload, Signature: []string{"I"}}, nil
+	case MethodISliceManagerApplyRestore:
+		return binder.MethodMetadata{Code: TransactionISliceManagerApplyRestore, Signature: []string{"[B", "I"}}, nil
+	case MethodISliceManagerGrantSlicePermission:
+		return binder.MethodMetadata{Code: TransactionISliceManagerGrantSlicePermission, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "Landroid/net/Uri;"}}, nil
+	case MethodISliceManagerRevokeSlicePermission:
+		return binder.MethodMetadata{Code: TransactionISliceManagerRevokeSlicePermission, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "Landroid/net/Uri;"}}, nil
+	case MethodISliceManagerCheckSlicePermission:
+		return binder.MethodMetadata{Code: TransactionISliceManagerCheckSlicePermission, Signature: []string{"Landroid/net/Uri;", "Ljava/lang/String;", "I", "I", "[Ljava/lang/String;"}}, nil
+	case MethodISliceManagerGrantPermissionFromUser:
+		return binder.MethodMetadata{Code: TransactionISliceManagerGrantPermissionFromUser, Signature: []string{"Landroid/net/Uri;", "Ljava/lang/String;", "Ljava/lang/String;", "Z"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SliceManagerStub) OnTransaction(

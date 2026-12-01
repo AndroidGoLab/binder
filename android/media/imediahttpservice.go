@@ -43,25 +43,38 @@ var _ IMediaHTTPService = (*MediaHTTPServiceProxy)(nil)
 func (p *MediaHTTPServiceProxy) MakeHTTPConnection(
 	ctx context.Context,
 ) (_result IMediaHTTPConnection, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaHTTPService, MethodIMediaHTTPServiceMakeHTTPConnection)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMediaHTTPService+"."+MethodIMediaHTTPServiceMakeHTTPConnection, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMediaHTTPService+"."+MethodIMediaHTTPServiceMakeHTTPConnection, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaHTTPService+"."+MethodIMediaHTTPServiceMakeHTTPConnection, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIMediaHTTPService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaHTTPService, MethodIMediaHTTPServiceMakeHTTPConnection)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaHTTPService, MethodIMediaHTTPServiceMakeHTTPConnection, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaHTTPService+"."+MethodIMediaHTTPServiceMakeHTTPConnection, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -108,9 +121,31 @@ type MediaHTTPServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*MediaHTTPServiceStub)(nil)
+var _ binder.MethodResolver = (*MediaHTTPServiceStub)(nil)
 
 func (s *MediaHTTPServiceStub) Descriptor() string {
 	return DescriptorIMediaHTTPService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*MediaHTTPServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIMediaHTTPService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIMediaHTTPService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIMediaHTTPServiceMakeHTTPConnection:
+		return binder.MethodMetadata{Code: TransactionIMediaHTTPServiceMakeHTTPConnection, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *MediaHTTPServiceStub) OnTransaction(

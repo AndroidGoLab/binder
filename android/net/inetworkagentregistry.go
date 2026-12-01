@@ -99,6 +99,14 @@ func (p *NetworkAgentRegistryProxy) SendNetworkCapabilities(
 	if nc != nil {
 		return fmt.Errorf("android.net.NetworkCapabilities nc: %w", parcel.ErrIncompleteCodec)
 	}
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendNetworkCapabilities)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendNetworkCapabilities, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/NetworkCapabilities;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendNetworkCapabilities, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -106,19 +114,13 @@ func (p *NetworkAgentRegistryProxy) SendNetworkCapabilities(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkAgentRegistry)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendNetworkCapabilities)
-	_compiledDescs := []string{
-		"Landroid/net/NetworkCapabilities;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(0)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendNetworkCapabilities, _di, _err)
 				}
 			case 0:
@@ -126,13 +128,7 @@ func (p *NetworkAgentRegistryProxy) SendNetworkCapabilities(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendNetworkCapabilities)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendNetworkCapabilities, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -151,6 +147,14 @@ func (p *NetworkAgentRegistryProxy) SendLinkProperties(
 	if lp != nil {
 		return fmt.Errorf("android.net.LinkProperties lp: %w", parcel.ErrIncompleteCodec)
 	}
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendLinkProperties)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendLinkProperties, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/LinkProperties;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendLinkProperties, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -158,19 +162,13 @@ func (p *NetworkAgentRegistryProxy) SendLinkProperties(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkAgentRegistry)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendLinkProperties)
-	_compiledDescs := []string{
-		"Landroid/net/LinkProperties;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(0)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendLinkProperties, _di, _err)
 				}
 			case 0:
@@ -178,13 +176,7 @@ func (p *NetworkAgentRegistryProxy) SendLinkProperties(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendLinkProperties)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendLinkProperties, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -203,6 +195,14 @@ func (p *NetworkAgentRegistryProxy) SendNetworkInfo(
 	if info != nil {
 		return fmt.Errorf("android.net.NetworkInfo info: %w", parcel.ErrIncompleteCodec)
 	}
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendNetworkInfo)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendNetworkInfo, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/NetworkInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendNetworkInfo, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -210,19 +210,13 @@ func (p *NetworkAgentRegistryProxy) SendNetworkInfo(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkAgentRegistry)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendNetworkInfo)
-	_compiledDescs := []string{
-		"Landroid/net/NetworkInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(0)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendNetworkInfo, _di, _err)
 				}
 			case 0:
@@ -230,13 +224,7 @@ func (p *NetworkAgentRegistryProxy) SendNetworkInfo(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendNetworkInfo)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendNetworkInfo, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -255,6 +243,14 @@ func (p *NetworkAgentRegistryProxy) SendLocalNetworkConfig(
 	if config != nil {
 		return fmt.Errorf("android.net.LocalNetworkConfig config: %w", parcel.ErrIncompleteCodec)
 	}
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendLocalNetworkConfig)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendLocalNetworkConfig, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/LocalNetworkConfig;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendLocalNetworkConfig, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -262,19 +258,13 @@ func (p *NetworkAgentRegistryProxy) SendLocalNetworkConfig(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkAgentRegistry)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendLocalNetworkConfig)
-	_compiledDescs := []string{
-		"Landroid/net/LocalNetworkConfig;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(0)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendLocalNetworkConfig, _di, _err)
 				}
 			case 0:
@@ -282,13 +272,7 @@ func (p *NetworkAgentRegistryProxy) SendLocalNetworkConfig(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendLocalNetworkConfig)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendLocalNetworkConfig, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -304,6 +288,14 @@ func (p *NetworkAgentRegistryProxy) SendScore(
 	ctx context.Context,
 	score NetworkScore,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendScore)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendScore, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/NetworkScore;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendScore, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -311,22 +303,16 @@ func (p *NetworkAgentRegistryProxy) SendScore(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkAgentRegistry)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendScore)
-	_compiledDescs := []string{
-		"Landroid/net/NetworkScore;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := score.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendScore, _di, _err)
 				}
 			case 0:
@@ -337,13 +323,7 @@ func (p *NetworkAgentRegistryProxy) SendScore(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendScore)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendScore, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -360,6 +340,14 @@ func (p *NetworkAgentRegistryProxy) SendExplicitlySelected(
 	explicitlySelected bool,
 	acceptPartial bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendExplicitlySelected)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendExplicitlySelected, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendExplicitlySelected, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -367,21 +355,14 @@ func (p *NetworkAgentRegistryProxy) SendExplicitlySelected(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkAgentRegistry)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendExplicitlySelected)
-	_compiledDescs := []string{
-		"Z",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(explicitlySelected)
 		_data.WriteBool(acceptPartial)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendExplicitlySelected, _di, _err)
 				}
 			case 0:
@@ -391,13 +372,7 @@ func (p *NetworkAgentRegistryProxy) SendExplicitlySelected(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendExplicitlySelected)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendExplicitlySelected, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -414,6 +389,14 @@ func (p *NetworkAgentRegistryProxy) SendSocketKeepaliveEvent(
 	slot int32,
 	reason int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendSocketKeepaliveEvent)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendSocketKeepaliveEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendSocketKeepaliveEvent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -421,21 +404,14 @@ func (p *NetworkAgentRegistryProxy) SendSocketKeepaliveEvent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkAgentRegistry)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendSocketKeepaliveEvent)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(slot)
 		_data.WriteInt32(reason)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendSocketKeepaliveEvent, _di, _err)
 				}
 			case 0:
@@ -445,13 +421,7 @@ func (p *NetworkAgentRegistryProxy) SendSocketKeepaliveEvent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendSocketKeepaliveEvent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendSocketKeepaliveEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -467,6 +437,14 @@ func (p *NetworkAgentRegistryProxy) SendUnderlyingNetworks(
 	ctx context.Context,
 	networks []Network,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendUnderlyingNetworks)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendUnderlyingNetworks, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendUnderlyingNetworks, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -474,12 +452,7 @@ func (p *NetworkAgentRegistryProxy) SendUnderlyingNetworks(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkAgentRegistry)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendUnderlyingNetworks)
-	_compiledDescs := []string{
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if networks == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -492,11 +465,10 @@ func (p *NetworkAgentRegistryProxy) SendUnderlyingNetworks(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendUnderlyingNetworks, _di, _err)
 				}
 			case 0:
@@ -514,13 +486,7 @@ func (p *NetworkAgentRegistryProxy) SendUnderlyingNetworks(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendUnderlyingNetworks)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendUnderlyingNetworks, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -538,6 +504,14 @@ func (p *NetworkAgentRegistryProxy) SendEpsQosSessionAvailable(
 	session QosSession,
 	attributes data.EpsBearerQosSessionAttributes,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendEpsQosSessionAvailable)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendEpsQosSessionAvailable, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/net/QosSession;", "Landroid/telephony/data/EpsBearerQosSessionAttributes;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendEpsQosSessionAvailable, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -545,14 +519,7 @@ func (p *NetworkAgentRegistryProxy) SendEpsQosSessionAvailable(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkAgentRegistry)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendEpsQosSessionAvailable)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/net/QosSession;",
-		"Landroid/telephony/data/EpsBearerQosSessionAttributes;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(callbackId)
 		_data.WriteInt32(1)
 		if _err := session.MarshalParcel(ctx, _data); _err != nil {
@@ -563,11 +530,10 @@ func (p *NetworkAgentRegistryProxy) SendEpsQosSessionAvailable(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendEpsQosSessionAvailable, _di, _err)
 				}
 			case 0:
@@ -585,13 +551,7 @@ func (p *NetworkAgentRegistryProxy) SendEpsQosSessionAvailable(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendEpsQosSessionAvailable)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendEpsQosSessionAvailable, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -609,6 +569,14 @@ func (p *NetworkAgentRegistryProxy) SendNrQosSessionAvailable(
 	session QosSession,
 	attributes data.NrQosSessionAttributes,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendNrQosSessionAvailable)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendNrQosSessionAvailable, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/net/QosSession;", "Landroid/telephony/data/NrQosSessionAttributes;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendNrQosSessionAvailable, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -616,14 +584,7 @@ func (p *NetworkAgentRegistryProxy) SendNrQosSessionAvailable(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkAgentRegistry)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendNrQosSessionAvailable)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/net/QosSession;",
-		"Landroid/telephony/data/NrQosSessionAttributes;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(callbackId)
 		_data.WriteInt32(1)
 		if _err := session.MarshalParcel(ctx, _data); _err != nil {
@@ -634,11 +595,10 @@ func (p *NetworkAgentRegistryProxy) SendNrQosSessionAvailable(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendNrQosSessionAvailable, _di, _err)
 				}
 			case 0:
@@ -656,13 +616,7 @@ func (p *NetworkAgentRegistryProxy) SendNrQosSessionAvailable(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendNrQosSessionAvailable)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendNrQosSessionAvailable, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -679,6 +633,14 @@ func (p *NetworkAgentRegistryProxy) SendQosSessionLost(
 	qosCallbackId int32,
 	session QosSession,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendQosSessionLost)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendQosSessionLost, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/net/QosSession;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendQosSessionLost, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -686,24 +648,17 @@ func (p *NetworkAgentRegistryProxy) SendQosSessionLost(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkAgentRegistry)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendQosSessionLost)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/net/QosSession;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(qosCallbackId)
 		_data.WriteInt32(1)
 		if _err := session.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendQosSessionLost, _di, _err)
 				}
 			case 0:
@@ -716,13 +671,7 @@ func (p *NetworkAgentRegistryProxy) SendQosSessionLost(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendQosSessionLost)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendQosSessionLost, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -739,6 +688,14 @@ func (p *NetworkAgentRegistryProxy) SendQosCallbackError(
 	qosCallbackId int32,
 	exceptionType int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendQosCallbackError)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendQosCallbackError, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendQosCallbackError, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -746,21 +703,14 @@ func (p *NetworkAgentRegistryProxy) SendQosCallbackError(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkAgentRegistry)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendQosCallbackError)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(qosCallbackId)
 		_data.WriteInt32(exceptionType)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendQosCallbackError, _di, _err)
 				}
 			case 0:
@@ -770,13 +720,7 @@ func (p *NetworkAgentRegistryProxy) SendQosCallbackError(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendQosCallbackError)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendQosCallbackError, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -792,6 +736,14 @@ func (p *NetworkAgentRegistryProxy) SendTeardownDelayMs(
 	ctx context.Context,
 	teardownDelayMs int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendTeardownDelayMs)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendTeardownDelayMs, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendTeardownDelayMs, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -799,19 +751,13 @@ func (p *NetworkAgentRegistryProxy) SendTeardownDelayMs(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkAgentRegistry)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendTeardownDelayMs)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(teardownDelayMs)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendTeardownDelayMs, _di, _err)
 				}
 			case 0:
@@ -819,13 +765,7 @@ func (p *NetworkAgentRegistryProxy) SendTeardownDelayMs(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendTeardownDelayMs)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendTeardownDelayMs, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -841,6 +781,14 @@ func (p *NetworkAgentRegistryProxy) SendLingerDuration(
 	ctx context.Context,
 	durationMs int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendLingerDuration)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendLingerDuration, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendLingerDuration, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -848,19 +796,13 @@ func (p *NetworkAgentRegistryProxy) SendLingerDuration(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkAgentRegistry)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendLingerDuration)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(durationMs)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendLingerDuration, _di, _err)
 				}
 			case 0:
@@ -868,13 +810,7 @@ func (p *NetworkAgentRegistryProxy) SendLingerDuration(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendLingerDuration)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendLingerDuration, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -893,6 +829,14 @@ func (p *NetworkAgentRegistryProxy) SendAddDscpPolicy(
 	if policy != nil {
 		return fmt.Errorf("android.net.DscpPolicy policy: %w", parcel.ErrIncompleteCodec)
 	}
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendAddDscpPolicy)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendAddDscpPolicy, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/DscpPolicy;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendAddDscpPolicy, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -900,19 +844,13 @@ func (p *NetworkAgentRegistryProxy) SendAddDscpPolicy(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkAgentRegistry)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendAddDscpPolicy)
-	_compiledDescs := []string{
-		"Landroid/net/DscpPolicy;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(0)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendAddDscpPolicy, _di, _err)
 				}
 			case 0:
@@ -920,13 +858,7 @@ func (p *NetworkAgentRegistryProxy) SendAddDscpPolicy(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendAddDscpPolicy)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendAddDscpPolicy, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -942,6 +874,14 @@ func (p *NetworkAgentRegistryProxy) SendRemoveDscpPolicy(
 	ctx context.Context,
 	policyId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendRemoveDscpPolicy)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendRemoveDscpPolicy, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendRemoveDscpPolicy, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -949,19 +889,13 @@ func (p *NetworkAgentRegistryProxy) SendRemoveDscpPolicy(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkAgentRegistry)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendRemoveDscpPolicy)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(policyId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendRemoveDscpPolicy, _di, _err)
 				}
 			case 0:
@@ -969,13 +903,7 @@ func (p *NetworkAgentRegistryProxy) SendRemoveDscpPolicy(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendRemoveDscpPolicy)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendRemoveDscpPolicy, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -990,6 +918,14 @@ func (p *NetworkAgentRegistryProxy) SendRemoveDscpPolicy(
 func (p *NetworkAgentRegistryProxy) SendRemoveAllDscpPolicies(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendRemoveAllDscpPolicies)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendRemoveAllDscpPolicies, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendRemoveAllDscpPolicies, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -997,13 +933,18 @@ func (p *NetworkAgentRegistryProxy) SendRemoveAllDscpPolicies(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkAgentRegistry)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendRemoveAllDscpPolicies)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendRemoveAllDscpPolicies, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendRemoveAllDscpPolicies, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1019,6 +960,14 @@ func (p *NetworkAgentRegistryProxy) SendUnregisterAfterReplacement(
 	ctx context.Context,
 	timeoutMillis int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendUnregisterAfterReplacement)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendUnregisterAfterReplacement, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendUnregisterAfterReplacement, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1026,19 +975,13 @@ func (p *NetworkAgentRegistryProxy) SendUnregisterAfterReplacement(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkAgentRegistry)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendUnregisterAfterReplacement)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(timeoutMillis)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkAgentRegistry+"."+MethodINetworkAgentRegistrySendUnregisterAfterReplacement, _di, _err)
 				}
 			case 0:
@@ -1046,13 +989,7 @@ func (p *NetworkAgentRegistryProxy) SendUnregisterAfterReplacement(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendUnregisterAfterReplacement)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkAgentRegistry, MethodINetworkAgentRegistrySendUnregisterAfterReplacement, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1072,9 +1009,65 @@ type NetworkAgentRegistryStub struct {
 }
 
 var _ binder.TransactionReceiver = (*NetworkAgentRegistryStub)(nil)
+var _ binder.MethodResolver = (*NetworkAgentRegistryStub)(nil)
 
 func (s *NetworkAgentRegistryStub) Descriptor() string {
 	return DescriptorINetworkAgentRegistry
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*NetworkAgentRegistryStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorINetworkAgentRegistry {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorINetworkAgentRegistry, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodINetworkAgentRegistrySendNetworkCapabilities:
+		return binder.MethodMetadata{Code: TransactionINetworkAgentRegistrySendNetworkCapabilities, Signature: []string{"Landroid/net/NetworkCapabilities;"}}, nil
+	case MethodINetworkAgentRegistrySendLinkProperties:
+		return binder.MethodMetadata{Code: TransactionINetworkAgentRegistrySendLinkProperties, Signature: []string{"Landroid/net/LinkProperties;"}}, nil
+	case MethodINetworkAgentRegistrySendNetworkInfo:
+		return binder.MethodMetadata{Code: TransactionINetworkAgentRegistrySendNetworkInfo, Signature: []string{"Landroid/net/NetworkInfo;"}}, nil
+	case MethodINetworkAgentRegistrySendLocalNetworkConfig:
+		return binder.MethodMetadata{Code: TransactionINetworkAgentRegistrySendLocalNetworkConfig, Signature: []string{"Landroid/net/LocalNetworkConfig;"}}, nil
+	case MethodINetworkAgentRegistrySendScore:
+		return binder.MethodMetadata{Code: TransactionINetworkAgentRegistrySendScore, Signature: []string{"Landroid/net/NetworkScore;"}}, nil
+	case MethodINetworkAgentRegistrySendExplicitlySelected:
+		return binder.MethodMetadata{Code: TransactionINetworkAgentRegistrySendExplicitlySelected, Signature: []string{"Z", "Z"}}, nil
+	case MethodINetworkAgentRegistrySendSocketKeepaliveEvent:
+		return binder.MethodMetadata{Code: TransactionINetworkAgentRegistrySendSocketKeepaliveEvent, Signature: []string{"I", "I"}}, nil
+	case MethodINetworkAgentRegistrySendUnderlyingNetworks:
+		return binder.MethodMetadata{Code: TransactionINetworkAgentRegistrySendUnderlyingNetworks, Signature: []string{"Ljava/util/List;"}}, nil
+	case MethodINetworkAgentRegistrySendEpsQosSessionAvailable:
+		return binder.MethodMetadata{Code: TransactionINetworkAgentRegistrySendEpsQosSessionAvailable, Signature: []string{"I", "Landroid/net/QosSession;", "Landroid/telephony/data/EpsBearerQosSessionAttributes;"}}, nil
+	case MethodINetworkAgentRegistrySendNrQosSessionAvailable:
+		return binder.MethodMetadata{Code: TransactionINetworkAgentRegistrySendNrQosSessionAvailable, Signature: []string{"I", "Landroid/net/QosSession;", "Landroid/telephony/data/NrQosSessionAttributes;"}}, nil
+	case MethodINetworkAgentRegistrySendQosSessionLost:
+		return binder.MethodMetadata{Code: TransactionINetworkAgentRegistrySendQosSessionLost, Signature: []string{"I", "Landroid/net/QosSession;"}}, nil
+	case MethodINetworkAgentRegistrySendQosCallbackError:
+		return binder.MethodMetadata{Code: TransactionINetworkAgentRegistrySendQosCallbackError, Signature: []string{"I", "I"}}, nil
+	case MethodINetworkAgentRegistrySendTeardownDelayMs:
+		return binder.MethodMetadata{Code: TransactionINetworkAgentRegistrySendTeardownDelayMs, Signature: []string{"I"}}, nil
+	case MethodINetworkAgentRegistrySendLingerDuration:
+		return binder.MethodMetadata{Code: TransactionINetworkAgentRegistrySendLingerDuration, Signature: []string{"I"}}, nil
+	case MethodINetworkAgentRegistrySendAddDscpPolicy:
+		return binder.MethodMetadata{Code: TransactionINetworkAgentRegistrySendAddDscpPolicy, Signature: []string{"Landroid/net/DscpPolicy;"}}, nil
+	case MethodINetworkAgentRegistrySendRemoveDscpPolicy:
+		return binder.MethodMetadata{Code: TransactionINetworkAgentRegistrySendRemoveDscpPolicy, Signature: []string{"I"}}, nil
+	case MethodINetworkAgentRegistrySendRemoveAllDscpPolicies:
+		return binder.MethodMetadata{Code: TransactionINetworkAgentRegistrySendRemoveAllDscpPolicies, Signature: []string{}}, nil
+	case MethodINetworkAgentRegistrySendUnregisterAfterReplacement:
+		return binder.MethodMetadata{Code: TransactionINetworkAgentRegistrySendUnregisterAfterReplacement, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *NetworkAgentRegistryStub) OnTransaction(

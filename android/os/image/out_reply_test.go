@@ -27,7 +27,9 @@ func (*avbReplyTransport) ResolveCode(context.Context, string, string) (binder.T
 }
 
 // ResolveMethodSignature reports no device signature, so the compiled order applies.
-func (*avbReplyTransport) ResolveMethodSignature(context.Context, string, string) []string { return nil }
+func (*avbReplyTransport) ResolveMethodSignature(context.Context, string, string) []string {
+	return nil
+}
 
 // Transact returns the fixture reply or dispatches the real generated stub.
 //
@@ -81,4 +83,12 @@ func TestGetAvbPublicKeyReplyOrder(t *testing.T) {
 	got, _, err := proxy.GetAvbPublicKey(ctx)
 	require.NoError(t, err)
 	require.False(t, got)
+}
+
+func (t *avbReplyTransport) ResolveMethod(ctx context.Context, descriptor binder.Descriptor, method binder.MethodName) (binder.MethodMetadata, error) {
+	code, err := t.ResolveCode(ctx, string(descriptor), string(method))
+	if err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	return binder.MethodMetadata{Code: code, Signature: t.ResolveMethodSignature(ctx, string(descriptor), string(method))}, nil
 }

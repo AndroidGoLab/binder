@@ -57,6 +57,14 @@ func (p *DumpstateDeviceProxy) DumpstateBoard(
 	mode IDumpstateDeviceDumpstateMode,
 	timeoutMillis int64,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDumpstateDevice, MethodIDumpstateDeviceDumpstateBoard, binder.MethodMetadata{Code: TransactionIDumpstateDeviceDumpstateBoard, Signature: []string{"[Landroid/os/ParcelFileDescriptor;", "I", "J"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDumpstateDevice+"."+MethodIDumpstateDeviceDumpstateBoard, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[Landroid/os/ParcelFileDescriptor;", "I", "J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDumpstateDevice+"."+MethodIDumpstateDeviceDumpstateBoard, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -64,14 +72,7 @@ func (p *DumpstateDeviceProxy) DumpstateBoard(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDumpstateDevice)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDumpstateDevice, MethodIDumpstateDeviceDumpstateBoard)
-	_compiledDescs := []string{
-		"[Landroid/os/ParcelFileDescriptor;",
-		"I",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		{
 			_data.WriteInt32(int32(len(fd)))
 			for _, _item := range fd {
@@ -81,11 +82,10 @@ func (p *DumpstateDeviceProxy) DumpstateBoard(
 		_data.WriteInt32(int32(mode))
 		_data.WriteInt64(timeoutMillis)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDumpstateDevice+"."+MethodIDumpstateDeviceDumpstateBoard, _di, _err)
 				}
 			case 0:
@@ -102,13 +102,7 @@ func (p *DumpstateDeviceProxy) DumpstateBoard(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDumpstateDevice, MethodIDumpstateDeviceDumpstateBoard, TransactionIDumpstateDeviceDumpstateBoard)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDumpstateDevice, MethodIDumpstateDeviceDumpstateBoard, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -134,6 +128,14 @@ func (p *DumpstateDeviceProxy) DumpstateBoard(
 func (p *DumpstateDeviceProxy) GetVerboseLoggingEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDumpstateDevice, MethodIDumpstateDeviceGetVerboseLoggingEnabled, binder.MethodMetadata{Code: TransactionIDumpstateDeviceGetVerboseLoggingEnabled, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDumpstateDevice+"."+MethodIDumpstateDeviceGetVerboseLoggingEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDumpstateDevice+"."+MethodIDumpstateDeviceGetVerboseLoggingEnabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -141,13 +143,18 @@ func (p *DumpstateDeviceProxy) GetVerboseLoggingEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDumpstateDevice)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDumpstateDevice, MethodIDumpstateDeviceGetVerboseLoggingEnabled, TransactionIDumpstateDeviceGetVerboseLoggingEnabled)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDumpstateDevice, MethodIDumpstateDeviceGetVerboseLoggingEnabled, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDumpstateDevice+"."+MethodIDumpstateDeviceGetVerboseLoggingEnabled, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -179,6 +186,14 @@ func (p *DumpstateDeviceProxy) SetVerboseLoggingEnabled(
 	ctx context.Context,
 	enable bool,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDumpstateDevice, MethodIDumpstateDeviceSetVerboseLoggingEnabled, binder.MethodMetadata{Code: TransactionIDumpstateDeviceSetVerboseLoggingEnabled, Signature: []string{"Z"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDumpstateDevice+"."+MethodIDumpstateDeviceSetVerboseLoggingEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDumpstateDevice+"."+MethodIDumpstateDeviceSetVerboseLoggingEnabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -186,19 +201,13 @@ func (p *DumpstateDeviceProxy) SetVerboseLoggingEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDumpstateDevice)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDumpstateDevice, MethodIDumpstateDeviceSetVerboseLoggingEnabled)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(enable)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDumpstateDevice+"."+MethodIDumpstateDeviceSetVerboseLoggingEnabled, _di, _err)
 				}
 			case 0:
@@ -206,13 +215,7 @@ func (p *DumpstateDeviceProxy) SetVerboseLoggingEnabled(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDumpstateDevice, MethodIDumpstateDeviceSetVerboseLoggingEnabled, TransactionIDumpstateDeviceSetVerboseLoggingEnabled)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDumpstateDevice, MethodIDumpstateDeviceSetVerboseLoggingEnabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -243,9 +246,35 @@ type DumpstateDeviceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*DumpstateDeviceStub)(nil)
+var _ binder.MethodResolver = (*DumpstateDeviceStub)(nil)
 
 func (s *DumpstateDeviceStub) Descriptor() string {
 	return DescriptorIDumpstateDevice
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*DumpstateDeviceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIDumpstateDevice {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIDumpstateDevice, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIDumpstateDeviceDumpstateBoard:
+		return binder.MethodMetadata{Code: TransactionIDumpstateDeviceDumpstateBoard, Signature: []string{"[Landroid/os/ParcelFileDescriptor;", "I", "J"}}, nil
+	case MethodIDumpstateDeviceGetVerboseLoggingEnabled:
+		return binder.MethodMetadata{Code: TransactionIDumpstateDeviceGetVerboseLoggingEnabled, Signature: []string{}}, nil
+	case MethodIDumpstateDeviceSetVerboseLoggingEnabled:
+		return binder.MethodMetadata{Code: TransactionIDumpstateDeviceSetVerboseLoggingEnabled, Signature: []string{"Z"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *DumpstateDeviceStub) OnTransaction(

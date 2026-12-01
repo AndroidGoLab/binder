@@ -61,6 +61,14 @@ var _ IFullBackupRestoreObserver = (*FullBackupRestoreObserverProxy)(nil)
 func (p *FullBackupRestoreObserverProxy) OnStartBackup(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFullBackupRestoreObserver, MethodIFullBackupRestoreObserverOnStartBackup)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFullBackupRestoreObserver+"."+MethodIFullBackupRestoreObserverOnStartBackup, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFullBackupRestoreObserver+"."+MethodIFullBackupRestoreObserverOnStartBackup, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -68,13 +76,18 @@ func (p *FullBackupRestoreObserverProxy) OnStartBackup(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFullBackupRestoreObserver)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFullBackupRestoreObserver, MethodIFullBackupRestoreObserverOnStartBackup)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFullBackupRestoreObserver, MethodIFullBackupRestoreObserverOnStartBackup, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFullBackupRestoreObserver+"."+MethodIFullBackupRestoreObserverOnStartBackup, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -90,6 +103,14 @@ func (p *FullBackupRestoreObserverProxy) OnBackupPackage(
 	ctx context.Context,
 	name string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFullBackupRestoreObserver, MethodIFullBackupRestoreObserverOnBackupPackage)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFullBackupRestoreObserver+"."+MethodIFullBackupRestoreObserverOnBackupPackage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFullBackupRestoreObserver+"."+MethodIFullBackupRestoreObserverOnBackupPackage, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -97,19 +118,13 @@ func (p *FullBackupRestoreObserverProxy) OnBackupPackage(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFullBackupRestoreObserver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFullBackupRestoreObserver, MethodIFullBackupRestoreObserverOnBackupPackage)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(name)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFullBackupRestoreObserver+"."+MethodIFullBackupRestoreObserverOnBackupPackage, _di, _err)
 				}
 			case 0:
@@ -117,13 +132,7 @@ func (p *FullBackupRestoreObserverProxy) OnBackupPackage(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFullBackupRestoreObserver, MethodIFullBackupRestoreObserverOnBackupPackage)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFullBackupRestoreObserver, MethodIFullBackupRestoreObserverOnBackupPackage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -138,6 +147,14 @@ func (p *FullBackupRestoreObserverProxy) OnBackupPackage(
 func (p *FullBackupRestoreObserverProxy) OnEndBackup(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFullBackupRestoreObserver, MethodIFullBackupRestoreObserverOnEndBackup)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFullBackupRestoreObserver+"."+MethodIFullBackupRestoreObserverOnEndBackup, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFullBackupRestoreObserver+"."+MethodIFullBackupRestoreObserverOnEndBackup, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -145,13 +162,18 @@ func (p *FullBackupRestoreObserverProxy) OnEndBackup(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFullBackupRestoreObserver)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFullBackupRestoreObserver, MethodIFullBackupRestoreObserverOnEndBackup)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFullBackupRestoreObserver, MethodIFullBackupRestoreObserverOnEndBackup, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFullBackupRestoreObserver+"."+MethodIFullBackupRestoreObserverOnEndBackup, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -166,6 +188,14 @@ func (p *FullBackupRestoreObserverProxy) OnEndBackup(
 func (p *FullBackupRestoreObserverProxy) OnStartRestore(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFullBackupRestoreObserver, MethodIFullBackupRestoreObserverOnStartRestore)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFullBackupRestoreObserver+"."+MethodIFullBackupRestoreObserverOnStartRestore, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFullBackupRestoreObserver+"."+MethodIFullBackupRestoreObserverOnStartRestore, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -173,13 +203,18 @@ func (p *FullBackupRestoreObserverProxy) OnStartRestore(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFullBackupRestoreObserver)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFullBackupRestoreObserver, MethodIFullBackupRestoreObserverOnStartRestore)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFullBackupRestoreObserver, MethodIFullBackupRestoreObserverOnStartRestore, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFullBackupRestoreObserver+"."+MethodIFullBackupRestoreObserverOnStartRestore, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -195,6 +230,14 @@ func (p *FullBackupRestoreObserverProxy) OnRestorePackage(
 	ctx context.Context,
 	name string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFullBackupRestoreObserver, MethodIFullBackupRestoreObserverOnRestorePackage)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFullBackupRestoreObserver+"."+MethodIFullBackupRestoreObserverOnRestorePackage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFullBackupRestoreObserver+"."+MethodIFullBackupRestoreObserverOnRestorePackage, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -202,19 +245,13 @@ func (p *FullBackupRestoreObserverProxy) OnRestorePackage(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFullBackupRestoreObserver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFullBackupRestoreObserver, MethodIFullBackupRestoreObserverOnRestorePackage)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(name)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFullBackupRestoreObserver+"."+MethodIFullBackupRestoreObserverOnRestorePackage, _di, _err)
 				}
 			case 0:
@@ -222,13 +259,7 @@ func (p *FullBackupRestoreObserverProxy) OnRestorePackage(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFullBackupRestoreObserver, MethodIFullBackupRestoreObserverOnRestorePackage)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFullBackupRestoreObserver, MethodIFullBackupRestoreObserverOnRestorePackage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -243,6 +274,14 @@ func (p *FullBackupRestoreObserverProxy) OnRestorePackage(
 func (p *FullBackupRestoreObserverProxy) OnEndRestore(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFullBackupRestoreObserver, MethodIFullBackupRestoreObserverOnEndRestore)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFullBackupRestoreObserver+"."+MethodIFullBackupRestoreObserverOnEndRestore, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFullBackupRestoreObserver+"."+MethodIFullBackupRestoreObserverOnEndRestore, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -250,13 +289,18 @@ func (p *FullBackupRestoreObserverProxy) OnEndRestore(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFullBackupRestoreObserver)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFullBackupRestoreObserver, MethodIFullBackupRestoreObserverOnEndRestore)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFullBackupRestoreObserver, MethodIFullBackupRestoreObserverOnEndRestore, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFullBackupRestoreObserver+"."+MethodIFullBackupRestoreObserverOnEndRestore, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -271,6 +315,14 @@ func (p *FullBackupRestoreObserverProxy) OnEndRestore(
 func (p *FullBackupRestoreObserverProxy) OnTimeout(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFullBackupRestoreObserver, MethodIFullBackupRestoreObserverOnTimeout)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFullBackupRestoreObserver+"."+MethodIFullBackupRestoreObserverOnTimeout, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFullBackupRestoreObserver+"."+MethodIFullBackupRestoreObserverOnTimeout, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -278,13 +330,18 @@ func (p *FullBackupRestoreObserverProxy) OnTimeout(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFullBackupRestoreObserver)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFullBackupRestoreObserver, MethodIFullBackupRestoreObserverOnTimeout)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFullBackupRestoreObserver, MethodIFullBackupRestoreObserverOnTimeout, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFullBackupRestoreObserver+"."+MethodIFullBackupRestoreObserverOnTimeout, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -304,9 +361,43 @@ type FullBackupRestoreObserverStub struct {
 }
 
 var _ binder.TransactionReceiver = (*FullBackupRestoreObserverStub)(nil)
+var _ binder.MethodResolver = (*FullBackupRestoreObserverStub)(nil)
 
 func (s *FullBackupRestoreObserverStub) Descriptor() string {
 	return DescriptorIFullBackupRestoreObserver
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*FullBackupRestoreObserverStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIFullBackupRestoreObserver {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIFullBackupRestoreObserver, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIFullBackupRestoreObserverOnStartBackup:
+		return binder.MethodMetadata{Code: TransactionIFullBackupRestoreObserverOnStartBackup, Signature: []string{}}, nil
+	case MethodIFullBackupRestoreObserverOnBackupPackage:
+		return binder.MethodMetadata{Code: TransactionIFullBackupRestoreObserverOnBackupPackage, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIFullBackupRestoreObserverOnEndBackup:
+		return binder.MethodMetadata{Code: TransactionIFullBackupRestoreObserverOnEndBackup, Signature: []string{}}, nil
+	case MethodIFullBackupRestoreObserverOnStartRestore:
+		return binder.MethodMetadata{Code: TransactionIFullBackupRestoreObserverOnStartRestore, Signature: []string{}}, nil
+	case MethodIFullBackupRestoreObserverOnRestorePackage:
+		return binder.MethodMetadata{Code: TransactionIFullBackupRestoreObserverOnRestorePackage, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIFullBackupRestoreObserverOnEndRestore:
+		return binder.MethodMetadata{Code: TransactionIFullBackupRestoreObserverOnEndRestore, Signature: []string{}}, nil
+	case MethodIFullBackupRestoreObserverOnTimeout:
+		return binder.MethodMetadata{Code: TransactionIFullBackupRestoreObserverOnTimeout, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *FullBackupRestoreObserverStub) OnTransaction(

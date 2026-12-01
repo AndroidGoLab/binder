@@ -45,24 +45,27 @@ func (p *WalletCardsUpdatedListenerProxy) RegisterNewWalletCards(
 	ctx context.Context,
 	cards []quickaccesswallet.WalletCard,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWalletCardsUpdatedListener, MethodIWalletCardsUpdatedListenerRegisterNewWalletCards)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWalletCardsUpdatedListener+"."+MethodIWalletCardsUpdatedListenerRegisterNewWalletCards, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWalletCardsUpdatedListener+"."+MethodIWalletCardsUpdatedListenerRegisterNewWalletCards, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWalletCardsUpdatedListener+"."+MethodIWalletCardsUpdatedListenerRegisterNewWalletCards, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIWalletCardsUpdatedListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWalletCardsUpdatedListener, MethodIWalletCardsUpdatedListenerRegisterNewWalletCards)
-	_compiledDescs := []string{
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if cards == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -75,11 +78,10 @@ func (p *WalletCardsUpdatedListenerProxy) RegisterNewWalletCards(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWalletCardsUpdatedListener+"."+MethodIWalletCardsUpdatedListenerRegisterNewWalletCards, _di, _err)
 				}
 			case 0:
@@ -97,13 +99,7 @@ func (p *WalletCardsUpdatedListenerProxy) RegisterNewWalletCards(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWalletCardsUpdatedListener, MethodIWalletCardsUpdatedListenerRegisterNewWalletCards)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWalletCardsUpdatedListener, MethodIWalletCardsUpdatedListenerRegisterNewWalletCards, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -142,9 +138,31 @@ type WalletCardsUpdatedListenerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*WalletCardsUpdatedListenerStub)(nil)
+var _ binder.MethodResolver = (*WalletCardsUpdatedListenerStub)(nil)
 
 func (s *WalletCardsUpdatedListenerStub) Descriptor() string {
 	return DescriptorIWalletCardsUpdatedListener
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*WalletCardsUpdatedListenerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIWalletCardsUpdatedListener {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIWalletCardsUpdatedListener, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIWalletCardsUpdatedListenerRegisterNewWalletCards:
+		return binder.MethodMetadata{Code: TransactionIWalletCardsUpdatedListenerRegisterNewWalletCards, Signature: []string{"Ljava/util/List;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *WalletCardsUpdatedListenerStub) OnTransaction(

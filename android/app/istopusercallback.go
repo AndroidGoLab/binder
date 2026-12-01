@@ -46,6 +46,14 @@ var _ IStopUserCallback = (*StopUserCallbackProxy)(nil)
 func (p *StopUserCallbackProxy) UserStopped(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIStopUserCallback, MethodIStopUserCallbackUserStopped)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIStopUserCallback+"."+MethodIStopUserCallbackUserStopped, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIStopUserCallback+"."+MethodIStopUserCallbackUserStopped, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -54,19 +62,13 @@ func (p *StopUserCallbackProxy) UserStopped(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIStopUserCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStopUserCallback, MethodIStopUserCallbackUserStopped)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStopUserCallback+"."+MethodIStopUserCallbackUserStopped, _di, _err)
 				}
 			case 0:
@@ -74,13 +76,7 @@ func (p *StopUserCallbackProxy) UserStopped(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStopUserCallback, MethodIStopUserCallbackUserStopped)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStopUserCallback, MethodIStopUserCallbackUserStopped, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -106,6 +102,14 @@ func (p *StopUserCallbackProxy) UserStopped(
 func (p *StopUserCallbackProxy) UserStopAborted(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIStopUserCallback, MethodIStopUserCallbackUserStopAborted)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIStopUserCallback+"."+MethodIStopUserCallbackUserStopAborted, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIStopUserCallback+"."+MethodIStopUserCallbackUserStopAborted, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -114,19 +118,13 @@ func (p *StopUserCallbackProxy) UserStopAborted(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIStopUserCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStopUserCallback, MethodIStopUserCallbackUserStopAborted)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStopUserCallback+"."+MethodIStopUserCallbackUserStopAborted, _di, _err)
 				}
 			case 0:
@@ -134,13 +132,7 @@ func (p *StopUserCallbackProxy) UserStopAborted(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStopUserCallback, MethodIStopUserCallbackUserStopAborted)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStopUserCallback, MethodIStopUserCallbackUserStopAborted, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -171,9 +163,33 @@ type StopUserCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*StopUserCallbackStub)(nil)
+var _ binder.MethodResolver = (*StopUserCallbackStub)(nil)
 
 func (s *StopUserCallbackStub) Descriptor() string {
 	return DescriptorIStopUserCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*StopUserCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIStopUserCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIStopUserCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIStopUserCallbackUserStopped:
+		return binder.MethodMetadata{Code: TransactionIStopUserCallbackUserStopped, Signature: []string{"I"}}, nil
+	case MethodIStopUserCallbackUserStopAborted:
+		return binder.MethodMetadata{Code: TransactionIStopUserCallbackUserStopAborted, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *StopUserCallbackStub) OnTransaction(

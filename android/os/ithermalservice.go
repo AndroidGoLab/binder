@@ -77,33 +77,35 @@ func (p *ThermalServiceProxy) RegisterThermalEventListener(
 	ctx context.Context,
 	listener IThermalEventListener,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIThermalService, MethodIThermalServiceRegisterThermalEventListener)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIThermalService+"."+MethodIThermalServiceRegisterThermalEventListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IThermalEventListener;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIThermalService+"."+MethodIThermalServiceRegisterThermalEventListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalService+"."+MethodIThermalServiceRegisterThermalEventListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIThermalService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIThermalService, MethodIThermalServiceRegisterThermalEventListener)
-	_compiledDescs := []string{
-		"Landroid/os/IThermalEventListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIThermalService+"."+MethodIThermalServiceRegisterThermalEventListener, _di, _err)
 				}
 			case 0:
@@ -113,13 +115,7 @@ func (p *ThermalServiceProxy) RegisterThermalEventListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIThermalService, MethodIThermalServiceRegisterThermalEventListener)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIThermalService, MethodIThermalServiceRegisterThermalEventListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -160,35 +156,36 @@ func (p *ThermalServiceProxy) RegisterThermalEventListenerWithType(
 	listener IThermalEventListener,
 	type_ int32,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIThermalService, MethodIThermalServiceRegisterThermalEventListenerWithType)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIThermalService+"."+MethodIThermalServiceRegisterThermalEventListenerWithType, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IThermalEventListener;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIThermalService+"."+MethodIThermalServiceRegisterThermalEventListenerWithType, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalService+"."+MethodIThermalServiceRegisterThermalEventListenerWithType, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIThermalService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIThermalService, MethodIThermalServiceRegisterThermalEventListenerWithType)
-	_compiledDescs := []string{
-		"Landroid/os/IThermalEventListener;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(type_)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIThermalService+"."+MethodIThermalServiceRegisterThermalEventListenerWithType, _di, _err)
 				}
 			case 0:
@@ -200,13 +197,7 @@ func (p *ThermalServiceProxy) RegisterThermalEventListenerWithType(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIThermalService, MethodIThermalServiceRegisterThermalEventListenerWithType)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIThermalService, MethodIThermalServiceRegisterThermalEventListenerWithType, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -246,33 +237,35 @@ func (p *ThermalServiceProxy) UnregisterThermalEventListener(
 	ctx context.Context,
 	listener IThermalEventListener,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIThermalService, MethodIThermalServiceUnregisterThermalEventListener)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIThermalService+"."+MethodIThermalServiceUnregisterThermalEventListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IThermalEventListener;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIThermalService+"."+MethodIThermalServiceUnregisterThermalEventListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalService+"."+MethodIThermalServiceUnregisterThermalEventListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIThermalService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIThermalService, MethodIThermalServiceUnregisterThermalEventListener)
-	_compiledDescs := []string{
-		"Landroid/os/IThermalEventListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIThermalService+"."+MethodIThermalServiceUnregisterThermalEventListener, _di, _err)
 				}
 			case 0:
@@ -282,13 +275,7 @@ func (p *ThermalServiceProxy) UnregisterThermalEventListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIThermalService, MethodIThermalServiceUnregisterThermalEventListener)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIThermalService, MethodIThermalServiceUnregisterThermalEventListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -327,6 +314,14 @@ func (p *ThermalServiceProxy) UnregisterThermalEventListener(
 func (p *ThermalServiceProxy) GetCurrentTemperatures(
 	ctx context.Context,
 ) (_result []Temperature, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIThermalService, MethodIThermalServiceGetCurrentTemperatures)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIThermalService+"."+MethodIThermalServiceGetCurrentTemperatures, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIThermalService+"."+MethodIThermalServiceGetCurrentTemperatures, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -334,13 +329,18 @@ func (p *ThermalServiceProxy) GetCurrentTemperatures(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIThermalService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIThermalService, MethodIThermalServiceGetCurrentTemperatures)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIThermalService, MethodIThermalServiceGetCurrentTemperatures, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIThermalService+"."+MethodIThermalServiceGetCurrentTemperatures, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -390,6 +390,14 @@ func (p *ThermalServiceProxy) GetCurrentTemperaturesWithType(
 	ctx context.Context,
 	type_ int32,
 ) (_result []Temperature, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIThermalService, MethodIThermalServiceGetCurrentTemperaturesWithType)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIThermalService+"."+MethodIThermalServiceGetCurrentTemperaturesWithType, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIThermalService+"."+MethodIThermalServiceGetCurrentTemperaturesWithType, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -397,19 +405,13 @@ func (p *ThermalServiceProxy) GetCurrentTemperaturesWithType(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIThermalService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIThermalService, MethodIThermalServiceGetCurrentTemperaturesWithType)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(type_)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIThermalService+"."+MethodIThermalServiceGetCurrentTemperaturesWithType, _di, _err)
 				}
 			case 0:
@@ -417,13 +419,7 @@ func (p *ThermalServiceProxy) GetCurrentTemperaturesWithType(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIThermalService, MethodIThermalServiceGetCurrentTemperaturesWithType)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIThermalService, MethodIThermalServiceGetCurrentTemperaturesWithType, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -473,33 +469,35 @@ func (p *ThermalServiceProxy) RegisterThermalStatusListener(
 	ctx context.Context,
 	listener IThermalStatusListener,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIThermalService, MethodIThermalServiceRegisterThermalStatusListener)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIThermalService+"."+MethodIThermalServiceRegisterThermalStatusListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IThermalStatusListener;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIThermalService+"."+MethodIThermalServiceRegisterThermalStatusListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalService+"."+MethodIThermalServiceRegisterThermalStatusListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIThermalService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIThermalService, MethodIThermalServiceRegisterThermalStatusListener)
-	_compiledDescs := []string{
-		"Landroid/os/IThermalStatusListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIThermalService+"."+MethodIThermalServiceRegisterThermalStatusListener, _di, _err)
 				}
 			case 0:
@@ -509,13 +507,7 @@ func (p *ThermalServiceProxy) RegisterThermalStatusListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIThermalService, MethodIThermalServiceRegisterThermalStatusListener)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIThermalService, MethodIThermalServiceRegisterThermalStatusListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -555,33 +547,35 @@ func (p *ThermalServiceProxy) UnregisterThermalStatusListener(
 	ctx context.Context,
 	listener IThermalStatusListener,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIThermalService, MethodIThermalServiceUnregisterThermalStatusListener)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIThermalService+"."+MethodIThermalServiceUnregisterThermalStatusListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IThermalStatusListener;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIThermalService+"."+MethodIThermalServiceUnregisterThermalStatusListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThermalService+"."+MethodIThermalServiceUnregisterThermalStatusListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIThermalService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIThermalService, MethodIThermalServiceUnregisterThermalStatusListener)
-	_compiledDescs := []string{
-		"Landroid/os/IThermalStatusListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIThermalService+"."+MethodIThermalServiceUnregisterThermalStatusListener, _di, _err)
 				}
 			case 0:
@@ -591,13 +585,7 @@ func (p *ThermalServiceProxy) UnregisterThermalStatusListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIThermalService, MethodIThermalServiceUnregisterThermalStatusListener)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIThermalService, MethodIThermalServiceUnregisterThermalStatusListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -636,6 +624,14 @@ func (p *ThermalServiceProxy) UnregisterThermalStatusListener(
 func (p *ThermalServiceProxy) GetCurrentThermalStatus(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIThermalService, MethodIThermalServiceGetCurrentThermalStatus)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIThermalService+"."+MethodIThermalServiceGetCurrentThermalStatus, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIThermalService+"."+MethodIThermalServiceGetCurrentThermalStatus, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -643,13 +639,18 @@ func (p *ThermalServiceProxy) GetCurrentThermalStatus(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIThermalService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIThermalService, MethodIThermalServiceGetCurrentThermalStatus)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIThermalService, MethodIThermalServiceGetCurrentThermalStatus, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIThermalService+"."+MethodIThermalServiceGetCurrentThermalStatus, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -680,6 +681,14 @@ func (p *ThermalServiceProxy) GetCurrentThermalStatus(
 func (p *ThermalServiceProxy) GetCurrentCoolingDevices(
 	ctx context.Context,
 ) (_result []CoolingDevice, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIThermalService, MethodIThermalServiceGetCurrentCoolingDevices)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIThermalService+"."+MethodIThermalServiceGetCurrentCoolingDevices, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIThermalService+"."+MethodIThermalServiceGetCurrentCoolingDevices, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -687,13 +696,18 @@ func (p *ThermalServiceProxy) GetCurrentCoolingDevices(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIThermalService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIThermalService, MethodIThermalServiceGetCurrentCoolingDevices)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIThermalService, MethodIThermalServiceGetCurrentCoolingDevices, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIThermalService+"."+MethodIThermalServiceGetCurrentCoolingDevices, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -743,6 +757,14 @@ func (p *ThermalServiceProxy) GetCurrentCoolingDevicesWithType(
 	ctx context.Context,
 	type_ int32,
 ) (_result []CoolingDevice, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIThermalService, MethodIThermalServiceGetCurrentCoolingDevicesWithType)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIThermalService+"."+MethodIThermalServiceGetCurrentCoolingDevicesWithType, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIThermalService+"."+MethodIThermalServiceGetCurrentCoolingDevicesWithType, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -750,19 +772,13 @@ func (p *ThermalServiceProxy) GetCurrentCoolingDevicesWithType(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIThermalService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIThermalService, MethodIThermalServiceGetCurrentCoolingDevicesWithType)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(type_)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIThermalService+"."+MethodIThermalServiceGetCurrentCoolingDevicesWithType, _di, _err)
 				}
 			case 0:
@@ -770,13 +786,7 @@ func (p *ThermalServiceProxy) GetCurrentCoolingDevicesWithType(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIThermalService, MethodIThermalServiceGetCurrentCoolingDevicesWithType)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIThermalService, MethodIThermalServiceGetCurrentCoolingDevicesWithType, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -826,6 +836,14 @@ func (p *ThermalServiceProxy) GetThermalHeadroom(
 	ctx context.Context,
 	forecastSeconds int32,
 ) (_result float32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIThermalService, MethodIThermalServiceGetThermalHeadroom)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIThermalService+"."+MethodIThermalServiceGetThermalHeadroom, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIThermalService+"."+MethodIThermalServiceGetThermalHeadroom, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -833,19 +851,13 @@ func (p *ThermalServiceProxy) GetThermalHeadroom(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIThermalService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIThermalService, MethodIThermalServiceGetThermalHeadroom)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(forecastSeconds)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIThermalService+"."+MethodIThermalServiceGetThermalHeadroom, _di, _err)
 				}
 			case 0:
@@ -853,13 +865,7 @@ func (p *ThermalServiceProxy) GetThermalHeadroom(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIThermalService, MethodIThermalServiceGetThermalHeadroom)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIThermalService, MethodIThermalServiceGetThermalHeadroom, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -890,6 +896,14 @@ func (p *ThermalServiceProxy) GetThermalHeadroom(
 func (p *ThermalServiceProxy) GetThermalHeadroomThresholds(
 	ctx context.Context,
 ) (_result []float32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIThermalService, MethodIThermalServiceGetThermalHeadroomThresholds)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIThermalService+"."+MethodIThermalServiceGetThermalHeadroomThresholds, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIThermalService+"."+MethodIThermalServiceGetThermalHeadroomThresholds, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -897,13 +911,18 @@ func (p *ThermalServiceProxy) GetThermalHeadroomThresholds(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIThermalService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIThermalService, MethodIThermalServiceGetThermalHeadroomThresholds)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIThermalService, MethodIThermalServiceGetThermalHeadroomThresholds, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIThermalService+"."+MethodIThermalServiceGetThermalHeadroomThresholds, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -952,9 +971,53 @@ type ThermalServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ThermalServiceStub)(nil)
+var _ binder.MethodResolver = (*ThermalServiceStub)(nil)
 
 func (s *ThermalServiceStub) Descriptor() string {
 	return DescriptorIThermalService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ThermalServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIThermalService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIThermalService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIThermalServiceRegisterThermalEventListener:
+		return binder.MethodMetadata{Code: TransactionIThermalServiceRegisterThermalEventListener, Signature: []string{"Landroid/os/IThermalEventListener;"}}, nil
+	case MethodIThermalServiceRegisterThermalEventListenerWithType:
+		return binder.MethodMetadata{Code: TransactionIThermalServiceRegisterThermalEventListenerWithType, Signature: []string{"Landroid/os/IThermalEventListener;", "I"}}, nil
+	case MethodIThermalServiceUnregisterThermalEventListener:
+		return binder.MethodMetadata{Code: TransactionIThermalServiceUnregisterThermalEventListener, Signature: []string{"Landroid/os/IThermalEventListener;"}}, nil
+	case MethodIThermalServiceGetCurrentTemperatures:
+		return binder.MethodMetadata{Code: TransactionIThermalServiceGetCurrentTemperatures, Signature: []string{}}, nil
+	case MethodIThermalServiceGetCurrentTemperaturesWithType:
+		return binder.MethodMetadata{Code: TransactionIThermalServiceGetCurrentTemperaturesWithType, Signature: []string{"I"}}, nil
+	case MethodIThermalServiceRegisterThermalStatusListener:
+		return binder.MethodMetadata{Code: TransactionIThermalServiceRegisterThermalStatusListener, Signature: []string{"Landroid/os/IThermalStatusListener;"}}, nil
+	case MethodIThermalServiceUnregisterThermalStatusListener:
+		return binder.MethodMetadata{Code: TransactionIThermalServiceUnregisterThermalStatusListener, Signature: []string{"Landroid/os/IThermalStatusListener;"}}, nil
+	case MethodIThermalServiceGetCurrentThermalStatus:
+		return binder.MethodMetadata{Code: TransactionIThermalServiceGetCurrentThermalStatus, Signature: []string{}}, nil
+	case MethodIThermalServiceGetCurrentCoolingDevices:
+		return binder.MethodMetadata{Code: TransactionIThermalServiceGetCurrentCoolingDevices, Signature: []string{}}, nil
+	case MethodIThermalServiceGetCurrentCoolingDevicesWithType:
+		return binder.MethodMetadata{Code: TransactionIThermalServiceGetCurrentCoolingDevicesWithType, Signature: []string{"I"}}, nil
+	case MethodIThermalServiceGetThermalHeadroom:
+		return binder.MethodMetadata{Code: TransactionIThermalServiceGetThermalHeadroom, Signature: []string{"I"}}, nil
+	case MethodIThermalServiceGetThermalHeadroomThresholds:
+		return binder.MethodMetadata{Code: TransactionIThermalServiceGetThermalHeadroomThresholds, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ThermalServiceStub) OnTransaction(

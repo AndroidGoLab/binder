@@ -46,6 +46,14 @@ var _ INested = (*NestedProxy)(nil)
 func (p *NestedProxy) ProtectedByAccessNetworkState(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINested, MethodINestedProtectedByAccessNetworkState)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINested+"."+MethodINestedProtectedByAccessNetworkState, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINested+"."+MethodINestedProtectedByAccessNetworkState, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -53,13 +61,18 @@ func (p *NestedProxy) ProtectedByAccessNetworkState(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINested)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINested, MethodINestedProtectedByAccessNetworkState)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINested, MethodINestedProtectedByAccessNetworkState, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINested+"."+MethodINestedProtectedByAccessNetworkState, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -85,6 +98,14 @@ func (p *NestedProxy) ProtectedByAccessNetworkState(
 func (p *NestedProxy) ProtectedByReadSyncSettings(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINested, MethodINestedProtectedByReadSyncSettings)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINested+"."+MethodINestedProtectedByReadSyncSettings, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINested+"."+MethodINestedProtectedByReadSyncSettings, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -92,13 +113,18 @@ func (p *NestedProxy) ProtectedByReadSyncSettings(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINested)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINested, MethodINestedProtectedByReadSyncSettings)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINested, MethodINestedProtectedByReadSyncSettings, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINested+"."+MethodINestedProtectedByReadSyncSettings, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -129,9 +155,33 @@ type NestedStub struct {
 }
 
 var _ binder.TransactionReceiver = (*NestedStub)(nil)
+var _ binder.MethodResolver = (*NestedStub)(nil)
 
 func (s *NestedStub) Descriptor() string {
 	return DescriptorINested
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*NestedStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorINested {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorINested, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodINestedProtectedByAccessNetworkState:
+		return binder.MethodMetadata{Code: TransactionINestedProtectedByAccessNetworkState, Signature: []string{}}, nil
+	case MethodINestedProtectedByReadSyncSettings:
+		return binder.MethodMetadata{Code: TransactionINestedProtectedByReadSyncSettings, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *NestedStub) OnTransaction(

@@ -55,6 +55,14 @@ var _ INetworkWatchlistManager = (*NetworkWatchlistManagerProxy)(nil)
 func (p *NetworkWatchlistManagerProxy) StartWatchlistLogging(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkWatchlistManager, MethodINetworkWatchlistManagerStartWatchlistLogging)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerStartWatchlistLogging, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerStartWatchlistLogging, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -62,13 +70,18 @@ func (p *NetworkWatchlistManagerProxy) StartWatchlistLogging(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkWatchlistManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkWatchlistManager, MethodINetworkWatchlistManagerStartWatchlistLogging)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkWatchlistManager, MethodINetworkWatchlistManagerStartWatchlistLogging, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerStartWatchlistLogging, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -99,6 +112,14 @@ func (p *NetworkWatchlistManagerProxy) StartWatchlistLogging(
 func (p *NetworkWatchlistManagerProxy) StopWatchlistLogging(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkWatchlistManager, MethodINetworkWatchlistManagerStopWatchlistLogging)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerStopWatchlistLogging, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerStopWatchlistLogging, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -106,13 +127,18 @@ func (p *NetworkWatchlistManagerProxy) StopWatchlistLogging(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkWatchlistManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkWatchlistManager, MethodINetworkWatchlistManagerStopWatchlistLogging)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkWatchlistManager, MethodINetworkWatchlistManagerStopWatchlistLogging, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerStopWatchlistLogging, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -143,6 +169,14 @@ func (p *NetworkWatchlistManagerProxy) StopWatchlistLogging(
 func (p *NetworkWatchlistManagerProxy) ReloadWatchlist(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkWatchlistManager, MethodINetworkWatchlistManagerReloadWatchlist)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerReloadWatchlist, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerReloadWatchlist, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -150,13 +184,18 @@ func (p *NetworkWatchlistManagerProxy) ReloadWatchlist(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkWatchlistManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkWatchlistManager, MethodINetworkWatchlistManagerReloadWatchlist)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkWatchlistManager, MethodINetworkWatchlistManagerReloadWatchlist, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerReloadWatchlist, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -182,6 +221,14 @@ func (p *NetworkWatchlistManagerProxy) ReloadWatchlist(
 func (p *NetworkWatchlistManagerProxy) ReportWatchlistIfNecessary(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkWatchlistManager, MethodINetworkWatchlistManagerReportWatchlistIfNecessary)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerReportWatchlistIfNecessary, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerReportWatchlistIfNecessary, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -189,13 +236,18 @@ func (p *NetworkWatchlistManagerProxy) ReportWatchlistIfNecessary(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkWatchlistManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkWatchlistManager, MethodINetworkWatchlistManagerReportWatchlistIfNecessary)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkWatchlistManager, MethodINetworkWatchlistManagerReportWatchlistIfNecessary, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerReportWatchlistIfNecessary, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -221,6 +273,14 @@ func (p *NetworkWatchlistManagerProxy) ReportWatchlistIfNecessary(
 func (p *NetworkWatchlistManagerProxy) GetWatchlistConfigHash(
 	ctx context.Context,
 ) (_result []byte, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkWatchlistManager, MethodINetworkWatchlistManagerGetWatchlistConfigHash)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerGetWatchlistConfigHash, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerGetWatchlistConfigHash, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -228,13 +288,18 @@ func (p *NetworkWatchlistManagerProxy) GetWatchlistConfigHash(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkWatchlistManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkWatchlistManager, MethodINetworkWatchlistManagerGetWatchlistConfigHash)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkWatchlistManager, MethodINetworkWatchlistManagerGetWatchlistConfigHash, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkWatchlistManager+"."+MethodINetworkWatchlistManagerGetWatchlistConfigHash, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -270,9 +335,39 @@ type NetworkWatchlistManagerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*NetworkWatchlistManagerStub)(nil)
+var _ binder.MethodResolver = (*NetworkWatchlistManagerStub)(nil)
 
 func (s *NetworkWatchlistManagerStub) Descriptor() string {
 	return DescriptorINetworkWatchlistManager
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*NetworkWatchlistManagerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorINetworkWatchlistManager {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorINetworkWatchlistManager, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodINetworkWatchlistManagerStartWatchlistLogging:
+		return binder.MethodMetadata{Code: TransactionINetworkWatchlistManagerStartWatchlistLogging, Signature: []string{}}, nil
+	case MethodINetworkWatchlistManagerStopWatchlistLogging:
+		return binder.MethodMetadata{Code: TransactionINetworkWatchlistManagerStopWatchlistLogging, Signature: []string{}}, nil
+	case MethodINetworkWatchlistManagerReloadWatchlist:
+		return binder.MethodMetadata{Code: TransactionINetworkWatchlistManagerReloadWatchlist, Signature: []string{}}, nil
+	case MethodINetworkWatchlistManagerReportWatchlistIfNecessary:
+		return binder.MethodMetadata{Code: TransactionINetworkWatchlistManagerReportWatchlistIfNecessary, Signature: []string{}}, nil
+	case MethodINetworkWatchlistManagerGetWatchlistConfigHash:
+		return binder.MethodMetadata{Code: TransactionINetworkWatchlistManagerGetWatchlistConfigHash, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *NetworkWatchlistManagerStub) OnTransaction(

@@ -45,35 +45,36 @@ func (p *GraphicsStatsProxy) RequestBufferForProcess(
 	packageName string,
 	callback IGraphicsStatsCallback,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGraphicsStats, MethodIGraphicsStatsRequestBufferForProcess)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGraphicsStats+"."+MethodIGraphicsStatsRequestBufferForProcess, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/view/IGraphicsStatsCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIGraphicsStats+"."+MethodIGraphicsStatsRequestBufferForProcess, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicsStats+"."+MethodIGraphicsStatsRequestBufferForProcess, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIGraphicsStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGraphicsStats, MethodIGraphicsStatsRequestBufferForProcess)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/view/IGraphicsStatsCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGraphicsStats+"."+MethodIGraphicsStatsRequestBufferForProcess, _di, _err)
 				}
 			case 0:
@@ -85,13 +86,7 @@ func (p *GraphicsStatsProxy) RequestBufferForProcess(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGraphicsStats, MethodIGraphicsStatsRequestBufferForProcess)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGraphicsStats, MethodIGraphicsStatsRequestBufferForProcess, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -135,9 +130,31 @@ type GraphicsStatsStub struct {
 }
 
 var _ binder.TransactionReceiver = (*GraphicsStatsStub)(nil)
+var _ binder.MethodResolver = (*GraphicsStatsStub)(nil)
 
 func (s *GraphicsStatsStub) Descriptor() string {
 	return DescriptorIGraphicsStats
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*GraphicsStatsStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIGraphicsStats {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIGraphicsStats, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIGraphicsStatsRequestBufferForProcess:
+		return binder.MethodMetadata{Code: TransactionIGraphicsStatsRequestBufferForProcess, Signature: []string{"Ljava/lang/String;", "Landroid/view/IGraphicsStatsCallback;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *GraphicsStatsStub) OnTransaction(

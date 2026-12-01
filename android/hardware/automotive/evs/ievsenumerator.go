@@ -83,33 +83,35 @@ func (p *EvsEnumeratorProxy) CloseCamera(
 	ctx context.Context,
 	carCamera IEvsCamera,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorCloseCamera, binder.MethodMetadata{Code: TransactionIEvsEnumeratorCloseCamera, Signature: []string{"Landroid/hardware/automotive/evs/IEvsCamera;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorCloseCamera, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/automotive/evs/IEvsCamera;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorCloseCamera, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorCloseCamera, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIEvsEnumerator)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEvsEnumerator, MethodIEvsEnumeratorCloseCamera)
-	_compiledDescs := []string{
-		"Landroid/hardware/automotive/evs/IEvsCamera;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(carCamera), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorCloseCamera, _di, _err)
 				}
 			case 0:
@@ -119,13 +121,7 @@ func (p *EvsEnumeratorProxy) CloseCamera(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorCloseCamera, TransactionIEvsEnumeratorCloseCamera)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsEnumerator, MethodIEvsEnumeratorCloseCamera, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -160,33 +156,35 @@ func (p *EvsEnumeratorProxy) CloseDisplay(
 	ctx context.Context,
 	display IEvsDisplay,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorCloseDisplay, binder.MethodMetadata{Code: TransactionIEvsEnumeratorCloseDisplay, Signature: []string{"Landroid/hardware/automotive/evs/IEvsDisplay;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorCloseDisplay, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/automotive/evs/IEvsDisplay;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorCloseDisplay, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorCloseDisplay, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIEvsEnumerator)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEvsEnumerator, MethodIEvsEnumeratorCloseDisplay)
-	_compiledDescs := []string{
-		"Landroid/hardware/automotive/evs/IEvsDisplay;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(display), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorCloseDisplay, _di, _err)
 				}
 			case 0:
@@ -196,13 +194,7 @@ func (p *EvsEnumeratorProxy) CloseDisplay(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorCloseDisplay, TransactionIEvsEnumeratorCloseDisplay)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsEnumerator, MethodIEvsEnumeratorCloseDisplay, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -237,33 +229,35 @@ func (p *EvsEnumeratorProxy) CloseUltrasonicsArray(
 	ctx context.Context,
 	evsUltrasonicsArray IEvsUltrasonicsArray,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorCloseUltrasonicsArray, binder.MethodMetadata{Code: TransactionIEvsEnumeratorCloseUltrasonicsArray, Signature: []string{"Landroid/hardware/automotive/evs/IEvsUltrasonicsArray;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorCloseUltrasonicsArray, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/automotive/evs/IEvsUltrasonicsArray;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorCloseUltrasonicsArray, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorCloseUltrasonicsArray, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIEvsEnumerator)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEvsEnumerator, MethodIEvsEnumeratorCloseUltrasonicsArray)
-	_compiledDescs := []string{
-		"Landroid/hardware/automotive/evs/IEvsUltrasonicsArray;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(evsUltrasonicsArray), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorCloseUltrasonicsArray, _di, _err)
 				}
 			case 0:
@@ -273,13 +267,7 @@ func (p *EvsEnumeratorProxy) CloseUltrasonicsArray(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorCloseUltrasonicsArray, TransactionIEvsEnumeratorCloseUltrasonicsArray)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsEnumerator, MethodIEvsEnumeratorCloseUltrasonicsArray, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -313,6 +301,14 @@ func (p *EvsEnumeratorProxy) CloseUltrasonicsArray(
 func (p *EvsEnumeratorProxy) GetCameraList(
 	ctx context.Context,
 ) (_result []CameraDesc, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorGetCameraList, binder.MethodMetadata{Code: TransactionIEvsEnumeratorGetCameraList, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetCameraList, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetCameraList, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -320,13 +316,18 @@ func (p *EvsEnumeratorProxy) GetCameraList(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIEvsEnumerator)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorGetCameraList, TransactionIEvsEnumeratorGetCameraList)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsEnumerator, MethodIEvsEnumeratorGetCameraList, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetCameraList, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -375,6 +376,14 @@ func (p *EvsEnumeratorProxy) GetCameraList(
 func (p *EvsEnumeratorProxy) GetDisplayIdList(
 	ctx context.Context,
 ) (_result []byte, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorGetDisplayIdList, binder.MethodMetadata{Code: TransactionIEvsEnumeratorGetDisplayIdList, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetDisplayIdList, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetDisplayIdList, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -382,13 +391,18 @@ func (p *EvsEnumeratorProxy) GetDisplayIdList(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIEvsEnumerator)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorGetDisplayIdList, TransactionIEvsEnumeratorGetDisplayIdList)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsEnumerator, MethodIEvsEnumeratorGetDisplayIdList, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetDisplayIdList, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -419,6 +433,14 @@ func (p *EvsEnumeratorProxy) GetDisplayIdList(
 func (p *EvsEnumeratorProxy) GetDisplayState(
 	ctx context.Context,
 ) (_result DisplayState, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorGetDisplayState, binder.MethodMetadata{Code: TransactionIEvsEnumeratorGetDisplayState, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetDisplayState, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetDisplayState, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -426,13 +448,18 @@ func (p *EvsEnumeratorProxy) GetDisplayState(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIEvsEnumerator)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorGetDisplayState, TransactionIEvsEnumeratorGetDisplayState)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsEnumerator, MethodIEvsEnumeratorGetDisplayState, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetDisplayState, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -465,6 +492,14 @@ func (p *EvsEnumeratorProxy) GetStreamList(
 	ctx context.Context,
 	description CameraDesc,
 ) (_result []Stream, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorGetStreamList, binder.MethodMetadata{Code: TransactionIEvsEnumeratorGetStreamList, Signature: []string{"Landroid/hardware/automotive/evs/CameraDesc;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetStreamList, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/automotive/evs/CameraDesc;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetStreamList, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -472,22 +507,16 @@ func (p *EvsEnumeratorProxy) GetStreamList(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIEvsEnumerator)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEvsEnumerator, MethodIEvsEnumeratorGetStreamList)
-	_compiledDescs := []string{
-		"Landroid/hardware/automotive/evs/CameraDesc;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := description.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetStreamList, _di, _err)
 				}
 			case 0:
@@ -498,13 +527,7 @@ func (p *EvsEnumeratorProxy) GetStreamList(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorGetStreamList, TransactionIEvsEnumeratorGetStreamList)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsEnumerator, MethodIEvsEnumeratorGetStreamList, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -553,6 +576,14 @@ func (p *EvsEnumeratorProxy) GetStreamList(
 func (p *EvsEnumeratorProxy) GetUltrasonicsArrayList(
 	ctx context.Context,
 ) (_result []UltrasonicsArrayDesc, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorGetUltrasonicsArrayList, binder.MethodMetadata{Code: TransactionIEvsEnumeratorGetUltrasonicsArrayList, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetUltrasonicsArrayList, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetUltrasonicsArrayList, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -560,13 +591,18 @@ func (p *EvsEnumeratorProxy) GetUltrasonicsArrayList(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIEvsEnumerator)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorGetUltrasonicsArrayList, TransactionIEvsEnumeratorGetUltrasonicsArrayList)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsEnumerator, MethodIEvsEnumeratorGetUltrasonicsArrayList, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetUltrasonicsArrayList, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -615,6 +651,14 @@ func (p *EvsEnumeratorProxy) GetUltrasonicsArrayList(
 func (p *EvsEnumeratorProxy) IsHardware(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorIsHardware, binder.MethodMetadata{Code: TransactionIEvsEnumeratorIsHardware, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorIsHardware, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorIsHardware, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -622,13 +666,18 @@ func (p *EvsEnumeratorProxy) IsHardware(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIEvsEnumerator)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorIsHardware, TransactionIEvsEnumeratorIsHardware)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsEnumerator, MethodIEvsEnumeratorIsHardware, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorIsHardware, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -661,36 +710,37 @@ func (p *EvsEnumeratorProxy) OpenCamera(
 	cameraId string,
 	streamCfg Stream,
 ) (_result IEvsCamera, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorOpenCamera, binder.MethodMetadata{Code: TransactionIEvsEnumeratorOpenCamera, Signature: []string{"Ljava/lang/String;", "Landroid/hardware/automotive/evs/Stream;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorOpenCamera, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/hardware/automotive/evs/Stream;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorOpenCamera, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorOpenCamera, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIEvsEnumerator)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEvsEnumerator, MethodIEvsEnumeratorOpenCamera)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/hardware/automotive/evs/Stream;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(cameraId)
 		_data.WriteInt32(1)
 		if _err := streamCfg.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorOpenCamera, _di, _err)
 				}
 			case 0:
@@ -703,13 +753,7 @@ func (p *EvsEnumeratorProxy) OpenCamera(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorOpenCamera, TransactionIEvsEnumeratorOpenCamera)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsEnumerator, MethodIEvsEnumeratorOpenCamera, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -752,31 +796,33 @@ func (p *EvsEnumeratorProxy) OpenDisplay(
 	ctx context.Context,
 	id int32,
 ) (_result IEvsDisplay, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorOpenDisplay, binder.MethodMetadata{Code: TransactionIEvsEnumeratorOpenDisplay, Signature: []string{"I"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorOpenDisplay, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorOpenDisplay, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorOpenDisplay, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIEvsEnumerator)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEvsEnumerator, MethodIEvsEnumeratorOpenDisplay)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(id)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorOpenDisplay, _di, _err)
 				}
 			case 0:
@@ -784,13 +830,7 @@ func (p *EvsEnumeratorProxy) OpenDisplay(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorOpenDisplay, TransactionIEvsEnumeratorOpenDisplay)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsEnumerator, MethodIEvsEnumeratorOpenDisplay, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -833,31 +873,33 @@ func (p *EvsEnumeratorProxy) OpenUltrasonicsArray(
 	ctx context.Context,
 	ultrasonicsArrayId string,
 ) (_result IEvsUltrasonicsArray, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorOpenUltrasonicsArray, binder.MethodMetadata{Code: TransactionIEvsEnumeratorOpenUltrasonicsArray, Signature: []string{"Ljava/lang/String;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorOpenUltrasonicsArray, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorOpenUltrasonicsArray, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorOpenUltrasonicsArray, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIEvsEnumerator)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEvsEnumerator, MethodIEvsEnumeratorOpenUltrasonicsArray)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(ultrasonicsArrayId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorOpenUltrasonicsArray, _di, _err)
 				}
 			case 0:
@@ -865,13 +907,7 @@ func (p *EvsEnumeratorProxy) OpenUltrasonicsArray(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorOpenUltrasonicsArray, TransactionIEvsEnumeratorOpenUltrasonicsArray)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsEnumerator, MethodIEvsEnumeratorOpenUltrasonicsArray, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -914,33 +950,35 @@ func (p *EvsEnumeratorProxy) RegisterStatusCallback(
 	ctx context.Context,
 	callback IEvsEnumeratorStatusCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorRegisterStatusCallback, binder.MethodMetadata{Code: TransactionIEvsEnumeratorRegisterStatusCallback, Signature: []string{"Landroid/hardware/automotive/evs/IEvsEnumeratorStatusCallback;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorRegisterStatusCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/automotive/evs/IEvsEnumeratorStatusCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorRegisterStatusCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorRegisterStatusCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIEvsEnumerator)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEvsEnumerator, MethodIEvsEnumeratorRegisterStatusCallback)
-	_compiledDescs := []string{
-		"Landroid/hardware/automotive/evs/IEvsEnumeratorStatusCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorRegisterStatusCallback, _di, _err)
 				}
 			case 0:
@@ -950,13 +988,7 @@ func (p *EvsEnumeratorProxy) RegisterStatusCallback(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorRegisterStatusCallback, TransactionIEvsEnumeratorRegisterStatusCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsEnumerator, MethodIEvsEnumeratorRegisterStatusCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -991,6 +1023,14 @@ func (p *EvsEnumeratorProxy) GetDisplayStateById(
 	ctx context.Context,
 	id int32,
 ) (_result DisplayState, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorGetDisplayStateById, binder.MethodMetadata{Code: TransactionIEvsEnumeratorGetDisplayStateById, Signature: []string{"I"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetDisplayStateById, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetDisplayStateById, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -998,19 +1038,13 @@ func (p *EvsEnumeratorProxy) GetDisplayStateById(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIEvsEnumerator)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEvsEnumerator, MethodIEvsEnumeratorGetDisplayStateById)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(id)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsEnumerator+"."+MethodIEvsEnumeratorGetDisplayStateById, _di, _err)
 				}
 			case 0:
@@ -1018,13 +1052,7 @@ func (p *EvsEnumeratorProxy) GetDisplayStateById(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsEnumerator, MethodIEvsEnumeratorGetDisplayStateById, TransactionIEvsEnumeratorGetDisplayStateById)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsEnumerator, MethodIEvsEnumeratorGetDisplayStateById, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1061,9 +1089,57 @@ type EvsEnumeratorStub struct {
 }
 
 var _ binder.TransactionReceiver = (*EvsEnumeratorStub)(nil)
+var _ binder.MethodResolver = (*EvsEnumeratorStub)(nil)
 
 func (s *EvsEnumeratorStub) Descriptor() string {
 	return DescriptorIEvsEnumerator
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*EvsEnumeratorStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIEvsEnumerator {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIEvsEnumerator, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIEvsEnumeratorCloseCamera:
+		return binder.MethodMetadata{Code: TransactionIEvsEnumeratorCloseCamera, Signature: []string{"Landroid/hardware/automotive/evs/IEvsCamera;"}}, nil
+	case MethodIEvsEnumeratorCloseDisplay:
+		return binder.MethodMetadata{Code: TransactionIEvsEnumeratorCloseDisplay, Signature: []string{"Landroid/hardware/automotive/evs/IEvsDisplay;"}}, nil
+	case MethodIEvsEnumeratorCloseUltrasonicsArray:
+		return binder.MethodMetadata{Code: TransactionIEvsEnumeratorCloseUltrasonicsArray, Signature: []string{"Landroid/hardware/automotive/evs/IEvsUltrasonicsArray;"}}, nil
+	case MethodIEvsEnumeratorGetCameraList:
+		return binder.MethodMetadata{Code: TransactionIEvsEnumeratorGetCameraList, Signature: []string{}}, nil
+	case MethodIEvsEnumeratorGetDisplayIdList:
+		return binder.MethodMetadata{Code: TransactionIEvsEnumeratorGetDisplayIdList, Signature: []string{}}, nil
+	case MethodIEvsEnumeratorGetDisplayState:
+		return binder.MethodMetadata{Code: TransactionIEvsEnumeratorGetDisplayState, Signature: []string{}}, nil
+	case MethodIEvsEnumeratorGetStreamList:
+		return binder.MethodMetadata{Code: TransactionIEvsEnumeratorGetStreamList, Signature: []string{"Landroid/hardware/automotive/evs/CameraDesc;"}}, nil
+	case MethodIEvsEnumeratorGetUltrasonicsArrayList:
+		return binder.MethodMetadata{Code: TransactionIEvsEnumeratorGetUltrasonicsArrayList, Signature: []string{}}, nil
+	case MethodIEvsEnumeratorIsHardware:
+		return binder.MethodMetadata{Code: TransactionIEvsEnumeratorIsHardware, Signature: []string{}}, nil
+	case MethodIEvsEnumeratorOpenCamera:
+		return binder.MethodMetadata{Code: TransactionIEvsEnumeratorOpenCamera, Signature: []string{"Ljava/lang/String;", "Landroid/hardware/automotive/evs/Stream;"}}, nil
+	case MethodIEvsEnumeratorOpenDisplay:
+		return binder.MethodMetadata{Code: TransactionIEvsEnumeratorOpenDisplay, Signature: []string{"I"}}, nil
+	case MethodIEvsEnumeratorOpenUltrasonicsArray:
+		return binder.MethodMetadata{Code: TransactionIEvsEnumeratorOpenUltrasonicsArray, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIEvsEnumeratorRegisterStatusCallback:
+		return binder.MethodMetadata{Code: TransactionIEvsEnumeratorRegisterStatusCallback, Signature: []string{"Landroid/hardware/automotive/evs/IEvsEnumeratorStatusCallback;"}}, nil
+	case MethodIEvsEnumeratorGetDisplayStateById:
+		return binder.MethodMetadata{Code: TransactionIEvsEnumeratorGetDisplayStateById, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *EvsEnumeratorStub) OnTransaction(

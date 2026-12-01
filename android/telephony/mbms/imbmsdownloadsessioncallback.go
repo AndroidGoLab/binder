@@ -51,6 +51,14 @@ func (p *MbmsDownloadSessionCallbackProxy) OnError(
 	errorCode int32,
 	message string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMbmsDownloadSessionCallback, MethodIMbmsDownloadSessionCallbackOnError)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMbmsDownloadSessionCallback+"."+MethodIMbmsDownloadSessionCallbackOnError, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMbmsDownloadSessionCallback+"."+MethodIMbmsDownloadSessionCallbackOnError, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -58,21 +66,14 @@ func (p *MbmsDownloadSessionCallbackProxy) OnError(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMbmsDownloadSessionCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsDownloadSessionCallback, MethodIMbmsDownloadSessionCallbackOnError)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(errorCode)
 		_data.WriteString16(message)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMbmsDownloadSessionCallback+"."+MethodIMbmsDownloadSessionCallbackOnError, _di, _err)
 				}
 			case 0:
@@ -82,13 +83,7 @@ func (p *MbmsDownloadSessionCallbackProxy) OnError(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsDownloadSessionCallback, MethodIMbmsDownloadSessionCallbackOnError)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsDownloadSessionCallback, MethodIMbmsDownloadSessionCallbackOnError, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -104,6 +99,14 @@ func (p *MbmsDownloadSessionCallbackProxy) OnFileServicesUpdated(
 	ctx context.Context,
 	services []FileServiceInfo,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMbmsDownloadSessionCallback, MethodIMbmsDownloadSessionCallbackOnFileServicesUpdated)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMbmsDownloadSessionCallback+"."+MethodIMbmsDownloadSessionCallbackOnFileServicesUpdated, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMbmsDownloadSessionCallback+"."+MethodIMbmsDownloadSessionCallbackOnFileServicesUpdated, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -111,12 +114,7 @@ func (p *MbmsDownloadSessionCallbackProxy) OnFileServicesUpdated(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMbmsDownloadSessionCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsDownloadSessionCallback, MethodIMbmsDownloadSessionCallbackOnFileServicesUpdated)
-	_compiledDescs := []string{
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if services == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -129,11 +127,10 @@ func (p *MbmsDownloadSessionCallbackProxy) OnFileServicesUpdated(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMbmsDownloadSessionCallback+"."+MethodIMbmsDownloadSessionCallbackOnFileServicesUpdated, _di, _err)
 				}
 			case 0:
@@ -151,13 +148,7 @@ func (p *MbmsDownloadSessionCallbackProxy) OnFileServicesUpdated(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsDownloadSessionCallback, MethodIMbmsDownloadSessionCallbackOnFileServicesUpdated)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsDownloadSessionCallback, MethodIMbmsDownloadSessionCallbackOnFileServicesUpdated, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -172,6 +163,14 @@ func (p *MbmsDownloadSessionCallbackProxy) OnFileServicesUpdated(
 func (p *MbmsDownloadSessionCallbackProxy) OnMiddlewareReady(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMbmsDownloadSessionCallback, MethodIMbmsDownloadSessionCallbackOnMiddlewareReady)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMbmsDownloadSessionCallback+"."+MethodIMbmsDownloadSessionCallbackOnMiddlewareReady, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMbmsDownloadSessionCallback+"."+MethodIMbmsDownloadSessionCallbackOnMiddlewareReady, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -179,13 +178,18 @@ func (p *MbmsDownloadSessionCallbackProxy) OnMiddlewareReady(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMbmsDownloadSessionCallback)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsDownloadSessionCallback, MethodIMbmsDownloadSessionCallbackOnMiddlewareReady)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsDownloadSessionCallback, MethodIMbmsDownloadSessionCallbackOnMiddlewareReady, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMbmsDownloadSessionCallback+"."+MethodIMbmsDownloadSessionCallbackOnMiddlewareReady, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -205,9 +209,35 @@ type MbmsDownloadSessionCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*MbmsDownloadSessionCallbackStub)(nil)
+var _ binder.MethodResolver = (*MbmsDownloadSessionCallbackStub)(nil)
 
 func (s *MbmsDownloadSessionCallbackStub) Descriptor() string {
 	return DescriptorIMbmsDownloadSessionCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*MbmsDownloadSessionCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIMbmsDownloadSessionCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIMbmsDownloadSessionCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIMbmsDownloadSessionCallbackOnError:
+		return binder.MethodMetadata{Code: TransactionIMbmsDownloadSessionCallbackOnError, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodIMbmsDownloadSessionCallbackOnFileServicesUpdated:
+		return binder.MethodMetadata{Code: TransactionIMbmsDownloadSessionCallbackOnFileServicesUpdated, Signature: []string{"Ljava/util/List;"}}, nil
+	case MethodIMbmsDownloadSessionCallbackOnMiddlewareReady:
+		return binder.MethodMetadata{Code: TransactionIMbmsDownloadSessionCallbackOnMiddlewareReady, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *MbmsDownloadSessionCallbackStub) OnTransaction(

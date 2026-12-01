@@ -48,6 +48,14 @@ func (p *MuteAwaitConnectionCallbackProxy) DispatchOnMutedUntilConnection(
 	device AudioDeviceAttributes,
 	mutedUsages []int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMuteAwaitConnectionCallback, MethodIMuteAwaitConnectionCallbackDispatchOnMutedUntilConnection)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMuteAwaitConnectionCallback+"."+MethodIMuteAwaitConnectionCallbackDispatchOnMutedUntilConnection, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/AudioDeviceAttributes;", "[I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMuteAwaitConnectionCallback+"."+MethodIMuteAwaitConnectionCallbackDispatchOnMutedUntilConnection, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -55,13 +63,7 @@ func (p *MuteAwaitConnectionCallbackProxy) DispatchOnMutedUntilConnection(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMuteAwaitConnectionCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMuteAwaitConnectionCallback, MethodIMuteAwaitConnectionCallbackDispatchOnMutedUntilConnection)
-	_compiledDescs := []string{
-		"Landroid/media/AudioDeviceAttributes;",
-		"[I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -75,11 +77,10 @@ func (p *MuteAwaitConnectionCallbackProxy) DispatchOnMutedUntilConnection(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMuteAwaitConnectionCallback+"."+MethodIMuteAwaitConnectionCallbackDispatchOnMutedUntilConnection, _di, _err)
 				}
 			case 0:
@@ -99,13 +100,7 @@ func (p *MuteAwaitConnectionCallbackProxy) DispatchOnMutedUntilConnection(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMuteAwaitConnectionCallback, MethodIMuteAwaitConnectionCallbackDispatchOnMutedUntilConnection)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMuteAwaitConnectionCallback, MethodIMuteAwaitConnectionCallbackDispatchOnMutedUntilConnection, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -123,6 +118,14 @@ func (p *MuteAwaitConnectionCallbackProxy) DispatchOnUnmutedEvent(
 	device AudioDeviceAttributes,
 	mutedUsages []int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMuteAwaitConnectionCallback, MethodIMuteAwaitConnectionCallbackDispatchOnUnmutedEvent)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMuteAwaitConnectionCallback+"."+MethodIMuteAwaitConnectionCallbackDispatchOnUnmutedEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/media/AudioDeviceAttributes;", "[I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMuteAwaitConnectionCallback+"."+MethodIMuteAwaitConnectionCallbackDispatchOnUnmutedEvent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -130,14 +133,7 @@ func (p *MuteAwaitConnectionCallbackProxy) DispatchOnUnmutedEvent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMuteAwaitConnectionCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMuteAwaitConnectionCallback, MethodIMuteAwaitConnectionCallbackDispatchOnUnmutedEvent)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/media/AudioDeviceAttributes;",
-		"[I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(event)
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
@@ -152,11 +148,10 @@ func (p *MuteAwaitConnectionCallbackProxy) DispatchOnUnmutedEvent(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMuteAwaitConnectionCallback+"."+MethodIMuteAwaitConnectionCallbackDispatchOnUnmutedEvent, _di, _err)
 				}
 			case 0:
@@ -178,13 +173,7 @@ func (p *MuteAwaitConnectionCallbackProxy) DispatchOnUnmutedEvent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMuteAwaitConnectionCallback, MethodIMuteAwaitConnectionCallbackDispatchOnUnmutedEvent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMuteAwaitConnectionCallback, MethodIMuteAwaitConnectionCallbackDispatchOnUnmutedEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -204,9 +193,33 @@ type MuteAwaitConnectionCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*MuteAwaitConnectionCallbackStub)(nil)
+var _ binder.MethodResolver = (*MuteAwaitConnectionCallbackStub)(nil)
 
 func (s *MuteAwaitConnectionCallbackStub) Descriptor() string {
 	return DescriptorIMuteAwaitConnectionCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*MuteAwaitConnectionCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIMuteAwaitConnectionCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIMuteAwaitConnectionCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIMuteAwaitConnectionCallbackDispatchOnMutedUntilConnection:
+		return binder.MethodMetadata{Code: TransactionIMuteAwaitConnectionCallbackDispatchOnMutedUntilConnection, Signature: []string{"Landroid/media/AudioDeviceAttributes;", "[I"}}, nil
+	case MethodIMuteAwaitConnectionCallbackDispatchOnUnmutedEvent:
+		return binder.MethodMetadata{Code: TransactionIMuteAwaitConnectionCallbackDispatchOnUnmutedEvent, Signature: []string{"I", "Landroid/media/AudioDeviceAttributes;", "[I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *MuteAwaitConnectionCallbackStub) OnTransaction(

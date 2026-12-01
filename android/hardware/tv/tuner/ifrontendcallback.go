@@ -47,6 +47,14 @@ func (p *FrontendCallbackProxy) OnEvent(
 	ctx context.Context,
 	frontendEventType FrontendEventType,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIFrontendCallback, MethodIFrontendCallbackOnEvent, binder.MethodMetadata{Code: TransactionIFrontendCallbackOnEvent, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFrontendCallback+"."+MethodIFrontendCallbackOnEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFrontendCallback+"."+MethodIFrontendCallbackOnEvent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -54,19 +62,13 @@ func (p *FrontendCallbackProxy) OnEvent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFrontendCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFrontendCallback, MethodIFrontendCallbackOnEvent)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(frontendEventType))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFrontendCallback+"."+MethodIFrontendCallbackOnEvent, _di, _err)
 				}
 			case 0:
@@ -74,13 +76,7 @@ func (p *FrontendCallbackProxy) OnEvent(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFrontendCallback, MethodIFrontendCallbackOnEvent, TransactionIFrontendCallbackOnEvent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFrontendCallback, MethodIFrontendCallbackOnEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -97,6 +93,14 @@ func (p *FrontendCallbackProxy) OnScanMessage(
 	type_ FrontendScanMessageType,
 	message FrontendScanMessage,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIFrontendCallback, MethodIFrontendCallbackOnScanMessage, binder.MethodMetadata{Code: TransactionIFrontendCallbackOnScanMessage, Signature: []string{"I", "Landroid/hardware/tv/tuner/FrontendScanMessage;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFrontendCallback+"."+MethodIFrontendCallbackOnScanMessage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/hardware/tv/tuner/FrontendScanMessage;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFrontendCallback+"."+MethodIFrontendCallbackOnScanMessage, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -104,24 +108,17 @@ func (p *FrontendCallbackProxy) OnScanMessage(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFrontendCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFrontendCallback, MethodIFrontendCallbackOnScanMessage)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/hardware/tv/tuner/FrontendScanMessage;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(type_))
 		_data.WriteInt32(1)
 		if _err := message.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFrontendCallback+"."+MethodIFrontendCallbackOnScanMessage, _di, _err)
 				}
 			case 0:
@@ -134,13 +131,7 @@ func (p *FrontendCallbackProxy) OnScanMessage(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFrontendCallback, MethodIFrontendCallbackOnScanMessage, TransactionIFrontendCallbackOnScanMessage)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFrontendCallback, MethodIFrontendCallbackOnScanMessage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -160,9 +151,33 @@ type FrontendCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*FrontendCallbackStub)(nil)
+var _ binder.MethodResolver = (*FrontendCallbackStub)(nil)
 
 func (s *FrontendCallbackStub) Descriptor() string {
 	return DescriptorIFrontendCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*FrontendCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIFrontendCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIFrontendCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIFrontendCallbackOnEvent:
+		return binder.MethodMetadata{Code: TransactionIFrontendCallbackOnEvent, Signature: []string{"I"}}, nil
+	case MethodIFrontendCallbackOnScanMessage:
+		return binder.MethodMetadata{Code: TransactionIFrontendCallbackOnScanMessage, Signature: []string{"I", "Landroid/hardware/tv/tuner/FrontendScanMessage;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *FrontendCallbackStub) OnTransaction(

@@ -76,6 +76,14 @@ func (p *RecentsAnimationControllerProxy) ScreenshotTask(
 	ctx context.Context,
 	taskId int32,
 ) (_result window.TaskSnapshot, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerScreenshotTask)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerScreenshotTask, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerScreenshotTask, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -83,19 +91,13 @@ func (p *RecentsAnimationControllerProxy) ScreenshotTask(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRecentsAnimationController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerScreenshotTask)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(taskId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerScreenshotTask, _di, _err)
 				}
 			case 0:
@@ -103,13 +105,7 @@ func (p *RecentsAnimationControllerProxy) ScreenshotTask(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerScreenshotTask)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerScreenshotTask, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -148,6 +144,14 @@ func (p *RecentsAnimationControllerProxy) SetFinishTaskTransaction(
 	finishTransaction window.PictureInPictureSurfaceTransaction,
 	overlay SurfaceControl,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetFinishTaskTransaction)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerSetFinishTaskTransaction, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/window/PictureInPictureSurfaceTransaction;", "Landroid/view/SurfaceControl;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerSetFinishTaskTransaction, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -155,14 +159,7 @@ func (p *RecentsAnimationControllerProxy) SetFinishTaskTransaction(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRecentsAnimationController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetFinishTaskTransaction)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/window/PictureInPictureSurfaceTransaction;",
-		"Landroid/view/SurfaceControl;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(taskId)
 		_data.WriteInt32(1)
 		if _err := finishTransaction.MarshalParcel(ctx, _data); _err != nil {
@@ -173,11 +170,10 @@ func (p *RecentsAnimationControllerProxy) SetFinishTaskTransaction(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerSetFinishTaskTransaction, _di, _err)
 				}
 			case 0:
@@ -195,13 +191,7 @@ func (p *RecentsAnimationControllerProxy) SetFinishTaskTransaction(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetFinishTaskTransaction)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetFinishTaskTransaction, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -230,37 +220,37 @@ func (p *RecentsAnimationControllerProxy) Finish(
 	sendUserLeaveHint bool,
 	finishCb os.IResultReceiver,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerFinish)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerFinish, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "Z", "Lcom/android/internal/os/IResultReceiver;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerFinish, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerFinish, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRecentsAnimationController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerFinish)
-	_compiledDescs := []string{
-		"Z",
-		"Z",
-		"Lcom/android/internal/os/IResultReceiver;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(moveHomeToTop)
 		_data.WriteBool(sendUserLeaveHint)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(finishCb), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerFinish, _di, _err)
 				}
 			case 0:
@@ -274,13 +264,7 @@ func (p *RecentsAnimationControllerProxy) Finish(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerFinish)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerFinish, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -315,6 +299,14 @@ func (p *RecentsAnimationControllerProxy) SetInputConsumerEnabled(
 	ctx context.Context,
 	enabled bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetInputConsumerEnabled)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerSetInputConsumerEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerSetInputConsumerEnabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -322,19 +314,13 @@ func (p *RecentsAnimationControllerProxy) SetInputConsumerEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRecentsAnimationController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetInputConsumerEnabled)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerSetInputConsumerEnabled, _di, _err)
 				}
 			case 0:
@@ -342,13 +328,7 @@ func (p *RecentsAnimationControllerProxy) SetInputConsumerEnabled(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetInputConsumerEnabled)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetInputConsumerEnabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -375,6 +355,14 @@ func (p *RecentsAnimationControllerProxy) SetAnimationTargetsBehindSystemBars(
 	ctx context.Context,
 	behindSystemBars bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetAnimationTargetsBehindSystemBars)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerSetAnimationTargetsBehindSystemBars, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerSetAnimationTargetsBehindSystemBars, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -382,19 +370,13 @@ func (p *RecentsAnimationControllerProxy) SetAnimationTargetsBehindSystemBars(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRecentsAnimationController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetAnimationTargetsBehindSystemBars)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(behindSystemBars)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerSetAnimationTargetsBehindSystemBars, _di, _err)
 				}
 			case 0:
@@ -402,13 +384,7 @@ func (p *RecentsAnimationControllerProxy) SetAnimationTargetsBehindSystemBars(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetAnimationTargetsBehindSystemBars)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetAnimationTargetsBehindSystemBars, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -434,6 +410,14 @@ func (p *RecentsAnimationControllerProxy) SetAnimationTargetsBehindSystemBars(
 func (p *RecentsAnimationControllerProxy) CleanupScreenshot(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerCleanupScreenshot)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerCleanupScreenshot, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerCleanupScreenshot, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -441,13 +425,18 @@ func (p *RecentsAnimationControllerProxy) CleanupScreenshot(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRecentsAnimationController)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerCleanupScreenshot)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerCleanupScreenshot, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerCleanupScreenshot, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -475,6 +464,14 @@ func (p *RecentsAnimationControllerProxy) SetDeferCancelUntilNextTransition(
 	defer_ bool,
 	screenshot bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetDeferCancelUntilNextTransition)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerSetDeferCancelUntilNextTransition, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerSetDeferCancelUntilNextTransition, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -482,21 +479,14 @@ func (p *RecentsAnimationControllerProxy) SetDeferCancelUntilNextTransition(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRecentsAnimationController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetDeferCancelUntilNextTransition)
-	_compiledDescs := []string{
-		"Z",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(defer_)
 		_data.WriteBool(screenshot)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerSetDeferCancelUntilNextTransition, _di, _err)
 				}
 			case 0:
@@ -506,13 +496,7 @@ func (p *RecentsAnimationControllerProxy) SetDeferCancelUntilNextTransition(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetDeferCancelUntilNextTransition)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetDeferCancelUntilNextTransition, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -539,6 +523,14 @@ func (p *RecentsAnimationControllerProxy) SetWillFinishToHome(
 	ctx context.Context,
 	willFinishToHome bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetWillFinishToHome)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerSetWillFinishToHome, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerSetWillFinishToHome, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -546,19 +538,13 @@ func (p *RecentsAnimationControllerProxy) SetWillFinishToHome(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRecentsAnimationController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetWillFinishToHome)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(willFinishToHome)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerSetWillFinishToHome, _di, _err)
 				}
 			case 0:
@@ -566,13 +552,7 @@ func (p *RecentsAnimationControllerProxy) SetWillFinishToHome(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetWillFinishToHome)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerSetWillFinishToHome, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -599,6 +579,14 @@ func (p *RecentsAnimationControllerProxy) RemoveTask(
 	ctx context.Context,
 	taskId int32,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerRemoveTask)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerRemoveTask, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerRemoveTask, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -606,19 +594,13 @@ func (p *RecentsAnimationControllerProxy) RemoveTask(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRecentsAnimationController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerRemoveTask)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(taskId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerRemoveTask, _di, _err)
 				}
 			case 0:
@@ -626,13 +608,7 @@ func (p *RecentsAnimationControllerProxy) RemoveTask(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerRemoveTask)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerRemoveTask, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -664,6 +640,14 @@ func (p *RecentsAnimationControllerProxy) DetachNavigationBarFromApp(
 	ctx context.Context,
 	moveHomeToTop bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerDetachNavigationBarFromApp)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerDetachNavigationBarFromApp, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerDetachNavigationBarFromApp, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -671,19 +655,13 @@ func (p *RecentsAnimationControllerProxy) DetachNavigationBarFromApp(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRecentsAnimationController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerDetachNavigationBarFromApp)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(moveHomeToTop)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerDetachNavigationBarFromApp, _di, _err)
 				}
 			case 0:
@@ -691,13 +669,7 @@ func (p *RecentsAnimationControllerProxy) DetachNavigationBarFromApp(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerDetachNavigationBarFromApp)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerDetachNavigationBarFromApp, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -724,6 +696,14 @@ func (p *RecentsAnimationControllerProxy) AnimateNavigationBarToApp(
 	ctx context.Context,
 	duration int64,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerAnimateNavigationBarToApp)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerAnimateNavigationBarToApp, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerAnimateNavigationBarToApp, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -731,19 +711,13 @@ func (p *RecentsAnimationControllerProxy) AnimateNavigationBarToApp(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRecentsAnimationController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerAnimateNavigationBarToApp)
-	_compiledDescs := []string{
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(duration)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecentsAnimationController+"."+MethodIRecentsAnimationControllerAnimateNavigationBarToApp, _di, _err)
 				}
 			case 0:
@@ -751,13 +725,7 @@ func (p *RecentsAnimationControllerProxy) AnimateNavigationBarToApp(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerAnimateNavigationBarToApp)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerAnimateNavigationBarToApp, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -788,9 +756,51 @@ type RecentsAnimationControllerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*RecentsAnimationControllerStub)(nil)
+var _ binder.MethodResolver = (*RecentsAnimationControllerStub)(nil)
 
 func (s *RecentsAnimationControllerStub) Descriptor() string {
 	return DescriptorIRecentsAnimationController
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*RecentsAnimationControllerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIRecentsAnimationController {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIRecentsAnimationController, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIRecentsAnimationControllerScreenshotTask:
+		return binder.MethodMetadata{Code: TransactionIRecentsAnimationControllerScreenshotTask, Signature: []string{"I"}}, nil
+	case MethodIRecentsAnimationControllerSetFinishTaskTransaction:
+		return binder.MethodMetadata{Code: TransactionIRecentsAnimationControllerSetFinishTaskTransaction, Signature: []string{"I", "Landroid/window/PictureInPictureSurfaceTransaction;", "Landroid/view/SurfaceControl;"}}, nil
+	case MethodIRecentsAnimationControllerFinish:
+		return binder.MethodMetadata{Code: TransactionIRecentsAnimationControllerFinish, Signature: []string{"Z", "Z", "Lcom/android/internal/os/IResultReceiver;"}}, nil
+	case MethodIRecentsAnimationControllerSetInputConsumerEnabled:
+		return binder.MethodMetadata{Code: TransactionIRecentsAnimationControllerSetInputConsumerEnabled, Signature: []string{"Z"}}, nil
+	case MethodIRecentsAnimationControllerSetAnimationTargetsBehindSystemBars:
+		return binder.MethodMetadata{Code: TransactionIRecentsAnimationControllerSetAnimationTargetsBehindSystemBars, Signature: []string{"Z"}}, nil
+	case MethodIRecentsAnimationControllerCleanupScreenshot:
+		return binder.MethodMetadata{Code: TransactionIRecentsAnimationControllerCleanupScreenshot, Signature: []string{}}, nil
+	case MethodIRecentsAnimationControllerSetDeferCancelUntilNextTransition:
+		return binder.MethodMetadata{Code: TransactionIRecentsAnimationControllerSetDeferCancelUntilNextTransition, Signature: []string{"Z", "Z"}}, nil
+	case MethodIRecentsAnimationControllerSetWillFinishToHome:
+		return binder.MethodMetadata{Code: TransactionIRecentsAnimationControllerSetWillFinishToHome, Signature: []string{"Z"}}, nil
+	case MethodIRecentsAnimationControllerRemoveTask:
+		return binder.MethodMetadata{Code: TransactionIRecentsAnimationControllerRemoveTask, Signature: []string{"I"}}, nil
+	case MethodIRecentsAnimationControllerDetachNavigationBarFromApp:
+		return binder.MethodMetadata{Code: TransactionIRecentsAnimationControllerDetachNavigationBarFromApp, Signature: []string{"Z"}}, nil
+	case MethodIRecentsAnimationControllerAnimateNavigationBarToApp:
+		return binder.MethodMetadata{Code: TransactionIRecentsAnimationControllerAnimateNavigationBarToApp, Signature: []string{"J"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *RecentsAnimationControllerStub) OnTransaction(

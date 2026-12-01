@@ -50,33 +50,35 @@ func (p *GetRegistrationCallbackProxy) OnSuccess(
 	ctx context.Context,
 	registration IRegistration,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGetRegistrationCallback, MethodIGetRegistrationCallbackOnSuccess)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGetRegistrationCallback+"."+MethodIGetRegistrationCallbackOnSuccess, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/security/rkp/IRegistration;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGetRegistrationCallback+"."+MethodIGetRegistrationCallbackOnSuccess, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGetRegistrationCallback+"."+MethodIGetRegistrationCallbackOnSuccess, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIGetRegistrationCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGetRegistrationCallback, MethodIGetRegistrationCallbackOnSuccess)
-	_compiledDescs := []string{
-		"Landroid/security/rkp/IRegistration;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(registration), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGetRegistrationCallback+"."+MethodIGetRegistrationCallbackOnSuccess, _di, _err)
 				}
 			case 0:
@@ -86,13 +88,7 @@ func (p *GetRegistrationCallbackProxy) OnSuccess(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGetRegistrationCallback, MethodIGetRegistrationCallbackOnSuccess)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGetRegistrationCallback, MethodIGetRegistrationCallbackOnSuccess, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -107,6 +103,14 @@ func (p *GetRegistrationCallbackProxy) OnSuccess(
 func (p *GetRegistrationCallbackProxy) OnCancel(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGetRegistrationCallback, MethodIGetRegistrationCallbackOnCancel)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGetRegistrationCallback+"."+MethodIGetRegistrationCallbackOnCancel, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGetRegistrationCallback+"."+MethodIGetRegistrationCallbackOnCancel, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -114,13 +118,18 @@ func (p *GetRegistrationCallbackProxy) OnCancel(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGetRegistrationCallback)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGetRegistrationCallback, MethodIGetRegistrationCallbackOnCancel)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGetRegistrationCallback, MethodIGetRegistrationCallbackOnCancel, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGetRegistrationCallback+"."+MethodIGetRegistrationCallbackOnCancel, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -136,6 +145,14 @@ func (p *GetRegistrationCallbackProxy) OnError(
 	ctx context.Context,
 	error_ string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGetRegistrationCallback, MethodIGetRegistrationCallbackOnError)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGetRegistrationCallback+"."+MethodIGetRegistrationCallbackOnError, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGetRegistrationCallback+"."+MethodIGetRegistrationCallbackOnError, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -143,19 +160,13 @@ func (p *GetRegistrationCallbackProxy) OnError(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGetRegistrationCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGetRegistrationCallback, MethodIGetRegistrationCallbackOnError)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(error_)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGetRegistrationCallback+"."+MethodIGetRegistrationCallbackOnError, _di, _err)
 				}
 			case 0:
@@ -163,13 +174,7 @@ func (p *GetRegistrationCallbackProxy) OnError(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGetRegistrationCallback, MethodIGetRegistrationCallbackOnError)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGetRegistrationCallback, MethodIGetRegistrationCallbackOnError, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -189,9 +194,35 @@ type GetRegistrationCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*GetRegistrationCallbackStub)(nil)
+var _ binder.MethodResolver = (*GetRegistrationCallbackStub)(nil)
 
 func (s *GetRegistrationCallbackStub) Descriptor() string {
 	return DescriptorIGetRegistrationCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*GetRegistrationCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIGetRegistrationCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIGetRegistrationCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIGetRegistrationCallbackOnSuccess:
+		return binder.MethodMetadata{Code: TransactionIGetRegistrationCallbackOnSuccess, Signature: []string{"Landroid/security/rkp/IRegistration;"}}, nil
+	case MethodIGetRegistrationCallbackOnCancel:
+		return binder.MethodMetadata{Code: TransactionIGetRegistrationCallbackOnCancel, Signature: []string{}}, nil
+	case MethodIGetRegistrationCallbackOnError:
+		return binder.MethodMetadata{Code: TransactionIGetRegistrationCallbackOnError, Signature: []string{"Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *GetRegistrationCallbackStub) OnTransaction(

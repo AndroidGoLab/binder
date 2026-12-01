@@ -59,6 +59,14 @@ var _ IPlayerService = (*PlayerServiceProxy)(nil)
 func (p *PlayerServiceProxy) GetSessionToken(
 	ctx context.Context,
 ) (_result session.MediaSessionToken, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPlayerService, MethodIPlayerServiceGetSessionToken)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPlayerService+"."+MethodIPlayerServiceGetSessionToken, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPlayerService+"."+MethodIPlayerServiceGetSessionToken, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -66,13 +74,18 @@ func (p *PlayerServiceProxy) GetSessionToken(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPlayerService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlayerService, MethodIPlayerServiceGetSessionToken)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPlayerService, MethodIPlayerServiceGetSessionToken, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlayerService+"."+MethodIPlayerServiceGetSessionToken, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -109,33 +122,35 @@ func (p *PlayerServiceProxy) RegisterCallback(
 	ctx context.Context,
 	cb IPlayerCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPlayerService, MethodIPlayerServiceRegisterCallback)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPlayerService+"."+MethodIPlayerServiceRegisterCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/onemedia/IPlayerCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPlayerService+"."+MethodIPlayerServiceRegisterCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlayerService+"."+MethodIPlayerServiceRegisterCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPlayerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlayerService, MethodIPlayerServiceRegisterCallback)
-	_compiledDescs := []string{
-		"Lcom/android/onemedia/IPlayerCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlayerService+"."+MethodIPlayerServiceRegisterCallback, _di, _err)
 				}
 			case 0:
@@ -145,13 +160,7 @@ func (p *PlayerServiceProxy) RegisterCallback(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlayerService, MethodIPlayerServiceRegisterCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlayerService, MethodIPlayerServiceRegisterCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -186,33 +195,35 @@ func (p *PlayerServiceProxy) UnregisterCallback(
 	ctx context.Context,
 	cb IPlayerCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPlayerService, MethodIPlayerServiceUnregisterCallback)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPlayerService+"."+MethodIPlayerServiceUnregisterCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/onemedia/IPlayerCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPlayerService+"."+MethodIPlayerServiceUnregisterCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlayerService+"."+MethodIPlayerServiceUnregisterCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPlayerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlayerService, MethodIPlayerServiceUnregisterCallback)
-	_compiledDescs := []string{
-		"Lcom/android/onemedia/IPlayerCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlayerService+"."+MethodIPlayerServiceUnregisterCallback, _di, _err)
 				}
 			case 0:
@@ -222,13 +233,7 @@ func (p *PlayerServiceProxy) UnregisterCallback(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlayerService, MethodIPlayerServiceUnregisterCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlayerService, MethodIPlayerServiceUnregisterCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -265,26 +270,27 @@ func (p *PlayerServiceProxy) SendRequest(
 	params os.Bundle,
 	cb playback.IRequestCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPlayerService, MethodIPlayerServiceSendRequest)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPlayerService+"."+MethodIPlayerServiceSendRequest, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/os/Bundle;", "Lcom/android/onemedia/playback/IRequestCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPlayerService+"."+MethodIPlayerServiceSendRequest, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlayerService+"."+MethodIPlayerServiceSendRequest, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPlayerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlayerService, MethodIPlayerServiceSendRequest)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/os/Bundle;",
-		"Lcom/android/onemedia/playback/IRequestCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(action)
 		_data.WriteInt32(1)
 		if _err := params.MarshalParcel(ctx, _data); _err != nil {
@@ -294,11 +300,10 @@ func (p *PlayerServiceProxy) SendRequest(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlayerService+"."+MethodIPlayerServiceSendRequest, _di, _err)
 				}
 			case 0:
@@ -315,13 +320,7 @@ func (p *PlayerServiceProxy) SendRequest(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlayerService, MethodIPlayerServiceSendRequest)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlayerService, MethodIPlayerServiceSendRequest, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -356,6 +355,14 @@ func (p *PlayerServiceProxy) SetIcon(
 	ctx context.Context,
 	icon graphics.Bitmap,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPlayerService, MethodIPlayerServiceSetIcon)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPlayerService+"."+MethodIPlayerServiceSetIcon, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/graphics/Bitmap;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPlayerService+"."+MethodIPlayerServiceSetIcon, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -363,22 +370,16 @@ func (p *PlayerServiceProxy) SetIcon(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPlayerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlayerService, MethodIPlayerServiceSetIcon)
-	_compiledDescs := []string{
-		"Landroid/graphics/Bitmap;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := icon.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlayerService+"."+MethodIPlayerServiceSetIcon, _di, _err)
 				}
 			case 0:
@@ -389,13 +390,7 @@ func (p *PlayerServiceProxy) SetIcon(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlayerService, MethodIPlayerServiceSetIcon)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlayerService, MethodIPlayerServiceSetIcon, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -426,9 +421,39 @@ type PlayerServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*PlayerServiceStub)(nil)
+var _ binder.MethodResolver = (*PlayerServiceStub)(nil)
 
 func (s *PlayerServiceStub) Descriptor() string {
 	return DescriptorIPlayerService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*PlayerServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIPlayerService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIPlayerService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIPlayerServiceGetSessionToken:
+		return binder.MethodMetadata{Code: TransactionIPlayerServiceGetSessionToken, Signature: []string{}}, nil
+	case MethodIPlayerServiceRegisterCallback:
+		return binder.MethodMetadata{Code: TransactionIPlayerServiceRegisterCallback, Signature: []string{"Lcom/android/onemedia/IPlayerCallback;"}}, nil
+	case MethodIPlayerServiceUnregisterCallback:
+		return binder.MethodMetadata{Code: TransactionIPlayerServiceUnregisterCallback, Signature: []string{"Lcom/android/onemedia/IPlayerCallback;"}}, nil
+	case MethodIPlayerServiceSendRequest:
+		return binder.MethodMetadata{Code: TransactionIPlayerServiceSendRequest, Signature: []string{"Ljava/lang/String;", "Landroid/os/Bundle;", "Lcom/android/onemedia/playback/IRequestCallback;"}}, nil
+	case MethodIPlayerServiceSetIcon:
+		return binder.MethodMetadata{Code: TransactionIPlayerServiceSetIcon, Signature: []string{"Landroid/graphics/Bitmap;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *PlayerServiceStub) OnTransaction(

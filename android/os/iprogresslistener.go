@@ -51,36 +51,37 @@ func (p *ProgressListenerProxy) OnStarted(
 	id int32,
 	extras Bundle,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIProgressListener, MethodIProgressListenerOnStarted)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIProgressListener+"."+MethodIProgressListenerOnStarted, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/os/Bundle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIProgressListener+"."+MethodIProgressListenerOnStarted, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProgressListener+"."+MethodIProgressListenerOnStarted, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIProgressListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIProgressListener, MethodIProgressListenerOnStarted)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/os/Bundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(id)
 		_data.WriteInt32(1)
 		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIProgressListener+"."+MethodIProgressListenerOnStarted, _di, _err)
 				}
 			case 0:
@@ -93,13 +94,7 @@ func (p *ProgressListenerProxy) OnStarted(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProgressListener, MethodIProgressListenerOnStarted)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProgressListener, MethodIProgressListenerOnStarted, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -117,26 +112,27 @@ func (p *ProgressListenerProxy) OnProgress(
 	progress int32,
 	extras Bundle,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIProgressListener, MethodIProgressListenerOnProgress)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIProgressListener+"."+MethodIProgressListenerOnProgress, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Landroid/os/Bundle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIProgressListener+"."+MethodIProgressListenerOnProgress, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProgressListener+"."+MethodIProgressListenerOnProgress, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIProgressListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIProgressListener, MethodIProgressListenerOnProgress)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"Landroid/os/Bundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(id)
 		_data.WriteInt32(progress)
 		_data.WriteInt32(1)
@@ -144,11 +140,10 @@ func (p *ProgressListenerProxy) OnProgress(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIProgressListener+"."+MethodIProgressListenerOnProgress, _di, _err)
 				}
 			case 0:
@@ -163,13 +158,7 @@ func (p *ProgressListenerProxy) OnProgress(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProgressListener, MethodIProgressListenerOnProgress)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProgressListener, MethodIProgressListenerOnProgress, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -186,36 +175,37 @@ func (p *ProgressListenerProxy) OnFinished(
 	id int32,
 	extras Bundle,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIProgressListener, MethodIProgressListenerOnFinished)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIProgressListener+"."+MethodIProgressListenerOnFinished, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/os/Bundle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIProgressListener+"."+MethodIProgressListenerOnFinished, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIProgressListener+"."+MethodIProgressListenerOnFinished, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIProgressListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIProgressListener, MethodIProgressListenerOnFinished)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/os/Bundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(id)
 		_data.WriteInt32(1)
 		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIProgressListener+"."+MethodIProgressListenerOnFinished, _di, _err)
 				}
 			case 0:
@@ -228,13 +218,7 @@ func (p *ProgressListenerProxy) OnFinished(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProgressListener, MethodIProgressListenerOnFinished)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProgressListener, MethodIProgressListenerOnFinished, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -254,9 +238,35 @@ type ProgressListenerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ProgressListenerStub)(nil)
+var _ binder.MethodResolver = (*ProgressListenerStub)(nil)
 
 func (s *ProgressListenerStub) Descriptor() string {
 	return DescriptorIProgressListener
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ProgressListenerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIProgressListener {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIProgressListener, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIProgressListenerOnStarted:
+		return binder.MethodMetadata{Code: TransactionIProgressListenerOnStarted, Signature: []string{"I", "Landroid/os/Bundle;"}}, nil
+	case MethodIProgressListenerOnProgress:
+		return binder.MethodMetadata{Code: TransactionIProgressListenerOnProgress, Signature: []string{"I", "I", "Landroid/os/Bundle;"}}, nil
+	case MethodIProgressListenerOnFinished:
+		return binder.MethodMetadata{Code: TransactionIProgressListenerOnFinished, Signature: []string{"I", "Landroid/os/Bundle;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ProgressListenerStub) OnTransaction(

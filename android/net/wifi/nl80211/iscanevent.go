@@ -49,6 +49,14 @@ var _ IScanEvent = (*ScanEventProxy)(nil)
 func (p *ScanEventProxy) OnScanResultReady(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIScanEvent, MethodIScanEventOnScanResultReady)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIScanEvent+"."+MethodIScanEventOnScanResultReady, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIScanEvent+"."+MethodIScanEventOnScanResultReady, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -56,13 +64,18 @@ func (p *ScanEventProxy) OnScanResultReady(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIScanEvent)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIScanEvent, MethodIScanEventOnScanResultReady)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIScanEvent, MethodIScanEventOnScanResultReady, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIScanEvent+"."+MethodIScanEventOnScanResultReady, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -77,6 +90,14 @@ func (p *ScanEventProxy) OnScanResultReady(
 func (p *ScanEventProxy) OnScanFailed(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIScanEvent, MethodIScanEventOnScanFailed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIScanEvent+"."+MethodIScanEventOnScanFailed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIScanEvent+"."+MethodIScanEventOnScanFailed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -84,13 +105,18 @@ func (p *ScanEventProxy) OnScanFailed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIScanEvent)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIScanEvent, MethodIScanEventOnScanFailed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIScanEvent, MethodIScanEventOnScanFailed, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIScanEvent+"."+MethodIScanEventOnScanFailed, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -106,6 +132,14 @@ func (p *ScanEventProxy) OnScanRequestFailed(
 	ctx context.Context,
 	errorCode int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIScanEvent, MethodIScanEventOnScanRequestFailed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIScanEvent+"."+MethodIScanEventOnScanRequestFailed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIScanEvent+"."+MethodIScanEventOnScanRequestFailed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -113,19 +147,13 @@ func (p *ScanEventProxy) OnScanRequestFailed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIScanEvent)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIScanEvent, MethodIScanEventOnScanRequestFailed)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(errorCode)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIScanEvent+"."+MethodIScanEventOnScanRequestFailed, _di, _err)
 				}
 			case 0:
@@ -133,13 +161,7 @@ func (p *ScanEventProxy) OnScanRequestFailed(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIScanEvent, MethodIScanEventOnScanRequestFailed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIScanEvent, MethodIScanEventOnScanRequestFailed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -159,9 +181,35 @@ type ScanEventStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ScanEventStub)(nil)
+var _ binder.MethodResolver = (*ScanEventStub)(nil)
 
 func (s *ScanEventStub) Descriptor() string {
 	return DescriptorIScanEvent
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ScanEventStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIScanEvent {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIScanEvent, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIScanEventOnScanResultReady:
+		return binder.MethodMetadata{Code: TransactionIScanEventOnScanResultReady, Signature: []string{}}, nil
+	case MethodIScanEventOnScanFailed:
+		return binder.MethodMetadata{Code: TransactionIScanEventOnScanFailed, Signature: []string{}}, nil
+	case MethodIScanEventOnScanRequestFailed:
+		return binder.MethodMetadata{Code: TransactionIScanEventOnScanRequestFailed, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ScanEventStub) OnTransaction(

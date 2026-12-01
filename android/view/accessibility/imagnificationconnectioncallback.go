@@ -61,6 +61,14 @@ func (p *MagnificationConnectionCallbackProxy) OnWindowMagnifierBoundsChanged(
 	displayId int32,
 	bounds graphics.Rect,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMagnificationConnectionCallback, MethodIMagnificationConnectionCallbackOnWindowMagnifierBoundsChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMagnificationConnectionCallback+"."+MethodIMagnificationConnectionCallbackOnWindowMagnifierBoundsChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/graphics/Rect;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMagnificationConnectionCallback+"."+MethodIMagnificationConnectionCallbackOnWindowMagnifierBoundsChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -68,24 +76,17 @@ func (p *MagnificationConnectionCallbackProxy) OnWindowMagnifierBoundsChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMagnificationConnectionCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMagnificationConnectionCallback, MethodIMagnificationConnectionCallbackOnWindowMagnifierBoundsChanged)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/graphics/Rect;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(displayId)
 		_data.WriteInt32(1)
 		if _err := bounds.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMagnificationConnectionCallback+"."+MethodIMagnificationConnectionCallbackOnWindowMagnifierBoundsChanged, _di, _err)
 				}
 			case 0:
@@ -98,13 +99,7 @@ func (p *MagnificationConnectionCallbackProxy) OnWindowMagnifierBoundsChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMagnificationConnectionCallback, MethodIMagnificationConnectionCallbackOnWindowMagnifierBoundsChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMagnificationConnectionCallback, MethodIMagnificationConnectionCallbackOnWindowMagnifierBoundsChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -121,6 +116,14 @@ func (p *MagnificationConnectionCallbackProxy) OnChangeMagnificationMode(
 	displayId int32,
 	magnificationMode int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMagnificationConnectionCallback, MethodIMagnificationConnectionCallbackOnChangeMagnificationMode)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMagnificationConnectionCallback+"."+MethodIMagnificationConnectionCallbackOnChangeMagnificationMode, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMagnificationConnectionCallback+"."+MethodIMagnificationConnectionCallbackOnChangeMagnificationMode, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -128,21 +131,14 @@ func (p *MagnificationConnectionCallbackProxy) OnChangeMagnificationMode(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMagnificationConnectionCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMagnificationConnectionCallback, MethodIMagnificationConnectionCallbackOnChangeMagnificationMode)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(displayId)
 		_data.WriteInt32(magnificationMode)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMagnificationConnectionCallback+"."+MethodIMagnificationConnectionCallbackOnChangeMagnificationMode, _di, _err)
 				}
 			case 0:
@@ -152,13 +148,7 @@ func (p *MagnificationConnectionCallbackProxy) OnChangeMagnificationMode(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMagnificationConnectionCallback, MethodIMagnificationConnectionCallbackOnChangeMagnificationMode)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMagnificationConnectionCallback, MethodIMagnificationConnectionCallbackOnChangeMagnificationMode, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -175,6 +165,14 @@ func (p *MagnificationConnectionCallbackProxy) OnSourceBoundsChanged(
 	displayId int32,
 	sourceBounds graphics.Rect,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMagnificationConnectionCallback, MethodIMagnificationConnectionCallbackOnSourceBoundsChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMagnificationConnectionCallback+"."+MethodIMagnificationConnectionCallbackOnSourceBoundsChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/graphics/Rect;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMagnificationConnectionCallback+"."+MethodIMagnificationConnectionCallbackOnSourceBoundsChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -182,24 +180,17 @@ func (p *MagnificationConnectionCallbackProxy) OnSourceBoundsChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMagnificationConnectionCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMagnificationConnectionCallback, MethodIMagnificationConnectionCallbackOnSourceBoundsChanged)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/graphics/Rect;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(displayId)
 		_data.WriteInt32(1)
 		if _err := sourceBounds.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMagnificationConnectionCallback+"."+MethodIMagnificationConnectionCallbackOnSourceBoundsChanged, _di, _err)
 				}
 			case 0:
@@ -212,13 +203,7 @@ func (p *MagnificationConnectionCallbackProxy) OnSourceBoundsChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMagnificationConnectionCallback, MethodIMagnificationConnectionCallbackOnSourceBoundsChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMagnificationConnectionCallback, MethodIMagnificationConnectionCallbackOnSourceBoundsChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -236,6 +221,14 @@ func (p *MagnificationConnectionCallbackProxy) OnPerformScaleAction(
 	scale float32,
 	updatePersistence bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMagnificationConnectionCallback, MethodIMagnificationConnectionCallbackOnPerformScaleAction)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMagnificationConnectionCallback+"."+MethodIMagnificationConnectionCallbackOnPerformScaleAction, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "F", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMagnificationConnectionCallback+"."+MethodIMagnificationConnectionCallbackOnPerformScaleAction, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -243,23 +236,15 @@ func (p *MagnificationConnectionCallbackProxy) OnPerformScaleAction(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMagnificationConnectionCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMagnificationConnectionCallback, MethodIMagnificationConnectionCallbackOnPerformScaleAction)
-	_compiledDescs := []string{
-		"I",
-		"F",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(displayId)
 		_data.WriteFloat32(scale)
 		_data.WriteBool(updatePersistence)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMagnificationConnectionCallback+"."+MethodIMagnificationConnectionCallbackOnPerformScaleAction, _di, _err)
 				}
 			case 0:
@@ -271,13 +256,7 @@ func (p *MagnificationConnectionCallbackProxy) OnPerformScaleAction(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMagnificationConnectionCallback, MethodIMagnificationConnectionCallbackOnPerformScaleAction)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMagnificationConnectionCallback, MethodIMagnificationConnectionCallbackOnPerformScaleAction, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -293,6 +272,14 @@ func (p *MagnificationConnectionCallbackProxy) OnAccessibilityActionPerformed(
 	ctx context.Context,
 	displayId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMagnificationConnectionCallback, MethodIMagnificationConnectionCallbackOnAccessibilityActionPerformed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMagnificationConnectionCallback+"."+MethodIMagnificationConnectionCallbackOnAccessibilityActionPerformed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMagnificationConnectionCallback+"."+MethodIMagnificationConnectionCallbackOnAccessibilityActionPerformed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -300,19 +287,13 @@ func (p *MagnificationConnectionCallbackProxy) OnAccessibilityActionPerformed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMagnificationConnectionCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMagnificationConnectionCallback, MethodIMagnificationConnectionCallbackOnAccessibilityActionPerformed)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(displayId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMagnificationConnectionCallback+"."+MethodIMagnificationConnectionCallbackOnAccessibilityActionPerformed, _di, _err)
 				}
 			case 0:
@@ -320,13 +301,7 @@ func (p *MagnificationConnectionCallbackProxy) OnAccessibilityActionPerformed(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMagnificationConnectionCallback, MethodIMagnificationConnectionCallbackOnAccessibilityActionPerformed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMagnificationConnectionCallback, MethodIMagnificationConnectionCallbackOnAccessibilityActionPerformed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -342,6 +317,14 @@ func (p *MagnificationConnectionCallbackProxy) OnMove(
 	ctx context.Context,
 	displayId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMagnificationConnectionCallback, MethodIMagnificationConnectionCallbackOnMove)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMagnificationConnectionCallback+"."+MethodIMagnificationConnectionCallbackOnMove, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMagnificationConnectionCallback+"."+MethodIMagnificationConnectionCallbackOnMove, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -349,19 +332,13 @@ func (p *MagnificationConnectionCallbackProxy) OnMove(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMagnificationConnectionCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMagnificationConnectionCallback, MethodIMagnificationConnectionCallbackOnMove)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(displayId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMagnificationConnectionCallback+"."+MethodIMagnificationConnectionCallbackOnMove, _di, _err)
 				}
 			case 0:
@@ -369,13 +346,7 @@ func (p *MagnificationConnectionCallbackProxy) OnMove(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMagnificationConnectionCallback, MethodIMagnificationConnectionCallbackOnMove)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMagnificationConnectionCallback, MethodIMagnificationConnectionCallbackOnMove, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -395,9 +366,41 @@ type MagnificationConnectionCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*MagnificationConnectionCallbackStub)(nil)
+var _ binder.MethodResolver = (*MagnificationConnectionCallbackStub)(nil)
 
 func (s *MagnificationConnectionCallbackStub) Descriptor() string {
 	return DescriptorIMagnificationConnectionCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*MagnificationConnectionCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIMagnificationConnectionCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIMagnificationConnectionCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIMagnificationConnectionCallbackOnWindowMagnifierBoundsChanged:
+		return binder.MethodMetadata{Code: TransactionIMagnificationConnectionCallbackOnWindowMagnifierBoundsChanged, Signature: []string{"I", "Landroid/graphics/Rect;"}}, nil
+	case MethodIMagnificationConnectionCallbackOnChangeMagnificationMode:
+		return binder.MethodMetadata{Code: TransactionIMagnificationConnectionCallbackOnChangeMagnificationMode, Signature: []string{"I", "I"}}, nil
+	case MethodIMagnificationConnectionCallbackOnSourceBoundsChanged:
+		return binder.MethodMetadata{Code: TransactionIMagnificationConnectionCallbackOnSourceBoundsChanged, Signature: []string{"I", "Landroid/graphics/Rect;"}}, nil
+	case MethodIMagnificationConnectionCallbackOnPerformScaleAction:
+		return binder.MethodMetadata{Code: TransactionIMagnificationConnectionCallbackOnPerformScaleAction, Signature: []string{"I", "F", "Z"}}, nil
+	case MethodIMagnificationConnectionCallbackOnAccessibilityActionPerformed:
+		return binder.MethodMetadata{Code: TransactionIMagnificationConnectionCallbackOnAccessibilityActionPerformed, Signature: []string{"I"}}, nil
+	case MethodIMagnificationConnectionCallbackOnMove:
+		return binder.MethodMetadata{Code: TransactionIMagnificationConnectionCallbackOnMove, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *MagnificationConnectionCallbackStub) OnTransaction(

@@ -57,35 +57,36 @@ func (p *MediaContainerServiceProxy) CopyPackage(
 	packagePath string,
 	target os.IParcelFileDescriptorFactory,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaContainerService, MethodIMediaContainerServiceCopyPackage)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceCopyPackage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Lcom/android/internal/os/IParcelFileDescriptorFactory;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceCopyPackage, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceCopyPackage, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIMediaContainerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaContainerService, MethodIMediaContainerServiceCopyPackage)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Lcom/android/internal/os/IParcelFileDescriptorFactory;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packagePath)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(target), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceCopyPackage, _di, _err)
 				}
 			case 0:
@@ -97,13 +98,7 @@ func (p *MediaContainerServiceProxy) CopyPackage(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaContainerService, MethodIMediaContainerServiceCopyPackage)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaContainerService, MethodIMediaContainerServiceCopyPackage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -145,6 +140,14 @@ func (p *MediaContainerServiceProxy) GetMinimalPackageInfo(
 	flags int32,
 	abiOverride string,
 ) (_result types.PackageInfoLite, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaContainerService, MethodIMediaContainerServiceGetMinimalPackageInfo)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceGetMinimalPackageInfo, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceGetMinimalPackageInfo, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -152,23 +155,15 @@ func (p *MediaContainerServiceProxy) GetMinimalPackageInfo(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaContainerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaContainerService, MethodIMediaContainerServiceGetMinimalPackageInfo)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packagePath)
 		_data.WriteInt32(flags)
 		_data.WriteString16(abiOverride)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceGetMinimalPackageInfo, _di, _err)
 				}
 			case 0:
@@ -180,13 +175,7 @@ func (p *MediaContainerServiceProxy) GetMinimalPackageInfo(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaContainerService, MethodIMediaContainerServiceGetMinimalPackageInfo)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaContainerService, MethodIMediaContainerServiceGetMinimalPackageInfo, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -223,6 +212,14 @@ func (p *MediaContainerServiceProxy) GetObbInfo(
 	ctx context.Context,
 	filename string,
 ) (_result res.ObbInfo, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaContainerService, MethodIMediaContainerServiceGetObbInfo)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceGetObbInfo, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceGetObbInfo, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -230,19 +227,13 @@ func (p *MediaContainerServiceProxy) GetObbInfo(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaContainerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaContainerService, MethodIMediaContainerServiceGetObbInfo)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(filename)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceGetObbInfo, _di, _err)
 				}
 			case 0:
@@ -250,13 +241,7 @@ func (p *MediaContainerServiceProxy) GetObbInfo(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaContainerService, MethodIMediaContainerServiceGetObbInfo)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaContainerService, MethodIMediaContainerServiceGetObbInfo, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -294,6 +279,14 @@ func (p *MediaContainerServiceProxy) CalculateInstalledSize(
 	packagePath string,
 	abiOverride string,
 ) (_result int64, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaContainerService, MethodIMediaContainerServiceCalculateInstalledSize)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceCalculateInstalledSize, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceCalculateInstalledSize, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -301,21 +294,14 @@ func (p *MediaContainerServiceProxy) CalculateInstalledSize(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaContainerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaContainerService, MethodIMediaContainerServiceCalculateInstalledSize)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packagePath)
 		_data.WriteString16(abiOverride)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaContainerService+"."+MethodIMediaContainerServiceCalculateInstalledSize, _di, _err)
 				}
 			case 0:
@@ -325,13 +311,7 @@ func (p *MediaContainerServiceProxy) CalculateInstalledSize(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaContainerService, MethodIMediaContainerServiceCalculateInstalledSize)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaContainerService, MethodIMediaContainerServiceCalculateInstalledSize, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -367,9 +347,37 @@ type MediaContainerServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*MediaContainerServiceStub)(nil)
+var _ binder.MethodResolver = (*MediaContainerServiceStub)(nil)
 
 func (s *MediaContainerServiceStub) Descriptor() string {
 	return DescriptorIMediaContainerService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*MediaContainerServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIMediaContainerService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIMediaContainerService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIMediaContainerServiceCopyPackage:
+		return binder.MethodMetadata{Code: TransactionIMediaContainerServiceCopyPackage, Signature: []string{"Ljava/lang/String;", "Lcom/android/internal/os/IParcelFileDescriptorFactory;"}}, nil
+	case MethodIMediaContainerServiceGetMinimalPackageInfo:
+		return binder.MethodMetadata{Code: TransactionIMediaContainerServiceGetMinimalPackageInfo, Signature: []string{"Ljava/lang/String;", "I", "Ljava/lang/String;"}}, nil
+	case MethodIMediaContainerServiceGetObbInfo:
+		return binder.MethodMetadata{Code: TransactionIMediaContainerServiceGetObbInfo, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIMediaContainerServiceCalculateInstalledSize:
+		return binder.MethodMetadata{Code: TransactionIMediaContainerServiceCalculateInstalledSize, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *MediaContainerServiceStub) OnTransaction(

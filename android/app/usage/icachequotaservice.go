@@ -46,25 +46,27 @@ func (p *CacheQuotaServiceProxy) ComputeCacheQuotaHints(
 	callback os.RemoteCallback,
 	requests []CacheQuotaHint,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICacheQuotaService, MethodICacheQuotaServiceComputeCacheQuotaHints)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICacheQuotaService+"."+MethodICacheQuotaServiceComputeCacheQuotaHints, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/RemoteCallback;", "Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICacheQuotaService+"."+MethodICacheQuotaServiceComputeCacheQuotaHints, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICacheQuotaService+"."+MethodICacheQuotaServiceComputeCacheQuotaHints, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorICacheQuotaService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICacheQuotaService, MethodICacheQuotaServiceComputeCacheQuotaHints)
-	_compiledDescs := []string{
-		"Landroid/os/RemoteCallback;",
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -81,11 +83,10 @@ func (p *CacheQuotaServiceProxy) ComputeCacheQuotaHints(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICacheQuotaService+"."+MethodICacheQuotaServiceComputeCacheQuotaHints, _di, _err)
 				}
 			case 0:
@@ -108,13 +109,7 @@ func (p *CacheQuotaServiceProxy) ComputeCacheQuotaHints(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICacheQuotaService, MethodICacheQuotaServiceComputeCacheQuotaHints)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICacheQuotaService, MethodICacheQuotaServiceComputeCacheQuotaHints, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -134,9 +129,31 @@ type CacheQuotaServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*CacheQuotaServiceStub)(nil)
+var _ binder.MethodResolver = (*CacheQuotaServiceStub)(nil)
 
 func (s *CacheQuotaServiceStub) Descriptor() string {
 	return DescriptorICacheQuotaService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*CacheQuotaServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorICacheQuotaService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorICacheQuotaService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodICacheQuotaServiceComputeCacheQuotaHints:
+		return binder.MethodMetadata{Code: TransactionICacheQuotaServiceComputeCacheQuotaHints, Signature: []string{"Landroid/os/RemoteCallback;", "Ljava/util/List;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *CacheQuotaServiceStub) OnTransaction(

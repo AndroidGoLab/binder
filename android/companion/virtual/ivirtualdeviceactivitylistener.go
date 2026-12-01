@@ -49,6 +49,14 @@ func (p *VirtualDeviceActivityListenerProxy) OnTopActivityChanged(
 	displayId int32,
 	topActivity content.ComponentName,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVirtualDeviceActivityListener, MethodIVirtualDeviceActivityListenerOnTopActivityChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVirtualDeviceActivityListener+"."+MethodIVirtualDeviceActivityListenerOnTopActivityChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/content/ComponentName;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVirtualDeviceActivityListener+"."+MethodIVirtualDeviceActivityListenerOnTopActivityChanged, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -57,14 +65,7 @@ func (p *VirtualDeviceActivityListenerProxy) OnTopActivityChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVirtualDeviceActivityListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualDeviceActivityListener, MethodIVirtualDeviceActivityListenerOnTopActivityChanged)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/content/ComponentName;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(displayId)
 		_data.WriteInt32(1)
 		if _err := topActivity.MarshalParcel(ctx, _data); _err != nil {
@@ -72,11 +73,10 @@ func (p *VirtualDeviceActivityListenerProxy) OnTopActivityChanged(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualDeviceActivityListener+"."+MethodIVirtualDeviceActivityListenerOnTopActivityChanged, _di, _err)
 				}
 			case 0:
@@ -91,13 +91,7 @@ func (p *VirtualDeviceActivityListenerProxy) OnTopActivityChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDeviceActivityListener, MethodIVirtualDeviceActivityListenerOnTopActivityChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDeviceActivityListener, MethodIVirtualDeviceActivityListenerOnTopActivityChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -113,6 +107,14 @@ func (p *VirtualDeviceActivityListenerProxy) OnDisplayEmpty(
 	ctx context.Context,
 	displayId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVirtualDeviceActivityListener, MethodIVirtualDeviceActivityListenerOnDisplayEmpty)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVirtualDeviceActivityListener+"."+MethodIVirtualDeviceActivityListenerOnDisplayEmpty, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVirtualDeviceActivityListener+"."+MethodIVirtualDeviceActivityListenerOnDisplayEmpty, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -120,19 +122,13 @@ func (p *VirtualDeviceActivityListenerProxy) OnDisplayEmpty(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVirtualDeviceActivityListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualDeviceActivityListener, MethodIVirtualDeviceActivityListenerOnDisplayEmpty)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(displayId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualDeviceActivityListener+"."+MethodIVirtualDeviceActivityListenerOnDisplayEmpty, _di, _err)
 				}
 			case 0:
@@ -140,13 +136,7 @@ func (p *VirtualDeviceActivityListenerProxy) OnDisplayEmpty(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDeviceActivityListener, MethodIVirtualDeviceActivityListenerOnDisplayEmpty)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDeviceActivityListener, MethodIVirtualDeviceActivityListenerOnDisplayEmpty, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -166,9 +156,33 @@ type VirtualDeviceActivityListenerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*VirtualDeviceActivityListenerStub)(nil)
+var _ binder.MethodResolver = (*VirtualDeviceActivityListenerStub)(nil)
 
 func (s *VirtualDeviceActivityListenerStub) Descriptor() string {
 	return DescriptorIVirtualDeviceActivityListener
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*VirtualDeviceActivityListenerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIVirtualDeviceActivityListener {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIVirtualDeviceActivityListener, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIVirtualDeviceActivityListenerOnTopActivityChanged:
+		return binder.MethodMetadata{Code: TransactionIVirtualDeviceActivityListenerOnTopActivityChanged, Signature: []string{"I", "Landroid/content/ComponentName;", "I"}}, nil
+	case MethodIVirtualDeviceActivityListenerOnDisplayEmpty:
+		return binder.MethodMetadata{Code: TransactionIVirtualDeviceActivityListenerOnDisplayEmpty, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *VirtualDeviceActivityListenerStub) OnTransaction(

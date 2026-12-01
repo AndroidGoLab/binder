@@ -56,6 +56,14 @@ func (p *CellBroadcastServiceProxy) HandleGsmCellBroadcastSms(
 	slotId int32,
 	message []byte,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICellBroadcastService, MethodICellBroadcastServiceHandleGsmCellBroadcastSms)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICellBroadcastService+"."+MethodICellBroadcastServiceHandleGsmCellBroadcastSms, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICellBroadcastService+"."+MethodICellBroadcastServiceHandleGsmCellBroadcastSms, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -63,21 +71,14 @@ func (p *CellBroadcastServiceProxy) HandleGsmCellBroadcastSms(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICellBroadcastService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICellBroadcastService, MethodICellBroadcastServiceHandleGsmCellBroadcastSms)
-	_compiledDescs := []string{
-		"I",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(slotId)
 		_data.WriteByteArray(message)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICellBroadcastService+"."+MethodICellBroadcastServiceHandleGsmCellBroadcastSms, _di, _err)
 				}
 			case 0:
@@ -87,13 +88,7 @@ func (p *CellBroadcastServiceProxy) HandleGsmCellBroadcastSms(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICellBroadcastService, MethodICellBroadcastServiceHandleGsmCellBroadcastSms)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICellBroadcastService, MethodICellBroadcastServiceHandleGsmCellBroadcastSms, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -111,6 +106,14 @@ func (p *CellBroadcastServiceProxy) HandleCdmaCellBroadcastSms(
 	bearerData []byte,
 	serviceCategory int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICellBroadcastService, MethodICellBroadcastServiceHandleCdmaCellBroadcastSms)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICellBroadcastService+"."+MethodICellBroadcastServiceHandleCdmaCellBroadcastSms, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "[B", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICellBroadcastService+"."+MethodICellBroadcastServiceHandleCdmaCellBroadcastSms, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -118,23 +121,15 @@ func (p *CellBroadcastServiceProxy) HandleCdmaCellBroadcastSms(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICellBroadcastService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICellBroadcastService, MethodICellBroadcastServiceHandleCdmaCellBroadcastSms)
-	_compiledDescs := []string{
-		"I",
-		"[B",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(slotId)
 		_data.WriteByteArray(bearerData)
 		_data.WriteInt32(serviceCategory)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICellBroadcastService+"."+MethodICellBroadcastServiceHandleCdmaCellBroadcastSms, _di, _err)
 				}
 			case 0:
@@ -146,13 +141,7 @@ func (p *CellBroadcastServiceProxy) HandleCdmaCellBroadcastSms(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICellBroadcastService, MethodICellBroadcastServiceHandleCdmaCellBroadcastSms)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICellBroadcastService, MethodICellBroadcastServiceHandleCdmaCellBroadcastSms, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -171,27 +160,27 @@ func (p *CellBroadcastServiceProxy) HandleCdmaScpMessage(
 	originatingAddress string,
 	callback types.RemoteCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICellBroadcastService, MethodICellBroadcastServiceHandleCdmaScpMessage)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICellBroadcastService+"."+MethodICellBroadcastServiceHandleCdmaScpMessage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/util/List;", "Ljava/lang/String;", "Landroid/os/RemoteCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICellBroadcastService+"."+MethodICellBroadcastServiceHandleCdmaScpMessage, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICellBroadcastService+"."+MethodICellBroadcastServiceHandleCdmaScpMessage, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorICellBroadcastService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICellBroadcastService, MethodICellBroadcastServiceHandleCdmaScpMessage)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/util/List;",
-		"Ljava/lang/String;",
-		"Landroid/os/RemoteCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(slotId)
 		if programData == nil {
 			_data.WriteInt32(-1)
@@ -210,11 +199,10 @@ func (p *CellBroadcastServiceProxy) HandleCdmaScpMessage(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICellBroadcastService+"."+MethodICellBroadcastServiceHandleCdmaScpMessage, _di, _err)
 				}
 			case 0:
@@ -241,13 +229,7 @@ func (p *CellBroadcastServiceProxy) HandleCdmaScpMessage(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICellBroadcastService, MethodICellBroadcastServiceHandleCdmaScpMessage)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICellBroadcastService, MethodICellBroadcastServiceHandleCdmaScpMessage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -263,31 +245,33 @@ func (p *CellBroadcastServiceProxy) GetCellBroadcastAreaInfo(
 	ctx context.Context,
 	slotIndex int32,
 ) (_result string, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICellBroadcastService, MethodICellBroadcastServiceGetCellBroadcastAreaInfo)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorICellBroadcastService+"."+MethodICellBroadcastServiceGetCellBroadcastAreaInfo, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorICellBroadcastService+"."+MethodICellBroadcastServiceGetCellBroadcastAreaInfo, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICellBroadcastService+"."+MethodICellBroadcastServiceGetCellBroadcastAreaInfo, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorICellBroadcastService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICellBroadcastService, MethodICellBroadcastServiceGetCellBroadcastAreaInfo)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(slotIndex)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICellBroadcastService+"."+MethodICellBroadcastServiceGetCellBroadcastAreaInfo, _di, _err)
 				}
 			case 0:
@@ -295,13 +279,7 @@ func (p *CellBroadcastServiceProxy) GetCellBroadcastAreaInfo(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICellBroadcastService, MethodICellBroadcastServiceGetCellBroadcastAreaInfo)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICellBroadcastService, MethodICellBroadcastServiceGetCellBroadcastAreaInfo, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -345,9 +323,37 @@ type CellBroadcastServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*CellBroadcastServiceStub)(nil)
+var _ binder.MethodResolver = (*CellBroadcastServiceStub)(nil)
 
 func (s *CellBroadcastServiceStub) Descriptor() string {
 	return DescriptorICellBroadcastService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*CellBroadcastServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorICellBroadcastService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorICellBroadcastService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodICellBroadcastServiceHandleGsmCellBroadcastSms:
+		return binder.MethodMetadata{Code: TransactionICellBroadcastServiceHandleGsmCellBroadcastSms, Signature: []string{"I", "[B"}}, nil
+	case MethodICellBroadcastServiceHandleCdmaCellBroadcastSms:
+		return binder.MethodMetadata{Code: TransactionICellBroadcastServiceHandleCdmaCellBroadcastSms, Signature: []string{"I", "[B", "I"}}, nil
+	case MethodICellBroadcastServiceHandleCdmaScpMessage:
+		return binder.MethodMetadata{Code: TransactionICellBroadcastServiceHandleCdmaScpMessage, Signature: []string{"I", "Ljava/util/List;", "Ljava/lang/String;", "Landroid/os/RemoteCallback;"}}, nil
+	case MethodICellBroadcastServiceGetCellBroadcastAreaInfo:
+		return binder.MethodMetadata{Code: TransactionICellBroadcastServiceGetCellBroadcastAreaInfo, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *CellBroadcastServiceStub) OnTransaction(

@@ -73,33 +73,35 @@ func (p *TaskOrganizerControllerProxy) RegisterTaskOrganizer(
 	ctx context.Context,
 	organizer ITaskOrganizer,
 ) (_result types.ParceledListSlice, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITaskOrganizerController, MethodITaskOrganizerControllerRegisterTaskOrganizer)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerRegisterTaskOrganizer, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/window/ITaskOrganizer;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerRegisterTaskOrganizer, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerRegisterTaskOrganizer, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITaskOrganizerController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITaskOrganizerController, MethodITaskOrganizerControllerRegisterTaskOrganizer)
-	_compiledDescs := []string{
-		"Landroid/window/ITaskOrganizer;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(organizer), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerRegisterTaskOrganizer, _di, _err)
 				}
 			case 0:
@@ -109,13 +111,7 @@ func (p *TaskOrganizerControllerProxy) RegisterTaskOrganizer(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskOrganizerController, MethodITaskOrganizerControllerRegisterTaskOrganizer)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITaskOrganizerController, MethodITaskOrganizerControllerRegisterTaskOrganizer, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -160,33 +156,35 @@ func (p *TaskOrganizerControllerProxy) UnregisterTaskOrganizer(
 	ctx context.Context,
 	organizer ITaskOrganizer,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITaskOrganizerController, MethodITaskOrganizerControllerUnregisterTaskOrganizer)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerUnregisterTaskOrganizer, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/window/ITaskOrganizer;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerUnregisterTaskOrganizer, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerUnregisterTaskOrganizer, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITaskOrganizerController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITaskOrganizerController, MethodITaskOrganizerControllerUnregisterTaskOrganizer)
-	_compiledDescs := []string{
-		"Landroid/window/ITaskOrganizer;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(organizer), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerUnregisterTaskOrganizer, _di, _err)
 				}
 			case 0:
@@ -196,13 +194,7 @@ func (p *TaskOrganizerControllerProxy) UnregisterTaskOrganizer(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskOrganizerController, MethodITaskOrganizerControllerUnregisterTaskOrganizer)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskOrganizerController, MethodITaskOrganizerControllerUnregisterTaskOrganizer, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -240,27 +232,27 @@ func (p *TaskOrganizerControllerProxy) CreateRootTask(
 	launchCookie binder.IBinder,
 	removeWithTaskOrganizer bool,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITaskOrganizerController, MethodITaskOrganizerControllerCreateRootTask)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerCreateRootTask, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Landroid/os/IBinder;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerCreateRootTask, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerCreateRootTask, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITaskOrganizerController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITaskOrganizerController, MethodITaskOrganizerControllerCreateRootTask)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"Landroid/os/IBinder;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(displayId)
 		_data.WriteInt32(windowingMode)
 		if _err := binder.WriteBinderToParcel(ctx, _data, launchCookie, p.Remote.Transport()); _err != nil {
@@ -268,11 +260,10 @@ func (p *TaskOrganizerControllerProxy) CreateRootTask(
 		}
 		_data.WriteBool(removeWithTaskOrganizer)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerCreateRootTask, _di, _err)
 				}
 			case 0:
@@ -288,13 +279,7 @@ func (p *TaskOrganizerControllerProxy) CreateRootTask(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskOrganizerController, MethodITaskOrganizerControllerCreateRootTask)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskOrganizerController, MethodITaskOrganizerControllerCreateRootTask, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -329,34 +314,36 @@ func (p *TaskOrganizerControllerProxy) DeleteRootTask(
 	ctx context.Context,
 	task WindowContainerToken,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITaskOrganizerController, MethodITaskOrganizerControllerDeleteRootTask)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerDeleteRootTask, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/window/WindowContainerToken;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerDeleteRootTask, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerDeleteRootTask, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITaskOrganizerController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITaskOrganizerController, MethodITaskOrganizerControllerDeleteRootTask)
-	_compiledDescs := []string{
-		"Landroid/window/WindowContainerToken;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := task.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerDeleteRootTask, _di, _err)
 				}
 			case 0:
@@ -367,13 +354,7 @@ func (p *TaskOrganizerControllerProxy) DeleteRootTask(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskOrganizerController, MethodITaskOrganizerControllerDeleteRootTask)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITaskOrganizerController, MethodITaskOrganizerControllerDeleteRootTask, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -414,25 +395,27 @@ func (p *TaskOrganizerControllerProxy) GetChildTasks(
 	parent WindowContainerToken,
 	activityTypes []int32,
 ) (_result []appTypes.ActivityManagerRunningTaskInfo, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITaskOrganizerController, MethodITaskOrganizerControllerGetChildTasks)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerGetChildTasks, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/window/WindowContainerToken;", "[I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerGetChildTasks, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerGetChildTasks, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITaskOrganizerController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITaskOrganizerController, MethodITaskOrganizerControllerGetChildTasks)
-	_compiledDescs := []string{
-		"Landroid/window/WindowContainerToken;",
-		"[I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := parent.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -446,11 +429,10 @@ func (p *TaskOrganizerControllerProxy) GetChildTasks(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerGetChildTasks, _di, _err)
 				}
 			case 0:
@@ -470,13 +452,7 @@ func (p *TaskOrganizerControllerProxy) GetChildTasks(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskOrganizerController, MethodITaskOrganizerControllerGetChildTasks)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITaskOrganizerController, MethodITaskOrganizerControllerGetChildTasks, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -535,6 +511,14 @@ func (p *TaskOrganizerControllerProxy) GetRootTasks(
 	displayId int32,
 	activityTypes []int32,
 ) (_result []appTypes.ActivityManagerRunningTaskInfo, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITaskOrganizerController, MethodITaskOrganizerControllerGetRootTasks)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerGetRootTasks, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "[I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerGetRootTasks, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -542,13 +526,7 @@ func (p *TaskOrganizerControllerProxy) GetRootTasks(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITaskOrganizerController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITaskOrganizerController, MethodITaskOrganizerControllerGetRootTasks)
-	_compiledDescs := []string{
-		"I",
-		"[I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(displayId)
 		if activityTypes == nil {
 			_data.WriteInt32(-1)
@@ -559,11 +537,10 @@ func (p *TaskOrganizerControllerProxy) GetRootTasks(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerGetRootTasks, _di, _err)
 				}
 			case 0:
@@ -580,13 +557,7 @@ func (p *TaskOrganizerControllerProxy) GetRootTasks(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskOrganizerController, MethodITaskOrganizerControllerGetRootTasks)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITaskOrganizerController, MethodITaskOrganizerControllerGetRootTasks, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -636,31 +607,33 @@ func (p *TaskOrganizerControllerProxy) GetImeTarget(
 	ctx context.Context,
 	display int32,
 ) (_result WindowContainerToken, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITaskOrganizerController, MethodITaskOrganizerControllerGetImeTarget)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerGetImeTarget, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerGetImeTarget, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerGetImeTarget, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITaskOrganizerController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITaskOrganizerController, MethodITaskOrganizerControllerGetImeTarget)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(display)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerGetImeTarget, _di, _err)
 				}
 			case 0:
@@ -668,13 +641,7 @@ func (p *TaskOrganizerControllerProxy) GetImeTarget(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskOrganizerController, MethodITaskOrganizerControllerGetImeTarget)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITaskOrganizerController, MethodITaskOrganizerControllerGetImeTarget, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -720,36 +687,37 @@ func (p *TaskOrganizerControllerProxy) SetInterceptBackPressedOnTaskRoot(
 	task WindowContainerToken,
 	interceptBackPressed bool,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITaskOrganizerController, MethodITaskOrganizerControllerSetInterceptBackPressedOnTaskRoot)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerSetInterceptBackPressedOnTaskRoot, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/window/WindowContainerToken;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerSetInterceptBackPressedOnTaskRoot, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerSetInterceptBackPressedOnTaskRoot, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITaskOrganizerController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITaskOrganizerController, MethodITaskOrganizerControllerSetInterceptBackPressedOnTaskRoot)
-	_compiledDescs := []string{
-		"Landroid/window/WindowContainerToken;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := task.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(interceptBackPressed)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerSetInterceptBackPressedOnTaskRoot, _di, _err)
 				}
 			case 0:
@@ -762,13 +730,7 @@ func (p *TaskOrganizerControllerProxy) SetInterceptBackPressedOnTaskRoot(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskOrganizerController, MethodITaskOrganizerControllerSetInterceptBackPressedOnTaskRoot)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskOrganizerController, MethodITaskOrganizerControllerSetInterceptBackPressedOnTaskRoot, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -803,34 +765,36 @@ func (p *TaskOrganizerControllerProxy) RestartTaskTopActivityProcessIfVisible(
 	ctx context.Context,
 	task WindowContainerToken,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITaskOrganizerController, MethodITaskOrganizerControllerRestartTaskTopActivityProcessIfVisible)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerRestartTaskTopActivityProcessIfVisible, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/window/WindowContainerToken;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerRestartTaskTopActivityProcessIfVisible, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerRestartTaskTopActivityProcessIfVisible, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITaskOrganizerController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITaskOrganizerController, MethodITaskOrganizerControllerRestartTaskTopActivityProcessIfVisible)
-	_compiledDescs := []string{
-		"Landroid/window/WindowContainerToken;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := task.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerRestartTaskTopActivityProcessIfVisible, _di, _err)
 				}
 			case 0:
@@ -841,13 +805,7 @@ func (p *TaskOrganizerControllerProxy) RestartTaskTopActivityProcessIfVisible(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskOrganizerController, MethodITaskOrganizerControllerRestartTaskTopActivityProcessIfVisible)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskOrganizerController, MethodITaskOrganizerControllerRestartTaskTopActivityProcessIfVisible, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -883,36 +841,37 @@ func (p *TaskOrganizerControllerProxy) UpdateCameraCompatControlState(
 	task WindowContainerToken,
 	state int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITaskOrganizerController, MethodITaskOrganizerControllerUpdateCameraCompatControlState)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerUpdateCameraCompatControlState, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/window/WindowContainerToken;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerUpdateCameraCompatControlState, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerUpdateCameraCompatControlState, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITaskOrganizerController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITaskOrganizerController, MethodITaskOrganizerControllerUpdateCameraCompatControlState)
-	_compiledDescs := []string{
-		"Landroid/window/WindowContainerToken;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := task.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(state)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITaskOrganizerController+"."+MethodITaskOrganizerControllerUpdateCameraCompatControlState, _di, _err)
 				}
 			case 0:
@@ -925,13 +884,7 @@ func (p *TaskOrganizerControllerProxy) UpdateCameraCompatControlState(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITaskOrganizerController, MethodITaskOrganizerControllerUpdateCameraCompatControlState)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITaskOrganizerController, MethodITaskOrganizerControllerUpdateCameraCompatControlState, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -970,9 +923,49 @@ type TaskOrganizerControllerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*TaskOrganizerControllerStub)(nil)
+var _ binder.MethodResolver = (*TaskOrganizerControllerStub)(nil)
 
 func (s *TaskOrganizerControllerStub) Descriptor() string {
 	return DescriptorITaskOrganizerController
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*TaskOrganizerControllerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorITaskOrganizerController {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorITaskOrganizerController, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodITaskOrganizerControllerRegisterTaskOrganizer:
+		return binder.MethodMetadata{Code: TransactionITaskOrganizerControllerRegisterTaskOrganizer, Signature: []string{"Landroid/window/ITaskOrganizer;"}}, nil
+	case MethodITaskOrganizerControllerUnregisterTaskOrganizer:
+		return binder.MethodMetadata{Code: TransactionITaskOrganizerControllerUnregisterTaskOrganizer, Signature: []string{"Landroid/window/ITaskOrganizer;"}}, nil
+	case MethodITaskOrganizerControllerCreateRootTask:
+		return binder.MethodMetadata{Code: TransactionITaskOrganizerControllerCreateRootTask, Signature: []string{"I", "I", "Landroid/os/IBinder;", "Z"}}, nil
+	case MethodITaskOrganizerControllerDeleteRootTask:
+		return binder.MethodMetadata{Code: TransactionITaskOrganizerControllerDeleteRootTask, Signature: []string{"Landroid/window/WindowContainerToken;"}}, nil
+	case MethodITaskOrganizerControllerGetChildTasks:
+		return binder.MethodMetadata{Code: TransactionITaskOrganizerControllerGetChildTasks, Signature: []string{"Landroid/window/WindowContainerToken;", "[I"}}, nil
+	case MethodITaskOrganizerControllerGetRootTasks:
+		return binder.MethodMetadata{Code: TransactionITaskOrganizerControllerGetRootTasks, Signature: []string{"I", "[I"}}, nil
+	case MethodITaskOrganizerControllerGetImeTarget:
+		return binder.MethodMetadata{Code: TransactionITaskOrganizerControllerGetImeTarget, Signature: []string{"I"}}, nil
+	case MethodITaskOrganizerControllerSetInterceptBackPressedOnTaskRoot:
+		return binder.MethodMetadata{Code: TransactionITaskOrganizerControllerSetInterceptBackPressedOnTaskRoot, Signature: []string{"Landroid/window/WindowContainerToken;", "Z"}}, nil
+	case MethodITaskOrganizerControllerRestartTaskTopActivityProcessIfVisible:
+		return binder.MethodMetadata{Code: TransactionITaskOrganizerControllerRestartTaskTopActivityProcessIfVisible, Signature: []string{"Landroid/window/WindowContainerToken;"}}, nil
+	case MethodITaskOrganizerControllerUpdateCameraCompatControlState:
+		return binder.MethodMetadata{Code: TransactionITaskOrganizerControllerUpdateCameraCompatControlState, Signature: []string{"Landroid/window/WindowContainerToken;", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *TaskOrganizerControllerStub) OnTransaction(

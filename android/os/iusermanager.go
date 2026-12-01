@@ -349,6 +349,14 @@ var _ IUserManager = (*UserManagerProxy)(nil)
 func (p *UserManagerProxy) GetCredentialOwnerProfile(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetCredentialOwnerProfile)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetCredentialOwnerProfile, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetCredentialOwnerProfile, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -357,19 +365,13 @@ func (p *UserManagerProxy) GetCredentialOwnerProfile(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerGetCredentialOwnerProfile)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetCredentialOwnerProfile, _di, _err)
 				}
 			case 0:
@@ -377,13 +379,7 @@ func (p *UserManagerProxy) GetCredentialOwnerProfile(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetCredentialOwnerProfile)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetCredentialOwnerProfile, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -414,6 +410,14 @@ func (p *UserManagerProxy) GetCredentialOwnerProfile(
 func (p *UserManagerProxy) GetProfileParentId(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetProfileParentId)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfileParentId, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfileParentId, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -422,19 +426,13 @@ func (p *UserManagerProxy) GetProfileParentId(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerGetProfileParentId)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfileParentId, _di, _err)
 				}
 			case 0:
@@ -442,13 +440,7 @@ func (p *UserManagerProxy) GetProfileParentId(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetProfileParentId)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetProfileParentId, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -482,6 +474,14 @@ func (p *UserManagerProxy) CreateUserWithThrow(
 	userType string,
 	flags int32,
 ) (_result types.UserInfo, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerCreateUserWithThrow)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateUserWithThrow, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateUserWithThrow, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -489,23 +489,15 @@ func (p *UserManagerProxy) CreateUserWithThrow(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerCreateUserWithThrow)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(name)
 		_data.WriteString16(userType)
 		_data.WriteInt32(flags)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateUserWithThrow, _di, _err)
 				}
 			case 0:
@@ -517,13 +509,7 @@ func (p *UserManagerProxy) CreateUserWithThrow(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerCreateUserWithThrow)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerCreateUserWithThrow, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -560,6 +546,14 @@ func (p *UserManagerProxy) PreCreateUserWithThrow(
 	ctx context.Context,
 	userType string,
 ) (_result types.UserInfo, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerPreCreateUserWithThrow)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerPreCreateUserWithThrow, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerPreCreateUserWithThrow, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -567,19 +561,13 @@ func (p *UserManagerProxy) PreCreateUserWithThrow(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerPreCreateUserWithThrow)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(userType)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerPreCreateUserWithThrow, _di, _err)
 				}
 			case 0:
@@ -587,13 +575,7 @@ func (p *UserManagerProxy) PreCreateUserWithThrow(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerPreCreateUserWithThrow)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerPreCreateUserWithThrow, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -633,6 +615,14 @@ func (p *UserManagerProxy) CreateProfileForUserWithThrow(
 	flags int32,
 	disallowedPackages []string,
 ) (_result types.UserInfo, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerCreateProfileForUserWithThrow)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateProfileForUserWithThrow, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "I", "[Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateProfileForUserWithThrow, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -641,16 +631,7 @@ func (p *UserManagerProxy) CreateProfileForUserWithThrow(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerCreateProfileForUserWithThrow)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-		"I",
-		"[Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(name)
 		_data.WriteString16(userType)
 		_data.WriteInt32(flags)
@@ -664,11 +645,10 @@ func (p *UserManagerProxy) CreateProfileForUserWithThrow(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateProfileForUserWithThrow, _di, _err)
 				}
 			case 0:
@@ -691,13 +671,7 @@ func (p *UserManagerProxy) CreateProfileForUserWithThrow(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerCreateProfileForUserWithThrow)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerCreateProfileForUserWithThrow, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -735,6 +709,14 @@ func (p *UserManagerProxy) CreateRestrictedProfileWithThrow(
 	name string,
 	parentUserHandle int32,
 ) (_result types.UserInfo, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerCreateRestrictedProfileWithThrow)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateRestrictedProfileWithThrow, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateRestrictedProfileWithThrow, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -742,21 +724,14 @@ func (p *UserManagerProxy) CreateRestrictedProfileWithThrow(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerCreateRestrictedProfileWithThrow)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(name)
 		_data.WriteInt32(parentUserHandle)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateRestrictedProfileWithThrow, _di, _err)
 				}
 			case 0:
@@ -766,13 +741,7 @@ func (p *UserManagerProxy) CreateRestrictedProfileWithThrow(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerCreateRestrictedProfileWithThrow)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerCreateRestrictedProfileWithThrow, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -809,6 +778,14 @@ func (p *UserManagerProxy) GetPreInstallableSystemPackages(
 	ctx context.Context,
 	userType string,
 ) (_result []string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetPreInstallableSystemPackages)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetPreInstallableSystemPackages, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetPreInstallableSystemPackages, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -816,19 +793,13 @@ func (p *UserManagerProxy) GetPreInstallableSystemPackages(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerGetPreInstallableSystemPackages)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(userType)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetPreInstallableSystemPackages, _di, _err)
 				}
 			case 0:
@@ -836,13 +807,7 @@ func (p *UserManagerProxy) GetPreInstallableSystemPackages(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetPreInstallableSystemPackages)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetPreInstallableSystemPackages, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -886,6 +851,14 @@ func (p *UserManagerProxy) GetPreInstallableSystemPackages(
 func (p *UserManagerProxy) SetUserEnabled(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerSetUserEnabled)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerSetUserEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerSetUserEnabled, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -894,19 +867,13 @@ func (p *UserManagerProxy) SetUserEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerSetUserEnabled)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerSetUserEnabled, _di, _err)
 				}
 			case 0:
@@ -914,13 +881,7 @@ func (p *UserManagerProxy) SetUserEnabled(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerSetUserEnabled)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerSetUserEnabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -946,6 +907,14 @@ func (p *UserManagerProxy) SetUserEnabled(
 func (p *UserManagerProxy) SetUserAdmin(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerSetUserAdmin)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerSetUserAdmin, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerSetUserAdmin, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -954,19 +923,13 @@ func (p *UserManagerProxy) SetUserAdmin(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerSetUserAdmin)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerSetUserAdmin, _di, _err)
 				}
 			case 0:
@@ -974,13 +937,7 @@ func (p *UserManagerProxy) SetUserAdmin(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerSetUserAdmin)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerSetUserAdmin, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1006,6 +963,14 @@ func (p *UserManagerProxy) SetUserAdmin(
 func (p *UserManagerProxy) RevokeUserAdmin(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerRevokeUserAdmin)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerRevokeUserAdmin, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerRevokeUserAdmin, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1014,19 +979,13 @@ func (p *UserManagerProxy) RevokeUserAdmin(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerRevokeUserAdmin)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerRevokeUserAdmin, _di, _err)
 				}
 			case 0:
@@ -1034,13 +993,7 @@ func (p *UserManagerProxy) RevokeUserAdmin(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerRevokeUserAdmin)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerRevokeUserAdmin, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1066,6 +1019,14 @@ func (p *UserManagerProxy) RevokeUserAdmin(
 func (p *UserManagerProxy) EvictCredentialEncryptionKey(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerEvictCredentialEncryptionKey)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerEvictCredentialEncryptionKey, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerEvictCredentialEncryptionKey, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1074,19 +1035,13 @@ func (p *UserManagerProxy) EvictCredentialEncryptionKey(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerEvictCredentialEncryptionKey)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerEvictCredentialEncryptionKey, _di, _err)
 				}
 			case 0:
@@ -1094,13 +1049,7 @@ func (p *UserManagerProxy) EvictCredentialEncryptionKey(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerEvictCredentialEncryptionKey)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerEvictCredentialEncryptionKey, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1126,6 +1075,14 @@ func (p *UserManagerProxy) EvictCredentialEncryptionKey(
 func (p *UserManagerProxy) RemoveUser(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerRemoveUser)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerRemoveUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerRemoveUser, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1134,19 +1091,13 @@ func (p *UserManagerProxy) RemoveUser(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerRemoveUser)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerRemoveUser, _di, _err)
 				}
 			case 0:
@@ -1154,13 +1105,7 @@ func (p *UserManagerProxy) RemoveUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerRemoveUser)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerRemoveUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1191,6 +1136,14 @@ func (p *UserManagerProxy) RemoveUser(
 func (p *UserManagerProxy) RemoveUserEvenWhenDisallowed(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerRemoveUserEvenWhenDisallowed)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerRemoveUserEvenWhenDisallowed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerRemoveUserEvenWhenDisallowed, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1199,19 +1152,13 @@ func (p *UserManagerProxy) RemoveUserEvenWhenDisallowed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerRemoveUserEvenWhenDisallowed)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerRemoveUserEvenWhenDisallowed, _di, _err)
 				}
 			case 0:
@@ -1219,13 +1166,7 @@ func (p *UserManagerProxy) RemoveUserEvenWhenDisallowed(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerRemoveUserEvenWhenDisallowed)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerRemoveUserEvenWhenDisallowed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1257,6 +1198,14 @@ func (p *UserManagerProxy) SetUserName(
 	ctx context.Context,
 	name string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerSetUserName)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerSetUserName, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerSetUserName, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1265,21 +1214,14 @@ func (p *UserManagerProxy) SetUserName(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerSetUserName)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(name)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerSetUserName, _di, _err)
 				}
 			case 0:
@@ -1289,13 +1231,7 @@ func (p *UserManagerProxy) SetUserName(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerSetUserName)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerSetUserName, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1322,6 +1258,14 @@ func (p *UserManagerProxy) SetUserIcon(
 	ctx context.Context,
 	icon graphics.Bitmap,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerSetUserIcon)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerSetUserIcon, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/graphics/Bitmap;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerSetUserIcon, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1330,24 +1274,17 @@ func (p *UserManagerProxy) SetUserIcon(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerSetUserIcon)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/graphics/Bitmap;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
 		if _err := icon.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerSetUserIcon, _di, _err)
 				}
 			case 0:
@@ -1360,13 +1297,7 @@ func (p *UserManagerProxy) SetUserIcon(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerSetUserIcon)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerSetUserIcon, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1392,6 +1323,14 @@ func (p *UserManagerProxy) SetUserIcon(
 func (p *UserManagerProxy) GetUserIcon(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetUserIcon)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserIcon, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserIcon, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1400,19 +1339,13 @@ func (p *UserManagerProxy) GetUserIcon(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerGetUserIcon)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserIcon, _di, _err)
 				}
 			case 0:
@@ -1420,13 +1353,7 @@ func (p *UserManagerProxy) GetUserIcon(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetUserIcon)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetUserIcon, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1457,6 +1384,14 @@ func (p *UserManagerProxy) GetUserIcon(
 func (p *UserManagerProxy) GetPrimaryUser(
 	ctx context.Context,
 ) (_result types.UserInfo, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetPrimaryUser)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetPrimaryUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetPrimaryUser, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1464,13 +1399,18 @@ func (p *UserManagerProxy) GetPrimaryUser(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetPrimaryUser)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetPrimaryUser, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetPrimaryUser, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1506,6 +1446,14 @@ func (p *UserManagerProxy) GetPrimaryUser(
 func (p *UserManagerProxy) GetMainUserId(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetMainUserId)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetMainUserId, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetMainUserId, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1513,13 +1461,18 @@ func (p *UserManagerProxy) GetMainUserId(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetMainUserId)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetMainUserId, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetMainUserId, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1550,6 +1503,14 @@ func (p *UserManagerProxy) GetMainUserId(
 func (p *UserManagerProxy) GetCommunalProfileId(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetCommunalProfileId)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetCommunalProfileId, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetCommunalProfileId, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1557,13 +1518,18 @@ func (p *UserManagerProxy) GetCommunalProfileId(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetCommunalProfileId)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetCommunalProfileId, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetCommunalProfileId, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1594,6 +1560,14 @@ func (p *UserManagerProxy) GetCommunalProfileId(
 func (p *UserManagerProxy) GetPreviousFullUserToEnterForeground(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetPreviousFullUserToEnterForeground)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetPreviousFullUserToEnterForeground, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetPreviousFullUserToEnterForeground, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1601,13 +1575,18 @@ func (p *UserManagerProxy) GetPreviousFullUserToEnterForeground(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetPreviousFullUserToEnterForeground)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetPreviousFullUserToEnterForeground, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetPreviousFullUserToEnterForeground, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1641,6 +1620,14 @@ func (p *UserManagerProxy) GetUsers(
 	excludeDying bool,
 	excludePreCreated bool,
 ) (_result []types.UserInfo, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetUsers)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUsers, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "Z", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUsers, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1648,23 +1635,15 @@ func (p *UserManagerProxy) GetUsers(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerGetUsers)
-	_compiledDescs := []string{
-		"Z",
-		"Z",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(excludePartial)
 		_data.WriteBool(excludeDying)
 		_data.WriteBool(excludePreCreated)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUsers, _di, _err)
 				}
 			case 0:
@@ -1676,13 +1655,7 @@ func (p *UserManagerProxy) GetUsers(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetUsers)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetUsers, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1732,6 +1705,14 @@ func (p *UserManagerProxy) GetProfiles(
 	ctx context.Context,
 	enabledOnly bool,
 ) (_result []types.UserInfo, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetProfiles)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfiles, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfiles, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1740,21 +1721,14 @@ func (p *UserManagerProxy) GetProfiles(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerGetProfiles)
-	_compiledDescs := []string{
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(enabledOnly)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfiles, _di, _err)
 				}
 			case 0:
@@ -1764,13 +1738,7 @@ func (p *UserManagerProxy) GetProfiles(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetProfiles)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetProfiles, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1820,6 +1788,14 @@ func (p *UserManagerProxy) GetProfileIds(
 	ctx context.Context,
 	enabledOnly bool,
 ) (_result []int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetProfileIds)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfileIds, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfileIds, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1828,21 +1804,14 @@ func (p *UserManagerProxy) GetProfileIds(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerGetProfileIds)
-	_compiledDescs := []string{
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(enabledOnly)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfileIds, _di, _err)
 				}
 			case 0:
@@ -1852,13 +1821,7 @@ func (p *UserManagerProxy) GetProfileIds(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetProfileIds)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetProfileIds, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1903,6 +1866,14 @@ func (p *UserManagerProxy) IsUserTypeEnabled(
 	ctx context.Context,
 	userType string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerIsUserTypeEnabled)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsUserTypeEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsUserTypeEnabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1910,19 +1881,13 @@ func (p *UserManagerProxy) IsUserTypeEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerIsUserTypeEnabled)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(userType)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerIsUserTypeEnabled, _di, _err)
 				}
 			case 0:
@@ -1930,13 +1895,7 @@ func (p *UserManagerProxy) IsUserTypeEnabled(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerIsUserTypeEnabled)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerIsUserTypeEnabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1968,6 +1927,14 @@ func (p *UserManagerProxy) CanAddMoreUsersOfType(
 	ctx context.Context,
 	userType string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerCanAddMoreUsersOfType)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerCanAddMoreUsersOfType, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerCanAddMoreUsersOfType, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1975,19 +1942,13 @@ func (p *UserManagerProxy) CanAddMoreUsersOfType(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerCanAddMoreUsersOfType)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(userType)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerCanAddMoreUsersOfType, _di, _err)
 				}
 			case 0:
@@ -1995,13 +1956,7 @@ func (p *UserManagerProxy) CanAddMoreUsersOfType(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerCanAddMoreUsersOfType)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerCanAddMoreUsersOfType, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2033,6 +1988,14 @@ func (p *UserManagerProxy) GetRemainingCreatableUserCount(
 	ctx context.Context,
 	userType string,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetRemainingCreatableUserCount)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetRemainingCreatableUserCount, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetRemainingCreatableUserCount, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2040,19 +2003,13 @@ func (p *UserManagerProxy) GetRemainingCreatableUserCount(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerGetRemainingCreatableUserCount)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(userType)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetRemainingCreatableUserCount, _di, _err)
 				}
 			case 0:
@@ -2060,13 +2017,7 @@ func (p *UserManagerProxy) GetRemainingCreatableUserCount(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetRemainingCreatableUserCount)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetRemainingCreatableUserCount, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2098,6 +2049,14 @@ func (p *UserManagerProxy) GetRemainingCreatableProfileCount(
 	ctx context.Context,
 	userType string,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetRemainingCreatableProfileCount)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetRemainingCreatableProfileCount, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetRemainingCreatableProfileCount, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2106,21 +2065,14 @@ func (p *UserManagerProxy) GetRemainingCreatableProfileCount(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerGetRemainingCreatableProfileCount)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(userType)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetRemainingCreatableProfileCount, _di, _err)
 				}
 			case 0:
@@ -2130,13 +2082,7 @@ func (p *UserManagerProxy) GetRemainingCreatableProfileCount(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetRemainingCreatableProfileCount)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetRemainingCreatableProfileCount, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2169,6 +2115,14 @@ func (p *UserManagerProxy) CanAddMoreProfilesToUser(
 	userType string,
 	allowedToRemoveOne bool,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerCanAddMoreProfilesToUser)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerCanAddMoreProfilesToUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerCanAddMoreProfilesToUser, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2177,23 +2131,15 @@ func (p *UserManagerProxy) CanAddMoreProfilesToUser(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerCanAddMoreProfilesToUser)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(userType)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(allowedToRemoveOne)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerCanAddMoreProfilesToUser, _di, _err)
 				}
 			case 0:
@@ -2205,13 +2151,7 @@ func (p *UserManagerProxy) CanAddMoreProfilesToUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerCanAddMoreProfilesToUser)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerCanAddMoreProfilesToUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2243,6 +2183,14 @@ func (p *UserManagerProxy) CanAddMoreManagedProfiles(
 	ctx context.Context,
 	allowedToRemoveOne bool,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerCanAddMoreManagedProfiles)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerCanAddMoreManagedProfiles, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerCanAddMoreManagedProfiles, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2251,21 +2199,14 @@ func (p *UserManagerProxy) CanAddMoreManagedProfiles(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerCanAddMoreManagedProfiles)
-	_compiledDescs := []string{
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(allowedToRemoveOne)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerCanAddMoreManagedProfiles, _di, _err)
 				}
 			case 0:
@@ -2275,13 +2216,7 @@ func (p *UserManagerProxy) CanAddMoreManagedProfiles(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerCanAddMoreManagedProfiles)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerCanAddMoreManagedProfiles, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2312,6 +2247,14 @@ func (p *UserManagerProxy) CanAddMoreManagedProfiles(
 func (p *UserManagerProxy) GetProfileParent(
 	ctx context.Context,
 ) (_result types.UserInfo, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetProfileParent)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfileParent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfileParent, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2320,19 +2263,13 @@ func (p *UserManagerProxy) GetProfileParent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerGetProfileParent)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfileParent, _di, _err)
 				}
 			case 0:
@@ -2340,13 +2277,7 @@ func (p *UserManagerProxy) GetProfileParent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetProfileParent)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetProfileParent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2383,6 +2314,14 @@ func (p *UserManagerProxy) IsSameProfileGroup(
 	ctx context.Context,
 	otherUserHandle int32,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerIsSameProfileGroup)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsSameProfileGroup, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsSameProfileGroup, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2391,21 +2330,14 @@ func (p *UserManagerProxy) IsSameProfileGroup(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerIsSameProfileGroup)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(otherUserHandle)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerIsSameProfileGroup, _di, _err)
 				}
 			case 0:
@@ -2415,13 +2347,7 @@ func (p *UserManagerProxy) IsSameProfileGroup(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerIsSameProfileGroup)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerIsSameProfileGroup, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2452,6 +2378,14 @@ func (p *UserManagerProxy) IsSameProfileGroup(
 func (p *UserManagerProxy) IsHeadlessSystemUserMode(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerIsHeadlessSystemUserMode)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsHeadlessSystemUserMode, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsHeadlessSystemUserMode, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2459,13 +2393,18 @@ func (p *UserManagerProxy) IsHeadlessSystemUserMode(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerIsHeadlessSystemUserMode)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerIsHeadlessSystemUserMode, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerIsHeadlessSystemUserMode, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2497,6 +2436,14 @@ func (p *UserManagerProxy) IsUserOfType(
 	ctx context.Context,
 	userType string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerIsUserOfType)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsUserOfType, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsUserOfType, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2505,21 +2452,14 @@ func (p *UserManagerProxy) IsUserOfType(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerIsUserOfType)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(userType)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerIsUserOfType, _di, _err)
 				}
 			case 0:
@@ -2529,13 +2469,7 @@ func (p *UserManagerProxy) IsUserOfType(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerIsUserOfType)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerIsUserOfType, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2566,6 +2500,14 @@ func (p *UserManagerProxy) IsUserOfType(
 func (p *UserManagerProxy) GetUserInfo(
 	ctx context.Context,
 ) (_result types.UserInfo, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetUserInfo)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserInfo, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserInfo, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2574,19 +2516,13 @@ func (p *UserManagerProxy) GetUserInfo(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerGetUserInfo)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserInfo, _di, _err)
 				}
 			case 0:
@@ -2594,13 +2530,7 @@ func (p *UserManagerProxy) GetUserInfo(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetUserInfo)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetUserInfo, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2636,6 +2566,14 @@ func (p *UserManagerProxy) GetUserInfo(
 func (p *UserManagerProxy) GetUserPropertiesCopy(
 	ctx context.Context,
 ) (_result types.UserProperties, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetUserPropertiesCopy)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserPropertiesCopy, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserPropertiesCopy, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2644,19 +2582,13 @@ func (p *UserManagerProxy) GetUserPropertiesCopy(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerGetUserPropertiesCopy)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserPropertiesCopy, _di, _err)
 				}
 			case 0:
@@ -2664,13 +2596,7 @@ func (p *UserManagerProxy) GetUserPropertiesCopy(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetUserPropertiesCopy)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetUserPropertiesCopy, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2706,6 +2632,14 @@ func (p *UserManagerProxy) GetUserPropertiesCopy(
 func (p *UserManagerProxy) GetUserAccount(
 	ctx context.Context,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetUserAccount)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserAccount, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserAccount, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2714,19 +2648,13 @@ func (p *UserManagerProxy) GetUserAccount(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerGetUserAccount)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserAccount, _di, _err)
 				}
 			case 0:
@@ -2734,13 +2662,7 @@ func (p *UserManagerProxy) GetUserAccount(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetUserAccount)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetUserAccount, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2772,6 +2694,14 @@ func (p *UserManagerProxy) SetUserAccount(
 	ctx context.Context,
 	accountName string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerSetUserAccount)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerSetUserAccount, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerSetUserAccount, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2780,21 +2710,14 @@ func (p *UserManagerProxy) SetUserAccount(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerSetUserAccount)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(accountName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerSetUserAccount, _di, _err)
 				}
 			case 0:
@@ -2804,13 +2727,7 @@ func (p *UserManagerProxy) SetUserAccount(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerSetUserAccount)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerSetUserAccount, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2836,6 +2753,14 @@ func (p *UserManagerProxy) SetUserAccount(
 func (p *UserManagerProxy) GetUserCreationTime(
 	ctx context.Context,
 ) (_result int64, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetUserCreationTime)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserCreationTime, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserCreationTime, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2844,19 +2769,13 @@ func (p *UserManagerProxy) GetUserCreationTime(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerGetUserCreationTime)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserCreationTime, _di, _err)
 				}
 			case 0:
@@ -2864,13 +2783,7 @@ func (p *UserManagerProxy) GetUserCreationTime(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetUserCreationTime)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetUserCreationTime, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2901,6 +2814,14 @@ func (p *UserManagerProxy) GetUserCreationTime(
 func (p *UserManagerProxy) GetUserSwitchability(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetUserSwitchability)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserSwitchability, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserSwitchability, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2909,19 +2830,13 @@ func (p *UserManagerProxy) GetUserSwitchability(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerGetUserSwitchability)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserSwitchability, _di, _err)
 				}
 			case 0:
@@ -2929,13 +2844,7 @@ func (p *UserManagerProxy) GetUserSwitchability(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetUserSwitchability)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetUserSwitchability, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2968,6 +2877,14 @@ func (p *UserManagerProxy) IsUserSwitcherEnabled(
 	showEvenIfNotActionable bool,
 	mUserId int32,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerIsUserSwitcherEnabled)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsUserSwitcherEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsUserSwitcherEnabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2975,21 +2892,14 @@ func (p *UserManagerProxy) IsUserSwitcherEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerIsUserSwitcherEnabled)
-	_compiledDescs := []string{
-		"Z",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(showEvenIfNotActionable)
 		_data.WriteInt32(mUserId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerIsUserSwitcherEnabled, _di, _err)
 				}
 			case 0:
@@ -2999,13 +2909,7 @@ func (p *UserManagerProxy) IsUserSwitcherEnabled(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerIsUserSwitcherEnabled)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerIsUserSwitcherEnabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3036,6 +2940,14 @@ func (p *UserManagerProxy) IsUserSwitcherEnabled(
 func (p *UserManagerProxy) IsRestricted(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerIsRestricted)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsRestricted, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsRestricted, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3044,19 +2956,13 @@ func (p *UserManagerProxy) IsRestricted(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerIsRestricted)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerIsRestricted, _di, _err)
 				}
 			case 0:
@@ -3064,13 +2970,7 @@ func (p *UserManagerProxy) IsRestricted(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerIsRestricted)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerIsRestricted, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3101,6 +3001,14 @@ func (p *UserManagerProxy) IsRestricted(
 func (p *UserManagerProxy) CanHaveRestrictedProfile(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerCanHaveRestrictedProfile)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerCanHaveRestrictedProfile, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerCanHaveRestrictedProfile, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3109,19 +3017,13 @@ func (p *UserManagerProxy) CanHaveRestrictedProfile(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerCanHaveRestrictedProfile)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerCanHaveRestrictedProfile, _di, _err)
 				}
 			case 0:
@@ -3129,13 +3031,7 @@ func (p *UserManagerProxy) CanHaveRestrictedProfile(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerCanHaveRestrictedProfile)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerCanHaveRestrictedProfile, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3166,6 +3062,14 @@ func (p *UserManagerProxy) CanHaveRestrictedProfile(
 func (p *UserManagerProxy) GetUserSerialNumber(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetUserSerialNumber)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserSerialNumber, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserSerialNumber, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3174,19 +3078,13 @@ func (p *UserManagerProxy) GetUserSerialNumber(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerGetUserSerialNumber)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserSerialNumber, _di, _err)
 				}
 			case 0:
@@ -3194,13 +3092,7 @@ func (p *UserManagerProxy) GetUserSerialNumber(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetUserSerialNumber)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetUserSerialNumber, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3232,6 +3124,14 @@ func (p *UserManagerProxy) GetUserHandle(
 	ctx context.Context,
 	userSerialNumber int32,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetUserHandle)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserHandle, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserHandle, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3239,19 +3139,13 @@ func (p *UserManagerProxy) GetUserHandle(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerGetUserHandle)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(userSerialNumber)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserHandle, _di, _err)
 				}
 			case 0:
@@ -3259,13 +3153,7 @@ func (p *UserManagerProxy) GetUserHandle(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetUserHandle)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetUserHandle, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3297,6 +3185,14 @@ func (p *UserManagerProxy) GetUserRestrictionSource(
 	ctx context.Context,
 	restrictionKey string,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetUserRestrictionSource)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserRestrictionSource, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserRestrictionSource, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3305,21 +3201,14 @@ func (p *UserManagerProxy) GetUserRestrictionSource(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerGetUserRestrictionSource)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(restrictionKey)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserRestrictionSource, _di, _err)
 				}
 			case 0:
@@ -3329,13 +3218,7 @@ func (p *UserManagerProxy) GetUserRestrictionSource(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetUserRestrictionSource)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetUserRestrictionSource, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3367,6 +3250,14 @@ func (p *UserManagerProxy) GetUserRestrictionSources(
 	ctx context.Context,
 	restrictionKey string,
 ) (_result []UserManagerEnforcingUser, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetUserRestrictionSources)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserRestrictionSources, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserRestrictionSources, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3375,21 +3266,14 @@ func (p *UserManagerProxy) GetUserRestrictionSources(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerGetUserRestrictionSources)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(restrictionKey)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserRestrictionSources, _di, _err)
 				}
 			case 0:
@@ -3399,13 +3283,7 @@ func (p *UserManagerProxy) GetUserRestrictionSources(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetUserRestrictionSources)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetUserRestrictionSources, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3454,6 +3332,15 @@ func (p *UserManagerProxy) GetUserRestrictionSources(
 func (p *UserManagerProxy) GetUserRestrictions(
 	ctx context.Context,
 ) (_result Bundle, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetUserRestrictions)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserRestrictions, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserRestrictions, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3461,25 +3348,18 @@ func (p *UserManagerProxy) GetUserRestrictions(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetUserRestrictions, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerGetUserRestrictions)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserRestrictions, _di, _err)
 				}
 			case 0:
@@ -3487,13 +3367,7 @@ func (p *UserManagerProxy) GetUserRestrictions(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetUserRestrictions)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetUserRestrictions, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3538,6 +3412,14 @@ func (p *UserManagerProxy) HasBaseUserRestriction(
 	ctx context.Context,
 	restrictionKey string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerHasBaseUserRestriction)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerHasBaseUserRestriction, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerHasBaseUserRestriction, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3546,21 +3428,14 @@ func (p *UserManagerProxy) HasBaseUserRestriction(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerHasBaseUserRestriction)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(restrictionKey)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerHasBaseUserRestriction, _di, _err)
 				}
 			case 0:
@@ -3570,13 +3445,7 @@ func (p *UserManagerProxy) HasBaseUserRestriction(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerHasBaseUserRestriction)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerHasBaseUserRestriction, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3608,6 +3477,14 @@ func (p *UserManagerProxy) HasUserRestriction(
 	ctx context.Context,
 	restrictionKey string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerHasUserRestriction)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerHasUserRestriction, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerHasUserRestriction, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3616,21 +3493,14 @@ func (p *UserManagerProxy) HasUserRestriction(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerHasUserRestriction)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(restrictionKey)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerHasUserRestriction, _di, _err)
 				}
 			case 0:
@@ -3640,13 +3510,7 @@ func (p *UserManagerProxy) HasUserRestriction(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerHasUserRestriction)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerHasUserRestriction, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3678,6 +3542,14 @@ func (p *UserManagerProxy) HasUserRestrictionOnAnyUser(
 	ctx context.Context,
 	restrictionKey string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerHasUserRestrictionOnAnyUser)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerHasUserRestrictionOnAnyUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerHasUserRestrictionOnAnyUser, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3685,19 +3557,13 @@ func (p *UserManagerProxy) HasUserRestrictionOnAnyUser(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerHasUserRestrictionOnAnyUser)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(restrictionKey)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerHasUserRestrictionOnAnyUser, _di, _err)
 				}
 			case 0:
@@ -3705,13 +3571,7 @@ func (p *UserManagerProxy) HasUserRestrictionOnAnyUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerHasUserRestrictionOnAnyUser)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerHasUserRestrictionOnAnyUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3744,6 +3604,14 @@ func (p *UserManagerProxy) IsSettingRestrictedForUser(
 	setting string,
 	value string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerIsSettingRestrictedForUser)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsSettingRestrictedForUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsSettingRestrictedForUser, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3752,25 +3620,16 @@ func (p *UserManagerProxy) IsSettingRestrictedForUser(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerIsSettingRestrictedForUser)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(setting)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(value)
 		_data.WriteInt32(_identity.UID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerIsSettingRestrictedForUser, _di, _err)
 				}
 			case 0:
@@ -3784,13 +3643,7 @@ func (p *UserManagerProxy) IsSettingRestrictedForUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerIsSettingRestrictedForUser)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerIsSettingRestrictedForUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3822,33 +3675,35 @@ func (p *UserManagerProxy) AddUserRestrictionsListener(
 	ctx context.Context,
 	listener IUserRestrictionsListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerAddUserRestrictionsListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerAddUserRestrictionsListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IUserRestrictionsListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerAddUserRestrictionsListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerAddUserRestrictionsListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerAddUserRestrictionsListener)
-	_compiledDescs := []string{
-		"Landroid/os/IUserRestrictionsListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerAddUserRestrictionsListener, _di, _err)
 				}
 			case 0:
@@ -3858,13 +3713,7 @@ func (p *UserManagerProxy) AddUserRestrictionsListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerAddUserRestrictionsListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerAddUserRestrictionsListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3900,6 +3749,14 @@ func (p *UserManagerProxy) SetUserRestriction(
 	key string,
 	value bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerSetUserRestriction)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerSetUserRestriction, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Z", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerSetUserRestriction, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3908,23 +3765,15 @@ func (p *UserManagerProxy) SetUserRestriction(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerSetUserRestriction)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Z",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(key)
 		_data.WriteBool(value)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerSetUserRestriction, _di, _err)
 				}
 			case 0:
@@ -3936,13 +3785,7 @@ func (p *UserManagerProxy) SetUserRestriction(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerSetUserRestriction)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerSetUserRestriction, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3970,6 +3813,15 @@ func (p *UserManagerProxy) SetApplicationRestrictions(
 	packageName string,
 	restrictions Bundle,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerSetApplicationRestrictions)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerSetApplicationRestrictions, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/os/Bundle;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerSetApplicationRestrictions, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3977,20 +3829,12 @@ func (p *UserManagerProxy) SetApplicationRestrictions(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerSetApplicationRestrictions, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerSetApplicationRestrictions)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/os/Bundle;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
 		if _err := restrictions.MarshalParcel(ctx, _data); _err != nil {
@@ -3998,11 +3842,10 @@ func (p *UserManagerProxy) SetApplicationRestrictions(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerSetApplicationRestrictions, _di, _err)
 				}
 			case 0:
@@ -4017,13 +3860,7 @@ func (p *UserManagerProxy) SetApplicationRestrictions(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerSetApplicationRestrictions)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerSetApplicationRestrictions, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4058,31 +3895,33 @@ func (p *UserManagerProxy) GetApplicationRestrictions(
 	ctx context.Context,
 	packageName string,
 ) (_result Bundle, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetApplicationRestrictions)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetApplicationRestrictions, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetApplicationRestrictions, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetApplicationRestrictions, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerGetApplicationRestrictions)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetApplicationRestrictions, _di, _err)
 				}
 			case 0:
@@ -4090,13 +3929,7 @@ func (p *UserManagerProxy) GetApplicationRestrictions(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetApplicationRestrictions)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetApplicationRestrictions, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4141,6 +3974,15 @@ func (p *UserManagerProxy) GetApplicationRestrictionsForUser(
 	ctx context.Context,
 	packageName string,
 ) (_result Bundle, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetApplicationRestrictionsForUser)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetApplicationRestrictionsForUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetApplicationRestrictionsForUser, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -4148,27 +3990,19 @@ func (p *UserManagerProxy) GetApplicationRestrictionsForUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetApplicationRestrictionsForUser, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerGetApplicationRestrictionsForUser)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetApplicationRestrictionsForUser, _di, _err)
 				}
 			case 0:
@@ -4178,13 +4012,7 @@ func (p *UserManagerProxy) GetApplicationRestrictionsForUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetApplicationRestrictionsForUser)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetApplicationRestrictionsForUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4229,34 +4057,36 @@ func (p *UserManagerProxy) SetDefaultGuestRestrictions(
 	ctx context.Context,
 	restrictions Bundle,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerSetDefaultGuestRestrictions)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerSetDefaultGuestRestrictions, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/Bundle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerSetDefaultGuestRestrictions, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerSetDefaultGuestRestrictions, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerSetDefaultGuestRestrictions)
-	_compiledDescs := []string{
-		"Landroid/os/Bundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := restrictions.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerSetDefaultGuestRestrictions, _di, _err)
 				}
 			case 0:
@@ -4267,13 +4097,7 @@ func (p *UserManagerProxy) SetDefaultGuestRestrictions(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerSetDefaultGuestRestrictions)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerSetDefaultGuestRestrictions, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4307,25 +4131,38 @@ func (p *UserManagerProxy) SetDefaultGuestRestrictions(
 func (p *UserManagerProxy) GetDefaultGuestRestrictions(
 	ctx context.Context,
 ) (_result Bundle, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetDefaultGuestRestrictions)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetDefaultGuestRestrictions, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetDefaultGuestRestrictions, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerGetDefaultGuestRestrictions, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetDefaultGuestRestrictions)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetDefaultGuestRestrictions, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetDefaultGuestRestrictions, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4370,6 +4207,14 @@ func (p *UserManagerProxy) RemoveUserWhenPossible(
 	ctx context.Context,
 	overrideDevicePolicy bool,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerRemoveUserWhenPossible)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerRemoveUserWhenPossible, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerRemoveUserWhenPossible, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -4378,21 +4223,14 @@ func (p *UserManagerProxy) RemoveUserWhenPossible(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerRemoveUserWhenPossible)
-	_compiledDescs := []string{
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(overrideDevicePolicy)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerRemoveUserWhenPossible, _di, _err)
 				}
 			case 0:
@@ -4402,13 +4240,7 @@ func (p *UserManagerProxy) RemoveUserWhenPossible(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerRemoveUserWhenPossible)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerRemoveUserWhenPossible, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4439,6 +4271,14 @@ func (p *UserManagerProxy) RemoveUserWhenPossible(
 func (p *UserManagerProxy) MarkGuestForDeletion(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerMarkGuestForDeletion)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerMarkGuestForDeletion, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerMarkGuestForDeletion, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -4447,19 +4287,13 @@ func (p *UserManagerProxy) MarkGuestForDeletion(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerMarkGuestForDeletion)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerMarkGuestForDeletion, _di, _err)
 				}
 			case 0:
@@ -4467,13 +4301,7 @@ func (p *UserManagerProxy) MarkGuestForDeletion(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerMarkGuestForDeletion)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerMarkGuestForDeletion, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4504,6 +4332,14 @@ func (p *UserManagerProxy) MarkGuestForDeletion(
 func (p *UserManagerProxy) GetGuestUsers(
 	ctx context.Context,
 ) (_result []types.UserInfo, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetGuestUsers)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetGuestUsers, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetGuestUsers, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4511,13 +4347,18 @@ func (p *UserManagerProxy) GetGuestUsers(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetGuestUsers)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetGuestUsers, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetGuestUsers, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4566,6 +4407,14 @@ func (p *UserManagerProxy) GetGuestUsers(
 func (p *UserManagerProxy) IsQuietModeEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerIsQuietModeEnabled)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsQuietModeEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsQuietModeEnabled, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -4574,19 +4423,13 @@ func (p *UserManagerProxy) IsQuietModeEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerIsQuietModeEnabled)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerIsQuietModeEnabled, _di, _err)
 				}
 			case 0:
@@ -4594,13 +4437,7 @@ func (p *UserManagerProxy) IsQuietModeEnabled(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerIsQuietModeEnabled)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerIsQuietModeEnabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4638,6 +4475,14 @@ func (p *UserManagerProxy) CreateUserWithAttributes(
 	accountType string,
 	accountOptions PersistableBundle,
 ) (_result UserHandle, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerCreateUserWithAttributes)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateUserWithAttributes, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "Landroid/graphics/Bitmap;", "Ljava/lang/String;", "Ljava/lang/String;", "Landroid/os/PersistableBundle;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateUserWithAttributes, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4645,18 +4490,7 @@ func (p *UserManagerProxy) CreateUserWithAttributes(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerCreateUserWithAttributes)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-		"Landroid/graphics/Bitmap;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Landroid/os/PersistableBundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(userName)
 		_data.WriteString16(userType)
 		_data.WriteInt32(flags)
@@ -4671,11 +4505,10 @@ func (p *UserManagerProxy) CreateUserWithAttributes(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateUserWithAttributes, _di, _err)
 				}
 			case 0:
@@ -4701,13 +4534,7 @@ func (p *UserManagerProxy) CreateUserWithAttributes(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerCreateUserWithAttributes)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerCreateUserWithAttributes, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4747,6 +4574,14 @@ func (p *UserManagerProxy) SetSeedAccountData(
 	accountOptions PersistableBundle,
 	persist bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerSetSeedAccountData)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerSetSeedAccountData, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Ljava/lang/String;", "Landroid/os/PersistableBundle;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerSetSeedAccountData, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -4755,16 +4590,7 @@ func (p *UserManagerProxy) SetSeedAccountData(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerSetSeedAccountData)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Landroid/os/PersistableBundle;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(accountName)
 		_data.WriteString16(accountType)
@@ -4774,11 +4600,10 @@ func (p *UserManagerProxy) SetSeedAccountData(
 		}
 		_data.WriteBool(persist)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerSetSeedAccountData, _di, _err)
 				}
 			case 0:
@@ -4797,13 +4622,7 @@ func (p *UserManagerProxy) SetSeedAccountData(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerSetSeedAccountData)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerSetSeedAccountData, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4829,6 +4648,14 @@ func (p *UserManagerProxy) SetSeedAccountData(
 func (p *UserManagerProxy) GetSeedAccountName(
 	ctx context.Context,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetSeedAccountName)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetSeedAccountName, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetSeedAccountName, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -4837,19 +4664,13 @@ func (p *UserManagerProxy) GetSeedAccountName(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerGetSeedAccountName)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetSeedAccountName, _di, _err)
 				}
 			case 0:
@@ -4857,13 +4678,7 @@ func (p *UserManagerProxy) GetSeedAccountName(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetSeedAccountName)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetSeedAccountName, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4894,6 +4709,14 @@ func (p *UserManagerProxy) GetSeedAccountName(
 func (p *UserManagerProxy) GetSeedAccountType(
 	ctx context.Context,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetSeedAccountType)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetSeedAccountType, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetSeedAccountType, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -4902,19 +4725,13 @@ func (p *UserManagerProxy) GetSeedAccountType(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerGetSeedAccountType)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetSeedAccountType, _di, _err)
 				}
 			case 0:
@@ -4922,13 +4739,7 @@ func (p *UserManagerProxy) GetSeedAccountType(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetSeedAccountType)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetSeedAccountType, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4959,6 +4770,14 @@ func (p *UserManagerProxy) GetSeedAccountType(
 func (p *UserManagerProxy) GetSeedAccountOptions(
 	ctx context.Context,
 ) (_result PersistableBundle, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetSeedAccountOptions)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetSeedAccountOptions, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetSeedAccountOptions, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -4967,19 +4786,13 @@ func (p *UserManagerProxy) GetSeedAccountOptions(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerGetSeedAccountOptions)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetSeedAccountOptions, _di, _err)
 				}
 			case 0:
@@ -4987,13 +4800,7 @@ func (p *UserManagerProxy) GetSeedAccountOptions(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetSeedAccountOptions)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetSeedAccountOptions, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -5029,6 +4836,14 @@ func (p *UserManagerProxy) GetSeedAccountOptions(
 func (p *UserManagerProxy) ClearSeedAccountData(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerClearSeedAccountData)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerClearSeedAccountData, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerClearSeedAccountData, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -5037,19 +4852,13 @@ func (p *UserManagerProxy) ClearSeedAccountData(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerClearSeedAccountData)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerClearSeedAccountData, _di, _err)
 				}
 			case 0:
@@ -5057,13 +4866,7 @@ func (p *UserManagerProxy) ClearSeedAccountData(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerClearSeedAccountData)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerClearSeedAccountData, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -5091,6 +4894,14 @@ func (p *UserManagerProxy) SomeUserHasSeedAccount(
 	accountName string,
 	accountType string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerSomeUserHasSeedAccount)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerSomeUserHasSeedAccount, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerSomeUserHasSeedAccount, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -5098,21 +4909,14 @@ func (p *UserManagerProxy) SomeUserHasSeedAccount(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerSomeUserHasSeedAccount)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(accountName)
 		_data.WriteString16(accountType)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerSomeUserHasSeedAccount, _di, _err)
 				}
 			case 0:
@@ -5122,13 +4926,7 @@ func (p *UserManagerProxy) SomeUserHasSeedAccount(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerSomeUserHasSeedAccount)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerSomeUserHasSeedAccount, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -5161,6 +4959,14 @@ func (p *UserManagerProxy) SomeUserHasAccount(
 	accountName string,
 	accountType string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerSomeUserHasAccount)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerSomeUserHasAccount, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerSomeUserHasAccount, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -5168,21 +4974,14 @@ func (p *UserManagerProxy) SomeUserHasAccount(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerSomeUserHasAccount)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(accountName)
 		_data.WriteString16(accountType)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerSomeUserHasAccount, _di, _err)
 				}
 			case 0:
@@ -5192,13 +4991,7 @@ func (p *UserManagerProxy) SomeUserHasAccount(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerSomeUserHasAccount)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerSomeUserHasAccount, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -5229,6 +5022,14 @@ func (p *UserManagerProxy) SomeUserHasAccount(
 func (p *UserManagerProxy) GetProfileType(
 	ctx context.Context,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetProfileType)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfileType, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfileType, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -5237,19 +5038,13 @@ func (p *UserManagerProxy) GetProfileType(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerGetProfileType)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfileType, _di, _err)
 				}
 			case 0:
@@ -5257,13 +5052,7 @@ func (p *UserManagerProxy) GetProfileType(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetProfileType)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetProfileType, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -5294,6 +5083,14 @@ func (p *UserManagerProxy) GetProfileType(
 func (p *UserManagerProxy) IsDemoUser(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerIsDemoUser)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsDemoUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsDemoUser, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -5302,19 +5099,13 @@ func (p *UserManagerProxy) IsDemoUser(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerIsDemoUser)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerIsDemoUser, _di, _err)
 				}
 			case 0:
@@ -5322,13 +5113,7 @@ func (p *UserManagerProxy) IsDemoUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerIsDemoUser)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerIsDemoUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -5359,6 +5144,14 @@ func (p *UserManagerProxy) IsDemoUser(
 func (p *UserManagerProxy) IsAdminUser(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerIsAdminUser)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsAdminUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsAdminUser, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -5367,19 +5160,13 @@ func (p *UserManagerProxy) IsAdminUser(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerIsAdminUser)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerIsAdminUser, _di, _err)
 				}
 			case 0:
@@ -5387,13 +5174,7 @@ func (p *UserManagerProxy) IsAdminUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerIsAdminUser)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerIsAdminUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -5424,6 +5205,14 @@ func (p *UserManagerProxy) IsAdminUser(
 func (p *UserManagerProxy) IsPreCreated(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerIsPreCreated)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsPreCreated, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsPreCreated, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -5432,19 +5221,13 @@ func (p *UserManagerProxy) IsPreCreated(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerIsPreCreated)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerIsPreCreated, _di, _err)
 				}
 			case 0:
@@ -5452,13 +5235,7 @@ func (p *UserManagerProxy) IsPreCreated(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerIsPreCreated)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerIsPreCreated, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -5493,6 +5270,14 @@ func (p *UserManagerProxy) CreateProfileForUserEvenWhenDisallowedWithThrow(
 	flags int32,
 	disallowedPackages []string,
 ) (_result types.UserInfo, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerCreateProfileForUserEvenWhenDisallowedWithThrow)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateProfileForUserEvenWhenDisallowedWithThrow, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "I", "[Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateProfileForUserEvenWhenDisallowedWithThrow, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -5501,16 +5286,7 @@ func (p *UserManagerProxy) CreateProfileForUserEvenWhenDisallowedWithThrow(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerCreateProfileForUserEvenWhenDisallowedWithThrow)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-		"I",
-		"[Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(name)
 		_data.WriteString16(userType)
 		_data.WriteInt32(flags)
@@ -5524,11 +5300,10 @@ func (p *UserManagerProxy) CreateProfileForUserEvenWhenDisallowedWithThrow(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerCreateProfileForUserEvenWhenDisallowedWithThrow, _di, _err)
 				}
 			case 0:
@@ -5551,13 +5326,7 @@ func (p *UserManagerProxy) CreateProfileForUserEvenWhenDisallowedWithThrow(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerCreateProfileForUserEvenWhenDisallowedWithThrow)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerCreateProfileForUserEvenWhenDisallowedWithThrow, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -5593,6 +5362,14 @@ func (p *UserManagerProxy) CreateProfileForUserEvenWhenDisallowedWithThrow(
 func (p *UserManagerProxy) IsUserUnlockingOrUnlocked(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerIsUserUnlockingOrUnlocked)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsUserUnlockingOrUnlocked, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsUserUnlockingOrUnlocked, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -5601,19 +5378,13 @@ func (p *UserManagerProxy) IsUserUnlockingOrUnlocked(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerIsUserUnlockingOrUnlocked)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerIsUserUnlockingOrUnlocked, _di, _err)
 				}
 			case 0:
@@ -5621,13 +5392,7 @@ func (p *UserManagerProxy) IsUserUnlockingOrUnlocked(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerIsUserUnlockingOrUnlocked)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerIsUserUnlockingOrUnlocked, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -5658,6 +5423,14 @@ func (p *UserManagerProxy) IsUserUnlockingOrUnlocked(
 func (p *UserManagerProxy) GetUserIconBadgeResId(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetUserIconBadgeResId)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserIconBadgeResId, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserIconBadgeResId, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -5666,19 +5439,13 @@ func (p *UserManagerProxy) GetUserIconBadgeResId(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerGetUserIconBadgeResId)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserIconBadgeResId, _di, _err)
 				}
 			case 0:
@@ -5686,13 +5453,7 @@ func (p *UserManagerProxy) GetUserIconBadgeResId(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetUserIconBadgeResId)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetUserIconBadgeResId, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -5723,6 +5484,14 @@ func (p *UserManagerProxy) GetUserIconBadgeResId(
 func (p *UserManagerProxy) GetUserBadgeResId(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetUserBadgeResId)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserBadgeResId, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserBadgeResId, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -5731,19 +5500,13 @@ func (p *UserManagerProxy) GetUserBadgeResId(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerGetUserBadgeResId)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserBadgeResId, _di, _err)
 				}
 			case 0:
@@ -5751,13 +5514,7 @@ func (p *UserManagerProxy) GetUserBadgeResId(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetUserBadgeResId)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetUserBadgeResId, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -5788,6 +5545,14 @@ func (p *UserManagerProxy) GetUserBadgeResId(
 func (p *UserManagerProxy) GetUserBadgeNoBackgroundResId(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetUserBadgeNoBackgroundResId)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserBadgeNoBackgroundResId, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserBadgeNoBackgroundResId, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -5796,19 +5561,13 @@ func (p *UserManagerProxy) GetUserBadgeNoBackgroundResId(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerGetUserBadgeNoBackgroundResId)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserBadgeNoBackgroundResId, _di, _err)
 				}
 			case 0:
@@ -5816,13 +5575,7 @@ func (p *UserManagerProxy) GetUserBadgeNoBackgroundResId(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetUserBadgeNoBackgroundResId)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetUserBadgeNoBackgroundResId, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -5853,6 +5606,14 @@ func (p *UserManagerProxy) GetUserBadgeNoBackgroundResId(
 func (p *UserManagerProxy) GetUserBadgeLabelResId(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetUserBadgeLabelResId)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserBadgeLabelResId, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserBadgeLabelResId, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -5861,19 +5622,13 @@ func (p *UserManagerProxy) GetUserBadgeLabelResId(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerGetUserBadgeLabelResId)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserBadgeLabelResId, _di, _err)
 				}
 			case 0:
@@ -5881,13 +5636,7 @@ func (p *UserManagerProxy) GetUserBadgeLabelResId(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetUserBadgeLabelResId)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetUserBadgeLabelResId, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -5918,6 +5667,14 @@ func (p *UserManagerProxy) GetUserBadgeLabelResId(
 func (p *UserManagerProxy) GetUserBadgeColorResId(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetUserBadgeColorResId)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserBadgeColorResId, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserBadgeColorResId, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -5926,19 +5683,13 @@ func (p *UserManagerProxy) GetUserBadgeColorResId(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerGetUserBadgeColorResId)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserBadgeColorResId, _di, _err)
 				}
 			case 0:
@@ -5946,13 +5697,7 @@ func (p *UserManagerProxy) GetUserBadgeColorResId(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetUserBadgeColorResId)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetUserBadgeColorResId, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -5983,6 +5728,14 @@ func (p *UserManagerProxy) GetUserBadgeColorResId(
 func (p *UserManagerProxy) GetUserBadgeDarkColorResId(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetUserBadgeDarkColorResId)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserBadgeDarkColorResId, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserBadgeDarkColorResId, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -5991,19 +5744,13 @@ func (p *UserManagerProxy) GetUserBadgeDarkColorResId(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerGetUserBadgeDarkColorResId)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserBadgeDarkColorResId, _di, _err)
 				}
 			case 0:
@@ -6011,13 +5758,7 @@ func (p *UserManagerProxy) GetUserBadgeDarkColorResId(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetUserBadgeDarkColorResId)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetUserBadgeDarkColorResId, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -6048,6 +5789,14 @@ func (p *UserManagerProxy) GetUserBadgeDarkColorResId(
 func (p *UserManagerProxy) GetUserStatusBarIconResId(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetUserStatusBarIconResId)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserStatusBarIconResId, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserStatusBarIconResId, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -6056,19 +5805,13 @@ func (p *UserManagerProxy) GetUserStatusBarIconResId(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerGetUserStatusBarIconResId)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserStatusBarIconResId, _di, _err)
 				}
 			case 0:
@@ -6076,13 +5819,7 @@ func (p *UserManagerProxy) GetUserStatusBarIconResId(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetUserStatusBarIconResId)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetUserStatusBarIconResId, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -6113,6 +5850,14 @@ func (p *UserManagerProxy) GetUserStatusBarIconResId(
 func (p *UserManagerProxy) HasBadge(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerHasBadge)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerHasBadge, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerHasBadge, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -6121,19 +5866,13 @@ func (p *UserManagerProxy) HasBadge(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerHasBadge)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerHasBadge, _di, _err)
 				}
 			case 0:
@@ -6141,13 +5880,7 @@ func (p *UserManagerProxy) HasBadge(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerHasBadge)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerHasBadge, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -6178,6 +5911,14 @@ func (p *UserManagerProxy) HasBadge(
 func (p *UserManagerProxy) GetProfileLabelResId(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetProfileLabelResId)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfileLabelResId, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfileLabelResId, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -6186,19 +5927,13 @@ func (p *UserManagerProxy) GetProfileLabelResId(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerGetProfileLabelResId)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfileLabelResId, _di, _err)
 				}
 			case 0:
@@ -6206,13 +5941,7 @@ func (p *UserManagerProxy) GetProfileLabelResId(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetProfileLabelResId)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetProfileLabelResId, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -6243,6 +5972,14 @@ func (p *UserManagerProxy) GetProfileLabelResId(
 func (p *UserManagerProxy) IsUserUnlocked(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerIsUserUnlocked)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsUserUnlocked, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsUserUnlocked, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -6251,19 +5988,13 @@ func (p *UserManagerProxy) IsUserUnlocked(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerIsUserUnlocked)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerIsUserUnlocked, _di, _err)
 				}
 			case 0:
@@ -6271,13 +6002,7 @@ func (p *UserManagerProxy) IsUserUnlocked(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerIsUserUnlocked)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerIsUserUnlocked, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -6308,6 +6033,14 @@ func (p *UserManagerProxy) IsUserUnlocked(
 func (p *UserManagerProxy) IsUserRunning(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerIsUserRunning)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsUserRunning, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsUserRunning, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -6316,19 +6049,13 @@ func (p *UserManagerProxy) IsUserRunning(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerIsUserRunning)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerIsUserRunning, _di, _err)
 				}
 			case 0:
@@ -6336,13 +6063,7 @@ func (p *UserManagerProxy) IsUserRunning(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerIsUserRunning)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerIsUserRunning, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -6373,6 +6094,14 @@ func (p *UserManagerProxy) IsUserRunning(
 func (p *UserManagerProxy) IsUserForeground(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerIsUserForeground)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsUserForeground, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsUserForeground, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -6381,19 +6110,13 @@ func (p *UserManagerProxy) IsUserForeground(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerIsUserForeground)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerIsUserForeground, _di, _err)
 				}
 			case 0:
@@ -6401,13 +6124,7 @@ func (p *UserManagerProxy) IsUserForeground(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerIsUserForeground)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerIsUserForeground, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -6438,6 +6155,14 @@ func (p *UserManagerProxy) IsUserForeground(
 func (p *UserManagerProxy) IsUserVisible(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerIsUserVisible)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsUserVisible, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsUserVisible, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -6446,19 +6171,13 @@ func (p *UserManagerProxy) IsUserVisible(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerIsUserVisible)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerIsUserVisible, _di, _err)
 				}
 			case 0:
@@ -6466,13 +6185,7 @@ func (p *UserManagerProxy) IsUserVisible(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerIsUserVisible)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerIsUserVisible, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -6503,6 +6216,14 @@ func (p *UserManagerProxy) IsUserVisible(
 func (p *UserManagerProxy) GetVisibleUsers(
 	ctx context.Context,
 ) (_result []int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetVisibleUsers)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetVisibleUsers, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetVisibleUsers, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -6510,13 +6231,18 @@ func (p *UserManagerProxy) GetVisibleUsers(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetVisibleUsers)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetVisibleUsers, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetVisibleUsers, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -6560,6 +6286,14 @@ func (p *UserManagerProxy) GetVisibleUsers(
 func (p *UserManagerProxy) GetMainDisplayIdAssignedToUser(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetMainDisplayIdAssignedToUser)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetMainDisplayIdAssignedToUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetMainDisplayIdAssignedToUser, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -6567,13 +6301,18 @@ func (p *UserManagerProxy) GetMainDisplayIdAssignedToUser(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetMainDisplayIdAssignedToUser)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetMainDisplayIdAssignedToUser, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetMainDisplayIdAssignedToUser, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -6604,6 +6343,14 @@ func (p *UserManagerProxy) GetMainDisplayIdAssignedToUser(
 func (p *UserManagerProxy) IsForegroundUserAdmin(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerIsForegroundUserAdmin)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsForegroundUserAdmin, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsForegroundUserAdmin, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -6611,13 +6358,18 @@ func (p *UserManagerProxy) IsForegroundUserAdmin(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerIsForegroundUserAdmin)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerIsForegroundUserAdmin, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerIsForegroundUserAdmin, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -6648,6 +6400,14 @@ func (p *UserManagerProxy) IsForegroundUserAdmin(
 func (p *UserManagerProxy) IsUserNameSet(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerIsUserNameSet)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsUserNameSet, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerIsUserNameSet, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -6656,19 +6416,13 @@ func (p *UserManagerProxy) IsUserNameSet(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerIsUserNameSet)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerIsUserNameSet, _di, _err)
 				}
 			case 0:
@@ -6676,13 +6430,7 @@ func (p *UserManagerProxy) IsUserNameSet(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerIsUserNameSet)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerIsUserNameSet, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -6713,6 +6461,14 @@ func (p *UserManagerProxy) IsUserNameSet(
 func (p *UserManagerProxy) HasRestrictedProfiles(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerHasRestrictedProfiles)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerHasRestrictedProfiles, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerHasRestrictedProfiles, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -6721,19 +6477,13 @@ func (p *UserManagerProxy) HasRestrictedProfiles(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerHasRestrictedProfiles)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerHasRestrictedProfiles, _di, _err)
 				}
 			case 0:
@@ -6741,13 +6491,7 @@ func (p *UserManagerProxy) HasRestrictedProfiles(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerHasRestrictedProfiles)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerHasRestrictedProfiles, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -6781,6 +6525,15 @@ func (p *UserManagerProxy) RequestQuietModeEnabled(
 	target contentTypes.IntentSender,
 	flags int32,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerRequestQuietModeEnabled)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerRequestQuietModeEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Z", "I", "Landroid/content/IntentSender;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerRequestQuietModeEnabled, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -6788,22 +6541,12 @@ func (p *UserManagerProxy) RequestQuietModeEnabled(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserManager+"."+MethodIUserManagerRequestQuietModeEnabled, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerRequestQuietModeEnabled)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Z",
-		"I",
-		"Landroid/content/IntentSender;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteBool(enableQuietMode)
 		_data.WriteInt32(_identity.UserID)
@@ -6813,11 +6556,10 @@ func (p *UserManagerProxy) RequestQuietModeEnabled(
 		}
 		_data.WriteInt32(flags)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerRequestQuietModeEnabled, _di, _err)
 				}
 			case 0:
@@ -6836,13 +6578,7 @@ func (p *UserManagerProxy) RequestQuietModeEnabled(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerRequestQuietModeEnabled)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerRequestQuietModeEnabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -6881,6 +6617,14 @@ func (p *UserManagerProxy) RequestQuietModeEnabled(
 func (p *UserManagerProxy) GetUserName(
 	ctx context.Context,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetUserName)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserName, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserName, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -6888,13 +6632,18 @@ func (p *UserManagerProxy) GetUserName(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetUserName)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetUserName, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserName, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -6925,6 +6674,14 @@ func (p *UserManagerProxy) GetUserName(
 func (p *UserManagerProxy) GetUserStartRealtime(
 	ctx context.Context,
 ) (_result int64, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetUserStartRealtime)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserStartRealtime, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserStartRealtime, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -6932,13 +6689,18 @@ func (p *UserManagerProxy) GetUserStartRealtime(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetUserStartRealtime)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetUserStartRealtime, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserStartRealtime, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -6969,6 +6731,14 @@ func (p *UserManagerProxy) GetUserStartRealtime(
 func (p *UserManagerProxy) GetUserUnlockRealtime(
 	ctx context.Context,
 ) (_result int64, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetUserUnlockRealtime)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserUnlockRealtime, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserUnlockRealtime, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -6976,13 +6746,18 @@ func (p *UserManagerProxy) GetUserUnlockRealtime(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetUserUnlockRealtime)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetUserUnlockRealtime, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetUserUnlockRealtime, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -7014,6 +6789,14 @@ func (p *UserManagerProxy) SetUserEphemeral(
 	ctx context.Context,
 	enableEphemeral bool,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerSetUserEphemeral)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerSetUserEphemeral, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerSetUserEphemeral, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -7022,21 +6805,14 @@ func (p *UserManagerProxy) SetUserEphemeral(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerSetUserEphemeral)
-	_compiledDescs := []string{
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(enableEphemeral)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerSetUserEphemeral, _di, _err)
 				}
 			case 0:
@@ -7046,13 +6822,7 @@ func (p *UserManagerProxy) SetUserEphemeral(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerSetUserEphemeral)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerSetUserEphemeral, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -7083,6 +6853,14 @@ func (p *UserManagerProxy) SetUserEphemeral(
 func (p *UserManagerProxy) SetBootUser(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerSetBootUser)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerSetBootUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerSetBootUser, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -7091,19 +6869,13 @@ func (p *UserManagerProxy) SetBootUser(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerSetBootUser)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerSetBootUser, _di, _err)
 				}
 			case 0:
@@ -7111,13 +6883,7 @@ func (p *UserManagerProxy) SetBootUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerSetBootUser)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerSetBootUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -7143,6 +6909,14 @@ func (p *UserManagerProxy) SetBootUser(
 func (p *UserManagerProxy) GetBootUser(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetBootUser)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetBootUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetBootUser, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -7150,13 +6924,18 @@ func (p *UserManagerProxy) GetBootUser(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetBootUser)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetBootUser, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetBootUser, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -7188,6 +6967,14 @@ func (p *UserManagerProxy) GetProfileIdsExcludingHidden(
 	ctx context.Context,
 	enabledOnly bool,
 ) (_result []int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserManager, MethodIUserManagerGetProfileIdsExcludingHidden)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfileIdsExcludingHidden, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfileIdsExcludingHidden, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -7196,21 +6983,14 @@ func (p *UserManagerProxy) GetProfileIdsExcludingHidden(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerGetProfileIdsExcludingHidden)
-	_compiledDescs := []string{
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(enabledOnly)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserManager+"."+MethodIUserManagerGetProfileIdsExcludingHidden, _di, _err)
 				}
 			case 0:
@@ -7220,13 +7000,7 @@ func (p *UserManagerProxy) GetProfileIdsExcludingHidden(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserManager, MethodIUserManagerGetProfileIdsExcludingHidden)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUserManager, MethodIUserManagerGetProfileIdsExcludingHidden, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -7275,9 +7049,233 @@ type UserManagerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*UserManagerStub)(nil)
+var _ binder.MethodResolver = (*UserManagerStub)(nil)
 
 func (s *UserManagerStub) Descriptor() string {
 	return DescriptorIUserManager
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*UserManagerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIUserManager {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIUserManager, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIUserManagerGetCredentialOwnerProfile:
+		return binder.MethodMetadata{Code: TransactionIUserManagerGetCredentialOwnerProfile, Signature: []string{"I"}}, nil
+	case MethodIUserManagerGetProfileParentId:
+		return binder.MethodMetadata{Code: TransactionIUserManagerGetProfileParentId, Signature: []string{"I"}}, nil
+	case MethodIUserManagerCreateUserWithThrow:
+		return binder.MethodMetadata{Code: TransactionIUserManagerCreateUserWithThrow, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "I"}}, nil
+	case MethodIUserManagerPreCreateUserWithThrow:
+		return binder.MethodMetadata{Code: TransactionIUserManagerPreCreateUserWithThrow, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIUserManagerCreateProfileForUserWithThrow:
+		return binder.MethodMetadata{Code: TransactionIUserManagerCreateProfileForUserWithThrow, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "I", "[Ljava/lang/String;"}}, nil
+	case MethodIUserManagerCreateRestrictedProfileWithThrow:
+		return binder.MethodMetadata{Code: TransactionIUserManagerCreateRestrictedProfileWithThrow, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIUserManagerGetPreInstallableSystemPackages:
+		return binder.MethodMetadata{Code: TransactionIUserManagerGetPreInstallableSystemPackages, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIUserManagerSetUserEnabled:
+		return binder.MethodMetadata{Code: TransactionIUserManagerSetUserEnabled, Signature: []string{"I"}}, nil
+	case MethodIUserManagerSetUserAdmin:
+		return binder.MethodMetadata{Code: TransactionIUserManagerSetUserAdmin, Signature: []string{"I"}}, nil
+	case MethodIUserManagerRevokeUserAdmin:
+		return binder.MethodMetadata{Code: TransactionIUserManagerRevokeUserAdmin, Signature: []string{"I"}}, nil
+	case MethodIUserManagerEvictCredentialEncryptionKey:
+		return binder.MethodMetadata{Code: TransactionIUserManagerEvictCredentialEncryptionKey, Signature: []string{"I"}}, nil
+	case MethodIUserManagerRemoveUser:
+		return binder.MethodMetadata{Code: TransactionIUserManagerRemoveUser, Signature: []string{"I"}}, nil
+	case MethodIUserManagerRemoveUserEvenWhenDisallowed:
+		return binder.MethodMetadata{Code: TransactionIUserManagerRemoveUserEvenWhenDisallowed, Signature: []string{"I"}}, nil
+	case MethodIUserManagerSetUserName:
+		return binder.MethodMetadata{Code: TransactionIUserManagerSetUserName, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodIUserManagerSetUserIcon:
+		return binder.MethodMetadata{Code: TransactionIUserManagerSetUserIcon, Signature: []string{"I", "Landroid/graphics/Bitmap;"}}, nil
+	case MethodIUserManagerGetUserIcon:
+		return binder.MethodMetadata{Code: TransactionIUserManagerGetUserIcon, Signature: []string{"I"}}, nil
+	case MethodIUserManagerGetPrimaryUser:
+		return binder.MethodMetadata{Code: TransactionIUserManagerGetPrimaryUser, Signature: []string{}}, nil
+	case MethodIUserManagerGetMainUserId:
+		return binder.MethodMetadata{Code: TransactionIUserManagerGetMainUserId, Signature: []string{}}, nil
+	case MethodIUserManagerGetCommunalProfileId:
+		return binder.MethodMetadata{Code: TransactionIUserManagerGetCommunalProfileId, Signature: []string{}}, nil
+	case MethodIUserManagerGetPreviousFullUserToEnterForeground:
+		return binder.MethodMetadata{Code: TransactionIUserManagerGetPreviousFullUserToEnterForeground, Signature: []string{}}, nil
+	case MethodIUserManagerGetUsers:
+		return binder.MethodMetadata{Code: TransactionIUserManagerGetUsers, Signature: []string{"Z", "Z", "Z"}}, nil
+	case MethodIUserManagerGetProfiles:
+		return binder.MethodMetadata{Code: TransactionIUserManagerGetProfiles, Signature: []string{"I", "Z"}}, nil
+	case MethodIUserManagerGetProfileIds:
+		return binder.MethodMetadata{Code: TransactionIUserManagerGetProfileIds, Signature: []string{"I", "Z"}}, nil
+	case MethodIUserManagerIsUserTypeEnabled:
+		return binder.MethodMetadata{Code: TransactionIUserManagerIsUserTypeEnabled, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIUserManagerCanAddMoreUsersOfType:
+		return binder.MethodMetadata{Code: TransactionIUserManagerCanAddMoreUsersOfType, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIUserManagerGetRemainingCreatableUserCount:
+		return binder.MethodMetadata{Code: TransactionIUserManagerGetRemainingCreatableUserCount, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIUserManagerGetRemainingCreatableProfileCount:
+		return binder.MethodMetadata{Code: TransactionIUserManagerGetRemainingCreatableProfileCount, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIUserManagerCanAddMoreProfilesToUser:
+		return binder.MethodMetadata{Code: TransactionIUserManagerCanAddMoreProfilesToUser, Signature: []string{"Ljava/lang/String;", "I", "Z"}}, nil
+	case MethodIUserManagerCanAddMoreManagedProfiles:
+		return binder.MethodMetadata{Code: TransactionIUserManagerCanAddMoreManagedProfiles, Signature: []string{"I", "Z"}}, nil
+	case MethodIUserManagerGetProfileParent:
+		return binder.MethodMetadata{Code: TransactionIUserManagerGetProfileParent, Signature: []string{"I"}}, nil
+	case MethodIUserManagerIsSameProfileGroup:
+		return binder.MethodMetadata{Code: TransactionIUserManagerIsSameProfileGroup, Signature: []string{"I", "I"}}, nil
+	case MethodIUserManagerIsHeadlessSystemUserMode:
+		return binder.MethodMetadata{Code: TransactionIUserManagerIsHeadlessSystemUserMode, Signature: []string{}}, nil
+	case MethodIUserManagerIsUserOfType:
+		return binder.MethodMetadata{Code: TransactionIUserManagerIsUserOfType, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodIUserManagerGetUserInfo:
+		return binder.MethodMetadata{Code: TransactionIUserManagerGetUserInfo, Signature: []string{"I"}}, nil
+	case MethodIUserManagerGetUserPropertiesCopy:
+		return binder.MethodMetadata{Code: TransactionIUserManagerGetUserPropertiesCopy, Signature: []string{"I"}}, nil
+	case MethodIUserManagerGetUserAccount:
+		return binder.MethodMetadata{Code: TransactionIUserManagerGetUserAccount, Signature: []string{"I"}}, nil
+	case MethodIUserManagerSetUserAccount:
+		return binder.MethodMetadata{Code: TransactionIUserManagerSetUserAccount, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodIUserManagerGetUserCreationTime:
+		return binder.MethodMetadata{Code: TransactionIUserManagerGetUserCreationTime, Signature: []string{"I"}}, nil
+	case MethodIUserManagerGetUserSwitchability:
+		return binder.MethodMetadata{Code: TransactionIUserManagerGetUserSwitchability, Signature: []string{"I"}}, nil
+	case MethodIUserManagerIsUserSwitcherEnabled:
+		return binder.MethodMetadata{Code: TransactionIUserManagerIsUserSwitcherEnabled, Signature: []string{"Z", "I"}}, nil
+	case MethodIUserManagerIsRestricted:
+		return binder.MethodMetadata{Code: TransactionIUserManagerIsRestricted, Signature: []string{"I"}}, nil
+	case MethodIUserManagerCanHaveRestrictedProfile:
+		return binder.MethodMetadata{Code: TransactionIUserManagerCanHaveRestrictedProfile, Signature: []string{"I"}}, nil
+	case MethodIUserManagerGetUserSerialNumber:
+		return binder.MethodMetadata{Code: TransactionIUserManagerGetUserSerialNumber, Signature: []string{"I"}}, nil
+	case MethodIUserManagerGetUserHandle:
+		return binder.MethodMetadata{Code: TransactionIUserManagerGetUserHandle, Signature: []string{"I"}}, nil
+	case MethodIUserManagerGetUserRestrictionSource:
+		return binder.MethodMetadata{Code: TransactionIUserManagerGetUserRestrictionSource, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIUserManagerGetUserRestrictionSources:
+		return binder.MethodMetadata{Code: TransactionIUserManagerGetUserRestrictionSources, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIUserManagerGetUserRestrictions:
+		return binder.MethodMetadata{Code: TransactionIUserManagerGetUserRestrictions, Signature: []string{"I"}}, nil
+	case MethodIUserManagerHasBaseUserRestriction:
+		return binder.MethodMetadata{Code: TransactionIUserManagerHasBaseUserRestriction, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIUserManagerHasUserRestriction:
+		return binder.MethodMetadata{Code: TransactionIUserManagerHasUserRestriction, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIUserManagerHasUserRestrictionOnAnyUser:
+		return binder.MethodMetadata{Code: TransactionIUserManagerHasUserRestrictionOnAnyUser, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIUserManagerIsSettingRestrictedForUser:
+		return binder.MethodMetadata{Code: TransactionIUserManagerIsSettingRestrictedForUser, Signature: []string{"Ljava/lang/String;", "I", "Ljava/lang/String;", "I"}}, nil
+	case MethodIUserManagerAddUserRestrictionsListener:
+		return binder.MethodMetadata{Code: TransactionIUserManagerAddUserRestrictionsListener, Signature: []string{"Landroid/os/IUserRestrictionsListener;"}}, nil
+	case MethodIUserManagerSetUserRestriction:
+		return binder.MethodMetadata{Code: TransactionIUserManagerSetUserRestriction, Signature: []string{"Ljava/lang/String;", "Z", "I"}}, nil
+	case MethodIUserManagerSetApplicationRestrictions:
+		return binder.MethodMetadata{Code: TransactionIUserManagerSetApplicationRestrictions, Signature: []string{"Ljava/lang/String;", "Landroid/os/Bundle;", "I"}}, nil
+	case MethodIUserManagerGetApplicationRestrictions:
+		return binder.MethodMetadata{Code: TransactionIUserManagerGetApplicationRestrictions, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIUserManagerGetApplicationRestrictionsForUser:
+		return binder.MethodMetadata{Code: TransactionIUserManagerGetApplicationRestrictionsForUser, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIUserManagerSetDefaultGuestRestrictions:
+		return binder.MethodMetadata{Code: TransactionIUserManagerSetDefaultGuestRestrictions, Signature: []string{"Landroid/os/Bundle;"}}, nil
+	case MethodIUserManagerGetDefaultGuestRestrictions:
+		return binder.MethodMetadata{Code: TransactionIUserManagerGetDefaultGuestRestrictions, Signature: []string{}}, nil
+	case MethodIUserManagerRemoveUserWhenPossible:
+		return binder.MethodMetadata{Code: TransactionIUserManagerRemoveUserWhenPossible, Signature: []string{"I", "Z"}}, nil
+	case MethodIUserManagerMarkGuestForDeletion:
+		return binder.MethodMetadata{Code: TransactionIUserManagerMarkGuestForDeletion, Signature: []string{"I"}}, nil
+	case MethodIUserManagerGetGuestUsers:
+		return binder.MethodMetadata{Code: TransactionIUserManagerGetGuestUsers, Signature: []string{}}, nil
+	case MethodIUserManagerIsQuietModeEnabled:
+		return binder.MethodMetadata{Code: TransactionIUserManagerIsQuietModeEnabled, Signature: []string{"I"}}, nil
+	case MethodIUserManagerCreateUserWithAttributes:
+		return binder.MethodMetadata{Code: TransactionIUserManagerCreateUserWithAttributes, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "Landroid/graphics/Bitmap;", "Ljava/lang/String;", "Ljava/lang/String;", "Landroid/os/PersistableBundle;"}}, nil
+	case MethodIUserManagerSetSeedAccountData:
+		return binder.MethodMetadata{Code: TransactionIUserManagerSetSeedAccountData, Signature: []string{"I", "Ljava/lang/String;", "Ljava/lang/String;", "Landroid/os/PersistableBundle;", "Z"}}, nil
+	case MethodIUserManagerGetSeedAccountName:
+		return binder.MethodMetadata{Code: TransactionIUserManagerGetSeedAccountName, Signature: []string{"I"}}, nil
+	case MethodIUserManagerGetSeedAccountType:
+		return binder.MethodMetadata{Code: TransactionIUserManagerGetSeedAccountType, Signature: []string{"I"}}, nil
+	case MethodIUserManagerGetSeedAccountOptions:
+		return binder.MethodMetadata{Code: TransactionIUserManagerGetSeedAccountOptions, Signature: []string{"I"}}, nil
+	case MethodIUserManagerClearSeedAccountData:
+		return binder.MethodMetadata{Code: TransactionIUserManagerClearSeedAccountData, Signature: []string{"I"}}, nil
+	case MethodIUserManagerSomeUserHasSeedAccount:
+		return binder.MethodMetadata{Code: TransactionIUserManagerSomeUserHasSeedAccount, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIUserManagerSomeUserHasAccount:
+		return binder.MethodMetadata{Code: TransactionIUserManagerSomeUserHasAccount, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIUserManagerGetProfileType:
+		return binder.MethodMetadata{Code: TransactionIUserManagerGetProfileType, Signature: []string{"I"}}, nil
+	case MethodIUserManagerIsDemoUser:
+		return binder.MethodMetadata{Code: TransactionIUserManagerIsDemoUser, Signature: []string{"I"}}, nil
+	case MethodIUserManagerIsAdminUser:
+		return binder.MethodMetadata{Code: TransactionIUserManagerIsAdminUser, Signature: []string{"I"}}, nil
+	case MethodIUserManagerIsPreCreated:
+		return binder.MethodMetadata{Code: TransactionIUserManagerIsPreCreated, Signature: []string{"I"}}, nil
+	case MethodIUserManagerCreateProfileForUserEvenWhenDisallowedWithThrow:
+		return binder.MethodMetadata{Code: TransactionIUserManagerCreateProfileForUserEvenWhenDisallowedWithThrow, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "I", "[Ljava/lang/String;"}}, nil
+	case MethodIUserManagerIsUserUnlockingOrUnlocked:
+		return binder.MethodMetadata{Code: TransactionIUserManagerIsUserUnlockingOrUnlocked, Signature: []string{"I"}}, nil
+	case MethodIUserManagerGetUserIconBadgeResId:
+		return binder.MethodMetadata{Code: TransactionIUserManagerGetUserIconBadgeResId, Signature: []string{"I"}}, nil
+	case MethodIUserManagerGetUserBadgeResId:
+		return binder.MethodMetadata{Code: TransactionIUserManagerGetUserBadgeResId, Signature: []string{"I"}}, nil
+	case MethodIUserManagerGetUserBadgeNoBackgroundResId:
+		return binder.MethodMetadata{Code: TransactionIUserManagerGetUserBadgeNoBackgroundResId, Signature: []string{"I"}}, nil
+	case MethodIUserManagerGetUserBadgeLabelResId:
+		return binder.MethodMetadata{Code: TransactionIUserManagerGetUserBadgeLabelResId, Signature: []string{"I"}}, nil
+	case MethodIUserManagerGetUserBadgeColorResId:
+		return binder.MethodMetadata{Code: TransactionIUserManagerGetUserBadgeColorResId, Signature: []string{"I"}}, nil
+	case MethodIUserManagerGetUserBadgeDarkColorResId:
+		return binder.MethodMetadata{Code: TransactionIUserManagerGetUserBadgeDarkColorResId, Signature: []string{"I"}}, nil
+	case MethodIUserManagerGetUserStatusBarIconResId:
+		return binder.MethodMetadata{Code: TransactionIUserManagerGetUserStatusBarIconResId, Signature: []string{"I"}}, nil
+	case MethodIUserManagerHasBadge:
+		return binder.MethodMetadata{Code: TransactionIUserManagerHasBadge, Signature: []string{"I"}}, nil
+	case MethodIUserManagerGetProfileLabelResId:
+		return binder.MethodMetadata{Code: TransactionIUserManagerGetProfileLabelResId, Signature: []string{"I"}}, nil
+	case MethodIUserManagerIsUserUnlocked:
+		return binder.MethodMetadata{Code: TransactionIUserManagerIsUserUnlocked, Signature: []string{"I"}}, nil
+	case MethodIUserManagerIsUserRunning:
+		return binder.MethodMetadata{Code: TransactionIUserManagerIsUserRunning, Signature: []string{"I"}}, nil
+	case MethodIUserManagerIsUserForeground:
+		return binder.MethodMetadata{Code: TransactionIUserManagerIsUserForeground, Signature: []string{"I"}}, nil
+	case MethodIUserManagerIsUserVisible:
+		return binder.MethodMetadata{Code: TransactionIUserManagerIsUserVisible, Signature: []string{"I"}}, nil
+	case MethodIUserManagerGetVisibleUsers:
+		return binder.MethodMetadata{Code: TransactionIUserManagerGetVisibleUsers, Signature: []string{}}, nil
+	case MethodIUserManagerGetMainDisplayIdAssignedToUser:
+		return binder.MethodMetadata{Code: TransactionIUserManagerGetMainDisplayIdAssignedToUser, Signature: []string{}}, nil
+	case MethodIUserManagerIsForegroundUserAdmin:
+		return binder.MethodMetadata{Code: TransactionIUserManagerIsForegroundUserAdmin, Signature: []string{}}, nil
+	case MethodIUserManagerIsUserNameSet:
+		return binder.MethodMetadata{Code: TransactionIUserManagerIsUserNameSet, Signature: []string{"I"}}, nil
+	case MethodIUserManagerHasRestrictedProfiles:
+		return binder.MethodMetadata{Code: TransactionIUserManagerHasRestrictedProfiles, Signature: []string{"I"}}, nil
+	case MethodIUserManagerRequestQuietModeEnabled:
+		return binder.MethodMetadata{Code: TransactionIUserManagerRequestQuietModeEnabled, Signature: []string{"Ljava/lang/String;", "Z", "I", "Landroid/content/IntentSender;", "I"}}, nil
+	case MethodIUserManagerGetUserName:
+		return binder.MethodMetadata{Code: TransactionIUserManagerGetUserName, Signature: []string{}}, nil
+	case MethodIUserManagerGetUserStartRealtime:
+		return binder.MethodMetadata{Code: TransactionIUserManagerGetUserStartRealtime, Signature: []string{}}, nil
+	case MethodIUserManagerGetUserUnlockRealtime:
+		return binder.MethodMetadata{Code: TransactionIUserManagerGetUserUnlockRealtime, Signature: []string{}}, nil
+	case MethodIUserManagerSetUserEphemeral:
+		return binder.MethodMetadata{Code: TransactionIUserManagerSetUserEphemeral, Signature: []string{"I", "Z"}}, nil
+	case MethodIUserManagerSetBootUser:
+		return binder.MethodMetadata{Code: TransactionIUserManagerSetBootUser, Signature: []string{"I"}}, nil
+	case MethodIUserManagerGetBootUser:
+		return binder.MethodMetadata{Code: TransactionIUserManagerGetBootUser, Signature: []string{}}, nil
+	case MethodIUserManagerGetProfileIdsExcludingHidden:
+		return binder.MethodMetadata{Code: TransactionIUserManagerGetProfileIdsExcludingHidden, Signature: []string{"I", "Z"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *UserManagerStub) OnTransaction(

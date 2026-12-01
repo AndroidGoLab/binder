@@ -51,6 +51,14 @@ func (p *GroupCallCallbackProxy) OnError(
 	errorCode int32,
 	message string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGroupCallCallback, MethodIGroupCallCallbackOnError)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGroupCallCallback+"."+MethodIGroupCallCallbackOnError, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGroupCallCallback+"."+MethodIGroupCallCallbackOnError, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -58,21 +66,14 @@ func (p *GroupCallCallbackProxy) OnError(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGroupCallCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGroupCallCallback, MethodIGroupCallCallbackOnError)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(errorCode)
 		_data.WriteString16(message)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGroupCallCallback+"."+MethodIGroupCallCallbackOnError, _di, _err)
 				}
 			case 0:
@@ -82,13 +83,7 @@ func (p *GroupCallCallbackProxy) OnError(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGroupCallCallback, MethodIGroupCallCallbackOnError)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGroupCallCallback, MethodIGroupCallCallbackOnError, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -105,6 +100,14 @@ func (p *GroupCallCallbackProxy) OnGroupCallStateChanged(
 	state int32,
 	reason int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGroupCallCallback, MethodIGroupCallCallbackOnGroupCallStateChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGroupCallCallback+"."+MethodIGroupCallCallbackOnGroupCallStateChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGroupCallCallback+"."+MethodIGroupCallCallbackOnGroupCallStateChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -112,21 +115,14 @@ func (p *GroupCallCallbackProxy) OnGroupCallStateChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGroupCallCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGroupCallCallback, MethodIGroupCallCallbackOnGroupCallStateChanged)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(state)
 		_data.WriteInt32(reason)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGroupCallCallback+"."+MethodIGroupCallCallbackOnGroupCallStateChanged, _di, _err)
 				}
 			case 0:
@@ -136,13 +132,7 @@ func (p *GroupCallCallbackProxy) OnGroupCallStateChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGroupCallCallback, MethodIGroupCallCallbackOnGroupCallStateChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGroupCallCallback, MethodIGroupCallCallbackOnGroupCallStateChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -158,6 +148,14 @@ func (p *GroupCallCallbackProxy) OnBroadcastSignalStrengthUpdated(
 	ctx context.Context,
 	signalStrength int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGroupCallCallback, MethodIGroupCallCallbackOnBroadcastSignalStrengthUpdated)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGroupCallCallback+"."+MethodIGroupCallCallbackOnBroadcastSignalStrengthUpdated, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGroupCallCallback+"."+MethodIGroupCallCallbackOnBroadcastSignalStrengthUpdated, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -165,19 +163,13 @@ func (p *GroupCallCallbackProxy) OnBroadcastSignalStrengthUpdated(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGroupCallCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGroupCallCallback, MethodIGroupCallCallbackOnBroadcastSignalStrengthUpdated)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(signalStrength)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGroupCallCallback+"."+MethodIGroupCallCallbackOnBroadcastSignalStrengthUpdated, _di, _err)
 				}
 			case 0:
@@ -185,13 +177,7 @@ func (p *GroupCallCallbackProxy) OnBroadcastSignalStrengthUpdated(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGroupCallCallback, MethodIGroupCallCallbackOnBroadcastSignalStrengthUpdated)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGroupCallCallback, MethodIGroupCallCallbackOnBroadcastSignalStrengthUpdated, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -211,9 +197,35 @@ type GroupCallCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*GroupCallCallbackStub)(nil)
+var _ binder.MethodResolver = (*GroupCallCallbackStub)(nil)
 
 func (s *GroupCallCallbackStub) Descriptor() string {
 	return DescriptorIGroupCallCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*GroupCallCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIGroupCallCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIGroupCallCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIGroupCallCallbackOnError:
+		return binder.MethodMetadata{Code: TransactionIGroupCallCallbackOnError, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodIGroupCallCallbackOnGroupCallStateChanged:
+		return binder.MethodMetadata{Code: TransactionIGroupCallCallbackOnGroupCallStateChanged, Signature: []string{"I", "I"}}, nil
+	case MethodIGroupCallCallbackOnBroadcastSignalStrengthUpdated:
+		return binder.MethodMetadata{Code: TransactionIGroupCallCallbackOnBroadcastSignalStrengthUpdated, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *GroupCallCallbackStub) OnTransaction(

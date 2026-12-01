@@ -105,3 +105,11 @@ func TestCaptureLayersSyncRetainsReceivedDescriptors(t *testing.T) {
 		fds[i] = -1
 	}
 }
+
+func (t *captureLayersReplyTransport) ResolveMethod(ctx context.Context, descriptor binder.Descriptor, method binder.MethodName) (binder.MethodMetadata, error) {
+	code, err := t.ResolveCode(ctx, string(descriptor), string(method))
+	if err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	return binder.MethodMetadata{Code: code, Signature: t.ResolveMethodSignature(ctx, string(descriptor), string(method))}, nil
+}

@@ -52,6 +52,14 @@ var _ IGnssStatusListener = (*GnssStatusListenerProxy)(nil)
 func (p *GnssStatusListenerProxy) OnGnssStarted(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGnssStatusListener, MethodIGnssStatusListenerOnGnssStarted)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGnssStatusListener+"."+MethodIGnssStatusListenerOnGnssStarted, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGnssStatusListener+"."+MethodIGnssStatusListenerOnGnssStarted, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -59,13 +67,18 @@ func (p *GnssStatusListenerProxy) OnGnssStarted(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGnssStatusListener)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnssStatusListener, MethodIGnssStatusListenerOnGnssStarted)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssStatusListener, MethodIGnssStatusListenerOnGnssStarted, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnssStatusListener+"."+MethodIGnssStatusListenerOnGnssStarted, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -80,6 +93,14 @@ func (p *GnssStatusListenerProxy) OnGnssStarted(
 func (p *GnssStatusListenerProxy) OnGnssStopped(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGnssStatusListener, MethodIGnssStatusListenerOnGnssStopped)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGnssStatusListener+"."+MethodIGnssStatusListenerOnGnssStopped, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGnssStatusListener+"."+MethodIGnssStatusListenerOnGnssStopped, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -87,13 +108,18 @@ func (p *GnssStatusListenerProxy) OnGnssStopped(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGnssStatusListener)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnssStatusListener, MethodIGnssStatusListenerOnGnssStopped)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssStatusListener, MethodIGnssStatusListenerOnGnssStopped, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnssStatusListener+"."+MethodIGnssStatusListenerOnGnssStopped, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -109,6 +135,14 @@ func (p *GnssStatusListenerProxy) OnFirstFix(
 	ctx context.Context,
 	ttff int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGnssStatusListener, MethodIGnssStatusListenerOnFirstFix)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGnssStatusListener+"."+MethodIGnssStatusListenerOnFirstFix, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGnssStatusListener+"."+MethodIGnssStatusListenerOnFirstFix, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -116,19 +150,13 @@ func (p *GnssStatusListenerProxy) OnFirstFix(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGnssStatusListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssStatusListener, MethodIGnssStatusListenerOnFirstFix)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(ttff)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnssStatusListener+"."+MethodIGnssStatusListenerOnFirstFix, _di, _err)
 				}
 			case 0:
@@ -136,13 +164,7 @@ func (p *GnssStatusListenerProxy) OnFirstFix(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnssStatusListener, MethodIGnssStatusListenerOnFirstFix)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssStatusListener, MethodIGnssStatusListenerOnFirstFix, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -158,6 +180,14 @@ func (p *GnssStatusListenerProxy) OnSvStatusChanged(
 	ctx context.Context,
 	gnssStatus GnssStatus,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGnssStatusListener, MethodIGnssStatusListenerOnSvStatusChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGnssStatusListener+"."+MethodIGnssStatusListenerOnSvStatusChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/location/GnssStatus;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGnssStatusListener+"."+MethodIGnssStatusListenerOnSvStatusChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -165,22 +195,16 @@ func (p *GnssStatusListenerProxy) OnSvStatusChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGnssStatusListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssStatusListener, MethodIGnssStatusListenerOnSvStatusChanged)
-	_compiledDescs := []string{
-		"Landroid/location/GnssStatus;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := gnssStatus.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnssStatusListener+"."+MethodIGnssStatusListenerOnSvStatusChanged, _di, _err)
 				}
 			case 0:
@@ -191,13 +215,7 @@ func (p *GnssStatusListenerProxy) OnSvStatusChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnssStatusListener, MethodIGnssStatusListenerOnSvStatusChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssStatusListener, MethodIGnssStatusListenerOnSvStatusChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -217,9 +235,37 @@ type GnssStatusListenerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*GnssStatusListenerStub)(nil)
+var _ binder.MethodResolver = (*GnssStatusListenerStub)(nil)
 
 func (s *GnssStatusListenerStub) Descriptor() string {
 	return DescriptorIGnssStatusListener
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*GnssStatusListenerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIGnssStatusListener {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIGnssStatusListener, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIGnssStatusListenerOnGnssStarted:
+		return binder.MethodMetadata{Code: TransactionIGnssStatusListenerOnGnssStarted, Signature: []string{}}, nil
+	case MethodIGnssStatusListenerOnGnssStopped:
+		return binder.MethodMetadata{Code: TransactionIGnssStatusListenerOnGnssStopped, Signature: []string{}}, nil
+	case MethodIGnssStatusListenerOnFirstFix:
+		return binder.MethodMetadata{Code: TransactionIGnssStatusListenerOnFirstFix, Signature: []string{"I"}}, nil
+	case MethodIGnssStatusListenerOnSvStatusChanged:
+		return binder.MethodMetadata{Code: TransactionIGnssStatusListenerOnSvStatusChanged, Signature: []string{"Landroid/location/GnssStatus;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *GnssStatusListenerStub) OnTransaction(

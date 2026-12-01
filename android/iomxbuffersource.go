@@ -55,6 +55,14 @@ var _ IOMXBufferSource = (*OMXBufferSourceProxy)(nil)
 func (p *OMXBufferSourceProxy) OnOmxExecuting(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOMXBufferSource, MethodIOMXBufferSourceOnOmxExecuting)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnOmxExecuting, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnOmxExecuting, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -62,13 +70,18 @@ func (p *OMXBufferSourceProxy) OnOmxExecuting(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOMXBufferSource)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOMXBufferSource, MethodIOMXBufferSourceOnOmxExecuting)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOMXBufferSource, MethodIOMXBufferSourceOnOmxExecuting, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnOmxExecuting, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -94,6 +107,14 @@ func (p *OMXBufferSourceProxy) OnOmxExecuting(
 func (p *OMXBufferSourceProxy) OnOmxIdle(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOMXBufferSource, MethodIOMXBufferSourceOnOmxIdle)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnOmxIdle, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnOmxIdle, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -101,13 +122,18 @@ func (p *OMXBufferSourceProxy) OnOmxIdle(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOMXBufferSource)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOMXBufferSource, MethodIOMXBufferSourceOnOmxIdle)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOMXBufferSource, MethodIOMXBufferSourceOnOmxIdle, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnOmxIdle, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -133,6 +159,14 @@ func (p *OMXBufferSourceProxy) OnOmxIdle(
 func (p *OMXBufferSourceProxy) OnOmxLoaded(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOMXBufferSource, MethodIOMXBufferSourceOnOmxLoaded)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnOmxLoaded, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnOmxLoaded, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -140,13 +174,18 @@ func (p *OMXBufferSourceProxy) OnOmxLoaded(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOMXBufferSource)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOMXBufferSource, MethodIOMXBufferSourceOnOmxLoaded)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOMXBufferSource, MethodIOMXBufferSourceOnOmxLoaded, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnOmxLoaded, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -173,6 +212,14 @@ func (p *OMXBufferSourceProxy) OnInputBufferAdded(
 	ctx context.Context,
 	bufferID int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOMXBufferSource, MethodIOMXBufferSourceOnInputBufferAdded)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnInputBufferAdded, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnInputBufferAdded, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -180,19 +227,13 @@ func (p *OMXBufferSourceProxy) OnInputBufferAdded(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOMXBufferSource)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOMXBufferSource, MethodIOMXBufferSourceOnInputBufferAdded)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(bufferID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnInputBufferAdded, _di, _err)
 				}
 			case 0:
@@ -200,13 +241,7 @@ func (p *OMXBufferSourceProxy) OnInputBufferAdded(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOMXBufferSource, MethodIOMXBufferSourceOnInputBufferAdded)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOMXBufferSource, MethodIOMXBufferSourceOnInputBufferAdded, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -234,6 +269,14 @@ func (p *OMXBufferSourceProxy) OnInputBufferEmptied(
 	bufferID int32,
 	fenceParcel OMXFenceParcelable,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOMXBufferSource, MethodIOMXBufferSourceOnInputBufferEmptied)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnInputBufferEmptied, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/OMXFenceParcelable;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnInputBufferEmptied, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -241,24 +284,17 @@ func (p *OMXBufferSourceProxy) OnInputBufferEmptied(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOMXBufferSource)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOMXBufferSource, MethodIOMXBufferSourceOnInputBufferEmptied)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/OMXFenceParcelable;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(bufferID)
 		_data.WriteInt32(1)
 		if _err := fenceParcel.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOMXBufferSource+"."+MethodIOMXBufferSourceOnInputBufferEmptied, _di, _err)
 				}
 			case 0:
@@ -271,13 +307,7 @@ func (p *OMXBufferSourceProxy) OnInputBufferEmptied(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOMXBufferSource, MethodIOMXBufferSourceOnInputBufferEmptied)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOMXBufferSource, MethodIOMXBufferSourceOnInputBufferEmptied, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -308,9 +338,39 @@ type OMXBufferSourceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*OMXBufferSourceStub)(nil)
+var _ binder.MethodResolver = (*OMXBufferSourceStub)(nil)
 
 func (s *OMXBufferSourceStub) Descriptor() string {
 	return DescriptorIOMXBufferSource
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*OMXBufferSourceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIOMXBufferSource {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIOMXBufferSource, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIOMXBufferSourceOnOmxExecuting:
+		return binder.MethodMetadata{Code: TransactionIOMXBufferSourceOnOmxExecuting, Signature: []string{}}, nil
+	case MethodIOMXBufferSourceOnOmxIdle:
+		return binder.MethodMetadata{Code: TransactionIOMXBufferSourceOnOmxIdle, Signature: []string{}}, nil
+	case MethodIOMXBufferSourceOnOmxLoaded:
+		return binder.MethodMetadata{Code: TransactionIOMXBufferSourceOnOmxLoaded, Signature: []string{}}, nil
+	case MethodIOMXBufferSourceOnInputBufferAdded:
+		return binder.MethodMetadata{Code: TransactionIOMXBufferSourceOnInputBufferAdded, Signature: []string{"I"}}, nil
+	case MethodIOMXBufferSourceOnInputBufferEmptied:
+		return binder.MethodMetadata{Code: TransactionIOMXBufferSourceOnInputBufferEmptied, Signature: []string{"I", "Landroid/OMXFenceParcelable;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *OMXBufferSourceStub) OnTransaction(

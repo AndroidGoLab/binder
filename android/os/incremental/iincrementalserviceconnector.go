@@ -44,6 +44,14 @@ func (p *IncrementalServiceConnectorProxy) SetStorageParams(
 	ctx context.Context,
 	enableReadLogs bool,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIncrementalServiceConnector, MethodIIncrementalServiceConnectorSetStorageParams)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIncrementalServiceConnector+"."+MethodIIncrementalServiceConnectorSetStorageParams, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalServiceConnector+"."+MethodIIncrementalServiceConnectorSetStorageParams, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -51,19 +59,13 @@ func (p *IncrementalServiceConnectorProxy) SetStorageParams(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIncrementalServiceConnector)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncrementalServiceConnector, MethodIIncrementalServiceConnectorSetStorageParams)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(enableReadLogs)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncrementalServiceConnector+"."+MethodIIncrementalServiceConnectorSetStorageParams, _di, _err)
 				}
 			case 0:
@@ -71,13 +73,7 @@ func (p *IncrementalServiceConnectorProxy) SetStorageParams(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalServiceConnector, MethodIIncrementalServiceConnectorSetStorageParams)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalServiceConnector, MethodIIncrementalServiceConnectorSetStorageParams, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -113,9 +109,31 @@ type IncrementalServiceConnectorStub struct {
 }
 
 var _ binder.TransactionReceiver = (*IncrementalServiceConnectorStub)(nil)
+var _ binder.MethodResolver = (*IncrementalServiceConnectorStub)(nil)
 
 func (s *IncrementalServiceConnectorStub) Descriptor() string {
 	return DescriptorIIncrementalServiceConnector
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*IncrementalServiceConnectorStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIIncrementalServiceConnector {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIIncrementalServiceConnector, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIIncrementalServiceConnectorSetStorageParams:
+		return binder.MethodMetadata{Code: TransactionIIncrementalServiceConnectorSetStorageParams, Signature: []string{"Z"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *IncrementalServiceConnectorStub) OnTransaction(

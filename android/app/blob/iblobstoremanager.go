@@ -82,6 +82,14 @@ func (p *BlobStoreManagerProxy) CreateSession(
 	handle BlobHandle,
 	packageName string,
 ) (_result int64, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerCreateSession)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerCreateSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/blob/BlobHandle;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerCreateSession, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -89,24 +97,17 @@ func (p *BlobStoreManagerProxy) CreateSession(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBlobStoreManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerCreateSession)
-	_compiledDescs := []string{
-		"Landroid/app/blob/BlobHandle;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := handle.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerCreateSession, _di, _err)
 				}
 			case 0:
@@ -119,13 +120,7 @@ func (p *BlobStoreManagerProxy) CreateSession(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerCreateSession)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBlobStoreManager, MethodIBlobStoreManagerCreateSession, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -158,33 +153,34 @@ func (p *BlobStoreManagerProxy) OpenSession(
 	sessionId int64,
 	packageName string,
 ) (_result IBlobStoreSession, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerOpenSession)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerOpenSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerOpenSession, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerOpenSession, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBlobStoreManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerOpenSession)
-	_compiledDescs := []string{
-		"J",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(sessionId)
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerOpenSession, _di, _err)
 				}
 			case 0:
@@ -194,13 +190,7 @@ func (p *BlobStoreManagerProxy) OpenSession(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerOpenSession)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBlobStoreManager, MethodIBlobStoreManagerOpenSession, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -244,6 +234,14 @@ func (p *BlobStoreManagerProxy) OpenBlob(
 	handle BlobHandle,
 	packageName string,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerOpenBlob)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerOpenBlob, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/blob/BlobHandle;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerOpenBlob, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -251,24 +249,17 @@ func (p *BlobStoreManagerProxy) OpenBlob(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBlobStoreManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerOpenBlob)
-	_compiledDescs := []string{
-		"Landroid/app/blob/BlobHandle;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := handle.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerOpenBlob, _di, _err)
 				}
 			case 0:
@@ -281,13 +272,7 @@ func (p *BlobStoreManagerProxy) OpenBlob(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerOpenBlob)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBlobStoreManager, MethodIBlobStoreManagerOpenBlob, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -320,6 +305,14 @@ func (p *BlobStoreManagerProxy) AbandonSession(
 	sessionId int64,
 	packageName string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerAbandonSession)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerAbandonSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerAbandonSession, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -327,21 +320,14 @@ func (p *BlobStoreManagerProxy) AbandonSession(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBlobStoreManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerAbandonSession)
-	_compiledDescs := []string{
-		"J",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(sessionId)
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerAbandonSession, _di, _err)
 				}
 			case 0:
@@ -351,13 +337,7 @@ func (p *BlobStoreManagerProxy) AbandonSession(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerAbandonSession)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBlobStoreManager, MethodIBlobStoreManagerAbandonSession, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -388,28 +368,27 @@ func (p *BlobStoreManagerProxy) AcquireLease(
 	leaseTimeoutMillis int64,
 	packageName string,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerAcquireLease)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerAcquireLease, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/blob/BlobHandle;", "I", "Ljava/lang/CharSequence;", "J", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerAcquireLease, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerAcquireLease, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBlobStoreManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerAcquireLease)
-	_compiledDescs := []string{
-		"Landroid/app/blob/BlobHandle;",
-		"I",
-		"Ljava/lang/CharSequence;",
-		"J",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := handle.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -419,11 +398,10 @@ func (p *BlobStoreManagerProxy) AcquireLease(
 		_data.WriteInt64(leaseTimeoutMillis)
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerAcquireLease, _di, _err)
 				}
 			case 0:
@@ -442,13 +420,7 @@ func (p *BlobStoreManagerProxy) AcquireLease(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerAcquireLease)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBlobStoreManager, MethodIBlobStoreManagerAcquireLease, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -484,6 +456,14 @@ func (p *BlobStoreManagerProxy) ReleaseLease(
 	handle BlobHandle,
 	packageName string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerReleaseLease)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerReleaseLease, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/blob/BlobHandle;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerReleaseLease, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -491,24 +471,17 @@ func (p *BlobStoreManagerProxy) ReleaseLease(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBlobStoreManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerReleaseLease)
-	_compiledDescs := []string{
-		"Landroid/app/blob/BlobHandle;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := handle.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerReleaseLease, _di, _err)
 				}
 			case 0:
@@ -521,13 +494,7 @@ func (p *BlobStoreManagerProxy) ReleaseLease(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerReleaseLease)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBlobStoreManager, MethodIBlobStoreManagerReleaseLease, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -554,6 +521,14 @@ func (p *BlobStoreManagerProxy) ReleaseAllLeases(
 	ctx context.Context,
 	packageName string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerReleaseAllLeases)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerReleaseAllLeases, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerReleaseAllLeases, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -561,19 +536,13 @@ func (p *BlobStoreManagerProxy) ReleaseAllLeases(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBlobStoreManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerReleaseAllLeases)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerReleaseAllLeases, _di, _err)
 				}
 			case 0:
@@ -581,13 +550,7 @@ func (p *BlobStoreManagerProxy) ReleaseAllLeases(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerReleaseAllLeases)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBlobStoreManager, MethodIBlobStoreManagerReleaseAllLeases, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -614,6 +577,14 @@ func (p *BlobStoreManagerProxy) GetRemainingLeaseQuotaBytes(
 	ctx context.Context,
 	packageName string,
 ) (_result int64, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerGetRemainingLeaseQuotaBytes)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerGetRemainingLeaseQuotaBytes, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerGetRemainingLeaseQuotaBytes, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -621,19 +592,13 @@ func (p *BlobStoreManagerProxy) GetRemainingLeaseQuotaBytes(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBlobStoreManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerGetRemainingLeaseQuotaBytes)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerGetRemainingLeaseQuotaBytes, _di, _err)
 				}
 			case 0:
@@ -641,13 +606,7 @@ func (p *BlobStoreManagerProxy) GetRemainingLeaseQuotaBytes(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerGetRemainingLeaseQuotaBytes)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBlobStoreManager, MethodIBlobStoreManagerGetRemainingLeaseQuotaBytes, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -679,34 +638,36 @@ func (p *BlobStoreManagerProxy) WaitForIdle(
 	ctx context.Context,
 	callback os.RemoteCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerWaitForIdle)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerWaitForIdle, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/RemoteCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerWaitForIdle, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerWaitForIdle, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBlobStoreManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerWaitForIdle)
-	_compiledDescs := []string{
-		"Landroid/os/RemoteCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerWaitForIdle, _di, _err)
 				}
 			case 0:
@@ -717,13 +678,7 @@ func (p *BlobStoreManagerProxy) WaitForIdle(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerWaitForIdle)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBlobStoreManager, MethodIBlobStoreManagerWaitForIdle, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -757,6 +712,14 @@ func (p *BlobStoreManagerProxy) WaitForIdle(
 func (p *BlobStoreManagerProxy) QueryBlobsForUser(
 	ctx context.Context,
 ) (_result []BlobInfo, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerQueryBlobsForUser)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerQueryBlobsForUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerQueryBlobsForUser, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -765,19 +728,13 @@ func (p *BlobStoreManagerProxy) QueryBlobsForUser(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBlobStoreManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerQueryBlobsForUser)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerQueryBlobsForUser, _di, _err)
 				}
 			case 0:
@@ -785,13 +742,7 @@ func (p *BlobStoreManagerProxy) QueryBlobsForUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerQueryBlobsForUser)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBlobStoreManager, MethodIBlobStoreManagerQueryBlobsForUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -841,6 +792,14 @@ func (p *BlobStoreManagerProxy) DeleteBlob(
 	ctx context.Context,
 	blobId int64,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerDeleteBlob)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerDeleteBlob, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerDeleteBlob, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -848,19 +807,13 @@ func (p *BlobStoreManagerProxy) DeleteBlob(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBlobStoreManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerDeleteBlob)
-	_compiledDescs := []string{
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(blobId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerDeleteBlob, _di, _err)
 				}
 			case 0:
@@ -868,13 +821,7 @@ func (p *BlobStoreManagerProxy) DeleteBlob(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerDeleteBlob)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBlobStoreManager, MethodIBlobStoreManagerDeleteBlob, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -901,6 +848,14 @@ func (p *BlobStoreManagerProxy) GetLeasedBlobs(
 	ctx context.Context,
 	packageName string,
 ) (_result []BlobHandle, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerGetLeasedBlobs)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerGetLeasedBlobs, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerGetLeasedBlobs, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -908,19 +863,13 @@ func (p *BlobStoreManagerProxy) GetLeasedBlobs(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBlobStoreManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerGetLeasedBlobs)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerGetLeasedBlobs, _di, _err)
 				}
 			case 0:
@@ -928,13 +877,7 @@ func (p *BlobStoreManagerProxy) GetLeasedBlobs(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerGetLeasedBlobs)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBlobStoreManager, MethodIBlobStoreManagerGetLeasedBlobs, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -985,6 +928,14 @@ func (p *BlobStoreManagerProxy) GetLeaseInfo(
 	blobHandle BlobHandle,
 	packageName string,
 ) (_result LeaseInfo, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerGetLeaseInfo)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerGetLeaseInfo, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/blob/BlobHandle;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerGetLeaseInfo, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -992,24 +943,17 @@ func (p *BlobStoreManagerProxy) GetLeaseInfo(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBlobStoreManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerGetLeaseInfo)
-	_compiledDescs := []string{
-		"Landroid/app/blob/BlobHandle;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := blobHandle.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBlobStoreManager+"."+MethodIBlobStoreManagerGetLeaseInfo, _di, _err)
 				}
 			case 0:
@@ -1022,13 +966,7 @@ func (p *BlobStoreManagerProxy) GetLeaseInfo(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerGetLeaseInfo)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBlobStoreManager, MethodIBlobStoreManagerGetLeaseInfo, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1069,9 +1007,55 @@ type BlobStoreManagerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*BlobStoreManagerStub)(nil)
+var _ binder.MethodResolver = (*BlobStoreManagerStub)(nil)
 
 func (s *BlobStoreManagerStub) Descriptor() string {
 	return DescriptorIBlobStoreManager
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*BlobStoreManagerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIBlobStoreManager {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIBlobStoreManager, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIBlobStoreManagerCreateSession:
+		return binder.MethodMetadata{Code: TransactionIBlobStoreManagerCreateSession, Signature: []string{"Landroid/app/blob/BlobHandle;", "Ljava/lang/String;"}}, nil
+	case MethodIBlobStoreManagerOpenSession:
+		return binder.MethodMetadata{Code: TransactionIBlobStoreManagerOpenSession, Signature: []string{"J", "Ljava/lang/String;"}}, nil
+	case MethodIBlobStoreManagerOpenBlob:
+		return binder.MethodMetadata{Code: TransactionIBlobStoreManagerOpenBlob, Signature: []string{"Landroid/app/blob/BlobHandle;", "Ljava/lang/String;"}}, nil
+	case MethodIBlobStoreManagerAbandonSession:
+		return binder.MethodMetadata{Code: TransactionIBlobStoreManagerAbandonSession, Signature: []string{"J", "Ljava/lang/String;"}}, nil
+	case MethodIBlobStoreManagerAcquireLease:
+		return binder.MethodMetadata{Code: TransactionIBlobStoreManagerAcquireLease, Signature: []string{"Landroid/app/blob/BlobHandle;", "I", "Ljava/lang/CharSequence;", "J", "Ljava/lang/String;"}}, nil
+	case MethodIBlobStoreManagerReleaseLease:
+		return binder.MethodMetadata{Code: TransactionIBlobStoreManagerReleaseLease, Signature: []string{"Landroid/app/blob/BlobHandle;", "Ljava/lang/String;"}}, nil
+	case MethodIBlobStoreManagerReleaseAllLeases:
+		return binder.MethodMetadata{Code: TransactionIBlobStoreManagerReleaseAllLeases, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIBlobStoreManagerGetRemainingLeaseQuotaBytes:
+		return binder.MethodMetadata{Code: TransactionIBlobStoreManagerGetRemainingLeaseQuotaBytes, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIBlobStoreManagerWaitForIdle:
+		return binder.MethodMetadata{Code: TransactionIBlobStoreManagerWaitForIdle, Signature: []string{"Landroid/os/RemoteCallback;"}}, nil
+	case MethodIBlobStoreManagerQueryBlobsForUser:
+		return binder.MethodMetadata{Code: TransactionIBlobStoreManagerQueryBlobsForUser, Signature: []string{"I"}}, nil
+	case MethodIBlobStoreManagerDeleteBlob:
+		return binder.MethodMetadata{Code: TransactionIBlobStoreManagerDeleteBlob, Signature: []string{"J"}}, nil
+	case MethodIBlobStoreManagerGetLeasedBlobs:
+		return binder.MethodMetadata{Code: TransactionIBlobStoreManagerGetLeasedBlobs, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIBlobStoreManagerGetLeaseInfo:
+		return binder.MethodMetadata{Code: TransactionIBlobStoreManagerGetLeaseInfo, Signature: []string{"Landroid/app/blob/BlobHandle;", "Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *BlobStoreManagerStub) OnTransaction(

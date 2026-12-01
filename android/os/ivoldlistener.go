@@ -72,6 +72,14 @@ func (p *VoldListenerProxy) OnDiskCreated(
 	diskId string,
 	flags int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoldListener, MethodIVoldListenerOnDiskCreated)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVoldListener+"."+MethodIVoldListenerOnDiskCreated, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVoldListener+"."+MethodIVoldListenerOnDiskCreated, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -79,21 +87,14 @@ func (p *VoldListenerProxy) OnDiskCreated(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVoldListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoldListener, MethodIVoldListenerOnDiskCreated)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(diskId)
 		_data.WriteInt32(flags)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoldListener+"."+MethodIVoldListenerOnDiskCreated, _di, _err)
 				}
 			case 0:
@@ -103,13 +104,7 @@ func (p *VoldListenerProxy) OnDiskCreated(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoldListener, MethodIVoldListenerOnDiskCreated)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoldListener, MethodIVoldListenerOnDiskCreated, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -125,6 +120,14 @@ func (p *VoldListenerProxy) OnDiskScanned(
 	ctx context.Context,
 	diskId string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoldListener, MethodIVoldListenerOnDiskScanned)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVoldListener+"."+MethodIVoldListenerOnDiskScanned, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVoldListener+"."+MethodIVoldListenerOnDiskScanned, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -132,19 +135,13 @@ func (p *VoldListenerProxy) OnDiskScanned(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVoldListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoldListener, MethodIVoldListenerOnDiskScanned)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(diskId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoldListener+"."+MethodIVoldListenerOnDiskScanned, _di, _err)
 				}
 			case 0:
@@ -152,13 +149,7 @@ func (p *VoldListenerProxy) OnDiskScanned(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoldListener, MethodIVoldListenerOnDiskScanned)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoldListener, MethodIVoldListenerOnDiskScanned, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -177,6 +168,14 @@ func (p *VoldListenerProxy) OnDiskMetadataChanged(
 	label string,
 	sysPath string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoldListener, MethodIVoldListenerOnDiskMetadataChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVoldListener+"."+MethodIVoldListenerOnDiskMetadataChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "J", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVoldListener+"."+MethodIVoldListenerOnDiskMetadataChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -184,25 +183,16 @@ func (p *VoldListenerProxy) OnDiskMetadataChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVoldListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoldListener, MethodIVoldListenerOnDiskMetadataChanged)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"J",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(diskId)
 		_data.WriteInt64(sizeBytes)
 		_data.WriteString16(label)
 		_data.WriteString16(sysPath)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoldListener+"."+MethodIVoldListenerOnDiskMetadataChanged, _di, _err)
 				}
 			case 0:
@@ -216,13 +206,7 @@ func (p *VoldListenerProxy) OnDiskMetadataChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoldListener, MethodIVoldListenerOnDiskMetadataChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoldListener, MethodIVoldListenerOnDiskMetadataChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -238,6 +222,14 @@ func (p *VoldListenerProxy) OnDiskDestroyed(
 	ctx context.Context,
 	diskId string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoldListener, MethodIVoldListenerOnDiskDestroyed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVoldListener+"."+MethodIVoldListenerOnDiskDestroyed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVoldListener+"."+MethodIVoldListenerOnDiskDestroyed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -245,19 +237,13 @@ func (p *VoldListenerProxy) OnDiskDestroyed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVoldListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoldListener, MethodIVoldListenerOnDiskDestroyed)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(diskId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoldListener+"."+MethodIVoldListenerOnDiskDestroyed, _di, _err)
 				}
 			case 0:
@@ -265,13 +251,7 @@ func (p *VoldListenerProxy) OnDiskDestroyed(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoldListener, MethodIVoldListenerOnDiskDestroyed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoldListener, MethodIVoldListenerOnDiskDestroyed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -290,6 +270,14 @@ func (p *VoldListenerProxy) OnVolumeCreated(
 	diskId string,
 	partGuid string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoldListener, MethodIVoldListenerOnVolumeCreated)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVoldListener+"."+MethodIVoldListenerOnVolumeCreated, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Ljava/lang/String;", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVoldListener+"."+MethodIVoldListenerOnVolumeCreated, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -298,27 +286,17 @@ func (p *VoldListenerProxy) OnVolumeCreated(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVoldListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoldListener, MethodIVoldListenerOnVolumeCreated)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(volId)
 		_data.WriteInt32(type_)
 		_data.WriteString16(diskId)
 		_data.WriteString16(partGuid)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoldListener+"."+MethodIVoldListenerOnVolumeCreated, _di, _err)
 				}
 			case 0:
@@ -334,13 +312,7 @@ func (p *VoldListenerProxy) OnVolumeCreated(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoldListener, MethodIVoldListenerOnVolumeCreated)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoldListener, MethodIVoldListenerOnVolumeCreated, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -357,6 +329,14 @@ func (p *VoldListenerProxy) OnVolumeStateChanged(
 	volId string,
 	state int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoldListener, MethodIVoldListenerOnVolumeStateChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVoldListener+"."+MethodIVoldListenerOnVolumeStateChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVoldListener+"."+MethodIVoldListenerOnVolumeStateChanged, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -365,23 +345,15 @@ func (p *VoldListenerProxy) OnVolumeStateChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVoldListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoldListener, MethodIVoldListenerOnVolumeStateChanged)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(volId)
 		_data.WriteInt32(state)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoldListener+"."+MethodIVoldListenerOnVolumeStateChanged, _di, _err)
 				}
 			case 0:
@@ -393,13 +365,7 @@ func (p *VoldListenerProxy) OnVolumeStateChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoldListener, MethodIVoldListenerOnVolumeStateChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoldListener, MethodIVoldListenerOnVolumeStateChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -418,6 +384,14 @@ func (p *VoldListenerProxy) OnVolumeMetadataChanged(
 	fsUuid string,
 	fsLabel string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoldListener, MethodIVoldListenerOnVolumeMetadataChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVoldListener+"."+MethodIVoldListenerOnVolumeMetadataChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVoldListener+"."+MethodIVoldListenerOnVolumeMetadataChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -425,25 +399,16 @@ func (p *VoldListenerProxy) OnVolumeMetadataChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVoldListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoldListener, MethodIVoldListenerOnVolumeMetadataChanged)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(volId)
 		_data.WriteString16(fsType)
 		_data.WriteString16(fsUuid)
 		_data.WriteString16(fsLabel)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoldListener+"."+MethodIVoldListenerOnVolumeMetadataChanged, _di, _err)
 				}
 			case 0:
@@ -457,13 +422,7 @@ func (p *VoldListenerProxy) OnVolumeMetadataChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoldListener, MethodIVoldListenerOnVolumeMetadataChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoldListener, MethodIVoldListenerOnVolumeMetadataChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -480,6 +439,14 @@ func (p *VoldListenerProxy) OnVolumePathChanged(
 	volId string,
 	path string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoldListener, MethodIVoldListenerOnVolumePathChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVoldListener+"."+MethodIVoldListenerOnVolumePathChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVoldListener+"."+MethodIVoldListenerOnVolumePathChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -487,21 +454,14 @@ func (p *VoldListenerProxy) OnVolumePathChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVoldListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoldListener, MethodIVoldListenerOnVolumePathChanged)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(volId)
 		_data.WriteString16(path)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoldListener+"."+MethodIVoldListenerOnVolumePathChanged, _di, _err)
 				}
 			case 0:
@@ -511,13 +471,7 @@ func (p *VoldListenerProxy) OnVolumePathChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoldListener, MethodIVoldListenerOnVolumePathChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoldListener, MethodIVoldListenerOnVolumePathChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -534,6 +488,14 @@ func (p *VoldListenerProxy) OnVolumeInternalPathChanged(
 	volId string,
 	internalPath string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoldListener, MethodIVoldListenerOnVolumeInternalPathChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVoldListener+"."+MethodIVoldListenerOnVolumeInternalPathChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVoldListener+"."+MethodIVoldListenerOnVolumeInternalPathChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -541,21 +503,14 @@ func (p *VoldListenerProxy) OnVolumeInternalPathChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVoldListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoldListener, MethodIVoldListenerOnVolumeInternalPathChanged)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(volId)
 		_data.WriteString16(internalPath)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoldListener+"."+MethodIVoldListenerOnVolumeInternalPathChanged, _di, _err)
 				}
 			case 0:
@@ -565,13 +520,7 @@ func (p *VoldListenerProxy) OnVolumeInternalPathChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoldListener, MethodIVoldListenerOnVolumeInternalPathChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoldListener, MethodIVoldListenerOnVolumeInternalPathChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -587,6 +536,14 @@ func (p *VoldListenerProxy) OnVolumeDestroyed(
 	ctx context.Context,
 	volId string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoldListener, MethodIVoldListenerOnVolumeDestroyed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVoldListener+"."+MethodIVoldListenerOnVolumeDestroyed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVoldListener+"."+MethodIVoldListenerOnVolumeDestroyed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -594,19 +551,13 @@ func (p *VoldListenerProxy) OnVolumeDestroyed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVoldListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoldListener, MethodIVoldListenerOnVolumeDestroyed)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(volId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoldListener+"."+MethodIVoldListenerOnVolumeDestroyed, _di, _err)
 				}
 			case 0:
@@ -614,13 +565,7 @@ func (p *VoldListenerProxy) OnVolumeDestroyed(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoldListener, MethodIVoldListenerOnVolumeDestroyed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoldListener, MethodIVoldListenerOnVolumeDestroyed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -640,9 +585,49 @@ type VoldListenerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*VoldListenerStub)(nil)
+var _ binder.MethodResolver = (*VoldListenerStub)(nil)
 
 func (s *VoldListenerStub) Descriptor() string {
 	return DescriptorIVoldListener
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*VoldListenerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIVoldListener {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIVoldListener, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIVoldListenerOnDiskCreated:
+		return binder.MethodMetadata{Code: TransactionIVoldListenerOnDiskCreated, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIVoldListenerOnDiskScanned:
+		return binder.MethodMetadata{Code: TransactionIVoldListenerOnDiskScanned, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIVoldListenerOnDiskMetadataChanged:
+		return binder.MethodMetadata{Code: TransactionIVoldListenerOnDiskMetadataChanged, Signature: []string{"Ljava/lang/String;", "J", "Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIVoldListenerOnDiskDestroyed:
+		return binder.MethodMetadata{Code: TransactionIVoldListenerOnDiskDestroyed, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIVoldListenerOnVolumeCreated:
+		return binder.MethodMetadata{Code: TransactionIVoldListenerOnVolumeCreated, Signature: []string{"Ljava/lang/String;", "I", "Ljava/lang/String;", "Ljava/lang/String;", "I"}}, nil
+	case MethodIVoldListenerOnVolumeStateChanged:
+		return binder.MethodMetadata{Code: TransactionIVoldListenerOnVolumeStateChanged, Signature: []string{"Ljava/lang/String;", "I", "I"}}, nil
+	case MethodIVoldListenerOnVolumeMetadataChanged:
+		return binder.MethodMetadata{Code: TransactionIVoldListenerOnVolumeMetadataChanged, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIVoldListenerOnVolumePathChanged:
+		return binder.MethodMetadata{Code: TransactionIVoldListenerOnVolumePathChanged, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIVoldListenerOnVolumeInternalPathChanged:
+		return binder.MethodMetadata{Code: TransactionIVoldListenerOnVolumeInternalPathChanged, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIVoldListenerOnVolumeDestroyed:
+		return binder.MethodMetadata{Code: TransactionIVoldListenerOnVolumeDestroyed, Signature: []string{"Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *VoldListenerStub) OnTransaction(

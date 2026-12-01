@@ -50,6 +50,14 @@ func (p *SchedulingPolicyServiceProxy) RequestPriority(
 	prio int32,
 	isForApp bool,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISchedulingPolicyService, MethodISchedulingPolicyServiceRequestPriority)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISchedulingPolicyService+"."+MethodISchedulingPolicyServiceRequestPriority, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISchedulingPolicyService+"."+MethodISchedulingPolicyServiceRequestPriority, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -57,25 +65,16 @@ func (p *SchedulingPolicyServiceProxy) RequestPriority(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISchedulingPolicyService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISchedulingPolicyService, MethodISchedulingPolicyServiceRequestPriority)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(pid)
 		_data.WriteInt32(tid)
 		_data.WriteInt32(prio)
 		_data.WriteBool(isForApp)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISchedulingPolicyService+"."+MethodISchedulingPolicyServiceRequestPriority, _di, _err)
 				}
 			case 0:
@@ -89,13 +88,7 @@ func (p *SchedulingPolicyServiceProxy) RequestPriority(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISchedulingPolicyService, MethodISchedulingPolicyServiceRequestPriority)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISchedulingPolicyService, MethodISchedulingPolicyServiceRequestPriority, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -128,35 +121,36 @@ func (p *SchedulingPolicyServiceProxy) RequestCpusetBoost(
 	enable bool,
 	client binder.IBinder,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISchedulingPolicyService, MethodISchedulingPolicyServiceRequestCpusetBoost)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISchedulingPolicyService+"."+MethodISchedulingPolicyServiceRequestCpusetBoost, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISchedulingPolicyService+"."+MethodISchedulingPolicyServiceRequestCpusetBoost, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISchedulingPolicyService+"."+MethodISchedulingPolicyServiceRequestCpusetBoost, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISchedulingPolicyService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISchedulingPolicyService, MethodISchedulingPolicyServiceRequestCpusetBoost)
-	_compiledDescs := []string{
-		"Z",
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(enable)
 		if _err := binder.WriteBinderToParcel(ctx, _data, client, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISchedulingPolicyService+"."+MethodISchedulingPolicyServiceRequestCpusetBoost, _di, _err)
 				}
 			case 0:
@@ -168,13 +162,7 @@ func (p *SchedulingPolicyServiceProxy) RequestCpusetBoost(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISchedulingPolicyService, MethodISchedulingPolicyServiceRequestCpusetBoost)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISchedulingPolicyService, MethodISchedulingPolicyServiceRequestCpusetBoost, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -218,9 +206,33 @@ type SchedulingPolicyServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SchedulingPolicyServiceStub)(nil)
+var _ binder.MethodResolver = (*SchedulingPolicyServiceStub)(nil)
 
 func (s *SchedulingPolicyServiceStub) Descriptor() string {
 	return DescriptorISchedulingPolicyService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SchedulingPolicyServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISchedulingPolicyService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISchedulingPolicyService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISchedulingPolicyServiceRequestPriority:
+		return binder.MethodMetadata{Code: TransactionISchedulingPolicyServiceRequestPriority, Signature: []string{"I", "I", "I", "Z"}}, nil
+	case MethodISchedulingPolicyServiceRequestCpusetBoost:
+		return binder.MethodMetadata{Code: TransactionISchedulingPolicyServiceRequestCpusetBoost, Signature: []string{"Z", "Landroid/os/IBinder;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SchedulingPolicyServiceStub) OnTransaction(

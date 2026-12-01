@@ -47,6 +47,14 @@ func (p *SystemGestureExclusionListenerProxy) OnSystemGestureExclusionChanged(
 	systemGestureExclusion graphics.Region,
 	systemGestureExclusionUnrestricted graphics.Region,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISystemGestureExclusionListener, MethodISystemGestureExclusionListenerOnSystemGestureExclusionChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISystemGestureExclusionListener+"."+MethodISystemGestureExclusionListenerOnSystemGestureExclusionChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/graphics/Region;", "Landroid/graphics/Region;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISystemGestureExclusionListener+"."+MethodISystemGestureExclusionListenerOnSystemGestureExclusionChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -54,14 +62,7 @@ func (p *SystemGestureExclusionListenerProxy) OnSystemGestureExclusionChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISystemGestureExclusionListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISystemGestureExclusionListener, MethodISystemGestureExclusionListenerOnSystemGestureExclusionChanged)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/graphics/Region;",
-		"Landroid/graphics/Region;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(displayId)
 		_data.WriteInt32(1)
 		if _err := systemGestureExclusion.MarshalParcel(ctx, _data); _err != nil {
@@ -72,11 +73,10 @@ func (p *SystemGestureExclusionListenerProxy) OnSystemGestureExclusionChanged(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISystemGestureExclusionListener+"."+MethodISystemGestureExclusionListenerOnSystemGestureExclusionChanged, _di, _err)
 				}
 			case 0:
@@ -94,13 +94,7 @@ func (p *SystemGestureExclusionListenerProxy) OnSystemGestureExclusionChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemGestureExclusionListener, MethodISystemGestureExclusionListenerOnSystemGestureExclusionChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISystemGestureExclusionListener, MethodISystemGestureExclusionListenerOnSystemGestureExclusionChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -120,9 +114,31 @@ type SystemGestureExclusionListenerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SystemGestureExclusionListenerStub)(nil)
+var _ binder.MethodResolver = (*SystemGestureExclusionListenerStub)(nil)
 
 func (s *SystemGestureExclusionListenerStub) Descriptor() string {
 	return DescriptorISystemGestureExclusionListener
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SystemGestureExclusionListenerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISystemGestureExclusionListener {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISystemGestureExclusionListener, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISystemGestureExclusionListenerOnSystemGestureExclusionChanged:
+		return binder.MethodMetadata{Code: TransactionISystemGestureExclusionListenerOnSystemGestureExclusionChanged, Signature: []string{"I", "Landroid/graphics/Region;", "Landroid/graphics/Region;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SystemGestureExclusionListenerStub) OnTransaction(

@@ -56,6 +56,14 @@ func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnQueryDetected(
 	ctx context.Context,
 	partialQuery string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVisualQueryDetectionVoiceInteractionCallback, MethodIVisualQueryDetectionVoiceInteractionCallbackOnQueryDetected)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVisualQueryDetectionVoiceInteractionCallback+"."+MethodIVisualQueryDetectionVoiceInteractionCallbackOnQueryDetected, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVisualQueryDetectionVoiceInteractionCallback+"."+MethodIVisualQueryDetectionVoiceInteractionCallbackOnQueryDetected, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -63,19 +71,13 @@ func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnQueryDetected(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVisualQueryDetectionVoiceInteractionCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVisualQueryDetectionVoiceInteractionCallback, MethodIVisualQueryDetectionVoiceInteractionCallbackOnQueryDetected)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(partialQuery)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVisualQueryDetectionVoiceInteractionCallback+"."+MethodIVisualQueryDetectionVoiceInteractionCallbackOnQueryDetected, _di, _err)
 				}
 			case 0:
@@ -83,13 +85,7 @@ func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnQueryDetected(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVisualQueryDetectionVoiceInteractionCallback, MethodIVisualQueryDetectionVoiceInteractionCallbackOnQueryDetected)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVisualQueryDetectionVoiceInteractionCallback, MethodIVisualQueryDetectionVoiceInteractionCallbackOnQueryDetected, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -105,6 +101,14 @@ func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnResultDetected(
 	ctx context.Context,
 	partialResult VisualQueryDetectedResult,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVisualQueryDetectionVoiceInteractionCallback, MethodIVisualQueryDetectionVoiceInteractionCallbackOnResultDetected)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVisualQueryDetectionVoiceInteractionCallback+"."+MethodIVisualQueryDetectionVoiceInteractionCallbackOnResultDetected, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/voice/VisualQueryDetectedResult;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVisualQueryDetectionVoiceInteractionCallback+"."+MethodIVisualQueryDetectionVoiceInteractionCallbackOnResultDetected, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -112,22 +116,16 @@ func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnResultDetected(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVisualQueryDetectionVoiceInteractionCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVisualQueryDetectionVoiceInteractionCallback, MethodIVisualQueryDetectionVoiceInteractionCallbackOnResultDetected)
-	_compiledDescs := []string{
-		"Landroid/service/voice/VisualQueryDetectedResult;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := partialResult.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVisualQueryDetectionVoiceInteractionCallback+"."+MethodIVisualQueryDetectionVoiceInteractionCallbackOnResultDetected, _di, _err)
 				}
 			case 0:
@@ -138,13 +136,7 @@ func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnResultDetected(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVisualQueryDetectionVoiceInteractionCallback, MethodIVisualQueryDetectionVoiceInteractionCallbackOnResultDetected)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVisualQueryDetectionVoiceInteractionCallback, MethodIVisualQueryDetectionVoiceInteractionCallbackOnResultDetected, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -159,6 +151,14 @@ func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnResultDetected(
 func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnQueryFinished(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVisualQueryDetectionVoiceInteractionCallback, MethodIVisualQueryDetectionVoiceInteractionCallbackOnQueryFinished)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVisualQueryDetectionVoiceInteractionCallback+"."+MethodIVisualQueryDetectionVoiceInteractionCallbackOnQueryFinished, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVisualQueryDetectionVoiceInteractionCallback+"."+MethodIVisualQueryDetectionVoiceInteractionCallbackOnQueryFinished, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -166,13 +166,18 @@ func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnQueryFinished(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVisualQueryDetectionVoiceInteractionCallback)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVisualQueryDetectionVoiceInteractionCallback, MethodIVisualQueryDetectionVoiceInteractionCallbackOnQueryFinished)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVisualQueryDetectionVoiceInteractionCallback, MethodIVisualQueryDetectionVoiceInteractionCallbackOnQueryFinished, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVisualQueryDetectionVoiceInteractionCallback+"."+MethodIVisualQueryDetectionVoiceInteractionCallbackOnQueryFinished, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -187,6 +192,14 @@ func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnQueryFinished(
 func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnQueryRejected(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVisualQueryDetectionVoiceInteractionCallback, MethodIVisualQueryDetectionVoiceInteractionCallbackOnQueryRejected)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVisualQueryDetectionVoiceInteractionCallback+"."+MethodIVisualQueryDetectionVoiceInteractionCallbackOnQueryRejected, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVisualQueryDetectionVoiceInteractionCallback+"."+MethodIVisualQueryDetectionVoiceInteractionCallbackOnQueryRejected, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -194,13 +207,18 @@ func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnQueryRejected(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVisualQueryDetectionVoiceInteractionCallback)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVisualQueryDetectionVoiceInteractionCallback, MethodIVisualQueryDetectionVoiceInteractionCallbackOnQueryRejected)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVisualQueryDetectionVoiceInteractionCallback, MethodIVisualQueryDetectionVoiceInteractionCallbackOnQueryRejected, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVisualQueryDetectionVoiceInteractionCallback+"."+MethodIVisualQueryDetectionVoiceInteractionCallbackOnQueryRejected, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -216,6 +234,14 @@ func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnVisualQueryDetecti
 	ctx context.Context,
 	visualQueryDetectionServiceFailure VisualQueryDetectionServiceFailure,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVisualQueryDetectionVoiceInteractionCallback, MethodIVisualQueryDetectionVoiceInteractionCallbackOnVisualQueryDetectionServiceFailure)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVisualQueryDetectionVoiceInteractionCallback+"."+MethodIVisualQueryDetectionVoiceInteractionCallbackOnVisualQueryDetectionServiceFailure, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/voice/VisualQueryDetectionServiceFailure;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVisualQueryDetectionVoiceInteractionCallback+"."+MethodIVisualQueryDetectionVoiceInteractionCallbackOnVisualQueryDetectionServiceFailure, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -223,22 +249,16 @@ func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnVisualQueryDetecti
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVisualQueryDetectionVoiceInteractionCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVisualQueryDetectionVoiceInteractionCallback, MethodIVisualQueryDetectionVoiceInteractionCallbackOnVisualQueryDetectionServiceFailure)
-	_compiledDescs := []string{
-		"Landroid/service/voice/VisualQueryDetectionServiceFailure;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := visualQueryDetectionServiceFailure.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVisualQueryDetectionVoiceInteractionCallback+"."+MethodIVisualQueryDetectionVoiceInteractionCallbackOnVisualQueryDetectionServiceFailure, _di, _err)
 				}
 			case 0:
@@ -249,13 +269,7 @@ func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnVisualQueryDetecti
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVisualQueryDetectionVoiceInteractionCallback, MethodIVisualQueryDetectionVoiceInteractionCallbackOnVisualQueryDetectionServiceFailure)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVisualQueryDetectionVoiceInteractionCallback, MethodIVisualQueryDetectionVoiceInteractionCallbackOnVisualQueryDetectionServiceFailure, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -275,9 +289,39 @@ type VisualQueryDetectionVoiceInteractionCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*VisualQueryDetectionVoiceInteractionCallbackStub)(nil)
+var _ binder.MethodResolver = (*VisualQueryDetectionVoiceInteractionCallbackStub)(nil)
 
 func (s *VisualQueryDetectionVoiceInteractionCallbackStub) Descriptor() string {
 	return DescriptorIVisualQueryDetectionVoiceInteractionCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*VisualQueryDetectionVoiceInteractionCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIVisualQueryDetectionVoiceInteractionCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIVisualQueryDetectionVoiceInteractionCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIVisualQueryDetectionVoiceInteractionCallbackOnQueryDetected:
+		return binder.MethodMetadata{Code: TransactionIVisualQueryDetectionVoiceInteractionCallbackOnQueryDetected, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIVisualQueryDetectionVoiceInteractionCallbackOnResultDetected:
+		return binder.MethodMetadata{Code: TransactionIVisualQueryDetectionVoiceInteractionCallbackOnResultDetected, Signature: []string{"Landroid/service/voice/VisualQueryDetectedResult;"}}, nil
+	case MethodIVisualQueryDetectionVoiceInteractionCallbackOnQueryFinished:
+		return binder.MethodMetadata{Code: TransactionIVisualQueryDetectionVoiceInteractionCallbackOnQueryFinished, Signature: []string{}}, nil
+	case MethodIVisualQueryDetectionVoiceInteractionCallbackOnQueryRejected:
+		return binder.MethodMetadata{Code: TransactionIVisualQueryDetectionVoiceInteractionCallbackOnQueryRejected, Signature: []string{}}, nil
+	case MethodIVisualQueryDetectionVoiceInteractionCallbackOnVisualQueryDetectionServiceFailure:
+		return binder.MethodMetadata{Code: TransactionIVisualQueryDetectionVoiceInteractionCallbackOnVisualQueryDetectionServiceFailure, Signature: []string{"Landroid/service/voice/VisualQueryDetectionServiceFailure;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *VisualQueryDetectionVoiceInteractionCallbackStub) OnTransaction(

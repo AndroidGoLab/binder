@@ -44,6 +44,14 @@ func (p *ActiveSessionsListenerProxy) OnActiveSessionsChanged(
 	ctx context.Context,
 	sessions []MediaSessionToken,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIActiveSessionsListener, MethodIActiveSessionsListenerOnActiveSessionsChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIActiveSessionsListener+"."+MethodIActiveSessionsListenerOnActiveSessionsChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIActiveSessionsListener+"."+MethodIActiveSessionsListenerOnActiveSessionsChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -51,12 +59,7 @@ func (p *ActiveSessionsListenerProxy) OnActiveSessionsChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIActiveSessionsListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActiveSessionsListener, MethodIActiveSessionsListenerOnActiveSessionsChanged)
-	_compiledDescs := []string{
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if sessions == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -69,11 +72,10 @@ func (p *ActiveSessionsListenerProxy) OnActiveSessionsChanged(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIActiveSessionsListener+"."+MethodIActiveSessionsListenerOnActiveSessionsChanged, _di, _err)
 				}
 			case 0:
@@ -91,13 +93,7 @@ func (p *ActiveSessionsListenerProxy) OnActiveSessionsChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActiveSessionsListener, MethodIActiveSessionsListenerOnActiveSessionsChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActiveSessionsListener, MethodIActiveSessionsListenerOnActiveSessionsChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -117,9 +113,31 @@ type ActiveSessionsListenerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ActiveSessionsListenerStub)(nil)
+var _ binder.MethodResolver = (*ActiveSessionsListenerStub)(nil)
 
 func (s *ActiveSessionsListenerStub) Descriptor() string {
 	return DescriptorIActiveSessionsListener
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ActiveSessionsListenerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIActiveSessionsListener {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIActiveSessionsListener, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIActiveSessionsListenerOnActiveSessionsChanged:
+		return binder.MethodMetadata{Code: TransactionIActiveSessionsListenerOnActiveSessionsChanged, Signature: []string{"Ljava/util/List;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ActiveSessionsListenerStub) OnTransaction(

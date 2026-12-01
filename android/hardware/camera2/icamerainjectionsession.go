@@ -43,6 +43,14 @@ var _ ICameraInjectionSession = (*CameraInjectionSessionProxy)(nil)
 func (p *CameraInjectionSessionProxy) StopInjection(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICameraInjectionSession, MethodICameraInjectionSessionStopInjection)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICameraInjectionSession+"."+MethodICameraInjectionSessionStopInjection, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICameraInjectionSession+"."+MethodICameraInjectionSessionStopInjection, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -50,13 +58,18 @@ func (p *CameraInjectionSessionProxy) StopInjection(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICameraInjectionSession)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraInjectionSession, MethodICameraInjectionSessionStopInjection)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraInjectionSession, MethodICameraInjectionSessionStopInjection, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraInjectionSession+"."+MethodICameraInjectionSessionStopInjection, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -76,9 +89,31 @@ type CameraInjectionSessionStub struct {
 }
 
 var _ binder.TransactionReceiver = (*CameraInjectionSessionStub)(nil)
+var _ binder.MethodResolver = (*CameraInjectionSessionStub)(nil)
 
 func (s *CameraInjectionSessionStub) Descriptor() string {
 	return DescriptorICameraInjectionSession
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*CameraInjectionSessionStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorICameraInjectionSession {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorICameraInjectionSession, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodICameraInjectionSessionStopInjection:
+		return binder.MethodMetadata{Code: TransactionICameraInjectionSessionStopInjection, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *CameraInjectionSessionStub) OnTransaction(

@@ -74,33 +74,35 @@ func (p *AAudioServiceProxy) RegisterClient(
 	ctx context.Context,
 	client IAAudioClient,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAAudioService, MethodIAAudioServiceRegisterClient)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAAudioService+"."+MethodIAAudioServiceRegisterClient, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Laaudio/IAAudioClient;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAAudioService+"."+MethodIAAudioServiceRegisterClient, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAAudioService+"."+MethodIAAudioServiceRegisterClient, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAAudioService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAAudioService, MethodIAAudioServiceRegisterClient)
-	_compiledDescs := []string{
-		"Laaudio/IAAudioClient;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAAudioService+"."+MethodIAAudioServiceRegisterClient, _di, _err)
 				}
 			case 0:
@@ -110,13 +112,7 @@ func (p *AAudioServiceProxy) RegisterClient(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAAudioService, MethodIAAudioServiceRegisterClient)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAAudioService, MethodIAAudioServiceRegisterClient, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -151,35 +147,36 @@ func (p *AAudioServiceProxy) OpenStream(
 	ctx context.Context,
 	request StreamRequest,
 ) (_result int32, _outParamsOut StreamParameters, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAAudioService, MethodIAAudioServiceOpenStream)
+	if _err != nil {
+		return _result, _outParamsOut, fmt.Errorf("resolving %s: %w", DescriptorIAAudioService+"."+MethodIAAudioServiceOpenStream, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Laaudio/StreamRequest;", "Laaudio/StreamParameters;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, _outParamsOut, fmt.Errorf("%s: %w", DescriptorIAAudioService+"."+MethodIAAudioServiceOpenStream, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAAudioService+"."+MethodIAAudioServiceOpenStream, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAAudioService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAAudioService, MethodIAAudioServiceOpenStream)
-	_compiledDescs := []string{
-		"Laaudio/StreamRequest;",
-		"Laaudio/StreamParameters;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _outParamsOut, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, _outParamsOut, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAAudioService+"."+MethodIAAudioServiceOpenStream, _di, _err)
 				}
 			case 0:
@@ -191,13 +188,7 @@ func (p *AAudioServiceProxy) OpenStream(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAAudioService, MethodIAAudioServiceOpenStream)
-	if _err != nil {
-		return _result, _outParamsOut, fmt.Errorf("resolving %s.%s: %w", DescriptorIAAudioService, MethodIAAudioServiceOpenStream, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -267,6 +258,14 @@ func (p *AAudioServiceProxy) CloseStream(
 	ctx context.Context,
 	streamHandle int32,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAAudioService, MethodIAAudioServiceCloseStream)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAAudioService+"."+MethodIAAudioServiceCloseStream, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAAudioService+"."+MethodIAAudioServiceCloseStream, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -274,19 +273,13 @@ func (p *AAudioServiceProxy) CloseStream(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAAudioService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAAudioService, MethodIAAudioServiceCloseStream)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(streamHandle)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAAudioService+"."+MethodIAAudioServiceCloseStream, _di, _err)
 				}
 			case 0:
@@ -294,13 +287,7 @@ func (p *AAudioServiceProxy) CloseStream(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAAudioService, MethodIAAudioServiceCloseStream)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAAudioService, MethodIAAudioServiceCloseStream, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -332,6 +319,14 @@ func (p *AAudioServiceProxy) GetStreamDescription(
 	ctx context.Context,
 	streamHandle int32,
 ) (_result int32, _outEndpoint Endpoint, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAAudioService, MethodIAAudioServiceGetStreamDescription)
+	if _err != nil {
+		return _result, _outEndpoint, fmt.Errorf("resolving %s: %w", DescriptorIAAudioService+"."+MethodIAAudioServiceGetStreamDescription, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Laaudio/Endpoint;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, _outEndpoint, fmt.Errorf("%s: %w", DescriptorIAAudioService+"."+MethodIAAudioServiceGetStreamDescription, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -339,20 +334,13 @@ func (p *AAudioServiceProxy) GetStreamDescription(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAAudioService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAAudioService, MethodIAAudioServiceGetStreamDescription)
-	_compiledDescs := []string{
-		"I",
-		"Laaudio/Endpoint;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(streamHandle)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, _outEndpoint, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAAudioService+"."+MethodIAAudioServiceGetStreamDescription, _di, _err)
 				}
 			case 0:
@@ -361,13 +349,7 @@ func (p *AAudioServiceProxy) GetStreamDescription(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAAudioService, MethodIAAudioServiceGetStreamDescription)
-	if _err != nil {
-		return _result, _outEndpoint, fmt.Errorf("resolving %s.%s: %w", DescriptorIAAudioService, MethodIAAudioServiceGetStreamDescription, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -429,6 +411,14 @@ func (p *AAudioServiceProxy) StartStream(
 	ctx context.Context,
 	streamHandle int32,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAAudioService, MethodIAAudioServiceStartStream)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAAudioService+"."+MethodIAAudioServiceStartStream, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAAudioService+"."+MethodIAAudioServiceStartStream, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -436,19 +426,13 @@ func (p *AAudioServiceProxy) StartStream(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAAudioService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAAudioService, MethodIAAudioServiceStartStream)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(streamHandle)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAAudioService+"."+MethodIAAudioServiceStartStream, _di, _err)
 				}
 			case 0:
@@ -456,13 +440,7 @@ func (p *AAudioServiceProxy) StartStream(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAAudioService, MethodIAAudioServiceStartStream)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAAudioService, MethodIAAudioServiceStartStream, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -494,6 +472,14 @@ func (p *AAudioServiceProxy) PauseStream(
 	ctx context.Context,
 	streamHandle int32,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAAudioService, MethodIAAudioServicePauseStream)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAAudioService+"."+MethodIAAudioServicePauseStream, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAAudioService+"."+MethodIAAudioServicePauseStream, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -501,19 +487,13 @@ func (p *AAudioServiceProxy) PauseStream(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAAudioService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAAudioService, MethodIAAudioServicePauseStream)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(streamHandle)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAAudioService+"."+MethodIAAudioServicePauseStream, _di, _err)
 				}
 			case 0:
@@ -521,13 +501,7 @@ func (p *AAudioServiceProxy) PauseStream(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAAudioService, MethodIAAudioServicePauseStream)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAAudioService, MethodIAAudioServicePauseStream, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -559,6 +533,14 @@ func (p *AAudioServiceProxy) StopStream(
 	ctx context.Context,
 	streamHandle int32,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAAudioService, MethodIAAudioServiceStopStream)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAAudioService+"."+MethodIAAudioServiceStopStream, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAAudioService+"."+MethodIAAudioServiceStopStream, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -566,19 +548,13 @@ func (p *AAudioServiceProxy) StopStream(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAAudioService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAAudioService, MethodIAAudioServiceStopStream)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(streamHandle)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAAudioService+"."+MethodIAAudioServiceStopStream, _di, _err)
 				}
 			case 0:
@@ -586,13 +562,7 @@ func (p *AAudioServiceProxy) StopStream(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAAudioService, MethodIAAudioServiceStopStream)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAAudioService, MethodIAAudioServiceStopStream, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -624,6 +594,14 @@ func (p *AAudioServiceProxy) FlushStream(
 	ctx context.Context,
 	streamHandle int32,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAAudioService, MethodIAAudioServiceFlushStream)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAAudioService+"."+MethodIAAudioServiceFlushStream, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAAudioService+"."+MethodIAAudioServiceFlushStream, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -631,19 +609,13 @@ func (p *AAudioServiceProxy) FlushStream(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAAudioService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAAudioService, MethodIAAudioServiceFlushStream)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(streamHandle)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAAudioService+"."+MethodIAAudioServiceFlushStream, _di, _err)
 				}
 			case 0:
@@ -651,13 +623,7 @@ func (p *AAudioServiceProxy) FlushStream(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAAudioService, MethodIAAudioServiceFlushStream)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAAudioService, MethodIAAudioServiceFlushStream, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -691,6 +657,14 @@ func (p *AAudioServiceProxy) RegisterAudioThread(
 	clientThreadId int32,
 	periodNanoseconds int64,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAAudioService, MethodIAAudioServiceRegisterAudioThread)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAAudioService+"."+MethodIAAudioServiceRegisterAudioThread, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "J"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAAudioService+"."+MethodIAAudioServiceRegisterAudioThread, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -698,23 +672,15 @@ func (p *AAudioServiceProxy) RegisterAudioThread(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAAudioService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAAudioService, MethodIAAudioServiceRegisterAudioThread)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(streamHandle)
 		_data.WriteInt32(clientThreadId)
 		_data.WriteInt64(periodNanoseconds)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAAudioService+"."+MethodIAAudioServiceRegisterAudioThread, _di, _err)
 				}
 			case 0:
@@ -726,13 +692,7 @@ func (p *AAudioServiceProxy) RegisterAudioThread(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAAudioService, MethodIAAudioServiceRegisterAudioThread)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAAudioService, MethodIAAudioServiceRegisterAudioThread, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -765,6 +725,14 @@ func (p *AAudioServiceProxy) UnregisterAudioThread(
 	streamHandle int32,
 	clientThreadId int32,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAAudioService, MethodIAAudioServiceUnregisterAudioThread)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAAudioService+"."+MethodIAAudioServiceUnregisterAudioThread, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAAudioService+"."+MethodIAAudioServiceUnregisterAudioThread, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -772,21 +740,14 @@ func (p *AAudioServiceProxy) UnregisterAudioThread(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAAudioService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAAudioService, MethodIAAudioServiceUnregisterAudioThread)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(streamHandle)
 		_data.WriteInt32(clientThreadId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAAudioService+"."+MethodIAAudioServiceUnregisterAudioThread, _di, _err)
 				}
 			case 0:
@@ -796,13 +757,7 @@ func (p *AAudioServiceProxy) UnregisterAudioThread(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAAudioService, MethodIAAudioServiceUnregisterAudioThread)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAAudioService, MethodIAAudioServiceUnregisterAudioThread, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -834,6 +789,14 @@ func (p *AAudioServiceProxy) ExitStandby(
 	ctx context.Context,
 	streamHandle int32,
 ) (_result int32, _outEndpoint Endpoint, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAAudioService, MethodIAAudioServiceExitStandby)
+	if _err != nil {
+		return _result, _outEndpoint, fmt.Errorf("resolving %s: %w", DescriptorIAAudioService+"."+MethodIAAudioServiceExitStandby, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Laaudio/Endpoint;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, _outEndpoint, fmt.Errorf("%s: %w", DescriptorIAAudioService+"."+MethodIAAudioServiceExitStandby, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -841,20 +804,13 @@ func (p *AAudioServiceProxy) ExitStandby(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAAudioService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAAudioService, MethodIAAudioServiceExitStandby)
-	_compiledDescs := []string{
-		"I",
-		"Laaudio/Endpoint;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(streamHandle)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, _outEndpoint, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAAudioService+"."+MethodIAAudioServiceExitStandby, _di, _err)
 				}
 			case 0:
@@ -863,13 +819,7 @@ func (p *AAudioServiceProxy) ExitStandby(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAAudioService, MethodIAAudioServiceExitStandby)
-	if _err != nil {
-		return _result, _outEndpoint, fmt.Errorf("resolving %s.%s: %w", DescriptorIAAudioService, MethodIAAudioServiceExitStandby, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -935,9 +885,51 @@ type AAudioServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*AAudioServiceStub)(nil)
+var _ binder.MethodResolver = (*AAudioServiceStub)(nil)
 
 func (s *AAudioServiceStub) Descriptor() string {
 	return DescriptorIAAudioService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*AAudioServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIAAudioService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIAAudioService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIAAudioServiceRegisterClient:
+		return binder.MethodMetadata{Code: TransactionIAAudioServiceRegisterClient, Signature: []string{"Laaudio/IAAudioClient;"}}, nil
+	case MethodIAAudioServiceOpenStream:
+		return binder.MethodMetadata{Code: TransactionIAAudioServiceOpenStream, Signature: []string{"Laaudio/StreamRequest;", "Laaudio/StreamParameters;"}}, nil
+	case MethodIAAudioServiceCloseStream:
+		return binder.MethodMetadata{Code: TransactionIAAudioServiceCloseStream, Signature: []string{"I"}}, nil
+	case MethodIAAudioServiceGetStreamDescription:
+		return binder.MethodMetadata{Code: TransactionIAAudioServiceGetStreamDescription, Signature: []string{"I", "Laaudio/Endpoint;"}}, nil
+	case MethodIAAudioServiceStartStream:
+		return binder.MethodMetadata{Code: TransactionIAAudioServiceStartStream, Signature: []string{"I"}}, nil
+	case MethodIAAudioServicePauseStream:
+		return binder.MethodMetadata{Code: TransactionIAAudioServicePauseStream, Signature: []string{"I"}}, nil
+	case MethodIAAudioServiceStopStream:
+		return binder.MethodMetadata{Code: TransactionIAAudioServiceStopStream, Signature: []string{"I"}}, nil
+	case MethodIAAudioServiceFlushStream:
+		return binder.MethodMetadata{Code: TransactionIAAudioServiceFlushStream, Signature: []string{"I"}}, nil
+	case MethodIAAudioServiceRegisterAudioThread:
+		return binder.MethodMetadata{Code: TransactionIAAudioServiceRegisterAudioThread, Signature: []string{"I", "I", "J"}}, nil
+	case MethodIAAudioServiceUnregisterAudioThread:
+		return binder.MethodMetadata{Code: TransactionIAAudioServiceUnregisterAudioThread, Signature: []string{"I", "I"}}, nil
+	case MethodIAAudioServiceExitStandby:
+		return binder.MethodMetadata{Code: TransactionIAAudioServiceExitStandby, Signature: []string{"I", "Laaudio/Endpoint;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *AAudioServiceStub) OnTransaction(

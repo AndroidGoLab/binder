@@ -79,6 +79,14 @@ func (p *AdvancedExtenderImplProxy) IsExtensionAvailable(
 	cameraId string,
 	charsMap map[string]impl.CameraMetadataNative,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplIsExtensionAvailable)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplIsExtensionAvailable, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/util/Map;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplIsExtensionAvailable, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -86,13 +94,7 @@ func (p *AdvancedExtenderImplProxy) IsExtensionAvailable(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdvancedExtenderImpl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplIsExtensionAvailable)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/util/Map;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(cameraId)
 		if charsMap == nil {
 			_data.WriteInt32(-1)
@@ -107,11 +109,10 @@ func (p *AdvancedExtenderImplProxy) IsExtensionAvailable(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplIsExtensionAvailable, _di, _err)
 				}
 			case 0:
@@ -132,13 +133,7 @@ func (p *AdvancedExtenderImplProxy) IsExtensionAvailable(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplIsExtensionAvailable)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplIsExtensionAvailable, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -171,6 +166,14 @@ func (p *AdvancedExtenderImplProxy) Init(
 	cameraId string,
 	charsMap map[string]impl.CameraMetadataNative,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplInit)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplInit, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/util/Map;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplInit, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -178,13 +181,7 @@ func (p *AdvancedExtenderImplProxy) Init(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdvancedExtenderImpl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplInit)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/util/Map;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(cameraId)
 		if charsMap == nil {
 			_data.WriteInt32(-1)
@@ -199,11 +196,10 @@ func (p *AdvancedExtenderImplProxy) Init(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplInit, _di, _err)
 				}
 			case 0:
@@ -224,13 +220,7 @@ func (p *AdvancedExtenderImplProxy) Init(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplInit)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplInit, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -259,6 +249,14 @@ func (p *AdvancedExtenderImplProxy) GetEstimatedCaptureLatencyRange(
 	outputSize Size,
 	format int32,
 ) (_result LatencyRange, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetEstimatedCaptureLatencyRange)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetEstimatedCaptureLatencyRange, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/hardware/camera2/extension/Size;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetEstimatedCaptureLatencyRange, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -266,14 +264,7 @@ func (p *AdvancedExtenderImplProxy) GetEstimatedCaptureLatencyRange(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdvancedExtenderImpl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetEstimatedCaptureLatencyRange)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/hardware/camera2/extension/Size;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(cameraId)
 		_data.WriteInt32(1)
 		if _err := outputSize.MarshalParcel(ctx, _data); _err != nil {
@@ -281,11 +272,10 @@ func (p *AdvancedExtenderImplProxy) GetEstimatedCaptureLatencyRange(
 		}
 		_data.WriteInt32(format)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetEstimatedCaptureLatencyRange, _di, _err)
 				}
 			case 0:
@@ -300,13 +290,7 @@ func (p *AdvancedExtenderImplProxy) GetEstimatedCaptureLatencyRange(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetEstimatedCaptureLatencyRange)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetEstimatedCaptureLatencyRange, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -343,6 +327,14 @@ func (p *AdvancedExtenderImplProxy) GetSupportedPreviewOutputResolutions(
 	ctx context.Context,
 	cameraId string,
 ) (_result []SizeList, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetSupportedPreviewOutputResolutions)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSupportedPreviewOutputResolutions, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSupportedPreviewOutputResolutions, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -350,19 +342,13 @@ func (p *AdvancedExtenderImplProxy) GetSupportedPreviewOutputResolutions(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdvancedExtenderImpl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetSupportedPreviewOutputResolutions)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(cameraId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSupportedPreviewOutputResolutions, _di, _err)
 				}
 			case 0:
@@ -370,13 +356,7 @@ func (p *AdvancedExtenderImplProxy) GetSupportedPreviewOutputResolutions(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetSupportedPreviewOutputResolutions)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetSupportedPreviewOutputResolutions, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -426,6 +406,14 @@ func (p *AdvancedExtenderImplProxy) GetSupportedCaptureOutputResolutions(
 	ctx context.Context,
 	cameraId string,
 ) (_result []SizeList, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetSupportedCaptureOutputResolutions)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSupportedCaptureOutputResolutions, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSupportedCaptureOutputResolutions, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -433,19 +421,13 @@ func (p *AdvancedExtenderImplProxy) GetSupportedCaptureOutputResolutions(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdvancedExtenderImpl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetSupportedCaptureOutputResolutions)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(cameraId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSupportedCaptureOutputResolutions, _di, _err)
 				}
 			case 0:
@@ -453,13 +435,7 @@ func (p *AdvancedExtenderImplProxy) GetSupportedCaptureOutputResolutions(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetSupportedCaptureOutputResolutions)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetSupportedCaptureOutputResolutions, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -509,6 +485,14 @@ func (p *AdvancedExtenderImplProxy) GetSupportedPostviewResolutions(
 	ctx context.Context,
 	captureSize Size,
 ) (_result []SizeList, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetSupportedPostviewResolutions)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSupportedPostviewResolutions, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/camera2/extension/Size;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSupportedPostviewResolutions, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -516,22 +500,16 @@ func (p *AdvancedExtenderImplProxy) GetSupportedPostviewResolutions(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdvancedExtenderImpl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetSupportedPostviewResolutions)
-	_compiledDescs := []string{
-		"Landroid/hardware/camera2/extension/Size;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := captureSize.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSupportedPostviewResolutions, _di, _err)
 				}
 			case 0:
@@ -542,13 +520,7 @@ func (p *AdvancedExtenderImplProxy) GetSupportedPostviewResolutions(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetSupportedPostviewResolutions)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetSupportedPostviewResolutions, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -597,25 +569,38 @@ func (p *AdvancedExtenderImplProxy) GetSupportedPostviewResolutions(
 func (p *AdvancedExtenderImplProxy) GetSessionProcessor(
 	ctx context.Context,
 ) (_result ISessionProcessorImpl, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetSessionProcessor)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSessionProcessor, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSessionProcessor, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSessionProcessor, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAdvancedExtenderImpl)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetSessionProcessor)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetSessionProcessor, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetSessionProcessor, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -658,6 +643,14 @@ func (p *AdvancedExtenderImplProxy) GetAvailableCaptureRequestKeys(
 	ctx context.Context,
 	cameraId string,
 ) (_result impl.CameraMetadataNative, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetAvailableCaptureRequestKeys)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetAvailableCaptureRequestKeys, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetAvailableCaptureRequestKeys, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -665,19 +658,13 @@ func (p *AdvancedExtenderImplProxy) GetAvailableCaptureRequestKeys(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdvancedExtenderImpl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetAvailableCaptureRequestKeys)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(cameraId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetAvailableCaptureRequestKeys, _di, _err)
 				}
 			case 0:
@@ -685,13 +672,7 @@ func (p *AdvancedExtenderImplProxy) GetAvailableCaptureRequestKeys(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetAvailableCaptureRequestKeys)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetAvailableCaptureRequestKeys, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -728,6 +709,14 @@ func (p *AdvancedExtenderImplProxy) GetAvailableCaptureResultKeys(
 	ctx context.Context,
 	cameraId string,
 ) (_result impl.CameraMetadataNative, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetAvailableCaptureResultKeys)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetAvailableCaptureResultKeys, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetAvailableCaptureResultKeys, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -735,19 +724,13 @@ func (p *AdvancedExtenderImplProxy) GetAvailableCaptureResultKeys(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdvancedExtenderImpl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetAvailableCaptureResultKeys)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(cameraId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetAvailableCaptureResultKeys, _di, _err)
 				}
 			case 0:
@@ -755,13 +738,7 @@ func (p *AdvancedExtenderImplProxy) GetAvailableCaptureResultKeys(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetAvailableCaptureResultKeys)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetAvailableCaptureResultKeys, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -797,6 +774,14 @@ func (p *AdvancedExtenderImplProxy) GetAvailableCaptureResultKeys(
 func (p *AdvancedExtenderImplProxy) IsCaptureProcessProgressAvailable(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplIsCaptureProcessProgressAvailable)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplIsCaptureProcessProgressAvailable, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplIsCaptureProcessProgressAvailable, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -804,13 +789,18 @@ func (p *AdvancedExtenderImplProxy) IsCaptureProcessProgressAvailable(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdvancedExtenderImpl)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplIsCaptureProcessProgressAvailable)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplIsCaptureProcessProgressAvailable, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplIsCaptureProcessProgressAvailable, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -841,6 +831,14 @@ func (p *AdvancedExtenderImplProxy) IsCaptureProcessProgressAvailable(
 func (p *AdvancedExtenderImplProxy) IsPostviewAvailable(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplIsPostviewAvailable)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplIsPostviewAvailable, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplIsPostviewAvailable, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -848,13 +846,18 @@ func (p *AdvancedExtenderImplProxy) IsPostviewAvailable(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdvancedExtenderImpl)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplIsPostviewAvailable)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplIsPostviewAvailable, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplIsPostviewAvailable, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -886,6 +889,14 @@ func (p *AdvancedExtenderImplProxy) GetAvailableCharacteristicsKeyValues(
 	ctx context.Context,
 	cameraId string,
 ) (_result impl.CameraMetadataNative, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetAvailableCharacteristicsKeyValues)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetAvailableCharacteristicsKeyValues, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetAvailableCharacteristicsKeyValues, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -893,19 +904,13 @@ func (p *AdvancedExtenderImplProxy) GetAvailableCharacteristicsKeyValues(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdvancedExtenderImpl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetAvailableCharacteristicsKeyValues)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(cameraId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdvancedExtenderImpl+"."+MethodIAdvancedExtenderImplGetAvailableCharacteristicsKeyValues, _di, _err)
 				}
 			case 0:
@@ -913,13 +918,7 @@ func (p *AdvancedExtenderImplProxy) GetAvailableCharacteristicsKeyValues(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetAvailableCharacteristicsKeyValues)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAdvancedExtenderImpl, MethodIAdvancedExtenderImplGetAvailableCharacteristicsKeyValues, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -960,9 +959,53 @@ type AdvancedExtenderImplStub struct {
 }
 
 var _ binder.TransactionReceiver = (*AdvancedExtenderImplStub)(nil)
+var _ binder.MethodResolver = (*AdvancedExtenderImplStub)(nil)
 
 func (s *AdvancedExtenderImplStub) Descriptor() string {
 	return DescriptorIAdvancedExtenderImpl
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*AdvancedExtenderImplStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIAdvancedExtenderImpl {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIAdvancedExtenderImpl, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIAdvancedExtenderImplIsExtensionAvailable:
+		return binder.MethodMetadata{Code: TransactionIAdvancedExtenderImplIsExtensionAvailable, Signature: []string{"Ljava/lang/String;", "Ljava/util/Map;"}}, nil
+	case MethodIAdvancedExtenderImplInit:
+		return binder.MethodMetadata{Code: TransactionIAdvancedExtenderImplInit, Signature: []string{"Ljava/lang/String;", "Ljava/util/Map;"}}, nil
+	case MethodIAdvancedExtenderImplGetEstimatedCaptureLatencyRange:
+		return binder.MethodMetadata{Code: TransactionIAdvancedExtenderImplGetEstimatedCaptureLatencyRange, Signature: []string{"Ljava/lang/String;", "Landroid/hardware/camera2/extension/Size;", "I"}}, nil
+	case MethodIAdvancedExtenderImplGetSupportedPreviewOutputResolutions:
+		return binder.MethodMetadata{Code: TransactionIAdvancedExtenderImplGetSupportedPreviewOutputResolutions, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIAdvancedExtenderImplGetSupportedCaptureOutputResolutions:
+		return binder.MethodMetadata{Code: TransactionIAdvancedExtenderImplGetSupportedCaptureOutputResolutions, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIAdvancedExtenderImplGetSupportedPostviewResolutions:
+		return binder.MethodMetadata{Code: TransactionIAdvancedExtenderImplGetSupportedPostviewResolutions, Signature: []string{"Landroid/hardware/camera2/extension/Size;"}}, nil
+	case MethodIAdvancedExtenderImplGetSessionProcessor:
+		return binder.MethodMetadata{Code: TransactionIAdvancedExtenderImplGetSessionProcessor, Signature: []string{}}, nil
+	case MethodIAdvancedExtenderImplGetAvailableCaptureRequestKeys:
+		return binder.MethodMetadata{Code: TransactionIAdvancedExtenderImplGetAvailableCaptureRequestKeys, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIAdvancedExtenderImplGetAvailableCaptureResultKeys:
+		return binder.MethodMetadata{Code: TransactionIAdvancedExtenderImplGetAvailableCaptureResultKeys, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIAdvancedExtenderImplIsCaptureProcessProgressAvailable:
+		return binder.MethodMetadata{Code: TransactionIAdvancedExtenderImplIsCaptureProcessProgressAvailable, Signature: []string{}}, nil
+	case MethodIAdvancedExtenderImplIsPostviewAvailable:
+		return binder.MethodMetadata{Code: TransactionIAdvancedExtenderImplIsPostviewAvailable, Signature: []string{}}, nil
+	case MethodIAdvancedExtenderImplGetAvailableCharacteristicsKeyValues:
+		return binder.MethodMetadata{Code: TransactionIAdvancedExtenderImplGetAvailableCharacteristicsKeyValues, Signature: []string{"Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *AdvancedExtenderImplStub) OnTransaction(

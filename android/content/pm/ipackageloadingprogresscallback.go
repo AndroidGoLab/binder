@@ -44,6 +44,14 @@ func (p *PackageLoadingProgressCallbackProxy) OnPackageLoadingProgressChanged(
 	ctx context.Context,
 	progress float32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageLoadingProgressCallback, MethodIPackageLoadingProgressCallbackOnPackageLoadingProgressChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPackageLoadingProgressCallback+"."+MethodIPackageLoadingProgressCallbackOnPackageLoadingProgressChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"F"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPackageLoadingProgressCallback+"."+MethodIPackageLoadingProgressCallbackOnPackageLoadingProgressChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -51,19 +59,13 @@ func (p *PackageLoadingProgressCallbackProxy) OnPackageLoadingProgressChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageLoadingProgressCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageLoadingProgressCallback, MethodIPackageLoadingProgressCallbackOnPackageLoadingProgressChanged)
-	_compiledDescs := []string{
-		"F",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteFloat32(progress)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageLoadingProgressCallback+"."+MethodIPackageLoadingProgressCallbackOnPackageLoadingProgressChanged, _di, _err)
 				}
 			case 0:
@@ -71,13 +73,7 @@ func (p *PackageLoadingProgressCallbackProxy) OnPackageLoadingProgressChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageLoadingProgressCallback, MethodIPackageLoadingProgressCallbackOnPackageLoadingProgressChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageLoadingProgressCallback, MethodIPackageLoadingProgressCallbackOnPackageLoadingProgressChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -97,9 +93,31 @@ type PackageLoadingProgressCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*PackageLoadingProgressCallbackStub)(nil)
+var _ binder.MethodResolver = (*PackageLoadingProgressCallbackStub)(nil)
 
 func (s *PackageLoadingProgressCallbackStub) Descriptor() string {
 	return DescriptorIPackageLoadingProgressCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*PackageLoadingProgressCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIPackageLoadingProgressCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIPackageLoadingProgressCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIPackageLoadingProgressCallbackOnPackageLoadingProgressChanged:
+		return binder.MethodMetadata{Code: TransactionIPackageLoadingProgressCallbackOnPackageLoadingProgressChanged, Signature: []string{"F"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *PackageLoadingProgressCallbackStub) OnTransaction(

@@ -44,6 +44,14 @@ func (p *KeyChainAliasCallbackProxy) Alias(
 	ctx context.Context,
 	alias string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyChainAliasCallback, MethodIKeyChainAliasCallbackAlias)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIKeyChainAliasCallback+"."+MethodIKeyChainAliasCallbackAlias, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIKeyChainAliasCallback+"."+MethodIKeyChainAliasCallbackAlias, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -51,19 +59,13 @@ func (p *KeyChainAliasCallbackProxy) Alias(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainAliasCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyChainAliasCallback, MethodIKeyChainAliasCallbackAlias)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(alias)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyChainAliasCallback+"."+MethodIKeyChainAliasCallbackAlias, _di, _err)
 				}
 			case 0:
@@ -71,13 +73,7 @@ func (p *KeyChainAliasCallbackProxy) Alias(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainAliasCallback, MethodIKeyChainAliasCallbackAlias)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainAliasCallback, MethodIKeyChainAliasCallbackAlias, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -97,9 +93,31 @@ type KeyChainAliasCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*KeyChainAliasCallbackStub)(nil)
+var _ binder.MethodResolver = (*KeyChainAliasCallbackStub)(nil)
 
 func (s *KeyChainAliasCallbackStub) Descriptor() string {
 	return DescriptorIKeyChainAliasCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*KeyChainAliasCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIKeyChainAliasCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIKeyChainAliasCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIKeyChainAliasCallbackAlias:
+		return binder.MethodMetadata{Code: TransactionIKeyChainAliasCallbackAlias, Signature: []string{"Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *KeyChainAliasCallbackStub) OnTransaction(

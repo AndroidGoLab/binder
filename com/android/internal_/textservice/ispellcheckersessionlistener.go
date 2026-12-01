@@ -48,6 +48,14 @@ func (p *SpellCheckerSessionListenerProxy) OnGetSuggestions(
 	ctx context.Context,
 	results []viewTextservice.SuggestionsInfo,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISpellCheckerSessionListener, MethodISpellCheckerSessionListenerOnGetSuggestions)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISpellCheckerSessionListener+"."+MethodISpellCheckerSessionListenerOnGetSuggestions, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[Landroid/view/textservice/SuggestionsInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISpellCheckerSessionListener+"."+MethodISpellCheckerSessionListenerOnGetSuggestions, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -55,12 +63,7 @@ func (p *SpellCheckerSessionListenerProxy) OnGetSuggestions(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISpellCheckerSessionListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISpellCheckerSessionListener, MethodISpellCheckerSessionListenerOnGetSuggestions)
-	_compiledDescs := []string{
-		"[Landroid/view/textservice/SuggestionsInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if results == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -73,11 +76,10 @@ func (p *SpellCheckerSessionListenerProxy) OnGetSuggestions(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISpellCheckerSessionListener+"."+MethodISpellCheckerSessionListenerOnGetSuggestions, _di, _err)
 				}
 			case 0:
@@ -95,13 +97,7 @@ func (p *SpellCheckerSessionListenerProxy) OnGetSuggestions(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpellCheckerSessionListener, MethodISpellCheckerSessionListenerOnGetSuggestions)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISpellCheckerSessionListener, MethodISpellCheckerSessionListenerOnGetSuggestions, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -117,6 +113,14 @@ func (p *SpellCheckerSessionListenerProxy) OnGetSentenceSuggestions(
 	ctx context.Context,
 	result []viewTextservice.SentenceSuggestionsInfo,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISpellCheckerSessionListener, MethodISpellCheckerSessionListenerOnGetSentenceSuggestions)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISpellCheckerSessionListener+"."+MethodISpellCheckerSessionListenerOnGetSentenceSuggestions, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[Landroid/view/textservice/SentenceSuggestionsInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISpellCheckerSessionListener+"."+MethodISpellCheckerSessionListenerOnGetSentenceSuggestions, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -124,12 +128,7 @@ func (p *SpellCheckerSessionListenerProxy) OnGetSentenceSuggestions(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISpellCheckerSessionListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISpellCheckerSessionListener, MethodISpellCheckerSessionListenerOnGetSentenceSuggestions)
-	_compiledDescs := []string{
-		"[Landroid/view/textservice/SentenceSuggestionsInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if result == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -142,11 +141,10 @@ func (p *SpellCheckerSessionListenerProxy) OnGetSentenceSuggestions(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISpellCheckerSessionListener+"."+MethodISpellCheckerSessionListenerOnGetSentenceSuggestions, _di, _err)
 				}
 			case 0:
@@ -164,13 +162,7 @@ func (p *SpellCheckerSessionListenerProxy) OnGetSentenceSuggestions(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpellCheckerSessionListener, MethodISpellCheckerSessionListenerOnGetSentenceSuggestions)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISpellCheckerSessionListener, MethodISpellCheckerSessionListenerOnGetSentenceSuggestions, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -190,9 +182,33 @@ type SpellCheckerSessionListenerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SpellCheckerSessionListenerStub)(nil)
+var _ binder.MethodResolver = (*SpellCheckerSessionListenerStub)(nil)
 
 func (s *SpellCheckerSessionListenerStub) Descriptor() string {
 	return DescriptorISpellCheckerSessionListener
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SpellCheckerSessionListenerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISpellCheckerSessionListener {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISpellCheckerSessionListener, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISpellCheckerSessionListenerOnGetSuggestions:
+		return binder.MethodMetadata{Code: TransactionISpellCheckerSessionListenerOnGetSuggestions, Signature: []string{"[Landroid/view/textservice/SuggestionsInfo;"}}, nil
+	case MethodISpellCheckerSessionListenerOnGetSentenceSuggestions:
+		return binder.MethodMetadata{Code: TransactionISpellCheckerSessionListenerOnGetSentenceSuggestions, Signature: []string{"[Landroid/view/textservice/SentenceSuggestionsInfo;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SpellCheckerSessionListenerStub) OnTransaction(

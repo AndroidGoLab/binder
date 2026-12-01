@@ -89,6 +89,14 @@ func (p *GameManagerServiceProxy) GetGameMode(
 	ctx context.Context,
 	packageName string,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGameManagerService, MethodIGameManagerServiceGetGameMode)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceGetGameMode, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceGetGameMode, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -97,21 +105,14 @@ func (p *GameManagerServiceProxy) GetGameMode(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGameManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGameManagerService, MethodIGameManagerServiceGetGameMode)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceGetGameMode, _di, _err)
 				}
 			case 0:
@@ -121,13 +122,7 @@ func (p *GameManagerServiceProxy) GetGameMode(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGameManagerService, MethodIGameManagerServiceGetGameMode)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGameManagerService, MethodIGameManagerServiceGetGameMode, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -160,6 +155,14 @@ func (p *GameManagerServiceProxy) SetGameMode(
 	packageName string,
 	gameMode int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGameManagerService, MethodIGameManagerServiceSetGameMode)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceSetGameMode, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceSetGameMode, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -168,23 +171,15 @@ func (p *GameManagerServiceProxy) SetGameMode(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGameManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGameManagerService, MethodIGameManagerServiceSetGameMode)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(gameMode)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceSetGameMode, _di, _err)
 				}
 			case 0:
@@ -196,13 +191,7 @@ func (p *GameManagerServiceProxy) SetGameMode(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGameManagerService, MethodIGameManagerServiceSetGameMode)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGameManagerService, MethodIGameManagerServiceSetGameMode, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -229,6 +218,14 @@ func (p *GameManagerServiceProxy) GetAvailableGameModes(
 	ctx context.Context,
 	packageName string,
 ) (_result []int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGameManagerService, MethodIGameManagerServiceGetAvailableGameModes)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceGetAvailableGameModes, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceGetAvailableGameModes, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -237,21 +234,14 @@ func (p *GameManagerServiceProxy) GetAvailableGameModes(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGameManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGameManagerService, MethodIGameManagerServiceGetAvailableGameModes)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceGetAvailableGameModes, _di, _err)
 				}
 			case 0:
@@ -261,13 +251,7 @@ func (p *GameManagerServiceProxy) GetAvailableGameModes(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGameManagerService, MethodIGameManagerServiceGetAvailableGameModes)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGameManagerService, MethodIGameManagerServiceGetAvailableGameModes, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -312,6 +296,14 @@ func (p *GameManagerServiceProxy) IsAngleEnabled(
 	ctx context.Context,
 	packageName string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGameManagerService, MethodIGameManagerServiceIsAngleEnabled)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceIsAngleEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceIsAngleEnabled, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -320,21 +312,14 @@ func (p *GameManagerServiceProxy) IsAngleEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGameManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGameManagerService, MethodIGameManagerServiceIsAngleEnabled)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceIsAngleEnabled, _di, _err)
 				}
 			case 0:
@@ -344,13 +329,7 @@ func (p *GameManagerServiceProxy) IsAngleEnabled(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGameManagerService, MethodIGameManagerServiceIsAngleEnabled)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGameManagerService, MethodIGameManagerServiceIsAngleEnabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -382,6 +361,14 @@ func (p *GameManagerServiceProxy) NotifyGraphicsEnvironmentSetup(
 	ctx context.Context,
 	packageName string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGameManagerService, MethodIGameManagerServiceNotifyGraphicsEnvironmentSetup)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceNotifyGraphicsEnvironmentSetup, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceNotifyGraphicsEnvironmentSetup, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -390,21 +377,14 @@ func (p *GameManagerServiceProxy) NotifyGraphicsEnvironmentSetup(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGameManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGameManagerService, MethodIGameManagerServiceNotifyGraphicsEnvironmentSetup)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceNotifyGraphicsEnvironmentSetup, _di, _err)
 				}
 			case 0:
@@ -414,13 +394,7 @@ func (p *GameManagerServiceProxy) NotifyGraphicsEnvironmentSetup(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGameManagerService, MethodIGameManagerServiceNotifyGraphicsEnvironmentSetup)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGameManagerService, MethodIGameManagerServiceNotifyGraphicsEnvironmentSetup, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -448,6 +422,14 @@ func (p *GameManagerServiceProxy) SetGameState(
 	packageName string,
 	gameState GameState,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGameManagerService, MethodIGameManagerServiceSetGameState)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceSetGameState, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/app/GameState;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceSetGameState, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -456,14 +438,7 @@ func (p *GameManagerServiceProxy) SetGameState(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGameManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGameManagerService, MethodIGameManagerServiceSetGameState)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/app/GameState;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
 		if _err := gameState.MarshalParcel(ctx, _data); _err != nil {
@@ -471,11 +446,10 @@ func (p *GameManagerServiceProxy) SetGameState(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceSetGameState, _di, _err)
 				}
 			case 0:
@@ -490,13 +464,7 @@ func (p *GameManagerServiceProxy) SetGameState(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGameManagerService, MethodIGameManagerServiceSetGameState)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGameManagerService, MethodIGameManagerServiceSetGameState, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -523,6 +491,14 @@ func (p *GameManagerServiceProxy) GetGameModeInfo(
 	ctx context.Context,
 	packageName string,
 ) (_result GameModeInfo, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGameManagerService, MethodIGameManagerServiceGetGameModeInfo)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceGetGameModeInfo, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceGetGameModeInfo, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -531,21 +507,14 @@ func (p *GameManagerServiceProxy) GetGameModeInfo(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGameManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGameManagerService, MethodIGameManagerServiceGetGameModeInfo)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceGetGameModeInfo, _di, _err)
 				}
 			case 0:
@@ -555,13 +524,7 @@ func (p *GameManagerServiceProxy) GetGameModeInfo(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGameManagerService, MethodIGameManagerServiceGetGameModeInfo)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGameManagerService, MethodIGameManagerServiceGetGameModeInfo, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -598,6 +561,14 @@ func (p *GameManagerServiceProxy) SetGameServiceProvider(
 	ctx context.Context,
 	packageName string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGameManagerService, MethodIGameManagerServiceSetGameServiceProvider)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceSetGameServiceProvider, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceSetGameServiceProvider, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -605,19 +576,13 @@ func (p *GameManagerServiceProxy) SetGameServiceProvider(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGameManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGameManagerService, MethodIGameManagerServiceSetGameServiceProvider)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceSetGameServiceProvider, _di, _err)
 				}
 			case 0:
@@ -625,13 +590,7 @@ func (p *GameManagerServiceProxy) SetGameServiceProvider(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGameManagerService, MethodIGameManagerServiceSetGameServiceProvider)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGameManagerService, MethodIGameManagerServiceSetGameServiceProvider, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -660,6 +619,14 @@ func (p *GameManagerServiceProxy) UpdateResolutionScalingFactor(
 	gameMode int32,
 	scalingFactor float32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGameManagerService, MethodIGameManagerServiceUpdateResolutionScalingFactor)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceUpdateResolutionScalingFactor, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "F", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceUpdateResolutionScalingFactor, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -668,25 +635,16 @@ func (p *GameManagerServiceProxy) UpdateResolutionScalingFactor(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGameManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGameManagerService, MethodIGameManagerServiceUpdateResolutionScalingFactor)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"F",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(gameMode)
 		_data.WriteFloat32(scalingFactor)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceUpdateResolutionScalingFactor, _di, _err)
 				}
 			case 0:
@@ -700,13 +658,7 @@ func (p *GameManagerServiceProxy) UpdateResolutionScalingFactor(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGameManagerService, MethodIGameManagerServiceUpdateResolutionScalingFactor)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGameManagerService, MethodIGameManagerServiceUpdateResolutionScalingFactor, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -734,6 +686,14 @@ func (p *GameManagerServiceProxy) GetResolutionScalingFactor(
 	packageName string,
 	gameMode int32,
 ) (_result float32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGameManagerService, MethodIGameManagerServiceGetResolutionScalingFactor)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceGetResolutionScalingFactor, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceGetResolutionScalingFactor, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -742,23 +702,15 @@ func (p *GameManagerServiceProxy) GetResolutionScalingFactor(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGameManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGameManagerService, MethodIGameManagerServiceGetResolutionScalingFactor)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(gameMode)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceGetResolutionScalingFactor, _di, _err)
 				}
 			case 0:
@@ -770,13 +722,7 @@ func (p *GameManagerServiceProxy) GetResolutionScalingFactor(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGameManagerService, MethodIGameManagerServiceGetResolutionScalingFactor)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGameManagerService, MethodIGameManagerServiceGetResolutionScalingFactor, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -809,6 +755,14 @@ func (p *GameManagerServiceProxy) UpdateCustomGameModeConfiguration(
 	packageName string,
 	gameModeConfig GameModeConfiguration,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGameManagerService, MethodIGameManagerServiceUpdateCustomGameModeConfiguration)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceUpdateCustomGameModeConfiguration, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/app/GameModeConfiguration;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceUpdateCustomGameModeConfiguration, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -817,14 +771,7 @@ func (p *GameManagerServiceProxy) UpdateCustomGameModeConfiguration(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGameManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGameManagerService, MethodIGameManagerServiceUpdateCustomGameModeConfiguration)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/app/GameModeConfiguration;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
 		if _err := gameModeConfig.MarshalParcel(ctx, _data); _err != nil {
@@ -832,11 +779,10 @@ func (p *GameManagerServiceProxy) UpdateCustomGameModeConfiguration(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceUpdateCustomGameModeConfiguration, _di, _err)
 				}
 			case 0:
@@ -851,13 +797,7 @@ func (p *GameManagerServiceProxy) UpdateCustomGameModeConfiguration(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGameManagerService, MethodIGameManagerServiceUpdateCustomGameModeConfiguration)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGameManagerService, MethodIGameManagerServiceUpdateCustomGameModeConfiguration, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -884,33 +824,35 @@ func (p *GameManagerServiceProxy) AddGameModeListener(
 	ctx context.Context,
 	gameModeListener IGameModeListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGameManagerService, MethodIGameManagerServiceAddGameModeListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceAddGameModeListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/IGameModeListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceAddGameModeListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameManagerService+"."+MethodIGameManagerServiceAddGameModeListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIGameManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGameManagerService, MethodIGameManagerServiceAddGameModeListener)
-	_compiledDescs := []string{
-		"Landroid/app/IGameModeListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(gameModeListener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceAddGameModeListener, _di, _err)
 				}
 			case 0:
@@ -920,13 +862,7 @@ func (p *GameManagerServiceProxy) AddGameModeListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGameManagerService, MethodIGameManagerServiceAddGameModeListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGameManagerService, MethodIGameManagerServiceAddGameModeListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -961,33 +897,35 @@ func (p *GameManagerServiceProxy) RemoveGameModeListener(
 	ctx context.Context,
 	gameModeListener IGameModeListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGameManagerService, MethodIGameManagerServiceRemoveGameModeListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceRemoveGameModeListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/IGameModeListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceRemoveGameModeListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameManagerService+"."+MethodIGameManagerServiceRemoveGameModeListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIGameManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGameManagerService, MethodIGameManagerServiceRemoveGameModeListener)
-	_compiledDescs := []string{
-		"Landroid/app/IGameModeListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(gameModeListener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceRemoveGameModeListener, _di, _err)
 				}
 			case 0:
@@ -997,13 +935,7 @@ func (p *GameManagerServiceProxy) RemoveGameModeListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGameManagerService, MethodIGameManagerServiceRemoveGameModeListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGameManagerService, MethodIGameManagerServiceRemoveGameModeListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1038,33 +970,35 @@ func (p *GameManagerServiceProxy) AddGameStateListener(
 	ctx context.Context,
 	gameStateListener IGameStateListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGameManagerService, MethodIGameManagerServiceAddGameStateListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceAddGameStateListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/IGameStateListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceAddGameStateListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameManagerService+"."+MethodIGameManagerServiceAddGameStateListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIGameManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGameManagerService, MethodIGameManagerServiceAddGameStateListener)
-	_compiledDescs := []string{
-		"Landroid/app/IGameStateListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(gameStateListener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceAddGameStateListener, _di, _err)
 				}
 			case 0:
@@ -1074,13 +1008,7 @@ func (p *GameManagerServiceProxy) AddGameStateListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGameManagerService, MethodIGameManagerServiceAddGameStateListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGameManagerService, MethodIGameManagerServiceAddGameStateListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1115,33 +1043,35 @@ func (p *GameManagerServiceProxy) RemoveGameStateListener(
 	ctx context.Context,
 	gameStateListener IGameStateListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGameManagerService, MethodIGameManagerServiceRemoveGameStateListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceRemoveGameStateListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/IGameStateListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceRemoveGameStateListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGameManagerService+"."+MethodIGameManagerServiceRemoveGameStateListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIGameManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGameManagerService, MethodIGameManagerServiceRemoveGameStateListener)
-	_compiledDescs := []string{
-		"Landroid/app/IGameStateListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(gameStateListener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceRemoveGameStateListener, _di, _err)
 				}
 			case 0:
@@ -1151,13 +1081,7 @@ func (p *GameManagerServiceProxy) RemoveGameStateListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGameManagerService, MethodIGameManagerServiceRemoveGameStateListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGameManagerService, MethodIGameManagerServiceRemoveGameStateListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1192,6 +1116,14 @@ func (p *GameManagerServiceProxy) ToggleGameDefaultFrameRate(
 	ctx context.Context,
 	isEnabled bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGameManagerService, MethodIGameManagerServiceToggleGameDefaultFrameRate)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceToggleGameDefaultFrameRate, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceToggleGameDefaultFrameRate, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1199,19 +1131,13 @@ func (p *GameManagerServiceProxy) ToggleGameDefaultFrameRate(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGameManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGameManagerService, MethodIGameManagerServiceToggleGameDefaultFrameRate)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(isEnabled)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGameManagerService+"."+MethodIGameManagerServiceToggleGameDefaultFrameRate, _di, _err)
 				}
 			case 0:
@@ -1219,13 +1145,7 @@ func (p *GameManagerServiceProxy) ToggleGameDefaultFrameRate(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGameManagerService, MethodIGameManagerServiceToggleGameDefaultFrameRate)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGameManagerService, MethodIGameManagerServiceToggleGameDefaultFrameRate, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1256,9 +1176,61 @@ type GameManagerServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*GameManagerServiceStub)(nil)
+var _ binder.MethodResolver = (*GameManagerServiceStub)(nil)
 
 func (s *GameManagerServiceStub) Descriptor() string {
 	return DescriptorIGameManagerService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*GameManagerServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIGameManagerService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIGameManagerService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIGameManagerServiceGetGameMode:
+		return binder.MethodMetadata{Code: TransactionIGameManagerServiceGetGameMode, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIGameManagerServiceSetGameMode:
+		return binder.MethodMetadata{Code: TransactionIGameManagerServiceSetGameMode, Signature: []string{"Ljava/lang/String;", "I", "I"}}, nil
+	case MethodIGameManagerServiceGetAvailableGameModes:
+		return binder.MethodMetadata{Code: TransactionIGameManagerServiceGetAvailableGameModes, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIGameManagerServiceIsAngleEnabled:
+		return binder.MethodMetadata{Code: TransactionIGameManagerServiceIsAngleEnabled, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIGameManagerServiceNotifyGraphicsEnvironmentSetup:
+		return binder.MethodMetadata{Code: TransactionIGameManagerServiceNotifyGraphicsEnvironmentSetup, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIGameManagerServiceSetGameState:
+		return binder.MethodMetadata{Code: TransactionIGameManagerServiceSetGameState, Signature: []string{"Ljava/lang/String;", "Landroid/app/GameState;", "I"}}, nil
+	case MethodIGameManagerServiceGetGameModeInfo:
+		return binder.MethodMetadata{Code: TransactionIGameManagerServiceGetGameModeInfo, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIGameManagerServiceSetGameServiceProvider:
+		return binder.MethodMetadata{Code: TransactionIGameManagerServiceSetGameServiceProvider, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIGameManagerServiceUpdateResolutionScalingFactor:
+		return binder.MethodMetadata{Code: TransactionIGameManagerServiceUpdateResolutionScalingFactor, Signature: []string{"Ljava/lang/String;", "I", "F", "I"}}, nil
+	case MethodIGameManagerServiceGetResolutionScalingFactor:
+		return binder.MethodMetadata{Code: TransactionIGameManagerServiceGetResolutionScalingFactor, Signature: []string{"Ljava/lang/String;", "I", "I"}}, nil
+	case MethodIGameManagerServiceUpdateCustomGameModeConfiguration:
+		return binder.MethodMetadata{Code: TransactionIGameManagerServiceUpdateCustomGameModeConfiguration, Signature: []string{"Ljava/lang/String;", "Landroid/app/GameModeConfiguration;", "I"}}, nil
+	case MethodIGameManagerServiceAddGameModeListener:
+		return binder.MethodMetadata{Code: TransactionIGameManagerServiceAddGameModeListener, Signature: []string{"Landroid/app/IGameModeListener;"}}, nil
+	case MethodIGameManagerServiceRemoveGameModeListener:
+		return binder.MethodMetadata{Code: TransactionIGameManagerServiceRemoveGameModeListener, Signature: []string{"Landroid/app/IGameModeListener;"}}, nil
+	case MethodIGameManagerServiceAddGameStateListener:
+		return binder.MethodMetadata{Code: TransactionIGameManagerServiceAddGameStateListener, Signature: []string{"Landroid/app/IGameStateListener;"}}, nil
+	case MethodIGameManagerServiceRemoveGameStateListener:
+		return binder.MethodMetadata{Code: TransactionIGameManagerServiceRemoveGameStateListener, Signature: []string{"Landroid/app/IGameStateListener;"}}, nil
+	case MethodIGameManagerServiceToggleGameDefaultFrameRate:
+		return binder.MethodMetadata{Code: TransactionIGameManagerServiceToggleGameDefaultFrameRate, Signature: []string{"Z"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *GameManagerServiceStub) OnTransaction(

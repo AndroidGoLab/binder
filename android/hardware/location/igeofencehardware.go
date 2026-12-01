@@ -72,33 +72,35 @@ func (p *GeofenceHardwareProxy) SetGpsGeofenceHardware(
 	ctx context.Context,
 	service androidLocation.IGpsGeofenceHardware,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGeofenceHardware, MethodIGeofenceHardwareSetGpsGeofenceHardware)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareSetGpsGeofenceHardware, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/location/IGpsGeofenceHardware;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareSetGpsGeofenceHardware, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareSetGpsGeofenceHardware, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIGeofenceHardware)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGeofenceHardware, MethodIGeofenceHardwareSetGpsGeofenceHardware)
-	_compiledDescs := []string{
-		"Landroid/location/IGpsGeofenceHardware;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(service), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareSetGpsGeofenceHardware, _di, _err)
 				}
 			case 0:
@@ -108,13 +110,7 @@ func (p *GeofenceHardwareProxy) SetGpsGeofenceHardware(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGeofenceHardware, MethodIGeofenceHardwareSetGpsGeofenceHardware)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGeofenceHardware, MethodIGeofenceHardwareSetGpsGeofenceHardware, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -149,33 +145,35 @@ func (p *GeofenceHardwareProxy) SetFusedGeofenceHardware(
 	ctx context.Context,
 	service androidLocation.IFusedGeofenceHardware,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGeofenceHardware, MethodIGeofenceHardwareSetFusedGeofenceHardware)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareSetFusedGeofenceHardware, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/location/IFusedGeofenceHardware;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareSetFusedGeofenceHardware, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareSetFusedGeofenceHardware, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIGeofenceHardware)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGeofenceHardware, MethodIGeofenceHardwareSetFusedGeofenceHardware)
-	_compiledDescs := []string{
-		"Landroid/location/IFusedGeofenceHardware;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(service), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareSetFusedGeofenceHardware, _di, _err)
 				}
 			case 0:
@@ -185,13 +183,7 @@ func (p *GeofenceHardwareProxy) SetFusedGeofenceHardware(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGeofenceHardware, MethodIGeofenceHardwareSetFusedGeofenceHardware)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGeofenceHardware, MethodIGeofenceHardwareSetFusedGeofenceHardware, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -225,6 +217,14 @@ func (p *GeofenceHardwareProxy) SetFusedGeofenceHardware(
 func (p *GeofenceHardwareProxy) GetMonitoringTypes(
 	ctx context.Context,
 ) (_result []int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGeofenceHardware, MethodIGeofenceHardwareGetMonitoringTypes)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareGetMonitoringTypes, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareGetMonitoringTypes, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -232,13 +232,18 @@ func (p *GeofenceHardwareProxy) GetMonitoringTypes(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGeofenceHardware)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGeofenceHardware, MethodIGeofenceHardwareGetMonitoringTypes)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGeofenceHardware, MethodIGeofenceHardwareGetMonitoringTypes, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareGetMonitoringTypes, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -283,6 +288,14 @@ func (p *GeofenceHardwareProxy) GetStatusOfMonitoringType(
 	ctx context.Context,
 	monitoringType int32,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGeofenceHardware, MethodIGeofenceHardwareGetStatusOfMonitoringType)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareGetStatusOfMonitoringType, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareGetStatusOfMonitoringType, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -290,19 +303,13 @@ func (p *GeofenceHardwareProxy) GetStatusOfMonitoringType(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGeofenceHardware)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGeofenceHardware, MethodIGeofenceHardwareGetStatusOfMonitoringType)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(monitoringType)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareGetStatusOfMonitoringType, _di, _err)
 				}
 			case 0:
@@ -310,13 +317,7 @@ func (p *GeofenceHardwareProxy) GetStatusOfMonitoringType(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGeofenceHardware, MethodIGeofenceHardwareGetStatusOfMonitoringType)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGeofenceHardware, MethodIGeofenceHardwareGetStatusOfMonitoringType, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -350,26 +351,27 @@ func (p *GeofenceHardwareProxy) AddCircularFence(
 	request GeofenceHardwareRequestParcelable,
 	callback IGeofenceHardwareCallback,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGeofenceHardware, MethodIGeofenceHardwareAddCircularFence)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareAddCircularFence, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/hardware/location/GeofenceHardwareRequestParcelable;", "Landroid/hardware/location/IGeofenceHardwareCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareAddCircularFence, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareAddCircularFence, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIGeofenceHardware)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGeofenceHardware, MethodIGeofenceHardwareAddCircularFence)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/hardware/location/GeofenceHardwareRequestParcelable;",
-		"Landroid/hardware/location/IGeofenceHardwareCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(monitoringType)
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
@@ -379,11 +381,10 @@ func (p *GeofenceHardwareProxy) AddCircularFence(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareAddCircularFence, _di, _err)
 				}
 			case 0:
@@ -400,13 +401,7 @@ func (p *GeofenceHardwareProxy) AddCircularFence(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGeofenceHardware, MethodIGeofenceHardwareAddCircularFence)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGeofenceHardware, MethodIGeofenceHardwareAddCircularFence, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -447,6 +442,14 @@ func (p *GeofenceHardwareProxy) RemoveGeofence(
 	id int32,
 	monitoringType int32,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGeofenceHardware, MethodIGeofenceHardwareRemoveGeofence)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareRemoveGeofence, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareRemoveGeofence, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -454,21 +457,14 @@ func (p *GeofenceHardwareProxy) RemoveGeofence(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGeofenceHardware)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGeofenceHardware, MethodIGeofenceHardwareRemoveGeofence)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(id)
 		_data.WriteInt32(monitoringType)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareRemoveGeofence, _di, _err)
 				}
 			case 0:
@@ -478,13 +474,7 @@ func (p *GeofenceHardwareProxy) RemoveGeofence(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGeofenceHardware, MethodIGeofenceHardwareRemoveGeofence)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGeofenceHardware, MethodIGeofenceHardwareRemoveGeofence, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -517,6 +507,14 @@ func (p *GeofenceHardwareProxy) PauseGeofence(
 	id int32,
 	monitoringType int32,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGeofenceHardware, MethodIGeofenceHardwarePauseGeofence)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwarePauseGeofence, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwarePauseGeofence, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -524,21 +522,14 @@ func (p *GeofenceHardwareProxy) PauseGeofence(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGeofenceHardware)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGeofenceHardware, MethodIGeofenceHardwarePauseGeofence)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(id)
 		_data.WriteInt32(monitoringType)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwarePauseGeofence, _di, _err)
 				}
 			case 0:
@@ -548,13 +539,7 @@ func (p *GeofenceHardwareProxy) PauseGeofence(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGeofenceHardware, MethodIGeofenceHardwarePauseGeofence)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGeofenceHardware, MethodIGeofenceHardwarePauseGeofence, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -588,6 +573,14 @@ func (p *GeofenceHardwareProxy) ResumeGeofence(
 	monitoringType int32,
 	monitorTransitions int32,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGeofenceHardware, MethodIGeofenceHardwareResumeGeofence)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareResumeGeofence, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareResumeGeofence, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -595,23 +588,15 @@ func (p *GeofenceHardwareProxy) ResumeGeofence(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGeofenceHardware)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGeofenceHardware, MethodIGeofenceHardwareResumeGeofence)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(id)
 		_data.WriteInt32(monitoringType)
 		_data.WriteInt32(monitorTransitions)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareResumeGeofence, _di, _err)
 				}
 			case 0:
@@ -623,13 +608,7 @@ func (p *GeofenceHardwareProxy) ResumeGeofence(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGeofenceHardware, MethodIGeofenceHardwareResumeGeofence)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGeofenceHardware, MethodIGeofenceHardwareResumeGeofence, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -662,35 +641,36 @@ func (p *GeofenceHardwareProxy) RegisterForMonitorStateChangeCallback(
 	monitoringType int32,
 	callback IGeofenceHardwareMonitorCallback,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGeofenceHardware, MethodIGeofenceHardwareRegisterForMonitorStateChangeCallback)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareRegisterForMonitorStateChangeCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/hardware/location/IGeofenceHardwareMonitorCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareRegisterForMonitorStateChangeCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareRegisterForMonitorStateChangeCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIGeofenceHardware)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGeofenceHardware, MethodIGeofenceHardwareRegisterForMonitorStateChangeCallback)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/hardware/location/IGeofenceHardwareMonitorCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(monitoringType)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareRegisterForMonitorStateChangeCallback, _di, _err)
 				}
 			case 0:
@@ -702,13 +682,7 @@ func (p *GeofenceHardwareProxy) RegisterForMonitorStateChangeCallback(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGeofenceHardware, MethodIGeofenceHardwareRegisterForMonitorStateChangeCallback)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGeofenceHardware, MethodIGeofenceHardwareRegisterForMonitorStateChangeCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -749,35 +723,36 @@ func (p *GeofenceHardwareProxy) UnregisterForMonitorStateChangeCallback(
 	monitoringType int32,
 	callback IGeofenceHardwareMonitorCallback,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGeofenceHardware, MethodIGeofenceHardwareUnregisterForMonitorStateChangeCallback)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareUnregisterForMonitorStateChangeCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/hardware/location/IGeofenceHardwareMonitorCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareUnregisterForMonitorStateChangeCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareUnregisterForMonitorStateChangeCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIGeofenceHardware)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGeofenceHardware, MethodIGeofenceHardwareUnregisterForMonitorStateChangeCallback)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/hardware/location/IGeofenceHardwareMonitorCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(monitoringType)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGeofenceHardware+"."+MethodIGeofenceHardwareUnregisterForMonitorStateChangeCallback, _di, _err)
 				}
 			case 0:
@@ -789,13 +764,7 @@ func (p *GeofenceHardwareProxy) UnregisterForMonitorStateChangeCallback(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGeofenceHardware, MethodIGeofenceHardwareUnregisterForMonitorStateChangeCallback)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGeofenceHardware, MethodIGeofenceHardwareUnregisterForMonitorStateChangeCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -839,9 +808,49 @@ type GeofenceHardwareStub struct {
 }
 
 var _ binder.TransactionReceiver = (*GeofenceHardwareStub)(nil)
+var _ binder.MethodResolver = (*GeofenceHardwareStub)(nil)
 
 func (s *GeofenceHardwareStub) Descriptor() string {
 	return DescriptorIGeofenceHardware
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*GeofenceHardwareStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIGeofenceHardware {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIGeofenceHardware, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIGeofenceHardwareSetGpsGeofenceHardware:
+		return binder.MethodMetadata{Code: TransactionIGeofenceHardwareSetGpsGeofenceHardware, Signature: []string{"Landroid/location/IGpsGeofenceHardware;"}}, nil
+	case MethodIGeofenceHardwareSetFusedGeofenceHardware:
+		return binder.MethodMetadata{Code: TransactionIGeofenceHardwareSetFusedGeofenceHardware, Signature: []string{"Landroid/location/IFusedGeofenceHardware;"}}, nil
+	case MethodIGeofenceHardwareGetMonitoringTypes:
+		return binder.MethodMetadata{Code: TransactionIGeofenceHardwareGetMonitoringTypes, Signature: []string{}}, nil
+	case MethodIGeofenceHardwareGetStatusOfMonitoringType:
+		return binder.MethodMetadata{Code: TransactionIGeofenceHardwareGetStatusOfMonitoringType, Signature: []string{"I"}}, nil
+	case MethodIGeofenceHardwareAddCircularFence:
+		return binder.MethodMetadata{Code: TransactionIGeofenceHardwareAddCircularFence, Signature: []string{"I", "Landroid/hardware/location/GeofenceHardwareRequestParcelable;", "Landroid/hardware/location/IGeofenceHardwareCallback;"}}, nil
+	case MethodIGeofenceHardwareRemoveGeofence:
+		return binder.MethodMetadata{Code: TransactionIGeofenceHardwareRemoveGeofence, Signature: []string{"I", "I"}}, nil
+	case MethodIGeofenceHardwarePauseGeofence:
+		return binder.MethodMetadata{Code: TransactionIGeofenceHardwarePauseGeofence, Signature: []string{"I", "I"}}, nil
+	case MethodIGeofenceHardwareResumeGeofence:
+		return binder.MethodMetadata{Code: TransactionIGeofenceHardwareResumeGeofence, Signature: []string{"I", "I", "I"}}, nil
+	case MethodIGeofenceHardwareRegisterForMonitorStateChangeCallback:
+		return binder.MethodMetadata{Code: TransactionIGeofenceHardwareRegisterForMonitorStateChangeCallback, Signature: []string{"I", "Landroid/hardware/location/IGeofenceHardwareMonitorCallback;"}}, nil
+	case MethodIGeofenceHardwareUnregisterForMonitorStateChangeCallback:
+		return binder.MethodMetadata{Code: TransactionIGeofenceHardwareUnregisterForMonitorStateChangeCallback, Signature: []string{"I", "Landroid/hardware/location/IGeofenceHardwareMonitorCallback;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *GeofenceHardwareStub) OnTransaction(

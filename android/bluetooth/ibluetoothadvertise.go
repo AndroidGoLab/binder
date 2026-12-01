@@ -82,33 +82,27 @@ func (p *BluetoothAdvertiseProxy) StartAdvertisingSet(
 	callback le.IAdvertisingSetCallback,
 	attributionSource content.AttributionSource,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseStartAdvertisingSet)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseStartAdvertisingSet, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/le/AdvertisingSetParameters;", "Landroid/bluetooth/le/AdvertiseData;", "Landroid/bluetooth/le/AdvertiseData;", "Landroid/bluetooth/le/PeriodicAdvertisingParameters;", "Landroid/bluetooth/le/AdvertiseData;", "I", "I", "Landroid/bluetooth/IBluetoothGattServerCallback;", "Landroid/bluetooth/le/IAdvertisingSetCallback;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseStartAdvertisingSet, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseStartAdvertisingSet, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothAdvertise)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseStartAdvertisingSet)
-	_compiledDescs := []string{
-		"Landroid/bluetooth/le/AdvertisingSetParameters;",
-		"Landroid/bluetooth/le/AdvertiseData;",
-		"Landroid/bluetooth/le/AdvertiseData;",
-		"Landroid/bluetooth/le/PeriodicAdvertisingParameters;",
-		"Landroid/bluetooth/le/AdvertiseData;",
-		"I",
-		"I",
-		"Landroid/bluetooth/IBluetoothGattServerCallback;",
-		"Landroid/bluetooth/le/IAdvertisingSetCallback;",
-		"Landroid/content/AttributionSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := parameters.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -142,11 +136,10 @@ func (p *BluetoothAdvertiseProxy) StartAdvertisingSet(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseStartAdvertisingSet, _di, _err)
 				}
 			case 0:
@@ -194,13 +187,7 @@ func (p *BluetoothAdvertiseProxy) StartAdvertisingSet(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseStartAdvertisingSet)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseStartAdvertisingSet, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -236,25 +223,27 @@ func (p *BluetoothAdvertiseProxy) StopAdvertisingSet(
 	callback le.IAdvertisingSetCallback,
 	attributionSource content.AttributionSource,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseStopAdvertisingSet)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseStopAdvertisingSet, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/le/IAdvertisingSetCallback;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseStopAdvertisingSet, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseStopAdvertisingSet, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothAdvertise)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseStopAdvertisingSet)
-	_compiledDescs := []string{
-		"Landroid/bluetooth/le/IAdvertisingSetCallback;",
-		"Landroid/content/AttributionSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -263,11 +252,10 @@ func (p *BluetoothAdvertiseProxy) StopAdvertisingSet(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseStopAdvertisingSet, _di, _err)
 				}
 			case 0:
@@ -282,13 +270,7 @@ func (p *BluetoothAdvertiseProxy) StopAdvertisingSet(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseStopAdvertisingSet)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseStopAdvertisingSet, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -324,36 +306,37 @@ func (p *BluetoothAdvertiseProxy) GetOwnAddress(
 	advertiserId int32,
 	attributionSource content.AttributionSource,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseGetOwnAddress)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseGetOwnAddress, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/content/AttributionSource;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseGetOwnAddress, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseGetOwnAddress, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothAdvertise)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseGetOwnAddress)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/content/AttributionSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(advertiserId)
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseGetOwnAddress, _di, _err)
 				}
 			case 0:
@@ -366,13 +349,7 @@ func (p *BluetoothAdvertiseProxy) GetOwnAddress(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseGetOwnAddress)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseGetOwnAddress, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -411,28 +388,27 @@ func (p *BluetoothAdvertiseProxy) EnableAdvertisingSet(
 	maxExtAdvEvents int32,
 	attributionSource content.AttributionSource,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseEnableAdvertisingSet)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseEnableAdvertisingSet, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z", "I", "I", "Landroid/content/AttributionSource;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseEnableAdvertisingSet, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseEnableAdvertisingSet, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothAdvertise)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseEnableAdvertisingSet)
-	_compiledDescs := []string{
-		"I",
-		"Z",
-		"I",
-		"I",
-		"Landroid/content/AttributionSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(advertiserId)
 		_data.WriteBool(enable)
 		_data.WriteInt32(duration)
@@ -442,11 +418,10 @@ func (p *BluetoothAdvertiseProxy) EnableAdvertisingSet(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseEnableAdvertisingSet, _di, _err)
 				}
 			case 0:
@@ -465,13 +440,7 @@ func (p *BluetoothAdvertiseProxy) EnableAdvertisingSet(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseEnableAdvertisingSet)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseEnableAdvertisingSet, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -508,26 +477,27 @@ func (p *BluetoothAdvertiseProxy) SetAdvertisingData(
 	data le.AdvertiseData,
 	attributionSource content.AttributionSource,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseSetAdvertisingData)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseSetAdvertisingData, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/bluetooth/le/AdvertiseData;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseSetAdvertisingData, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseSetAdvertisingData, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothAdvertise)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseSetAdvertisingData)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/bluetooth/le/AdvertiseData;",
-		"Landroid/content/AttributionSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(advertiserId)
 		_data.WriteInt32(1)
 		if _err := data.MarshalParcel(ctx, _data); _err != nil {
@@ -538,11 +508,10 @@ func (p *BluetoothAdvertiseProxy) SetAdvertisingData(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseSetAdvertisingData, _di, _err)
 				}
 			case 0:
@@ -560,13 +529,7 @@ func (p *BluetoothAdvertiseProxy) SetAdvertisingData(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseSetAdvertisingData)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseSetAdvertisingData, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -603,26 +566,27 @@ func (p *BluetoothAdvertiseProxy) SetScanResponseData(
 	data le.AdvertiseData,
 	attributionSource content.AttributionSource,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseSetScanResponseData)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseSetScanResponseData, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/bluetooth/le/AdvertiseData;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseSetScanResponseData, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseSetScanResponseData, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothAdvertise)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseSetScanResponseData)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/bluetooth/le/AdvertiseData;",
-		"Landroid/content/AttributionSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(advertiserId)
 		_data.WriteInt32(1)
 		if _err := data.MarshalParcel(ctx, _data); _err != nil {
@@ -633,11 +597,10 @@ func (p *BluetoothAdvertiseProxy) SetScanResponseData(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseSetScanResponseData, _di, _err)
 				}
 			case 0:
@@ -655,13 +618,7 @@ func (p *BluetoothAdvertiseProxy) SetScanResponseData(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseSetScanResponseData)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseSetScanResponseData, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -698,26 +655,27 @@ func (p *BluetoothAdvertiseProxy) SetAdvertisingParameters(
 	parameters le.AdvertisingSetParameters,
 	attributionSource content.AttributionSource,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseSetAdvertisingParameters)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseSetAdvertisingParameters, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/bluetooth/le/AdvertisingSetParameters;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseSetAdvertisingParameters, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseSetAdvertisingParameters, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothAdvertise)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseSetAdvertisingParameters)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/bluetooth/le/AdvertisingSetParameters;",
-		"Landroid/content/AttributionSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(advertiserId)
 		_data.WriteInt32(1)
 		if _err := parameters.MarshalParcel(ctx, _data); _err != nil {
@@ -728,11 +686,10 @@ func (p *BluetoothAdvertiseProxy) SetAdvertisingParameters(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseSetAdvertisingParameters, _di, _err)
 				}
 			case 0:
@@ -750,13 +707,7 @@ func (p *BluetoothAdvertiseProxy) SetAdvertisingParameters(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseSetAdvertisingParameters)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseSetAdvertisingParameters, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -793,26 +744,27 @@ func (p *BluetoothAdvertiseProxy) SetPeriodicAdvertisingParameters(
 	parameters le.PeriodicAdvertisingParameters,
 	attributionSource content.AttributionSource,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseSetPeriodicAdvertisingParameters)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseSetPeriodicAdvertisingParameters, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/bluetooth/le/PeriodicAdvertisingParameters;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseSetPeriodicAdvertisingParameters, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseSetPeriodicAdvertisingParameters, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothAdvertise)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseSetPeriodicAdvertisingParameters)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/bluetooth/le/PeriodicAdvertisingParameters;",
-		"Landroid/content/AttributionSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(advertiserId)
 		_data.WriteInt32(1)
 		if _err := parameters.MarshalParcel(ctx, _data); _err != nil {
@@ -823,11 +775,10 @@ func (p *BluetoothAdvertiseProxy) SetPeriodicAdvertisingParameters(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseSetPeriodicAdvertisingParameters, _di, _err)
 				}
 			case 0:
@@ -845,13 +796,7 @@ func (p *BluetoothAdvertiseProxy) SetPeriodicAdvertisingParameters(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseSetPeriodicAdvertisingParameters)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseSetPeriodicAdvertisingParameters, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -888,26 +833,27 @@ func (p *BluetoothAdvertiseProxy) SetPeriodicAdvertisingData(
 	data le.AdvertiseData,
 	attributionSource content.AttributionSource,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseSetPeriodicAdvertisingData)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseSetPeriodicAdvertisingData, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/bluetooth/le/AdvertiseData;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseSetPeriodicAdvertisingData, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseSetPeriodicAdvertisingData, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothAdvertise)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseSetPeriodicAdvertisingData)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/bluetooth/le/AdvertiseData;",
-		"Landroid/content/AttributionSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(advertiserId)
 		_data.WriteInt32(1)
 		if _err := data.MarshalParcel(ctx, _data); _err != nil {
@@ -918,11 +864,10 @@ func (p *BluetoothAdvertiseProxy) SetPeriodicAdvertisingData(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseSetPeriodicAdvertisingData, _di, _err)
 				}
 			case 0:
@@ -940,13 +885,7 @@ func (p *BluetoothAdvertiseProxy) SetPeriodicAdvertisingData(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseSetPeriodicAdvertisingData)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseSetPeriodicAdvertisingData, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -983,26 +922,27 @@ func (p *BluetoothAdvertiseProxy) SetPeriodicAdvertisingEnable(
 	enable bool,
 	attributionSource content.AttributionSource,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseSetPeriodicAdvertisingEnable)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseSetPeriodicAdvertisingEnable, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z", "Landroid/content/AttributionSource;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseSetPeriodicAdvertisingEnable, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseSetPeriodicAdvertisingEnable, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothAdvertise)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseSetPeriodicAdvertisingEnable)
-	_compiledDescs := []string{
-		"I",
-		"Z",
-		"Landroid/content/AttributionSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(advertiserId)
 		_data.WriteBool(enable)
 		_data.WriteInt32(1)
@@ -1010,11 +950,10 @@ func (p *BluetoothAdvertiseProxy) SetPeriodicAdvertisingEnable(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothAdvertise+"."+MethodIBluetoothAdvertiseSetPeriodicAdvertisingEnable, _di, _err)
 				}
 			case 0:
@@ -1029,13 +968,7 @@ func (p *BluetoothAdvertiseProxy) SetPeriodicAdvertisingEnable(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseSetPeriodicAdvertisingEnable)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothAdvertise, MethodIBluetoothAdvertiseSetPeriodicAdvertisingEnable, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1074,9 +1007,49 @@ type BluetoothAdvertiseStub struct {
 }
 
 var _ binder.TransactionReceiver = (*BluetoothAdvertiseStub)(nil)
+var _ binder.MethodResolver = (*BluetoothAdvertiseStub)(nil)
 
 func (s *BluetoothAdvertiseStub) Descriptor() string {
 	return DescriptorIBluetoothAdvertise
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*BluetoothAdvertiseStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIBluetoothAdvertise {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIBluetoothAdvertise, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIBluetoothAdvertiseStartAdvertisingSet:
+		return binder.MethodMetadata{Code: TransactionIBluetoothAdvertiseStartAdvertisingSet, Signature: []string{"Landroid/bluetooth/le/AdvertisingSetParameters;", "Landroid/bluetooth/le/AdvertiseData;", "Landroid/bluetooth/le/AdvertiseData;", "Landroid/bluetooth/le/PeriodicAdvertisingParameters;", "Landroid/bluetooth/le/AdvertiseData;", "I", "I", "Landroid/bluetooth/IBluetoothGattServerCallback;", "Landroid/bluetooth/le/IAdvertisingSetCallback;", "Landroid/content/AttributionSource;"}}, nil
+	case MethodIBluetoothAdvertiseStopAdvertisingSet:
+		return binder.MethodMetadata{Code: TransactionIBluetoothAdvertiseStopAdvertisingSet, Signature: []string{"Landroid/bluetooth/le/IAdvertisingSetCallback;", "Landroid/content/AttributionSource;"}}, nil
+	case MethodIBluetoothAdvertiseGetOwnAddress:
+		return binder.MethodMetadata{Code: TransactionIBluetoothAdvertiseGetOwnAddress, Signature: []string{"I", "Landroid/content/AttributionSource;"}}, nil
+	case MethodIBluetoothAdvertiseEnableAdvertisingSet:
+		return binder.MethodMetadata{Code: TransactionIBluetoothAdvertiseEnableAdvertisingSet, Signature: []string{"I", "Z", "I", "I", "Landroid/content/AttributionSource;"}}, nil
+	case MethodIBluetoothAdvertiseSetAdvertisingData:
+		return binder.MethodMetadata{Code: TransactionIBluetoothAdvertiseSetAdvertisingData, Signature: []string{"I", "Landroid/bluetooth/le/AdvertiseData;", "Landroid/content/AttributionSource;"}}, nil
+	case MethodIBluetoothAdvertiseSetScanResponseData:
+		return binder.MethodMetadata{Code: TransactionIBluetoothAdvertiseSetScanResponseData, Signature: []string{"I", "Landroid/bluetooth/le/AdvertiseData;", "Landroid/content/AttributionSource;"}}, nil
+	case MethodIBluetoothAdvertiseSetAdvertisingParameters:
+		return binder.MethodMetadata{Code: TransactionIBluetoothAdvertiseSetAdvertisingParameters, Signature: []string{"I", "Landroid/bluetooth/le/AdvertisingSetParameters;", "Landroid/content/AttributionSource;"}}, nil
+	case MethodIBluetoothAdvertiseSetPeriodicAdvertisingParameters:
+		return binder.MethodMetadata{Code: TransactionIBluetoothAdvertiseSetPeriodicAdvertisingParameters, Signature: []string{"I", "Landroid/bluetooth/le/PeriodicAdvertisingParameters;", "Landroid/content/AttributionSource;"}}, nil
+	case MethodIBluetoothAdvertiseSetPeriodicAdvertisingData:
+		return binder.MethodMetadata{Code: TransactionIBluetoothAdvertiseSetPeriodicAdvertisingData, Signature: []string{"I", "Landroid/bluetooth/le/AdvertiseData;", "Landroid/content/AttributionSource;"}}, nil
+	case MethodIBluetoothAdvertiseSetPeriodicAdvertisingEnable:
+		return binder.MethodMetadata{Code: TransactionIBluetoothAdvertiseSetPeriodicAdvertisingEnable, Signature: []string{"I", "Z", "Landroid/content/AttributionSource;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *BluetoothAdvertiseStub) OnTransaction(

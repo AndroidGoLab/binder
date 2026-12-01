@@ -66,6 +66,14 @@ func (p *OptionsServiceProxy) GetVersion(
 	ctx context.Context,
 	optionsServiceHandle int32,
 ) (_result common.StatusCode, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOptionsService, MethodIOptionsServiceGetVersion)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceGetVersion, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceGetVersion, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -73,19 +81,13 @@ func (p *OptionsServiceProxy) GetVersion(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOptionsService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOptionsService, MethodIOptionsServiceGetVersion)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(optionsServiceHandle)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceGetVersion, _di, _err)
 				}
 			case 0:
@@ -93,13 +95,7 @@ func (p *OptionsServiceProxy) GetVersion(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOptionsService, MethodIOptionsServiceGetVersion)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOptionsService, MethodIOptionsServiceGetVersion, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -139,26 +135,27 @@ func (p *OptionsServiceProxy) AddListener(
 	optionsServiceListenerHdl common.UceLong,
 ) (_result common.StatusCode, _outOptionsServiceListenerHdl common.UceLong, _err error) {
 	_outOptionsServiceListenerHdl = optionsServiceListenerHdl
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOptionsService, MethodIOptionsServiceAddListener)
+	if _err != nil {
+		return _result, _outOptionsServiceListenerHdl, fmt.Errorf("resolving %s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceAddListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Lcom/android/ims/internal/uce/options/IOptionsListener;", "Lcom/android/ims/internal/uce/common/UceLong;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, _outOptionsServiceListenerHdl, fmt.Errorf("%s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceAddListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOptionsService+"."+MethodIOptionsServiceAddListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIOptionsService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOptionsService, MethodIOptionsServiceAddListener)
-	_compiledDescs := []string{
-		"I",
-		"Lcom/android/ims/internal/uce/options/IOptionsListener;",
-		"Lcom/android/ims/internal/uce/common/UceLong;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(optionsServiceHandle)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(optionsListener), p.Remote.Transport()); _err != nil {
 			return _result, _outOptionsServiceListenerHdl, _err
@@ -168,11 +165,10 @@ func (p *OptionsServiceProxy) AddListener(
 			return _result, _outOptionsServiceListenerHdl, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, _outOptionsServiceListenerHdl, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceAddListener, _di, _err)
 				}
 			case 0:
@@ -189,13 +185,7 @@ func (p *OptionsServiceProxy) AddListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOptionsService, MethodIOptionsServiceAddListener)
-	if _err != nil {
-		return _result, _outOptionsServiceListenerHdl, fmt.Errorf("resolving %s.%s: %w", DescriptorIOptionsService, MethodIOptionsServiceAddListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -271,6 +261,14 @@ func (p *OptionsServiceProxy) RemoveListener(
 	optionsServiceHandle int32,
 	optionsServiceListenerHdl common.UceLong,
 ) (_result common.StatusCode, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOptionsService, MethodIOptionsServiceRemoveListener)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceRemoveListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Lcom/android/ims/internal/uce/common/UceLong;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceRemoveListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -278,24 +276,17 @@ func (p *OptionsServiceProxy) RemoveListener(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOptionsService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOptionsService, MethodIOptionsServiceRemoveListener)
-	_compiledDescs := []string{
-		"I",
-		"Lcom/android/ims/internal/uce/common/UceLong;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(optionsServiceHandle)
 		_data.WriteInt32(1)
 		if _err := optionsServiceListenerHdl.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceRemoveListener, _di, _err)
 				}
 			case 0:
@@ -308,13 +299,7 @@ func (p *OptionsServiceProxy) RemoveListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOptionsService, MethodIOptionsServiceRemoveListener)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOptionsService, MethodIOptionsServiceRemoveListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -353,6 +338,14 @@ func (p *OptionsServiceProxy) SetMyInfo(
 	capInfo common.CapInfo,
 	reqUserData int32,
 ) (_result common.StatusCode, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOptionsService, MethodIOptionsServiceSetMyInfo)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceSetMyInfo, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Lcom/android/ims/internal/uce/common/CapInfo;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceSetMyInfo, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -360,14 +353,7 @@ func (p *OptionsServiceProxy) SetMyInfo(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOptionsService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOptionsService, MethodIOptionsServiceSetMyInfo)
-	_compiledDescs := []string{
-		"I",
-		"Lcom/android/ims/internal/uce/common/CapInfo;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(optionsServiceHandle)
 		_data.WriteInt32(1)
 		if _err := capInfo.MarshalParcel(ctx, _data); _err != nil {
@@ -375,11 +361,10 @@ func (p *OptionsServiceProxy) SetMyInfo(
 		}
 		_data.WriteInt32(reqUserData)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceSetMyInfo, _di, _err)
 				}
 			case 0:
@@ -394,13 +379,7 @@ func (p *OptionsServiceProxy) SetMyInfo(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOptionsService, MethodIOptionsServiceSetMyInfo)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOptionsService, MethodIOptionsServiceSetMyInfo, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -438,6 +417,14 @@ func (p *OptionsServiceProxy) GetMyInfo(
 	optionsServiceHandle int32,
 	reqUserdata int32,
 ) (_result common.StatusCode, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOptionsService, MethodIOptionsServiceGetMyInfo)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceGetMyInfo, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceGetMyInfo, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -445,21 +432,14 @@ func (p *OptionsServiceProxy) GetMyInfo(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOptionsService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOptionsService, MethodIOptionsServiceGetMyInfo)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(optionsServiceHandle)
 		_data.WriteInt32(reqUserdata)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceGetMyInfo, _di, _err)
 				}
 			case 0:
@@ -469,13 +449,7 @@ func (p *OptionsServiceProxy) GetMyInfo(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOptionsService, MethodIOptionsServiceGetMyInfo)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOptionsService, MethodIOptionsServiceGetMyInfo, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -514,6 +488,14 @@ func (p *OptionsServiceProxy) GetContactCap(
 	remoteURI string,
 	reqUserData int32,
 ) (_result common.StatusCode, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOptionsService, MethodIOptionsServiceGetContactCap)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceGetContactCap, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceGetContactCap, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -521,23 +503,15 @@ func (p *OptionsServiceProxy) GetContactCap(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOptionsService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOptionsService, MethodIOptionsServiceGetContactCap)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(optionsServiceHandle)
 		_data.WriteString16(remoteURI)
 		_data.WriteInt32(reqUserData)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceGetContactCap, _di, _err)
 				}
 			case 0:
@@ -549,13 +523,7 @@ func (p *OptionsServiceProxy) GetContactCap(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOptionsService, MethodIOptionsServiceGetContactCap)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOptionsService, MethodIOptionsServiceGetContactCap, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -594,6 +562,14 @@ func (p *OptionsServiceProxy) GetContactListCap(
 	remoteURIList []string,
 	reqUserData int32,
 ) (_result common.StatusCode, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOptionsService, MethodIOptionsServiceGetContactListCap)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceGetContactListCap, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "[Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceGetContactListCap, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -601,14 +577,7 @@ func (p *OptionsServiceProxy) GetContactListCap(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOptionsService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOptionsService, MethodIOptionsServiceGetContactListCap)
-	_compiledDescs := []string{
-		"I",
-		"[Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(optionsServiceHandle)
 		if remoteURIList == nil {
 			_data.WriteInt32(-1)
@@ -620,11 +589,10 @@ func (p *OptionsServiceProxy) GetContactListCap(
 		}
 		_data.WriteInt32(reqUserData)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceGetContactListCap, _di, _err)
 				}
 			case 0:
@@ -643,13 +611,7 @@ func (p *OptionsServiceProxy) GetContactListCap(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOptionsService, MethodIOptionsServiceGetContactListCap)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOptionsService, MethodIOptionsServiceGetContactListCap, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -691,6 +653,14 @@ func (p *OptionsServiceProxy) ResponseIncomingOptions(
 	capInfo OptionsCapInfo,
 	bContactInBL bool,
 ) (_result common.StatusCode, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOptionsService, MethodIOptionsServiceResponseIncomingOptions)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceResponseIncomingOptions, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "I", "Ljava/lang/String;", "Lcom/android/ims/internal/uce/options/OptionsCapInfo;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceResponseIncomingOptions, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -698,17 +668,7 @@ func (p *OptionsServiceProxy) ResponseIncomingOptions(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOptionsService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOptionsService, MethodIOptionsServiceResponseIncomingOptions)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"I",
-		"Ljava/lang/String;",
-		"Lcom/android/ims/internal/uce/options/OptionsCapInfo;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(optionsServiceHandle)
 		_data.WriteInt32(tId)
 		_data.WriteInt32(sipResponseCode)
@@ -719,11 +679,10 @@ func (p *OptionsServiceProxy) ResponseIncomingOptions(
 		}
 		_data.WriteBool(bContactInBL)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOptionsService+"."+MethodIOptionsServiceResponseIncomingOptions, _di, _err)
 				}
 			case 0:
@@ -744,13 +703,7 @@ func (p *OptionsServiceProxy) ResponseIncomingOptions(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOptionsService, MethodIOptionsServiceResponseIncomingOptions)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOptionsService, MethodIOptionsServiceResponseIncomingOptions, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -791,9 +744,45 @@ type OptionsServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*OptionsServiceStub)(nil)
+var _ binder.MethodResolver = (*OptionsServiceStub)(nil)
 
 func (s *OptionsServiceStub) Descriptor() string {
 	return DescriptorIOptionsService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*OptionsServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIOptionsService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIOptionsService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIOptionsServiceGetVersion:
+		return binder.MethodMetadata{Code: TransactionIOptionsServiceGetVersion, Signature: []string{"I"}}, nil
+	case MethodIOptionsServiceAddListener:
+		return binder.MethodMetadata{Code: TransactionIOptionsServiceAddListener, Signature: []string{"I", "Lcom/android/ims/internal/uce/options/IOptionsListener;", "Lcom/android/ims/internal/uce/common/UceLong;"}}, nil
+	case MethodIOptionsServiceRemoveListener:
+		return binder.MethodMetadata{Code: TransactionIOptionsServiceRemoveListener, Signature: []string{"I", "Lcom/android/ims/internal/uce/common/UceLong;"}}, nil
+	case MethodIOptionsServiceSetMyInfo:
+		return binder.MethodMetadata{Code: TransactionIOptionsServiceSetMyInfo, Signature: []string{"I", "Lcom/android/ims/internal/uce/common/CapInfo;", "I"}}, nil
+	case MethodIOptionsServiceGetMyInfo:
+		return binder.MethodMetadata{Code: TransactionIOptionsServiceGetMyInfo, Signature: []string{"I", "I"}}, nil
+	case MethodIOptionsServiceGetContactCap:
+		return binder.MethodMetadata{Code: TransactionIOptionsServiceGetContactCap, Signature: []string{"I", "Ljava/lang/String;", "I"}}, nil
+	case MethodIOptionsServiceGetContactListCap:
+		return binder.MethodMetadata{Code: TransactionIOptionsServiceGetContactListCap, Signature: []string{"I", "[Ljava/lang/String;", "I"}}, nil
+	case MethodIOptionsServiceResponseIncomingOptions:
+		return binder.MethodMetadata{Code: TransactionIOptionsServiceResponseIncomingOptions, Signature: []string{"I", "I", "I", "Ljava/lang/String;", "Lcom/android/ims/internal/uce/options/OptionsCapInfo;", "Z"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *OptionsServiceStub) OnTransaction(

@@ -264,34 +264,36 @@ func (p *AudioFlingerServiceProxy) CreateTrack(
 	ctx context.Context,
 	request CreateTrackRequest,
 ) (_result CreateTrackResponse, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceCreateTrack)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceCreateTrack, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/CreateTrackRequest;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceCreateTrack, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceCreateTrack, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceCreateTrack)
-	_compiledDescs := []string{
-		"Landroid/media/CreateTrackRequest;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceCreateTrack, _di, _err)
 				}
 			case 0:
@@ -302,13 +304,7 @@ func (p *AudioFlingerServiceProxy) CreateTrack(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceCreateTrack)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceCreateTrack, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -353,34 +349,36 @@ func (p *AudioFlingerServiceProxy) CreateRecord(
 	ctx context.Context,
 	request CreateRecordRequest,
 ) (_result CreateRecordResponse, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceCreateRecord)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceCreateRecord, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/CreateRecordRequest;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceCreateRecord, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceCreateRecord, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceCreateRecord)
-	_compiledDescs := []string{
-		"Landroid/media/CreateRecordRequest;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceCreateRecord, _di, _err)
 				}
 			case 0:
@@ -391,13 +389,7 @@ func (p *AudioFlingerServiceProxy) CreateRecord(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceCreateRecord)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceCreateRecord, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -442,6 +434,14 @@ func (p *AudioFlingerServiceProxy) SampleRate(
 	ctx context.Context,
 	ioHandle int32,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSampleRate)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSampleRate, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSampleRate, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -449,19 +449,13 @@ func (p *AudioFlingerServiceProxy) SampleRate(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSampleRate)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(ioHandle)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSampleRate, _di, _err)
 				}
 			case 0:
@@ -469,13 +463,7 @@ func (p *AudioFlingerServiceProxy) SampleRate(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSampleRate)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSampleRate, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -507,6 +495,14 @@ func (p *AudioFlingerServiceProxy) Format(
 	ctx context.Context,
 	output int32,
 ) (_result common.AudioFormatDescription, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceFormat)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceFormat, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceFormat, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -514,19 +510,13 @@ func (p *AudioFlingerServiceProxy) Format(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceFormat)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(output)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceFormat, _di, _err)
 				}
 			case 0:
@@ -534,13 +524,7 @@ func (p *AudioFlingerServiceProxy) Format(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceFormat)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceFormat, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -577,6 +561,14 @@ func (p *AudioFlingerServiceProxy) FrameCount(
 	ctx context.Context,
 	ioHandle int32,
 ) (_result int64, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceFrameCount)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceFrameCount, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceFrameCount, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -584,19 +576,13 @@ func (p *AudioFlingerServiceProxy) FrameCount(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceFrameCount)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(ioHandle)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceFrameCount, _di, _err)
 				}
 			case 0:
@@ -604,13 +590,7 @@ func (p *AudioFlingerServiceProxy) FrameCount(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceFrameCount)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceFrameCount, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -642,6 +622,14 @@ func (p *AudioFlingerServiceProxy) Latency(
 	ctx context.Context,
 	output int32,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceLatency)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceLatency, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceLatency, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -649,19 +637,13 @@ func (p *AudioFlingerServiceProxy) Latency(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceLatency)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(output)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceLatency, _di, _err)
 				}
 			case 0:
@@ -669,13 +651,7 @@ func (p *AudioFlingerServiceProxy) Latency(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceLatency)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceLatency, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -707,6 +683,14 @@ func (p *AudioFlingerServiceProxy) SetMasterVolume(
 	ctx context.Context,
 	value float32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetMasterVolume)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetMasterVolume, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"F"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetMasterVolume, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -714,19 +698,13 @@ func (p *AudioFlingerServiceProxy) SetMasterVolume(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetMasterVolume)
-	_compiledDescs := []string{
-		"F",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteFloat32(value)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetMasterVolume, _di, _err)
 				}
 			case 0:
@@ -734,13 +712,7 @@ func (p *AudioFlingerServiceProxy) SetMasterVolume(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetMasterVolume)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetMasterVolume, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -767,6 +739,14 @@ func (p *AudioFlingerServiceProxy) SetMasterMute(
 	ctx context.Context,
 	muted bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetMasterMute)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetMasterMute, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetMasterMute, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -774,19 +754,13 @@ func (p *AudioFlingerServiceProxy) SetMasterMute(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetMasterMute)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(muted)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetMasterMute, _di, _err)
 				}
 			case 0:
@@ -794,13 +768,7 @@ func (p *AudioFlingerServiceProxy) SetMasterMute(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetMasterMute)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetMasterMute, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -826,6 +794,14 @@ func (p *AudioFlingerServiceProxy) SetMasterMute(
 func (p *AudioFlingerServiceProxy) MasterVolume(
 	ctx context.Context,
 ) (_result float32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceMasterVolume)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceMasterVolume, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceMasterVolume, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -833,13 +809,18 @@ func (p *AudioFlingerServiceProxy) MasterVolume(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceMasterVolume)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceMasterVolume, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceMasterVolume, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -870,6 +851,14 @@ func (p *AudioFlingerServiceProxy) MasterVolume(
 func (p *AudioFlingerServiceProxy) MasterMute(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceMasterMute)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceMasterMute, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceMasterMute, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -877,13 +866,18 @@ func (p *AudioFlingerServiceProxy) MasterMute(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceMasterMute)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceMasterMute, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceMasterMute, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -915,6 +909,14 @@ func (p *AudioFlingerServiceProxy) SetMasterBalance(
 	ctx context.Context,
 	balance float32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetMasterBalance)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetMasterBalance, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"F"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetMasterBalance, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -922,19 +924,13 @@ func (p *AudioFlingerServiceProxy) SetMasterBalance(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetMasterBalance)
-	_compiledDescs := []string{
-		"F",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteFloat32(balance)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetMasterBalance, _di, _err)
 				}
 			case 0:
@@ -942,13 +938,7 @@ func (p *AudioFlingerServiceProxy) SetMasterBalance(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetMasterBalance)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetMasterBalance, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -974,6 +964,14 @@ func (p *AudioFlingerServiceProxy) SetMasterBalance(
 func (p *AudioFlingerServiceProxy) GetMasterBalance(
 	ctx context.Context,
 ) (_result float32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetMasterBalance)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetMasterBalance, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetMasterBalance, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -981,13 +979,18 @@ func (p *AudioFlingerServiceProxy) GetMasterBalance(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetMasterBalance)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetMasterBalance, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetMasterBalance, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1021,6 +1024,14 @@ func (p *AudioFlingerServiceProxy) SetStreamVolume(
 	value float32,
 	output int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetStreamVolume)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetStreamVolume, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "F", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetStreamVolume, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1028,23 +1039,15 @@ func (p *AudioFlingerServiceProxy) SetStreamVolume(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetStreamVolume)
-	_compiledDescs := []string{
-		"I",
-		"F",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(stream))
 		_data.WriteFloat32(value)
 		_data.WriteInt32(output)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetStreamVolume, _di, _err)
 				}
 			case 0:
@@ -1056,13 +1059,7 @@ func (p *AudioFlingerServiceProxy) SetStreamVolume(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetStreamVolume)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetStreamVolume, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1090,6 +1087,14 @@ func (p *AudioFlingerServiceProxy) SetStreamMute(
 	stream common.AudioStreamType,
 	muted bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetStreamMute)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetStreamMute, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetStreamMute, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1097,21 +1102,14 @@ func (p *AudioFlingerServiceProxy) SetStreamMute(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetStreamMute)
-	_compiledDescs := []string{
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(stream))
 		_data.WriteBool(muted)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetStreamMute, _di, _err)
 				}
 			case 0:
@@ -1121,13 +1119,7 @@ func (p *AudioFlingerServiceProxy) SetStreamMute(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetStreamMute)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetStreamMute, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1155,6 +1147,14 @@ func (p *AudioFlingerServiceProxy) StreamVolume(
 	stream common.AudioStreamType,
 	output int32,
 ) (_result float32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceStreamVolume)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceStreamVolume, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceStreamVolume, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1162,21 +1162,14 @@ func (p *AudioFlingerServiceProxy) StreamVolume(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceStreamVolume)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(stream))
 		_data.WriteInt32(output)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceStreamVolume, _di, _err)
 				}
 			case 0:
@@ -1186,13 +1179,7 @@ func (p *AudioFlingerServiceProxy) StreamVolume(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceStreamVolume)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceStreamVolume, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1224,6 +1211,14 @@ func (p *AudioFlingerServiceProxy) StreamMute(
 	ctx context.Context,
 	stream common.AudioStreamType,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceStreamMute)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceStreamMute, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceStreamMute, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1231,19 +1226,13 @@ func (p *AudioFlingerServiceProxy) StreamMute(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceStreamMute)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(stream))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceStreamMute, _di, _err)
 				}
 			case 0:
@@ -1251,13 +1240,7 @@ func (p *AudioFlingerServiceProxy) StreamMute(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceStreamMute)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceStreamMute, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1289,6 +1272,14 @@ func (p *AudioFlingerServiceProxy) SetMode(
 	ctx context.Context,
 	mode common.AudioMode,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetMode)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetMode, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetMode, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1296,19 +1287,13 @@ func (p *AudioFlingerServiceProxy) SetMode(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetMode)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(mode))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetMode, _di, _err)
 				}
 			case 0:
@@ -1316,13 +1301,7 @@ func (p *AudioFlingerServiceProxy) SetMode(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetMode)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetMode, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1349,6 +1328,14 @@ func (p *AudioFlingerServiceProxy) SetMicMute(
 	ctx context.Context,
 	state bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetMicMute)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetMicMute, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetMicMute, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1356,19 +1343,13 @@ func (p *AudioFlingerServiceProxy) SetMicMute(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetMicMute)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(state)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetMicMute, _di, _err)
 				}
 			case 0:
@@ -1376,13 +1357,7 @@ func (p *AudioFlingerServiceProxy) SetMicMute(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetMicMute)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetMicMute, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1408,6 +1383,14 @@ func (p *AudioFlingerServiceProxy) SetMicMute(
 func (p *AudioFlingerServiceProxy) GetMicMute(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetMicMute)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetMicMute, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetMicMute, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1415,13 +1398,18 @@ func (p *AudioFlingerServiceProxy) GetMicMute(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetMicMute)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetMicMute, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetMicMute, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1454,6 +1442,14 @@ func (p *AudioFlingerServiceProxy) SetRecordSilenced(
 	portId int32,
 	silenced bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetRecordSilenced)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetRecordSilenced, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetRecordSilenced, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1461,21 +1457,14 @@ func (p *AudioFlingerServiceProxy) SetRecordSilenced(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetRecordSilenced)
-	_compiledDescs := []string{
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(portId)
 		_data.WriteBool(silenced)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetRecordSilenced, _di, _err)
 				}
 			case 0:
@@ -1485,13 +1474,7 @@ func (p *AudioFlingerServiceProxy) SetRecordSilenced(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetRecordSilenced)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetRecordSilenced, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1519,6 +1502,14 @@ func (p *AudioFlingerServiceProxy) SetParameters(
 	ioHandle int32,
 	keyValuePairs string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetParameters)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetParameters, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetParameters, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1526,21 +1517,14 @@ func (p *AudioFlingerServiceProxy) SetParameters(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetParameters)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(ioHandle)
 		_data.WriteString16(keyValuePairs)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetParameters, _di, _err)
 				}
 			case 0:
@@ -1550,13 +1534,7 @@ func (p *AudioFlingerServiceProxy) SetParameters(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetParameters)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetParameters, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1584,6 +1562,14 @@ func (p *AudioFlingerServiceProxy) GetParameters(
 	ioHandle int32,
 	keys string,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetParameters)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetParameters, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetParameters, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1591,21 +1577,14 @@ func (p *AudioFlingerServiceProxy) GetParameters(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetParameters)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(ioHandle)
 		_data.WriteString16(keys)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetParameters, _di, _err)
 				}
 			case 0:
@@ -1615,13 +1594,7 @@ func (p *AudioFlingerServiceProxy) GetParameters(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetParameters)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetParameters, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1653,33 +1626,35 @@ func (p *AudioFlingerServiceProxy) RegisterClient(
 	ctx context.Context,
 	client IAudioFlingerClient,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceRegisterClient)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceRegisterClient, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/IAudioFlingerClient;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceRegisterClient, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceRegisterClient, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceRegisterClient)
-	_compiledDescs := []string{
-		"Landroid/media/IAudioFlingerClient;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceRegisterClient, _di, _err)
 				}
 			case 0:
@@ -1689,13 +1664,7 @@ func (p *AudioFlingerServiceProxy) RegisterClient(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceRegisterClient)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceRegisterClient, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1732,6 +1701,14 @@ func (p *AudioFlingerServiceProxy) GetInputBufferSize(
 	format common.AudioFormatDescription,
 	channelMask common.AudioChannelLayout,
 ) (_result int64, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetInputBufferSize)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetInputBufferSize, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/media/audio/common/AudioFormatDescription;", "Landroid/media/audio/common/AudioChannelLayout;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetInputBufferSize, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1739,14 +1716,7 @@ func (p *AudioFlingerServiceProxy) GetInputBufferSize(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetInputBufferSize)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/media/audio/common/AudioFormatDescription;",
-		"Landroid/media/audio/common/AudioChannelLayout;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(sampleRate)
 		_data.WriteInt32(1)
 		if _err := format.MarshalParcel(ctx, _data); _err != nil {
@@ -1757,11 +1727,10 @@ func (p *AudioFlingerServiceProxy) GetInputBufferSize(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetInputBufferSize, _di, _err)
 				}
 			case 0:
@@ -1779,13 +1748,7 @@ func (p *AudioFlingerServiceProxy) GetInputBufferSize(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetInputBufferSize)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetInputBufferSize, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1817,6 +1780,14 @@ func (p *AudioFlingerServiceProxy) OpenOutput(
 	ctx context.Context,
 	request OpenOutputRequest,
 ) (_result OpenOutputResponse, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceOpenOutput)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceOpenOutput, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/OpenOutputRequest;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceOpenOutput, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1824,22 +1795,16 @@ func (p *AudioFlingerServiceProxy) OpenOutput(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceOpenOutput)
-	_compiledDescs := []string{
-		"Landroid/media/OpenOutputRequest;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceOpenOutput, _di, _err)
 				}
 			case 0:
@@ -1850,13 +1815,7 @@ func (p *AudioFlingerServiceProxy) OpenOutput(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceOpenOutput)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceOpenOutput, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1894,6 +1853,14 @@ func (p *AudioFlingerServiceProxy) OpenDuplicateOutput(
 	output1 int32,
 	output2 int32,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceOpenDuplicateOutput)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceOpenDuplicateOutput, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceOpenDuplicateOutput, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1901,21 +1868,14 @@ func (p *AudioFlingerServiceProxy) OpenDuplicateOutput(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceOpenDuplicateOutput)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(output1)
 		_data.WriteInt32(output2)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceOpenDuplicateOutput, _di, _err)
 				}
 			case 0:
@@ -1925,13 +1885,7 @@ func (p *AudioFlingerServiceProxy) OpenDuplicateOutput(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceOpenDuplicateOutput)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceOpenDuplicateOutput, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1963,6 +1917,14 @@ func (p *AudioFlingerServiceProxy) CloseOutput(
 	ctx context.Context,
 	output int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceCloseOutput)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceCloseOutput, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceCloseOutput, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1970,19 +1932,13 @@ func (p *AudioFlingerServiceProxy) CloseOutput(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceCloseOutput)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(output)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceCloseOutput, _di, _err)
 				}
 			case 0:
@@ -1990,13 +1946,7 @@ func (p *AudioFlingerServiceProxy) CloseOutput(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceCloseOutput)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceCloseOutput, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2023,6 +1973,14 @@ func (p *AudioFlingerServiceProxy) SuspendOutput(
 	ctx context.Context,
 	output int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSuspendOutput)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSuspendOutput, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSuspendOutput, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2030,19 +1988,13 @@ func (p *AudioFlingerServiceProxy) SuspendOutput(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSuspendOutput)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(output)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSuspendOutput, _di, _err)
 				}
 			case 0:
@@ -2050,13 +2002,7 @@ func (p *AudioFlingerServiceProxy) SuspendOutput(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSuspendOutput)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSuspendOutput, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2083,6 +2029,14 @@ func (p *AudioFlingerServiceProxy) RestoreOutput(
 	ctx context.Context,
 	output int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceRestoreOutput)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceRestoreOutput, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceRestoreOutput, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2090,19 +2044,13 @@ func (p *AudioFlingerServiceProxy) RestoreOutput(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceRestoreOutput)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(output)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceRestoreOutput, _di, _err)
 				}
 			case 0:
@@ -2110,13 +2058,7 @@ func (p *AudioFlingerServiceProxy) RestoreOutput(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceRestoreOutput)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceRestoreOutput, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2143,6 +2085,14 @@ func (p *AudioFlingerServiceProxy) OpenInput(
 	ctx context.Context,
 	request OpenInputRequest,
 ) (_result OpenInputResponse, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceOpenInput)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceOpenInput, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/OpenInputRequest;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceOpenInput, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2150,22 +2100,16 @@ func (p *AudioFlingerServiceProxy) OpenInput(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceOpenInput)
-	_compiledDescs := []string{
-		"Landroid/media/OpenInputRequest;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceOpenInput, _di, _err)
 				}
 			case 0:
@@ -2176,13 +2120,7 @@ func (p *AudioFlingerServiceProxy) OpenInput(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceOpenInput)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceOpenInput, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2219,6 +2157,14 @@ func (p *AudioFlingerServiceProxy) CloseInput(
 	ctx context.Context,
 	input int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceCloseInput)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceCloseInput, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceCloseInput, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2226,19 +2172,13 @@ func (p *AudioFlingerServiceProxy) CloseInput(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceCloseInput)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(input)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceCloseInput, _di, _err)
 				}
 			case 0:
@@ -2246,13 +2186,7 @@ func (p *AudioFlingerServiceProxy) CloseInput(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceCloseInput)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceCloseInput, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2279,6 +2213,14 @@ func (p *AudioFlingerServiceProxy) SetVoiceVolume(
 	ctx context.Context,
 	volume float32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetVoiceVolume)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetVoiceVolume, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"F"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetVoiceVolume, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2286,19 +2228,13 @@ func (p *AudioFlingerServiceProxy) SetVoiceVolume(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetVoiceVolume)
-	_compiledDescs := []string{
-		"F",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteFloat32(volume)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetVoiceVolume, _di, _err)
 				}
 			case 0:
@@ -2306,13 +2242,7 @@ func (p *AudioFlingerServiceProxy) SetVoiceVolume(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetVoiceVolume)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetVoiceVolume, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2339,6 +2269,14 @@ func (p *AudioFlingerServiceProxy) GetRenderPosition(
 	ctx context.Context,
 	output int32,
 ) (_result RenderPosition, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetRenderPosition)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetRenderPosition, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetRenderPosition, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2346,19 +2284,13 @@ func (p *AudioFlingerServiceProxy) GetRenderPosition(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetRenderPosition)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(output)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetRenderPosition, _di, _err)
 				}
 			case 0:
@@ -2366,13 +2298,7 @@ func (p *AudioFlingerServiceProxy) GetRenderPosition(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetRenderPosition)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetRenderPosition, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2409,6 +2335,14 @@ func (p *AudioFlingerServiceProxy) GetInputFramesLost(
 	ctx context.Context,
 	ioHandle int32,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetInputFramesLost)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetInputFramesLost, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetInputFramesLost, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2416,19 +2350,13 @@ func (p *AudioFlingerServiceProxy) GetInputFramesLost(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetInputFramesLost)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(ioHandle)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetInputFramesLost, _di, _err)
 				}
 			case 0:
@@ -2436,13 +2364,7 @@ func (p *AudioFlingerServiceProxy) GetInputFramesLost(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetInputFramesLost)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetInputFramesLost, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2474,6 +2396,14 @@ func (p *AudioFlingerServiceProxy) NewAudioUniqueId(
 	ctx context.Context,
 	use AudioUniqueIdUse,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceNewAudioUniqueId)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceNewAudioUniqueId, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceNewAudioUniqueId, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2481,19 +2411,13 @@ func (p *AudioFlingerServiceProxy) NewAudioUniqueId(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceNewAudioUniqueId)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(use))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceNewAudioUniqueId, _di, _err)
 				}
 			case 0:
@@ -2501,13 +2425,7 @@ func (p *AudioFlingerServiceProxy) NewAudioUniqueId(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceNewAudioUniqueId)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceNewAudioUniqueId, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2541,6 +2459,14 @@ func (p *AudioFlingerServiceProxy) AcquireAudioSessionId(
 	pid int32,
 	uid int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceAcquireAudioSessionId)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceAcquireAudioSessionId, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceAcquireAudioSessionId, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2548,23 +2474,15 @@ func (p *AudioFlingerServiceProxy) AcquireAudioSessionId(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceAcquireAudioSessionId)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(audioSession)
 		_data.WriteInt32(pid)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceAcquireAudioSessionId, _di, _err)
 				}
 			case 0:
@@ -2576,13 +2494,7 @@ func (p *AudioFlingerServiceProxy) AcquireAudioSessionId(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceAcquireAudioSessionId)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceAcquireAudioSessionId, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2610,6 +2522,14 @@ func (p *AudioFlingerServiceProxy) ReleaseAudioSessionId(
 	audioSession int32,
 	pid int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceReleaseAudioSessionId)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceReleaseAudioSessionId, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceReleaseAudioSessionId, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2617,21 +2537,14 @@ func (p *AudioFlingerServiceProxy) ReleaseAudioSessionId(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceReleaseAudioSessionId)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(audioSession)
 		_data.WriteInt32(pid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceReleaseAudioSessionId, _di, _err)
 				}
 			case 0:
@@ -2641,13 +2554,7 @@ func (p *AudioFlingerServiceProxy) ReleaseAudioSessionId(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceReleaseAudioSessionId)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceReleaseAudioSessionId, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2673,6 +2580,14 @@ func (p *AudioFlingerServiceProxy) ReleaseAudioSessionId(
 func (p *AudioFlingerServiceProxy) QueryNumberEffects(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceQueryNumberEffects)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceQueryNumberEffects, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceQueryNumberEffects, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2680,13 +2595,18 @@ func (p *AudioFlingerServiceProxy) QueryNumberEffects(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceQueryNumberEffects)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceQueryNumberEffects, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceQueryNumberEffects, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2718,6 +2638,14 @@ func (p *AudioFlingerServiceProxy) QueryEffect(
 	ctx context.Context,
 	index int32,
 ) (_result EffectDescriptor, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceQueryEffect)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceQueryEffect, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceQueryEffect, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2725,19 +2653,13 @@ func (p *AudioFlingerServiceProxy) QueryEffect(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceQueryEffect)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(index)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceQueryEffect, _di, _err)
 				}
 			case 0:
@@ -2745,13 +2667,7 @@ func (p *AudioFlingerServiceProxy) QueryEffect(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceQueryEffect)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceQueryEffect, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2790,6 +2706,14 @@ func (p *AudioFlingerServiceProxy) GetEffectDescriptor(
 	typeUUID common.AudioUuid,
 	preferredTypeFlag int32,
 ) (_result EffectDescriptor, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetEffectDescriptor)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetEffectDescriptor, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/audio/common/AudioUuid;", "Landroid/media/audio/common/AudioUuid;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetEffectDescriptor, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2797,14 +2721,7 @@ func (p *AudioFlingerServiceProxy) GetEffectDescriptor(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetEffectDescriptor)
-	_compiledDescs := []string{
-		"Landroid/media/audio/common/AudioUuid;",
-		"Landroid/media/audio/common/AudioUuid;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := effectUUID.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -2815,11 +2732,10 @@ func (p *AudioFlingerServiceProxy) GetEffectDescriptor(
 		}
 		_data.WriteInt32(preferredTypeFlag)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetEffectDescriptor, _di, _err)
 				}
 			case 0:
@@ -2837,13 +2753,7 @@ func (p *AudioFlingerServiceProxy) GetEffectDescriptor(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetEffectDescriptor)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetEffectDescriptor, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2880,34 +2790,36 @@ func (p *AudioFlingerServiceProxy) CreateEffect(
 	ctx context.Context,
 	request CreateEffectRequest,
 ) (_result CreateEffectResponse, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceCreateEffect)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceCreateEffect, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/CreateEffectRequest;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceCreateEffect, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceCreateEffect, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceCreateEffect)
-	_compiledDescs := []string{
-		"Landroid/media/CreateEffectRequest;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceCreateEffect, _di, _err)
 				}
 			case 0:
@@ -2918,13 +2830,7 @@ func (p *AudioFlingerServiceProxy) CreateEffect(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceCreateEffect)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceCreateEffect, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2971,6 +2877,14 @@ func (p *AudioFlingerServiceProxy) MoveEffects(
 	srcOutput int32,
 	dstOutput int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceMoveEffects)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceMoveEffects, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceMoveEffects, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2978,23 +2892,15 @@ func (p *AudioFlingerServiceProxy) MoveEffects(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceMoveEffects)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(session)
 		_data.WriteInt32(srcOutput)
 		_data.WriteInt32(dstOutput)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceMoveEffects, _di, _err)
 				}
 			case 0:
@@ -3006,13 +2912,7 @@ func (p *AudioFlingerServiceProxy) MoveEffects(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceMoveEffects)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceMoveEffects, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3041,6 +2941,14 @@ func (p *AudioFlingerServiceProxy) SetEffectSuspended(
 	sessionId int32,
 	suspended bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetEffectSuspended)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetEffectSuspended, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetEffectSuspended, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3048,23 +2956,15 @@ func (p *AudioFlingerServiceProxy) SetEffectSuspended(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetEffectSuspended)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(effectId)
 		_data.WriteInt32(sessionId)
 		_data.WriteBool(suspended)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetEffectSuspended, _di, _err)
 				}
 			case 0:
@@ -3076,13 +2976,7 @@ func (p *AudioFlingerServiceProxy) SetEffectSuspended(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetEffectSuspended)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetEffectSuspended, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3109,6 +3003,14 @@ func (p *AudioFlingerServiceProxy) LoadHwModule(
 	ctx context.Context,
 	name string,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceLoadHwModule)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceLoadHwModule, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceLoadHwModule, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3116,19 +3018,13 @@ func (p *AudioFlingerServiceProxy) LoadHwModule(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceLoadHwModule)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(name)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceLoadHwModule, _di, _err)
 				}
 			case 0:
@@ -3136,13 +3032,7 @@ func (p *AudioFlingerServiceProxy) LoadHwModule(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceLoadHwModule)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceLoadHwModule, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3173,6 +3063,14 @@ func (p *AudioFlingerServiceProxy) LoadHwModule(
 func (p *AudioFlingerServiceProxy) GetPrimaryOutputSamplingRate(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetPrimaryOutputSamplingRate)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetPrimaryOutputSamplingRate, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetPrimaryOutputSamplingRate, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3180,13 +3078,18 @@ func (p *AudioFlingerServiceProxy) GetPrimaryOutputSamplingRate(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetPrimaryOutputSamplingRate)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetPrimaryOutputSamplingRate, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetPrimaryOutputSamplingRate, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3217,6 +3120,14 @@ func (p *AudioFlingerServiceProxy) GetPrimaryOutputSamplingRate(
 func (p *AudioFlingerServiceProxy) GetPrimaryOutputFrameCount(
 	ctx context.Context,
 ) (_result int64, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetPrimaryOutputFrameCount)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetPrimaryOutputFrameCount, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetPrimaryOutputFrameCount, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3224,13 +3135,18 @@ func (p *AudioFlingerServiceProxy) GetPrimaryOutputFrameCount(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetPrimaryOutputFrameCount)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetPrimaryOutputFrameCount, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetPrimaryOutputFrameCount, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3263,6 +3179,14 @@ func (p *AudioFlingerServiceProxy) SetLowRamDevice(
 	isLowRamDevice bool,
 	totalMemory int64,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetLowRamDevice)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetLowRamDevice, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetLowRamDevice, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3270,21 +3194,14 @@ func (p *AudioFlingerServiceProxy) SetLowRamDevice(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetLowRamDevice)
-	_compiledDescs := []string{
-		"Z",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(isLowRamDevice)
 		_data.WriteInt64(totalMemory)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetLowRamDevice, _di, _err)
 				}
 			case 0:
@@ -3294,13 +3211,7 @@ func (p *AudioFlingerServiceProxy) SetLowRamDevice(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetLowRamDevice)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetLowRamDevice, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3327,6 +3238,14 @@ func (p *AudioFlingerServiceProxy) GetAudioPort(
 	ctx context.Context,
 	port AudioPortFw,
 ) (_result AudioPortFw, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetAudioPort)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetAudioPort, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/AudioPortFw;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetAudioPort, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3334,22 +3253,16 @@ func (p *AudioFlingerServiceProxy) GetAudioPort(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetAudioPort)
-	_compiledDescs := []string{
-		"Landroid/media/AudioPortFw;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := port.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetAudioPort, _di, _err)
 				}
 			case 0:
@@ -3360,13 +3273,7 @@ func (p *AudioFlingerServiceProxy) GetAudioPort(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetAudioPort)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetAudioPort, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3403,6 +3310,14 @@ func (p *AudioFlingerServiceProxy) CreateAudioPatch(
 	ctx context.Context,
 	patch AudioPatchFw,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceCreateAudioPatch)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceCreateAudioPatch, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/AudioPatchFw;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceCreateAudioPatch, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3410,22 +3325,16 @@ func (p *AudioFlingerServiceProxy) CreateAudioPatch(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceCreateAudioPatch)
-	_compiledDescs := []string{
-		"Landroid/media/AudioPatchFw;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := patch.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceCreateAudioPatch, _di, _err)
 				}
 			case 0:
@@ -3436,13 +3345,7 @@ func (p *AudioFlingerServiceProxy) CreateAudioPatch(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceCreateAudioPatch)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceCreateAudioPatch, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3474,6 +3377,14 @@ func (p *AudioFlingerServiceProxy) ReleaseAudioPatch(
 	ctx context.Context,
 	handle int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceReleaseAudioPatch)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceReleaseAudioPatch, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceReleaseAudioPatch, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3481,19 +3392,13 @@ func (p *AudioFlingerServiceProxy) ReleaseAudioPatch(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceReleaseAudioPatch)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(handle)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceReleaseAudioPatch, _di, _err)
 				}
 			case 0:
@@ -3501,13 +3406,7 @@ func (p *AudioFlingerServiceProxy) ReleaseAudioPatch(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceReleaseAudioPatch)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceReleaseAudioPatch, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3534,6 +3433,14 @@ func (p *AudioFlingerServiceProxy) ListAudioPatches(
 	ctx context.Context,
 	maxCount int32,
 ) (_result []AudioPatchFw, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceListAudioPatches)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceListAudioPatches, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceListAudioPatches, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3541,19 +3448,13 @@ func (p *AudioFlingerServiceProxy) ListAudioPatches(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceListAudioPatches)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(maxCount)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceListAudioPatches, _di, _err)
 				}
 			case 0:
@@ -3561,13 +3462,7 @@ func (p *AudioFlingerServiceProxy) ListAudioPatches(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceListAudioPatches)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceListAudioPatches, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3617,6 +3512,14 @@ func (p *AudioFlingerServiceProxy) SetAudioPortConfig(
 	ctx context.Context,
 	config AudioPortConfigFw,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetAudioPortConfig)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetAudioPortConfig, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/AudioPortConfigFw;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetAudioPortConfig, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3624,22 +3527,16 @@ func (p *AudioFlingerServiceProxy) SetAudioPortConfig(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetAudioPortConfig)
-	_compiledDescs := []string{
-		"Landroid/media/AudioPortConfigFw;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := config.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetAudioPortConfig, _di, _err)
 				}
 			case 0:
@@ -3650,13 +3547,7 @@ func (p *AudioFlingerServiceProxy) SetAudioPortConfig(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetAudioPortConfig)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetAudioPortConfig, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3683,6 +3574,14 @@ func (p *AudioFlingerServiceProxy) GetAudioHwSyncForSession(
 	ctx context.Context,
 	sessionId int32,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetAudioHwSyncForSession)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetAudioHwSyncForSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetAudioHwSyncForSession, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3690,19 +3589,13 @@ func (p *AudioFlingerServiceProxy) GetAudioHwSyncForSession(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetAudioHwSyncForSession)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(sessionId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetAudioHwSyncForSession, _di, _err)
 				}
 			case 0:
@@ -3710,13 +3603,7 @@ func (p *AudioFlingerServiceProxy) GetAudioHwSyncForSession(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetAudioHwSyncForSession)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetAudioHwSyncForSession, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3747,6 +3634,14 @@ func (p *AudioFlingerServiceProxy) GetAudioHwSyncForSession(
 func (p *AudioFlingerServiceProxy) SystemReady(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSystemReady)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSystemReady, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSystemReady, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3754,13 +3649,18 @@ func (p *AudioFlingerServiceProxy) SystemReady(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSystemReady)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSystemReady, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSystemReady, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3775,6 +3675,14 @@ func (p *AudioFlingerServiceProxy) SystemReady(
 func (p *AudioFlingerServiceProxy) AudioPolicyReady(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceAudioPolicyReady)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceAudioPolicyReady, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceAudioPolicyReady, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3782,13 +3690,18 @@ func (p *AudioFlingerServiceProxy) AudioPolicyReady(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceAudioPolicyReady)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceAudioPolicyReady, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceAudioPolicyReady, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3804,6 +3717,14 @@ func (p *AudioFlingerServiceProxy) FrameCountHAL(
 	ctx context.Context,
 	ioHandle int32,
 ) (_result int64, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceFrameCountHAL)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceFrameCountHAL, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceFrameCountHAL, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3811,19 +3732,13 @@ func (p *AudioFlingerServiceProxy) FrameCountHAL(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceFrameCountHAL)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(ioHandle)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceFrameCountHAL, _di, _err)
 				}
 			case 0:
@@ -3831,13 +3746,7 @@ func (p *AudioFlingerServiceProxy) FrameCountHAL(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceFrameCountHAL)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceFrameCountHAL, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3868,6 +3777,14 @@ func (p *AudioFlingerServiceProxy) FrameCountHAL(
 func (p *AudioFlingerServiceProxy) GetMicrophones(
 	ctx context.Context,
 ) (_result []MicrophoneInfoFw, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetMicrophones)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetMicrophones, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetMicrophones, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3875,13 +3792,18 @@ func (p *AudioFlingerServiceProxy) GetMicrophones(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetMicrophones)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetMicrophones, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetMicrophones, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3931,6 +3853,14 @@ func (p *AudioFlingerServiceProxy) SetAudioHalPids(
 	ctx context.Context,
 	pids []int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetAudioHalPids)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetAudioHalPids, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetAudioHalPids, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3938,12 +3868,7 @@ func (p *AudioFlingerServiceProxy) SetAudioHalPids(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetAudioHalPids)
-	_compiledDescs := []string{
-		"[I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		{
 			_data.WriteInt32(int32(len(pids)))
 			for _, _item := range pids {
@@ -3951,11 +3876,10 @@ func (p *AudioFlingerServiceProxy) SetAudioHalPids(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetAudioHalPids, _di, _err)
 				}
 			case 0:
@@ -3968,13 +3892,7 @@ func (p *AudioFlingerServiceProxy) SetAudioHalPids(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetAudioHalPids)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetAudioHalPids, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4001,6 +3919,14 @@ func (p *AudioFlingerServiceProxy) SetVibratorInfos(
 	ctx context.Context,
 	vibratorInfos []AudioVibratorInfo,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetVibratorInfos)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetVibratorInfos, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[Landroid/media/AudioVibratorInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetVibratorInfos, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4008,12 +3934,7 @@ func (p *AudioFlingerServiceProxy) SetVibratorInfos(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetVibratorInfos)
-	_compiledDescs := []string{
-		"[Landroid/media/AudioVibratorInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		{
 			_data.WriteInt32(int32(len(vibratorInfos)))
 			for _, _item := range vibratorInfos {
@@ -4024,11 +3945,10 @@ func (p *AudioFlingerServiceProxy) SetVibratorInfos(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetVibratorInfos, _di, _err)
 				}
 			case 0:
@@ -4044,13 +3964,7 @@ func (p *AudioFlingerServiceProxy) SetVibratorInfos(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetVibratorInfos)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetVibratorInfos, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4077,6 +3991,14 @@ func (p *AudioFlingerServiceProxy) UpdateSecondaryOutputs(
 	ctx context.Context,
 	trackSecondaryOutputInfos []TrackSecondaryOutputInfo,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceUpdateSecondaryOutputs)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceUpdateSecondaryOutputs, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[Landroid/media/TrackSecondaryOutputInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceUpdateSecondaryOutputs, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4084,12 +4006,7 @@ func (p *AudioFlingerServiceProxy) UpdateSecondaryOutputs(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceUpdateSecondaryOutputs)
-	_compiledDescs := []string{
-		"[Landroid/media/TrackSecondaryOutputInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		{
 			_data.WriteInt32(int32(len(trackSecondaryOutputInfos)))
 			for _, _item := range trackSecondaryOutputInfos {
@@ -4100,11 +4017,10 @@ func (p *AudioFlingerServiceProxy) UpdateSecondaryOutputs(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceUpdateSecondaryOutputs, _di, _err)
 				}
 			case 0:
@@ -4120,13 +4036,7 @@ func (p *AudioFlingerServiceProxy) UpdateSecondaryOutputs(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceUpdateSecondaryOutputs)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceUpdateSecondaryOutputs, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4153,6 +4063,14 @@ func (p *AudioFlingerServiceProxy) GetMmapPolicyInfos(
 	ctx context.Context,
 	policyType common.AudioMMapPolicyType,
 ) (_result []common.AudioMMapPolicyInfo, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetMmapPolicyInfos)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetMmapPolicyInfos, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetMmapPolicyInfos, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4160,19 +4078,13 @@ func (p *AudioFlingerServiceProxy) GetMmapPolicyInfos(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetMmapPolicyInfos)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(policyType))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetMmapPolicyInfos, _di, _err)
 				}
 			case 0:
@@ -4180,13 +4092,7 @@ func (p *AudioFlingerServiceProxy) GetMmapPolicyInfos(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetMmapPolicyInfos)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetMmapPolicyInfos, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4235,6 +4141,14 @@ func (p *AudioFlingerServiceProxy) GetMmapPolicyInfos(
 func (p *AudioFlingerServiceProxy) GetAAudioMixerBurstCount(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetAAudioMixerBurstCount)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetAAudioMixerBurstCount, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetAAudioMixerBurstCount, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4242,13 +4156,18 @@ func (p *AudioFlingerServiceProxy) GetAAudioMixerBurstCount(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetAAudioMixerBurstCount)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetAAudioMixerBurstCount, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetAAudioMixerBurstCount, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4279,6 +4198,14 @@ func (p *AudioFlingerServiceProxy) GetAAudioMixerBurstCount(
 func (p *AudioFlingerServiceProxy) GetAAudioHardwareBurstMinUsec(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetAAudioHardwareBurstMinUsec)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetAAudioHardwareBurstMinUsec, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetAAudioHardwareBurstMinUsec, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4286,13 +4213,18 @@ func (p *AudioFlingerServiceProxy) GetAAudioHardwareBurstMinUsec(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetAAudioHardwareBurstMinUsec)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetAAudioHardwareBurstMinUsec, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetAAudioHardwareBurstMinUsec, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4325,6 +4257,14 @@ func (p *AudioFlingerServiceProxy) SetDeviceConnectedState(
 	devicePort AudioPortFw,
 	state DeviceConnectedState,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetDeviceConnectedState)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetDeviceConnectedState, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/AudioPortFw;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetDeviceConnectedState, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4332,24 +4272,17 @@ func (p *AudioFlingerServiceProxy) SetDeviceConnectedState(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetDeviceConnectedState)
-	_compiledDescs := []string{
-		"Landroid/media/AudioPortFw;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := devicePort.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(int32(state))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetDeviceConnectedState, _di, _err)
 				}
 			case 0:
@@ -4362,13 +4295,7 @@ func (p *AudioFlingerServiceProxy) SetDeviceConnectedState(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetDeviceConnectedState)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetDeviceConnectedState, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4395,6 +4322,14 @@ func (p *AudioFlingerServiceProxy) SetSimulateDeviceConnections(
 	ctx context.Context,
 	enabled bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetSimulateDeviceConnections)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetSimulateDeviceConnections, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetSimulateDeviceConnections, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4402,19 +4337,13 @@ func (p *AudioFlingerServiceProxy) SetSimulateDeviceConnections(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetSimulateDeviceConnections)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetSimulateDeviceConnections, _di, _err)
 				}
 			case 0:
@@ -4422,13 +4351,7 @@ func (p *AudioFlingerServiceProxy) SetSimulateDeviceConnections(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetSimulateDeviceConnections)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetSimulateDeviceConnections, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4456,6 +4379,14 @@ func (p *AudioFlingerServiceProxy) SetRequestedLatencyMode(
 	output int32,
 	latencyMode common.AudioLatencyMode,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetRequestedLatencyMode)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetRequestedLatencyMode, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetRequestedLatencyMode, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4463,21 +4394,14 @@ func (p *AudioFlingerServiceProxy) SetRequestedLatencyMode(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetRequestedLatencyMode)
-	_compiledDescs := []string{
-		"I",
-		"B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(output)
 		_data.WritePaddedByte(byte(latencyMode))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetRequestedLatencyMode, _di, _err)
 				}
 			case 0:
@@ -4487,13 +4411,7 @@ func (p *AudioFlingerServiceProxy) SetRequestedLatencyMode(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetRequestedLatencyMode)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetRequestedLatencyMode, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4520,6 +4438,14 @@ func (p *AudioFlingerServiceProxy) GetSupportedLatencyModes(
 	ctx context.Context,
 	output int32,
 ) (_result []common.AudioLatencyMode, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetSupportedLatencyModes)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetSupportedLatencyModes, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetSupportedLatencyModes, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4527,19 +4453,13 @@ func (p *AudioFlingerServiceProxy) GetSupportedLatencyModes(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetSupportedLatencyModes)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(output)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetSupportedLatencyModes, _di, _err)
 				}
 			case 0:
@@ -4547,13 +4467,7 @@ func (p *AudioFlingerServiceProxy) GetSupportedLatencyModes(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetSupportedLatencyModes)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetSupportedLatencyModes, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4598,6 +4512,14 @@ func (p *AudioFlingerServiceProxy) GetSupportedLatencyModes(
 func (p *AudioFlingerServiceProxy) SupportsBluetoothVariableLatency(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSupportsBluetoothVariableLatency)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSupportsBluetoothVariableLatency, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSupportsBluetoothVariableLatency, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4605,13 +4527,18 @@ func (p *AudioFlingerServiceProxy) SupportsBluetoothVariableLatency(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSupportsBluetoothVariableLatency)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSupportsBluetoothVariableLatency, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSupportsBluetoothVariableLatency, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4643,6 +4570,14 @@ func (p *AudioFlingerServiceProxy) SetBluetoothVariableLatencyEnabled(
 	ctx context.Context,
 	enabled bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetBluetoothVariableLatencyEnabled)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetBluetoothVariableLatencyEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetBluetoothVariableLatencyEnabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4650,19 +4585,13 @@ func (p *AudioFlingerServiceProxy) SetBluetoothVariableLatencyEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetBluetoothVariableLatencyEnabled)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceSetBluetoothVariableLatencyEnabled, _di, _err)
 				}
 			case 0:
@@ -4670,13 +4599,7 @@ func (p *AudioFlingerServiceProxy) SetBluetoothVariableLatencyEnabled(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetBluetoothVariableLatencyEnabled)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceSetBluetoothVariableLatencyEnabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4702,6 +4625,14 @@ func (p *AudioFlingerServiceProxy) SetBluetoothVariableLatencyEnabled(
 func (p *AudioFlingerServiceProxy) IsBluetoothVariableLatencyEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceIsBluetoothVariableLatencyEnabled)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceIsBluetoothVariableLatencyEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceIsBluetoothVariableLatencyEnabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4709,13 +4640,18 @@ func (p *AudioFlingerServiceProxy) IsBluetoothVariableLatencyEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceIsBluetoothVariableLatencyEnabled)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceIsBluetoothVariableLatencyEnabled, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceIsBluetoothVariableLatencyEnabled, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4747,33 +4683,35 @@ func (p *AudioFlingerServiceProxy) GetSoundDoseInterface(
 	ctx context.Context,
 	callback ISoundDoseCallback,
 ) (_result ISoundDose, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetSoundDoseInterface)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetSoundDoseInterface, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/ISoundDoseCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetSoundDoseInterface, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetSoundDoseInterface, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetSoundDoseInterface)
-	_compiledDescs := []string{
-		"Landroid/media/ISoundDoseCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetSoundDoseInterface, _di, _err)
 				}
 			case 0:
@@ -4783,13 +4721,7 @@ func (p *AudioFlingerServiceProxy) GetSoundDoseInterface(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetSoundDoseInterface)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetSoundDoseInterface, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4832,6 +4764,14 @@ func (p *AudioFlingerServiceProxy) InvalidateTracks(
 	ctx context.Context,
 	portIds []int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceInvalidateTracks)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceInvalidateTracks, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceInvalidateTracks, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4839,12 +4779,7 @@ func (p *AudioFlingerServiceProxy) InvalidateTracks(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceInvalidateTracks)
-	_compiledDescs := []string{
-		"[I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		{
 			_data.WriteInt32(int32(len(portIds)))
 			for _, _item := range portIds {
@@ -4852,11 +4787,10 @@ func (p *AudioFlingerServiceProxy) InvalidateTracks(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceInvalidateTracks, _di, _err)
 				}
 			case 0:
@@ -4869,13 +4803,7 @@ func (p *AudioFlingerServiceProxy) InvalidateTracks(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceInvalidateTracks)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceInvalidateTracks, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4901,6 +4829,14 @@ func (p *AudioFlingerServiceProxy) InvalidateTracks(
 func (p *AudioFlingerServiceProxy) GetAudioPolicyConfig(
 	ctx context.Context,
 ) (_result AudioPolicyConfig, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetAudioPolicyConfig)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetAudioPolicyConfig, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetAudioPolicyConfig, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4908,13 +4844,18 @@ func (p *AudioFlingerServiceProxy) GetAudioPolicyConfig(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetAudioPolicyConfig)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetAudioPolicyConfig, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetAudioPolicyConfig, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4952,6 +4893,14 @@ func (p *AudioFlingerServiceProxy) GetAudioMixPort(
 	devicePort AudioPortFw,
 	mixPort AudioPortFw,
 ) (_result AudioPortFw, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetAudioMixPort)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetAudioMixPort, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/AudioPortFw;", "Landroid/media/AudioPortFw;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetAudioMixPort, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4959,13 +4908,7 @@ func (p *AudioFlingerServiceProxy) GetAudioMixPort(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetAudioMixPort)
-	_compiledDescs := []string{
-		"Landroid/media/AudioPortFw;",
-		"Landroid/media/AudioPortFw;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := devicePort.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -4975,11 +4918,10 @@ func (p *AudioFlingerServiceProxy) GetAudioMixPort(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioFlingerService+"."+MethodIAudioFlingerServiceGetAudioMixPort, _di, _err)
 				}
 			case 0:
@@ -4995,13 +4937,7 @@ func (p *AudioFlingerServiceProxy) GetAudioMixPort(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetAudioMixPort)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetAudioMixPort, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -5042,9 +4978,177 @@ type AudioFlingerServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*AudioFlingerServiceStub)(nil)
+var _ binder.MethodResolver = (*AudioFlingerServiceStub)(nil)
 
 func (s *AudioFlingerServiceStub) Descriptor() string {
 	return DescriptorIAudioFlingerService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*AudioFlingerServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIAudioFlingerService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIAudioFlingerService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIAudioFlingerServiceCreateTrack:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceCreateTrack, Signature: []string{"Landroid/media/CreateTrackRequest;"}}, nil
+	case MethodIAudioFlingerServiceCreateRecord:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceCreateRecord, Signature: []string{"Landroid/media/CreateRecordRequest;"}}, nil
+	case MethodIAudioFlingerServiceSampleRate:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceSampleRate, Signature: []string{"I"}}, nil
+	case MethodIAudioFlingerServiceFormat:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceFormat, Signature: []string{"I"}}, nil
+	case MethodIAudioFlingerServiceFrameCount:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceFrameCount, Signature: []string{"I"}}, nil
+	case MethodIAudioFlingerServiceLatency:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceLatency, Signature: []string{"I"}}, nil
+	case MethodIAudioFlingerServiceSetMasterVolume:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceSetMasterVolume, Signature: []string{"F"}}, nil
+	case MethodIAudioFlingerServiceSetMasterMute:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceSetMasterMute, Signature: []string{"Z"}}, nil
+	case MethodIAudioFlingerServiceMasterVolume:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceMasterVolume, Signature: []string{}}, nil
+	case MethodIAudioFlingerServiceMasterMute:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceMasterMute, Signature: []string{}}, nil
+	case MethodIAudioFlingerServiceSetMasterBalance:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceSetMasterBalance, Signature: []string{"F"}}, nil
+	case MethodIAudioFlingerServiceGetMasterBalance:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceGetMasterBalance, Signature: []string{}}, nil
+	case MethodIAudioFlingerServiceSetStreamVolume:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceSetStreamVolume, Signature: []string{"I", "F", "I"}}, nil
+	case MethodIAudioFlingerServiceSetStreamMute:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceSetStreamMute, Signature: []string{"I", "Z"}}, nil
+	case MethodIAudioFlingerServiceStreamVolume:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceStreamVolume, Signature: []string{"I", "I"}}, nil
+	case MethodIAudioFlingerServiceStreamMute:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceStreamMute, Signature: []string{"I"}}, nil
+	case MethodIAudioFlingerServiceSetMode:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceSetMode, Signature: []string{"I"}}, nil
+	case MethodIAudioFlingerServiceSetMicMute:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceSetMicMute, Signature: []string{"Z"}}, nil
+	case MethodIAudioFlingerServiceGetMicMute:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceGetMicMute, Signature: []string{}}, nil
+	case MethodIAudioFlingerServiceSetRecordSilenced:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceSetRecordSilenced, Signature: []string{"I", "Z"}}, nil
+	case MethodIAudioFlingerServiceSetParameters:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceSetParameters, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodIAudioFlingerServiceGetParameters:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceGetParameters, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodIAudioFlingerServiceRegisterClient:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceRegisterClient, Signature: []string{"Landroid/media/IAudioFlingerClient;"}}, nil
+	case MethodIAudioFlingerServiceGetInputBufferSize:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceGetInputBufferSize, Signature: []string{"I", "Landroid/media/audio/common/AudioFormatDescription;", "Landroid/media/audio/common/AudioChannelLayout;"}}, nil
+	case MethodIAudioFlingerServiceOpenOutput:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceOpenOutput, Signature: []string{"Landroid/media/OpenOutputRequest;"}}, nil
+	case MethodIAudioFlingerServiceOpenDuplicateOutput:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceOpenDuplicateOutput, Signature: []string{"I", "I"}}, nil
+	case MethodIAudioFlingerServiceCloseOutput:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceCloseOutput, Signature: []string{"I"}}, nil
+	case MethodIAudioFlingerServiceSuspendOutput:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceSuspendOutput, Signature: []string{"I"}}, nil
+	case MethodIAudioFlingerServiceRestoreOutput:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceRestoreOutput, Signature: []string{"I"}}, nil
+	case MethodIAudioFlingerServiceOpenInput:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceOpenInput, Signature: []string{"Landroid/media/OpenInputRequest;"}}, nil
+	case MethodIAudioFlingerServiceCloseInput:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceCloseInput, Signature: []string{"I"}}, nil
+	case MethodIAudioFlingerServiceSetVoiceVolume:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceSetVoiceVolume, Signature: []string{"F"}}, nil
+	case MethodIAudioFlingerServiceGetRenderPosition:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceGetRenderPosition, Signature: []string{"I"}}, nil
+	case MethodIAudioFlingerServiceGetInputFramesLost:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceGetInputFramesLost, Signature: []string{"I"}}, nil
+	case MethodIAudioFlingerServiceNewAudioUniqueId:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceNewAudioUniqueId, Signature: []string{"I"}}, nil
+	case MethodIAudioFlingerServiceAcquireAudioSessionId:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceAcquireAudioSessionId, Signature: []string{"I", "I", "I"}}, nil
+	case MethodIAudioFlingerServiceReleaseAudioSessionId:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceReleaseAudioSessionId, Signature: []string{"I", "I"}}, nil
+	case MethodIAudioFlingerServiceQueryNumberEffects:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceQueryNumberEffects, Signature: []string{}}, nil
+	case MethodIAudioFlingerServiceQueryEffect:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceQueryEffect, Signature: []string{"I"}}, nil
+	case MethodIAudioFlingerServiceGetEffectDescriptor:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceGetEffectDescriptor, Signature: []string{"Landroid/media/audio/common/AudioUuid;", "Landroid/media/audio/common/AudioUuid;", "I"}}, nil
+	case MethodIAudioFlingerServiceCreateEffect:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceCreateEffect, Signature: []string{"Landroid/media/CreateEffectRequest;"}}, nil
+	case MethodIAudioFlingerServiceMoveEffects:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceMoveEffects, Signature: []string{"I", "I", "I"}}, nil
+	case MethodIAudioFlingerServiceSetEffectSuspended:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceSetEffectSuspended, Signature: []string{"I", "I", "Z"}}, nil
+	case MethodIAudioFlingerServiceLoadHwModule:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceLoadHwModule, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIAudioFlingerServiceGetPrimaryOutputSamplingRate:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceGetPrimaryOutputSamplingRate, Signature: []string{}}, nil
+	case MethodIAudioFlingerServiceGetPrimaryOutputFrameCount:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceGetPrimaryOutputFrameCount, Signature: []string{}}, nil
+	case MethodIAudioFlingerServiceSetLowRamDevice:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceSetLowRamDevice, Signature: []string{"Z", "J"}}, nil
+	case MethodIAudioFlingerServiceGetAudioPort:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceGetAudioPort, Signature: []string{"Landroid/media/AudioPortFw;"}}, nil
+	case MethodIAudioFlingerServiceCreateAudioPatch:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceCreateAudioPatch, Signature: []string{"Landroid/media/AudioPatchFw;"}}, nil
+	case MethodIAudioFlingerServiceReleaseAudioPatch:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceReleaseAudioPatch, Signature: []string{"I"}}, nil
+	case MethodIAudioFlingerServiceListAudioPatches:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceListAudioPatches, Signature: []string{"I"}}, nil
+	case MethodIAudioFlingerServiceSetAudioPortConfig:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceSetAudioPortConfig, Signature: []string{"Landroid/media/AudioPortConfigFw;"}}, nil
+	case MethodIAudioFlingerServiceGetAudioHwSyncForSession:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceGetAudioHwSyncForSession, Signature: []string{"I"}}, nil
+	case MethodIAudioFlingerServiceSystemReady:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceSystemReady, Signature: []string{}}, nil
+	case MethodIAudioFlingerServiceAudioPolicyReady:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceAudioPolicyReady, Signature: []string{}}, nil
+	case MethodIAudioFlingerServiceFrameCountHAL:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceFrameCountHAL, Signature: []string{"I"}}, nil
+	case MethodIAudioFlingerServiceGetMicrophones:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceGetMicrophones, Signature: []string{}}, nil
+	case MethodIAudioFlingerServiceSetAudioHalPids:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceSetAudioHalPids, Signature: []string{"[I"}}, nil
+	case MethodIAudioFlingerServiceSetVibratorInfos:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceSetVibratorInfos, Signature: []string{"[Landroid/media/AudioVibratorInfo;"}}, nil
+	case MethodIAudioFlingerServiceUpdateSecondaryOutputs:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceUpdateSecondaryOutputs, Signature: []string{"[Landroid/media/TrackSecondaryOutputInfo;"}}, nil
+	case MethodIAudioFlingerServiceGetMmapPolicyInfos:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceGetMmapPolicyInfos, Signature: []string{"I"}}, nil
+	case MethodIAudioFlingerServiceGetAAudioMixerBurstCount:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceGetAAudioMixerBurstCount, Signature: []string{}}, nil
+	case MethodIAudioFlingerServiceGetAAudioHardwareBurstMinUsec:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceGetAAudioHardwareBurstMinUsec, Signature: []string{}}, nil
+	case MethodIAudioFlingerServiceSetDeviceConnectedState:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceSetDeviceConnectedState, Signature: []string{"Landroid/media/AudioPortFw;", "I"}}, nil
+	case MethodIAudioFlingerServiceSetSimulateDeviceConnections:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceSetSimulateDeviceConnections, Signature: []string{"Z"}}, nil
+	case MethodIAudioFlingerServiceSetRequestedLatencyMode:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceSetRequestedLatencyMode, Signature: []string{"I", "B"}}, nil
+	case MethodIAudioFlingerServiceGetSupportedLatencyModes:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceGetSupportedLatencyModes, Signature: []string{"I"}}, nil
+	case MethodIAudioFlingerServiceSupportsBluetoothVariableLatency:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceSupportsBluetoothVariableLatency, Signature: []string{}}, nil
+	case MethodIAudioFlingerServiceSetBluetoothVariableLatencyEnabled:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceSetBluetoothVariableLatencyEnabled, Signature: []string{"Z"}}, nil
+	case MethodIAudioFlingerServiceIsBluetoothVariableLatencyEnabled:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceIsBluetoothVariableLatencyEnabled, Signature: []string{}}, nil
+	case MethodIAudioFlingerServiceGetSoundDoseInterface:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceGetSoundDoseInterface, Signature: []string{"Landroid/media/ISoundDoseCallback;"}}, nil
+	case MethodIAudioFlingerServiceInvalidateTracks:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceInvalidateTracks, Signature: []string{"[I"}}, nil
+	case MethodIAudioFlingerServiceGetAudioPolicyConfig:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceGetAudioPolicyConfig, Signature: []string{}}, nil
+	case MethodIAudioFlingerServiceGetAudioMixPort:
+		return binder.MethodMetadata{Code: TransactionIAudioFlingerServiceGetAudioMixPort, Signature: []string{"Landroid/media/AudioPortFw;", "Landroid/media/AudioPortFw;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *AudioFlingerServiceStub) OnTransaction(

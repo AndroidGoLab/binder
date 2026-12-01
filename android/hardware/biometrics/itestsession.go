@@ -65,6 +65,14 @@ func (p *TestSessionProxy) SetTestHalEnabled(
 	ctx context.Context,
 	enableTestHal bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITestSession, MethodITestSessionSetTestHalEnabled)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITestSession+"."+MethodITestSessionSetTestHalEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITestSession+"."+MethodITestSessionSetTestHalEnabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -72,19 +80,13 @@ func (p *TestSessionProxy) SetTestHalEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITestSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITestSession, MethodITestSessionSetTestHalEnabled)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(enableTestHal)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITestSession+"."+MethodITestSessionSetTestHalEnabled, _di, _err)
 				}
 			case 0:
@@ -92,13 +94,7 @@ func (p *TestSessionProxy) SetTestHalEnabled(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITestSession, MethodITestSessionSetTestHalEnabled)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITestSession, MethodITestSessionSetTestHalEnabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -124,6 +120,14 @@ func (p *TestSessionProxy) SetTestHalEnabled(
 func (p *TestSessionProxy) StartEnroll(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITestSession, MethodITestSessionStartEnroll)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITestSession+"."+MethodITestSessionStartEnroll, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITestSession+"."+MethodITestSessionStartEnroll, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -132,19 +136,13 @@ func (p *TestSessionProxy) StartEnroll(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITestSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITestSession, MethodITestSessionStartEnroll)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITestSession+"."+MethodITestSessionStartEnroll, _di, _err)
 				}
 			case 0:
@@ -152,13 +150,7 @@ func (p *TestSessionProxy) StartEnroll(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITestSession, MethodITestSessionStartEnroll)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITestSession, MethodITestSessionStartEnroll, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -184,6 +176,14 @@ func (p *TestSessionProxy) StartEnroll(
 func (p *TestSessionProxy) FinishEnroll(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITestSession, MethodITestSessionFinishEnroll)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITestSession+"."+MethodITestSessionFinishEnroll, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITestSession+"."+MethodITestSessionFinishEnroll, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -192,19 +192,13 @@ func (p *TestSessionProxy) FinishEnroll(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITestSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITestSession, MethodITestSessionFinishEnroll)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITestSession+"."+MethodITestSessionFinishEnroll, _di, _err)
 				}
 			case 0:
@@ -212,13 +206,7 @@ func (p *TestSessionProxy) FinishEnroll(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITestSession, MethodITestSessionFinishEnroll)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITestSession, MethodITestSessionFinishEnroll, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -244,6 +232,14 @@ func (p *TestSessionProxy) FinishEnroll(
 func (p *TestSessionProxy) AcceptAuthentication(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITestSession, MethodITestSessionAcceptAuthentication)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITestSession+"."+MethodITestSessionAcceptAuthentication, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITestSession+"."+MethodITestSessionAcceptAuthentication, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -252,19 +248,13 @@ func (p *TestSessionProxy) AcceptAuthentication(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITestSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITestSession, MethodITestSessionAcceptAuthentication)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITestSession+"."+MethodITestSessionAcceptAuthentication, _di, _err)
 				}
 			case 0:
@@ -272,13 +262,7 @@ func (p *TestSessionProxy) AcceptAuthentication(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITestSession, MethodITestSessionAcceptAuthentication)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITestSession, MethodITestSessionAcceptAuthentication, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -304,6 +288,14 @@ func (p *TestSessionProxy) AcceptAuthentication(
 func (p *TestSessionProxy) RejectAuthentication(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITestSession, MethodITestSessionRejectAuthentication)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITestSession+"."+MethodITestSessionRejectAuthentication, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITestSession+"."+MethodITestSessionRejectAuthentication, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -312,19 +304,13 @@ func (p *TestSessionProxy) RejectAuthentication(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITestSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITestSession, MethodITestSessionRejectAuthentication)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITestSession+"."+MethodITestSessionRejectAuthentication, _di, _err)
 				}
 			case 0:
@@ -332,13 +318,7 @@ func (p *TestSessionProxy) RejectAuthentication(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITestSession, MethodITestSessionRejectAuthentication)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITestSession, MethodITestSessionRejectAuthentication, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -365,6 +345,14 @@ func (p *TestSessionProxy) NotifyAcquired(
 	ctx context.Context,
 	acquireInfo int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITestSession, MethodITestSessionNotifyAcquired)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITestSession+"."+MethodITestSessionNotifyAcquired, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITestSession+"."+MethodITestSessionNotifyAcquired, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -373,21 +361,14 @@ func (p *TestSessionProxy) NotifyAcquired(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITestSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITestSession, MethodITestSessionNotifyAcquired)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(acquireInfo)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITestSession+"."+MethodITestSessionNotifyAcquired, _di, _err)
 				}
 			case 0:
@@ -397,13 +378,7 @@ func (p *TestSessionProxy) NotifyAcquired(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITestSession, MethodITestSessionNotifyAcquired)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITestSession, MethodITestSessionNotifyAcquired, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -430,6 +405,14 @@ func (p *TestSessionProxy) NotifyError(
 	ctx context.Context,
 	errorCode int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITestSession, MethodITestSessionNotifyError)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITestSession+"."+MethodITestSessionNotifyError, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITestSession+"."+MethodITestSessionNotifyError, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -438,21 +421,14 @@ func (p *TestSessionProxy) NotifyError(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITestSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITestSession, MethodITestSessionNotifyError)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(errorCode)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITestSession+"."+MethodITestSessionNotifyError, _di, _err)
 				}
 			case 0:
@@ -462,13 +438,7 @@ func (p *TestSessionProxy) NotifyError(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITestSession, MethodITestSessionNotifyError)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITestSession, MethodITestSessionNotifyError, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -494,6 +464,14 @@ func (p *TestSessionProxy) NotifyError(
 func (p *TestSessionProxy) CleanupInternalState(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITestSession, MethodITestSessionCleanupInternalState)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITestSession+"."+MethodITestSessionCleanupInternalState, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITestSession+"."+MethodITestSessionCleanupInternalState, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -502,19 +480,13 @@ func (p *TestSessionProxy) CleanupInternalState(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITestSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITestSession, MethodITestSessionCleanupInternalState)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITestSession+"."+MethodITestSessionCleanupInternalState, _di, _err)
 				}
 			case 0:
@@ -522,13 +494,7 @@ func (p *TestSessionProxy) CleanupInternalState(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITestSession, MethodITestSessionCleanupInternalState)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITestSession, MethodITestSessionCleanupInternalState, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -559,9 +525,45 @@ type TestSessionStub struct {
 }
 
 var _ binder.TransactionReceiver = (*TestSessionStub)(nil)
+var _ binder.MethodResolver = (*TestSessionStub)(nil)
 
 func (s *TestSessionStub) Descriptor() string {
 	return DescriptorITestSession
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*TestSessionStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorITestSession {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorITestSession, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodITestSessionSetTestHalEnabled:
+		return binder.MethodMetadata{Code: TransactionITestSessionSetTestHalEnabled, Signature: []string{"Z"}}, nil
+	case MethodITestSessionStartEnroll:
+		return binder.MethodMetadata{Code: TransactionITestSessionStartEnroll, Signature: []string{"I"}}, nil
+	case MethodITestSessionFinishEnroll:
+		return binder.MethodMetadata{Code: TransactionITestSessionFinishEnroll, Signature: []string{"I"}}, nil
+	case MethodITestSessionAcceptAuthentication:
+		return binder.MethodMetadata{Code: TransactionITestSessionAcceptAuthentication, Signature: []string{"I"}}, nil
+	case MethodITestSessionRejectAuthentication:
+		return binder.MethodMetadata{Code: TransactionITestSessionRejectAuthentication, Signature: []string{"I"}}, nil
+	case MethodITestSessionNotifyAcquired:
+		return binder.MethodMetadata{Code: TransactionITestSessionNotifyAcquired, Signature: []string{"I", "I"}}, nil
+	case MethodITestSessionNotifyError:
+		return binder.MethodMetadata{Code: TransactionITestSessionNotifyError, Signature: []string{"I", "I"}}, nil
+	case MethodITestSessionCleanupInternalState:
+		return binder.MethodMetadata{Code: TransactionITestSessionCleanupInternalState, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *TestSessionStub) OnTransaction(

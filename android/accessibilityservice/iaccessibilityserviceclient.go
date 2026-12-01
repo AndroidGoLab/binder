@@ -111,26 +111,27 @@ func (p *AccessibilityServiceClientProxy) Init(
 	connectionId int32,
 	windowToken binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientInit)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientInit, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accessibilityservice/IAccessibilityServiceConnection;", "I", "Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientInit, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientInit, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAccessibilityServiceClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientInit)
-	_compiledDescs := []string{
-		"Landroid/accessibilityservice/IAccessibilityServiceConnection;",
-		"I",
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(connection), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -139,11 +140,10 @@ func (p *AccessibilityServiceClientProxy) Init(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientInit, _di, _err)
 				}
 			case 0:
@@ -159,13 +159,7 @@ func (p *AccessibilityServiceClientProxy) Init(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientInit)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientInit, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -182,36 +176,37 @@ func (p *AccessibilityServiceClientProxy) OnAccessibilityEvent(
 	event accessibility.AccessibilityEvent,
 	serviceWantsEvent bool,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnAccessibilityEvent)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnAccessibilityEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/accessibility/AccessibilityEvent;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnAccessibilityEvent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnAccessibilityEvent, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAccessibilityServiceClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnAccessibilityEvent)
-	_compiledDescs := []string{
-		"Landroid/view/accessibility/AccessibilityEvent;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(serviceWantsEvent)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnAccessibilityEvent, _di, _err)
 				}
 			case 0:
@@ -224,13 +219,7 @@ func (p *AccessibilityServiceClientProxy) OnAccessibilityEvent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnAccessibilityEvent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnAccessibilityEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -245,6 +234,14 @@ func (p *AccessibilityServiceClientProxy) OnAccessibilityEvent(
 func (p *AccessibilityServiceClientProxy) OnInterrupt(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnInterrupt)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnInterrupt, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnInterrupt, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -252,13 +249,18 @@ func (p *AccessibilityServiceClientProxy) OnInterrupt(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccessibilityServiceClient)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnInterrupt)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnInterrupt, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnInterrupt, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -274,6 +276,14 @@ func (p *AccessibilityServiceClientProxy) OnGesture(
 	ctx context.Context,
 	gestureEvent AccessibilityGestureEvent,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnGesture)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnGesture, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accessibilityservice/AccessibilityGestureEvent;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnGesture, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -281,22 +291,16 @@ func (p *AccessibilityServiceClientProxy) OnGesture(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccessibilityServiceClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnGesture)
-	_compiledDescs := []string{
-		"Landroid/accessibilityservice/AccessibilityGestureEvent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := gestureEvent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnGesture, _di, _err)
 				}
 			case 0:
@@ -307,13 +311,7 @@ func (p *AccessibilityServiceClientProxy) OnGesture(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnGesture)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnGesture, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -328,6 +326,14 @@ func (p *AccessibilityServiceClientProxy) OnGesture(
 func (p *AccessibilityServiceClientProxy) ClearAccessibilityCache(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientClearAccessibilityCache)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientClearAccessibilityCache, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientClearAccessibilityCache, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -335,13 +341,18 @@ func (p *AccessibilityServiceClientProxy) ClearAccessibilityCache(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccessibilityServiceClient)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientClearAccessibilityCache)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientClearAccessibilityCache, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientClearAccessibilityCache, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -358,6 +369,14 @@ func (p *AccessibilityServiceClientProxy) OnKeyEvent(
 	event view.KeyEvent,
 	sequence int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnKeyEvent)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnKeyEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/KeyEvent;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnKeyEvent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -365,24 +384,17 @@ func (p *AccessibilityServiceClientProxy) OnKeyEvent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccessibilityServiceClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnKeyEvent)
-	_compiledDescs := []string{
-		"Landroid/view/KeyEvent;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(sequence)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnKeyEvent, _di, _err)
 				}
 			case 0:
@@ -395,13 +407,7 @@ func (p *AccessibilityServiceClientProxy) OnKeyEvent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnKeyEvent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnKeyEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -419,6 +425,14 @@ func (p *AccessibilityServiceClientProxy) OnMagnificationChanged(
 	region graphics.Region,
 	config MagnificationConfig,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnMagnificationChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnMagnificationChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/graphics/Region;", "Landroid/accessibilityservice/MagnificationConfig;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnMagnificationChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -426,14 +440,7 @@ func (p *AccessibilityServiceClientProxy) OnMagnificationChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccessibilityServiceClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnMagnificationChanged)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/graphics/Region;",
-		"Landroid/accessibilityservice/MagnificationConfig;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(displayId)
 		_data.WriteInt32(1)
 		if _err := region.MarshalParcel(ctx, _data); _err != nil {
@@ -444,11 +451,10 @@ func (p *AccessibilityServiceClientProxy) OnMagnificationChanged(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnMagnificationChanged, _di, _err)
 				}
 			case 0:
@@ -466,13 +472,7 @@ func (p *AccessibilityServiceClientProxy) OnMagnificationChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnMagnificationChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnMagnificationChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -488,6 +488,14 @@ func (p *AccessibilityServiceClientProxy) OnMotionEvent(
 	ctx context.Context,
 	event view.MotionEvent,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnMotionEvent)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnMotionEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/MotionEvent;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnMotionEvent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -495,22 +503,16 @@ func (p *AccessibilityServiceClientProxy) OnMotionEvent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccessibilityServiceClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnMotionEvent)
-	_compiledDescs := []string{
-		"Landroid/view/MotionEvent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnMotionEvent, _di, _err)
 				}
 			case 0:
@@ -521,13 +523,7 @@ func (p *AccessibilityServiceClientProxy) OnMotionEvent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnMotionEvent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnMotionEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -544,6 +540,14 @@ func (p *AccessibilityServiceClientProxy) OnTouchStateChanged(
 	displayId int32,
 	state int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnTouchStateChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnTouchStateChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnTouchStateChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -551,21 +555,14 @@ func (p *AccessibilityServiceClientProxy) OnTouchStateChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccessibilityServiceClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnTouchStateChanged)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(displayId)
 		_data.WriteInt32(state)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnTouchStateChanged, _di, _err)
 				}
 			case 0:
@@ -575,13 +572,7 @@ func (p *AccessibilityServiceClientProxy) OnTouchStateChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnTouchStateChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnTouchStateChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -597,6 +588,14 @@ func (p *AccessibilityServiceClientProxy) OnSoftKeyboardShowModeChanged(
 	ctx context.Context,
 	showMode int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnSoftKeyboardShowModeChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnSoftKeyboardShowModeChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnSoftKeyboardShowModeChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -604,19 +603,13 @@ func (p *AccessibilityServiceClientProxy) OnSoftKeyboardShowModeChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccessibilityServiceClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnSoftKeyboardShowModeChanged)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(showMode)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnSoftKeyboardShowModeChanged, _di, _err)
 				}
 			case 0:
@@ -624,13 +617,7 @@ func (p *AccessibilityServiceClientProxy) OnSoftKeyboardShowModeChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnSoftKeyboardShowModeChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnSoftKeyboardShowModeChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -647,6 +634,14 @@ func (p *AccessibilityServiceClientProxy) OnPerformGestureResult(
 	sequence int32,
 	completedSuccessfully bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnPerformGestureResult)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnPerformGestureResult, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnPerformGestureResult, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -654,21 +649,14 @@ func (p *AccessibilityServiceClientProxy) OnPerformGestureResult(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccessibilityServiceClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnPerformGestureResult)
-	_compiledDescs := []string{
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(sequence)
 		_data.WriteBool(completedSuccessfully)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnPerformGestureResult, _di, _err)
 				}
 			case 0:
@@ -678,13 +666,7 @@ func (p *AccessibilityServiceClientProxy) OnPerformGestureResult(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnPerformGestureResult)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnPerformGestureResult, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -700,6 +682,14 @@ func (p *AccessibilityServiceClientProxy) OnFingerprintCapturingGesturesChanged(
 	ctx context.Context,
 	capturing bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnFingerprintCapturingGesturesChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnFingerprintCapturingGesturesChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnFingerprintCapturingGesturesChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -707,19 +697,13 @@ func (p *AccessibilityServiceClientProxy) OnFingerprintCapturingGesturesChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccessibilityServiceClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnFingerprintCapturingGesturesChanged)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(capturing)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnFingerprintCapturingGesturesChanged, _di, _err)
 				}
 			case 0:
@@ -727,13 +711,7 @@ func (p *AccessibilityServiceClientProxy) OnFingerprintCapturingGesturesChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnFingerprintCapturingGesturesChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnFingerprintCapturingGesturesChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -749,6 +727,14 @@ func (p *AccessibilityServiceClientProxy) OnFingerprintGesture(
 	ctx context.Context,
 	gesture int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnFingerprintGesture)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnFingerprintGesture, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnFingerprintGesture, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -756,19 +742,13 @@ func (p *AccessibilityServiceClientProxy) OnFingerprintGesture(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccessibilityServiceClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnFingerprintGesture)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(gesture)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnFingerprintGesture, _di, _err)
 				}
 			case 0:
@@ -776,13 +756,7 @@ func (p *AccessibilityServiceClientProxy) OnFingerprintGesture(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnFingerprintGesture)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnFingerprintGesture, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -798,6 +772,14 @@ func (p *AccessibilityServiceClientProxy) OnAccessibilityButtonClicked(
 	ctx context.Context,
 	displayId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnAccessibilityButtonClicked)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnAccessibilityButtonClicked, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnAccessibilityButtonClicked, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -805,19 +787,13 @@ func (p *AccessibilityServiceClientProxy) OnAccessibilityButtonClicked(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccessibilityServiceClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnAccessibilityButtonClicked)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(displayId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnAccessibilityButtonClicked, _di, _err)
 				}
 			case 0:
@@ -825,13 +801,7 @@ func (p *AccessibilityServiceClientProxy) OnAccessibilityButtonClicked(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnAccessibilityButtonClicked)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnAccessibilityButtonClicked, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -847,6 +817,14 @@ func (p *AccessibilityServiceClientProxy) OnAccessibilityButtonAvailabilityChang
 	ctx context.Context,
 	available bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnAccessibilityButtonAvailabilityChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnAccessibilityButtonAvailabilityChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnAccessibilityButtonAvailabilityChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -854,19 +832,13 @@ func (p *AccessibilityServiceClientProxy) OnAccessibilityButtonAvailabilityChang
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccessibilityServiceClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnAccessibilityButtonAvailabilityChanged)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(available)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnAccessibilityButtonAvailabilityChanged, _di, _err)
 				}
 			case 0:
@@ -874,13 +846,7 @@ func (p *AccessibilityServiceClientProxy) OnAccessibilityButtonAvailabilityChang
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnAccessibilityButtonAvailabilityChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnAccessibilityButtonAvailabilityChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -895,6 +861,14 @@ func (p *AccessibilityServiceClientProxy) OnAccessibilityButtonAvailabilityChang
 func (p *AccessibilityServiceClientProxy) OnSystemActionsChanged(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnSystemActionsChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnSystemActionsChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnSystemActionsChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -902,13 +876,18 @@ func (p *AccessibilityServiceClientProxy) OnSystemActionsChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccessibilityServiceClient)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnSystemActionsChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientOnSystemActionsChanged, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientOnSystemActionsChanged, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -924,33 +903,35 @@ func (p *AccessibilityServiceClientProxy) CreateImeSession(
 	ctx context.Context,
 	callback inputmethod.IAccessibilityInputMethodSessionCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientCreateImeSession)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientCreateImeSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/inputmethod/IAccessibilityInputMethodSessionCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientCreateImeSession, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientCreateImeSession, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAccessibilityServiceClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientCreateImeSession)
-	_compiledDescs := []string{
-		"Lcom/android/internal/inputmethod/IAccessibilityInputMethodSessionCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientCreateImeSession, _di, _err)
 				}
 			case 0:
@@ -960,13 +941,7 @@ func (p *AccessibilityServiceClientProxy) CreateImeSession(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientCreateImeSession)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientCreateImeSession, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -983,35 +958,36 @@ func (p *AccessibilityServiceClientProxy) SetImeSessionEnabled(
 	session inputmethod.IAccessibilityInputMethodSession,
 	enabled bool,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientSetImeSessionEnabled)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientSetImeSessionEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/inputmethod/IAccessibilityInputMethodSession;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientSetImeSessionEnabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientSetImeSessionEnabled, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAccessibilityServiceClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientSetImeSessionEnabled)
-	_compiledDescs := []string{
-		"Lcom/android/internal/inputmethod/IAccessibilityInputMethodSession;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(session), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientSetImeSessionEnabled, _di, _err)
 				}
 			case 0:
@@ -1023,13 +999,7 @@ func (p *AccessibilityServiceClientProxy) SetImeSessionEnabled(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientSetImeSessionEnabled)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientSetImeSessionEnabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1044,6 +1014,14 @@ func (p *AccessibilityServiceClientProxy) SetImeSessionEnabled(
 func (p *AccessibilityServiceClientProxy) BindInput(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientBindInput)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientBindInput, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientBindInput, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1051,13 +1029,18 @@ func (p *AccessibilityServiceClientProxy) BindInput(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccessibilityServiceClient)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientBindInput)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientBindInput, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientBindInput, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1072,6 +1055,14 @@ func (p *AccessibilityServiceClientProxy) BindInput(
 func (p *AccessibilityServiceClientProxy) UnbindInput(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientUnbindInput)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientUnbindInput, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientUnbindInput, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1079,13 +1070,18 @@ func (p *AccessibilityServiceClientProxy) UnbindInput(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccessibilityServiceClient)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientUnbindInput)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientUnbindInput, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientUnbindInput, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1103,26 +1099,27 @@ func (p *AccessibilityServiceClientProxy) StartInput(
 	editorInfo viewInputmethod.EditorInfo,
 	restarting bool,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientStartInput)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientStartInput, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/inputmethod/IRemoteAccessibilityInputConnection;", "Landroid/view/inputmethod/EditorInfo;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientStartInput, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientStartInput, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAccessibilityServiceClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientStartInput)
-	_compiledDescs := []string{
-		"Lcom/android/internal/inputmethod/IRemoteAccessibilityInputConnection;",
-		"Landroid/view/inputmethod/EditorInfo;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(connection), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -1132,11 +1129,10 @@ func (p *AccessibilityServiceClientProxy) StartInput(
 		}
 		_data.WriteBool(restarting)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccessibilityServiceClient+"."+MethodIAccessibilityServiceClientStartInput, _di, _err)
 				}
 			case 0:
@@ -1153,13 +1149,7 @@ func (p *AccessibilityServiceClientProxy) StartInput(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientStartInput)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccessibilityServiceClient, MethodIAccessibilityServiceClientStartInput, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1179,9 +1169,71 @@ type AccessibilityServiceClientStub struct {
 }
 
 var _ binder.TransactionReceiver = (*AccessibilityServiceClientStub)(nil)
+var _ binder.MethodResolver = (*AccessibilityServiceClientStub)(nil)
 
 func (s *AccessibilityServiceClientStub) Descriptor() string {
 	return DescriptorIAccessibilityServiceClient
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*AccessibilityServiceClientStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIAccessibilityServiceClient {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIAccessibilityServiceClient, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIAccessibilityServiceClientInit:
+		return binder.MethodMetadata{Code: TransactionIAccessibilityServiceClientInit, Signature: []string{"Landroid/accessibilityservice/IAccessibilityServiceConnection;", "I", "Landroid/os/IBinder;"}}, nil
+	case MethodIAccessibilityServiceClientOnAccessibilityEvent:
+		return binder.MethodMetadata{Code: TransactionIAccessibilityServiceClientOnAccessibilityEvent, Signature: []string{"Landroid/view/accessibility/AccessibilityEvent;", "Z"}}, nil
+	case MethodIAccessibilityServiceClientOnInterrupt:
+		return binder.MethodMetadata{Code: TransactionIAccessibilityServiceClientOnInterrupt, Signature: []string{}}, nil
+	case MethodIAccessibilityServiceClientOnGesture:
+		return binder.MethodMetadata{Code: TransactionIAccessibilityServiceClientOnGesture, Signature: []string{"Landroid/accessibilityservice/AccessibilityGestureEvent;"}}, nil
+	case MethodIAccessibilityServiceClientClearAccessibilityCache:
+		return binder.MethodMetadata{Code: TransactionIAccessibilityServiceClientClearAccessibilityCache, Signature: []string{}}, nil
+	case MethodIAccessibilityServiceClientOnKeyEvent:
+		return binder.MethodMetadata{Code: TransactionIAccessibilityServiceClientOnKeyEvent, Signature: []string{"Landroid/view/KeyEvent;", "I"}}, nil
+	case MethodIAccessibilityServiceClientOnMagnificationChanged:
+		return binder.MethodMetadata{Code: TransactionIAccessibilityServiceClientOnMagnificationChanged, Signature: []string{"I", "Landroid/graphics/Region;", "Landroid/accessibilityservice/MagnificationConfig;"}}, nil
+	case MethodIAccessibilityServiceClientOnMotionEvent:
+		return binder.MethodMetadata{Code: TransactionIAccessibilityServiceClientOnMotionEvent, Signature: []string{"Landroid/view/MotionEvent;"}}, nil
+	case MethodIAccessibilityServiceClientOnTouchStateChanged:
+		return binder.MethodMetadata{Code: TransactionIAccessibilityServiceClientOnTouchStateChanged, Signature: []string{"I", "I"}}, nil
+	case MethodIAccessibilityServiceClientOnSoftKeyboardShowModeChanged:
+		return binder.MethodMetadata{Code: TransactionIAccessibilityServiceClientOnSoftKeyboardShowModeChanged, Signature: []string{"I"}}, nil
+	case MethodIAccessibilityServiceClientOnPerformGestureResult:
+		return binder.MethodMetadata{Code: TransactionIAccessibilityServiceClientOnPerformGestureResult, Signature: []string{"I", "Z"}}, nil
+	case MethodIAccessibilityServiceClientOnFingerprintCapturingGesturesChanged:
+		return binder.MethodMetadata{Code: TransactionIAccessibilityServiceClientOnFingerprintCapturingGesturesChanged, Signature: []string{"Z"}}, nil
+	case MethodIAccessibilityServiceClientOnFingerprintGesture:
+		return binder.MethodMetadata{Code: TransactionIAccessibilityServiceClientOnFingerprintGesture, Signature: []string{"I"}}, nil
+	case MethodIAccessibilityServiceClientOnAccessibilityButtonClicked:
+		return binder.MethodMetadata{Code: TransactionIAccessibilityServiceClientOnAccessibilityButtonClicked, Signature: []string{"I"}}, nil
+	case MethodIAccessibilityServiceClientOnAccessibilityButtonAvailabilityChanged:
+		return binder.MethodMetadata{Code: TransactionIAccessibilityServiceClientOnAccessibilityButtonAvailabilityChanged, Signature: []string{"Z"}}, nil
+	case MethodIAccessibilityServiceClientOnSystemActionsChanged:
+		return binder.MethodMetadata{Code: TransactionIAccessibilityServiceClientOnSystemActionsChanged, Signature: []string{}}, nil
+	case MethodIAccessibilityServiceClientCreateImeSession:
+		return binder.MethodMetadata{Code: TransactionIAccessibilityServiceClientCreateImeSession, Signature: []string{"Lcom/android/internal/inputmethod/IAccessibilityInputMethodSessionCallback;"}}, nil
+	case MethodIAccessibilityServiceClientSetImeSessionEnabled:
+		return binder.MethodMetadata{Code: TransactionIAccessibilityServiceClientSetImeSessionEnabled, Signature: []string{"Lcom/android/internal/inputmethod/IAccessibilityInputMethodSession;", "Z"}}, nil
+	case MethodIAccessibilityServiceClientBindInput:
+		return binder.MethodMetadata{Code: TransactionIAccessibilityServiceClientBindInput, Signature: []string{}}, nil
+	case MethodIAccessibilityServiceClientUnbindInput:
+		return binder.MethodMetadata{Code: TransactionIAccessibilityServiceClientUnbindInput, Signature: []string{}}, nil
+	case MethodIAccessibilityServiceClientStartInput:
+		return binder.MethodMetadata{Code: TransactionIAccessibilityServiceClientStartInput, Signature: []string{"Lcom/android/internal/inputmethod/IRemoteAccessibilityInputConnection;", "Landroid/view/inputmethod/EditorInfo;", "Z"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *AccessibilityServiceClientStub) OnTransaction(

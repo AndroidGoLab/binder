@@ -57,13 +57,27 @@ func (b *ProxyBinder) Transact(
 	return reply, err
 }
 
-// ResolveCode delegates to the underlying Transport.
+// ResolveCode returns the code from the same method metadata used by typed calls.
+//
+// Example: a numeric request builder can use the target code without a separate lookup authority.
 func (b *ProxyBinder) ResolveCode(
 	ctx context.Context,
 	descriptor string,
 	method string,
 ) (TransactionCode, error) {
-	return b.transport.ResolveCode(ctx, descriptor, method)
+	metadata, err := b.ResolveMethod(ctx, Descriptor(descriptor), MethodName(method))
+	return metadata.Code, err
+}
+
+// ResolveMethod delegates to the handle's target-side method declarations.
+//
+// Example: use the target code and parameter layout for a generated request.
+func (b *ProxyBinder) ResolveMethod(
+	ctx context.Context,
+	descriptor Descriptor,
+	method MethodName,
+) (MethodMetadata, error) {
+	return b.transport.ResolveMethod(ctx, descriptor, method)
 }
 
 // LinkToDeath registers a DeathRecipient for this Binder object.

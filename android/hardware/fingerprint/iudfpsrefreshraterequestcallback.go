@@ -50,6 +50,14 @@ func (p *UdfpsRefreshRateRequestCallbackProxy) OnRequestEnabled(
 	ctx context.Context,
 	displayId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUdfpsRefreshRateRequestCallback, MethodIUdfpsRefreshRateRequestCallbackOnRequestEnabled)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUdfpsRefreshRateRequestCallback+"."+MethodIUdfpsRefreshRateRequestCallbackOnRequestEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUdfpsRefreshRateRequestCallback+"."+MethodIUdfpsRefreshRateRequestCallbackOnRequestEnabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -57,19 +65,13 @@ func (p *UdfpsRefreshRateRequestCallbackProxy) OnRequestEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUdfpsRefreshRateRequestCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUdfpsRefreshRateRequestCallback, MethodIUdfpsRefreshRateRequestCallbackOnRequestEnabled)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(displayId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUdfpsRefreshRateRequestCallback+"."+MethodIUdfpsRefreshRateRequestCallbackOnRequestEnabled, _di, _err)
 				}
 			case 0:
@@ -77,13 +79,7 @@ func (p *UdfpsRefreshRateRequestCallbackProxy) OnRequestEnabled(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUdfpsRefreshRateRequestCallback, MethodIUdfpsRefreshRateRequestCallbackOnRequestEnabled)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUdfpsRefreshRateRequestCallback, MethodIUdfpsRefreshRateRequestCallbackOnRequestEnabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -99,6 +95,14 @@ func (p *UdfpsRefreshRateRequestCallbackProxy) OnRequestDisabled(
 	ctx context.Context,
 	displayId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUdfpsRefreshRateRequestCallback, MethodIUdfpsRefreshRateRequestCallbackOnRequestDisabled)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUdfpsRefreshRateRequestCallback+"."+MethodIUdfpsRefreshRateRequestCallbackOnRequestDisabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUdfpsRefreshRateRequestCallback+"."+MethodIUdfpsRefreshRateRequestCallbackOnRequestDisabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -106,19 +110,13 @@ func (p *UdfpsRefreshRateRequestCallbackProxy) OnRequestDisabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUdfpsRefreshRateRequestCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUdfpsRefreshRateRequestCallback, MethodIUdfpsRefreshRateRequestCallbackOnRequestDisabled)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(displayId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUdfpsRefreshRateRequestCallback+"."+MethodIUdfpsRefreshRateRequestCallbackOnRequestDisabled, _di, _err)
 				}
 			case 0:
@@ -126,13 +124,7 @@ func (p *UdfpsRefreshRateRequestCallbackProxy) OnRequestDisabled(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUdfpsRefreshRateRequestCallback, MethodIUdfpsRefreshRateRequestCallbackOnRequestDisabled)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUdfpsRefreshRateRequestCallback, MethodIUdfpsRefreshRateRequestCallbackOnRequestDisabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -149,6 +141,14 @@ func (p *UdfpsRefreshRateRequestCallbackProxy) OnAuthenticationPossible(
 	displayId int32,
 	isPossible bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUdfpsRefreshRateRequestCallback, MethodIUdfpsRefreshRateRequestCallbackOnAuthenticationPossible)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUdfpsRefreshRateRequestCallback+"."+MethodIUdfpsRefreshRateRequestCallbackOnAuthenticationPossible, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUdfpsRefreshRateRequestCallback+"."+MethodIUdfpsRefreshRateRequestCallbackOnAuthenticationPossible, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -156,21 +156,14 @@ func (p *UdfpsRefreshRateRequestCallbackProxy) OnAuthenticationPossible(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUdfpsRefreshRateRequestCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUdfpsRefreshRateRequestCallback, MethodIUdfpsRefreshRateRequestCallbackOnAuthenticationPossible)
-	_compiledDescs := []string{
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(displayId)
 		_data.WriteBool(isPossible)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUdfpsRefreshRateRequestCallback+"."+MethodIUdfpsRefreshRateRequestCallbackOnAuthenticationPossible, _di, _err)
 				}
 			case 0:
@@ -180,13 +173,7 @@ func (p *UdfpsRefreshRateRequestCallbackProxy) OnAuthenticationPossible(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUdfpsRefreshRateRequestCallback, MethodIUdfpsRefreshRateRequestCallbackOnAuthenticationPossible)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUdfpsRefreshRateRequestCallback, MethodIUdfpsRefreshRateRequestCallbackOnAuthenticationPossible, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -206,9 +193,35 @@ type UdfpsRefreshRateRequestCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*UdfpsRefreshRateRequestCallbackStub)(nil)
+var _ binder.MethodResolver = (*UdfpsRefreshRateRequestCallbackStub)(nil)
 
 func (s *UdfpsRefreshRateRequestCallbackStub) Descriptor() string {
 	return DescriptorIUdfpsRefreshRateRequestCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*UdfpsRefreshRateRequestCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIUdfpsRefreshRateRequestCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIUdfpsRefreshRateRequestCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIUdfpsRefreshRateRequestCallbackOnRequestEnabled:
+		return binder.MethodMetadata{Code: TransactionIUdfpsRefreshRateRequestCallbackOnRequestEnabled, Signature: []string{"I"}}, nil
+	case MethodIUdfpsRefreshRateRequestCallbackOnRequestDisabled:
+		return binder.MethodMetadata{Code: TransactionIUdfpsRefreshRateRequestCallbackOnRequestDisabled, Signature: []string{"I"}}, nil
+	case MethodIUdfpsRefreshRateRequestCallbackOnAuthenticationPossible:
+		return binder.MethodMetadata{Code: TransactionIUdfpsRefreshRateRequestCallbackOnAuthenticationPossible, Signature: []string{"I", "Z"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *UdfpsRefreshRateRequestCallbackStub) OnTransaction(

@@ -6,6 +6,7 @@ import (
 	"errors"
 	"testing"
 
+	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
 	"github.com/stretchr/testify/require"
 	"golang.org/x/sys/unix"
@@ -336,4 +337,92 @@ func TestScreenCaptureResultsBorrowedParcelPreservesDescriptors(t *testing.T) {
 	require.NoError(t, result.Close())
 	_, err := unix.FcntlInt(uintptr(fds[0]), unix.F_GETFD, 0)
 	require.NoError(t, err)
+}
+
+func TestStructuredCaptureOwnsNonReadbackBuffersAndDecodesBlur(t *testing.T) {
+	for _, withBlur := range []bool{false, true} {
+		p := parcel.New()
+		t.Cleanup(func() { require.NoError(t, p.Recycle()) })
+		var fds [2]int
+		require.NoError(t, unix.Pipe(fds[:]))
+		t.Cleanup(func() {
+			closeTestDescriptor(t, fds[0])
+			closeTestDescriptor(t, fds[1])
+		})
+		p.WriteBool(true)
+		format, usage := uint32(1), uint32(0)
+		if withBlur {
+			format, usage = 2, 3
+		}
+		writeStructuredTestBuffer(p, int32(fds[0]), format, usage)
+		p.WriteBool(false)
+		p.WriteInt32(0)
+		p.WriteBool(false)
+		p.WriteBool(true)
+		p.WriteBool(withBlur)
+		p.WriteUint32(42)
+		p.WriteBool(withBlur)
+		if withBlur {
+			writeGraphicBuffer(p, int32(fds[1]))
+		}
+		p.WriteFloat32(1.5)
+		p.SetPosition(0)
+
+		var result ScreenCaptureResults
+		t.Cleanup(func() { closeTestResult(t, &result) })
+		require.NoError(t, result.unmarshalCaptureByID(p, binder.SurfaceComposerCaptureStructuredWithBlur))
+		require.Equal(t, withBlur, result.CapturedBlurLayers)
+		require.Equal(t, uint32(42), result.CapturedDataspace)
+		require.Equal(t, float32(1.5), result.HdrSdrRatio)
+		require.Equal(t, withBlur, result.GainMap != nil)
+		fd := uintptr(result.Buffer.Handle.Fds[0])
+		flags, err := unix.FcntlInt(fd, unix.F_GETFD, 0)
+		require.NoError(t, err)
+		require.NotZero(t, flags&unix.FD_CLOEXEC)
+		pixels, err := result.CopyRGBA(context.Background())
+		require.ErrorContains(t, err, "RGBA readback")
+		require.Nil(t, pixels)
+		require.NoError(t, result.Close())
+		_, err = unix.FcntlInt(fd, unix.F_GETFD, 0)
+		require.ErrorIs(t, err, unix.EBADF)
+	}
+}
+
+func TestStructuredCaptureRejectsTruncationAndReleasesUnimportedBuffer(t *testing.T) {
+	var fds [2]int
+	require.NoError(t, unix.Pipe(fds[:]))
+	defer closeTestDescriptor(t, fds[1])
+	p := parcel.New()
+	defer func() { require.NoError(t, p.Recycle()) }()
+	p.WriteBool(true)
+	writeStructuredTestBuffer(p, int32(fds[0]), 1, 3)
+	p.WriteBool(false)
+	p.WriteInt32(0)
+	p.WriteBool(false)
+	p.WriteBool(false)
+	p.WriteUint32(42)
+	p.WriteBool(false)
+	// No HDR/SDR ratio: fail after acquiring a buffer eligible for native readback.
+	received := parcel.FromReceivedBytes(p.Data(), p.Objects())
+	defer func() { require.NoError(t, received.Recycle()) }()
+	var result ScreenCaptureResults
+	require.ErrorContains(t, result.unmarshalCaptureByID(received, binder.SurfaceComposerCaptureStructured), "hdrSdrRatio")
+	_, err := unix.FcntlInt(uintptr(fds[0]), unix.F_GETFD, 0)
+	require.ErrorIs(t, err, unix.EBADF)
+}
+
+func writeStructuredTestBuffer(p *parcel.Parcel, fd int32, format, usage uint32) {
+	var raw [52]byte
+	binary.LittleEndian.PutUint32(raw[:], 0x47423031)
+	binary.LittleEndian.PutUint32(raw[4:], 1)  // Width.
+	binary.LittleEndian.PutUint32(raw[8:], 1)  // Height.
+	binary.LittleEndian.PutUint32(raw[12:], 1) // Stride.
+	binary.LittleEndian.PutUint32(raw[16:], format)
+	binary.LittleEndian.PutUint32(raw[20:], 1) // Layers.
+	binary.LittleEndian.PutUint32(raw[24:], usage)
+	binary.LittleEndian.PutUint32(raw[40:], 1) // FD count.
+	p.WriteInt32(int32(len(raw)))
+	p.WriteInt32(1)
+	p.WriteRawBytes(raw[:])
+	p.WriteFileDescriptor(fd)
 }

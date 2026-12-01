@@ -54,6 +54,14 @@ func (p *MbmsGroupCallSessionCallbackProxy) OnError(
 	errorCode int32,
 	message string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMbmsGroupCallSessionCallback, MethodIMbmsGroupCallSessionCallbackOnError)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMbmsGroupCallSessionCallback+"."+MethodIMbmsGroupCallSessionCallbackOnError, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMbmsGroupCallSessionCallback+"."+MethodIMbmsGroupCallSessionCallbackOnError, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -61,21 +69,14 @@ func (p *MbmsGroupCallSessionCallbackProxy) OnError(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMbmsGroupCallSessionCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsGroupCallSessionCallback, MethodIMbmsGroupCallSessionCallbackOnError)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(errorCode)
 		_data.WriteString16(message)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMbmsGroupCallSessionCallback+"."+MethodIMbmsGroupCallSessionCallbackOnError, _di, _err)
 				}
 			case 0:
@@ -85,13 +86,7 @@ func (p *MbmsGroupCallSessionCallbackProxy) OnError(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsGroupCallSessionCallback, MethodIMbmsGroupCallSessionCallbackOnError)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsGroupCallSessionCallback, MethodIMbmsGroupCallSessionCallbackOnError, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -108,6 +103,14 @@ func (p *MbmsGroupCallSessionCallbackProxy) OnAvailableSaisUpdated(
 	currentSai []any,
 	availableSais []any,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMbmsGroupCallSessionCallback, MethodIMbmsGroupCallSessionCallbackOnAvailableSaisUpdated)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMbmsGroupCallSessionCallback+"."+MethodIMbmsGroupCallSessionCallbackOnAvailableSaisUpdated, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;", "Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMbmsGroupCallSessionCallback+"."+MethodIMbmsGroupCallSessionCallbackOnAvailableSaisUpdated, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -115,13 +118,7 @@ func (p *MbmsGroupCallSessionCallbackProxy) OnAvailableSaisUpdated(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMbmsGroupCallSessionCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsGroupCallSessionCallback, MethodIMbmsGroupCallSessionCallbackOnAvailableSaisUpdated)
-	_compiledDescs := []string{
-		"Ljava/util/List;",
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if currentSai == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -133,11 +130,10 @@ func (p *MbmsGroupCallSessionCallbackProxy) OnAvailableSaisUpdated(
 			_data.WriteInt32(int32(len(availableSais)))
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMbmsGroupCallSessionCallback+"."+MethodIMbmsGroupCallSessionCallbackOnAvailableSaisUpdated, _di, _err)
 				}
 			case 0:
@@ -155,13 +151,7 @@ func (p *MbmsGroupCallSessionCallbackProxy) OnAvailableSaisUpdated(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsGroupCallSessionCallback, MethodIMbmsGroupCallSessionCallbackOnAvailableSaisUpdated)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsGroupCallSessionCallback, MethodIMbmsGroupCallSessionCallbackOnAvailableSaisUpdated, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -178,6 +168,14 @@ func (p *MbmsGroupCallSessionCallbackProxy) OnServiceInterfaceAvailable(
 	interfaceName string,
 	index int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMbmsGroupCallSessionCallback, MethodIMbmsGroupCallSessionCallbackOnServiceInterfaceAvailable)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMbmsGroupCallSessionCallback+"."+MethodIMbmsGroupCallSessionCallbackOnServiceInterfaceAvailable, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMbmsGroupCallSessionCallback+"."+MethodIMbmsGroupCallSessionCallbackOnServiceInterfaceAvailable, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -185,21 +183,14 @@ func (p *MbmsGroupCallSessionCallbackProxy) OnServiceInterfaceAvailable(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMbmsGroupCallSessionCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsGroupCallSessionCallback, MethodIMbmsGroupCallSessionCallbackOnServiceInterfaceAvailable)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(interfaceName)
 		_data.WriteInt32(index)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMbmsGroupCallSessionCallback+"."+MethodIMbmsGroupCallSessionCallbackOnServiceInterfaceAvailable, _di, _err)
 				}
 			case 0:
@@ -209,13 +200,7 @@ func (p *MbmsGroupCallSessionCallbackProxy) OnServiceInterfaceAvailable(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsGroupCallSessionCallback, MethodIMbmsGroupCallSessionCallbackOnServiceInterfaceAvailable)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsGroupCallSessionCallback, MethodIMbmsGroupCallSessionCallbackOnServiceInterfaceAvailable, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -230,6 +215,14 @@ func (p *MbmsGroupCallSessionCallbackProxy) OnServiceInterfaceAvailable(
 func (p *MbmsGroupCallSessionCallbackProxy) OnMiddlewareReady(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMbmsGroupCallSessionCallback, MethodIMbmsGroupCallSessionCallbackOnMiddlewareReady)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMbmsGroupCallSessionCallback+"."+MethodIMbmsGroupCallSessionCallbackOnMiddlewareReady, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMbmsGroupCallSessionCallback+"."+MethodIMbmsGroupCallSessionCallbackOnMiddlewareReady, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -237,13 +230,18 @@ func (p *MbmsGroupCallSessionCallbackProxy) OnMiddlewareReady(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMbmsGroupCallSessionCallback)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsGroupCallSessionCallback, MethodIMbmsGroupCallSessionCallbackOnMiddlewareReady)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsGroupCallSessionCallback, MethodIMbmsGroupCallSessionCallbackOnMiddlewareReady, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMbmsGroupCallSessionCallback+"."+MethodIMbmsGroupCallSessionCallbackOnMiddlewareReady, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -263,9 +261,37 @@ type MbmsGroupCallSessionCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*MbmsGroupCallSessionCallbackStub)(nil)
+var _ binder.MethodResolver = (*MbmsGroupCallSessionCallbackStub)(nil)
 
 func (s *MbmsGroupCallSessionCallbackStub) Descriptor() string {
 	return DescriptorIMbmsGroupCallSessionCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*MbmsGroupCallSessionCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIMbmsGroupCallSessionCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIMbmsGroupCallSessionCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIMbmsGroupCallSessionCallbackOnError:
+		return binder.MethodMetadata{Code: TransactionIMbmsGroupCallSessionCallbackOnError, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodIMbmsGroupCallSessionCallbackOnAvailableSaisUpdated:
+		return binder.MethodMetadata{Code: TransactionIMbmsGroupCallSessionCallbackOnAvailableSaisUpdated, Signature: []string{"Ljava/util/List;", "Ljava/util/List;"}}, nil
+	case MethodIMbmsGroupCallSessionCallbackOnServiceInterfaceAvailable:
+		return binder.MethodMetadata{Code: TransactionIMbmsGroupCallSessionCallbackOnServiceInterfaceAvailable, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIMbmsGroupCallSessionCallbackOnMiddlewareReady:
+		return binder.MethodMetadata{Code: TransactionIMbmsGroupCallSessionCallbackOnMiddlewareReady, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *MbmsGroupCallSessionCallbackStub) OnTransaction(

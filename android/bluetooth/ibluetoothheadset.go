@@ -114,34 +114,36 @@ func (p *BluetoothHeadsetProxy) GetConnectedDevices(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
 ) (_result []BluetoothDevice, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetConnectedDevices)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetGetConnectedDevices, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/AttributionSource;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetGetConnectedDevices, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetGetConnectedDevices, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothHeadset)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetConnectedDevices)
-	_compiledDescs := []string{
-		"Landroid/content/AttributionSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetGetConnectedDevices, _di, _err)
 				}
 			case 0:
@@ -152,13 +154,7 @@ func (p *BluetoothHeadsetProxy) GetConnectedDevices(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetConnectedDevices)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetConnectedDevices, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -217,25 +213,27 @@ func (p *BluetoothHeadsetProxy) GetDevicesMatchingConnectionStates(
 	states []int32,
 	attributionSource content.AttributionSource,
 ) (_result []BluetoothDevice, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetDevicesMatchingConnectionStates)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetGetDevicesMatchingConnectionStates, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[I", "Landroid/content/AttributionSource;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetGetDevicesMatchingConnectionStates, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetGetDevicesMatchingConnectionStates, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothHeadset)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetDevicesMatchingConnectionStates)
-	_compiledDescs := []string{
-		"[I",
-		"Landroid/content/AttributionSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if states == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -249,11 +247,10 @@ func (p *BluetoothHeadsetProxy) GetDevicesMatchingConnectionStates(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetGetDevicesMatchingConnectionStates, _di, _err)
 				}
 			case 0:
@@ -273,13 +270,7 @@ func (p *BluetoothHeadsetProxy) GetDevicesMatchingConnectionStates(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetDevicesMatchingConnectionStates)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetDevicesMatchingConnectionStates, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -338,25 +329,27 @@ func (p *BluetoothHeadsetProxy) GetConnectionState(
 	device BluetoothDevice,
 	attributionSource content.AttributionSource,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetConnectionState)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetGetConnectionState, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetGetConnectionState, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetGetConnectionState, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothHeadset)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetConnectionState)
-	_compiledDescs := []string{
-		"Landroid/bluetooth/BluetoothDevice;",
-		"Landroid/content/AttributionSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -366,11 +359,10 @@ func (p *BluetoothHeadsetProxy) GetConnectionState(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetGetConnectionState, _di, _err)
 				}
 			case 0:
@@ -386,13 +378,7 @@ func (p *BluetoothHeadsetProxy) GetConnectionState(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetConnectionState)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetConnectionState, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -433,25 +419,27 @@ func (p *BluetoothHeadsetProxy) StartVoiceRecognition(
 	device BluetoothDevice,
 	attributionSource content.AttributionSource,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetStartVoiceRecognition)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetStartVoiceRecognition, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetStartVoiceRecognition, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetStartVoiceRecognition, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothHeadset)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetStartVoiceRecognition)
-	_compiledDescs := []string{
-		"Landroid/bluetooth/BluetoothDevice;",
-		"Landroid/content/AttributionSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -461,11 +449,10 @@ func (p *BluetoothHeadsetProxy) StartVoiceRecognition(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetStartVoiceRecognition, _di, _err)
 				}
 			case 0:
@@ -481,13 +468,7 @@ func (p *BluetoothHeadsetProxy) StartVoiceRecognition(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetStartVoiceRecognition)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetStartVoiceRecognition, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -528,25 +509,27 @@ func (p *BluetoothHeadsetProxy) StopVoiceRecognition(
 	device BluetoothDevice,
 	attributionSource content.AttributionSource,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetStopVoiceRecognition)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetStopVoiceRecognition, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetStopVoiceRecognition, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetStopVoiceRecognition, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothHeadset)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetStopVoiceRecognition)
-	_compiledDescs := []string{
-		"Landroid/bluetooth/BluetoothDevice;",
-		"Landroid/content/AttributionSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -556,11 +539,10 @@ func (p *BluetoothHeadsetProxy) StopVoiceRecognition(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetStopVoiceRecognition, _di, _err)
 				}
 			case 0:
@@ -576,13 +558,7 @@ func (p *BluetoothHeadsetProxy) StopVoiceRecognition(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetStopVoiceRecognition)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetStopVoiceRecognition, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -623,25 +599,27 @@ func (p *BluetoothHeadsetProxy) IsAudioConnected(
 	device BluetoothDevice,
 	attributionSource content.AttributionSource,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetIsAudioConnected)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetIsAudioConnected, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetIsAudioConnected, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetIsAudioConnected, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothHeadset)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetIsAudioConnected)
-	_compiledDescs := []string{
-		"Landroid/bluetooth/BluetoothDevice;",
-		"Landroid/content/AttributionSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -651,11 +629,10 @@ func (p *BluetoothHeadsetProxy) IsAudioConnected(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetIsAudioConnected, _di, _err)
 				}
 			case 0:
@@ -671,13 +648,7 @@ func (p *BluetoothHeadsetProxy) IsAudioConnected(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetIsAudioConnected)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetIsAudioConnected, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -720,27 +691,27 @@ func (p *BluetoothHeadsetProxy) SendVendorSpecificResultCode(
 	arg string,
 	attributionSource content.AttributionSource,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetSendVendorSpecificResultCode)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetSendVendorSpecificResultCode, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;", "Ljava/lang/String;", "Ljava/lang/String;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetSendVendorSpecificResultCode, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetSendVendorSpecificResultCode, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothHeadset)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetSendVendorSpecificResultCode)
-	_compiledDescs := []string{
-		"Landroid/bluetooth/BluetoothDevice;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Landroid/content/AttributionSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -752,11 +723,10 @@ func (p *BluetoothHeadsetProxy) SendVendorSpecificResultCode(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetSendVendorSpecificResultCode, _di, _err)
 				}
 			case 0:
@@ -776,13 +746,7 @@ func (p *BluetoothHeadsetProxy) SendVendorSpecificResultCode(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetSendVendorSpecificResultCode)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetSendVendorSpecificResultCode, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -823,25 +787,27 @@ func (p *BluetoothHeadsetProxy) Connect(
 	device BluetoothDevice,
 	attributionSource content.AttributionSource,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetConnect)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetConnect, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetConnect, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetConnect, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothHeadset)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetConnect)
-	_compiledDescs := []string{
-		"Landroid/bluetooth/BluetoothDevice;",
-		"Landroid/content/AttributionSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -851,11 +817,10 @@ func (p *BluetoothHeadsetProxy) Connect(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetConnect, _di, _err)
 				}
 			case 0:
@@ -871,13 +836,7 @@ func (p *BluetoothHeadsetProxy) Connect(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetConnect)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetConnect, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -918,25 +877,27 @@ func (p *BluetoothHeadsetProxy) Disconnect(
 	device BluetoothDevice,
 	attributionSource content.AttributionSource,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetDisconnect)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetDisconnect, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetDisconnect, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetDisconnect, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothHeadset)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetDisconnect)
-	_compiledDescs := []string{
-		"Landroid/bluetooth/BluetoothDevice;",
-		"Landroid/content/AttributionSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -946,11 +907,10 @@ func (p *BluetoothHeadsetProxy) Disconnect(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetDisconnect, _di, _err)
 				}
 			case 0:
@@ -966,13 +926,7 @@ func (p *BluetoothHeadsetProxy) Disconnect(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetDisconnect)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetDisconnect, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1014,26 +968,27 @@ func (p *BluetoothHeadsetProxy) SetConnectionPolicy(
 	connectionPolicy int32,
 	attributionSource content.AttributionSource,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetSetConnectionPolicy)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetSetConnectionPolicy, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;", "I", "Landroid/content/AttributionSource;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetSetConnectionPolicy, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetSetConnectionPolicy, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothHeadset)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetSetConnectionPolicy)
-	_compiledDescs := []string{
-		"Landroid/bluetooth/BluetoothDevice;",
-		"I",
-		"Landroid/content/AttributionSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -1044,11 +999,10 @@ func (p *BluetoothHeadsetProxy) SetConnectionPolicy(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetSetConnectionPolicy, _di, _err)
 				}
 			case 0:
@@ -1066,13 +1020,7 @@ func (p *BluetoothHeadsetProxy) SetConnectionPolicy(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetSetConnectionPolicy)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetSetConnectionPolicy, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1113,25 +1061,27 @@ func (p *BluetoothHeadsetProxy) GetConnectionPolicy(
 	device BluetoothDevice,
 	attributionSource content.AttributionSource,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetConnectionPolicy)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetGetConnectionPolicy, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetGetConnectionPolicy, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetGetConnectionPolicy, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothHeadset)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetConnectionPolicy)
-	_compiledDescs := []string{
-		"Landroid/bluetooth/BluetoothDevice;",
-		"Landroid/content/AttributionSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -1141,11 +1091,10 @@ func (p *BluetoothHeadsetProxy) GetConnectionPolicy(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetGetConnectionPolicy, _di, _err)
 				}
 			case 0:
@@ -1161,13 +1110,7 @@ func (p *BluetoothHeadsetProxy) GetConnectionPolicy(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetConnectionPolicy)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetConnectionPolicy, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1208,25 +1151,27 @@ func (p *BluetoothHeadsetProxy) GetAudioState(
 	device BluetoothDevice,
 	attributionSource content.AttributionSource,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetAudioState)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetGetAudioState, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetGetAudioState, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetGetAudioState, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothHeadset)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetAudioState)
-	_compiledDescs := []string{
-		"Landroid/bluetooth/BluetoothDevice;",
-		"Landroid/content/AttributionSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -1236,11 +1181,10 @@ func (p *BluetoothHeadsetProxy) GetAudioState(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetGetAudioState, _di, _err)
 				}
 			case 0:
@@ -1256,13 +1200,7 @@ func (p *BluetoothHeadsetProxy) GetAudioState(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetAudioState)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetAudioState, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1302,34 +1240,36 @@ func (p *BluetoothHeadsetProxy) ConnectAudio(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetConnectAudio)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetConnectAudio, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/AttributionSource;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetConnectAudio, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetConnectAudio, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothHeadset)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetConnectAudio)
-	_compiledDescs := []string{
-		"Landroid/content/AttributionSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetConnectAudio, _di, _err)
 				}
 			case 0:
@@ -1340,13 +1280,7 @@ func (p *BluetoothHeadsetProxy) ConnectAudio(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetConnectAudio)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetConnectAudio, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1386,34 +1320,36 @@ func (p *BluetoothHeadsetProxy) DisconnectAudio(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetDisconnectAudio)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetDisconnectAudio, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/AttributionSource;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetDisconnectAudio, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetDisconnectAudio, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothHeadset)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetDisconnectAudio)
-	_compiledDescs := []string{
-		"Landroid/content/AttributionSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetDisconnectAudio, _di, _err)
 				}
 			case 0:
@@ -1424,13 +1360,7 @@ func (p *BluetoothHeadsetProxy) DisconnectAudio(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetDisconnectAudio)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetDisconnectAudio, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1471,36 +1401,37 @@ func (p *BluetoothHeadsetProxy) SetAudioRouteAllowed(
 	allowed bool,
 	attributionSource content.AttributionSource,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetSetAudioRouteAllowed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetSetAudioRouteAllowed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "Landroid/content/AttributionSource;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetSetAudioRouteAllowed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetSetAudioRouteAllowed, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothHeadset)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetSetAudioRouteAllowed)
-	_compiledDescs := []string{
-		"Z",
-		"Landroid/content/AttributionSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(allowed)
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetSetAudioRouteAllowed, _di, _err)
 				}
 			case 0:
@@ -1513,13 +1444,7 @@ func (p *BluetoothHeadsetProxy) SetAudioRouteAllowed(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetSetAudioRouteAllowed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetSetAudioRouteAllowed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1554,34 +1479,36 @@ func (p *BluetoothHeadsetProxy) GetAudioRouteAllowed(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetAudioRouteAllowed)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetGetAudioRouteAllowed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/AttributionSource;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetGetAudioRouteAllowed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetGetAudioRouteAllowed, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothHeadset)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetAudioRouteAllowed)
-	_compiledDescs := []string{
-		"Landroid/content/AttributionSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetGetAudioRouteAllowed, _di, _err)
 				}
 			case 0:
@@ -1592,13 +1519,7 @@ func (p *BluetoothHeadsetProxy) GetAudioRouteAllowed(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetAudioRouteAllowed)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetAudioRouteAllowed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1639,36 +1560,37 @@ func (p *BluetoothHeadsetProxy) SetForceScoAudio(
 	forced bool,
 	attributionSource content.AttributionSource,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetSetForceScoAudio)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetSetForceScoAudio, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "Landroid/content/AttributionSource;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetSetForceScoAudio, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetSetForceScoAudio, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothHeadset)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetSetForceScoAudio)
-	_compiledDescs := []string{
-		"Z",
-		"Landroid/content/AttributionSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(forced)
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetSetForceScoAudio, _di, _err)
 				}
 			case 0:
@@ -1681,13 +1603,7 @@ func (p *BluetoothHeadsetProxy) SetForceScoAudio(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetSetForceScoAudio)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetSetForceScoAudio, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1722,34 +1638,36 @@ func (p *BluetoothHeadsetProxy) StartScoUsingVirtualVoiceCall(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetStartScoUsingVirtualVoiceCall)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetStartScoUsingVirtualVoiceCall, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/AttributionSource;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetStartScoUsingVirtualVoiceCall, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetStartScoUsingVirtualVoiceCall, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothHeadset)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetStartScoUsingVirtualVoiceCall)
-	_compiledDescs := []string{
-		"Landroid/content/AttributionSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetStartScoUsingVirtualVoiceCall, _di, _err)
 				}
 			case 0:
@@ -1760,13 +1678,7 @@ func (p *BluetoothHeadsetProxy) StartScoUsingVirtualVoiceCall(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetStartScoUsingVirtualVoiceCall)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetStartScoUsingVirtualVoiceCall, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1806,34 +1718,36 @@ func (p *BluetoothHeadsetProxy) StopScoUsingVirtualVoiceCall(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetStopScoUsingVirtualVoiceCall)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetStopScoUsingVirtualVoiceCall, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/AttributionSource;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetStopScoUsingVirtualVoiceCall, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetStopScoUsingVirtualVoiceCall, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothHeadset)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetStopScoUsingVirtualVoiceCall)
-	_compiledDescs := []string{
-		"Landroid/content/AttributionSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetStopScoUsingVirtualVoiceCall, _di, _err)
 				}
 			case 0:
@@ -1844,13 +1758,7 @@ func (p *BluetoothHeadsetProxy) StopScoUsingVirtualVoiceCall(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetStopScoUsingVirtualVoiceCall)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetStopScoUsingVirtualVoiceCall, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1891,25 +1799,27 @@ func (p *BluetoothHeadsetProxy) SetActiveDevice(
 	device BluetoothDevice,
 	attributionSource content.AttributionSource,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetSetActiveDevice)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetSetActiveDevice, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetSetActiveDevice, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetSetActiveDevice, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothHeadset)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetSetActiveDevice)
-	_compiledDescs := []string{
-		"Landroid/bluetooth/BluetoothDevice;",
-		"Landroid/content/AttributionSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -1919,11 +1829,10 @@ func (p *BluetoothHeadsetProxy) SetActiveDevice(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetSetActiveDevice, _di, _err)
 				}
 			case 0:
@@ -1939,13 +1848,7 @@ func (p *BluetoothHeadsetProxy) SetActiveDevice(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetSetActiveDevice)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetSetActiveDevice, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1985,34 +1888,36 @@ func (p *BluetoothHeadsetProxy) GetActiveDevice(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
 ) (_result BluetoothDevice, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetActiveDevice)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetGetActiveDevice, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/AttributionSource;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetGetActiveDevice, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetGetActiveDevice, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothHeadset)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetActiveDevice)
-	_compiledDescs := []string{
-		"Landroid/content/AttributionSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetGetActiveDevice, _di, _err)
 				}
 			case 0:
@@ -2023,13 +1928,7 @@ func (p *BluetoothHeadsetProxy) GetActiveDevice(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetActiveDevice)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetGetActiveDevice, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2074,34 +1973,36 @@ func (p *BluetoothHeadsetProxy) IsInbandRingingEnabled(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetIsInbandRingingEnabled)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetIsInbandRingingEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/AttributionSource;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetIsInbandRingingEnabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetIsInbandRingingEnabled, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothHeadset)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetIsInbandRingingEnabled)
-	_compiledDescs := []string{
-		"Landroid/content/AttributionSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetIsInbandRingingEnabled, _di, _err)
 				}
 			case 0:
@@ -2112,13 +2013,7 @@ func (p *BluetoothHeadsetProxy) IsInbandRingingEnabled(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetIsInbandRingingEnabled)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetIsInbandRingingEnabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2159,25 +2054,27 @@ func (p *BluetoothHeadsetProxy) IsNoiseReductionSupported(
 	device BluetoothDevice,
 	attributionSource content.AttributionSource,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetIsNoiseReductionSupported)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetIsNoiseReductionSupported, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetIsNoiseReductionSupported, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetIsNoiseReductionSupported, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothHeadset)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetIsNoiseReductionSupported)
-	_compiledDescs := []string{
-		"Landroid/bluetooth/BluetoothDevice;",
-		"Landroid/content/AttributionSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -2187,11 +2084,10 @@ func (p *BluetoothHeadsetProxy) IsNoiseReductionSupported(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetIsNoiseReductionSupported, _di, _err)
 				}
 			case 0:
@@ -2207,13 +2103,7 @@ func (p *BluetoothHeadsetProxy) IsNoiseReductionSupported(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetIsNoiseReductionSupported)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetIsNoiseReductionSupported, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2254,25 +2144,27 @@ func (p *BluetoothHeadsetProxy) IsVoiceRecognitionSupported(
 	device BluetoothDevice,
 	attributionSource content.AttributionSource,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetIsVoiceRecognitionSupported)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetIsVoiceRecognitionSupported, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetIsVoiceRecognitionSupported, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetIsVoiceRecognitionSupported, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothHeadset)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetIsVoiceRecognitionSupported)
-	_compiledDescs := []string{
-		"Landroid/bluetooth/BluetoothDevice;",
-		"Landroid/content/AttributionSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -2282,11 +2174,10 @@ func (p *BluetoothHeadsetProxy) IsVoiceRecognitionSupported(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHeadset+"."+MethodIBluetoothHeadsetIsVoiceRecognitionSupported, _di, _err)
 				}
 			case 0:
@@ -2302,13 +2193,7 @@ func (p *BluetoothHeadsetProxy) IsVoiceRecognitionSupported(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetIsVoiceRecognitionSupported)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHeadset, MethodIBluetoothHeadsetIsVoiceRecognitionSupported, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2352,9 +2237,77 @@ type BluetoothHeadsetStub struct {
 }
 
 var _ binder.TransactionReceiver = (*BluetoothHeadsetStub)(nil)
+var _ binder.MethodResolver = (*BluetoothHeadsetStub)(nil)
 
 func (s *BluetoothHeadsetStub) Descriptor() string {
 	return DescriptorIBluetoothHeadset
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*BluetoothHeadsetStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIBluetoothHeadset {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIBluetoothHeadset, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIBluetoothHeadsetGetConnectedDevices:
+		return binder.MethodMetadata{Code: TransactionIBluetoothHeadsetGetConnectedDevices, Signature: []string{"Landroid/content/AttributionSource;"}}, nil
+	case MethodIBluetoothHeadsetGetDevicesMatchingConnectionStates:
+		return binder.MethodMetadata{Code: TransactionIBluetoothHeadsetGetDevicesMatchingConnectionStates, Signature: []string{"[I", "Landroid/content/AttributionSource;"}}, nil
+	case MethodIBluetoothHeadsetGetConnectionState:
+		return binder.MethodMetadata{Code: TransactionIBluetoothHeadsetGetConnectionState, Signature: []string{"Landroid/bluetooth/BluetoothDevice;", "Landroid/content/AttributionSource;"}}, nil
+	case MethodIBluetoothHeadsetStartVoiceRecognition:
+		return binder.MethodMetadata{Code: TransactionIBluetoothHeadsetStartVoiceRecognition, Signature: []string{"Landroid/bluetooth/BluetoothDevice;", "Landroid/content/AttributionSource;"}}, nil
+	case MethodIBluetoothHeadsetStopVoiceRecognition:
+		return binder.MethodMetadata{Code: TransactionIBluetoothHeadsetStopVoiceRecognition, Signature: []string{"Landroid/bluetooth/BluetoothDevice;", "Landroid/content/AttributionSource;"}}, nil
+	case MethodIBluetoothHeadsetIsAudioConnected:
+		return binder.MethodMetadata{Code: TransactionIBluetoothHeadsetIsAudioConnected, Signature: []string{"Landroid/bluetooth/BluetoothDevice;", "Landroid/content/AttributionSource;"}}, nil
+	case MethodIBluetoothHeadsetSendVendorSpecificResultCode:
+		return binder.MethodMetadata{Code: TransactionIBluetoothHeadsetSendVendorSpecificResultCode, Signature: []string{"Landroid/bluetooth/BluetoothDevice;", "Ljava/lang/String;", "Ljava/lang/String;", "Landroid/content/AttributionSource;"}}, nil
+	case MethodIBluetoothHeadsetConnect:
+		return binder.MethodMetadata{Code: TransactionIBluetoothHeadsetConnect, Signature: []string{"Landroid/bluetooth/BluetoothDevice;", "Landroid/content/AttributionSource;"}}, nil
+	case MethodIBluetoothHeadsetDisconnect:
+		return binder.MethodMetadata{Code: TransactionIBluetoothHeadsetDisconnect, Signature: []string{"Landroid/bluetooth/BluetoothDevice;", "Landroid/content/AttributionSource;"}}, nil
+	case MethodIBluetoothHeadsetSetConnectionPolicy:
+		return binder.MethodMetadata{Code: TransactionIBluetoothHeadsetSetConnectionPolicy, Signature: []string{"Landroid/bluetooth/BluetoothDevice;", "I", "Landroid/content/AttributionSource;"}}, nil
+	case MethodIBluetoothHeadsetGetConnectionPolicy:
+		return binder.MethodMetadata{Code: TransactionIBluetoothHeadsetGetConnectionPolicy, Signature: []string{"Landroid/bluetooth/BluetoothDevice;", "Landroid/content/AttributionSource;"}}, nil
+	case MethodIBluetoothHeadsetGetAudioState:
+		return binder.MethodMetadata{Code: TransactionIBluetoothHeadsetGetAudioState, Signature: []string{"Landroid/bluetooth/BluetoothDevice;", "Landroid/content/AttributionSource;"}}, nil
+	case MethodIBluetoothHeadsetConnectAudio:
+		return binder.MethodMetadata{Code: TransactionIBluetoothHeadsetConnectAudio, Signature: []string{"Landroid/content/AttributionSource;"}}, nil
+	case MethodIBluetoothHeadsetDisconnectAudio:
+		return binder.MethodMetadata{Code: TransactionIBluetoothHeadsetDisconnectAudio, Signature: []string{"Landroid/content/AttributionSource;"}}, nil
+	case MethodIBluetoothHeadsetSetAudioRouteAllowed:
+		return binder.MethodMetadata{Code: TransactionIBluetoothHeadsetSetAudioRouteAllowed, Signature: []string{"Z", "Landroid/content/AttributionSource;"}}, nil
+	case MethodIBluetoothHeadsetGetAudioRouteAllowed:
+		return binder.MethodMetadata{Code: TransactionIBluetoothHeadsetGetAudioRouteAllowed, Signature: []string{"Landroid/content/AttributionSource;"}}, nil
+	case MethodIBluetoothHeadsetSetForceScoAudio:
+		return binder.MethodMetadata{Code: TransactionIBluetoothHeadsetSetForceScoAudio, Signature: []string{"Z", "Landroid/content/AttributionSource;"}}, nil
+	case MethodIBluetoothHeadsetStartScoUsingVirtualVoiceCall:
+		return binder.MethodMetadata{Code: TransactionIBluetoothHeadsetStartScoUsingVirtualVoiceCall, Signature: []string{"Landroid/content/AttributionSource;"}}, nil
+	case MethodIBluetoothHeadsetStopScoUsingVirtualVoiceCall:
+		return binder.MethodMetadata{Code: TransactionIBluetoothHeadsetStopScoUsingVirtualVoiceCall, Signature: []string{"Landroid/content/AttributionSource;"}}, nil
+	case MethodIBluetoothHeadsetSetActiveDevice:
+		return binder.MethodMetadata{Code: TransactionIBluetoothHeadsetSetActiveDevice, Signature: []string{"Landroid/bluetooth/BluetoothDevice;", "Landroid/content/AttributionSource;"}}, nil
+	case MethodIBluetoothHeadsetGetActiveDevice:
+		return binder.MethodMetadata{Code: TransactionIBluetoothHeadsetGetActiveDevice, Signature: []string{"Landroid/content/AttributionSource;"}}, nil
+	case MethodIBluetoothHeadsetIsInbandRingingEnabled:
+		return binder.MethodMetadata{Code: TransactionIBluetoothHeadsetIsInbandRingingEnabled, Signature: []string{"Landroid/content/AttributionSource;"}}, nil
+	case MethodIBluetoothHeadsetIsNoiseReductionSupported:
+		return binder.MethodMetadata{Code: TransactionIBluetoothHeadsetIsNoiseReductionSupported, Signature: []string{"Landroid/bluetooth/BluetoothDevice;", "Landroid/content/AttributionSource;"}}, nil
+	case MethodIBluetoothHeadsetIsVoiceRecognitionSupported:
+		return binder.MethodMetadata{Code: TransactionIBluetoothHeadsetIsVoiceRecognitionSupported, Signature: []string{"Landroid/bluetooth/BluetoothDevice;", "Landroid/content/AttributionSource;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *BluetoothHeadsetStub) OnTransaction(

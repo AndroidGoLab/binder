@@ -69,6 +69,14 @@ func (p *PowerProxy) SetMode(
 	type_ Mode,
 	enabled bool,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIPower, MethodIPowerSetMode, binder.MethodMetadata{Code: TransactionIPowerSetMode, Signature: []string{"I", "Z"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPower+"."+MethodIPowerSetMode, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPower+"."+MethodIPowerSetMode, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -76,21 +84,14 @@ func (p *PowerProxy) SetMode(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPower)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPower, MethodIPowerSetMode)
-	_compiledDescs := []string{
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(type_))
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPower+"."+MethodIPowerSetMode, _di, _err)
 				}
 			case 0:
@@ -100,13 +101,7 @@ func (p *PowerProxy) SetMode(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPower, MethodIPowerSetMode, TransactionIPowerSetMode)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPower, MethodIPowerSetMode, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -122,6 +117,14 @@ func (p *PowerProxy) IsModeSupported(
 	ctx context.Context,
 	type_ Mode,
 ) (_result bool, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIPower, MethodIPowerIsModeSupported, binder.MethodMetadata{Code: TransactionIPowerIsModeSupported, Signature: []string{"I"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPower+"."+MethodIPowerIsModeSupported, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPower+"."+MethodIPowerIsModeSupported, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -129,19 +132,13 @@ func (p *PowerProxy) IsModeSupported(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPower)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPower, MethodIPowerIsModeSupported)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(type_))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPower+"."+MethodIPowerIsModeSupported, _di, _err)
 				}
 			case 0:
@@ -149,13 +146,7 @@ func (p *PowerProxy) IsModeSupported(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPower, MethodIPowerIsModeSupported, TransactionIPowerIsModeSupported)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPower, MethodIPowerIsModeSupported, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -188,6 +179,14 @@ func (p *PowerProxy) SetBoost(
 	type_ Boost,
 	durationMs int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIPower, MethodIPowerSetBoost, binder.MethodMetadata{Code: TransactionIPowerSetBoost, Signature: []string{"I", "I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPower+"."+MethodIPowerSetBoost, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPower+"."+MethodIPowerSetBoost, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -195,21 +194,14 @@ func (p *PowerProxy) SetBoost(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPower)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPower, MethodIPowerSetBoost)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(type_))
 		_data.WriteInt32(durationMs)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPower+"."+MethodIPowerSetBoost, _di, _err)
 				}
 			case 0:
@@ -219,13 +211,7 @@ func (p *PowerProxy) SetBoost(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPower, MethodIPowerSetBoost, TransactionIPowerSetBoost)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPower, MethodIPowerSetBoost, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -241,6 +227,14 @@ func (p *PowerProxy) IsBoostSupported(
 	ctx context.Context,
 	type_ Boost,
 ) (_result bool, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIPower, MethodIPowerIsBoostSupported, binder.MethodMetadata{Code: TransactionIPowerIsBoostSupported, Signature: []string{"I"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPower+"."+MethodIPowerIsBoostSupported, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPower+"."+MethodIPowerIsBoostSupported, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -248,19 +242,13 @@ func (p *PowerProxy) IsBoostSupported(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPower)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPower, MethodIPowerIsBoostSupported)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(type_))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPower+"."+MethodIPowerIsBoostSupported, _di, _err)
 				}
 			case 0:
@@ -268,13 +256,7 @@ func (p *PowerProxy) IsBoostSupported(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPower, MethodIPowerIsBoostSupported, TransactionIPowerIsBoostSupported)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPower, MethodIPowerIsBoostSupported, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -309,27 +291,27 @@ func (p *PowerProxy) CreateHintSession(
 	threadIds []int32,
 	durationNanos int64,
 ) (_result IPowerHintSession, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIPower, MethodIPowerCreateHintSession, binder.MethodMetadata{Code: TransactionIPowerCreateHintSession, Signature: []string{"I", "I", "[I", "J"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPower+"."+MethodIPowerCreateHintSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "[I", "J"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPower+"."+MethodIPowerCreateHintSession, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPower+"."+MethodIPowerCreateHintSession, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPower)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPower, MethodIPowerCreateHintSession)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"[I",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(tgid)
 		_data.WriteInt32(uid)
 		{
@@ -340,11 +322,10 @@ func (p *PowerProxy) CreateHintSession(
 		}
 		_data.WriteInt64(durationNanos)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPower+"."+MethodIPowerCreateHintSession, _di, _err)
 				}
 			case 0:
@@ -363,13 +344,7 @@ func (p *PowerProxy) CreateHintSession(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPower, MethodIPowerCreateHintSession, TransactionIPowerCreateHintSession)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPower, MethodIPowerCreateHintSession, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -411,6 +386,14 @@ func (p *PowerProxy) CreateHintSession(
 func (p *PowerProxy) GetHintSessionPreferredRate(
 	ctx context.Context,
 ) (_result int64, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIPower, MethodIPowerGetHintSessionPreferredRate, binder.MethodMetadata{Code: TransactionIPowerGetHintSessionPreferredRate, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPower+"."+MethodIPowerGetHintSessionPreferredRate, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPower+"."+MethodIPowerGetHintSessionPreferredRate, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -418,13 +401,18 @@ func (p *PowerProxy) GetHintSessionPreferredRate(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPower)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPower, MethodIPowerGetHintSessionPreferredRate, TransactionIPowerGetHintSessionPreferredRate)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPower, MethodIPowerGetHintSessionPreferredRate, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPower+"."+MethodIPowerGetHintSessionPreferredRate, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -460,29 +448,27 @@ func (p *PowerProxy) CreateHintSessionWithConfig(
 	durationNanos int64,
 	tag SessionTag,
 ) (_result IPowerHintSession, _outConfig SessionConfig, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIPower, MethodIPowerCreateHintSessionWithConfig, binder.MethodMetadata{Code: TransactionIPowerCreateHintSessionWithConfig, Signature: []string{"I", "I", "[I", "J", "I", "Landroid/hardware/power/SessionConfig;"}})
+	if _err != nil {
+		return _result, _outConfig, fmt.Errorf("resolving %s: %w", DescriptorIPower+"."+MethodIPowerCreateHintSessionWithConfig, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "[I", "J", "I", "Landroid/hardware/power/SessionConfig;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, _outConfig, fmt.Errorf("%s: %w", DescriptorIPower+"."+MethodIPowerCreateHintSessionWithConfig, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPower+"."+MethodIPowerCreateHintSessionWithConfig, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPower)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPower, MethodIPowerCreateHintSessionWithConfig)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"[I",
-		"J",
-		"I",
-		"Landroid/hardware/power/SessionConfig;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(tgid)
 		_data.WriteInt32(uid)
 		{
@@ -494,11 +480,10 @@ func (p *PowerProxy) CreateHintSessionWithConfig(
 		_data.WriteInt64(durationNanos)
 		_data.WriteInt32(int32(tag))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, _outConfig, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPower+"."+MethodIPowerCreateHintSessionWithConfig, _di, _err)
 				}
 			case 0:
@@ -520,13 +505,7 @@ func (p *PowerProxy) CreateHintSessionWithConfig(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPower, MethodIPowerCreateHintSessionWithConfig, TransactionIPowerCreateHintSessionWithConfig)
-	if _err != nil {
-		return _result, _outConfig, fmt.Errorf("resolving %s.%s: %w", DescriptorIPower, MethodIPowerCreateHintSessionWithConfig, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -600,6 +579,14 @@ func (p *PowerProxy) GetSessionChannel(
 	tgid int32,
 	uid int32,
 ) (_result ChannelConfig, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIPower, MethodIPowerGetSessionChannel, binder.MethodMetadata{Code: TransactionIPowerGetSessionChannel, Signature: []string{"I", "I"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPower+"."+MethodIPowerGetSessionChannel, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPower+"."+MethodIPowerGetSessionChannel, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -607,21 +594,14 @@ func (p *PowerProxy) GetSessionChannel(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPower)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPower, MethodIPowerGetSessionChannel)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(tgid)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPower+"."+MethodIPowerGetSessionChannel, _di, _err)
 				}
 			case 0:
@@ -631,13 +611,7 @@ func (p *PowerProxy) GetSessionChannel(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPower, MethodIPowerGetSessionChannel, TransactionIPowerGetSessionChannel)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPower, MethodIPowerGetSessionChannel, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -675,6 +649,14 @@ func (p *PowerProxy) CloseSessionChannel(
 	tgid int32,
 	uid int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIPower, MethodIPowerCloseSessionChannel, binder.MethodMetadata{Code: TransactionIPowerCloseSessionChannel, Signature: []string{"I", "I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPower+"."+MethodIPowerCloseSessionChannel, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPower+"."+MethodIPowerCloseSessionChannel, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -682,21 +664,14 @@ func (p *PowerProxy) CloseSessionChannel(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPower)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPower, MethodIPowerCloseSessionChannel)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(tgid)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPower+"."+MethodIPowerCloseSessionChannel, _di, _err)
 				}
 			case 0:
@@ -706,13 +681,7 @@ func (p *PowerProxy) CloseSessionChannel(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPower, MethodIPowerCloseSessionChannel, TransactionIPowerCloseSessionChannel)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPower, MethodIPowerCloseSessionChannel, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -732,9 +701,47 @@ type PowerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*PowerStub)(nil)
+var _ binder.MethodResolver = (*PowerStub)(nil)
 
 func (s *PowerStub) Descriptor() string {
 	return DescriptorIPower
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*PowerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIPower {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIPower, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIPowerSetMode:
+		return binder.MethodMetadata{Code: TransactionIPowerSetMode, Signature: []string{"I", "Z"}}, nil
+	case MethodIPowerIsModeSupported:
+		return binder.MethodMetadata{Code: TransactionIPowerIsModeSupported, Signature: []string{"I"}}, nil
+	case MethodIPowerSetBoost:
+		return binder.MethodMetadata{Code: TransactionIPowerSetBoost, Signature: []string{"I", "I"}}, nil
+	case MethodIPowerIsBoostSupported:
+		return binder.MethodMetadata{Code: TransactionIPowerIsBoostSupported, Signature: []string{"I"}}, nil
+	case MethodIPowerCreateHintSession:
+		return binder.MethodMetadata{Code: TransactionIPowerCreateHintSession, Signature: []string{"I", "I", "[I", "J"}}, nil
+	case MethodIPowerGetHintSessionPreferredRate:
+		return binder.MethodMetadata{Code: TransactionIPowerGetHintSessionPreferredRate, Signature: []string{}}, nil
+	case MethodIPowerCreateHintSessionWithConfig:
+		return binder.MethodMetadata{Code: TransactionIPowerCreateHintSessionWithConfig, Signature: []string{"I", "I", "[I", "J", "I", "Landroid/hardware/power/SessionConfig;"}}, nil
+	case MethodIPowerGetSessionChannel:
+		return binder.MethodMetadata{Code: TransactionIPowerGetSessionChannel, Signature: []string{"I", "I"}}, nil
+	case MethodIPowerCloseSessionChannel:
+		return binder.MethodMetadata{Code: TransactionIPowerCloseSessionChannel, Signature: []string{"I", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *PowerStub) OnTransaction(

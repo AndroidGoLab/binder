@@ -48,6 +48,14 @@ func (p *SecureClockProxy) GenerateTimeStamp(
 	ctx context.Context,
 	challenge int64,
 ) (_result TimeStampToken, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISecureClock, MethodISecureClockGenerateTimeStamp, binder.MethodMetadata{Code: TransactionISecureClockGenerateTimeStamp, Signature: []string{"J"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISecureClock+"."+MethodISecureClockGenerateTimeStamp, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISecureClock+"."+MethodISecureClockGenerateTimeStamp, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -55,19 +63,13 @@ func (p *SecureClockProxy) GenerateTimeStamp(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISecureClock)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISecureClock, MethodISecureClockGenerateTimeStamp)
-	_compiledDescs := []string{
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(challenge)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISecureClock+"."+MethodISecureClockGenerateTimeStamp, _di, _err)
 				}
 			case 0:
@@ -75,13 +77,7 @@ func (p *SecureClockProxy) GenerateTimeStamp(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecureClock, MethodISecureClockGenerateTimeStamp, TransactionISecureClockGenerateTimeStamp)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecureClock, MethodISecureClockGenerateTimeStamp, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -122,9 +118,31 @@ type SecureClockStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SecureClockStub)(nil)
+var _ binder.MethodResolver = (*SecureClockStub)(nil)
 
 func (s *SecureClockStub) Descriptor() string {
 	return DescriptorISecureClock
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SecureClockStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISecureClock {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISecureClock, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISecureClockGenerateTimeStamp:
+		return binder.MethodMetadata{Code: TransactionISecureClockGenerateTimeStamp, Signature: []string{"J"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SecureClockStub) OnTransaction(

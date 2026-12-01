@@ -49,6 +49,14 @@ var _ ICarPowerPolicySystemNotification = (*CarPowerPolicySystemNotificationProx
 func (p *CarPowerPolicySystemNotificationProxy) NotifyCarServiceReady(
 	ctx context.Context,
 ) (_result PolicyState, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICarPowerPolicySystemNotification, MethodICarPowerPolicySystemNotificationNotifyCarServiceReady, binder.MethodMetadata{Code: TransactionICarPowerPolicySystemNotificationNotifyCarServiceReady, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorICarPowerPolicySystemNotification+"."+MethodICarPowerPolicySystemNotificationNotifyCarServiceReady, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorICarPowerPolicySystemNotification+"."+MethodICarPowerPolicySystemNotificationNotifyCarServiceReady, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -56,13 +64,18 @@ func (p *CarPowerPolicySystemNotificationProxy) NotifyCarServiceReady(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICarPowerPolicySystemNotification)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICarPowerPolicySystemNotification, MethodICarPowerPolicySystemNotificationNotifyCarServiceReady, TransactionICarPowerPolicySystemNotificationNotifyCarServiceReady)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICarPowerPolicySystemNotification, MethodICarPowerPolicySystemNotificationNotifyCarServiceReady, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICarPowerPolicySystemNotification+"."+MethodICarPowerPolicySystemNotificationNotifyCarServiceReady, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -100,6 +113,14 @@ func (p *CarPowerPolicySystemNotificationProxy) NotifyPowerPolicyChange(
 	policyId string,
 	force bool,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICarPowerPolicySystemNotification, MethodICarPowerPolicySystemNotificationNotifyPowerPolicyChange, binder.MethodMetadata{Code: TransactionICarPowerPolicySystemNotificationNotifyPowerPolicyChange, Signature: []string{"Ljava/lang/String;", "Z"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICarPowerPolicySystemNotification+"."+MethodICarPowerPolicySystemNotificationNotifyPowerPolicyChange, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICarPowerPolicySystemNotification+"."+MethodICarPowerPolicySystemNotificationNotifyPowerPolicyChange, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -107,21 +128,14 @@ func (p *CarPowerPolicySystemNotificationProxy) NotifyPowerPolicyChange(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICarPowerPolicySystemNotification)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarPowerPolicySystemNotification, MethodICarPowerPolicySystemNotificationNotifyPowerPolicyChange)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(policyId)
 		_data.WriteBool(force)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICarPowerPolicySystemNotification+"."+MethodICarPowerPolicySystemNotificationNotifyPowerPolicyChange, _di, _err)
 				}
 			case 0:
@@ -131,13 +145,7 @@ func (p *CarPowerPolicySystemNotificationProxy) NotifyPowerPolicyChange(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICarPowerPolicySystemNotification, MethodICarPowerPolicySystemNotificationNotifyPowerPolicyChange, TransactionICarPowerPolicySystemNotificationNotifyPowerPolicyChange)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarPowerPolicySystemNotification, MethodICarPowerPolicySystemNotificationNotifyPowerPolicyChange, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -166,6 +174,14 @@ func (p *CarPowerPolicySystemNotificationProxy) NotifyPowerPolicyDefinition(
 	enabledComponents []string,
 	disabledComponents []string,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICarPowerPolicySystemNotification, MethodICarPowerPolicySystemNotificationNotifyPowerPolicyDefinition, binder.MethodMetadata{Code: TransactionICarPowerPolicySystemNotificationNotifyPowerPolicyDefinition, Signature: []string{"Ljava/lang/String;", "[Ljava/lang/String;", "[Ljava/lang/String;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICarPowerPolicySystemNotification+"."+MethodICarPowerPolicySystemNotificationNotifyPowerPolicyDefinition, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "[Ljava/lang/String;", "[Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICarPowerPolicySystemNotification+"."+MethodICarPowerPolicySystemNotificationNotifyPowerPolicyDefinition, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -173,14 +189,7 @@ func (p *CarPowerPolicySystemNotificationProxy) NotifyPowerPolicyDefinition(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICarPowerPolicySystemNotification)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarPowerPolicySystemNotification, MethodICarPowerPolicySystemNotificationNotifyPowerPolicyDefinition)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"[Ljava/lang/String;",
-		"[Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(policyId)
 		{
 			_data.WriteInt32(int32(len(enabledComponents)))
@@ -195,11 +204,10 @@ func (p *CarPowerPolicySystemNotificationProxy) NotifyPowerPolicyDefinition(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICarPowerPolicySystemNotification+"."+MethodICarPowerPolicySystemNotificationNotifyPowerPolicyDefinition, _di, _err)
 				}
 			case 0:
@@ -221,13 +229,7 @@ func (p *CarPowerPolicySystemNotificationProxy) NotifyPowerPolicyDefinition(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICarPowerPolicySystemNotification, MethodICarPowerPolicySystemNotificationNotifyPowerPolicyDefinition, TransactionICarPowerPolicySystemNotificationNotifyPowerPolicyDefinition)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarPowerPolicySystemNotification, MethodICarPowerPolicySystemNotificationNotifyPowerPolicyDefinition, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -258,9 +260,35 @@ type CarPowerPolicySystemNotificationStub struct {
 }
 
 var _ binder.TransactionReceiver = (*CarPowerPolicySystemNotificationStub)(nil)
+var _ binder.MethodResolver = (*CarPowerPolicySystemNotificationStub)(nil)
 
 func (s *CarPowerPolicySystemNotificationStub) Descriptor() string {
 	return DescriptorICarPowerPolicySystemNotification
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*CarPowerPolicySystemNotificationStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorICarPowerPolicySystemNotification {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorICarPowerPolicySystemNotification, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodICarPowerPolicySystemNotificationNotifyCarServiceReady:
+		return binder.MethodMetadata{Code: TransactionICarPowerPolicySystemNotificationNotifyCarServiceReady, Signature: []string{}}, nil
+	case MethodICarPowerPolicySystemNotificationNotifyPowerPolicyChange:
+		return binder.MethodMetadata{Code: TransactionICarPowerPolicySystemNotificationNotifyPowerPolicyChange, Signature: []string{"Ljava/lang/String;", "Z"}}, nil
+	case MethodICarPowerPolicySystemNotificationNotifyPowerPolicyDefinition:
+		return binder.MethodMetadata{Code: TransactionICarPowerPolicySystemNotificationNotifyPowerPolicyDefinition, Signature: []string{"Ljava/lang/String;", "[Ljava/lang/String;", "[Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *CarPowerPolicySystemNotificationStub) OnTransaction(

@@ -45,6 +45,14 @@ func (p *AdbTransportProxy) OnAdbEnabled(
 	enabled bool,
 	type_ AdbTransportType,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdbTransport, MethodIAdbTransportOnAdbEnabled)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAdbTransport+"."+MethodIAdbTransportOnAdbEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAdbTransport+"."+MethodIAdbTransportOnAdbEnabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -52,21 +60,14 @@ func (p *AdbTransportProxy) OnAdbEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdbTransport)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAdbTransport, MethodIAdbTransportOnAdbEnabled)
-	_compiledDescs := []string{
-		"Z",
-		"B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(enabled)
 		_data.WritePaddedByte(byte(type_))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdbTransport+"."+MethodIAdbTransportOnAdbEnabled, _di, _err)
 				}
 			case 0:
@@ -76,13 +77,7 @@ func (p *AdbTransportProxy) OnAdbEnabled(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdbTransport, MethodIAdbTransportOnAdbEnabled)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdbTransport, MethodIAdbTransportOnAdbEnabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -113,9 +108,31 @@ type AdbTransportStub struct {
 }
 
 var _ binder.TransactionReceiver = (*AdbTransportStub)(nil)
+var _ binder.MethodResolver = (*AdbTransportStub)(nil)
 
 func (s *AdbTransportStub) Descriptor() string {
 	return DescriptorIAdbTransport
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*AdbTransportStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIAdbTransport {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIAdbTransport, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIAdbTransportOnAdbEnabled:
+		return binder.MethodMetadata{Code: TransactionIAdbTransportOnAdbEnabled, Signature: []string{"Z", "B"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *AdbTransportStub) OnTransaction(

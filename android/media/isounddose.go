@@ -74,6 +74,14 @@ func (p *SoundDoseProxy) SetOutputRs2UpperBound(
 	ctx context.Context,
 	rs2Value float32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISoundDose, MethodISoundDoseSetOutputRs2UpperBound)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISoundDose+"."+MethodISoundDoseSetOutputRs2UpperBound, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"F"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISoundDose+"."+MethodISoundDoseSetOutputRs2UpperBound, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -81,19 +89,13 @@ func (p *SoundDoseProxy) SetOutputRs2UpperBound(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISoundDose)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundDose, MethodISoundDoseSetOutputRs2UpperBound)
-	_compiledDescs := []string{
-		"F",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteFloat32(rs2Value)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundDose+"."+MethodISoundDoseSetOutputRs2UpperBound, _di, _err)
 				}
 			case 0:
@@ -101,13 +103,7 @@ func (p *SoundDoseProxy) SetOutputRs2UpperBound(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundDose, MethodISoundDoseSetOutputRs2UpperBound)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundDose, MethodISoundDoseSetOutputRs2UpperBound, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -124,6 +120,14 @@ func (p *SoundDoseProxy) ResetCsd(
 	currentCsd float32,
 	records []SoundDoseRecord,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISoundDose, MethodISoundDoseResetCsd)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISoundDose+"."+MethodISoundDoseResetCsd, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"F", "[Landroid/media/SoundDoseRecord;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISoundDose+"."+MethodISoundDoseResetCsd, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -131,13 +135,7 @@ func (p *SoundDoseProxy) ResetCsd(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISoundDose)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundDose, MethodISoundDoseResetCsd)
-	_compiledDescs := []string{
-		"F",
-		"[Landroid/media/SoundDoseRecord;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteFloat32(currentCsd)
 		{
 			_data.WriteInt32(int32(len(records)))
@@ -149,11 +147,10 @@ func (p *SoundDoseProxy) ResetCsd(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundDose+"."+MethodISoundDoseResetCsd, _di, _err)
 				}
 			case 0:
@@ -171,13 +168,7 @@ func (p *SoundDoseProxy) ResetCsd(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundDose, MethodISoundDoseResetCsd)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundDose, MethodISoundDoseResetCsd, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -194,6 +185,14 @@ func (p *SoundDoseProxy) UpdateAttenuation(
 	attenuationDB float32,
 	device int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISoundDose, MethodISoundDoseUpdateAttenuation)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISoundDose+"."+MethodISoundDoseUpdateAttenuation, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"F", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISoundDose+"."+MethodISoundDoseUpdateAttenuation, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -201,21 +200,14 @@ func (p *SoundDoseProxy) UpdateAttenuation(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISoundDose)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundDose, MethodISoundDoseUpdateAttenuation)
-	_compiledDescs := []string{
-		"F",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteFloat32(attenuationDB)
 		_data.WriteInt32(device)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundDose+"."+MethodISoundDoseUpdateAttenuation, _di, _err)
 				}
 			case 0:
@@ -225,13 +217,7 @@ func (p *SoundDoseProxy) UpdateAttenuation(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundDose, MethodISoundDoseUpdateAttenuation)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundDose, MethodISoundDoseUpdateAttenuation, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -247,6 +233,14 @@ func (p *SoundDoseProxy) SetCsdEnabled(
 	ctx context.Context,
 	enabled bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISoundDose, MethodISoundDoseSetCsdEnabled)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISoundDose+"."+MethodISoundDoseSetCsdEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISoundDose+"."+MethodISoundDoseSetCsdEnabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -254,19 +248,13 @@ func (p *SoundDoseProxy) SetCsdEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISoundDose)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundDose, MethodISoundDoseSetCsdEnabled)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundDose+"."+MethodISoundDoseSetCsdEnabled, _di, _err)
 				}
 			case 0:
@@ -274,13 +262,7 @@ func (p *SoundDoseProxy) SetCsdEnabled(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundDose, MethodISoundDoseSetCsdEnabled)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundDose, MethodISoundDoseSetCsdEnabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -296,6 +278,14 @@ func (p *SoundDoseProxy) InitCachedAudioDeviceCategories(
 	ctx context.Context,
 	audioDevices []ISoundDoseAudioDeviceCategory,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISoundDose, MethodISoundDoseInitCachedAudioDeviceCategories)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISoundDose+"."+MethodISoundDoseInitCachedAudioDeviceCategories, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[Landroid/media/ISoundDose$AudioDeviceCategory;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISoundDose+"."+MethodISoundDoseInitCachedAudioDeviceCategories, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -303,12 +293,7 @@ func (p *SoundDoseProxy) InitCachedAudioDeviceCategories(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISoundDose)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundDose, MethodISoundDoseInitCachedAudioDeviceCategories)
-	_compiledDescs := []string{
-		"[Landroid/media/ISoundDose$AudioDeviceCategory;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		{
 			_data.WriteInt32(int32(len(audioDevices)))
 			for _, _item := range audioDevices {
@@ -319,11 +304,10 @@ func (p *SoundDoseProxy) InitCachedAudioDeviceCategories(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundDose+"."+MethodISoundDoseInitCachedAudioDeviceCategories, _di, _err)
 				}
 			case 0:
@@ -339,13 +323,7 @@ func (p *SoundDoseProxy) InitCachedAudioDeviceCategories(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundDose, MethodISoundDoseInitCachedAudioDeviceCategories)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundDose, MethodISoundDoseInitCachedAudioDeviceCategories, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -361,6 +339,14 @@ func (p *SoundDoseProxy) SetAudioDeviceCategory(
 	ctx context.Context,
 	audioDevice ISoundDoseAudioDeviceCategory,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISoundDose, MethodISoundDoseSetAudioDeviceCategory)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISoundDose+"."+MethodISoundDoseSetAudioDeviceCategory, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/ISoundDose$AudioDeviceCategory;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISoundDose+"."+MethodISoundDoseSetAudioDeviceCategory, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -368,22 +354,16 @@ func (p *SoundDoseProxy) SetAudioDeviceCategory(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISoundDose)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundDose, MethodISoundDoseSetAudioDeviceCategory)
-	_compiledDescs := []string{
-		"Landroid/media/ISoundDose$AudioDeviceCategory;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := audioDevice.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundDose+"."+MethodISoundDoseSetAudioDeviceCategory, _di, _err)
 				}
 			case 0:
@@ -394,13 +374,7 @@ func (p *SoundDoseProxy) SetAudioDeviceCategory(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundDose, MethodISoundDoseSetAudioDeviceCategory)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundDose, MethodISoundDoseSetAudioDeviceCategory, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -415,6 +389,14 @@ func (p *SoundDoseProxy) SetAudioDeviceCategory(
 func (p *SoundDoseProxy) GetOutputRs2UpperBound(
 	ctx context.Context,
 ) (_result float32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISoundDose, MethodISoundDoseGetOutputRs2UpperBound)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISoundDose+"."+MethodISoundDoseGetOutputRs2UpperBound, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISoundDose+"."+MethodISoundDoseGetOutputRs2UpperBound, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -422,13 +404,18 @@ func (p *SoundDoseProxy) GetOutputRs2UpperBound(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISoundDose)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundDose, MethodISoundDoseGetOutputRs2UpperBound)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISoundDose, MethodISoundDoseGetOutputRs2UpperBound, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundDose+"."+MethodISoundDoseGetOutputRs2UpperBound, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -459,6 +446,14 @@ func (p *SoundDoseProxy) GetOutputRs2UpperBound(
 func (p *SoundDoseProxy) GetCsd(
 	ctx context.Context,
 ) (_result float32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISoundDose, MethodISoundDoseGetCsd)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISoundDose+"."+MethodISoundDoseGetCsd, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISoundDose+"."+MethodISoundDoseGetCsd, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -466,13 +461,18 @@ func (p *SoundDoseProxy) GetCsd(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISoundDose)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundDose, MethodISoundDoseGetCsd)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISoundDose, MethodISoundDoseGetCsd, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundDose+"."+MethodISoundDoseGetCsd, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -503,6 +503,14 @@ func (p *SoundDoseProxy) GetCsd(
 func (p *SoundDoseProxy) IsSoundDoseHalSupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISoundDose, MethodISoundDoseIsSoundDoseHalSupported)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISoundDose+"."+MethodISoundDoseIsSoundDoseHalSupported, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISoundDose+"."+MethodISoundDoseIsSoundDoseHalSupported, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -510,13 +518,18 @@ func (p *SoundDoseProxy) IsSoundDoseHalSupported(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISoundDose)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundDose, MethodISoundDoseIsSoundDoseHalSupported)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISoundDose, MethodISoundDoseIsSoundDoseHalSupported, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundDose+"."+MethodISoundDoseIsSoundDoseHalSupported, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -548,6 +561,14 @@ func (p *SoundDoseProxy) ForceUseFrameworkMel(
 	ctx context.Context,
 	useFrameworkMel bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISoundDose, MethodISoundDoseForceUseFrameworkMel)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISoundDose+"."+MethodISoundDoseForceUseFrameworkMel, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISoundDose+"."+MethodISoundDoseForceUseFrameworkMel, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -555,19 +576,13 @@ func (p *SoundDoseProxy) ForceUseFrameworkMel(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISoundDose)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundDose, MethodISoundDoseForceUseFrameworkMel)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(useFrameworkMel)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundDose+"."+MethodISoundDoseForceUseFrameworkMel, _di, _err)
 				}
 			case 0:
@@ -575,13 +590,7 @@ func (p *SoundDoseProxy) ForceUseFrameworkMel(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundDose, MethodISoundDoseForceUseFrameworkMel)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundDose, MethodISoundDoseForceUseFrameworkMel, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -597,6 +606,14 @@ func (p *SoundDoseProxy) ForceComputeCsdOnAllDevices(
 	ctx context.Context,
 	computeCsdOnAllDevices bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISoundDose, MethodISoundDoseForceComputeCsdOnAllDevices)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISoundDose+"."+MethodISoundDoseForceComputeCsdOnAllDevices, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISoundDose+"."+MethodISoundDoseForceComputeCsdOnAllDevices, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -604,19 +621,13 @@ func (p *SoundDoseProxy) ForceComputeCsdOnAllDevices(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISoundDose)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundDose, MethodISoundDoseForceComputeCsdOnAllDevices)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(computeCsdOnAllDevices)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundDose+"."+MethodISoundDoseForceComputeCsdOnAllDevices, _di, _err)
 				}
 			case 0:
@@ -624,13 +635,7 @@ func (p *SoundDoseProxy) ForceComputeCsdOnAllDevices(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundDose, MethodISoundDoseForceComputeCsdOnAllDevices)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundDose, MethodISoundDoseForceComputeCsdOnAllDevices, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -650,9 +655,51 @@ type SoundDoseStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SoundDoseStub)(nil)
+var _ binder.MethodResolver = (*SoundDoseStub)(nil)
 
 func (s *SoundDoseStub) Descriptor() string {
 	return DescriptorISoundDose
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SoundDoseStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISoundDose {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISoundDose, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISoundDoseSetOutputRs2UpperBound:
+		return binder.MethodMetadata{Code: TransactionISoundDoseSetOutputRs2UpperBound, Signature: []string{"F"}}, nil
+	case MethodISoundDoseResetCsd:
+		return binder.MethodMetadata{Code: TransactionISoundDoseResetCsd, Signature: []string{"F", "[Landroid/media/SoundDoseRecord;"}}, nil
+	case MethodISoundDoseUpdateAttenuation:
+		return binder.MethodMetadata{Code: TransactionISoundDoseUpdateAttenuation, Signature: []string{"F", "I"}}, nil
+	case MethodISoundDoseSetCsdEnabled:
+		return binder.MethodMetadata{Code: TransactionISoundDoseSetCsdEnabled, Signature: []string{"Z"}}, nil
+	case MethodISoundDoseInitCachedAudioDeviceCategories:
+		return binder.MethodMetadata{Code: TransactionISoundDoseInitCachedAudioDeviceCategories, Signature: []string{"[Landroid/media/ISoundDose$AudioDeviceCategory;"}}, nil
+	case MethodISoundDoseSetAudioDeviceCategory:
+		return binder.MethodMetadata{Code: TransactionISoundDoseSetAudioDeviceCategory, Signature: []string{"Landroid/media/ISoundDose$AudioDeviceCategory;"}}, nil
+	case MethodISoundDoseGetOutputRs2UpperBound:
+		return binder.MethodMetadata{Code: TransactionISoundDoseGetOutputRs2UpperBound, Signature: []string{}}, nil
+	case MethodISoundDoseGetCsd:
+		return binder.MethodMetadata{Code: TransactionISoundDoseGetCsd, Signature: []string{}}, nil
+	case MethodISoundDoseIsSoundDoseHalSupported:
+		return binder.MethodMetadata{Code: TransactionISoundDoseIsSoundDoseHalSupported, Signature: []string{}}, nil
+	case MethodISoundDoseForceUseFrameworkMel:
+		return binder.MethodMetadata{Code: TransactionISoundDoseForceUseFrameworkMel, Signature: []string{"Z"}}, nil
+	case MethodISoundDoseForceComputeCsdOnAllDevices:
+		return binder.MethodMetadata{Code: TransactionISoundDoseForceComputeCsdOnAllDevices, Signature: []string{"Z"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SoundDoseStub) OnTransaction(

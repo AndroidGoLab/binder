@@ -51,27 +51,27 @@ func (p *TransitionPlayerProxy) OnTransitionReady(
 	t types.SurfaceControlTransaction,
 	finishT types.SurfaceControlTransaction,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITransitionPlayer, MethodITransitionPlayerOnTransitionReady)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITransitionPlayer+"."+MethodITransitionPlayerOnTransitionReady, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/window/TransitionInfo;", "Landroid/view/SurfaceControl$Transaction;", "Landroid/view/SurfaceControl$Transaction;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITransitionPlayer+"."+MethodITransitionPlayerOnTransitionReady, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITransitionPlayer+"."+MethodITransitionPlayerOnTransitionReady, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITransitionPlayer)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITransitionPlayer, MethodITransitionPlayerOnTransitionReady)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"Landroid/window/TransitionInfo;",
-		"Landroid/view/SurfaceControl$Transaction;",
-		"Landroid/view/SurfaceControl$Transaction;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, transitionToken, p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -88,11 +88,10 @@ func (p *TransitionPlayerProxy) OnTransitionReady(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITransitionPlayer+"."+MethodITransitionPlayerOnTransitionReady, _di, _err)
 				}
 			case 0:
@@ -117,13 +116,7 @@ func (p *TransitionPlayerProxy) OnTransitionReady(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITransitionPlayer, MethodITransitionPlayerOnTransitionReady)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITransitionPlayer, MethodITransitionPlayerOnTransitionReady, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -140,25 +133,27 @@ func (p *TransitionPlayerProxy) RequestStartTransition(
 	transitionToken binder.IBinder,
 	request TransitionRequestInfo,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITransitionPlayer, MethodITransitionPlayerRequestStartTransition)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITransitionPlayer+"."+MethodITransitionPlayerRequestStartTransition, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/window/TransitionRequestInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITransitionPlayer+"."+MethodITransitionPlayerRequestStartTransition, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITransitionPlayer+"."+MethodITransitionPlayerRequestStartTransition, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITransitionPlayer)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITransitionPlayer, MethodITransitionPlayerRequestStartTransition)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"Landroid/window/TransitionRequestInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, transitionToken, p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -167,11 +162,10 @@ func (p *TransitionPlayerProxy) RequestStartTransition(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITransitionPlayer+"."+MethodITransitionPlayerRequestStartTransition, _di, _err)
 				}
 			case 0:
@@ -186,13 +180,7 @@ func (p *TransitionPlayerProxy) RequestStartTransition(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITransitionPlayer, MethodITransitionPlayerRequestStartTransition)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITransitionPlayer, MethodITransitionPlayerRequestStartTransition, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -212,9 +200,33 @@ type TransitionPlayerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*TransitionPlayerStub)(nil)
+var _ binder.MethodResolver = (*TransitionPlayerStub)(nil)
 
 func (s *TransitionPlayerStub) Descriptor() string {
 	return DescriptorITransitionPlayer
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*TransitionPlayerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorITransitionPlayer {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorITransitionPlayer, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodITransitionPlayerOnTransitionReady:
+		return binder.MethodMetadata{Code: TransactionITransitionPlayerOnTransitionReady, Signature: []string{"Landroid/os/IBinder;", "Landroid/window/TransitionInfo;", "Landroid/view/SurfaceControl$Transaction;", "Landroid/view/SurfaceControl$Transaction;"}}, nil
+	case MethodITransitionPlayerRequestStartTransition:
+		return binder.MethodMetadata{Code: TransactionITransitionPlayerRequestStartTransition, Signature: []string{"Landroid/os/IBinder;", "Landroid/window/TransitionRequestInfo;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *TransitionPlayerStub) OnTransaction(

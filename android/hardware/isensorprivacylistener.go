@@ -49,6 +49,14 @@ func (p *SensorPrivacyListenerProxy) OnSensorPrivacyChanged(
 	sensor int32,
 	enabled bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISensorPrivacyListener, MethodISensorPrivacyListenerOnSensorPrivacyChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISensorPrivacyListener+"."+MethodISensorPrivacyListenerOnSensorPrivacyChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISensorPrivacyListener+"."+MethodISensorPrivacyListenerOnSensorPrivacyChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -56,23 +64,15 @@ func (p *SensorPrivacyListenerProxy) OnSensorPrivacyChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISensorPrivacyListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISensorPrivacyListener, MethodISensorPrivacyListenerOnSensorPrivacyChanged)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(toggleType)
 		_data.WriteInt32(sensor)
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISensorPrivacyListener+"."+MethodISensorPrivacyListenerOnSensorPrivacyChanged, _di, _err)
 				}
 			case 0:
@@ -84,13 +84,7 @@ func (p *SensorPrivacyListenerProxy) OnSensorPrivacyChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorPrivacyListener, MethodISensorPrivacyListenerOnSensorPrivacyChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISensorPrivacyListener, MethodISensorPrivacyListenerOnSensorPrivacyChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -108,6 +102,14 @@ func (p *SensorPrivacyListenerProxy) OnSensorPrivacyStateChanged(
 	sensor int32,
 	state int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISensorPrivacyListener, MethodISensorPrivacyListenerOnSensorPrivacyStateChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISensorPrivacyListener+"."+MethodISensorPrivacyListenerOnSensorPrivacyStateChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISensorPrivacyListener+"."+MethodISensorPrivacyListenerOnSensorPrivacyStateChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -115,23 +117,15 @@ func (p *SensorPrivacyListenerProxy) OnSensorPrivacyStateChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISensorPrivacyListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISensorPrivacyListener, MethodISensorPrivacyListenerOnSensorPrivacyStateChanged)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(toggleType)
 		_data.WriteInt32(sensor)
 		_data.WriteInt32(state)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISensorPrivacyListener+"."+MethodISensorPrivacyListenerOnSensorPrivacyStateChanged, _di, _err)
 				}
 			case 0:
@@ -143,13 +137,7 @@ func (p *SensorPrivacyListenerProxy) OnSensorPrivacyStateChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorPrivacyListener, MethodISensorPrivacyListenerOnSensorPrivacyStateChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISensorPrivacyListener, MethodISensorPrivacyListenerOnSensorPrivacyStateChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -169,9 +157,33 @@ type SensorPrivacyListenerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SensorPrivacyListenerStub)(nil)
+var _ binder.MethodResolver = (*SensorPrivacyListenerStub)(nil)
 
 func (s *SensorPrivacyListenerStub) Descriptor() string {
 	return DescriptorISensorPrivacyListener
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SensorPrivacyListenerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISensorPrivacyListener {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISensorPrivacyListener, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISensorPrivacyListenerOnSensorPrivacyChanged:
+		return binder.MethodMetadata{Code: TransactionISensorPrivacyListenerOnSensorPrivacyChanged, Signature: []string{"I", "I", "Z"}}, nil
+	case MethodISensorPrivacyListenerOnSensorPrivacyStateChanged:
+		return binder.MethodMetadata{Code: TransactionISensorPrivacyListenerOnSensorPrivacyStateChanged, Signature: []string{"I", "I", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SensorPrivacyListenerStub) OnTransaction(

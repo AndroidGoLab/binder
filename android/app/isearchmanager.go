@@ -62,6 +62,14 @@ func (p *SearchManagerProxy) GetSearchableInfo(
 	ctx context.Context,
 	launchActivity content.ComponentName,
 ) (_result SearchableInfo, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISearchManager, MethodISearchManagerGetSearchableInfo)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISearchManager+"."+MethodISearchManagerGetSearchableInfo, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISearchManager+"."+MethodISearchManagerGetSearchableInfo, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -69,22 +77,16 @@ func (p *SearchManagerProxy) GetSearchableInfo(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISearchManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISearchManager, MethodISearchManagerGetSearchableInfo)
-	_compiledDescs := []string{
-		"Landroid/content/ComponentName;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := launchActivity.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISearchManager+"."+MethodISearchManagerGetSearchableInfo, _di, _err)
 				}
 			case 0:
@@ -95,13 +97,7 @@ func (p *SearchManagerProxy) GetSearchableInfo(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISearchManager, MethodISearchManagerGetSearchableInfo)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISearchManager, MethodISearchManagerGetSearchableInfo, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -137,6 +133,14 @@ func (p *SearchManagerProxy) GetSearchableInfo(
 func (p *SearchManagerProxy) GetSearchablesInGlobalSearch(
 	ctx context.Context,
 ) (_result []SearchableInfo, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISearchManager, MethodISearchManagerGetSearchablesInGlobalSearch)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISearchManager+"."+MethodISearchManagerGetSearchablesInGlobalSearch, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISearchManager+"."+MethodISearchManagerGetSearchablesInGlobalSearch, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -144,13 +148,18 @@ func (p *SearchManagerProxy) GetSearchablesInGlobalSearch(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISearchManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISearchManager, MethodISearchManagerGetSearchablesInGlobalSearch)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISearchManager, MethodISearchManagerGetSearchablesInGlobalSearch, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISearchManager+"."+MethodISearchManagerGetSearchablesInGlobalSearch, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -199,25 +208,38 @@ func (p *SearchManagerProxy) GetSearchablesInGlobalSearch(
 func (p *SearchManagerProxy) GetGlobalSearchActivities(
 	ctx context.Context,
 ) (_result []types.ResolveInfo, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISearchManager, MethodISearchManagerGetGlobalSearchActivities)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISearchManager+"."+MethodISearchManagerGetGlobalSearchActivities, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISearchManager+"."+MethodISearchManagerGetGlobalSearchActivities, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchManager+"."+MethodISearchManagerGetGlobalSearchActivities, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISearchManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISearchManager, MethodISearchManagerGetGlobalSearchActivities)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISearchManager, MethodISearchManagerGetGlobalSearchActivities, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISearchManager+"."+MethodISearchManagerGetGlobalSearchActivities, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -274,6 +296,14 @@ func (p *SearchManagerProxy) GetGlobalSearchActivities(
 func (p *SearchManagerProxy) GetGlobalSearchActivity(
 	ctx context.Context,
 ) (_result content.ComponentName, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISearchManager, MethodISearchManagerGetGlobalSearchActivity)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISearchManager+"."+MethodISearchManagerGetGlobalSearchActivity, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISearchManager+"."+MethodISearchManagerGetGlobalSearchActivity, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -281,13 +311,18 @@ func (p *SearchManagerProxy) GetGlobalSearchActivity(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISearchManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISearchManager, MethodISearchManagerGetGlobalSearchActivity)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISearchManager, MethodISearchManagerGetGlobalSearchActivity, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISearchManager+"."+MethodISearchManagerGetGlobalSearchActivity, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -323,6 +358,14 @@ func (p *SearchManagerProxy) GetGlobalSearchActivity(
 func (p *SearchManagerProxy) GetWebSearchActivity(
 	ctx context.Context,
 ) (_result content.ComponentName, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISearchManager, MethodISearchManagerGetWebSearchActivity)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISearchManager+"."+MethodISearchManagerGetWebSearchActivity, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISearchManager+"."+MethodISearchManagerGetWebSearchActivity, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -330,13 +373,18 @@ func (p *SearchManagerProxy) GetWebSearchActivity(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISearchManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISearchManager, MethodISearchManagerGetWebSearchActivity)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISearchManager, MethodISearchManagerGetWebSearchActivity, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISearchManager+"."+MethodISearchManagerGetWebSearchActivity, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -373,6 +421,15 @@ func (p *SearchManagerProxy) LaunchAssist(
 	ctx context.Context,
 	args os.Bundle,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISearchManager, MethodISearchManagerLaunchAssist)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISearchManager+"."+MethodISearchManagerLaunchAssist, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/os/Bundle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISearchManager+"."+MethodISearchManagerLaunchAssist, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -380,30 +437,22 @@ func (p *SearchManagerProxy) LaunchAssist(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchManager+"."+MethodISearchManagerLaunchAssist, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISearchManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISearchManager, MethodISearchManagerLaunchAssist)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/os/Bundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
 		if _err := args.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISearchManager+"."+MethodISearchManagerLaunchAssist, _di, _err)
 				}
 			case 0:
@@ -416,13 +465,7 @@ func (p *SearchManagerProxy) LaunchAssist(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISearchManager, MethodISearchManagerLaunchAssist)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISearchManager, MethodISearchManagerLaunchAssist, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -461,9 +504,41 @@ type SearchManagerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SearchManagerStub)(nil)
+var _ binder.MethodResolver = (*SearchManagerStub)(nil)
 
 func (s *SearchManagerStub) Descriptor() string {
 	return DescriptorISearchManager
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SearchManagerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISearchManager {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISearchManager, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISearchManagerGetSearchableInfo:
+		return binder.MethodMetadata{Code: TransactionISearchManagerGetSearchableInfo, Signature: []string{"Landroid/content/ComponentName;"}}, nil
+	case MethodISearchManagerGetSearchablesInGlobalSearch:
+		return binder.MethodMetadata{Code: TransactionISearchManagerGetSearchablesInGlobalSearch, Signature: []string{}}, nil
+	case MethodISearchManagerGetGlobalSearchActivities:
+		return binder.MethodMetadata{Code: TransactionISearchManagerGetGlobalSearchActivities, Signature: []string{}}, nil
+	case MethodISearchManagerGetGlobalSearchActivity:
+		return binder.MethodMetadata{Code: TransactionISearchManagerGetGlobalSearchActivity, Signature: []string{}}, nil
+	case MethodISearchManagerGetWebSearchActivity:
+		return binder.MethodMetadata{Code: TransactionISearchManagerGetWebSearchActivity, Signature: []string{}}, nil
+	case MethodISearchManagerLaunchAssist:
+		return binder.MethodMetadata{Code: TransactionISearchManagerLaunchAssist, Signature: []string{"I", "Landroid/os/Bundle;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SearchManagerStub) OnTransaction(

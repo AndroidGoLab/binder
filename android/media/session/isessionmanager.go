@@ -135,6 +135,15 @@ func (p *SessionManagerProxy) CreateSession(
 	tag string,
 	sessionInfo os.Bundle,
 ) (_result ISession, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISessionManager, MethodISessionManagerCreateSession)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISessionManager+"."+MethodISessionManagerCreateSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/media/session/ISessionCallback;", "Ljava/lang/String;", "Landroid/os/Bundle;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISessionManager+"."+MethodISessionManagerCreateSession, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -142,22 +151,12 @@ func (p *SessionManagerProxy) CreateSession(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionManager+"."+MethodISessionManagerCreateSession, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISessionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionManager, MethodISessionManagerCreateSession)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/media/session/ISessionCallback;",
-		"Ljava/lang/String;",
-		"Landroid/os/Bundle;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(sessionCb), p.Remote.Transport()); _err != nil {
 			return _result, _err
@@ -169,11 +168,10 @@ func (p *SessionManagerProxy) CreateSession(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISessionManager+"."+MethodISessionManagerCreateSession, _di, _err)
 				}
 			case 0:
@@ -194,13 +192,7 @@ func (p *SessionManagerProxy) CreateSession(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionManager, MethodISessionManagerCreateSession)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISessionManager, MethodISessionManagerCreateSession, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -243,6 +235,14 @@ func (p *SessionManagerProxy) GetSessions(
 	ctx context.Context,
 	compName content.ComponentName,
 ) (_result []MediaSessionToken, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISessionManager, MethodISessionManagerGetSessions)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISessionManager+"."+MethodISessionManagerGetSessions, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISessionManager+"."+MethodISessionManagerGetSessions, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -251,24 +251,17 @@ func (p *SessionManagerProxy) GetSessions(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISessionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionManager, MethodISessionManagerGetSessions)
-	_compiledDescs := []string{
-		"Landroid/content/ComponentName;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := compName.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISessionManager+"."+MethodISessionManagerGetSessions, _di, _err)
 				}
 			case 0:
@@ -281,13 +274,7 @@ func (p *SessionManagerProxy) GetSessions(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionManager, MethodISessionManagerGetSessions)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISessionManager, MethodISessionManagerGetSessions, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -337,6 +324,14 @@ func (p *SessionManagerProxy) GetMediaKeyEventSession(
 	ctx context.Context,
 	packageName string,
 ) (_result MediaSessionToken, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISessionManager, MethodISessionManagerGetMediaKeyEventSession)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISessionManager+"."+MethodISessionManagerGetMediaKeyEventSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISessionManager+"."+MethodISessionManagerGetMediaKeyEventSession, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -344,19 +339,13 @@ func (p *SessionManagerProxy) GetMediaKeyEventSession(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISessionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionManager, MethodISessionManagerGetMediaKeyEventSession)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISessionManager+"."+MethodISessionManagerGetMediaKeyEventSession, _di, _err)
 				}
 			case 0:
@@ -364,13 +353,7 @@ func (p *SessionManagerProxy) GetMediaKeyEventSession(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionManager, MethodISessionManagerGetMediaKeyEventSession)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISessionManager, MethodISessionManagerGetMediaKeyEventSession, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -407,6 +390,14 @@ func (p *SessionManagerProxy) GetMediaKeyEventSessionPackageName(
 	ctx context.Context,
 	packageName string,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISessionManager, MethodISessionManagerGetMediaKeyEventSessionPackageName)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISessionManager+"."+MethodISessionManagerGetMediaKeyEventSessionPackageName, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISessionManager+"."+MethodISessionManagerGetMediaKeyEventSessionPackageName, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -414,19 +405,13 @@ func (p *SessionManagerProxy) GetMediaKeyEventSessionPackageName(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISessionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionManager, MethodISessionManagerGetMediaKeyEventSessionPackageName)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISessionManager+"."+MethodISessionManagerGetMediaKeyEventSessionPackageName, _di, _err)
 				}
 			case 0:
@@ -434,13 +419,7 @@ func (p *SessionManagerProxy) GetMediaKeyEventSessionPackageName(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionManager, MethodISessionManagerGetMediaKeyEventSessionPackageName)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISessionManager, MethodISessionManagerGetMediaKeyEventSessionPackageName, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -475,6 +454,14 @@ func (p *SessionManagerProxy) DispatchMediaKeyEvent(
 	keyEvent view.KeyEvent,
 	needWakeLock bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISessionManager, MethodISessionManagerDispatchMediaKeyEvent)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISessionManager+"."+MethodISessionManagerDispatchMediaKeyEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Z", "Landroid/view/KeyEvent;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISessionManager+"."+MethodISessionManagerDispatchMediaKeyEvent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -482,15 +469,7 @@ func (p *SessionManagerProxy) DispatchMediaKeyEvent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISessionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionManager, MethodISessionManagerDispatchMediaKeyEvent)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Z",
-		"Landroid/view/KeyEvent;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteBool(asSystemService)
 		_data.WriteInt32(1)
@@ -499,11 +478,10 @@ func (p *SessionManagerProxy) DispatchMediaKeyEvent(
 		}
 		_data.WriteBool(needWakeLock)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISessionManager+"."+MethodISessionManagerDispatchMediaKeyEvent, _di, _err)
 				}
 			case 0:
@@ -520,13 +498,7 @@ func (p *SessionManagerProxy) DispatchMediaKeyEvent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionManager, MethodISessionManagerDispatchMediaKeyEvent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionManager, MethodISessionManagerDispatchMediaKeyEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -555,6 +527,14 @@ func (p *SessionManagerProxy) DispatchMediaKeyEventToSessionAsSystemService(
 	keyEvent view.KeyEvent,
 	sessionToken MediaSessionToken,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISessionManager, MethodISessionManagerDispatchMediaKeyEventToSessionAsSystemService)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISessionManager+"."+MethodISessionManagerDispatchMediaKeyEventToSessionAsSystemService, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/view/KeyEvent;", "Landroid/media/session/MediaSession$Token;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISessionManager+"."+MethodISessionManagerDispatchMediaKeyEventToSessionAsSystemService, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -562,14 +542,7 @@ func (p *SessionManagerProxy) DispatchMediaKeyEventToSessionAsSystemService(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISessionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionManager, MethodISessionManagerDispatchMediaKeyEventToSessionAsSystemService)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/view/KeyEvent;",
-		"Landroid/media/session/MediaSession$Token;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
 		if _err := keyEvent.MarshalParcel(ctx, _data); _err != nil {
@@ -580,11 +553,10 @@ func (p *SessionManagerProxy) DispatchMediaKeyEventToSessionAsSystemService(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISessionManager+"."+MethodISessionManagerDispatchMediaKeyEventToSessionAsSystemService, _di, _err)
 				}
 			case 0:
@@ -602,13 +574,7 @@ func (p *SessionManagerProxy) DispatchMediaKeyEventToSessionAsSystemService(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionManager, MethodISessionManagerDispatchMediaKeyEventToSessionAsSystemService)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISessionManager, MethodISessionManagerDispatchMediaKeyEventToSessionAsSystemService, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -644,6 +610,14 @@ func (p *SessionManagerProxy) DispatchVolumeKeyEvent(
 	stream int32,
 	musicOnly bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISessionManager, MethodISessionManagerDispatchVolumeKeyEvent)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISessionManager+"."+MethodISessionManagerDispatchVolumeKeyEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Z", "Landroid/view/KeyEvent;", "I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISessionManager+"."+MethodISessionManagerDispatchVolumeKeyEvent, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -652,17 +626,7 @@ func (p *SessionManagerProxy) DispatchVolumeKeyEvent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISessionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionManager, MethodISessionManagerDispatchVolumeKeyEvent)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Z",
-		"Landroid/view/KeyEvent;",
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteBool(asSystemService)
@@ -673,11 +637,10 @@ func (p *SessionManagerProxy) DispatchVolumeKeyEvent(
 		_data.WriteInt32(stream)
 		_data.WriteBool(musicOnly)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISessionManager+"."+MethodISessionManagerDispatchVolumeKeyEvent, _di, _err)
 				}
 			case 0:
@@ -698,13 +661,7 @@ func (p *SessionManagerProxy) DispatchVolumeKeyEvent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionManager, MethodISessionManagerDispatchVolumeKeyEvent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionManager, MethodISessionManagerDispatchVolumeKeyEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -733,6 +690,14 @@ func (p *SessionManagerProxy) DispatchVolumeKeyEventToSessionAsSystemService(
 	keyEvent view.KeyEvent,
 	sessionToken MediaSessionToken,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISessionManager, MethodISessionManagerDispatchVolumeKeyEventToSessionAsSystemService)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISessionManager+"."+MethodISessionManagerDispatchVolumeKeyEventToSessionAsSystemService, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Landroid/view/KeyEvent;", "Landroid/media/session/MediaSession$Token;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISessionManager+"."+MethodISessionManagerDispatchVolumeKeyEventToSessionAsSystemService, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -741,15 +706,7 @@ func (p *SessionManagerProxy) DispatchVolumeKeyEventToSessionAsSystemService(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISessionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionManager, MethodISessionManagerDispatchVolumeKeyEventToSessionAsSystemService)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Landroid/view/KeyEvent;",
-		"Landroid/media/session/MediaSession$Token;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(1)
@@ -761,11 +718,10 @@ func (p *SessionManagerProxy) DispatchVolumeKeyEventToSessionAsSystemService(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISessionManager+"."+MethodISessionManagerDispatchVolumeKeyEventToSessionAsSystemService, _di, _err)
 				}
 			case 0:
@@ -785,13 +741,7 @@ func (p *SessionManagerProxy) DispatchVolumeKeyEventToSessionAsSystemService(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionManager, MethodISessionManagerDispatchVolumeKeyEventToSessionAsSystemService)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionManager, MethodISessionManagerDispatchVolumeKeyEventToSessionAsSystemService, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -821,6 +771,14 @@ func (p *SessionManagerProxy) DispatchAdjustVolume(
 	delta int32,
 	flags int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISessionManager, MethodISessionManagerDispatchAdjustVolume)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISessionManager+"."+MethodISessionManagerDispatchAdjustVolume, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISessionManager+"."+MethodISessionManagerDispatchAdjustVolume, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -829,27 +787,17 @@ func (p *SessionManagerProxy) DispatchAdjustVolume(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISessionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionManager, MethodISessionManagerDispatchAdjustVolume)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(suggestedStream)
 		_data.WriteInt32(delta)
 		_data.WriteInt32(flags)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISessionManager+"."+MethodISessionManagerDispatchAdjustVolume, _di, _err)
 				}
 			case 0:
@@ -865,13 +813,7 @@ func (p *SessionManagerProxy) DispatchAdjustVolume(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionManager, MethodISessionManagerDispatchAdjustVolume)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionManager, MethodISessionManagerDispatchAdjustVolume, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -899,6 +841,15 @@ func (p *SessionManagerProxy) AddSessionsListener(
 	listener IActiveSessionsListener,
 	compName content.ComponentName,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISessionManager, MethodISessionManagerAddSessionsListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISessionManager+"."+MethodISessionManagerAddSessionsListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/session/IActiveSessionsListener;", "Landroid/content/ComponentName;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISessionManager+"."+MethodISessionManagerAddSessionsListener, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -906,20 +857,12 @@ func (p *SessionManagerProxy) AddSessionsListener(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionManager+"."+MethodISessionManagerAddSessionsListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISessionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionManager, MethodISessionManagerAddSessionsListener)
-	_compiledDescs := []string{
-		"Landroid/media/session/IActiveSessionsListener;",
-		"Landroid/content/ComponentName;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -929,11 +872,10 @@ func (p *SessionManagerProxy) AddSessionsListener(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISessionManager+"."+MethodISessionManagerAddSessionsListener, _di, _err)
 				}
 			case 0:
@@ -950,13 +892,7 @@ func (p *SessionManagerProxy) AddSessionsListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionManager, MethodISessionManagerAddSessionsListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionManager, MethodISessionManagerAddSessionsListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -991,33 +927,35 @@ func (p *SessionManagerProxy) RemoveSessionsListener(
 	ctx context.Context,
 	listener IActiveSessionsListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISessionManager, MethodISessionManagerRemoveSessionsListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISessionManager+"."+MethodISessionManagerRemoveSessionsListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/session/IActiveSessionsListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISessionManager+"."+MethodISessionManagerRemoveSessionsListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionManager+"."+MethodISessionManagerRemoveSessionsListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISessionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionManager, MethodISessionManagerRemoveSessionsListener)
-	_compiledDescs := []string{
-		"Landroid/media/session/IActiveSessionsListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISessionManager+"."+MethodISessionManagerRemoveSessionsListener, _di, _err)
 				}
 			case 0:
@@ -1027,13 +965,7 @@ func (p *SessionManagerProxy) RemoveSessionsListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionManager, MethodISessionManagerRemoveSessionsListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionManager, MethodISessionManagerRemoveSessionsListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1068,6 +1000,15 @@ func (p *SessionManagerProxy) AddSession2TokensListener(
 	ctx context.Context,
 	listener ISession2TokensListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISessionManager, MethodISessionManagerAddSession2TokensListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISessionManager+"."+MethodISessionManagerAddSession2TokensListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/session/ISession2TokensListener;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISessionManager+"."+MethodISessionManagerAddSession2TokensListener, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1075,29 +1016,21 @@ func (p *SessionManagerProxy) AddSession2TokensListener(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionManager+"."+MethodISessionManagerAddSession2TokensListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISessionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionManager, MethodISessionManagerAddSession2TokensListener)
-	_compiledDescs := []string{
-		"Landroid/media/session/ISession2TokensListener;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISessionManager+"."+MethodISessionManagerAddSession2TokensListener, _di, _err)
 				}
 			case 0:
@@ -1109,13 +1042,7 @@ func (p *SessionManagerProxy) AddSession2TokensListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionManager, MethodISessionManagerAddSession2TokensListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionManager, MethodISessionManagerAddSession2TokensListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1150,33 +1077,35 @@ func (p *SessionManagerProxy) RemoveSession2TokensListener(
 	ctx context.Context,
 	listener ISession2TokensListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISessionManager, MethodISessionManagerRemoveSession2TokensListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISessionManager+"."+MethodISessionManagerRemoveSession2TokensListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/session/ISession2TokensListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISessionManager+"."+MethodISessionManagerRemoveSession2TokensListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionManager+"."+MethodISessionManagerRemoveSession2TokensListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISessionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionManager, MethodISessionManagerRemoveSession2TokensListener)
-	_compiledDescs := []string{
-		"Landroid/media/session/ISession2TokensListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISessionManager+"."+MethodISessionManagerRemoveSession2TokensListener, _di, _err)
 				}
 			case 0:
@@ -1186,13 +1115,7 @@ func (p *SessionManagerProxy) RemoveSession2TokensListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionManager, MethodISessionManagerRemoveSession2TokensListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionManager, MethodISessionManagerRemoveSession2TokensListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1227,33 +1150,35 @@ func (p *SessionManagerProxy) RegisterRemoteSessionCallback(
 	ctx context.Context,
 	rvc types.IRemoteSessionCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISessionManager, MethodISessionManagerRegisterRemoteSessionCallback)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISessionManager+"."+MethodISessionManagerRegisterRemoteSessionCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/IRemoteSessionCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISessionManager+"."+MethodISessionManagerRegisterRemoteSessionCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionManager+"."+MethodISessionManagerRegisterRemoteSessionCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISessionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionManager, MethodISessionManagerRegisterRemoteSessionCallback)
-	_compiledDescs := []string{
-		"Landroid/media/IRemoteSessionCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(rvc), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISessionManager+"."+MethodISessionManagerRegisterRemoteSessionCallback, _di, _err)
 				}
 			case 0:
@@ -1263,13 +1188,7 @@ func (p *SessionManagerProxy) RegisterRemoteSessionCallback(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionManager, MethodISessionManagerRegisterRemoteSessionCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionManager, MethodISessionManagerRegisterRemoteSessionCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1304,33 +1223,35 @@ func (p *SessionManagerProxy) UnregisterRemoteSessionCallback(
 	ctx context.Context,
 	rvc types.IRemoteSessionCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISessionManager, MethodISessionManagerUnregisterRemoteSessionCallback)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISessionManager+"."+MethodISessionManagerUnregisterRemoteSessionCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/IRemoteSessionCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISessionManager+"."+MethodISessionManagerUnregisterRemoteSessionCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionManager+"."+MethodISessionManagerUnregisterRemoteSessionCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISessionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionManager, MethodISessionManagerUnregisterRemoteSessionCallback)
-	_compiledDescs := []string{
-		"Landroid/media/IRemoteSessionCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(rvc), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISessionManager+"."+MethodISessionManagerUnregisterRemoteSessionCallback, _di, _err)
 				}
 			case 0:
@@ -1340,13 +1261,7 @@ func (p *SessionManagerProxy) UnregisterRemoteSessionCallback(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionManager, MethodISessionManagerUnregisterRemoteSessionCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionManager, MethodISessionManagerUnregisterRemoteSessionCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1380,6 +1295,14 @@ func (p *SessionManagerProxy) UnregisterRemoteSessionCallback(
 func (p *SessionManagerProxy) IsGlobalPriorityActive(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISessionManager, MethodISessionManagerIsGlobalPriorityActive)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISessionManager+"."+MethodISessionManagerIsGlobalPriorityActive, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISessionManager+"."+MethodISessionManagerIsGlobalPriorityActive, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1387,13 +1310,18 @@ func (p *SessionManagerProxy) IsGlobalPriorityActive(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISessionManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionManager, MethodISessionManagerIsGlobalPriorityActive)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISessionManager, MethodISessionManagerIsGlobalPriorityActive, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISessionManager+"."+MethodISessionManagerIsGlobalPriorityActive, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1425,33 +1353,35 @@ func (p *SessionManagerProxy) AddOnMediaKeyEventDispatchedListener(
 	ctx context.Context,
 	listener IOnMediaKeyEventDispatchedListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISessionManager, MethodISessionManagerAddOnMediaKeyEventDispatchedListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISessionManager+"."+MethodISessionManagerAddOnMediaKeyEventDispatchedListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/session/IOnMediaKeyEventDispatchedListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISessionManager+"."+MethodISessionManagerAddOnMediaKeyEventDispatchedListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionManager+"."+MethodISessionManagerAddOnMediaKeyEventDispatchedListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISessionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionManager, MethodISessionManagerAddOnMediaKeyEventDispatchedListener)
-	_compiledDescs := []string{
-		"Landroid/media/session/IOnMediaKeyEventDispatchedListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISessionManager+"."+MethodISessionManagerAddOnMediaKeyEventDispatchedListener, _di, _err)
 				}
 			case 0:
@@ -1461,13 +1391,7 @@ func (p *SessionManagerProxy) AddOnMediaKeyEventDispatchedListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionManager, MethodISessionManagerAddOnMediaKeyEventDispatchedListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionManager, MethodISessionManagerAddOnMediaKeyEventDispatchedListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1502,33 +1426,35 @@ func (p *SessionManagerProxy) RemoveOnMediaKeyEventDispatchedListener(
 	ctx context.Context,
 	listener IOnMediaKeyEventDispatchedListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISessionManager, MethodISessionManagerRemoveOnMediaKeyEventDispatchedListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISessionManager+"."+MethodISessionManagerRemoveOnMediaKeyEventDispatchedListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/session/IOnMediaKeyEventDispatchedListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISessionManager+"."+MethodISessionManagerRemoveOnMediaKeyEventDispatchedListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionManager+"."+MethodISessionManagerRemoveOnMediaKeyEventDispatchedListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISessionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionManager, MethodISessionManagerRemoveOnMediaKeyEventDispatchedListener)
-	_compiledDescs := []string{
-		"Landroid/media/session/IOnMediaKeyEventDispatchedListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISessionManager+"."+MethodISessionManagerRemoveOnMediaKeyEventDispatchedListener, _di, _err)
 				}
 			case 0:
@@ -1538,13 +1464,7 @@ func (p *SessionManagerProxy) RemoveOnMediaKeyEventDispatchedListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionManager, MethodISessionManagerRemoveOnMediaKeyEventDispatchedListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionManager, MethodISessionManagerRemoveOnMediaKeyEventDispatchedListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1580,35 +1500,36 @@ func (p *SessionManagerProxy) AddOnMediaKeyEventSessionChangedListener(
 	listener IOnMediaKeyEventSessionChangedListener,
 	packageName string,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISessionManager, MethodISessionManagerAddOnMediaKeyEventSessionChangedListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISessionManager+"."+MethodISessionManagerAddOnMediaKeyEventSessionChangedListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/session/IOnMediaKeyEventSessionChangedListener;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISessionManager+"."+MethodISessionManagerAddOnMediaKeyEventSessionChangedListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionManager+"."+MethodISessionManagerAddOnMediaKeyEventSessionChangedListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISessionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionManager, MethodISessionManagerAddOnMediaKeyEventSessionChangedListener)
-	_compiledDescs := []string{
-		"Landroid/media/session/IOnMediaKeyEventSessionChangedListener;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISessionManager+"."+MethodISessionManagerAddOnMediaKeyEventSessionChangedListener, _di, _err)
 				}
 			case 0:
@@ -1620,13 +1541,7 @@ func (p *SessionManagerProxy) AddOnMediaKeyEventSessionChangedListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionManager, MethodISessionManagerAddOnMediaKeyEventSessionChangedListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionManager, MethodISessionManagerAddOnMediaKeyEventSessionChangedListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1661,33 +1576,35 @@ func (p *SessionManagerProxy) RemoveOnMediaKeyEventSessionChangedListener(
 	ctx context.Context,
 	listener IOnMediaKeyEventSessionChangedListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISessionManager, MethodISessionManagerRemoveOnMediaKeyEventSessionChangedListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISessionManager+"."+MethodISessionManagerRemoveOnMediaKeyEventSessionChangedListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/session/IOnMediaKeyEventSessionChangedListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISessionManager+"."+MethodISessionManagerRemoveOnMediaKeyEventSessionChangedListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionManager+"."+MethodISessionManagerRemoveOnMediaKeyEventSessionChangedListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISessionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionManager, MethodISessionManagerRemoveOnMediaKeyEventSessionChangedListener)
-	_compiledDescs := []string{
-		"Landroid/media/session/IOnMediaKeyEventSessionChangedListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISessionManager+"."+MethodISessionManagerRemoveOnMediaKeyEventSessionChangedListener, _di, _err)
 				}
 			case 0:
@@ -1697,13 +1614,7 @@ func (p *SessionManagerProxy) RemoveOnMediaKeyEventSessionChangedListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionManager, MethodISessionManagerRemoveOnMediaKeyEventSessionChangedListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionManager, MethodISessionManagerRemoveOnMediaKeyEventSessionChangedListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1738,33 +1649,35 @@ func (p *SessionManagerProxy) SetOnVolumeKeyLongPressListener(
 	ctx context.Context,
 	listener IOnVolumeKeyLongPressListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISessionManager, MethodISessionManagerSetOnVolumeKeyLongPressListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISessionManager+"."+MethodISessionManagerSetOnVolumeKeyLongPressListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/session/IOnVolumeKeyLongPressListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISessionManager+"."+MethodISessionManagerSetOnVolumeKeyLongPressListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionManager+"."+MethodISessionManagerSetOnVolumeKeyLongPressListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISessionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionManager, MethodISessionManagerSetOnVolumeKeyLongPressListener)
-	_compiledDescs := []string{
-		"Landroid/media/session/IOnVolumeKeyLongPressListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISessionManager+"."+MethodISessionManagerSetOnVolumeKeyLongPressListener, _di, _err)
 				}
 			case 0:
@@ -1774,13 +1687,7 @@ func (p *SessionManagerProxy) SetOnVolumeKeyLongPressListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionManager, MethodISessionManagerSetOnVolumeKeyLongPressListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionManager, MethodISessionManagerSetOnVolumeKeyLongPressListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1815,33 +1722,35 @@ func (p *SessionManagerProxy) SetOnMediaKeyListener(
 	ctx context.Context,
 	listener IOnMediaKeyListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISessionManager, MethodISessionManagerSetOnMediaKeyListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISessionManager+"."+MethodISessionManagerSetOnMediaKeyListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/session/IOnMediaKeyListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISessionManager+"."+MethodISessionManagerSetOnMediaKeyListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISessionManager+"."+MethodISessionManagerSetOnMediaKeyListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISessionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionManager, MethodISessionManagerSetOnMediaKeyListener)
-	_compiledDescs := []string{
-		"Landroid/media/session/IOnMediaKeyListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISessionManager+"."+MethodISessionManagerSetOnMediaKeyListener, _di, _err)
 				}
 			case 0:
@@ -1851,13 +1760,7 @@ func (p *SessionManagerProxy) SetOnMediaKeyListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionManager, MethodISessionManagerSetOnMediaKeyListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionManager, MethodISessionManagerSetOnMediaKeyListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1894,6 +1797,14 @@ func (p *SessionManagerProxy) IsTrusted(
 	controllerPid int32,
 	controllerUid int32,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISessionManager, MethodISessionManagerIsTrusted)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISessionManager+"."+MethodISessionManagerIsTrusted, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISessionManager+"."+MethodISessionManagerIsTrusted, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1901,23 +1812,15 @@ func (p *SessionManagerProxy) IsTrusted(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISessionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionManager, MethodISessionManagerIsTrusted)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(controllerPackageName)
 		_data.WriteInt32(controllerPid)
 		_data.WriteInt32(controllerUid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISessionManager+"."+MethodISessionManagerIsTrusted, _di, _err)
 				}
 			case 0:
@@ -1929,13 +1832,7 @@ func (p *SessionManagerProxy) IsTrusted(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionManager, MethodISessionManagerIsTrusted)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISessionManager, MethodISessionManagerIsTrusted, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1967,6 +1864,14 @@ func (p *SessionManagerProxy) SetCustomMediaKeyDispatcher(
 	ctx context.Context,
 	name string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISessionManager, MethodISessionManagerSetCustomMediaKeyDispatcher)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISessionManager+"."+MethodISessionManagerSetCustomMediaKeyDispatcher, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISessionManager+"."+MethodISessionManagerSetCustomMediaKeyDispatcher, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1974,19 +1879,13 @@ func (p *SessionManagerProxy) SetCustomMediaKeyDispatcher(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISessionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionManager, MethodISessionManagerSetCustomMediaKeyDispatcher)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(name)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISessionManager+"."+MethodISessionManagerSetCustomMediaKeyDispatcher, _di, _err)
 				}
 			case 0:
@@ -1994,13 +1893,7 @@ func (p *SessionManagerProxy) SetCustomMediaKeyDispatcher(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionManager, MethodISessionManagerSetCustomMediaKeyDispatcher)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionManager, MethodISessionManagerSetCustomMediaKeyDispatcher, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2027,6 +1920,14 @@ func (p *SessionManagerProxy) SetCustomMediaSessionPolicyProvider(
 	ctx context.Context,
 	name string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISessionManager, MethodISessionManagerSetCustomMediaSessionPolicyProvider)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISessionManager+"."+MethodISessionManagerSetCustomMediaSessionPolicyProvider, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISessionManager+"."+MethodISessionManagerSetCustomMediaSessionPolicyProvider, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2034,19 +1935,13 @@ func (p *SessionManagerProxy) SetCustomMediaSessionPolicyProvider(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISessionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionManager, MethodISessionManagerSetCustomMediaSessionPolicyProvider)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(name)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISessionManager+"."+MethodISessionManagerSetCustomMediaSessionPolicyProvider, _di, _err)
 				}
 			case 0:
@@ -2054,13 +1949,7 @@ func (p *SessionManagerProxy) SetCustomMediaSessionPolicyProvider(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionManager, MethodISessionManagerSetCustomMediaSessionPolicyProvider)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionManager, MethodISessionManagerSetCustomMediaSessionPolicyProvider, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2087,6 +1976,14 @@ func (p *SessionManagerProxy) HasCustomMediaKeyDispatcher(
 	ctx context.Context,
 	componentName string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISessionManager, MethodISessionManagerHasCustomMediaKeyDispatcher)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISessionManager+"."+MethodISessionManagerHasCustomMediaKeyDispatcher, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISessionManager+"."+MethodISessionManagerHasCustomMediaKeyDispatcher, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2094,19 +1991,13 @@ func (p *SessionManagerProxy) HasCustomMediaKeyDispatcher(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISessionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionManager, MethodISessionManagerHasCustomMediaKeyDispatcher)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(componentName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISessionManager+"."+MethodISessionManagerHasCustomMediaKeyDispatcher, _di, _err)
 				}
 			case 0:
@@ -2114,13 +2005,7 @@ func (p *SessionManagerProxy) HasCustomMediaKeyDispatcher(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionManager, MethodISessionManagerHasCustomMediaKeyDispatcher)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISessionManager, MethodISessionManagerHasCustomMediaKeyDispatcher, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2152,6 +2037,14 @@ func (p *SessionManagerProxy) HasCustomMediaSessionPolicyProvider(
 	ctx context.Context,
 	componentName string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISessionManager, MethodISessionManagerHasCustomMediaSessionPolicyProvider)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISessionManager+"."+MethodISessionManagerHasCustomMediaSessionPolicyProvider, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISessionManager+"."+MethodISessionManagerHasCustomMediaSessionPolicyProvider, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2159,19 +2052,13 @@ func (p *SessionManagerProxy) HasCustomMediaSessionPolicyProvider(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISessionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionManager, MethodISessionManagerHasCustomMediaSessionPolicyProvider)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(componentName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISessionManager+"."+MethodISessionManagerHasCustomMediaSessionPolicyProvider, _di, _err)
 				}
 			case 0:
@@ -2179,13 +2066,7 @@ func (p *SessionManagerProxy) HasCustomMediaSessionPolicyProvider(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionManager, MethodISessionManagerHasCustomMediaSessionPolicyProvider)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISessionManager, MethodISessionManagerHasCustomMediaSessionPolicyProvider, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2217,6 +2098,14 @@ func (p *SessionManagerProxy) GetSessionPolicies(
 	ctx context.Context,
 	token MediaSessionToken,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISessionManager, MethodISessionManagerGetSessionPolicies)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISessionManager+"."+MethodISessionManagerGetSessionPolicies, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/session/MediaSession$Token;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISessionManager+"."+MethodISessionManagerGetSessionPolicies, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2224,22 +2113,16 @@ func (p *SessionManagerProxy) GetSessionPolicies(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISessionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionManager, MethodISessionManagerGetSessionPolicies)
-	_compiledDescs := []string{
-		"Landroid/media/session/MediaSession$Token;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := token.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISessionManager+"."+MethodISessionManagerGetSessionPolicies, _di, _err)
 				}
 			case 0:
@@ -2250,13 +2133,7 @@ func (p *SessionManagerProxy) GetSessionPolicies(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionManager, MethodISessionManagerGetSessionPolicies)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISessionManager, MethodISessionManagerGetSessionPolicies, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2289,6 +2166,14 @@ func (p *SessionManagerProxy) SetSessionPolicies(
 	token MediaSessionToken,
 	policies int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISessionManager, MethodISessionManagerSetSessionPolicies)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISessionManager+"."+MethodISessionManagerSetSessionPolicies, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/session/MediaSession$Token;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISessionManager+"."+MethodISessionManagerSetSessionPolicies, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2296,24 +2181,17 @@ func (p *SessionManagerProxy) SetSessionPolicies(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISessionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionManager, MethodISessionManagerSetSessionPolicies)
-	_compiledDescs := []string{
-		"Landroid/media/session/MediaSession$Token;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := token.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(policies)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISessionManager+"."+MethodISessionManagerSetSessionPolicies, _di, _err)
 				}
 			case 0:
@@ -2326,13 +2204,7 @@ func (p *SessionManagerProxy) SetSessionPolicies(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISessionManager, MethodISessionManagerSetSessionPolicies)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISessionManager, MethodISessionManagerSetSessionPolicies, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2363,9 +2235,87 @@ type SessionManagerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SessionManagerStub)(nil)
+var _ binder.MethodResolver = (*SessionManagerStub)(nil)
 
 func (s *SessionManagerStub) Descriptor() string {
 	return DescriptorISessionManager
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SessionManagerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISessionManager {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISessionManager, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISessionManagerCreateSession:
+		return binder.MethodMetadata{Code: TransactionISessionManagerCreateSession, Signature: []string{"Ljava/lang/String;", "Landroid/media/session/ISessionCallback;", "Ljava/lang/String;", "Landroid/os/Bundle;", "I"}}, nil
+	case MethodISessionManagerGetSessions:
+		return binder.MethodMetadata{Code: TransactionISessionManagerGetSessions, Signature: []string{"Landroid/content/ComponentName;", "I"}}, nil
+	case MethodISessionManagerGetMediaKeyEventSession:
+		return binder.MethodMetadata{Code: TransactionISessionManagerGetMediaKeyEventSession, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodISessionManagerGetMediaKeyEventSessionPackageName:
+		return binder.MethodMetadata{Code: TransactionISessionManagerGetMediaKeyEventSessionPackageName, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodISessionManagerDispatchMediaKeyEvent:
+		return binder.MethodMetadata{Code: TransactionISessionManagerDispatchMediaKeyEvent, Signature: []string{"Ljava/lang/String;", "Z", "Landroid/view/KeyEvent;", "Z"}}, nil
+	case MethodISessionManagerDispatchMediaKeyEventToSessionAsSystemService:
+		return binder.MethodMetadata{Code: TransactionISessionManagerDispatchMediaKeyEventToSessionAsSystemService, Signature: []string{"Ljava/lang/String;", "Landroid/view/KeyEvent;", "Landroid/media/session/MediaSession$Token;"}}, nil
+	case MethodISessionManagerDispatchVolumeKeyEvent:
+		return binder.MethodMetadata{Code: TransactionISessionManagerDispatchVolumeKeyEvent, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "Z", "Landroid/view/KeyEvent;", "I", "Z"}}, nil
+	case MethodISessionManagerDispatchVolumeKeyEventToSessionAsSystemService:
+		return binder.MethodMetadata{Code: TransactionISessionManagerDispatchVolumeKeyEventToSessionAsSystemService, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "Landroid/view/KeyEvent;", "Landroid/media/session/MediaSession$Token;"}}, nil
+	case MethodISessionManagerDispatchAdjustVolume:
+		return binder.MethodMetadata{Code: TransactionISessionManagerDispatchAdjustVolume, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "I", "I"}}, nil
+	case MethodISessionManagerAddSessionsListener:
+		return binder.MethodMetadata{Code: TransactionISessionManagerAddSessionsListener, Signature: []string{"Landroid/media/session/IActiveSessionsListener;", "Landroid/content/ComponentName;", "I"}}, nil
+	case MethodISessionManagerRemoveSessionsListener:
+		return binder.MethodMetadata{Code: TransactionISessionManagerRemoveSessionsListener, Signature: []string{"Landroid/media/session/IActiveSessionsListener;"}}, nil
+	case MethodISessionManagerAddSession2TokensListener:
+		return binder.MethodMetadata{Code: TransactionISessionManagerAddSession2TokensListener, Signature: []string{"Landroid/media/session/ISession2TokensListener;", "I"}}, nil
+	case MethodISessionManagerRemoveSession2TokensListener:
+		return binder.MethodMetadata{Code: TransactionISessionManagerRemoveSession2TokensListener, Signature: []string{"Landroid/media/session/ISession2TokensListener;"}}, nil
+	case MethodISessionManagerRegisterRemoteSessionCallback:
+		return binder.MethodMetadata{Code: TransactionISessionManagerRegisterRemoteSessionCallback, Signature: []string{"Landroid/media/IRemoteSessionCallback;"}}, nil
+	case MethodISessionManagerUnregisterRemoteSessionCallback:
+		return binder.MethodMetadata{Code: TransactionISessionManagerUnregisterRemoteSessionCallback, Signature: []string{"Landroid/media/IRemoteSessionCallback;"}}, nil
+	case MethodISessionManagerIsGlobalPriorityActive:
+		return binder.MethodMetadata{Code: TransactionISessionManagerIsGlobalPriorityActive, Signature: []string{}}, nil
+	case MethodISessionManagerAddOnMediaKeyEventDispatchedListener:
+		return binder.MethodMetadata{Code: TransactionISessionManagerAddOnMediaKeyEventDispatchedListener, Signature: []string{"Landroid/media/session/IOnMediaKeyEventDispatchedListener;"}}, nil
+	case MethodISessionManagerRemoveOnMediaKeyEventDispatchedListener:
+		return binder.MethodMetadata{Code: TransactionISessionManagerRemoveOnMediaKeyEventDispatchedListener, Signature: []string{"Landroid/media/session/IOnMediaKeyEventDispatchedListener;"}}, nil
+	case MethodISessionManagerAddOnMediaKeyEventSessionChangedListener:
+		return binder.MethodMetadata{Code: TransactionISessionManagerAddOnMediaKeyEventSessionChangedListener, Signature: []string{"Landroid/media/session/IOnMediaKeyEventSessionChangedListener;", "Ljava/lang/String;"}}, nil
+	case MethodISessionManagerRemoveOnMediaKeyEventSessionChangedListener:
+		return binder.MethodMetadata{Code: TransactionISessionManagerRemoveOnMediaKeyEventSessionChangedListener, Signature: []string{"Landroid/media/session/IOnMediaKeyEventSessionChangedListener;"}}, nil
+	case MethodISessionManagerSetOnVolumeKeyLongPressListener:
+		return binder.MethodMetadata{Code: TransactionISessionManagerSetOnVolumeKeyLongPressListener, Signature: []string{"Landroid/media/session/IOnVolumeKeyLongPressListener;"}}, nil
+	case MethodISessionManagerSetOnMediaKeyListener:
+		return binder.MethodMetadata{Code: TransactionISessionManagerSetOnMediaKeyListener, Signature: []string{"Landroid/media/session/IOnMediaKeyListener;"}}, nil
+	case MethodISessionManagerIsTrusted:
+		return binder.MethodMetadata{Code: TransactionISessionManagerIsTrusted, Signature: []string{"Ljava/lang/String;", "I", "I"}}, nil
+	case MethodISessionManagerSetCustomMediaKeyDispatcher:
+		return binder.MethodMetadata{Code: TransactionISessionManagerSetCustomMediaKeyDispatcher, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodISessionManagerSetCustomMediaSessionPolicyProvider:
+		return binder.MethodMetadata{Code: TransactionISessionManagerSetCustomMediaSessionPolicyProvider, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodISessionManagerHasCustomMediaKeyDispatcher:
+		return binder.MethodMetadata{Code: TransactionISessionManagerHasCustomMediaKeyDispatcher, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodISessionManagerHasCustomMediaSessionPolicyProvider:
+		return binder.MethodMetadata{Code: TransactionISessionManagerHasCustomMediaSessionPolicyProvider, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodISessionManagerGetSessionPolicies:
+		return binder.MethodMetadata{Code: TransactionISessionManagerGetSessionPolicies, Signature: []string{"Landroid/media/session/MediaSession$Token;"}}, nil
+	case MethodISessionManagerSetSessionPolicies:
+		return binder.MethodMetadata{Code: TransactionISessionManagerSetSessionPolicies, Signature: []string{"Landroid/media/session/MediaSession$Token;", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SessionManagerStub) OnTransaction(

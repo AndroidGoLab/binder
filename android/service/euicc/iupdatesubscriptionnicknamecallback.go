@@ -44,6 +44,14 @@ func (p *UpdateSubscriptionNicknameCallbackProxy) OnComplete(
 	ctx context.Context,
 	result int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUpdateSubscriptionNicknameCallback, MethodIUpdateSubscriptionNicknameCallbackOnComplete)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUpdateSubscriptionNicknameCallback+"."+MethodIUpdateSubscriptionNicknameCallbackOnComplete, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUpdateSubscriptionNicknameCallback+"."+MethodIUpdateSubscriptionNicknameCallbackOnComplete, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -51,19 +59,13 @@ func (p *UpdateSubscriptionNicknameCallbackProxy) OnComplete(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUpdateSubscriptionNicknameCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUpdateSubscriptionNicknameCallback, MethodIUpdateSubscriptionNicknameCallbackOnComplete)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(result)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUpdateSubscriptionNicknameCallback+"."+MethodIUpdateSubscriptionNicknameCallbackOnComplete, _di, _err)
 				}
 			case 0:
@@ -71,13 +73,7 @@ func (p *UpdateSubscriptionNicknameCallbackProxy) OnComplete(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUpdateSubscriptionNicknameCallback, MethodIUpdateSubscriptionNicknameCallbackOnComplete)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUpdateSubscriptionNicknameCallback, MethodIUpdateSubscriptionNicknameCallbackOnComplete, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -97,9 +93,31 @@ type UpdateSubscriptionNicknameCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*UpdateSubscriptionNicknameCallbackStub)(nil)
+var _ binder.MethodResolver = (*UpdateSubscriptionNicknameCallbackStub)(nil)
 
 func (s *UpdateSubscriptionNicknameCallbackStub) Descriptor() string {
 	return DescriptorIUpdateSubscriptionNicknameCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*UpdateSubscriptionNicknameCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIUpdateSubscriptionNicknameCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIUpdateSubscriptionNicknameCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIUpdateSubscriptionNicknameCallbackOnComplete:
+		return binder.MethodMetadata{Code: TransactionIUpdateSubscriptionNicknameCallbackOnComplete, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *UpdateSubscriptionNicknameCallbackStub) OnTransaction(

@@ -48,6 +48,14 @@ var _ IFontManager = (*FontManagerProxy)(nil)
 func (p *FontManagerProxy) GetFontConfig(
 	ctx context.Context,
 ) (_result text.FontConfig, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFontManager, MethodIFontManagerGetFontConfig)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIFontManager+"."+MethodIFontManagerGetFontConfig, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIFontManager+"."+MethodIFontManagerGetFontConfig, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -55,13 +63,18 @@ func (p *FontManagerProxy) GetFontConfig(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFontManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFontManager, MethodIFontManagerGetFontConfig)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFontManager, MethodIFontManagerGetFontConfig, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFontManager+"."+MethodIFontManagerGetFontConfig, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -99,6 +112,14 @@ func (p *FontManagerProxy) UpdateFontFamily(
 	request []graphicsFonts.FontUpdateRequest,
 	baseVersion int32,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFontManager, MethodIFontManagerUpdateFontFamily)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIFontManager+"."+MethodIFontManagerUpdateFontFamily, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIFontManager+"."+MethodIFontManagerUpdateFontFamily, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -106,13 +127,7 @@ func (p *FontManagerProxy) UpdateFontFamily(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFontManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFontManager, MethodIFontManagerUpdateFontFamily)
-	_compiledDescs := []string{
-		"Ljava/util/List;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if request == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -126,11 +141,10 @@ func (p *FontManagerProxy) UpdateFontFamily(
 		}
 		_data.WriteInt32(baseVersion)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFontManager+"."+MethodIFontManagerUpdateFontFamily, _di, _err)
 				}
 			case 0:
@@ -150,13 +164,7 @@ func (p *FontManagerProxy) UpdateFontFamily(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFontManager, MethodIFontManagerUpdateFontFamily)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFontManager, MethodIFontManagerUpdateFontFamily, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -192,9 +200,33 @@ type FontManagerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*FontManagerStub)(nil)
+var _ binder.MethodResolver = (*FontManagerStub)(nil)
 
 func (s *FontManagerStub) Descriptor() string {
 	return DescriptorIFontManager
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*FontManagerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIFontManager {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIFontManager, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIFontManagerGetFontConfig:
+		return binder.MethodMetadata{Code: TransactionIFontManagerGetFontConfig, Signature: []string{}}, nil
+	case MethodIFontManagerUpdateFontFamily:
+		return binder.MethodMetadata{Code: TransactionIFontManagerUpdateFontFamily, Signature: []string{"Ljava/util/List;", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *FontManagerStub) OnTransaction(

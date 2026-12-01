@@ -139,6 +139,14 @@ func (p *IncrementalServiceProxy) OpenStorage(
 	ctx context.Context,
 	path string,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceOpenStorage)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceOpenStorage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceOpenStorage, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -146,19 +154,13 @@ func (p *IncrementalServiceProxy) OpenStorage(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncrementalService, MethodIIncrementalServiceOpenStorage)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(path)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceOpenStorage, _di, _err)
 				}
 			case 0:
@@ -166,13 +168,7 @@ func (p *IncrementalServiceProxy) OpenStorage(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceOpenStorage)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceOpenStorage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -206,6 +202,14 @@ func (p *IncrementalServiceProxy) CreateStorage(
 	params types.DataLoaderParamsParcel,
 	createMode int32,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceCreateStorage)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceCreateStorage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/content/pm/DataLoaderParamsParcel;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceCreateStorage, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -213,14 +217,7 @@ func (p *IncrementalServiceProxy) CreateStorage(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncrementalService, MethodIIncrementalServiceCreateStorage)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/content/pm/DataLoaderParamsParcel;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(path)
 		_data.WriteInt32(1)
 		if _err := params.MarshalParcel(ctx, _data); _err != nil {
@@ -228,11 +225,10 @@ func (p *IncrementalServiceProxy) CreateStorage(
 		}
 		_data.WriteInt32(createMode)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceCreateStorage, _di, _err)
 				}
 			case 0:
@@ -247,13 +243,7 @@ func (p *IncrementalServiceProxy) CreateStorage(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceCreateStorage)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceCreateStorage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -287,6 +277,14 @@ func (p *IncrementalServiceProxy) CreateLinkedStorage(
 	otherStorageId int32,
 	createMode int32,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceCreateLinkedStorage)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceCreateLinkedStorage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceCreateLinkedStorage, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -294,23 +292,15 @@ func (p *IncrementalServiceProxy) CreateLinkedStorage(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncrementalService, MethodIIncrementalServiceCreateLinkedStorage)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(path)
 		_data.WriteInt32(otherStorageId)
 		_data.WriteInt32(createMode)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceCreateLinkedStorage, _di, _err)
 				}
 			case 0:
@@ -322,13 +312,7 @@ func (p *IncrementalServiceProxy) CreateLinkedStorage(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceCreateLinkedStorage)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceCreateLinkedStorage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -365,29 +349,27 @@ func (p *IncrementalServiceProxy) StartLoading(
 	healthListener IStorageHealthListener,
 	perUidReadTimeouts []PerUidReadTimeouts,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceStartLoading)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceStartLoading, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/content/pm/DataLoaderParamsParcel;", "Landroid/content/pm/IDataLoaderStatusListener;", "Landroid/os/incremental/StorageHealthCheckParams;", "Landroid/os/incremental/IStorageHealthListener;", "[Landroid/os/incremental/PerUidReadTimeouts;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceStartLoading, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceStartLoading, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncrementalService, MethodIIncrementalServiceStartLoading)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/content/pm/DataLoaderParamsParcel;",
-		"Landroid/content/pm/IDataLoaderStatusListener;",
-		"Landroid/os/incremental/StorageHealthCheckParams;",
-		"Landroid/os/incremental/IStorageHealthListener;",
-		"[Landroid/os/incremental/PerUidReadTimeouts;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(storageId)
 		_data.WriteInt32(1)
 		if _err := params.MarshalParcel(ctx, _data); _err != nil {
@@ -415,11 +397,10 @@ func (p *IncrementalServiceProxy) StartLoading(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceStartLoading, _di, _err)
 				}
 			case 0:
@@ -457,13 +438,7 @@ func (p *IncrementalServiceProxy) StartLoading(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceStartLoading)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceStartLoading, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -503,6 +478,14 @@ func (p *IncrementalServiceProxy) OnInstallationComplete(
 	ctx context.Context,
 	storageId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceOnInstallationComplete)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceOnInstallationComplete, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceOnInstallationComplete, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -510,19 +493,13 @@ func (p *IncrementalServiceProxy) OnInstallationComplete(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncrementalService, MethodIIncrementalServiceOnInstallationComplete)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(storageId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceOnInstallationComplete, _di, _err)
 				}
 			case 0:
@@ -530,13 +507,7 @@ func (p *IncrementalServiceProxy) OnInstallationComplete(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceOnInstallationComplete)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceOnInstallationComplete, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -566,6 +537,14 @@ func (p *IncrementalServiceProxy) MakeBindMount(
 	targetFullPath string,
 	bindType int32,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceMakeBindMount)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeBindMount, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeBindMount, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -573,25 +552,16 @@ func (p *IncrementalServiceProxy) MakeBindMount(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncrementalService, MethodIIncrementalServiceMakeBindMount)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(storageId)
 		_data.WriteString16(sourcePath)
 		_data.WriteString16(targetFullPath)
 		_data.WriteInt32(bindType)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeBindMount, _di, _err)
 				}
 			case 0:
@@ -605,13 +575,7 @@ func (p *IncrementalServiceProxy) MakeBindMount(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceMakeBindMount)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceMakeBindMount, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -644,6 +608,14 @@ func (p *IncrementalServiceProxy) DeleteBindMount(
 	storageId int32,
 	targetFullPath string,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceDeleteBindMount)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceDeleteBindMount, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceDeleteBindMount, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -651,21 +623,14 @@ func (p *IncrementalServiceProxy) DeleteBindMount(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncrementalService, MethodIIncrementalServiceDeleteBindMount)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(storageId)
 		_data.WriteString16(targetFullPath)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceDeleteBindMount, _di, _err)
 				}
 			case 0:
@@ -675,13 +640,7 @@ func (p *IncrementalServiceProxy) DeleteBindMount(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceDeleteBindMount)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceDeleteBindMount, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -714,6 +673,14 @@ func (p *IncrementalServiceProxy) MakeDirectory(
 	storageId int32,
 	path string,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceMakeDirectory)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeDirectory, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeDirectory, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -721,21 +688,14 @@ func (p *IncrementalServiceProxy) MakeDirectory(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncrementalService, MethodIIncrementalServiceMakeDirectory)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(storageId)
 		_data.WriteString16(path)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeDirectory, _di, _err)
 				}
 			case 0:
@@ -745,13 +705,7 @@ func (p *IncrementalServiceProxy) MakeDirectory(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceMakeDirectory)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceMakeDirectory, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -784,6 +738,14 @@ func (p *IncrementalServiceProxy) MakeDirectories(
 	storageId int32,
 	path string,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceMakeDirectories)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeDirectories, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeDirectories, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -791,21 +753,14 @@ func (p *IncrementalServiceProxy) MakeDirectories(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncrementalService, MethodIIncrementalServiceMakeDirectories)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(storageId)
 		_data.WriteString16(path)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeDirectories, _di, _err)
 				}
 			case 0:
@@ -815,13 +770,7 @@ func (p *IncrementalServiceProxy) MakeDirectories(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceMakeDirectories)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceMakeDirectories, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -857,6 +806,14 @@ func (p *IncrementalServiceProxy) MakeFile(
 	params IncrementalNewFileParams,
 	content []byte,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceMakeFile)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeFile, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "I", "Landroid/os/incremental/IncrementalNewFileParams;", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeFile, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -864,16 +821,7 @@ func (p *IncrementalServiceProxy) MakeFile(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncrementalService, MethodIIncrementalServiceMakeFile)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-		"I",
-		"Landroid/os/incremental/IncrementalNewFileParams;",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(storageId)
 		_data.WriteString16(path)
 		_data.WriteInt32(mode)
@@ -883,11 +831,10 @@ func (p *IncrementalServiceProxy) MakeFile(
 		}
 		_data.WriteByteArray(content)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeFile, _di, _err)
 				}
 			case 0:
@@ -906,13 +853,7 @@ func (p *IncrementalServiceProxy) MakeFile(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceMakeFile)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceMakeFile, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -948,6 +889,14 @@ func (p *IncrementalServiceProxy) MakeFileFromRange(
 	start int64,
 	end int64,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceMakeFileFromRange)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeFileFromRange, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Ljava/lang/String;", "J", "J"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeFileFromRange, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -955,27 +904,17 @@ func (p *IncrementalServiceProxy) MakeFileFromRange(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncrementalService, MethodIIncrementalServiceMakeFileFromRange)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"J",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(storageId)
 		_data.WriteString16(targetPath)
 		_data.WriteString16(sourcePath)
 		_data.WriteInt64(start)
 		_data.WriteInt64(end)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeFileFromRange, _di, _err)
 				}
 			case 0:
@@ -991,13 +930,7 @@ func (p *IncrementalServiceProxy) MakeFileFromRange(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceMakeFileFromRange)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceMakeFileFromRange, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1032,6 +965,14 @@ func (p *IncrementalServiceProxy) MakeLink(
 	destStorageId int32,
 	destPath string,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceMakeLink)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeLink, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeLink, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1039,25 +980,16 @@ func (p *IncrementalServiceProxy) MakeLink(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncrementalService, MethodIIncrementalServiceMakeLink)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(sourceStorageId)
 		_data.WriteString16(sourcePath)
 		_data.WriteInt32(destStorageId)
 		_data.WriteString16(destPath)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceMakeLink, _di, _err)
 				}
 			case 0:
@@ -1071,13 +1003,7 @@ func (p *IncrementalServiceProxy) MakeLink(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceMakeLink)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceMakeLink, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1110,6 +1036,14 @@ func (p *IncrementalServiceProxy) Unlink(
 	storageId int32,
 	path string,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceUnlink)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceUnlink, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceUnlink, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1117,21 +1051,14 @@ func (p *IncrementalServiceProxy) Unlink(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncrementalService, MethodIIncrementalServiceUnlink)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(storageId)
 		_data.WriteString16(path)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceUnlink, _di, _err)
 				}
 			case 0:
@@ -1141,13 +1068,7 @@ func (p *IncrementalServiceProxy) Unlink(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceUnlink)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceUnlink, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1180,6 +1101,14 @@ func (p *IncrementalServiceProxy) IsFileFullyLoaded(
 	storageId int32,
 	path string,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceIsFileFullyLoaded)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceIsFileFullyLoaded, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceIsFileFullyLoaded, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1187,21 +1116,14 @@ func (p *IncrementalServiceProxy) IsFileFullyLoaded(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncrementalService, MethodIIncrementalServiceIsFileFullyLoaded)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(storageId)
 		_data.WriteString16(path)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceIsFileFullyLoaded, _di, _err)
 				}
 			case 0:
@@ -1211,13 +1133,7 @@ func (p *IncrementalServiceProxy) IsFileFullyLoaded(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceIsFileFullyLoaded)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceIsFileFullyLoaded, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1249,6 +1165,14 @@ func (p *IncrementalServiceProxy) IsFullyLoaded(
 	ctx context.Context,
 	storageId int32,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceIsFullyLoaded)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceIsFullyLoaded, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceIsFullyLoaded, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1256,19 +1180,13 @@ func (p *IncrementalServiceProxy) IsFullyLoaded(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncrementalService, MethodIIncrementalServiceIsFullyLoaded)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(storageId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceIsFullyLoaded, _di, _err)
 				}
 			case 0:
@@ -1276,13 +1194,7 @@ func (p *IncrementalServiceProxy) IsFullyLoaded(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceIsFullyLoaded)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceIsFullyLoaded, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1314,6 +1226,14 @@ func (p *IncrementalServiceProxy) GetLoadingProgress(
 	ctx context.Context,
 	storageId int32,
 ) (_result float32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceGetLoadingProgress)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceGetLoadingProgress, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceGetLoadingProgress, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1321,19 +1241,13 @@ func (p *IncrementalServiceProxy) GetLoadingProgress(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncrementalService, MethodIIncrementalServiceGetLoadingProgress)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(storageId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceGetLoadingProgress, _di, _err)
 				}
 			case 0:
@@ -1341,13 +1255,7 @@ func (p *IncrementalServiceProxy) GetLoadingProgress(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceGetLoadingProgress)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceGetLoadingProgress, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1380,6 +1288,14 @@ func (p *IncrementalServiceProxy) GetMetadataByPath(
 	storageId int32,
 	path string,
 ) (_result []byte, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceGetMetadataByPath)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceGetMetadataByPath, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceGetMetadataByPath, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1387,21 +1303,14 @@ func (p *IncrementalServiceProxy) GetMetadataByPath(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncrementalService, MethodIIncrementalServiceGetMetadataByPath)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(storageId)
 		_data.WriteString16(path)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceGetMetadataByPath, _di, _err)
 				}
 			case 0:
@@ -1411,13 +1320,7 @@ func (p *IncrementalServiceProxy) GetMetadataByPath(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceGetMetadataByPath)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceGetMetadataByPath, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1450,6 +1353,14 @@ func (p *IncrementalServiceProxy) GetMetadataById(
 	storageId int32,
 	fileId []byte,
 ) (_result []byte, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceGetMetadataById)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceGetMetadataById, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceGetMetadataById, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1457,21 +1368,14 @@ func (p *IncrementalServiceProxy) GetMetadataById(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncrementalService, MethodIIncrementalServiceGetMetadataById)
-	_compiledDescs := []string{
-		"I",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(storageId)
 		_data.WriteByteArray(fileId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceGetMetadataById, _di, _err)
 				}
 			case 0:
@@ -1481,13 +1385,7 @@ func (p *IncrementalServiceProxy) GetMetadataById(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceGetMetadataById)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceGetMetadataById, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1519,6 +1417,14 @@ func (p *IncrementalServiceProxy) DeleteStorage(
 	ctx context.Context,
 	storageId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceDeleteStorage)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceDeleteStorage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceDeleteStorage, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1526,19 +1432,13 @@ func (p *IncrementalServiceProxy) DeleteStorage(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncrementalService, MethodIIncrementalServiceDeleteStorage)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(storageId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceDeleteStorage, _di, _err)
 				}
 			case 0:
@@ -1546,13 +1446,7 @@ func (p *IncrementalServiceProxy) DeleteStorage(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceDeleteStorage)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceDeleteStorage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1579,6 +1473,14 @@ func (p *IncrementalServiceProxy) DisallowReadLogs(
 	ctx context.Context,
 	storageId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceDisallowReadLogs)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceDisallowReadLogs, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceDisallowReadLogs, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1586,19 +1488,13 @@ func (p *IncrementalServiceProxy) DisallowReadLogs(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncrementalService, MethodIIncrementalServiceDisallowReadLogs)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(storageId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceDisallowReadLogs, _di, _err)
 				}
 			case 0:
@@ -1606,13 +1502,7 @@ func (p *IncrementalServiceProxy) DisallowReadLogs(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceDisallowReadLogs)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceDisallowReadLogs, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1643,6 +1533,14 @@ func (p *IncrementalServiceProxy) ConfigureNativeBinaries(
 	abi string,
 	extractNativeLibs bool,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceConfigureNativeBinaries)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceConfigureNativeBinaries, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceConfigureNativeBinaries, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1650,27 +1548,17 @@ func (p *IncrementalServiceProxy) ConfigureNativeBinaries(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncrementalService, MethodIIncrementalServiceConfigureNativeBinaries)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(storageId)
 		_data.WriteString16(apkFullPath)
 		_data.WriteString16(libDirRelativePath)
 		_data.WriteString16(abi)
 		_data.WriteBool(extractNativeLibs)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceConfigureNativeBinaries, _di, _err)
 				}
 			case 0:
@@ -1686,13 +1574,7 @@ func (p *IncrementalServiceProxy) ConfigureNativeBinaries(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceConfigureNativeBinaries)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceConfigureNativeBinaries, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1724,6 +1606,14 @@ func (p *IncrementalServiceProxy) WaitForNativeBinariesExtraction(
 	ctx context.Context,
 	storageId int32,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceWaitForNativeBinariesExtraction)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceWaitForNativeBinariesExtraction, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceWaitForNativeBinariesExtraction, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1731,19 +1621,13 @@ func (p *IncrementalServiceProxy) WaitForNativeBinariesExtraction(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncrementalService, MethodIIncrementalServiceWaitForNativeBinariesExtraction)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(storageId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceWaitForNativeBinariesExtraction, _di, _err)
 				}
 			case 0:
@@ -1751,13 +1635,7 @@ func (p *IncrementalServiceProxy) WaitForNativeBinariesExtraction(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceWaitForNativeBinariesExtraction)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceWaitForNativeBinariesExtraction, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1790,35 +1668,36 @@ func (p *IncrementalServiceProxy) RegisterLoadingProgressListener(
 	storageId int32,
 	listener IStorageLoadingProgressListener,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceRegisterLoadingProgressListener)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceRegisterLoadingProgressListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/os/incremental/IStorageLoadingProgressListener;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceRegisterLoadingProgressListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncrementalService+"."+MethodIIncrementalServiceRegisterLoadingProgressListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncrementalService, MethodIIncrementalServiceRegisterLoadingProgressListener)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/os/incremental/IStorageLoadingProgressListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(storageId)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceRegisterLoadingProgressListener, _di, _err)
 				}
 			case 0:
@@ -1830,13 +1709,7 @@ func (p *IncrementalServiceProxy) RegisterLoadingProgressListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceRegisterLoadingProgressListener)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceRegisterLoadingProgressListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1876,6 +1749,14 @@ func (p *IncrementalServiceProxy) UnregisterLoadingProgressListener(
 	ctx context.Context,
 	storageId int32,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceUnregisterLoadingProgressListener)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceUnregisterLoadingProgressListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceUnregisterLoadingProgressListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1883,19 +1764,13 @@ func (p *IncrementalServiceProxy) UnregisterLoadingProgressListener(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncrementalService, MethodIIncrementalServiceUnregisterLoadingProgressListener)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(storageId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceUnregisterLoadingProgressListener, _di, _err)
 				}
 			case 0:
@@ -1903,13 +1778,7 @@ func (p *IncrementalServiceProxy) UnregisterLoadingProgressListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceUnregisterLoadingProgressListener)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceUnregisterLoadingProgressListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1941,6 +1810,14 @@ func (p *IncrementalServiceProxy) GetMetrics(
 	ctx context.Context,
 	storageId int32,
 ) (_result osTypes.PersistableBundle, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceGetMetrics)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceGetMetrics, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceGetMetrics, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1948,19 +1825,13 @@ func (p *IncrementalServiceProxy) GetMetrics(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncrementalService, MethodIIncrementalServiceGetMetrics)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(storageId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncrementalService+"."+MethodIIncrementalServiceGetMetrics, _di, _err)
 				}
 			case 0:
@@ -1968,13 +1839,7 @@ func (p *IncrementalServiceProxy) GetMetrics(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncrementalService, MethodIIncrementalServiceGetMetrics)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncrementalService, MethodIIncrementalServiceGetMetrics, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2015,9 +1880,79 @@ type IncrementalServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*IncrementalServiceStub)(nil)
+var _ binder.MethodResolver = (*IncrementalServiceStub)(nil)
 
 func (s *IncrementalServiceStub) Descriptor() string {
 	return DescriptorIIncrementalService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*IncrementalServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIIncrementalService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIIncrementalService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIIncrementalServiceOpenStorage:
+		return binder.MethodMetadata{Code: TransactionIIncrementalServiceOpenStorage, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIIncrementalServiceCreateStorage:
+		return binder.MethodMetadata{Code: TransactionIIncrementalServiceCreateStorage, Signature: []string{"Ljava/lang/String;", "Landroid/content/pm/DataLoaderParamsParcel;", "I"}}, nil
+	case MethodIIncrementalServiceCreateLinkedStorage:
+		return binder.MethodMetadata{Code: TransactionIIncrementalServiceCreateLinkedStorage, Signature: []string{"Ljava/lang/String;", "I", "I"}}, nil
+	case MethodIIncrementalServiceStartLoading:
+		return binder.MethodMetadata{Code: TransactionIIncrementalServiceStartLoading, Signature: []string{"I", "Landroid/content/pm/DataLoaderParamsParcel;", "Landroid/content/pm/IDataLoaderStatusListener;", "Landroid/os/incremental/StorageHealthCheckParams;", "Landroid/os/incremental/IStorageHealthListener;", "[Landroid/os/incremental/PerUidReadTimeouts;"}}, nil
+	case MethodIIncrementalServiceOnInstallationComplete:
+		return binder.MethodMetadata{Code: TransactionIIncrementalServiceOnInstallationComplete, Signature: []string{"I"}}, nil
+	case MethodIIncrementalServiceMakeBindMount:
+		return binder.MethodMetadata{Code: TransactionIIncrementalServiceMakeBindMount, Signature: []string{"I", "Ljava/lang/String;", "Ljava/lang/String;", "I"}}, nil
+	case MethodIIncrementalServiceDeleteBindMount:
+		return binder.MethodMetadata{Code: TransactionIIncrementalServiceDeleteBindMount, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodIIncrementalServiceMakeDirectory:
+		return binder.MethodMetadata{Code: TransactionIIncrementalServiceMakeDirectory, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodIIncrementalServiceMakeDirectories:
+		return binder.MethodMetadata{Code: TransactionIIncrementalServiceMakeDirectories, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodIIncrementalServiceMakeFile:
+		return binder.MethodMetadata{Code: TransactionIIncrementalServiceMakeFile, Signature: []string{"I", "Ljava/lang/String;", "I", "Landroid/os/incremental/IncrementalNewFileParams;", "[B"}}, nil
+	case MethodIIncrementalServiceMakeFileFromRange:
+		return binder.MethodMetadata{Code: TransactionIIncrementalServiceMakeFileFromRange, Signature: []string{"I", "Ljava/lang/String;", "Ljava/lang/String;", "J", "J"}}, nil
+	case MethodIIncrementalServiceMakeLink:
+		return binder.MethodMetadata{Code: TransactionIIncrementalServiceMakeLink, Signature: []string{"I", "Ljava/lang/String;", "I", "Ljava/lang/String;"}}, nil
+	case MethodIIncrementalServiceUnlink:
+		return binder.MethodMetadata{Code: TransactionIIncrementalServiceUnlink, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodIIncrementalServiceIsFileFullyLoaded:
+		return binder.MethodMetadata{Code: TransactionIIncrementalServiceIsFileFullyLoaded, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodIIncrementalServiceIsFullyLoaded:
+		return binder.MethodMetadata{Code: TransactionIIncrementalServiceIsFullyLoaded, Signature: []string{"I"}}, nil
+	case MethodIIncrementalServiceGetLoadingProgress:
+		return binder.MethodMetadata{Code: TransactionIIncrementalServiceGetLoadingProgress, Signature: []string{"I"}}, nil
+	case MethodIIncrementalServiceGetMetadataByPath:
+		return binder.MethodMetadata{Code: TransactionIIncrementalServiceGetMetadataByPath, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodIIncrementalServiceGetMetadataById:
+		return binder.MethodMetadata{Code: TransactionIIncrementalServiceGetMetadataById, Signature: []string{"I", "[B"}}, nil
+	case MethodIIncrementalServiceDeleteStorage:
+		return binder.MethodMetadata{Code: TransactionIIncrementalServiceDeleteStorage, Signature: []string{"I"}}, nil
+	case MethodIIncrementalServiceDisallowReadLogs:
+		return binder.MethodMetadata{Code: TransactionIIncrementalServiceDisallowReadLogs, Signature: []string{"I"}}, nil
+	case MethodIIncrementalServiceConfigureNativeBinaries:
+		return binder.MethodMetadata{Code: TransactionIIncrementalServiceConfigureNativeBinaries, Signature: []string{"I", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "Z"}}, nil
+	case MethodIIncrementalServiceWaitForNativeBinariesExtraction:
+		return binder.MethodMetadata{Code: TransactionIIncrementalServiceWaitForNativeBinariesExtraction, Signature: []string{"I"}}, nil
+	case MethodIIncrementalServiceRegisterLoadingProgressListener:
+		return binder.MethodMetadata{Code: TransactionIIncrementalServiceRegisterLoadingProgressListener, Signature: []string{"I", "Landroid/os/incremental/IStorageLoadingProgressListener;"}}, nil
+	case MethodIIncrementalServiceUnregisterLoadingProgressListener:
+		return binder.MethodMetadata{Code: TransactionIIncrementalServiceUnregisterLoadingProgressListener, Signature: []string{"I"}}, nil
+	case MethodIIncrementalServiceGetMetrics:
+		return binder.MethodMetadata{Code: TransactionIIncrementalServiceGetMetrics, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *IncrementalServiceStub) OnTransaction(

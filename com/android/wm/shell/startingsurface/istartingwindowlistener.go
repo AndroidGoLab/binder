@@ -46,6 +46,14 @@ func (p *StartingWindowListenerProxy) OnTaskLaunching(
 	supportedType int32,
 	splashScreenBackgroundColor int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIStartingWindowListener, MethodIStartingWindowListenerOnTaskLaunching)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIStartingWindowListener+"."+MethodIStartingWindowListenerOnTaskLaunching, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIStartingWindowListener+"."+MethodIStartingWindowListenerOnTaskLaunching, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -53,23 +61,15 @@ func (p *StartingWindowListenerProxy) OnTaskLaunching(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIStartingWindowListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStartingWindowListener, MethodIStartingWindowListenerOnTaskLaunching)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(taskId)
 		_data.WriteInt32(supportedType)
 		_data.WriteInt32(splashScreenBackgroundColor)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStartingWindowListener+"."+MethodIStartingWindowListenerOnTaskLaunching, _di, _err)
 				}
 			case 0:
@@ -81,13 +81,7 @@ func (p *StartingWindowListenerProxy) OnTaskLaunching(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStartingWindowListener, MethodIStartingWindowListenerOnTaskLaunching)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStartingWindowListener, MethodIStartingWindowListenerOnTaskLaunching, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -107,9 +101,31 @@ type StartingWindowListenerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*StartingWindowListenerStub)(nil)
+var _ binder.MethodResolver = (*StartingWindowListenerStub)(nil)
 
 func (s *StartingWindowListenerStub) Descriptor() string {
 	return DescriptorIStartingWindowListener
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*StartingWindowListenerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIStartingWindowListener {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIStartingWindowListener, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIStartingWindowListenerOnTaskLaunching:
+		return binder.MethodMetadata{Code: TransactionIStartingWindowListenerOnTaskLaunching, Signature: []string{"I", "I", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *StartingWindowListenerStub) OnTransaction(

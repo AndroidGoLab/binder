@@ -62,34 +62,36 @@ func (p *DistanceMeasurementProxy) GetSupportedDistanceMeasurementMethods(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
 ) (_result []le.DistanceMeasurementMethod, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDistanceMeasurement, MethodIDistanceMeasurementGetSupportedDistanceMeasurementMethods)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDistanceMeasurement+"."+MethodIDistanceMeasurementGetSupportedDistanceMeasurementMethods, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/AttributionSource;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDistanceMeasurement+"."+MethodIDistanceMeasurementGetSupportedDistanceMeasurementMethods, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDistanceMeasurement+"."+MethodIDistanceMeasurementGetSupportedDistanceMeasurementMethods, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIDistanceMeasurement)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDistanceMeasurement, MethodIDistanceMeasurementGetSupportedDistanceMeasurementMethods)
-	_compiledDescs := []string{
-		"Landroid/content/AttributionSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDistanceMeasurement+"."+MethodIDistanceMeasurementGetSupportedDistanceMeasurementMethods, _di, _err)
 				}
 			case 0:
@@ -100,13 +102,7 @@ func (p *DistanceMeasurementProxy) GetSupportedDistanceMeasurementMethods(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDistanceMeasurement, MethodIDistanceMeasurementGetSupportedDistanceMeasurementMethods)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDistanceMeasurement, MethodIDistanceMeasurementGetSupportedDistanceMeasurementMethods, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -167,27 +163,27 @@ func (p *DistanceMeasurementProxy) StartDistanceMeasurement(
 	callback le.IDistanceMeasurementCallback,
 	attributionSource content.AttributionSource,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDistanceMeasurement, MethodIDistanceMeasurementStartDistanceMeasurement)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDistanceMeasurement+"."+MethodIDistanceMeasurementStartDistanceMeasurement, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/ParcelUuid;", "Landroid/bluetooth/le/DistanceMeasurementParams;", "Landroid/bluetooth/le/IDistanceMeasurementCallback;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDistanceMeasurement+"."+MethodIDistanceMeasurementStartDistanceMeasurement, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDistanceMeasurement+"."+MethodIDistanceMeasurementStartDistanceMeasurement, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIDistanceMeasurement)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDistanceMeasurement, MethodIDistanceMeasurementStartDistanceMeasurement)
-	_compiledDescs := []string{
-		"Landroid/os/ParcelUuid;",
-		"Landroid/bluetooth/le/DistanceMeasurementParams;",
-		"Landroid/bluetooth/le/IDistanceMeasurementCallback;",
-		"Landroid/content/AttributionSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := uuid.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -204,11 +200,10 @@ func (p *DistanceMeasurementProxy) StartDistanceMeasurement(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDistanceMeasurement+"."+MethodIDistanceMeasurementStartDistanceMeasurement, _di, _err)
 				}
 			case 0:
@@ -233,13 +228,7 @@ func (p *DistanceMeasurementProxy) StartDistanceMeasurement(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDistanceMeasurement, MethodIDistanceMeasurementStartDistanceMeasurement)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDistanceMeasurement, MethodIDistanceMeasurementStartDistanceMeasurement, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -277,27 +266,27 @@ func (p *DistanceMeasurementProxy) StopDistanceMeasurement(
 	method int32,
 	attributionSource content.AttributionSource,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDistanceMeasurement, MethodIDistanceMeasurementStopDistanceMeasurement)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDistanceMeasurement+"."+MethodIDistanceMeasurementStopDistanceMeasurement, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/ParcelUuid;", "Landroid/bluetooth/BluetoothDevice;", "I", "Landroid/content/AttributionSource;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDistanceMeasurement+"."+MethodIDistanceMeasurementStopDistanceMeasurement, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDistanceMeasurement+"."+MethodIDistanceMeasurementStopDistanceMeasurement, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIDistanceMeasurement)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDistanceMeasurement, MethodIDistanceMeasurementStopDistanceMeasurement)
-	_compiledDescs := []string{
-		"Landroid/os/ParcelUuid;",
-		"Landroid/bluetooth/BluetoothDevice;",
-		"I",
-		"Landroid/content/AttributionSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := uuid.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -312,11 +301,10 @@ func (p *DistanceMeasurementProxy) StopDistanceMeasurement(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDistanceMeasurement+"."+MethodIDistanceMeasurementStopDistanceMeasurement, _di, _err)
 				}
 			case 0:
@@ -339,13 +327,7 @@ func (p *DistanceMeasurementProxy) StopDistanceMeasurement(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDistanceMeasurement, MethodIDistanceMeasurementStopDistanceMeasurement)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDistanceMeasurement, MethodIDistanceMeasurementStopDistanceMeasurement, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -386,25 +368,27 @@ func (p *DistanceMeasurementProxy) GetChannelSoundingMaxSupportedSecurityLevel(
 	remoteDevice BluetoothDevice,
 	attributionSource content.AttributionSource,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDistanceMeasurement, MethodIDistanceMeasurementGetChannelSoundingMaxSupportedSecurityLevel)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDistanceMeasurement+"."+MethodIDistanceMeasurementGetChannelSoundingMaxSupportedSecurityLevel, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDistanceMeasurement+"."+MethodIDistanceMeasurementGetChannelSoundingMaxSupportedSecurityLevel, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDistanceMeasurement+"."+MethodIDistanceMeasurementGetChannelSoundingMaxSupportedSecurityLevel, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIDistanceMeasurement)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDistanceMeasurement, MethodIDistanceMeasurementGetChannelSoundingMaxSupportedSecurityLevel)
-	_compiledDescs := []string{
-		"Landroid/bluetooth/BluetoothDevice;",
-		"Landroid/content/AttributionSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := remoteDevice.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -414,11 +398,10 @@ func (p *DistanceMeasurementProxy) GetChannelSoundingMaxSupportedSecurityLevel(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDistanceMeasurement+"."+MethodIDistanceMeasurementGetChannelSoundingMaxSupportedSecurityLevel, _di, _err)
 				}
 			case 0:
@@ -434,13 +417,7 @@ func (p *DistanceMeasurementProxy) GetChannelSoundingMaxSupportedSecurityLevel(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDistanceMeasurement, MethodIDistanceMeasurementGetChannelSoundingMaxSupportedSecurityLevel)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDistanceMeasurement, MethodIDistanceMeasurementGetChannelSoundingMaxSupportedSecurityLevel, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -480,34 +457,36 @@ func (p *DistanceMeasurementProxy) GetLocalChannelSoundingMaxSupportedSecurityLe
 	ctx context.Context,
 	attributionSource content.AttributionSource,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDistanceMeasurement, MethodIDistanceMeasurementGetLocalChannelSoundingMaxSupportedSecurityLevel)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDistanceMeasurement+"."+MethodIDistanceMeasurementGetLocalChannelSoundingMaxSupportedSecurityLevel, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/AttributionSource;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDistanceMeasurement+"."+MethodIDistanceMeasurementGetLocalChannelSoundingMaxSupportedSecurityLevel, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDistanceMeasurement+"."+MethodIDistanceMeasurementGetLocalChannelSoundingMaxSupportedSecurityLevel, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIDistanceMeasurement)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDistanceMeasurement, MethodIDistanceMeasurementGetLocalChannelSoundingMaxSupportedSecurityLevel)
-	_compiledDescs := []string{
-		"Landroid/content/AttributionSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDistanceMeasurement+"."+MethodIDistanceMeasurementGetLocalChannelSoundingMaxSupportedSecurityLevel, _di, _err)
 				}
 			case 0:
@@ -518,13 +497,7 @@ func (p *DistanceMeasurementProxy) GetLocalChannelSoundingMaxSupportedSecurityLe
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDistanceMeasurement, MethodIDistanceMeasurementGetLocalChannelSoundingMaxSupportedSecurityLevel)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDistanceMeasurement, MethodIDistanceMeasurementGetLocalChannelSoundingMaxSupportedSecurityLevel, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -564,34 +537,36 @@ func (p *DistanceMeasurementProxy) GetChannelSoundingSupportedSecurityLevels(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
 ) (_result []int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDistanceMeasurement, MethodIDistanceMeasurementGetChannelSoundingSupportedSecurityLevels)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDistanceMeasurement+"."+MethodIDistanceMeasurementGetChannelSoundingSupportedSecurityLevels, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/AttributionSource;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDistanceMeasurement+"."+MethodIDistanceMeasurementGetChannelSoundingSupportedSecurityLevels, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDistanceMeasurement+"."+MethodIDistanceMeasurementGetChannelSoundingSupportedSecurityLevels, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIDistanceMeasurement)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDistanceMeasurement, MethodIDistanceMeasurementGetChannelSoundingSupportedSecurityLevels)
-	_compiledDescs := []string{
-		"Landroid/content/AttributionSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDistanceMeasurement+"."+MethodIDistanceMeasurementGetChannelSoundingSupportedSecurityLevels, _di, _err)
 				}
 			case 0:
@@ -602,13 +577,7 @@ func (p *DistanceMeasurementProxy) GetChannelSoundingSupportedSecurityLevels(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDistanceMeasurement, MethodIDistanceMeasurementGetChannelSoundingSupportedSecurityLevels)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDistanceMeasurement, MethodIDistanceMeasurementGetChannelSoundingSupportedSecurityLevels, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -665,9 +634,41 @@ type DistanceMeasurementStub struct {
 }
 
 var _ binder.TransactionReceiver = (*DistanceMeasurementStub)(nil)
+var _ binder.MethodResolver = (*DistanceMeasurementStub)(nil)
 
 func (s *DistanceMeasurementStub) Descriptor() string {
 	return DescriptorIDistanceMeasurement
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*DistanceMeasurementStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIDistanceMeasurement {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIDistanceMeasurement, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIDistanceMeasurementGetSupportedDistanceMeasurementMethods:
+		return binder.MethodMetadata{Code: TransactionIDistanceMeasurementGetSupportedDistanceMeasurementMethods, Signature: []string{"Landroid/content/AttributionSource;"}}, nil
+	case MethodIDistanceMeasurementStartDistanceMeasurement:
+		return binder.MethodMetadata{Code: TransactionIDistanceMeasurementStartDistanceMeasurement, Signature: []string{"Landroid/os/ParcelUuid;", "Landroid/bluetooth/le/DistanceMeasurementParams;", "Landroid/bluetooth/le/IDistanceMeasurementCallback;", "Landroid/content/AttributionSource;"}}, nil
+	case MethodIDistanceMeasurementStopDistanceMeasurement:
+		return binder.MethodMetadata{Code: TransactionIDistanceMeasurementStopDistanceMeasurement, Signature: []string{"Landroid/os/ParcelUuid;", "Landroid/bluetooth/BluetoothDevice;", "I", "Landroid/content/AttributionSource;"}}, nil
+	case MethodIDistanceMeasurementGetChannelSoundingMaxSupportedSecurityLevel:
+		return binder.MethodMetadata{Code: TransactionIDistanceMeasurementGetChannelSoundingMaxSupportedSecurityLevel, Signature: []string{"Landroid/bluetooth/BluetoothDevice;", "Landroid/content/AttributionSource;"}}, nil
+	case MethodIDistanceMeasurementGetLocalChannelSoundingMaxSupportedSecurityLevel:
+		return binder.MethodMetadata{Code: TransactionIDistanceMeasurementGetLocalChannelSoundingMaxSupportedSecurityLevel, Signature: []string{"Landroid/content/AttributionSource;"}}, nil
+	case MethodIDistanceMeasurementGetChannelSoundingSupportedSecurityLevels:
+		return binder.MethodMetadata{Code: TransactionIDistanceMeasurementGetChannelSoundingSupportedSecurityLevels, Signature: []string{"Landroid/content/AttributionSource;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *DistanceMeasurementStub) OnTransaction(

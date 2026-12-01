@@ -57,33 +57,35 @@ func (p *SipDelegateConnectionStateCallbackProxy) OnCreated(
 	ctx context.Context,
 	c ISipDelegate,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISipDelegateConnectionStateCallback, MethodISipDelegateConnectionStateCallbackOnCreated)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISipDelegateConnectionStateCallback+"."+MethodISipDelegateConnectionStateCallbackOnCreated, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/ims/aidl/ISipDelegate;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISipDelegateConnectionStateCallback+"."+MethodISipDelegateConnectionStateCallbackOnCreated, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISipDelegateConnectionStateCallback+"."+MethodISipDelegateConnectionStateCallbackOnCreated, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISipDelegateConnectionStateCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISipDelegateConnectionStateCallback, MethodISipDelegateConnectionStateCallbackOnCreated)
-	_compiledDescs := []string{
-		"Landroid/telephony/ims/aidl/ISipDelegate;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(c), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISipDelegateConnectionStateCallback+"."+MethodISipDelegateConnectionStateCallbackOnCreated, _di, _err)
 				}
 			case 0:
@@ -93,13 +95,7 @@ func (p *SipDelegateConnectionStateCallbackProxy) OnCreated(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISipDelegateConnectionStateCallback, MethodISipDelegateConnectionStateCallbackOnCreated)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISipDelegateConnectionStateCallback, MethodISipDelegateConnectionStateCallbackOnCreated, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -116,6 +112,14 @@ func (p *SipDelegateConnectionStateCallbackProxy) OnFeatureTagStatusChanged(
 	registrationState ims.DelegateRegistrationState,
 	deniedFeatureTags []ims.FeatureTagState,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISipDelegateConnectionStateCallback, MethodISipDelegateConnectionStateCallbackOnFeatureTagStatusChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISipDelegateConnectionStateCallback+"."+MethodISipDelegateConnectionStateCallbackOnFeatureTagStatusChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/ims/DelegateRegistrationState;", "Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISipDelegateConnectionStateCallback+"."+MethodISipDelegateConnectionStateCallbackOnFeatureTagStatusChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -123,13 +127,7 @@ func (p *SipDelegateConnectionStateCallbackProxy) OnFeatureTagStatusChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISipDelegateConnectionStateCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISipDelegateConnectionStateCallback, MethodISipDelegateConnectionStateCallbackOnFeatureTagStatusChanged)
-	_compiledDescs := []string{
-		"Landroid/telephony/ims/DelegateRegistrationState;",
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := registrationState.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -146,11 +144,10 @@ func (p *SipDelegateConnectionStateCallbackProxy) OnFeatureTagStatusChanged(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISipDelegateConnectionStateCallback+"."+MethodISipDelegateConnectionStateCallbackOnFeatureTagStatusChanged, _di, _err)
 				}
 			case 0:
@@ -173,13 +170,7 @@ func (p *SipDelegateConnectionStateCallbackProxy) OnFeatureTagStatusChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISipDelegateConnectionStateCallback, MethodISipDelegateConnectionStateCallbackOnFeatureTagStatusChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISipDelegateConnectionStateCallback, MethodISipDelegateConnectionStateCallbackOnFeatureTagStatusChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -195,6 +186,14 @@ func (p *SipDelegateConnectionStateCallbackProxy) OnImsConfigurationChanged(
 	ctx context.Context,
 	registeredSipConfig ims.SipDelegateImsConfiguration,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISipDelegateConnectionStateCallback, MethodISipDelegateConnectionStateCallbackOnImsConfigurationChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISipDelegateConnectionStateCallback+"."+MethodISipDelegateConnectionStateCallbackOnImsConfigurationChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/ims/SipDelegateImsConfiguration;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISipDelegateConnectionStateCallback+"."+MethodISipDelegateConnectionStateCallbackOnImsConfigurationChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -202,22 +201,16 @@ func (p *SipDelegateConnectionStateCallbackProxy) OnImsConfigurationChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISipDelegateConnectionStateCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISipDelegateConnectionStateCallback, MethodISipDelegateConnectionStateCallbackOnImsConfigurationChanged)
-	_compiledDescs := []string{
-		"Landroid/telephony/ims/SipDelegateImsConfiguration;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := registeredSipConfig.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISipDelegateConnectionStateCallback+"."+MethodISipDelegateConnectionStateCallbackOnImsConfigurationChanged, _di, _err)
 				}
 			case 0:
@@ -228,13 +221,7 @@ func (p *SipDelegateConnectionStateCallbackProxy) OnImsConfigurationChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISipDelegateConnectionStateCallback, MethodISipDelegateConnectionStateCallbackOnImsConfigurationChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISipDelegateConnectionStateCallback, MethodISipDelegateConnectionStateCallbackOnImsConfigurationChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -250,6 +237,14 @@ func (p *SipDelegateConnectionStateCallbackProxy) OnConfigurationChanged(
 	ctx context.Context,
 	registeredSipConfig ims.SipDelegateConfiguration,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISipDelegateConnectionStateCallback, MethodISipDelegateConnectionStateCallbackOnConfigurationChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISipDelegateConnectionStateCallback+"."+MethodISipDelegateConnectionStateCallbackOnConfigurationChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/ims/SipDelegateConfiguration;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISipDelegateConnectionStateCallback+"."+MethodISipDelegateConnectionStateCallbackOnConfigurationChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -257,22 +252,16 @@ func (p *SipDelegateConnectionStateCallbackProxy) OnConfigurationChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISipDelegateConnectionStateCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISipDelegateConnectionStateCallback, MethodISipDelegateConnectionStateCallbackOnConfigurationChanged)
-	_compiledDescs := []string{
-		"Landroid/telephony/ims/SipDelegateConfiguration;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := registeredSipConfig.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISipDelegateConnectionStateCallback+"."+MethodISipDelegateConnectionStateCallbackOnConfigurationChanged, _di, _err)
 				}
 			case 0:
@@ -283,13 +272,7 @@ func (p *SipDelegateConnectionStateCallbackProxy) OnConfigurationChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISipDelegateConnectionStateCallback, MethodISipDelegateConnectionStateCallbackOnConfigurationChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISipDelegateConnectionStateCallback, MethodISipDelegateConnectionStateCallbackOnConfigurationChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -305,6 +288,14 @@ func (p *SipDelegateConnectionStateCallbackProxy) OnDestroyed(
 	ctx context.Context,
 	reason int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISipDelegateConnectionStateCallback, MethodISipDelegateConnectionStateCallbackOnDestroyed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISipDelegateConnectionStateCallback+"."+MethodISipDelegateConnectionStateCallbackOnDestroyed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISipDelegateConnectionStateCallback+"."+MethodISipDelegateConnectionStateCallbackOnDestroyed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -312,19 +303,13 @@ func (p *SipDelegateConnectionStateCallbackProxy) OnDestroyed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISipDelegateConnectionStateCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISipDelegateConnectionStateCallback, MethodISipDelegateConnectionStateCallbackOnDestroyed)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(reason)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISipDelegateConnectionStateCallback+"."+MethodISipDelegateConnectionStateCallbackOnDestroyed, _di, _err)
 				}
 			case 0:
@@ -332,13 +317,7 @@ func (p *SipDelegateConnectionStateCallbackProxy) OnDestroyed(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISipDelegateConnectionStateCallback, MethodISipDelegateConnectionStateCallbackOnDestroyed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISipDelegateConnectionStateCallback, MethodISipDelegateConnectionStateCallbackOnDestroyed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -358,9 +337,39 @@ type SipDelegateConnectionStateCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SipDelegateConnectionStateCallbackStub)(nil)
+var _ binder.MethodResolver = (*SipDelegateConnectionStateCallbackStub)(nil)
 
 func (s *SipDelegateConnectionStateCallbackStub) Descriptor() string {
 	return DescriptorISipDelegateConnectionStateCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SipDelegateConnectionStateCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISipDelegateConnectionStateCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISipDelegateConnectionStateCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISipDelegateConnectionStateCallbackOnCreated:
+		return binder.MethodMetadata{Code: TransactionISipDelegateConnectionStateCallbackOnCreated, Signature: []string{"Landroid/telephony/ims/aidl/ISipDelegate;"}}, nil
+	case MethodISipDelegateConnectionStateCallbackOnFeatureTagStatusChanged:
+		return binder.MethodMetadata{Code: TransactionISipDelegateConnectionStateCallbackOnFeatureTagStatusChanged, Signature: []string{"Landroid/telephony/ims/DelegateRegistrationState;", "Ljava/util/List;"}}, nil
+	case MethodISipDelegateConnectionStateCallbackOnImsConfigurationChanged:
+		return binder.MethodMetadata{Code: TransactionISipDelegateConnectionStateCallbackOnImsConfigurationChanged, Signature: []string{"Landroid/telephony/ims/SipDelegateImsConfiguration;"}}, nil
+	case MethodISipDelegateConnectionStateCallbackOnConfigurationChanged:
+		return binder.MethodMetadata{Code: TransactionISipDelegateConnectionStateCallbackOnConfigurationChanged, Signature: []string{"Landroid/telephony/ims/SipDelegateConfiguration;"}}, nil
+	case MethodISipDelegateConnectionStateCallbackOnDestroyed:
+		return binder.MethodMetadata{Code: TransactionISipDelegateConnectionStateCallbackOnDestroyed, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SipDelegateConnectionStateCallbackStub) OnTransaction(

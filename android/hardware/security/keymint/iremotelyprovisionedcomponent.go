@@ -61,6 +61,14 @@ var _ IRemotelyProvisionedComponent = (*RemotelyProvisionedComponentProxy)(nil)
 func (p *RemotelyProvisionedComponentProxy) GetHardwareInfo(
 	ctx context.Context,
 ) (_result RpcHardwareInfo, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRemotelyProvisionedComponent, MethodIRemotelyProvisionedComponentGetHardwareInfo, binder.MethodMetadata{Code: TransactionIRemotelyProvisionedComponentGetHardwareInfo, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRemotelyProvisionedComponent+"."+MethodIRemotelyProvisionedComponentGetHardwareInfo, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIRemotelyProvisionedComponent+"."+MethodIRemotelyProvisionedComponentGetHardwareInfo, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -68,13 +76,18 @@ func (p *RemotelyProvisionedComponentProxy) GetHardwareInfo(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemotelyProvisionedComponent)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRemotelyProvisionedComponent, MethodIRemotelyProvisionedComponentGetHardwareInfo, TransactionIRemotelyProvisionedComponentGetHardwareInfo)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemotelyProvisionedComponent, MethodIRemotelyProvisionedComponentGetHardwareInfo, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemotelyProvisionedComponent+"."+MethodIRemotelyProvisionedComponentGetHardwareInfo, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -111,6 +124,14 @@ func (p *RemotelyProvisionedComponentProxy) GenerateEcdsaP256KeyPair(
 	ctx context.Context,
 	testMode bool,
 ) (_result []byte, _outMacedPublicKey MacedPublicKey, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRemotelyProvisionedComponent, MethodIRemotelyProvisionedComponentGenerateEcdsaP256KeyPair, binder.MethodMetadata{Code: TransactionIRemotelyProvisionedComponentGenerateEcdsaP256KeyPair, Signature: []string{"Z", "Landroid/hardware/security/keymint/MacedPublicKey;"}})
+	if _err != nil {
+		return _result, _outMacedPublicKey, fmt.Errorf("resolving %s: %w", DescriptorIRemotelyProvisionedComponent+"."+MethodIRemotelyProvisionedComponentGenerateEcdsaP256KeyPair, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "Landroid/hardware/security/keymint/MacedPublicKey;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, _outMacedPublicKey, fmt.Errorf("%s: %w", DescriptorIRemotelyProvisionedComponent+"."+MethodIRemotelyProvisionedComponentGenerateEcdsaP256KeyPair, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -118,20 +139,13 @@ func (p *RemotelyProvisionedComponentProxy) GenerateEcdsaP256KeyPair(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemotelyProvisionedComponent)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemotelyProvisionedComponent, MethodIRemotelyProvisionedComponentGenerateEcdsaP256KeyPair)
-	_compiledDescs := []string{
-		"Z",
-		"Landroid/hardware/security/keymint/MacedPublicKey;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(testMode)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, _outMacedPublicKey, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemotelyProvisionedComponent+"."+MethodIRemotelyProvisionedComponentGenerateEcdsaP256KeyPair, _di, _err)
 				}
 			case 0:
@@ -140,13 +154,7 @@ func (p *RemotelyProvisionedComponentProxy) GenerateEcdsaP256KeyPair(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRemotelyProvisionedComponent, MethodIRemotelyProvisionedComponentGenerateEcdsaP256KeyPair, TransactionIRemotelyProvisionedComponentGenerateEcdsaP256KeyPair)
-	if _err != nil {
-		return _result, _outMacedPublicKey, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemotelyProvisionedComponent, MethodIRemotelyProvisionedComponentGenerateEcdsaP256KeyPair, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -211,6 +219,14 @@ func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequest(
 	endpointEncryptionCertChain []byte,
 	challenge []byte,
 ) (_result []byte, _outDeviceInfo DeviceInfo, _outProtectedData ProtectedData, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRemotelyProvisionedComponent, MethodIRemotelyProvisionedComponentGenerateCertificateRequest, binder.MethodMetadata{Code: TransactionIRemotelyProvisionedComponentGenerateCertificateRequest, Signature: []string{"Z", "[Landroid/hardware/security/keymint/MacedPublicKey;", "[B", "[B", "Landroid/hardware/security/keymint/DeviceInfo;", "Landroid/hardware/security/keymint/ProtectedData;"}})
+	if _err != nil {
+		return _result, _outDeviceInfo, _outProtectedData, fmt.Errorf("resolving %s: %w", DescriptorIRemotelyProvisionedComponent+"."+MethodIRemotelyProvisionedComponentGenerateCertificateRequest, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "[Landroid/hardware/security/keymint/MacedPublicKey;", "[B", "[B", "Landroid/hardware/security/keymint/DeviceInfo;", "Landroid/hardware/security/keymint/ProtectedData;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, _outDeviceInfo, _outProtectedData, fmt.Errorf("%s: %w", DescriptorIRemotelyProvisionedComponent+"."+MethodIRemotelyProvisionedComponentGenerateCertificateRequest, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -218,17 +234,7 @@ func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequest(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemotelyProvisionedComponent)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemotelyProvisionedComponent, MethodIRemotelyProvisionedComponentGenerateCertificateRequest)
-	_compiledDescs := []string{
-		"Z",
-		"[Landroid/hardware/security/keymint/MacedPublicKey;",
-		"[B",
-		"[B",
-		"Landroid/hardware/security/keymint/DeviceInfo;",
-		"Landroid/hardware/security/keymint/ProtectedData;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(testMode)
 		{
 			_data.WriteInt32(int32(len(keysToSign)))
@@ -250,11 +256,10 @@ func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequest(
 			_data.WriteByteArray(challenge)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, _outDeviceInfo, _outProtectedData, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemotelyProvisionedComponent+"."+MethodIRemotelyProvisionedComponentGenerateCertificateRequest, _di, _err)
 				}
 			case 0:
@@ -286,13 +291,7 @@ func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequest(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRemotelyProvisionedComponent, MethodIRemotelyProvisionedComponentGenerateCertificateRequest, TransactionIRemotelyProvisionedComponentGenerateCertificateRequest)
-	if _err != nil {
-		return _result, _outDeviceInfo, _outProtectedData, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemotelyProvisionedComponent, MethodIRemotelyProvisionedComponentGenerateCertificateRequest, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -378,6 +377,14 @@ func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequestV2(
 	keysToSign []MacedPublicKey,
 	challenge []byte,
 ) (_result []byte, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRemotelyProvisionedComponent, MethodIRemotelyProvisionedComponentGenerateCertificateRequestV2, binder.MethodMetadata{Code: TransactionIRemotelyProvisionedComponentGenerateCertificateRequestV2, Signature: []string{"[Landroid/hardware/security/keymint/MacedPublicKey;", "[B"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRemotelyProvisionedComponent+"."+MethodIRemotelyProvisionedComponentGenerateCertificateRequestV2, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[Landroid/hardware/security/keymint/MacedPublicKey;", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIRemotelyProvisionedComponent+"."+MethodIRemotelyProvisionedComponentGenerateCertificateRequestV2, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -385,13 +392,7 @@ func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequestV2(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemotelyProvisionedComponent)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemotelyProvisionedComponent, MethodIRemotelyProvisionedComponentGenerateCertificateRequestV2)
-	_compiledDescs := []string{
-		"[Landroid/hardware/security/keymint/MacedPublicKey;",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		{
 			_data.WriteInt32(int32(len(keysToSign)))
 			for _, _item := range keysToSign {
@@ -407,11 +408,10 @@ func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequestV2(
 			_data.WriteByteArray(challenge)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemotelyProvisionedComponent+"."+MethodIRemotelyProvisionedComponentGenerateCertificateRequestV2, _di, _err)
 				}
 			case 0:
@@ -433,13 +433,7 @@ func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequestV2(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRemotelyProvisionedComponent, MethodIRemotelyProvisionedComponentGenerateCertificateRequestV2, TransactionIRemotelyProvisionedComponentGenerateCertificateRequestV2)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemotelyProvisionedComponent, MethodIRemotelyProvisionedComponentGenerateCertificateRequestV2, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -475,9 +469,37 @@ type RemotelyProvisionedComponentStub struct {
 }
 
 var _ binder.TransactionReceiver = (*RemotelyProvisionedComponentStub)(nil)
+var _ binder.MethodResolver = (*RemotelyProvisionedComponentStub)(nil)
 
 func (s *RemotelyProvisionedComponentStub) Descriptor() string {
 	return DescriptorIRemotelyProvisionedComponent
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*RemotelyProvisionedComponentStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIRemotelyProvisionedComponent {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIRemotelyProvisionedComponent, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIRemotelyProvisionedComponentGetHardwareInfo:
+		return binder.MethodMetadata{Code: TransactionIRemotelyProvisionedComponentGetHardwareInfo, Signature: []string{}}, nil
+	case MethodIRemotelyProvisionedComponentGenerateEcdsaP256KeyPair:
+		return binder.MethodMetadata{Code: TransactionIRemotelyProvisionedComponentGenerateEcdsaP256KeyPair, Signature: []string{"Z", "Landroid/hardware/security/keymint/MacedPublicKey;"}}, nil
+	case MethodIRemotelyProvisionedComponentGenerateCertificateRequest:
+		return binder.MethodMetadata{Code: TransactionIRemotelyProvisionedComponentGenerateCertificateRequest, Signature: []string{"Z", "[Landroid/hardware/security/keymint/MacedPublicKey;", "[B", "[B", "Landroid/hardware/security/keymint/DeviceInfo;", "Landroid/hardware/security/keymint/ProtectedData;"}}, nil
+	case MethodIRemotelyProvisionedComponentGenerateCertificateRequestV2:
+		return binder.MethodMetadata{Code: TransactionIRemotelyProvisionedComponentGenerateCertificateRequestV2, Signature: []string{"[Landroid/hardware/security/keymint/MacedPublicKey;", "[B"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *RemotelyProvisionedComponentStub) OnTransaction(

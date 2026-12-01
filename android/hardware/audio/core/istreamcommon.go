@@ -62,6 +62,14 @@ var _ IStreamCommon = (*StreamCommonProxy)(nil)
 func (p *StreamCommonProxy) Close(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIStreamCommon, MethodIStreamCommonClose, binder.MethodMetadata{Code: TransactionIStreamCommonClose, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIStreamCommon+"."+MethodIStreamCommonClose, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIStreamCommon+"."+MethodIStreamCommonClose, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -69,13 +77,18 @@ func (p *StreamCommonProxy) Close(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIStreamCommon)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamCommon, MethodIStreamCommonClose, TransactionIStreamCommonClose)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamCommon, MethodIStreamCommonClose, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamCommon+"."+MethodIStreamCommonClose, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -101,6 +114,14 @@ func (p *StreamCommonProxy) Close(
 func (p *StreamCommonProxy) PrepareToClose(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIStreamCommon, MethodIStreamCommonPrepareToClose, binder.MethodMetadata{Code: TransactionIStreamCommonPrepareToClose, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIStreamCommon+"."+MethodIStreamCommonPrepareToClose, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIStreamCommon+"."+MethodIStreamCommonPrepareToClose, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -108,13 +129,18 @@ func (p *StreamCommonProxy) PrepareToClose(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIStreamCommon)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamCommon, MethodIStreamCommonPrepareToClose, TransactionIStreamCommonPrepareToClose)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamCommon, MethodIStreamCommonPrepareToClose, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamCommon+"."+MethodIStreamCommonPrepareToClose, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -141,6 +167,14 @@ func (p *StreamCommonProxy) UpdateHwAvSyncId(
 	ctx context.Context,
 	hwAvSyncId int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIStreamCommon, MethodIStreamCommonUpdateHwAvSyncId, binder.MethodMetadata{Code: TransactionIStreamCommonUpdateHwAvSyncId, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIStreamCommon+"."+MethodIStreamCommonUpdateHwAvSyncId, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIStreamCommon+"."+MethodIStreamCommonUpdateHwAvSyncId, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -148,19 +182,13 @@ func (p *StreamCommonProxy) UpdateHwAvSyncId(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIStreamCommon)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStreamCommon, MethodIStreamCommonUpdateHwAvSyncId)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(hwAvSyncId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamCommon+"."+MethodIStreamCommonUpdateHwAvSyncId, _di, _err)
 				}
 			case 0:
@@ -168,13 +196,7 @@ func (p *StreamCommonProxy) UpdateHwAvSyncId(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamCommon, MethodIStreamCommonUpdateHwAvSyncId, TransactionIStreamCommonUpdateHwAvSyncId)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamCommon, MethodIStreamCommonUpdateHwAvSyncId, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -201,6 +223,14 @@ func (p *StreamCommonProxy) GetVendorParameters(
 	ctx context.Context,
 	ids []string,
 ) (_result []VendorParameter, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIStreamCommon, MethodIStreamCommonGetVendorParameters, binder.MethodMetadata{Code: TransactionIStreamCommonGetVendorParameters, Signature: []string{"[Ljava/lang/String;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIStreamCommon+"."+MethodIStreamCommonGetVendorParameters, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIStreamCommon+"."+MethodIStreamCommonGetVendorParameters, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -208,12 +238,7 @@ func (p *StreamCommonProxy) GetVendorParameters(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIStreamCommon)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStreamCommon, MethodIStreamCommonGetVendorParameters)
-	_compiledDescs := []string{
-		"[Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		{
 			_data.WriteInt32(int32(len(ids)))
 			for _, _item := range ids {
@@ -221,11 +246,10 @@ func (p *StreamCommonProxy) GetVendorParameters(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamCommon+"."+MethodIStreamCommonGetVendorParameters, _di, _err)
 				}
 			case 0:
@@ -238,13 +262,7 @@ func (p *StreamCommonProxy) GetVendorParameters(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamCommon, MethodIStreamCommonGetVendorParameters, TransactionIStreamCommonGetVendorParameters)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamCommon, MethodIStreamCommonGetVendorParameters, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -295,6 +313,14 @@ func (p *StreamCommonProxy) SetVendorParameters(
 	parameters []VendorParameter,
 	async bool,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIStreamCommon, MethodIStreamCommonSetVendorParameters, binder.MethodMetadata{Code: TransactionIStreamCommonSetVendorParameters, Signature: []string{"[Landroid/hardware/audio/core/VendorParameter;", "Z"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIStreamCommon+"."+MethodIStreamCommonSetVendorParameters, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[Landroid/hardware/audio/core/VendorParameter;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIStreamCommon+"."+MethodIStreamCommonSetVendorParameters, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -302,13 +328,7 @@ func (p *StreamCommonProxy) SetVendorParameters(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIStreamCommon)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStreamCommon, MethodIStreamCommonSetVendorParameters)
-	_compiledDescs := []string{
-		"[Landroid/hardware/audio/core/VendorParameter;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		{
 			_data.WriteInt32(int32(len(parameters)))
 			for _, _item := range parameters {
@@ -320,11 +340,10 @@ func (p *StreamCommonProxy) SetVendorParameters(
 		}
 		_data.WriteBool(async)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamCommon+"."+MethodIStreamCommonSetVendorParameters, _di, _err)
 				}
 			case 0:
@@ -342,13 +361,7 @@ func (p *StreamCommonProxy) SetVendorParameters(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamCommon, MethodIStreamCommonSetVendorParameters, TransactionIStreamCommonSetVendorParameters)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamCommon, MethodIStreamCommonSetVendorParameters, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -375,33 +388,35 @@ func (p *StreamCommonProxy) AddEffect(
 	ctx context.Context,
 	effect audioEffect.IEffect,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIStreamCommon, MethodIStreamCommonAddEffect, binder.MethodMetadata{Code: TransactionIStreamCommonAddEffect, Signature: []string{"Landroid/hardware/audio/effect/IEffect;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIStreamCommon+"."+MethodIStreamCommonAddEffect, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/audio/effect/IEffect;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIStreamCommon+"."+MethodIStreamCommonAddEffect, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamCommon+"."+MethodIStreamCommonAddEffect, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIStreamCommon)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStreamCommon, MethodIStreamCommonAddEffect)
-	_compiledDescs := []string{
-		"Landroid/hardware/audio/effect/IEffect;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(effect), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamCommon+"."+MethodIStreamCommonAddEffect, _di, _err)
 				}
 			case 0:
@@ -411,13 +426,7 @@ func (p *StreamCommonProxy) AddEffect(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamCommon, MethodIStreamCommonAddEffect, TransactionIStreamCommonAddEffect)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamCommon, MethodIStreamCommonAddEffect, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -452,33 +461,35 @@ func (p *StreamCommonProxy) RemoveEffect(
 	ctx context.Context,
 	effect audioEffect.IEffect,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIStreamCommon, MethodIStreamCommonRemoveEffect, binder.MethodMetadata{Code: TransactionIStreamCommonRemoveEffect, Signature: []string{"Landroid/hardware/audio/effect/IEffect;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIStreamCommon+"."+MethodIStreamCommonRemoveEffect, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/audio/effect/IEffect;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIStreamCommon+"."+MethodIStreamCommonRemoveEffect, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamCommon+"."+MethodIStreamCommonRemoveEffect, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIStreamCommon)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStreamCommon, MethodIStreamCommonRemoveEffect)
-	_compiledDescs := []string{
-		"Landroid/hardware/audio/effect/IEffect;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(effect), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamCommon+"."+MethodIStreamCommonRemoveEffect, _di, _err)
 				}
 			case 0:
@@ -488,13 +499,7 @@ func (p *StreamCommonProxy) RemoveEffect(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamCommon, MethodIStreamCommonRemoveEffect, TransactionIStreamCommonRemoveEffect)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamCommon, MethodIStreamCommonRemoveEffect, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -533,9 +538,43 @@ type StreamCommonStub struct {
 }
 
 var _ binder.TransactionReceiver = (*StreamCommonStub)(nil)
+var _ binder.MethodResolver = (*StreamCommonStub)(nil)
 
 func (s *StreamCommonStub) Descriptor() string {
 	return DescriptorIStreamCommon
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*StreamCommonStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIStreamCommon {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIStreamCommon, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIStreamCommonClose:
+		return binder.MethodMetadata{Code: TransactionIStreamCommonClose, Signature: []string{}}, nil
+	case MethodIStreamCommonPrepareToClose:
+		return binder.MethodMetadata{Code: TransactionIStreamCommonPrepareToClose, Signature: []string{}}, nil
+	case MethodIStreamCommonUpdateHwAvSyncId:
+		return binder.MethodMetadata{Code: TransactionIStreamCommonUpdateHwAvSyncId, Signature: []string{"I"}}, nil
+	case MethodIStreamCommonGetVendorParameters:
+		return binder.MethodMetadata{Code: TransactionIStreamCommonGetVendorParameters, Signature: []string{"[Ljava/lang/String;"}}, nil
+	case MethodIStreamCommonSetVendorParameters:
+		return binder.MethodMetadata{Code: TransactionIStreamCommonSetVendorParameters, Signature: []string{"[Landroid/hardware/audio/core/VendorParameter;", "Z"}}, nil
+	case MethodIStreamCommonAddEffect:
+		return binder.MethodMetadata{Code: TransactionIStreamCommonAddEffect, Signature: []string{"Landroid/hardware/audio/effect/IEffect;"}}, nil
+	case MethodIStreamCommonRemoveEffect:
+		return binder.MethodMetadata{Code: TransactionIStreamCommonRemoveEffect, Signature: []string{"Landroid/hardware/audio/effect/IEffect;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *StreamCommonStub) OnTransaction(

@@ -52,37 +52,37 @@ func (p *GnssMeasurementInterfaceProxy) SetCallback(
 	enableFullTracking bool,
 	enableCorrVecOutputs bool,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIGnssMeasurementInterface, MethodIGnssMeasurementInterfaceSetCallback, binder.MethodMetadata{Code: TransactionIGnssMeasurementInterfaceSetCallback, Signature: []string{"Landroid/hardware/gnss/IGnssMeasurementCallback;", "Z", "Z"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGnssMeasurementInterface+"."+MethodIGnssMeasurementInterfaceSetCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/gnss/IGnssMeasurementCallback;", "Z", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGnssMeasurementInterface+"."+MethodIGnssMeasurementInterfaceSetCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssMeasurementInterface+"."+MethodIGnssMeasurementInterfaceSetCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIGnssMeasurementInterface)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssMeasurementInterface, MethodIGnssMeasurementInterfaceSetCallback)
-	_compiledDescs := []string{
-		"Landroid/hardware/gnss/IGnssMeasurementCallback;",
-		"Z",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteBool(enableFullTracking)
 		_data.WriteBool(enableCorrVecOutputs)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnssMeasurementInterface+"."+MethodIGnssMeasurementInterfaceSetCallback, _di, _err)
 				}
 			case 0:
@@ -96,13 +96,7 @@ func (p *GnssMeasurementInterfaceProxy) SetCallback(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssMeasurementInterface, MethodIGnssMeasurementInterfaceSetCallback, TransactionIGnssMeasurementInterfaceSetCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssMeasurementInterface, MethodIGnssMeasurementInterfaceSetCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -136,6 +130,14 @@ func (p *GnssMeasurementInterfaceProxy) SetCallback(
 func (p *GnssMeasurementInterfaceProxy) Close(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIGnssMeasurementInterface, MethodIGnssMeasurementInterfaceClose, binder.MethodMetadata{Code: TransactionIGnssMeasurementInterfaceClose, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGnssMeasurementInterface+"."+MethodIGnssMeasurementInterfaceClose, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGnssMeasurementInterface+"."+MethodIGnssMeasurementInterfaceClose, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -143,13 +145,18 @@ func (p *GnssMeasurementInterfaceProxy) Close(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGnssMeasurementInterface)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssMeasurementInterface, MethodIGnssMeasurementInterfaceClose, TransactionIGnssMeasurementInterfaceClose)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssMeasurementInterface, MethodIGnssMeasurementInterfaceClose, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnssMeasurementInterface+"."+MethodIGnssMeasurementInterfaceClose, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -177,25 +184,27 @@ func (p *GnssMeasurementInterfaceProxy) SetCallbackWithOptions(
 	callback IGnssMeasurementCallback,
 	options IGnssMeasurementInterfaceOptions,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIGnssMeasurementInterface, MethodIGnssMeasurementInterfaceSetCallbackWithOptions, binder.MethodMetadata{Code: TransactionIGnssMeasurementInterfaceSetCallbackWithOptions, Signature: []string{"Landroid/hardware/gnss/IGnssMeasurementCallback;", "Landroid/hardware/gnss/IGnssMeasurementInterface$Options;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGnssMeasurementInterface+"."+MethodIGnssMeasurementInterfaceSetCallbackWithOptions, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/gnss/IGnssMeasurementCallback;", "Landroid/hardware/gnss/IGnssMeasurementInterface$Options;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGnssMeasurementInterface+"."+MethodIGnssMeasurementInterfaceSetCallbackWithOptions, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssMeasurementInterface+"."+MethodIGnssMeasurementInterfaceSetCallbackWithOptions, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIGnssMeasurementInterface)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssMeasurementInterface, MethodIGnssMeasurementInterfaceSetCallbackWithOptions)
-	_compiledDescs := []string{
-		"Landroid/hardware/gnss/IGnssMeasurementCallback;",
-		"Landroid/hardware/gnss/IGnssMeasurementInterface$Options;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -204,11 +213,10 @@ func (p *GnssMeasurementInterfaceProxy) SetCallbackWithOptions(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnssMeasurementInterface+"."+MethodIGnssMeasurementInterfaceSetCallbackWithOptions, _di, _err)
 				}
 			case 0:
@@ -223,13 +231,7 @@ func (p *GnssMeasurementInterfaceProxy) SetCallbackWithOptions(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssMeasurementInterface, MethodIGnssMeasurementInterfaceSetCallbackWithOptions, TransactionIGnssMeasurementInterfaceSetCallbackWithOptions)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssMeasurementInterface, MethodIGnssMeasurementInterfaceSetCallbackWithOptions, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -268,9 +270,35 @@ type GnssMeasurementInterfaceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*GnssMeasurementInterfaceStub)(nil)
+var _ binder.MethodResolver = (*GnssMeasurementInterfaceStub)(nil)
 
 func (s *GnssMeasurementInterfaceStub) Descriptor() string {
 	return DescriptorIGnssMeasurementInterface
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*GnssMeasurementInterfaceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIGnssMeasurementInterface {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIGnssMeasurementInterface, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIGnssMeasurementInterfaceSetCallback:
+		return binder.MethodMetadata{Code: TransactionIGnssMeasurementInterfaceSetCallback, Signature: []string{"Landroid/hardware/gnss/IGnssMeasurementCallback;", "Z", "Z"}}, nil
+	case MethodIGnssMeasurementInterfaceClose:
+		return binder.MethodMetadata{Code: TransactionIGnssMeasurementInterfaceClose, Signature: []string{}}, nil
+	case MethodIGnssMeasurementInterfaceSetCallbackWithOptions:
+		return binder.MethodMetadata{Code: TransactionIGnssMeasurementInterfaceSetCallbackWithOptions, Signature: []string{"Landroid/hardware/gnss/IGnssMeasurementCallback;", "Landroid/hardware/gnss/IGnssMeasurementInterface$Options;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *GnssMeasurementInterfaceStub) OnTransaction(

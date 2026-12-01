@@ -49,6 +49,14 @@ var _ IStreamCallback = (*StreamCallbackProxy)(nil)
 func (p *StreamCallbackProxy) OnTransferReady(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIStreamCallback, MethodIStreamCallbackOnTransferReady, binder.MethodMetadata{Code: TransactionIStreamCallbackOnTransferReady, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIStreamCallback+"."+MethodIStreamCallbackOnTransferReady, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIStreamCallback+"."+MethodIStreamCallbackOnTransferReady, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -56,13 +64,18 @@ func (p *StreamCallbackProxy) OnTransferReady(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIStreamCallback)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamCallback, MethodIStreamCallbackOnTransferReady, TransactionIStreamCallbackOnTransferReady)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamCallback, MethodIStreamCallbackOnTransferReady, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamCallback+"."+MethodIStreamCallbackOnTransferReady, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -77,6 +90,14 @@ func (p *StreamCallbackProxy) OnTransferReady(
 func (p *StreamCallbackProxy) OnError(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIStreamCallback, MethodIStreamCallbackOnError, binder.MethodMetadata{Code: TransactionIStreamCallbackOnError, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIStreamCallback+"."+MethodIStreamCallbackOnError, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIStreamCallback+"."+MethodIStreamCallbackOnError, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -84,13 +105,18 @@ func (p *StreamCallbackProxy) OnError(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIStreamCallback)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamCallback, MethodIStreamCallbackOnError, TransactionIStreamCallbackOnError)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamCallback, MethodIStreamCallbackOnError, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamCallback+"."+MethodIStreamCallbackOnError, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -105,6 +131,14 @@ func (p *StreamCallbackProxy) OnError(
 func (p *StreamCallbackProxy) OnDrainReady(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIStreamCallback, MethodIStreamCallbackOnDrainReady, binder.MethodMetadata{Code: TransactionIStreamCallbackOnDrainReady, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIStreamCallback+"."+MethodIStreamCallbackOnDrainReady, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIStreamCallback+"."+MethodIStreamCallbackOnDrainReady, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -112,13 +146,18 @@ func (p *StreamCallbackProxy) OnDrainReady(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIStreamCallback)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamCallback, MethodIStreamCallbackOnDrainReady, TransactionIStreamCallbackOnDrainReady)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamCallback, MethodIStreamCallbackOnDrainReady, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamCallback+"."+MethodIStreamCallbackOnDrainReady, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -138,9 +177,35 @@ type StreamCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*StreamCallbackStub)(nil)
+var _ binder.MethodResolver = (*StreamCallbackStub)(nil)
 
 func (s *StreamCallbackStub) Descriptor() string {
 	return DescriptorIStreamCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*StreamCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIStreamCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIStreamCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIStreamCallbackOnTransferReady:
+		return binder.MethodMetadata{Code: TransactionIStreamCallbackOnTransferReady, Signature: []string{}}, nil
+	case MethodIStreamCallbackOnError:
+		return binder.MethodMetadata{Code: TransactionIStreamCallbackOnError, Signature: []string{}}, nil
+	case MethodIStreamCallbackOnDrainReady:
+		return binder.MethodMetadata{Code: TransactionIStreamCallbackOnDrainReady, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *StreamCallbackStub) OnTransaction(

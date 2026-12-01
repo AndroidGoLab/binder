@@ -108,6 +108,14 @@ func (p *RadioMessagingResponseProxy) AcknowledgeIncomingGsmSmsWithPduResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseAcknowledgeIncomingGsmSmsWithPduResponse, binder.MethodMetadata{Code: TransactionIRadioMessagingResponseAcknowledgeIncomingGsmSmsWithPduResponse, Signature: []string{"Landroid/hardware/radio/RadioResponseInfo;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseAcknowledgeIncomingGsmSmsWithPduResponse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/radio/RadioResponseInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseAcknowledgeIncomingGsmSmsWithPduResponse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -115,22 +123,16 @@ func (p *RadioMessagingResponseProxy) AcknowledgeIncomingGsmSmsWithPduResponse(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioMessagingResponse)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseAcknowledgeIncomingGsmSmsWithPduResponse)
-	_compiledDescs := []string{
-		"Landroid/hardware/radio/RadioResponseInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseAcknowledgeIncomingGsmSmsWithPduResponse, _di, _err)
 				}
 			case 0:
@@ -141,13 +143,7 @@ func (p *RadioMessagingResponseProxy) AcknowledgeIncomingGsmSmsWithPduResponse(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseAcknowledgeIncomingGsmSmsWithPduResponse, TransactionIRadioMessagingResponseAcknowledgeIncomingGsmSmsWithPduResponse)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseAcknowledgeIncomingGsmSmsWithPduResponse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -163,6 +159,14 @@ func (p *RadioMessagingResponseProxy) AcknowledgeLastIncomingCdmaSmsResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseAcknowledgeLastIncomingCdmaSmsResponse, binder.MethodMetadata{Code: TransactionIRadioMessagingResponseAcknowledgeLastIncomingCdmaSmsResponse, Signature: []string{"Landroid/hardware/radio/RadioResponseInfo;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseAcknowledgeLastIncomingCdmaSmsResponse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/radio/RadioResponseInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseAcknowledgeLastIncomingCdmaSmsResponse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -170,22 +174,16 @@ func (p *RadioMessagingResponseProxy) AcknowledgeLastIncomingCdmaSmsResponse(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioMessagingResponse)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseAcknowledgeLastIncomingCdmaSmsResponse)
-	_compiledDescs := []string{
-		"Landroid/hardware/radio/RadioResponseInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseAcknowledgeLastIncomingCdmaSmsResponse, _di, _err)
 				}
 			case 0:
@@ -196,13 +194,7 @@ func (p *RadioMessagingResponseProxy) AcknowledgeLastIncomingCdmaSmsResponse(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseAcknowledgeLastIncomingCdmaSmsResponse, TransactionIRadioMessagingResponseAcknowledgeLastIncomingCdmaSmsResponse)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseAcknowledgeLastIncomingCdmaSmsResponse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -218,6 +210,14 @@ func (p *RadioMessagingResponseProxy) AcknowledgeLastIncomingGsmSmsResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseAcknowledgeLastIncomingGsmSmsResponse, binder.MethodMetadata{Code: TransactionIRadioMessagingResponseAcknowledgeLastIncomingGsmSmsResponse, Signature: []string{"Landroid/hardware/radio/RadioResponseInfo;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseAcknowledgeLastIncomingGsmSmsResponse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/radio/RadioResponseInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseAcknowledgeLastIncomingGsmSmsResponse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -225,22 +225,16 @@ func (p *RadioMessagingResponseProxy) AcknowledgeLastIncomingGsmSmsResponse(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioMessagingResponse)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseAcknowledgeLastIncomingGsmSmsResponse)
-	_compiledDescs := []string{
-		"Landroid/hardware/radio/RadioResponseInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseAcknowledgeLastIncomingGsmSmsResponse, _di, _err)
 				}
 			case 0:
@@ -251,13 +245,7 @@ func (p *RadioMessagingResponseProxy) AcknowledgeLastIncomingGsmSmsResponse(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseAcknowledgeLastIncomingGsmSmsResponse, TransactionIRadioMessagingResponseAcknowledgeLastIncomingGsmSmsResponse)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseAcknowledgeLastIncomingGsmSmsResponse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -273,6 +261,14 @@ func (p *RadioMessagingResponseProxy) AcknowledgeRequest(
 	ctx context.Context,
 	serial int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseAcknowledgeRequest, binder.MethodMetadata{Code: TransactionIRadioMessagingResponseAcknowledgeRequest, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseAcknowledgeRequest, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseAcknowledgeRequest, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -280,19 +276,13 @@ func (p *RadioMessagingResponseProxy) AcknowledgeRequest(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioMessagingResponse)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseAcknowledgeRequest)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(serial)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseAcknowledgeRequest, _di, _err)
 				}
 			case 0:
@@ -300,13 +290,7 @@ func (p *RadioMessagingResponseProxy) AcknowledgeRequest(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseAcknowledgeRequest, TransactionIRadioMessagingResponseAcknowledgeRequest)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseAcknowledgeRequest, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -322,6 +306,14 @@ func (p *RadioMessagingResponseProxy) DeleteSmsOnRuimResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseDeleteSmsOnRuimResponse, binder.MethodMetadata{Code: TransactionIRadioMessagingResponseDeleteSmsOnRuimResponse, Signature: []string{"Landroid/hardware/radio/RadioResponseInfo;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseDeleteSmsOnRuimResponse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/radio/RadioResponseInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseDeleteSmsOnRuimResponse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -329,22 +321,16 @@ func (p *RadioMessagingResponseProxy) DeleteSmsOnRuimResponse(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioMessagingResponse)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseDeleteSmsOnRuimResponse)
-	_compiledDescs := []string{
-		"Landroid/hardware/radio/RadioResponseInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseDeleteSmsOnRuimResponse, _di, _err)
 				}
 			case 0:
@@ -355,13 +341,7 @@ func (p *RadioMessagingResponseProxy) DeleteSmsOnRuimResponse(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseDeleteSmsOnRuimResponse, TransactionIRadioMessagingResponseDeleteSmsOnRuimResponse)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseDeleteSmsOnRuimResponse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -377,6 +357,14 @@ func (p *RadioMessagingResponseProxy) DeleteSmsOnSimResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseDeleteSmsOnSimResponse, binder.MethodMetadata{Code: TransactionIRadioMessagingResponseDeleteSmsOnSimResponse, Signature: []string{"Landroid/hardware/radio/RadioResponseInfo;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseDeleteSmsOnSimResponse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/radio/RadioResponseInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseDeleteSmsOnSimResponse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -384,22 +372,16 @@ func (p *RadioMessagingResponseProxy) DeleteSmsOnSimResponse(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioMessagingResponse)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseDeleteSmsOnSimResponse)
-	_compiledDescs := []string{
-		"Landroid/hardware/radio/RadioResponseInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseDeleteSmsOnSimResponse, _di, _err)
 				}
 			case 0:
@@ -410,13 +392,7 @@ func (p *RadioMessagingResponseProxy) DeleteSmsOnSimResponse(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseDeleteSmsOnSimResponse, TransactionIRadioMessagingResponseDeleteSmsOnSimResponse)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseDeleteSmsOnSimResponse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -433,6 +409,14 @@ func (p *RadioMessagingResponseProxy) GetCdmaBroadcastConfigResponse(
 	info radio.RadioResponseInfo,
 	configs []CdmaBroadcastSmsConfigInfo,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseGetCdmaBroadcastConfigResponse, binder.MethodMetadata{Code: TransactionIRadioMessagingResponseGetCdmaBroadcastConfigResponse, Signature: []string{"Landroid/hardware/radio/RadioResponseInfo;", "[Landroid/hardware/radio/messaging/CdmaBroadcastSmsConfigInfo;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseGetCdmaBroadcastConfigResponse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/radio/RadioResponseInfo;", "[Landroid/hardware/radio/messaging/CdmaBroadcastSmsConfigInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseGetCdmaBroadcastConfigResponse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -440,13 +424,7 @@ func (p *RadioMessagingResponseProxy) GetCdmaBroadcastConfigResponse(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioMessagingResponse)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseGetCdmaBroadcastConfigResponse)
-	_compiledDescs := []string{
-		"Landroid/hardware/radio/RadioResponseInfo;",
-		"[Landroid/hardware/radio/messaging/CdmaBroadcastSmsConfigInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -461,11 +439,10 @@ func (p *RadioMessagingResponseProxy) GetCdmaBroadcastConfigResponse(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseGetCdmaBroadcastConfigResponse, _di, _err)
 				}
 			case 0:
@@ -486,13 +463,7 @@ func (p *RadioMessagingResponseProxy) GetCdmaBroadcastConfigResponse(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseGetCdmaBroadcastConfigResponse, TransactionIRadioMessagingResponseGetCdmaBroadcastConfigResponse)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseGetCdmaBroadcastConfigResponse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -509,6 +480,14 @@ func (p *RadioMessagingResponseProxy) GetGsmBroadcastConfigResponse(
 	info radio.RadioResponseInfo,
 	configs []GsmBroadcastSmsConfigInfo,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseGetGsmBroadcastConfigResponse, binder.MethodMetadata{Code: TransactionIRadioMessagingResponseGetGsmBroadcastConfigResponse, Signature: []string{"Landroid/hardware/radio/RadioResponseInfo;", "[Landroid/hardware/radio/messaging/GsmBroadcastSmsConfigInfo;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseGetGsmBroadcastConfigResponse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/radio/RadioResponseInfo;", "[Landroid/hardware/radio/messaging/GsmBroadcastSmsConfigInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseGetGsmBroadcastConfigResponse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -516,13 +495,7 @@ func (p *RadioMessagingResponseProxy) GetGsmBroadcastConfigResponse(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioMessagingResponse)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseGetGsmBroadcastConfigResponse)
-	_compiledDescs := []string{
-		"Landroid/hardware/radio/RadioResponseInfo;",
-		"[Landroid/hardware/radio/messaging/GsmBroadcastSmsConfigInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -537,11 +510,10 @@ func (p *RadioMessagingResponseProxy) GetGsmBroadcastConfigResponse(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseGetGsmBroadcastConfigResponse, _di, _err)
 				}
 			case 0:
@@ -562,13 +534,7 @@ func (p *RadioMessagingResponseProxy) GetGsmBroadcastConfigResponse(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseGetGsmBroadcastConfigResponse, TransactionIRadioMessagingResponseGetGsmBroadcastConfigResponse)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseGetGsmBroadcastConfigResponse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -585,6 +551,14 @@ func (p *RadioMessagingResponseProxy) GetSmscAddressResponse(
 	info radio.RadioResponseInfo,
 	smsc string,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseGetSmscAddressResponse, binder.MethodMetadata{Code: TransactionIRadioMessagingResponseGetSmscAddressResponse, Signature: []string{"Landroid/hardware/radio/RadioResponseInfo;", "Ljava/lang/String;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseGetSmscAddressResponse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/radio/RadioResponseInfo;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseGetSmscAddressResponse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -592,24 +566,17 @@ func (p *RadioMessagingResponseProxy) GetSmscAddressResponse(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioMessagingResponse)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseGetSmscAddressResponse)
-	_compiledDescs := []string{
-		"Landroid/hardware/radio/RadioResponseInfo;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(smsc)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseGetSmscAddressResponse, _di, _err)
 				}
 			case 0:
@@ -622,13 +589,7 @@ func (p *RadioMessagingResponseProxy) GetSmscAddressResponse(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseGetSmscAddressResponse, TransactionIRadioMessagingResponseGetSmscAddressResponse)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseGetSmscAddressResponse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -644,6 +605,14 @@ func (p *RadioMessagingResponseProxy) ReportSmsMemoryStatusResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseReportSmsMemoryStatusResponse, binder.MethodMetadata{Code: TransactionIRadioMessagingResponseReportSmsMemoryStatusResponse, Signature: []string{"Landroid/hardware/radio/RadioResponseInfo;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseReportSmsMemoryStatusResponse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/radio/RadioResponseInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseReportSmsMemoryStatusResponse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -651,22 +620,16 @@ func (p *RadioMessagingResponseProxy) ReportSmsMemoryStatusResponse(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioMessagingResponse)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseReportSmsMemoryStatusResponse)
-	_compiledDescs := []string{
-		"Landroid/hardware/radio/RadioResponseInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseReportSmsMemoryStatusResponse, _di, _err)
 				}
 			case 0:
@@ -677,13 +640,7 @@ func (p *RadioMessagingResponseProxy) ReportSmsMemoryStatusResponse(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseReportSmsMemoryStatusResponse, TransactionIRadioMessagingResponseReportSmsMemoryStatusResponse)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseReportSmsMemoryStatusResponse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -700,6 +657,14 @@ func (p *RadioMessagingResponseProxy) SendCdmaSmsExpectMoreResponse(
 	info radio.RadioResponseInfo,
 	sms SendSmsResult,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseSendCdmaSmsExpectMoreResponse, binder.MethodMetadata{Code: TransactionIRadioMessagingResponseSendCdmaSmsExpectMoreResponse, Signature: []string{"Landroid/hardware/radio/RadioResponseInfo;", "Landroid/hardware/radio/messaging/SendSmsResult;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseSendCdmaSmsExpectMoreResponse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/radio/RadioResponseInfo;", "Landroid/hardware/radio/messaging/SendSmsResult;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseSendCdmaSmsExpectMoreResponse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -707,13 +672,7 @@ func (p *RadioMessagingResponseProxy) SendCdmaSmsExpectMoreResponse(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioMessagingResponse)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseSendCdmaSmsExpectMoreResponse)
-	_compiledDescs := []string{
-		"Landroid/hardware/radio/RadioResponseInfo;",
-		"Landroid/hardware/radio/messaging/SendSmsResult;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -723,11 +682,10 @@ func (p *RadioMessagingResponseProxy) SendCdmaSmsExpectMoreResponse(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseSendCdmaSmsExpectMoreResponse, _di, _err)
 				}
 			case 0:
@@ -743,13 +701,7 @@ func (p *RadioMessagingResponseProxy) SendCdmaSmsExpectMoreResponse(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseSendCdmaSmsExpectMoreResponse, TransactionIRadioMessagingResponseSendCdmaSmsExpectMoreResponse)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseSendCdmaSmsExpectMoreResponse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -766,6 +718,14 @@ func (p *RadioMessagingResponseProxy) SendCdmaSmsResponse(
 	info radio.RadioResponseInfo,
 	sms SendSmsResult,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseSendCdmaSmsResponse, binder.MethodMetadata{Code: TransactionIRadioMessagingResponseSendCdmaSmsResponse, Signature: []string{"Landroid/hardware/radio/RadioResponseInfo;", "Landroid/hardware/radio/messaging/SendSmsResult;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseSendCdmaSmsResponse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/radio/RadioResponseInfo;", "Landroid/hardware/radio/messaging/SendSmsResult;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseSendCdmaSmsResponse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -773,13 +733,7 @@ func (p *RadioMessagingResponseProxy) SendCdmaSmsResponse(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioMessagingResponse)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseSendCdmaSmsResponse)
-	_compiledDescs := []string{
-		"Landroid/hardware/radio/RadioResponseInfo;",
-		"Landroid/hardware/radio/messaging/SendSmsResult;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -789,11 +743,10 @@ func (p *RadioMessagingResponseProxy) SendCdmaSmsResponse(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseSendCdmaSmsResponse, _di, _err)
 				}
 			case 0:
@@ -809,13 +762,7 @@ func (p *RadioMessagingResponseProxy) SendCdmaSmsResponse(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseSendCdmaSmsResponse, TransactionIRadioMessagingResponseSendCdmaSmsResponse)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseSendCdmaSmsResponse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -832,6 +779,14 @@ func (p *RadioMessagingResponseProxy) SendImsSmsResponse(
 	info radio.RadioResponseInfo,
 	sms SendSmsResult,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseSendImsSmsResponse, binder.MethodMetadata{Code: TransactionIRadioMessagingResponseSendImsSmsResponse, Signature: []string{"Landroid/hardware/radio/RadioResponseInfo;", "Landroid/hardware/radio/messaging/SendSmsResult;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseSendImsSmsResponse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/radio/RadioResponseInfo;", "Landroid/hardware/radio/messaging/SendSmsResult;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseSendImsSmsResponse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -839,13 +794,7 @@ func (p *RadioMessagingResponseProxy) SendImsSmsResponse(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioMessagingResponse)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseSendImsSmsResponse)
-	_compiledDescs := []string{
-		"Landroid/hardware/radio/RadioResponseInfo;",
-		"Landroid/hardware/radio/messaging/SendSmsResult;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -855,11 +804,10 @@ func (p *RadioMessagingResponseProxy) SendImsSmsResponse(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseSendImsSmsResponse, _di, _err)
 				}
 			case 0:
@@ -875,13 +823,7 @@ func (p *RadioMessagingResponseProxy) SendImsSmsResponse(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseSendImsSmsResponse, TransactionIRadioMessagingResponseSendImsSmsResponse)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseSendImsSmsResponse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -898,6 +840,14 @@ func (p *RadioMessagingResponseProxy) SendSmsExpectMoreResponse(
 	info radio.RadioResponseInfo,
 	sms SendSmsResult,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseSendSmsExpectMoreResponse, binder.MethodMetadata{Code: TransactionIRadioMessagingResponseSendSmsExpectMoreResponse, Signature: []string{"Landroid/hardware/radio/RadioResponseInfo;", "Landroid/hardware/radio/messaging/SendSmsResult;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseSendSmsExpectMoreResponse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/radio/RadioResponseInfo;", "Landroid/hardware/radio/messaging/SendSmsResult;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseSendSmsExpectMoreResponse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -905,13 +855,7 @@ func (p *RadioMessagingResponseProxy) SendSmsExpectMoreResponse(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioMessagingResponse)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseSendSmsExpectMoreResponse)
-	_compiledDescs := []string{
-		"Landroid/hardware/radio/RadioResponseInfo;",
-		"Landroid/hardware/radio/messaging/SendSmsResult;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -921,11 +865,10 @@ func (p *RadioMessagingResponseProxy) SendSmsExpectMoreResponse(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseSendSmsExpectMoreResponse, _di, _err)
 				}
 			case 0:
@@ -941,13 +884,7 @@ func (p *RadioMessagingResponseProxy) SendSmsExpectMoreResponse(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseSendSmsExpectMoreResponse, TransactionIRadioMessagingResponseSendSmsExpectMoreResponse)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseSendSmsExpectMoreResponse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -964,6 +901,14 @@ func (p *RadioMessagingResponseProxy) SendSmsResponse(
 	info radio.RadioResponseInfo,
 	sms SendSmsResult,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseSendSmsResponse, binder.MethodMetadata{Code: TransactionIRadioMessagingResponseSendSmsResponse, Signature: []string{"Landroid/hardware/radio/RadioResponseInfo;", "Landroid/hardware/radio/messaging/SendSmsResult;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseSendSmsResponse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/radio/RadioResponseInfo;", "Landroid/hardware/radio/messaging/SendSmsResult;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseSendSmsResponse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -971,13 +916,7 @@ func (p *RadioMessagingResponseProxy) SendSmsResponse(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioMessagingResponse)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseSendSmsResponse)
-	_compiledDescs := []string{
-		"Landroid/hardware/radio/RadioResponseInfo;",
-		"Landroid/hardware/radio/messaging/SendSmsResult;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -987,11 +926,10 @@ func (p *RadioMessagingResponseProxy) SendSmsResponse(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseSendSmsResponse, _di, _err)
 				}
 			case 0:
@@ -1007,13 +945,7 @@ func (p *RadioMessagingResponseProxy) SendSmsResponse(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseSendSmsResponse, TransactionIRadioMessagingResponseSendSmsResponse)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseSendSmsResponse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1029,6 +961,14 @@ func (p *RadioMessagingResponseProxy) SetCdmaBroadcastActivationResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseSetCdmaBroadcastActivationResponse, binder.MethodMetadata{Code: TransactionIRadioMessagingResponseSetCdmaBroadcastActivationResponse, Signature: []string{"Landroid/hardware/radio/RadioResponseInfo;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseSetCdmaBroadcastActivationResponse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/radio/RadioResponseInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseSetCdmaBroadcastActivationResponse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1036,22 +976,16 @@ func (p *RadioMessagingResponseProxy) SetCdmaBroadcastActivationResponse(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioMessagingResponse)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseSetCdmaBroadcastActivationResponse)
-	_compiledDescs := []string{
-		"Landroid/hardware/radio/RadioResponseInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseSetCdmaBroadcastActivationResponse, _di, _err)
 				}
 			case 0:
@@ -1062,13 +996,7 @@ func (p *RadioMessagingResponseProxy) SetCdmaBroadcastActivationResponse(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseSetCdmaBroadcastActivationResponse, TransactionIRadioMessagingResponseSetCdmaBroadcastActivationResponse)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseSetCdmaBroadcastActivationResponse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1084,6 +1012,14 @@ func (p *RadioMessagingResponseProxy) SetCdmaBroadcastConfigResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseSetCdmaBroadcastConfigResponse, binder.MethodMetadata{Code: TransactionIRadioMessagingResponseSetCdmaBroadcastConfigResponse, Signature: []string{"Landroid/hardware/radio/RadioResponseInfo;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseSetCdmaBroadcastConfigResponse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/radio/RadioResponseInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseSetCdmaBroadcastConfigResponse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1091,22 +1027,16 @@ func (p *RadioMessagingResponseProxy) SetCdmaBroadcastConfigResponse(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioMessagingResponse)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseSetCdmaBroadcastConfigResponse)
-	_compiledDescs := []string{
-		"Landroid/hardware/radio/RadioResponseInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseSetCdmaBroadcastConfigResponse, _di, _err)
 				}
 			case 0:
@@ -1117,13 +1047,7 @@ func (p *RadioMessagingResponseProxy) SetCdmaBroadcastConfigResponse(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseSetCdmaBroadcastConfigResponse, TransactionIRadioMessagingResponseSetCdmaBroadcastConfigResponse)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseSetCdmaBroadcastConfigResponse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1139,6 +1063,14 @@ func (p *RadioMessagingResponseProxy) SetGsmBroadcastActivationResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseSetGsmBroadcastActivationResponse, binder.MethodMetadata{Code: TransactionIRadioMessagingResponseSetGsmBroadcastActivationResponse, Signature: []string{"Landroid/hardware/radio/RadioResponseInfo;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseSetGsmBroadcastActivationResponse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/radio/RadioResponseInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseSetGsmBroadcastActivationResponse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1146,22 +1078,16 @@ func (p *RadioMessagingResponseProxy) SetGsmBroadcastActivationResponse(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioMessagingResponse)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseSetGsmBroadcastActivationResponse)
-	_compiledDescs := []string{
-		"Landroid/hardware/radio/RadioResponseInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseSetGsmBroadcastActivationResponse, _di, _err)
 				}
 			case 0:
@@ -1172,13 +1098,7 @@ func (p *RadioMessagingResponseProxy) SetGsmBroadcastActivationResponse(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseSetGsmBroadcastActivationResponse, TransactionIRadioMessagingResponseSetGsmBroadcastActivationResponse)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseSetGsmBroadcastActivationResponse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1194,6 +1114,14 @@ func (p *RadioMessagingResponseProxy) SetGsmBroadcastConfigResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseSetGsmBroadcastConfigResponse, binder.MethodMetadata{Code: TransactionIRadioMessagingResponseSetGsmBroadcastConfigResponse, Signature: []string{"Landroid/hardware/radio/RadioResponseInfo;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseSetGsmBroadcastConfigResponse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/radio/RadioResponseInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseSetGsmBroadcastConfigResponse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1201,22 +1129,16 @@ func (p *RadioMessagingResponseProxy) SetGsmBroadcastConfigResponse(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioMessagingResponse)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseSetGsmBroadcastConfigResponse)
-	_compiledDescs := []string{
-		"Landroid/hardware/radio/RadioResponseInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseSetGsmBroadcastConfigResponse, _di, _err)
 				}
 			case 0:
@@ -1227,13 +1149,7 @@ func (p *RadioMessagingResponseProxy) SetGsmBroadcastConfigResponse(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseSetGsmBroadcastConfigResponse, TransactionIRadioMessagingResponseSetGsmBroadcastConfigResponse)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseSetGsmBroadcastConfigResponse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1249,6 +1165,14 @@ func (p *RadioMessagingResponseProxy) SetSmscAddressResponse(
 	ctx context.Context,
 	info radio.RadioResponseInfo,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseSetSmscAddressResponse, binder.MethodMetadata{Code: TransactionIRadioMessagingResponseSetSmscAddressResponse, Signature: []string{"Landroid/hardware/radio/RadioResponseInfo;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseSetSmscAddressResponse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/radio/RadioResponseInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseSetSmscAddressResponse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1256,22 +1180,16 @@ func (p *RadioMessagingResponseProxy) SetSmscAddressResponse(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioMessagingResponse)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseSetSmscAddressResponse)
-	_compiledDescs := []string{
-		"Landroid/hardware/radio/RadioResponseInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseSetSmscAddressResponse, _di, _err)
 				}
 			case 0:
@@ -1282,13 +1200,7 @@ func (p *RadioMessagingResponseProxy) SetSmscAddressResponse(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseSetSmscAddressResponse, TransactionIRadioMessagingResponseSetSmscAddressResponse)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseSetSmscAddressResponse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1305,6 +1217,14 @@ func (p *RadioMessagingResponseProxy) WriteSmsToRuimResponse(
 	info radio.RadioResponseInfo,
 	index int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseWriteSmsToRuimResponse, binder.MethodMetadata{Code: TransactionIRadioMessagingResponseWriteSmsToRuimResponse, Signature: []string{"Landroid/hardware/radio/RadioResponseInfo;", "I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseWriteSmsToRuimResponse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/radio/RadioResponseInfo;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseWriteSmsToRuimResponse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1312,24 +1232,17 @@ func (p *RadioMessagingResponseProxy) WriteSmsToRuimResponse(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioMessagingResponse)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseWriteSmsToRuimResponse)
-	_compiledDescs := []string{
-		"Landroid/hardware/radio/RadioResponseInfo;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(index)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseWriteSmsToRuimResponse, _di, _err)
 				}
 			case 0:
@@ -1342,13 +1255,7 @@ func (p *RadioMessagingResponseProxy) WriteSmsToRuimResponse(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseWriteSmsToRuimResponse, TransactionIRadioMessagingResponseWriteSmsToRuimResponse)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseWriteSmsToRuimResponse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1365,6 +1272,14 @@ func (p *RadioMessagingResponseProxy) WriteSmsToSimResponse(
 	info radio.RadioResponseInfo,
 	index int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseWriteSmsToSimResponse, binder.MethodMetadata{Code: TransactionIRadioMessagingResponseWriteSmsToSimResponse, Signature: []string{"Landroid/hardware/radio/RadioResponseInfo;", "I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseWriteSmsToSimResponse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/radio/RadioResponseInfo;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseWriteSmsToSimResponse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1372,24 +1287,17 @@ func (p *RadioMessagingResponseProxy) WriteSmsToSimResponse(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioMessagingResponse)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseWriteSmsToSimResponse)
-	_compiledDescs := []string{
-		"Landroid/hardware/radio/RadioResponseInfo;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(index)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioMessagingResponse+"."+MethodIRadioMessagingResponseWriteSmsToSimResponse, _di, _err)
 				}
 			case 0:
@@ -1402,13 +1310,7 @@ func (p *RadioMessagingResponseProxy) WriteSmsToSimResponse(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseWriteSmsToSimResponse, TransactionIRadioMessagingResponseWriteSmsToSimResponse)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioMessagingResponse, MethodIRadioMessagingResponseWriteSmsToSimResponse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1428,9 +1330,73 @@ type RadioMessagingResponseStub struct {
 }
 
 var _ binder.TransactionReceiver = (*RadioMessagingResponseStub)(nil)
+var _ binder.MethodResolver = (*RadioMessagingResponseStub)(nil)
 
 func (s *RadioMessagingResponseStub) Descriptor() string {
 	return DescriptorIRadioMessagingResponse
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*RadioMessagingResponseStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIRadioMessagingResponse {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIRadioMessagingResponse, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIRadioMessagingResponseAcknowledgeIncomingGsmSmsWithPduResponse:
+		return binder.MethodMetadata{Code: TransactionIRadioMessagingResponseAcknowledgeIncomingGsmSmsWithPduResponse, Signature: []string{"Landroid/hardware/radio/RadioResponseInfo;"}}, nil
+	case MethodIRadioMessagingResponseAcknowledgeLastIncomingCdmaSmsResponse:
+		return binder.MethodMetadata{Code: TransactionIRadioMessagingResponseAcknowledgeLastIncomingCdmaSmsResponse, Signature: []string{"Landroid/hardware/radio/RadioResponseInfo;"}}, nil
+	case MethodIRadioMessagingResponseAcknowledgeLastIncomingGsmSmsResponse:
+		return binder.MethodMetadata{Code: TransactionIRadioMessagingResponseAcknowledgeLastIncomingGsmSmsResponse, Signature: []string{"Landroid/hardware/radio/RadioResponseInfo;"}}, nil
+	case MethodIRadioMessagingResponseAcknowledgeRequest:
+		return binder.MethodMetadata{Code: TransactionIRadioMessagingResponseAcknowledgeRequest, Signature: []string{"I"}}, nil
+	case MethodIRadioMessagingResponseDeleteSmsOnRuimResponse:
+		return binder.MethodMetadata{Code: TransactionIRadioMessagingResponseDeleteSmsOnRuimResponse, Signature: []string{"Landroid/hardware/radio/RadioResponseInfo;"}}, nil
+	case MethodIRadioMessagingResponseDeleteSmsOnSimResponse:
+		return binder.MethodMetadata{Code: TransactionIRadioMessagingResponseDeleteSmsOnSimResponse, Signature: []string{"Landroid/hardware/radio/RadioResponseInfo;"}}, nil
+	case MethodIRadioMessagingResponseGetCdmaBroadcastConfigResponse:
+		return binder.MethodMetadata{Code: TransactionIRadioMessagingResponseGetCdmaBroadcastConfigResponse, Signature: []string{"Landroid/hardware/radio/RadioResponseInfo;", "[Landroid/hardware/radio/messaging/CdmaBroadcastSmsConfigInfo;"}}, nil
+	case MethodIRadioMessagingResponseGetGsmBroadcastConfigResponse:
+		return binder.MethodMetadata{Code: TransactionIRadioMessagingResponseGetGsmBroadcastConfigResponse, Signature: []string{"Landroid/hardware/radio/RadioResponseInfo;", "[Landroid/hardware/radio/messaging/GsmBroadcastSmsConfigInfo;"}}, nil
+	case MethodIRadioMessagingResponseGetSmscAddressResponse:
+		return binder.MethodMetadata{Code: TransactionIRadioMessagingResponseGetSmscAddressResponse, Signature: []string{"Landroid/hardware/radio/RadioResponseInfo;", "Ljava/lang/String;"}}, nil
+	case MethodIRadioMessagingResponseReportSmsMemoryStatusResponse:
+		return binder.MethodMetadata{Code: TransactionIRadioMessagingResponseReportSmsMemoryStatusResponse, Signature: []string{"Landroid/hardware/radio/RadioResponseInfo;"}}, nil
+	case MethodIRadioMessagingResponseSendCdmaSmsExpectMoreResponse:
+		return binder.MethodMetadata{Code: TransactionIRadioMessagingResponseSendCdmaSmsExpectMoreResponse, Signature: []string{"Landroid/hardware/radio/RadioResponseInfo;", "Landroid/hardware/radio/messaging/SendSmsResult;"}}, nil
+	case MethodIRadioMessagingResponseSendCdmaSmsResponse:
+		return binder.MethodMetadata{Code: TransactionIRadioMessagingResponseSendCdmaSmsResponse, Signature: []string{"Landroid/hardware/radio/RadioResponseInfo;", "Landroid/hardware/radio/messaging/SendSmsResult;"}}, nil
+	case MethodIRadioMessagingResponseSendImsSmsResponse:
+		return binder.MethodMetadata{Code: TransactionIRadioMessagingResponseSendImsSmsResponse, Signature: []string{"Landroid/hardware/radio/RadioResponseInfo;", "Landroid/hardware/radio/messaging/SendSmsResult;"}}, nil
+	case MethodIRadioMessagingResponseSendSmsExpectMoreResponse:
+		return binder.MethodMetadata{Code: TransactionIRadioMessagingResponseSendSmsExpectMoreResponse, Signature: []string{"Landroid/hardware/radio/RadioResponseInfo;", "Landroid/hardware/radio/messaging/SendSmsResult;"}}, nil
+	case MethodIRadioMessagingResponseSendSmsResponse:
+		return binder.MethodMetadata{Code: TransactionIRadioMessagingResponseSendSmsResponse, Signature: []string{"Landroid/hardware/radio/RadioResponseInfo;", "Landroid/hardware/radio/messaging/SendSmsResult;"}}, nil
+	case MethodIRadioMessagingResponseSetCdmaBroadcastActivationResponse:
+		return binder.MethodMetadata{Code: TransactionIRadioMessagingResponseSetCdmaBroadcastActivationResponse, Signature: []string{"Landroid/hardware/radio/RadioResponseInfo;"}}, nil
+	case MethodIRadioMessagingResponseSetCdmaBroadcastConfigResponse:
+		return binder.MethodMetadata{Code: TransactionIRadioMessagingResponseSetCdmaBroadcastConfigResponse, Signature: []string{"Landroid/hardware/radio/RadioResponseInfo;"}}, nil
+	case MethodIRadioMessagingResponseSetGsmBroadcastActivationResponse:
+		return binder.MethodMetadata{Code: TransactionIRadioMessagingResponseSetGsmBroadcastActivationResponse, Signature: []string{"Landroid/hardware/radio/RadioResponseInfo;"}}, nil
+	case MethodIRadioMessagingResponseSetGsmBroadcastConfigResponse:
+		return binder.MethodMetadata{Code: TransactionIRadioMessagingResponseSetGsmBroadcastConfigResponse, Signature: []string{"Landroid/hardware/radio/RadioResponseInfo;"}}, nil
+	case MethodIRadioMessagingResponseSetSmscAddressResponse:
+		return binder.MethodMetadata{Code: TransactionIRadioMessagingResponseSetSmscAddressResponse, Signature: []string{"Landroid/hardware/radio/RadioResponseInfo;"}}, nil
+	case MethodIRadioMessagingResponseWriteSmsToRuimResponse:
+		return binder.MethodMetadata{Code: TransactionIRadioMessagingResponseWriteSmsToRuimResponse, Signature: []string{"Landroid/hardware/radio/RadioResponseInfo;", "I"}}, nil
+	case MethodIRadioMessagingResponseWriteSmsToSimResponse:
+		return binder.MethodMetadata{Code: TransactionIRadioMessagingResponseWriteSmsToSimResponse, Signature: []string{"Landroid/hardware/radio/RadioResponseInfo;", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *RadioMessagingResponseStub) OnTransaction(

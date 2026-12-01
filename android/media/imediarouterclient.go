@@ -49,6 +49,14 @@ var _ IMediaRouterClient = (*MediaRouterClientProxy)(nil)
 func (p *MediaRouterClientProxy) OnStateChanged(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaRouterClient, MethodIMediaRouterClientOnStateChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMediaRouterClient+"."+MethodIMediaRouterClientOnStateChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMediaRouterClient+"."+MethodIMediaRouterClientOnStateChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -56,13 +64,18 @@ func (p *MediaRouterClientProxy) OnStateChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterClient)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterClient, MethodIMediaRouterClientOnStateChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterClient, MethodIMediaRouterClientOnStateChanged, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaRouterClient+"."+MethodIMediaRouterClientOnStateChanged, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -77,6 +90,14 @@ func (p *MediaRouterClientProxy) OnStateChanged(
 func (p *MediaRouterClientProxy) OnRestoreRoute(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaRouterClient, MethodIMediaRouterClientOnRestoreRoute)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMediaRouterClient+"."+MethodIMediaRouterClientOnRestoreRoute, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMediaRouterClient+"."+MethodIMediaRouterClientOnRestoreRoute, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -84,13 +105,18 @@ func (p *MediaRouterClientProxy) OnRestoreRoute(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterClient)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterClient, MethodIMediaRouterClientOnRestoreRoute)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterClient, MethodIMediaRouterClientOnRestoreRoute, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaRouterClient+"."+MethodIMediaRouterClientOnRestoreRoute, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -106,6 +132,14 @@ func (p *MediaRouterClientProxy) OnGroupRouteSelected(
 	ctx context.Context,
 	routeId string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaRouterClient, MethodIMediaRouterClientOnGroupRouteSelected)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMediaRouterClient+"."+MethodIMediaRouterClientOnGroupRouteSelected, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMediaRouterClient+"."+MethodIMediaRouterClientOnGroupRouteSelected, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -113,19 +147,13 @@ func (p *MediaRouterClientProxy) OnGroupRouteSelected(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterClient, MethodIMediaRouterClientOnGroupRouteSelected)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(routeId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaRouterClient+"."+MethodIMediaRouterClientOnGroupRouteSelected, _di, _err)
 				}
 			case 0:
@@ -133,13 +161,7 @@ func (p *MediaRouterClientProxy) OnGroupRouteSelected(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouterClient, MethodIMediaRouterClientOnGroupRouteSelected)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouterClient, MethodIMediaRouterClientOnGroupRouteSelected, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -159,9 +181,35 @@ type MediaRouterClientStub struct {
 }
 
 var _ binder.TransactionReceiver = (*MediaRouterClientStub)(nil)
+var _ binder.MethodResolver = (*MediaRouterClientStub)(nil)
 
 func (s *MediaRouterClientStub) Descriptor() string {
 	return DescriptorIMediaRouterClient
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*MediaRouterClientStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIMediaRouterClient {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIMediaRouterClient, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIMediaRouterClientOnStateChanged:
+		return binder.MethodMetadata{Code: TransactionIMediaRouterClientOnStateChanged, Signature: []string{}}, nil
+	case MethodIMediaRouterClientOnRestoreRoute:
+		return binder.MethodMetadata{Code: TransactionIMediaRouterClientOnRestoreRoute, Signature: []string{}}, nil
+	case MethodIMediaRouterClientOnGroupRouteSelected:
+		return binder.MethodMetadata{Code: TransactionIMediaRouterClientOnGroupRouteSelected, Signature: []string{"Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *MediaRouterClientStub) OnTransaction(

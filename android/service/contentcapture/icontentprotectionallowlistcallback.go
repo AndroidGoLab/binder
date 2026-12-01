@@ -44,6 +44,14 @@ func (p *ContentProtectionAllowlistCallbackProxy) SetAllowlist(
 	ctx context.Context,
 	packages []string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentProtectionAllowlistCallback, MethodIContentProtectionAllowlistCallbackSetAllowlist)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIContentProtectionAllowlistCallback+"."+MethodIContentProtectionAllowlistCallbackSetAllowlist, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIContentProtectionAllowlistCallback+"."+MethodIContentProtectionAllowlistCallbackSetAllowlist, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -51,12 +59,7 @@ func (p *ContentProtectionAllowlistCallbackProxy) SetAllowlist(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContentProtectionAllowlistCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentProtectionAllowlistCallback, MethodIContentProtectionAllowlistCallbackSetAllowlist)
-	_compiledDescs := []string{
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if packages == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -66,11 +69,10 @@ func (p *ContentProtectionAllowlistCallbackProxy) SetAllowlist(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentProtectionAllowlistCallback+"."+MethodIContentProtectionAllowlistCallbackSetAllowlist, _di, _err)
 				}
 			case 0:
@@ -85,13 +87,7 @@ func (p *ContentProtectionAllowlistCallbackProxy) SetAllowlist(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentProtectionAllowlistCallback, MethodIContentProtectionAllowlistCallbackSetAllowlist)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentProtectionAllowlistCallback, MethodIContentProtectionAllowlistCallbackSetAllowlist, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -111,9 +107,31 @@ type ContentProtectionAllowlistCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ContentProtectionAllowlistCallbackStub)(nil)
+var _ binder.MethodResolver = (*ContentProtectionAllowlistCallbackStub)(nil)
 
 func (s *ContentProtectionAllowlistCallbackStub) Descriptor() string {
 	return DescriptorIContentProtectionAllowlistCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ContentProtectionAllowlistCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIContentProtectionAllowlistCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIContentProtectionAllowlistCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIContentProtectionAllowlistCallbackSetAllowlist:
+		return binder.MethodMetadata{Code: TransactionIContentProtectionAllowlistCallbackSetAllowlist, Signature: []string{"Ljava/util/List;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ContentProtectionAllowlistCallbackStub) OnTransaction(

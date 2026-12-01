@@ -135,33 +135,35 @@ func (p *ImsMmTelFeatureProxy) SetListener(
 	ctx context.Context,
 	l IImsMmTelListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureSetListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureSetListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/ims/aidl/IImsMmTelListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureSetListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureSetListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIImsMmTelFeature)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureSetListener)
-	_compiledDescs := []string{
-		"Landroid/telephony/ims/aidl/IImsMmTelListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(l), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureSetListener, _di, _err)
 				}
 			case 0:
@@ -171,13 +173,7 @@ func (p *ImsMmTelFeatureProxy) SetListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureSetListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureSetListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -211,6 +207,14 @@ func (p *ImsMmTelFeatureProxy) SetListener(
 func (p *ImsMmTelFeatureProxy) GetFeatureState(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureGetFeatureState)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetFeatureState, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetFeatureState, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -218,13 +222,18 @@ func (p *ImsMmTelFeatureProxy) GetFeatureState(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsMmTelFeature)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureGetFeatureState)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureGetFeatureState, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetFeatureState, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -257,6 +266,14 @@ func (p *ImsMmTelFeatureProxy) CreateCallProfile(
 	callSessionType int32,
 	callType int32,
 ) (_result ims.ImsCallProfile, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureCreateCallProfile)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureCreateCallProfile, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureCreateCallProfile, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -264,21 +281,14 @@ func (p *ImsMmTelFeatureProxy) CreateCallProfile(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsMmTelFeature)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureCreateCallProfile)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(callSessionType)
 		_data.WriteInt32(callType)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureCreateCallProfile, _di, _err)
 				}
 			case 0:
@@ -288,13 +298,7 @@ func (p *ImsMmTelFeatureProxy) CreateCallProfile(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureCreateCallProfile)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureCreateCallProfile, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -331,24 +335,27 @@ func (p *ImsMmTelFeatureProxy) ChangeOfferedRtpHeaderExtensionTypes(
 	ctx context.Context,
 	types []ims.RtpHeaderExtensionType,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureChangeOfferedRtpHeaderExtensionTypes)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureChangeOfferedRtpHeaderExtensionTypes, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureChangeOfferedRtpHeaderExtensionTypes, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureChangeOfferedRtpHeaderExtensionTypes, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIImsMmTelFeature)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureChangeOfferedRtpHeaderExtensionTypes)
-	_compiledDescs := []string{
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if types == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -361,11 +368,10 @@ func (p *ImsMmTelFeatureProxy) ChangeOfferedRtpHeaderExtensionTypes(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureChangeOfferedRtpHeaderExtensionTypes, _di, _err)
 				}
 			case 0:
@@ -383,13 +389,7 @@ func (p *ImsMmTelFeatureProxy) ChangeOfferedRtpHeaderExtensionTypes(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureChangeOfferedRtpHeaderExtensionTypes)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureChangeOfferedRtpHeaderExtensionTypes, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -424,34 +424,36 @@ func (p *ImsMmTelFeatureProxy) CreateCallSession(
 	ctx context.Context,
 	profile ims.ImsCallProfile,
 ) (_result internal.IImsCallSession, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureCreateCallSession)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureCreateCallSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/ims/ImsCallProfile;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureCreateCallSession, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureCreateCallSession, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIImsMmTelFeature)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureCreateCallSession)
-	_compiledDescs := []string{
-		"Landroid/telephony/ims/ImsCallProfile;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := profile.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureCreateCallSession, _di, _err)
 				}
 			case 0:
@@ -462,13 +464,7 @@ func (p *ImsMmTelFeatureProxy) CreateCallSession(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureCreateCallSession)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureCreateCallSession, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -511,6 +507,14 @@ func (p *ImsMmTelFeatureProxy) ShouldProcessCall(
 	ctx context.Context,
 	uris []string,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureShouldProcessCall)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureShouldProcessCall, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureShouldProcessCall, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -518,12 +522,7 @@ func (p *ImsMmTelFeatureProxy) ShouldProcessCall(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsMmTelFeature)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureShouldProcessCall)
-	_compiledDescs := []string{
-		"[Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if uris == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -533,11 +532,10 @@ func (p *ImsMmTelFeatureProxy) ShouldProcessCall(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureShouldProcessCall, _di, _err)
 				}
 			case 0:
@@ -552,13 +550,7 @@ func (p *ImsMmTelFeatureProxy) ShouldProcessCall(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureShouldProcessCall)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureShouldProcessCall, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -589,25 +581,38 @@ func (p *ImsMmTelFeatureProxy) ShouldProcessCall(
 func (p *ImsMmTelFeatureProxy) GetUtInterface(
 	ctx context.Context,
 ) (_result internal.IImsUt, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureGetUtInterface)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetUtInterface, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetUtInterface, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetUtInterface, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIImsMmTelFeature)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureGetUtInterface)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureGetUtInterface, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetUtInterface, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -649,25 +654,38 @@ func (p *ImsMmTelFeatureProxy) GetUtInterface(
 func (p *ImsMmTelFeatureProxy) GetEcbmInterface(
 	ctx context.Context,
 ) (_result internal.IImsEcbm, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureGetEcbmInterface)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetEcbmInterface, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetEcbmInterface, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetEcbmInterface, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIImsMmTelFeature)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureGetEcbmInterface)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureGetEcbmInterface, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetEcbmInterface, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -711,6 +729,14 @@ func (p *ImsMmTelFeatureProxy) SetUiTtyMode(
 	uiTtyMode int32,
 	onCompleteMessage osTypes.Message,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureSetUiTtyMode)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureSetUiTtyMode, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/os/Message;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureSetUiTtyMode, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -718,24 +744,17 @@ func (p *ImsMmTelFeatureProxy) SetUiTtyMode(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsMmTelFeature)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureSetUiTtyMode)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/os/Message;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(uiTtyMode)
 		_data.WriteInt32(1)
 		if _err := onCompleteMessage.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureSetUiTtyMode, _di, _err)
 				}
 			case 0:
@@ -748,13 +767,7 @@ func (p *ImsMmTelFeatureProxy) SetUiTtyMode(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureSetUiTtyMode)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureSetUiTtyMode, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -780,25 +793,38 @@ func (p *ImsMmTelFeatureProxy) SetUiTtyMode(
 func (p *ImsMmTelFeatureProxy) GetMultiEndpointInterface(
 	ctx context.Context,
 ) (_result internal.IImsMultiEndpoint, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureGetMultiEndpointInterface)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetMultiEndpointInterface, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetMultiEndpointInterface, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetMultiEndpointInterface, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIImsMmTelFeature)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureGetMultiEndpointInterface)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureGetMultiEndpointInterface, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetMultiEndpointInterface, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -840,6 +866,14 @@ func (p *ImsMmTelFeatureProxy) GetMultiEndpointInterface(
 func (p *ImsMmTelFeatureProxy) QueryCapabilityStatus(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureQueryCapabilityStatus)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureQueryCapabilityStatus, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureQueryCapabilityStatus, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -847,13 +881,18 @@ func (p *ImsMmTelFeatureProxy) QueryCapabilityStatus(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsMmTelFeature)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureQueryCapabilityStatus)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureQueryCapabilityStatus, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureQueryCapabilityStatus, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -885,6 +924,14 @@ func (p *ImsMmTelFeatureProxy) SetTerminalBasedCallWaitingStatus(
 	ctx context.Context,
 	enabled bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureSetTerminalBasedCallWaitingStatus)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureSetTerminalBasedCallWaitingStatus, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureSetTerminalBasedCallWaitingStatus, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -892,19 +939,13 @@ func (p *ImsMmTelFeatureProxy) SetTerminalBasedCallWaitingStatus(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsMmTelFeature)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureSetTerminalBasedCallWaitingStatus)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureSetTerminalBasedCallWaitingStatus, _di, _err)
 				}
 			case 0:
@@ -912,13 +953,7 @@ func (p *ImsMmTelFeatureProxy) SetTerminalBasedCallWaitingStatus(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureSetTerminalBasedCallWaitingStatus)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureSetTerminalBasedCallWaitingStatus, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -945,33 +980,35 @@ func (p *ImsMmTelFeatureProxy) AddCapabilityCallback(
 	ctx context.Context,
 	c IImsCapabilityCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureAddCapabilityCallback)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureAddCapabilityCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/ims/aidl/IImsCapabilityCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureAddCapabilityCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureAddCapabilityCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIImsMmTelFeature)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureAddCapabilityCallback)
-	_compiledDescs := []string{
-		"Landroid/telephony/ims/aidl/IImsCapabilityCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(c), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureAddCapabilityCallback, _di, _err)
 				}
 			case 0:
@@ -981,13 +1018,7 @@ func (p *ImsMmTelFeatureProxy) AddCapabilityCallback(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureAddCapabilityCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureAddCapabilityCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1003,33 +1034,35 @@ func (p *ImsMmTelFeatureProxy) RemoveCapabilityCallback(
 	ctx context.Context,
 	c IImsCapabilityCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureRemoveCapabilityCallback)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureRemoveCapabilityCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/ims/aidl/IImsCapabilityCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureRemoveCapabilityCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureRemoveCapabilityCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIImsMmTelFeature)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureRemoveCapabilityCallback)
-	_compiledDescs := []string{
-		"Landroid/telephony/ims/aidl/IImsCapabilityCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(c), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureRemoveCapabilityCallback, _di, _err)
 				}
 			case 0:
@@ -1039,13 +1072,7 @@ func (p *ImsMmTelFeatureProxy) RemoveCapabilityCallback(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureRemoveCapabilityCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureRemoveCapabilityCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1062,25 +1089,27 @@ func (p *ImsMmTelFeatureProxy) ChangeCapabilitiesConfiguration(
 	request feature.CapabilityChangeRequest,
 	c IImsCapabilityCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureChangeCapabilitiesConfiguration)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureChangeCapabilitiesConfiguration, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/ims/feature/CapabilityChangeRequest;", "Landroid/telephony/ims/aidl/IImsCapabilityCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureChangeCapabilitiesConfiguration, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureChangeCapabilitiesConfiguration, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIImsMmTelFeature)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureChangeCapabilitiesConfiguration)
-	_compiledDescs := []string{
-		"Landroid/telephony/ims/feature/CapabilityChangeRequest;",
-		"Landroid/telephony/ims/aidl/IImsCapabilityCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -1089,11 +1118,10 @@ func (p *ImsMmTelFeatureProxy) ChangeCapabilitiesConfiguration(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureChangeCapabilitiesConfiguration, _di, _err)
 				}
 			case 0:
@@ -1108,13 +1136,7 @@ func (p *ImsMmTelFeatureProxy) ChangeCapabilitiesConfiguration(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureChangeCapabilitiesConfiguration)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureChangeCapabilitiesConfiguration, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1132,37 +1154,37 @@ func (p *ImsMmTelFeatureProxy) QueryCapabilityConfiguration(
 	radioTech int32,
 	c IImsCapabilityCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureQueryCapabilityConfiguration)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureQueryCapabilityConfiguration, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Landroid/telephony/ims/aidl/IImsCapabilityCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureQueryCapabilityConfiguration, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureQueryCapabilityConfiguration, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIImsMmTelFeature)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureQueryCapabilityConfiguration)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"Landroid/telephony/ims/aidl/IImsCapabilityCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(capability)
 		_data.WriteInt32(radioTech)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(c), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureQueryCapabilityConfiguration, _di, _err)
 				}
 			case 0:
@@ -1176,13 +1198,7 @@ func (p *ImsMmTelFeatureProxy) QueryCapabilityConfiguration(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureQueryCapabilityConfiguration)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureQueryCapabilityConfiguration, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1198,33 +1214,35 @@ func (p *ImsMmTelFeatureProxy) NotifySrvccStarted(
 	ctx context.Context,
 	cb ISrvccStartedCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureNotifySrvccStarted)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureNotifySrvccStarted, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/ims/aidl/ISrvccStartedCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureNotifySrvccStarted, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureNotifySrvccStarted, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIImsMmTelFeature)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureNotifySrvccStarted)
-	_compiledDescs := []string{
-		"Landroid/telephony/ims/aidl/ISrvccStartedCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureNotifySrvccStarted, _di, _err)
 				}
 			case 0:
@@ -1234,13 +1252,7 @@ func (p *ImsMmTelFeatureProxy) NotifySrvccStarted(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureNotifySrvccStarted)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureNotifySrvccStarted, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1255,6 +1267,14 @@ func (p *ImsMmTelFeatureProxy) NotifySrvccStarted(
 func (p *ImsMmTelFeatureProxy) NotifySrvccCompleted(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureNotifySrvccCompleted)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureNotifySrvccCompleted, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureNotifySrvccCompleted, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1262,13 +1282,18 @@ func (p *ImsMmTelFeatureProxy) NotifySrvccCompleted(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsMmTelFeature)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureNotifySrvccCompleted)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureNotifySrvccCompleted, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureNotifySrvccCompleted, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1283,6 +1308,14 @@ func (p *ImsMmTelFeatureProxy) NotifySrvccCompleted(
 func (p *ImsMmTelFeatureProxy) NotifySrvccFailed(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureNotifySrvccFailed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureNotifySrvccFailed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureNotifySrvccFailed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1290,13 +1323,18 @@ func (p *ImsMmTelFeatureProxy) NotifySrvccFailed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsMmTelFeature)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureNotifySrvccFailed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureNotifySrvccFailed, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureNotifySrvccFailed, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1311,6 +1349,14 @@ func (p *ImsMmTelFeatureProxy) NotifySrvccFailed(
 func (p *ImsMmTelFeatureProxy) NotifySrvccCanceled(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureNotifySrvccCanceled)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureNotifySrvccCanceled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureNotifySrvccCanceled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1318,13 +1364,18 @@ func (p *ImsMmTelFeatureProxy) NotifySrvccCanceled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsMmTelFeature)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureNotifySrvccCanceled)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureNotifySrvccCanceled, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureNotifySrvccCanceled, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1341,6 +1392,14 @@ func (p *ImsMmTelFeatureProxy) SetMediaQualityThreshold(
 	mediaSessionType int32,
 	threshold ims.MediaThreshold,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureSetMediaQualityThreshold)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureSetMediaQualityThreshold, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/telephony/ims/MediaThreshold;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureSetMediaQualityThreshold, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1348,24 +1407,17 @@ func (p *ImsMmTelFeatureProxy) SetMediaQualityThreshold(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsMmTelFeature)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureSetMediaQualityThreshold)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/telephony/ims/MediaThreshold;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(mediaSessionType)
 		_data.WriteInt32(1)
 		if _err := threshold.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureSetMediaQualityThreshold, _di, _err)
 				}
 			case 0:
@@ -1378,13 +1430,7 @@ func (p *ImsMmTelFeatureProxy) SetMediaQualityThreshold(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureSetMediaQualityThreshold)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureSetMediaQualityThreshold, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1400,6 +1446,14 @@ func (p *ImsMmTelFeatureProxy) QueryMediaQualityStatus(
 	ctx context.Context,
 	mediaSessionType int32,
 ) (_result ims.MediaQualityStatus, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureQueryMediaQualityStatus)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureQueryMediaQualityStatus, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureQueryMediaQualityStatus, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1407,19 +1461,13 @@ func (p *ImsMmTelFeatureProxy) QueryMediaQualityStatus(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsMmTelFeature)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureQueryMediaQualityStatus)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(mediaSessionType)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureQueryMediaQualityStatus, _di, _err)
 				}
 			case 0:
@@ -1427,13 +1475,7 @@ func (p *ImsMmTelFeatureProxy) QueryMediaQualityStatus(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureQueryMediaQualityStatus)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureQueryMediaQualityStatus, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1470,33 +1512,35 @@ func (p *ImsMmTelFeatureProxy) SetSmsListener(
 	ctx context.Context,
 	l IImsSmsListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureSetSmsListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureSetSmsListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/ims/aidl/IImsSmsListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureSetSmsListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureSetSmsListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIImsMmTelFeature)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureSetSmsListener)
-	_compiledDescs := []string{
-		"Landroid/telephony/ims/aidl/IImsSmsListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(l), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureSetSmsListener, _di, _err)
 				}
 			case 0:
@@ -1506,13 +1550,7 @@ func (p *ImsMmTelFeatureProxy) SetSmsListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureSetSmsListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureSetSmsListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1552,6 +1590,14 @@ func (p *ImsMmTelFeatureProxy) SendSms(
 	retry bool,
 	pdu []byte,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureSendSms)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureSendSms, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Ljava/lang/String;", "Ljava/lang/String;", "Z", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureSendSms, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1559,17 +1605,7 @@ func (p *ImsMmTelFeatureProxy) SendSms(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsMmTelFeature)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureSendSms)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Z",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(token)
 		_data.WriteInt32(messageRef)
 		_data.WriteString16(format)
@@ -1577,11 +1613,10 @@ func (p *ImsMmTelFeatureProxy) SendSms(
 		_data.WriteBool(retry)
 		_data.WriteByteArray(pdu)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureSendSms, _di, _err)
 				}
 			case 0:
@@ -1599,13 +1634,7 @@ func (p *ImsMmTelFeatureProxy) SendSms(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureSendSms)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureSendSms, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1621,6 +1650,14 @@ func (p *ImsMmTelFeatureProxy) OnMemoryAvailable(
 	ctx context.Context,
 	token int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureOnMemoryAvailable)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureOnMemoryAvailable, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureOnMemoryAvailable, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1628,19 +1665,13 @@ func (p *ImsMmTelFeatureProxy) OnMemoryAvailable(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsMmTelFeature)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureOnMemoryAvailable)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(token)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureOnMemoryAvailable, _di, _err)
 				}
 			case 0:
@@ -1648,13 +1679,7 @@ func (p *ImsMmTelFeatureProxy) OnMemoryAvailable(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureOnMemoryAvailable)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureOnMemoryAvailable, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1672,6 +1697,14 @@ func (p *ImsMmTelFeatureProxy) AcknowledgeSms(
 	messageRef int32,
 	result int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureAcknowledgeSms)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureAcknowledgeSms, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureAcknowledgeSms, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1679,23 +1712,15 @@ func (p *ImsMmTelFeatureProxy) AcknowledgeSms(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsMmTelFeature)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureAcknowledgeSms)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(token)
 		_data.WriteInt32(messageRef)
 		_data.WriteInt32(result)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureAcknowledgeSms, _di, _err)
 				}
 			case 0:
@@ -1707,13 +1732,7 @@ func (p *ImsMmTelFeatureProxy) AcknowledgeSms(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureAcknowledgeSms)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureAcknowledgeSms, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1732,6 +1751,14 @@ func (p *ImsMmTelFeatureProxy) AcknowledgeSmsWithPdu(
 	result int32,
 	pdu []byte,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureAcknowledgeSmsWithPdu)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureAcknowledgeSmsWithPdu, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "I", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureAcknowledgeSmsWithPdu, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1739,25 +1766,16 @@ func (p *ImsMmTelFeatureProxy) AcknowledgeSmsWithPdu(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsMmTelFeature)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureAcknowledgeSmsWithPdu)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"I",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(token)
 		_data.WriteInt32(messageRef)
 		_data.WriteInt32(result)
 		_data.WriteByteArray(pdu)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureAcknowledgeSmsWithPdu, _di, _err)
 				}
 			case 0:
@@ -1771,13 +1789,7 @@ func (p *ImsMmTelFeatureProxy) AcknowledgeSmsWithPdu(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureAcknowledgeSmsWithPdu)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureAcknowledgeSmsWithPdu, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1795,6 +1807,14 @@ func (p *ImsMmTelFeatureProxy) AcknowledgeSmsReport(
 	messageRef int32,
 	result int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureAcknowledgeSmsReport)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureAcknowledgeSmsReport, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureAcknowledgeSmsReport, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1802,23 +1822,15 @@ func (p *ImsMmTelFeatureProxy) AcknowledgeSmsReport(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsMmTelFeature)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureAcknowledgeSmsReport)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(token)
 		_data.WriteInt32(messageRef)
 		_data.WriteInt32(result)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureAcknowledgeSmsReport, _di, _err)
 				}
 			case 0:
@@ -1830,13 +1842,7 @@ func (p *ImsMmTelFeatureProxy) AcknowledgeSmsReport(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureAcknowledgeSmsReport)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureAcknowledgeSmsReport, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1851,6 +1857,14 @@ func (p *ImsMmTelFeatureProxy) AcknowledgeSmsReport(
 func (p *ImsMmTelFeatureProxy) GetSmsFormat(
 	ctx context.Context,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureGetSmsFormat)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetSmsFormat, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetSmsFormat, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1858,13 +1872,18 @@ func (p *ImsMmTelFeatureProxy) GetSmsFormat(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsMmTelFeature)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureGetSmsFormat)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureGetSmsFormat, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureGetSmsFormat, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1895,6 +1914,14 @@ func (p *ImsMmTelFeatureProxy) GetSmsFormat(
 func (p *ImsMmTelFeatureProxy) OnSmsReady(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureOnSmsReady)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureOnSmsReady, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureOnSmsReady, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1902,13 +1929,18 @@ func (p *ImsMmTelFeatureProxy) OnSmsReady(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsMmTelFeature)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureOnSmsReady)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsMmTelFeature, MethodIImsMmTelFeatureOnSmsReady, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsMmTelFeature+"."+MethodIImsMmTelFeatureOnSmsReady, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1928,9 +1960,89 @@ type ImsMmTelFeatureStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ImsMmTelFeatureStub)(nil)
+var _ binder.MethodResolver = (*ImsMmTelFeatureStub)(nil)
 
 func (s *ImsMmTelFeatureStub) Descriptor() string {
 	return DescriptorIImsMmTelFeature
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ImsMmTelFeatureStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIImsMmTelFeature {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIImsMmTelFeature, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIImsMmTelFeatureSetListener:
+		return binder.MethodMetadata{Code: TransactionIImsMmTelFeatureSetListener, Signature: []string{"Landroid/telephony/ims/aidl/IImsMmTelListener;"}}, nil
+	case MethodIImsMmTelFeatureGetFeatureState:
+		return binder.MethodMetadata{Code: TransactionIImsMmTelFeatureGetFeatureState, Signature: []string{}}, nil
+	case MethodIImsMmTelFeatureCreateCallProfile:
+		return binder.MethodMetadata{Code: TransactionIImsMmTelFeatureCreateCallProfile, Signature: []string{"I", "I"}}, nil
+	case MethodIImsMmTelFeatureChangeOfferedRtpHeaderExtensionTypes:
+		return binder.MethodMetadata{Code: TransactionIImsMmTelFeatureChangeOfferedRtpHeaderExtensionTypes, Signature: []string{"Ljava/util/List;"}}, nil
+	case MethodIImsMmTelFeatureCreateCallSession:
+		return binder.MethodMetadata{Code: TransactionIImsMmTelFeatureCreateCallSession, Signature: []string{"Landroid/telephony/ims/ImsCallProfile;"}}, nil
+	case MethodIImsMmTelFeatureShouldProcessCall:
+		return binder.MethodMetadata{Code: TransactionIImsMmTelFeatureShouldProcessCall, Signature: []string{"[Ljava/lang/String;"}}, nil
+	case MethodIImsMmTelFeatureGetUtInterface:
+		return binder.MethodMetadata{Code: TransactionIImsMmTelFeatureGetUtInterface, Signature: []string{}}, nil
+	case MethodIImsMmTelFeatureGetEcbmInterface:
+		return binder.MethodMetadata{Code: TransactionIImsMmTelFeatureGetEcbmInterface, Signature: []string{}}, nil
+	case MethodIImsMmTelFeatureSetUiTtyMode:
+		return binder.MethodMetadata{Code: TransactionIImsMmTelFeatureSetUiTtyMode, Signature: []string{"I", "Landroid/os/Message;"}}, nil
+	case MethodIImsMmTelFeatureGetMultiEndpointInterface:
+		return binder.MethodMetadata{Code: TransactionIImsMmTelFeatureGetMultiEndpointInterface, Signature: []string{}}, nil
+	case MethodIImsMmTelFeatureQueryCapabilityStatus:
+		return binder.MethodMetadata{Code: TransactionIImsMmTelFeatureQueryCapabilityStatus, Signature: []string{}}, nil
+	case MethodIImsMmTelFeatureSetTerminalBasedCallWaitingStatus:
+		return binder.MethodMetadata{Code: TransactionIImsMmTelFeatureSetTerminalBasedCallWaitingStatus, Signature: []string{"Z"}}, nil
+	case MethodIImsMmTelFeatureAddCapabilityCallback:
+		return binder.MethodMetadata{Code: TransactionIImsMmTelFeatureAddCapabilityCallback, Signature: []string{"Landroid/telephony/ims/aidl/IImsCapabilityCallback;"}}, nil
+	case MethodIImsMmTelFeatureRemoveCapabilityCallback:
+		return binder.MethodMetadata{Code: TransactionIImsMmTelFeatureRemoveCapabilityCallback, Signature: []string{"Landroid/telephony/ims/aidl/IImsCapabilityCallback;"}}, nil
+	case MethodIImsMmTelFeatureChangeCapabilitiesConfiguration:
+		return binder.MethodMetadata{Code: TransactionIImsMmTelFeatureChangeCapabilitiesConfiguration, Signature: []string{"Landroid/telephony/ims/feature/CapabilityChangeRequest;", "Landroid/telephony/ims/aidl/IImsCapabilityCallback;"}}, nil
+	case MethodIImsMmTelFeatureQueryCapabilityConfiguration:
+		return binder.MethodMetadata{Code: TransactionIImsMmTelFeatureQueryCapabilityConfiguration, Signature: []string{"I", "I", "Landroid/telephony/ims/aidl/IImsCapabilityCallback;"}}, nil
+	case MethodIImsMmTelFeatureNotifySrvccStarted:
+		return binder.MethodMetadata{Code: TransactionIImsMmTelFeatureNotifySrvccStarted, Signature: []string{"Landroid/telephony/ims/aidl/ISrvccStartedCallback;"}}, nil
+	case MethodIImsMmTelFeatureNotifySrvccCompleted:
+		return binder.MethodMetadata{Code: TransactionIImsMmTelFeatureNotifySrvccCompleted, Signature: []string{}}, nil
+	case MethodIImsMmTelFeatureNotifySrvccFailed:
+		return binder.MethodMetadata{Code: TransactionIImsMmTelFeatureNotifySrvccFailed, Signature: []string{}}, nil
+	case MethodIImsMmTelFeatureNotifySrvccCanceled:
+		return binder.MethodMetadata{Code: TransactionIImsMmTelFeatureNotifySrvccCanceled, Signature: []string{}}, nil
+	case MethodIImsMmTelFeatureSetMediaQualityThreshold:
+		return binder.MethodMetadata{Code: TransactionIImsMmTelFeatureSetMediaQualityThreshold, Signature: []string{"I", "Landroid/telephony/ims/MediaThreshold;"}}, nil
+	case MethodIImsMmTelFeatureQueryMediaQualityStatus:
+		return binder.MethodMetadata{Code: TransactionIImsMmTelFeatureQueryMediaQualityStatus, Signature: []string{"I"}}, nil
+	case MethodIImsMmTelFeatureSetSmsListener:
+		return binder.MethodMetadata{Code: TransactionIImsMmTelFeatureSetSmsListener, Signature: []string{"Landroid/telephony/ims/aidl/IImsSmsListener;"}}, nil
+	case MethodIImsMmTelFeatureSendSms:
+		return binder.MethodMetadata{Code: TransactionIImsMmTelFeatureSendSms, Signature: []string{"I", "I", "Ljava/lang/String;", "Ljava/lang/String;", "Z", "[B"}}, nil
+	case MethodIImsMmTelFeatureOnMemoryAvailable:
+		return binder.MethodMetadata{Code: TransactionIImsMmTelFeatureOnMemoryAvailable, Signature: []string{"I"}}, nil
+	case MethodIImsMmTelFeatureAcknowledgeSms:
+		return binder.MethodMetadata{Code: TransactionIImsMmTelFeatureAcknowledgeSms, Signature: []string{"I", "I", "I"}}, nil
+	case MethodIImsMmTelFeatureAcknowledgeSmsWithPdu:
+		return binder.MethodMetadata{Code: TransactionIImsMmTelFeatureAcknowledgeSmsWithPdu, Signature: []string{"I", "I", "I", "[B"}}, nil
+	case MethodIImsMmTelFeatureAcknowledgeSmsReport:
+		return binder.MethodMetadata{Code: TransactionIImsMmTelFeatureAcknowledgeSmsReport, Signature: []string{"I", "I", "I"}}, nil
+	case MethodIImsMmTelFeatureGetSmsFormat:
+		return binder.MethodMetadata{Code: TransactionIImsMmTelFeatureGetSmsFormat, Signature: []string{}}, nil
+	case MethodIImsMmTelFeatureOnSmsReady:
+		return binder.MethodMetadata{Code: TransactionIImsMmTelFeatureOnSmsReady, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ImsMmTelFeatureStub) OnTransaction(

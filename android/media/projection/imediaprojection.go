@@ -78,33 +78,35 @@ func (p *MediaProjectionProxy) Start(
 	ctx context.Context,
 	callback IMediaProjectionCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaProjection, MethodIMediaProjectionStart)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMediaProjection+"."+MethodIMediaProjectionStart, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/projection/IMediaProjectionCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMediaProjection+"."+MethodIMediaProjectionStart, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjection+"."+MethodIMediaProjectionStart, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIMediaProjection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaProjection, MethodIMediaProjectionStart)
-	_compiledDescs := []string{
-		"Landroid/media/projection/IMediaProjectionCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaProjection+"."+MethodIMediaProjectionStart, _di, _err)
 				}
 			case 0:
@@ -114,13 +116,7 @@ func (p *MediaProjectionProxy) Start(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjection, MethodIMediaProjectionStart)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjection, MethodIMediaProjectionStart, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -154,6 +150,14 @@ func (p *MediaProjectionProxy) Start(
 func (p *MediaProjectionProxy) Stop(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaProjection, MethodIMediaProjectionStop)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMediaProjection+"."+MethodIMediaProjectionStop, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMediaProjection+"."+MethodIMediaProjectionStop, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -161,13 +165,18 @@ func (p *MediaProjectionProxy) Stop(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaProjection)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjection, MethodIMediaProjectionStop)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjection, MethodIMediaProjectionStop, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaProjection+"."+MethodIMediaProjectionStop, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -193,6 +202,14 @@ func (p *MediaProjectionProxy) Stop(
 func (p *MediaProjectionProxy) CanProjectAudio(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaProjection, MethodIMediaProjectionCanProjectAudio)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMediaProjection+"."+MethodIMediaProjectionCanProjectAudio, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMediaProjection+"."+MethodIMediaProjectionCanProjectAudio, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -200,13 +217,18 @@ func (p *MediaProjectionProxy) CanProjectAudio(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaProjection)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjection, MethodIMediaProjectionCanProjectAudio)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjection, MethodIMediaProjectionCanProjectAudio, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaProjection+"."+MethodIMediaProjectionCanProjectAudio, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -237,6 +259,14 @@ func (p *MediaProjectionProxy) CanProjectAudio(
 func (p *MediaProjectionProxy) CanProjectVideo(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaProjection, MethodIMediaProjectionCanProjectVideo)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMediaProjection+"."+MethodIMediaProjectionCanProjectVideo, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMediaProjection+"."+MethodIMediaProjectionCanProjectVideo, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -244,13 +274,18 @@ func (p *MediaProjectionProxy) CanProjectVideo(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaProjection)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjection, MethodIMediaProjectionCanProjectVideo)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjection, MethodIMediaProjectionCanProjectVideo, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaProjection+"."+MethodIMediaProjectionCanProjectVideo, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -281,6 +316,14 @@ func (p *MediaProjectionProxy) CanProjectVideo(
 func (p *MediaProjectionProxy) CanProjectSecureVideo(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaProjection, MethodIMediaProjectionCanProjectSecureVideo)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMediaProjection+"."+MethodIMediaProjectionCanProjectSecureVideo, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMediaProjection+"."+MethodIMediaProjectionCanProjectSecureVideo, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -288,13 +331,18 @@ func (p *MediaProjectionProxy) CanProjectSecureVideo(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaProjection)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjection, MethodIMediaProjectionCanProjectSecureVideo)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjection, MethodIMediaProjectionCanProjectSecureVideo, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaProjection+"."+MethodIMediaProjectionCanProjectSecureVideo, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -326,6 +374,14 @@ func (p *MediaProjectionProxy) ApplyVirtualDisplayFlags(
 	ctx context.Context,
 	flags int32,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaProjection, MethodIMediaProjectionApplyVirtualDisplayFlags)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMediaProjection+"."+MethodIMediaProjectionApplyVirtualDisplayFlags, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMediaProjection+"."+MethodIMediaProjectionApplyVirtualDisplayFlags, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -333,19 +389,13 @@ func (p *MediaProjectionProxy) ApplyVirtualDisplayFlags(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaProjection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaProjection, MethodIMediaProjectionApplyVirtualDisplayFlags)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(flags)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaProjection+"."+MethodIMediaProjectionApplyVirtualDisplayFlags, _di, _err)
 				}
 			case 0:
@@ -353,13 +403,7 @@ func (p *MediaProjectionProxy) ApplyVirtualDisplayFlags(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjection, MethodIMediaProjectionApplyVirtualDisplayFlags)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjection, MethodIMediaProjectionApplyVirtualDisplayFlags, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -391,33 +435,35 @@ func (p *MediaProjectionProxy) RegisterCallback(
 	ctx context.Context,
 	callback IMediaProjectionCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaProjection, MethodIMediaProjectionRegisterCallback)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMediaProjection+"."+MethodIMediaProjectionRegisterCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/projection/IMediaProjectionCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMediaProjection+"."+MethodIMediaProjectionRegisterCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjection+"."+MethodIMediaProjectionRegisterCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIMediaProjection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaProjection, MethodIMediaProjectionRegisterCallback)
-	_compiledDescs := []string{
-		"Landroid/media/projection/IMediaProjectionCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaProjection+"."+MethodIMediaProjectionRegisterCallback, _di, _err)
 				}
 			case 0:
@@ -427,13 +473,7 @@ func (p *MediaProjectionProxy) RegisterCallback(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjection, MethodIMediaProjectionRegisterCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjection, MethodIMediaProjectionRegisterCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -468,33 +508,35 @@ func (p *MediaProjectionProxy) UnregisterCallback(
 	ctx context.Context,
 	callback IMediaProjectionCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaProjection, MethodIMediaProjectionUnregisterCallback)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMediaProjection+"."+MethodIMediaProjectionUnregisterCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/projection/IMediaProjectionCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMediaProjection+"."+MethodIMediaProjectionUnregisterCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaProjection+"."+MethodIMediaProjectionUnregisterCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIMediaProjection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaProjection, MethodIMediaProjectionUnregisterCallback)
-	_compiledDescs := []string{
-		"Landroid/media/projection/IMediaProjectionCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaProjection+"."+MethodIMediaProjectionUnregisterCallback, _di, _err)
 				}
 			case 0:
@@ -504,13 +546,7 @@ func (p *MediaProjectionProxy) UnregisterCallback(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjection, MethodIMediaProjectionUnregisterCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjection, MethodIMediaProjectionUnregisterCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -544,6 +580,14 @@ func (p *MediaProjectionProxy) UnregisterCallback(
 func (p *MediaProjectionProxy) GetLaunchCookie(
 	ctx context.Context,
 ) (_result types.ActivityOptionsLaunchCookie, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaProjection, MethodIMediaProjectionGetLaunchCookie)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMediaProjection+"."+MethodIMediaProjectionGetLaunchCookie, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMediaProjection+"."+MethodIMediaProjectionGetLaunchCookie, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -551,13 +595,18 @@ func (p *MediaProjectionProxy) GetLaunchCookie(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaProjection)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjection, MethodIMediaProjectionGetLaunchCookie)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjection, MethodIMediaProjectionGetLaunchCookie, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaProjection+"."+MethodIMediaProjectionGetLaunchCookie, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -594,6 +643,14 @@ func (p *MediaProjectionProxy) SetLaunchCookie(
 	ctx context.Context,
 	launchCookie types.ActivityOptionsLaunchCookie,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaProjection, MethodIMediaProjectionSetLaunchCookie)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMediaProjection+"."+MethodIMediaProjectionSetLaunchCookie, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/ActivityOptions$LaunchCookie;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMediaProjection+"."+MethodIMediaProjectionSetLaunchCookie, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -601,22 +658,16 @@ func (p *MediaProjectionProxy) SetLaunchCookie(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaProjection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaProjection, MethodIMediaProjectionSetLaunchCookie)
-	_compiledDescs := []string{
-		"Landroid/app/ActivityOptions$LaunchCookie;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := launchCookie.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaProjection+"."+MethodIMediaProjectionSetLaunchCookie, _di, _err)
 				}
 			case 0:
@@ -627,13 +678,7 @@ func (p *MediaProjectionProxy) SetLaunchCookie(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjection, MethodIMediaProjectionSetLaunchCookie)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjection, MethodIMediaProjectionSetLaunchCookie, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -659,6 +704,14 @@ func (p *MediaProjectionProxy) SetLaunchCookie(
 func (p *MediaProjectionProxy) IsValid(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaProjection, MethodIMediaProjectionIsValid)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMediaProjection+"."+MethodIMediaProjectionIsValid, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMediaProjection+"."+MethodIMediaProjectionIsValid, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -666,13 +719,18 @@ func (p *MediaProjectionProxy) IsValid(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaProjection)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjection, MethodIMediaProjectionIsValid)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjection, MethodIMediaProjectionIsValid, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaProjection+"."+MethodIMediaProjectionIsValid, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -704,6 +762,14 @@ func (p *MediaProjectionProxy) NotifyVirtualDisplayCreated(
 	ctx context.Context,
 	displayId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaProjection, MethodIMediaProjectionNotifyVirtualDisplayCreated)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMediaProjection+"."+MethodIMediaProjectionNotifyVirtualDisplayCreated, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMediaProjection+"."+MethodIMediaProjectionNotifyVirtualDisplayCreated, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -711,19 +777,13 @@ func (p *MediaProjectionProxy) NotifyVirtualDisplayCreated(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaProjection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaProjection, MethodIMediaProjectionNotifyVirtualDisplayCreated)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(displayId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaProjection+"."+MethodIMediaProjectionNotifyVirtualDisplayCreated, _di, _err)
 				}
 			case 0:
@@ -731,13 +791,7 @@ func (p *MediaProjectionProxy) NotifyVirtualDisplayCreated(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaProjection, MethodIMediaProjectionNotifyVirtualDisplayCreated)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaProjection, MethodIMediaProjectionNotifyVirtualDisplayCreated, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -768,9 +822,53 @@ type MediaProjectionStub struct {
 }
 
 var _ binder.TransactionReceiver = (*MediaProjectionStub)(nil)
+var _ binder.MethodResolver = (*MediaProjectionStub)(nil)
 
 func (s *MediaProjectionStub) Descriptor() string {
 	return DescriptorIMediaProjection
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*MediaProjectionStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIMediaProjection {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIMediaProjection, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIMediaProjectionStart:
+		return binder.MethodMetadata{Code: TransactionIMediaProjectionStart, Signature: []string{"Landroid/media/projection/IMediaProjectionCallback;"}}, nil
+	case MethodIMediaProjectionStop:
+		return binder.MethodMetadata{Code: TransactionIMediaProjectionStop, Signature: []string{}}, nil
+	case MethodIMediaProjectionCanProjectAudio:
+		return binder.MethodMetadata{Code: TransactionIMediaProjectionCanProjectAudio, Signature: []string{}}, nil
+	case MethodIMediaProjectionCanProjectVideo:
+		return binder.MethodMetadata{Code: TransactionIMediaProjectionCanProjectVideo, Signature: []string{}}, nil
+	case MethodIMediaProjectionCanProjectSecureVideo:
+		return binder.MethodMetadata{Code: TransactionIMediaProjectionCanProjectSecureVideo, Signature: []string{}}, nil
+	case MethodIMediaProjectionApplyVirtualDisplayFlags:
+		return binder.MethodMetadata{Code: TransactionIMediaProjectionApplyVirtualDisplayFlags, Signature: []string{"I"}}, nil
+	case MethodIMediaProjectionRegisterCallback:
+		return binder.MethodMetadata{Code: TransactionIMediaProjectionRegisterCallback, Signature: []string{"Landroid/media/projection/IMediaProjectionCallback;"}}, nil
+	case MethodIMediaProjectionUnregisterCallback:
+		return binder.MethodMetadata{Code: TransactionIMediaProjectionUnregisterCallback, Signature: []string{"Landroid/media/projection/IMediaProjectionCallback;"}}, nil
+	case MethodIMediaProjectionGetLaunchCookie:
+		return binder.MethodMetadata{Code: TransactionIMediaProjectionGetLaunchCookie, Signature: []string{}}, nil
+	case MethodIMediaProjectionSetLaunchCookie:
+		return binder.MethodMetadata{Code: TransactionIMediaProjectionSetLaunchCookie, Signature: []string{"Landroid/app/ActivityOptions$LaunchCookie;"}}, nil
+	case MethodIMediaProjectionIsValid:
+		return binder.MethodMetadata{Code: TransactionIMediaProjectionIsValid, Signature: []string{}}, nil
+	case MethodIMediaProjectionNotifyVirtualDisplayCreated:
+		return binder.MethodMetadata{Code: TransactionIMediaProjectionNotifyVirtualDisplayCreated, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *MediaProjectionStub) OnTransaction(

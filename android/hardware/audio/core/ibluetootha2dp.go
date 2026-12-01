@@ -52,6 +52,14 @@ var _ IBluetoothA2dp = (*BluetoothA2dpProxy)(nil)
 func (p *BluetoothA2dpProxy) IsEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBluetoothA2dp, MethodIBluetoothA2dpIsEnabled, binder.MethodMetadata{Code: TransactionIBluetoothA2dpIsEnabled, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpIsEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpIsEnabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -59,13 +67,18 @@ func (p *BluetoothA2dpProxy) IsEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothA2dp)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothA2dp, MethodIBluetoothA2dpIsEnabled, TransactionIBluetoothA2dpIsEnabled)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothA2dp, MethodIBluetoothA2dpIsEnabled, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpIsEnabled, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -97,6 +110,14 @@ func (p *BluetoothA2dpProxy) SetEnabled(
 	ctx context.Context,
 	enabled bool,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBluetoothA2dp, MethodIBluetoothA2dpSetEnabled, binder.MethodMetadata{Code: TransactionIBluetoothA2dpSetEnabled, Signature: []string{"Z"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpSetEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpSetEnabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -104,19 +125,13 @@ func (p *BluetoothA2dpProxy) SetEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothA2dp)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothA2dp, MethodIBluetoothA2dpSetEnabled)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpSetEnabled, _di, _err)
 				}
 			case 0:
@@ -124,13 +139,7 @@ func (p *BluetoothA2dpProxy) SetEnabled(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothA2dp, MethodIBluetoothA2dpSetEnabled, TransactionIBluetoothA2dpSetEnabled)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothA2dp, MethodIBluetoothA2dpSetEnabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -156,6 +165,14 @@ func (p *BluetoothA2dpProxy) SetEnabled(
 func (p *BluetoothA2dpProxy) SupportsOffloadReconfiguration(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBluetoothA2dp, MethodIBluetoothA2dpSupportsOffloadReconfiguration, binder.MethodMetadata{Code: TransactionIBluetoothA2dpSupportsOffloadReconfiguration, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpSupportsOffloadReconfiguration, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpSupportsOffloadReconfiguration, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -163,13 +180,18 @@ func (p *BluetoothA2dpProxy) SupportsOffloadReconfiguration(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothA2dp)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothA2dp, MethodIBluetoothA2dpSupportsOffloadReconfiguration, TransactionIBluetoothA2dpSupportsOffloadReconfiguration)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothA2dp, MethodIBluetoothA2dpSupportsOffloadReconfiguration, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpSupportsOffloadReconfiguration, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -201,6 +223,14 @@ func (p *BluetoothA2dpProxy) ReconfigureOffload(
 	ctx context.Context,
 	parameters []VendorParameter,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBluetoothA2dp, MethodIBluetoothA2dpReconfigureOffload, binder.MethodMetadata{Code: TransactionIBluetoothA2dpReconfigureOffload, Signature: []string{"[Landroid/hardware/audio/core/VendorParameter;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpReconfigureOffload, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[Landroid/hardware/audio/core/VendorParameter;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpReconfigureOffload, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -208,12 +238,7 @@ func (p *BluetoothA2dpProxy) ReconfigureOffload(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothA2dp)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothA2dp, MethodIBluetoothA2dpReconfigureOffload)
-	_compiledDescs := []string{
-		"[Landroid/hardware/audio/core/VendorParameter;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		{
 			_data.WriteInt32(int32(len(parameters)))
 			for _, _item := range parameters {
@@ -224,11 +249,10 @@ func (p *BluetoothA2dpProxy) ReconfigureOffload(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothA2dp+"."+MethodIBluetoothA2dpReconfigureOffload, _di, _err)
 				}
 			case 0:
@@ -244,13 +268,7 @@ func (p *BluetoothA2dpProxy) ReconfigureOffload(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothA2dp, MethodIBluetoothA2dpReconfigureOffload, TransactionIBluetoothA2dpReconfigureOffload)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothA2dp, MethodIBluetoothA2dpReconfigureOffload, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -281,9 +299,37 @@ type BluetoothA2dpStub struct {
 }
 
 var _ binder.TransactionReceiver = (*BluetoothA2dpStub)(nil)
+var _ binder.MethodResolver = (*BluetoothA2dpStub)(nil)
 
 func (s *BluetoothA2dpStub) Descriptor() string {
 	return DescriptorIBluetoothA2dp
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*BluetoothA2dpStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIBluetoothA2dp {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIBluetoothA2dp, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIBluetoothA2dpIsEnabled:
+		return binder.MethodMetadata{Code: TransactionIBluetoothA2dpIsEnabled, Signature: []string{}}, nil
+	case MethodIBluetoothA2dpSetEnabled:
+		return binder.MethodMetadata{Code: TransactionIBluetoothA2dpSetEnabled, Signature: []string{"Z"}}, nil
+	case MethodIBluetoothA2dpSupportsOffloadReconfiguration:
+		return binder.MethodMetadata{Code: TransactionIBluetoothA2dpSupportsOffloadReconfiguration, Signature: []string{}}, nil
+	case MethodIBluetoothA2dpReconfigureOffload:
+		return binder.MethodMetadata{Code: TransactionIBluetoothA2dpReconfigureOffload, Signature: []string{"[Landroid/hardware/audio/core/VendorParameter;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *BluetoothA2dpStub) OnTransaction(

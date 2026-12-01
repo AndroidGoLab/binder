@@ -89,6 +89,14 @@ func (p *RadioVoiceIndicationProxy) CallRing(
 	isGsm bool,
 	record CdmaSignalInfoRecord,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationCallRing, binder.MethodMetadata{Code: TransactionIRadioVoiceIndicationCallRing, Signature: []string{"I", "Z", "Landroid/hardware/radio/voice/CdmaSignalInfoRecord;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationCallRing, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z", "Landroid/hardware/radio/voice/CdmaSignalInfoRecord;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationCallRing, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -96,14 +104,7 @@ func (p *RadioVoiceIndicationProxy) CallRing(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioVoiceIndication)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationCallRing)
-	_compiledDescs := []string{
-		"I",
-		"Z",
-		"Landroid/hardware/radio/voice/CdmaSignalInfoRecord;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(type_))
 		_data.WriteBool(isGsm)
 		_data.WriteInt32(1)
@@ -111,11 +112,10 @@ func (p *RadioVoiceIndicationProxy) CallRing(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationCallRing, _di, _err)
 				}
 			case 0:
@@ -130,13 +130,7 @@ func (p *RadioVoiceIndicationProxy) CallRing(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationCallRing, TransactionIRadioVoiceIndicationCallRing)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationCallRing, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -152,6 +146,14 @@ func (p *RadioVoiceIndicationProxy) CallStateChanged(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationCallStateChanged, binder.MethodMetadata{Code: TransactionIRadioVoiceIndicationCallStateChanged, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationCallStateChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationCallStateChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -159,19 +161,13 @@ func (p *RadioVoiceIndicationProxy) CallStateChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioVoiceIndication)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationCallStateChanged)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(type_))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationCallStateChanged, _di, _err)
 				}
 			case 0:
@@ -179,13 +175,7 @@ func (p *RadioVoiceIndicationProxy) CallStateChanged(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationCallStateChanged, TransactionIRadioVoiceIndicationCallStateChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationCallStateChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -202,6 +192,14 @@ func (p *RadioVoiceIndicationProxy) CdmaCallWaiting(
 	type_ radio.RadioIndicationType,
 	callWaitingRecord CdmaCallWaiting,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationCdmaCallWaiting, binder.MethodMetadata{Code: TransactionIRadioVoiceIndicationCdmaCallWaiting, Signature: []string{"I", "Landroid/hardware/radio/voice/CdmaCallWaiting;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationCdmaCallWaiting, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/hardware/radio/voice/CdmaCallWaiting;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationCdmaCallWaiting, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -209,24 +207,17 @@ func (p *RadioVoiceIndicationProxy) CdmaCallWaiting(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioVoiceIndication)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationCdmaCallWaiting)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/hardware/radio/voice/CdmaCallWaiting;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(type_))
 		_data.WriteInt32(1)
 		if _err := callWaitingRecord.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationCdmaCallWaiting, _di, _err)
 				}
 			case 0:
@@ -239,13 +230,7 @@ func (p *RadioVoiceIndicationProxy) CdmaCallWaiting(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationCdmaCallWaiting, TransactionIRadioVoiceIndicationCdmaCallWaiting)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationCdmaCallWaiting, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -262,6 +247,14 @@ func (p *RadioVoiceIndicationProxy) CdmaInfoRec(
 	type_ radio.RadioIndicationType,
 	records []CdmaInformationRecord,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationCdmaInfoRec, binder.MethodMetadata{Code: TransactionIRadioVoiceIndicationCdmaInfoRec, Signature: []string{"I", "[Landroid/hardware/radio/voice/CdmaInformationRecord;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationCdmaInfoRec, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "[Landroid/hardware/radio/voice/CdmaInformationRecord;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationCdmaInfoRec, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -269,13 +262,7 @@ func (p *RadioVoiceIndicationProxy) CdmaInfoRec(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioVoiceIndication)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationCdmaInfoRec)
-	_compiledDescs := []string{
-		"I",
-		"[Landroid/hardware/radio/voice/CdmaInformationRecord;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(type_))
 		{
 			_data.WriteInt32(int32(len(records)))
@@ -287,11 +274,10 @@ func (p *RadioVoiceIndicationProxy) CdmaInfoRec(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationCdmaInfoRec, _di, _err)
 				}
 			case 0:
@@ -309,13 +295,7 @@ func (p *RadioVoiceIndicationProxy) CdmaInfoRec(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationCdmaInfoRec, TransactionIRadioVoiceIndicationCdmaInfoRec)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationCdmaInfoRec, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -332,6 +312,14 @@ func (p *RadioVoiceIndicationProxy) CdmaOtaProvisionStatus(
 	type_ radio.RadioIndicationType,
 	status CdmaOtaProvisionStatus,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationCdmaOtaProvisionStatus, binder.MethodMetadata{Code: TransactionIRadioVoiceIndicationCdmaOtaProvisionStatus, Signature: []string{"I", "I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationCdmaOtaProvisionStatus, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationCdmaOtaProvisionStatus, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -339,21 +327,14 @@ func (p *RadioVoiceIndicationProxy) CdmaOtaProvisionStatus(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioVoiceIndication)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationCdmaOtaProvisionStatus)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(type_))
 		_data.WriteInt32(int32(status))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationCdmaOtaProvisionStatus, _di, _err)
 				}
 			case 0:
@@ -363,13 +344,7 @@ func (p *RadioVoiceIndicationProxy) CdmaOtaProvisionStatus(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationCdmaOtaProvisionStatus, TransactionIRadioVoiceIndicationCdmaOtaProvisionStatus)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationCdmaOtaProvisionStatus, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -386,6 +361,14 @@ func (p *RadioVoiceIndicationProxy) CurrentEmergencyNumberList(
 	type_ radio.RadioIndicationType,
 	emergencyNumberList []EmergencyNumber,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationCurrentEmergencyNumberList, binder.MethodMetadata{Code: TransactionIRadioVoiceIndicationCurrentEmergencyNumberList, Signature: []string{"I", "[Landroid/hardware/radio/voice/EmergencyNumber;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationCurrentEmergencyNumberList, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "[Landroid/hardware/radio/voice/EmergencyNumber;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationCurrentEmergencyNumberList, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -393,13 +376,7 @@ func (p *RadioVoiceIndicationProxy) CurrentEmergencyNumberList(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioVoiceIndication)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationCurrentEmergencyNumberList)
-	_compiledDescs := []string{
-		"I",
-		"[Landroid/hardware/radio/voice/EmergencyNumber;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(type_))
 		{
 			_data.WriteInt32(int32(len(emergencyNumberList)))
@@ -411,11 +388,10 @@ func (p *RadioVoiceIndicationProxy) CurrentEmergencyNumberList(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationCurrentEmergencyNumberList, _di, _err)
 				}
 			case 0:
@@ -433,13 +409,7 @@ func (p *RadioVoiceIndicationProxy) CurrentEmergencyNumberList(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationCurrentEmergencyNumberList, TransactionIRadioVoiceIndicationCurrentEmergencyNumberList)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationCurrentEmergencyNumberList, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -455,6 +425,14 @@ func (p *RadioVoiceIndicationProxy) EnterEmergencyCallbackMode(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationEnterEmergencyCallbackMode, binder.MethodMetadata{Code: TransactionIRadioVoiceIndicationEnterEmergencyCallbackMode, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationEnterEmergencyCallbackMode, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationEnterEmergencyCallbackMode, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -462,19 +440,13 @@ func (p *RadioVoiceIndicationProxy) EnterEmergencyCallbackMode(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioVoiceIndication)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationEnterEmergencyCallbackMode)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(type_))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationEnterEmergencyCallbackMode, _di, _err)
 				}
 			case 0:
@@ -482,13 +454,7 @@ func (p *RadioVoiceIndicationProxy) EnterEmergencyCallbackMode(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationEnterEmergencyCallbackMode, TransactionIRadioVoiceIndicationEnterEmergencyCallbackMode)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationEnterEmergencyCallbackMode, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -504,6 +470,14 @@ func (p *RadioVoiceIndicationProxy) ExitEmergencyCallbackMode(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationExitEmergencyCallbackMode, binder.MethodMetadata{Code: TransactionIRadioVoiceIndicationExitEmergencyCallbackMode, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationExitEmergencyCallbackMode, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationExitEmergencyCallbackMode, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -511,19 +485,13 @@ func (p *RadioVoiceIndicationProxy) ExitEmergencyCallbackMode(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioVoiceIndication)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationExitEmergencyCallbackMode)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(type_))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationExitEmergencyCallbackMode, _di, _err)
 				}
 			case 0:
@@ -531,13 +499,7 @@ func (p *RadioVoiceIndicationProxy) ExitEmergencyCallbackMode(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationExitEmergencyCallbackMode, TransactionIRadioVoiceIndicationExitEmergencyCallbackMode)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationExitEmergencyCallbackMode, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -554,6 +516,14 @@ func (p *RadioVoiceIndicationProxy) IndicateRingbackTone(
 	type_ radio.RadioIndicationType,
 	start bool,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationIndicateRingbackTone, binder.MethodMetadata{Code: TransactionIRadioVoiceIndicationIndicateRingbackTone, Signature: []string{"I", "Z"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationIndicateRingbackTone, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationIndicateRingbackTone, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -561,21 +531,14 @@ func (p *RadioVoiceIndicationProxy) IndicateRingbackTone(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioVoiceIndication)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationIndicateRingbackTone)
-	_compiledDescs := []string{
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(type_))
 		_data.WriteBool(start)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationIndicateRingbackTone, _di, _err)
 				}
 			case 0:
@@ -585,13 +548,7 @@ func (p *RadioVoiceIndicationProxy) IndicateRingbackTone(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationIndicateRingbackTone, TransactionIRadioVoiceIndicationIndicateRingbackTone)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationIndicateRingbackTone, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -608,6 +565,14 @@ func (p *RadioVoiceIndicationProxy) OnSupplementaryServiceIndication(
 	type_ radio.RadioIndicationType,
 	ss StkCcUnsolSsResult,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationOnSupplementaryServiceIndication, binder.MethodMetadata{Code: TransactionIRadioVoiceIndicationOnSupplementaryServiceIndication, Signature: []string{"I", "Landroid/hardware/radio/voice/StkCcUnsolSsResult;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationOnSupplementaryServiceIndication, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/hardware/radio/voice/StkCcUnsolSsResult;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationOnSupplementaryServiceIndication, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -615,24 +580,17 @@ func (p *RadioVoiceIndicationProxy) OnSupplementaryServiceIndication(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioVoiceIndication)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationOnSupplementaryServiceIndication)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/hardware/radio/voice/StkCcUnsolSsResult;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(type_))
 		_data.WriteInt32(1)
 		if _err := ss.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationOnSupplementaryServiceIndication, _di, _err)
 				}
 			case 0:
@@ -645,13 +603,7 @@ func (p *RadioVoiceIndicationProxy) OnSupplementaryServiceIndication(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationOnSupplementaryServiceIndication, TransactionIRadioVoiceIndicationOnSupplementaryServiceIndication)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationOnSupplementaryServiceIndication, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -669,6 +621,14 @@ func (p *RadioVoiceIndicationProxy) OnUssd(
 	modeType UssdModeType,
 	msg string,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationOnUssd, binder.MethodMetadata{Code: TransactionIRadioVoiceIndicationOnUssd, Signature: []string{"I", "I", "Ljava/lang/String;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationOnUssd, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationOnUssd, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -676,23 +636,15 @@ func (p *RadioVoiceIndicationProxy) OnUssd(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioVoiceIndication)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationOnUssd)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(type_))
 		_data.WriteInt32(int32(modeType))
 		_data.WriteString16(msg)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationOnUssd, _di, _err)
 				}
 			case 0:
@@ -704,13 +656,7 @@ func (p *RadioVoiceIndicationProxy) OnUssd(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationOnUssd, TransactionIRadioVoiceIndicationOnUssd)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationOnUssd, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -726,6 +672,14 @@ func (p *RadioVoiceIndicationProxy) ResendIncallMute(
 	ctx context.Context,
 	type_ radio.RadioIndicationType,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationResendIncallMute, binder.MethodMetadata{Code: TransactionIRadioVoiceIndicationResendIncallMute, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationResendIncallMute, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationResendIncallMute, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -733,19 +687,13 @@ func (p *RadioVoiceIndicationProxy) ResendIncallMute(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioVoiceIndication)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationResendIncallMute)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(type_))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationResendIncallMute, _di, _err)
 				}
 			case 0:
@@ -753,13 +701,7 @@ func (p *RadioVoiceIndicationProxy) ResendIncallMute(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationResendIncallMute, TransactionIRadioVoiceIndicationResendIncallMute)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationResendIncallMute, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -776,6 +718,14 @@ func (p *RadioVoiceIndicationProxy) SrvccStateNotify(
 	type_ radio.RadioIndicationType,
 	state SrvccState,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationSrvccStateNotify, binder.MethodMetadata{Code: TransactionIRadioVoiceIndicationSrvccStateNotify, Signature: []string{"I", "I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationSrvccStateNotify, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationSrvccStateNotify, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -783,21 +733,14 @@ func (p *RadioVoiceIndicationProxy) SrvccStateNotify(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioVoiceIndication)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationSrvccStateNotify)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(type_))
 		_data.WriteInt32(int32(state))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationSrvccStateNotify, _di, _err)
 				}
 			case 0:
@@ -807,13 +750,7 @@ func (p *RadioVoiceIndicationProxy) SrvccStateNotify(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationSrvccStateNotify, TransactionIRadioVoiceIndicationSrvccStateNotify)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationSrvccStateNotify, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -830,6 +767,14 @@ func (p *RadioVoiceIndicationProxy) StkCallControlAlphaNotify(
 	type_ radio.RadioIndicationType,
 	alpha string,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationStkCallControlAlphaNotify, binder.MethodMetadata{Code: TransactionIRadioVoiceIndicationStkCallControlAlphaNotify, Signature: []string{"I", "Ljava/lang/String;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationStkCallControlAlphaNotify, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationStkCallControlAlphaNotify, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -837,21 +782,14 @@ func (p *RadioVoiceIndicationProxy) StkCallControlAlphaNotify(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioVoiceIndication)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationStkCallControlAlphaNotify)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(type_))
 		_data.WriteString16(alpha)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationStkCallControlAlphaNotify, _di, _err)
 				}
 			case 0:
@@ -861,13 +799,7 @@ func (p *RadioVoiceIndicationProxy) StkCallControlAlphaNotify(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationStkCallControlAlphaNotify, TransactionIRadioVoiceIndicationStkCallControlAlphaNotify)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationStkCallControlAlphaNotify, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -884,6 +816,14 @@ func (p *RadioVoiceIndicationProxy) StkCallSetup(
 	type_ radio.RadioIndicationType,
 	timeout int64,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationStkCallSetup, binder.MethodMetadata{Code: TransactionIRadioVoiceIndicationStkCallSetup, Signature: []string{"I", "J"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationStkCallSetup, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationStkCallSetup, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -891,21 +831,14 @@ func (p *RadioVoiceIndicationProxy) StkCallSetup(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioVoiceIndication)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationStkCallSetup)
-	_compiledDescs := []string{
-		"I",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(type_))
 		_data.WriteInt64(timeout)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioVoiceIndication+"."+MethodIRadioVoiceIndicationStkCallSetup, _di, _err)
 				}
 			case 0:
@@ -915,13 +848,7 @@ func (p *RadioVoiceIndicationProxy) StkCallSetup(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationStkCallSetup, TransactionIRadioVoiceIndicationStkCallSetup)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioVoiceIndication, MethodIRadioVoiceIndicationStkCallSetup, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -941,9 +868,59 @@ type RadioVoiceIndicationStub struct {
 }
 
 var _ binder.TransactionReceiver = (*RadioVoiceIndicationStub)(nil)
+var _ binder.MethodResolver = (*RadioVoiceIndicationStub)(nil)
 
 func (s *RadioVoiceIndicationStub) Descriptor() string {
 	return DescriptorIRadioVoiceIndication
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*RadioVoiceIndicationStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIRadioVoiceIndication {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIRadioVoiceIndication, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIRadioVoiceIndicationCallRing:
+		return binder.MethodMetadata{Code: TransactionIRadioVoiceIndicationCallRing, Signature: []string{"I", "Z", "Landroid/hardware/radio/voice/CdmaSignalInfoRecord;"}}, nil
+	case MethodIRadioVoiceIndicationCallStateChanged:
+		return binder.MethodMetadata{Code: TransactionIRadioVoiceIndicationCallStateChanged, Signature: []string{"I"}}, nil
+	case MethodIRadioVoiceIndicationCdmaCallWaiting:
+		return binder.MethodMetadata{Code: TransactionIRadioVoiceIndicationCdmaCallWaiting, Signature: []string{"I", "Landroid/hardware/radio/voice/CdmaCallWaiting;"}}, nil
+	case MethodIRadioVoiceIndicationCdmaInfoRec:
+		return binder.MethodMetadata{Code: TransactionIRadioVoiceIndicationCdmaInfoRec, Signature: []string{"I", "[Landroid/hardware/radio/voice/CdmaInformationRecord;"}}, nil
+	case MethodIRadioVoiceIndicationCdmaOtaProvisionStatus:
+		return binder.MethodMetadata{Code: TransactionIRadioVoiceIndicationCdmaOtaProvisionStatus, Signature: []string{"I", "I"}}, nil
+	case MethodIRadioVoiceIndicationCurrentEmergencyNumberList:
+		return binder.MethodMetadata{Code: TransactionIRadioVoiceIndicationCurrentEmergencyNumberList, Signature: []string{"I", "[Landroid/hardware/radio/voice/EmergencyNumber;"}}, nil
+	case MethodIRadioVoiceIndicationEnterEmergencyCallbackMode:
+		return binder.MethodMetadata{Code: TransactionIRadioVoiceIndicationEnterEmergencyCallbackMode, Signature: []string{"I"}}, nil
+	case MethodIRadioVoiceIndicationExitEmergencyCallbackMode:
+		return binder.MethodMetadata{Code: TransactionIRadioVoiceIndicationExitEmergencyCallbackMode, Signature: []string{"I"}}, nil
+	case MethodIRadioVoiceIndicationIndicateRingbackTone:
+		return binder.MethodMetadata{Code: TransactionIRadioVoiceIndicationIndicateRingbackTone, Signature: []string{"I", "Z"}}, nil
+	case MethodIRadioVoiceIndicationOnSupplementaryServiceIndication:
+		return binder.MethodMetadata{Code: TransactionIRadioVoiceIndicationOnSupplementaryServiceIndication, Signature: []string{"I", "Landroid/hardware/radio/voice/StkCcUnsolSsResult;"}}, nil
+	case MethodIRadioVoiceIndicationOnUssd:
+		return binder.MethodMetadata{Code: TransactionIRadioVoiceIndicationOnUssd, Signature: []string{"I", "I", "Ljava/lang/String;"}}, nil
+	case MethodIRadioVoiceIndicationResendIncallMute:
+		return binder.MethodMetadata{Code: TransactionIRadioVoiceIndicationResendIncallMute, Signature: []string{"I"}}, nil
+	case MethodIRadioVoiceIndicationSrvccStateNotify:
+		return binder.MethodMetadata{Code: TransactionIRadioVoiceIndicationSrvccStateNotify, Signature: []string{"I", "I"}}, nil
+	case MethodIRadioVoiceIndicationStkCallControlAlphaNotify:
+		return binder.MethodMetadata{Code: TransactionIRadioVoiceIndicationStkCallControlAlphaNotify, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodIRadioVoiceIndicationStkCallSetup:
+		return binder.MethodMetadata{Code: TransactionIRadioVoiceIndicationStkCallSetup, Signature: []string{"I", "J"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *RadioVoiceIndicationStub) OnTransaction(

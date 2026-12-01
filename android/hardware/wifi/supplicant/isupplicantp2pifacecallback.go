@@ -123,6 +123,14 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnDeviceFound(
 	groupCapabilities P2pGroupCapabilityMask,
 	wfdDeviceInfo []byte,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnDeviceFound, binder.MethodMetadata{Code: TransactionISupplicantP2pIfaceCallbackOnDeviceFound, Signature: []string{"[B", "[B", "[B", "Ljava/lang/String;", "I", "B", "I", "[B"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnDeviceFound, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "[B", "[B", "Ljava/lang/String;", "I", "B", "I", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnDeviceFound, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -130,19 +138,7 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnDeviceFound(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pIfaceCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnDeviceFound)
-	_compiledDescs := []string{
-		"[B",
-		"[B",
-		"[B",
-		"Ljava/lang/String;",
-		"I",
-		"B",
-		"I",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if srcAddress == nil {
 			_data.WriteInt32(0)
 		} else {
@@ -168,11 +164,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnDeviceFound(
 			_data.WriteByteArray(wfdDeviceInfo)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnDeviceFound, _di, _err)
 				}
 			case 0:
@@ -210,13 +205,7 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnDeviceFound(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnDeviceFound, TransactionISupplicantP2pIfaceCallbackOnDeviceFound)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnDeviceFound, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -232,6 +221,14 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnDeviceLost(
 	ctx context.Context,
 	p2pDeviceAddress []byte,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnDeviceLost, binder.MethodMetadata{Code: TransactionISupplicantP2pIfaceCallbackOnDeviceLost, Signature: []string{"[B"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnDeviceLost, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnDeviceLost, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -239,23 +236,17 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnDeviceLost(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pIfaceCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnDeviceLost)
-	_compiledDescs := []string{
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if p2pDeviceAddress == nil {
 			_data.WriteInt32(0)
 		} else {
 			_data.WriteByteArray(p2pDeviceAddress)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnDeviceLost, _di, _err)
 				}
 			case 0:
@@ -267,13 +258,7 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnDeviceLost(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnDeviceLost, TransactionISupplicantP2pIfaceCallbackOnDeviceLost)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnDeviceLost, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -288,6 +273,14 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnDeviceLost(
 func (p *SupplicantP2pIfaceCallbackProxy) OnFindStopped(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnFindStopped, binder.MethodMetadata{Code: TransactionISupplicantP2pIfaceCallbackOnFindStopped, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnFindStopped, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnFindStopped, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -295,13 +288,18 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnFindStopped(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pIfaceCallback)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnFindStopped, TransactionISupplicantP2pIfaceCallbackOnFindStopped)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnFindStopped, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnFindStopped, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -317,6 +315,14 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGoNegotiationCompleted(
 	ctx context.Context,
 	status P2pStatusCode,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnGoNegotiationCompleted, binder.MethodMetadata{Code: TransactionISupplicantP2pIfaceCallbackOnGoNegotiationCompleted, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnGoNegotiationCompleted, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnGoNegotiationCompleted, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -324,19 +330,13 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGoNegotiationCompleted(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pIfaceCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnGoNegotiationCompleted)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(status))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnGoNegotiationCompleted, _di, _err)
 				}
 			case 0:
@@ -344,13 +344,7 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGoNegotiationCompleted(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnGoNegotiationCompleted, TransactionISupplicantP2pIfaceCallbackOnGoNegotiationCompleted)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnGoNegotiationCompleted, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -367,6 +361,14 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGoNegotiationRequest(
 	srcAddress []byte,
 	passwordId WpsDevPasswordId,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnGoNegotiationRequest, binder.MethodMetadata{Code: TransactionISupplicantP2pIfaceCallbackOnGoNegotiationRequest, Signature: []string{"[B", "I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnGoNegotiationRequest, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnGoNegotiationRequest, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -374,13 +376,7 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGoNegotiationRequest(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pIfaceCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnGoNegotiationRequest)
-	_compiledDescs := []string{
-		"[B",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if srcAddress == nil {
 			_data.WriteInt32(0)
 		} else {
@@ -388,11 +384,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGoNegotiationRequest(
 		}
 		_data.WriteInt32(int32(passwordId))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnGoNegotiationRequest, _di, _err)
 				}
 			case 0:
@@ -406,13 +401,7 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGoNegotiationRequest(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnGoNegotiationRequest, TransactionISupplicantP2pIfaceCallbackOnGoNegotiationRequest)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnGoNegotiationRequest, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -428,6 +417,14 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGroupFormationFailure(
 	ctx context.Context,
 	failureReason string,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnGroupFormationFailure, binder.MethodMetadata{Code: TransactionISupplicantP2pIfaceCallbackOnGroupFormationFailure, Signature: []string{"Ljava/lang/String;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnGroupFormationFailure, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnGroupFormationFailure, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -435,19 +432,13 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGroupFormationFailure(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pIfaceCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnGroupFormationFailure)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(failureReason)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnGroupFormationFailure, _di, _err)
 				}
 			case 0:
@@ -455,13 +446,7 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGroupFormationFailure(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnGroupFormationFailure, TransactionISupplicantP2pIfaceCallbackOnGroupFormationFailure)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnGroupFormationFailure, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -476,6 +461,14 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGroupFormationFailure(
 func (p *SupplicantP2pIfaceCallbackProxy) OnGroupFormationSuccess(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnGroupFormationSuccess, binder.MethodMetadata{Code: TransactionISupplicantP2pIfaceCallbackOnGroupFormationSuccess, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnGroupFormationSuccess, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnGroupFormationSuccess, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -483,13 +476,18 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGroupFormationSuccess(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pIfaceCallback)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnGroupFormationSuccess, TransactionISupplicantP2pIfaceCallbackOnGroupFormationSuccess)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnGroupFormationSuccess, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnGroupFormationSuccess, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -506,6 +504,14 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGroupRemoved(
 	groupIfname string,
 	isGroupOwner bool,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnGroupRemoved, binder.MethodMetadata{Code: TransactionISupplicantP2pIfaceCallbackOnGroupRemoved, Signature: []string{"Ljava/lang/String;", "Z"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnGroupRemoved, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnGroupRemoved, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -513,21 +519,14 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGroupRemoved(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pIfaceCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnGroupRemoved)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(groupIfname)
 		_data.WriteBool(isGroupOwner)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnGroupRemoved, _di, _err)
 				}
 			case 0:
@@ -537,13 +536,7 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGroupRemoved(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnGroupRemoved, TransactionISupplicantP2pIfaceCallbackOnGroupRemoved)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnGroupRemoved, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -566,6 +559,14 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGroupStarted(
 	goDeviceAddress []byte,
 	isPersistent bool,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnGroupStarted, binder.MethodMetadata{Code: TransactionISupplicantP2pIfaceCallbackOnGroupStarted, Signature: []string{"Ljava/lang/String;", "Z", "[B", "I", "[B", "Ljava/lang/String;", "[B", "Z"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnGroupStarted, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Z", "[B", "I", "[B", "Ljava/lang/String;", "[B", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnGroupStarted, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -573,19 +574,7 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGroupStarted(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pIfaceCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnGroupStarted)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Z",
-		"[B",
-		"I",
-		"[B",
-		"Ljava/lang/String;",
-		"[B",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(groupIfname)
 		_data.WriteBool(isGroupOwner)
 		if ssid == nil {
@@ -607,11 +596,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGroupStarted(
 		}
 		_data.WriteBool(isPersistent)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnGroupStarted, _di, _err)
 				}
 			case 0:
@@ -645,13 +633,7 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGroupStarted(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnGroupStarted, TransactionISupplicantP2pIfaceCallbackOnGroupStarted)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnGroupStarted, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -671,6 +653,14 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnInvitationReceived(
 	persistentNetworkId int32,
 	operatingFrequency int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnInvitationReceived, binder.MethodMetadata{Code: TransactionISupplicantP2pIfaceCallbackOnInvitationReceived, Signature: []string{"[B", "[B", "[B", "I", "I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnInvitationReceived, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "[B", "[B", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnInvitationReceived, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -678,16 +668,7 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnInvitationReceived(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pIfaceCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnInvitationReceived)
-	_compiledDescs := []string{
-		"[B",
-		"[B",
-		"[B",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if srcAddress == nil {
 			_data.WriteInt32(0)
 		} else {
@@ -706,11 +687,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnInvitationReceived(
 		_data.WriteInt32(persistentNetworkId)
 		_data.WriteInt32(operatingFrequency)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnInvitationReceived, _di, _err)
 				}
 			case 0:
@@ -738,13 +718,7 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnInvitationReceived(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnInvitationReceived, TransactionISupplicantP2pIfaceCallbackOnInvitationReceived)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnInvitationReceived, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -761,6 +735,14 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnInvitationResult(
 	bssid []byte,
 	status P2pStatusCode,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnInvitationResult, binder.MethodMetadata{Code: TransactionISupplicantP2pIfaceCallbackOnInvitationResult, Signature: []string{"[B", "I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnInvitationResult, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnInvitationResult, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -768,13 +750,7 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnInvitationResult(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pIfaceCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnInvitationResult)
-	_compiledDescs := []string{
-		"[B",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if bssid == nil {
 			_data.WriteInt32(0)
 		} else {
@@ -782,11 +758,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnInvitationResult(
 		}
 		_data.WriteInt32(int32(status))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnInvitationResult, _di, _err)
 				}
 			case 0:
@@ -800,13 +775,7 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnInvitationResult(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnInvitationResult, TransactionISupplicantP2pIfaceCallbackOnInvitationResult)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnInvitationResult, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -826,6 +795,14 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnProvisionDiscoveryCompleted(
 	configMethods WpsConfigMethods,
 	generatedPin string,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnProvisionDiscoveryCompleted, binder.MethodMetadata{Code: TransactionISupplicantP2pIfaceCallbackOnProvisionDiscoveryCompleted, Signature: []string{"[B", "Z", "B", "I", "Ljava/lang/String;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnProvisionDiscoveryCompleted, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "Z", "B", "I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnProvisionDiscoveryCompleted, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -833,16 +810,7 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnProvisionDiscoveryCompleted(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pIfaceCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnProvisionDiscoveryCompleted)
-	_compiledDescs := []string{
-		"[B",
-		"Z",
-		"B",
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if p2pDeviceAddress == nil {
 			_data.WriteInt32(0)
 		} else {
@@ -853,11 +821,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnProvisionDiscoveryCompleted(
 		_data.WriteInt32(int32(configMethods))
 		_data.WriteString16(generatedPin)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnProvisionDiscoveryCompleted, _di, _err)
 				}
 			case 0:
@@ -877,13 +844,7 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnProvisionDiscoveryCompleted(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnProvisionDiscoveryCompleted, TransactionISupplicantP2pIfaceCallbackOnProvisionDiscoveryCompleted)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnProvisionDiscoveryCompleted, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -907,6 +868,14 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnR2DeviceFound(
 	wfdDeviceInfo []byte,
 	wfdR2DeviceInfo []byte,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnR2DeviceFound, binder.MethodMetadata{Code: TransactionISupplicantP2pIfaceCallbackOnR2DeviceFound, Signature: []string{"[B", "[B", "[B", "Ljava/lang/String;", "I", "B", "I", "[B", "[B"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnR2DeviceFound, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "[B", "[B", "Ljava/lang/String;", "I", "B", "I", "[B", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnR2DeviceFound, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -914,20 +883,7 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnR2DeviceFound(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pIfaceCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnR2DeviceFound)
-	_compiledDescs := []string{
-		"[B",
-		"[B",
-		"[B",
-		"Ljava/lang/String;",
-		"I",
-		"B",
-		"I",
-		"[B",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if srcAddress == nil {
 			_data.WriteInt32(0)
 		} else {
@@ -958,11 +914,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnR2DeviceFound(
 			_data.WriteByteArray(wfdR2DeviceInfo)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnR2DeviceFound, _di, _err)
 				}
 			case 0:
@@ -1006,13 +961,7 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnR2DeviceFound(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnR2DeviceFound, TransactionISupplicantP2pIfaceCallbackOnR2DeviceFound)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnR2DeviceFound, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1030,6 +979,14 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnServiceDiscoveryResponse(
 	updateIndicator uint16,
 	tlvs []byte,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnServiceDiscoveryResponse, binder.MethodMetadata{Code: TransactionISupplicantP2pIfaceCallbackOnServiceDiscoveryResponse, Signature: []string{"[B", "C", "[B"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnServiceDiscoveryResponse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "C", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnServiceDiscoveryResponse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1037,14 +994,7 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnServiceDiscoveryResponse(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pIfaceCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnServiceDiscoveryResponse)
-	_compiledDescs := []string{
-		"[B",
-		"C",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if srcAddress == nil {
 			_data.WriteInt32(0)
 		} else {
@@ -1057,11 +1007,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnServiceDiscoveryResponse(
 			_data.WriteByteArray(tlvs)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnServiceDiscoveryResponse, _di, _err)
 				}
 			case 0:
@@ -1081,13 +1030,7 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnServiceDiscoveryResponse(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnServiceDiscoveryResponse, TransactionISupplicantP2pIfaceCallbackOnServiceDiscoveryResponse)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnServiceDiscoveryResponse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1104,6 +1047,14 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnStaAuthorized(
 	srcAddress []byte,
 	p2pDeviceAddress []byte,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnStaAuthorized, binder.MethodMetadata{Code: TransactionISupplicantP2pIfaceCallbackOnStaAuthorized, Signature: []string{"[B", "[B"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnStaAuthorized, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnStaAuthorized, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1111,13 +1062,7 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnStaAuthorized(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pIfaceCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnStaAuthorized)
-	_compiledDescs := []string{
-		"[B",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if srcAddress == nil {
 			_data.WriteInt32(0)
 		} else {
@@ -1129,11 +1074,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnStaAuthorized(
 			_data.WriteByteArray(p2pDeviceAddress)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnStaAuthorized, _di, _err)
 				}
 			case 0:
@@ -1151,13 +1095,7 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnStaAuthorized(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnStaAuthorized, TransactionISupplicantP2pIfaceCallbackOnStaAuthorized)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnStaAuthorized, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1174,6 +1112,14 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnStaDeauthorized(
 	srcAddress []byte,
 	p2pDeviceAddress []byte,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnStaDeauthorized, binder.MethodMetadata{Code: TransactionISupplicantP2pIfaceCallbackOnStaDeauthorized, Signature: []string{"[B", "[B"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnStaDeauthorized, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnStaDeauthorized, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1181,13 +1127,7 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnStaDeauthorized(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pIfaceCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnStaDeauthorized)
-	_compiledDescs := []string{
-		"[B",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if srcAddress == nil {
 			_data.WriteInt32(0)
 		} else {
@@ -1199,11 +1139,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnStaDeauthorized(
 			_data.WriteByteArray(p2pDeviceAddress)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnStaDeauthorized, _di, _err)
 				}
 			case 0:
@@ -1221,13 +1160,7 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnStaDeauthorized(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnStaDeauthorized, TransactionISupplicantP2pIfaceCallbackOnStaDeauthorized)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnStaDeauthorized, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1244,6 +1177,14 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGroupFrequencyChanged(
 	groupIfname string,
 	frequency int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnGroupFrequencyChanged, binder.MethodMetadata{Code: TransactionISupplicantP2pIfaceCallbackOnGroupFrequencyChanged, Signature: []string{"Ljava/lang/String;", "I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnGroupFrequencyChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnGroupFrequencyChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1251,21 +1192,14 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGroupFrequencyChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pIfaceCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnGroupFrequencyChanged)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(groupIfname)
 		_data.WriteInt32(frequency)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnGroupFrequencyChanged, _di, _err)
 				}
 			case 0:
@@ -1275,13 +1209,7 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGroupFrequencyChanged(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnGroupFrequencyChanged, TransactionISupplicantP2pIfaceCallbackOnGroupFrequencyChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnGroupFrequencyChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1306,6 +1234,14 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnDeviceFoundWithVendorElements(
 	wfdR2DeviceInfo []byte,
 	vendorElemBytes []byte,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnDeviceFoundWithVendorElements, binder.MethodMetadata{Code: TransactionISupplicantP2pIfaceCallbackOnDeviceFoundWithVendorElements, Signature: []string{"[B", "[B", "[B", "Ljava/lang/String;", "I", "B", "I", "[B", "[B", "[B"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnDeviceFoundWithVendorElements, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "[B", "[B", "Ljava/lang/String;", "I", "B", "I", "[B", "[B", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnDeviceFoundWithVendorElements, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1313,21 +1249,7 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnDeviceFoundWithVendorElements(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pIfaceCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnDeviceFoundWithVendorElements)
-	_compiledDescs := []string{
-		"[B",
-		"[B",
-		"[B",
-		"Ljava/lang/String;",
-		"I",
-		"B",
-		"I",
-		"[B",
-		"[B",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if srcAddress == nil {
 			_data.WriteInt32(0)
 		} else {
@@ -1363,11 +1285,10 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnDeviceFoundWithVendorElements(
 			_data.WriteByteArray(vendorElemBytes)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnDeviceFoundWithVendorElements, _di, _err)
 				}
 			case 0:
@@ -1417,13 +1338,7 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnDeviceFoundWithVendorElements(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnDeviceFoundWithVendorElements, TransactionISupplicantP2pIfaceCallbackOnDeviceFoundWithVendorElements)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnDeviceFoundWithVendorElements, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1439,6 +1354,14 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGroupStartedWithParams(
 	ctx context.Context,
 	groupStartedEventParams P2pGroupStartedEventParams,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnGroupStartedWithParams, binder.MethodMetadata{Code: TransactionISupplicantP2pIfaceCallbackOnGroupStartedWithParams, Signature: []string{"Landroid/hardware/wifi/supplicant/P2pGroupStartedEventParams;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnGroupStartedWithParams, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/wifi/supplicant/P2pGroupStartedEventParams;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnGroupStartedWithParams, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1446,22 +1369,16 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGroupStartedWithParams(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pIfaceCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnGroupStartedWithParams)
-	_compiledDescs := []string{
-		"Landroid/hardware/wifi/supplicant/P2pGroupStartedEventParams;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := groupStartedEventParams.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnGroupStartedWithParams, _di, _err)
 				}
 			case 0:
@@ -1472,13 +1389,7 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGroupStartedWithParams(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnGroupStartedWithParams, TransactionISupplicantP2pIfaceCallbackOnGroupStartedWithParams)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnGroupStartedWithParams, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1494,6 +1405,14 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnPeerClientJoined(
 	ctx context.Context,
 	clientJoinedEventParams P2pPeerClientJoinedEventParams,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnPeerClientJoined, binder.MethodMetadata{Code: TransactionISupplicantP2pIfaceCallbackOnPeerClientJoined, Signature: []string{"Landroid/hardware/wifi/supplicant/P2pPeerClientJoinedEventParams;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnPeerClientJoined, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/wifi/supplicant/P2pPeerClientJoinedEventParams;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnPeerClientJoined, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1501,22 +1420,16 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnPeerClientJoined(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pIfaceCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnPeerClientJoined)
-	_compiledDescs := []string{
-		"Landroid/hardware/wifi/supplicant/P2pPeerClientJoinedEventParams;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := clientJoinedEventParams.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnPeerClientJoined, _di, _err)
 				}
 			case 0:
@@ -1527,13 +1440,7 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnPeerClientJoined(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnPeerClientJoined, TransactionISupplicantP2pIfaceCallbackOnPeerClientJoined)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnPeerClientJoined, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1549,6 +1456,14 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnPeerClientDisconnected(
 	ctx context.Context,
 	clientDisconnectedEventParams P2pPeerClientDisconnectedEventParams,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnPeerClientDisconnected, binder.MethodMetadata{Code: TransactionISupplicantP2pIfaceCallbackOnPeerClientDisconnected, Signature: []string{"Landroid/hardware/wifi/supplicant/P2pPeerClientDisconnectedEventParams;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnPeerClientDisconnected, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/wifi/supplicant/P2pPeerClientDisconnectedEventParams;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnPeerClientDisconnected, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1556,22 +1471,16 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnPeerClientDisconnected(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pIfaceCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnPeerClientDisconnected)
-	_compiledDescs := []string{
-		"Landroid/hardware/wifi/supplicant/P2pPeerClientDisconnectedEventParams;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := clientDisconnectedEventParams.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnPeerClientDisconnected, _di, _err)
 				}
 			case 0:
@@ -1582,13 +1491,7 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnPeerClientDisconnected(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnPeerClientDisconnected, TransactionISupplicantP2pIfaceCallbackOnPeerClientDisconnected)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnPeerClientDisconnected, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1604,6 +1507,14 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnProvisionDiscoveryCompletedEvent(
 	ctx context.Context,
 	provisionDiscoveryCompletedEventParams P2pProvisionDiscoveryCompletedEventParams,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnProvisionDiscoveryCompletedEvent, binder.MethodMetadata{Code: TransactionISupplicantP2pIfaceCallbackOnProvisionDiscoveryCompletedEvent, Signature: []string{"Landroid/hardware/wifi/supplicant/P2pProvisionDiscoveryCompletedEventParams;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnProvisionDiscoveryCompletedEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/wifi/supplicant/P2pProvisionDiscoveryCompletedEventParams;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnProvisionDiscoveryCompletedEvent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1611,22 +1522,16 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnProvisionDiscoveryCompletedEvent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pIfaceCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnProvisionDiscoveryCompletedEvent)
-	_compiledDescs := []string{
-		"Landroid/hardware/wifi/supplicant/P2pProvisionDiscoveryCompletedEventParams;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := provisionDiscoveryCompletedEventParams.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnProvisionDiscoveryCompletedEvent, _di, _err)
 				}
 			case 0:
@@ -1637,13 +1542,7 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnProvisionDiscoveryCompletedEvent(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnProvisionDiscoveryCompletedEvent, TransactionISupplicantP2pIfaceCallbackOnProvisionDiscoveryCompletedEvent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnProvisionDiscoveryCompletedEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1659,6 +1558,14 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnDeviceFoundWithParams(
 	ctx context.Context,
 	deviceFoundEventParams P2pDeviceFoundEventParams,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnDeviceFoundWithParams, binder.MethodMetadata{Code: TransactionISupplicantP2pIfaceCallbackOnDeviceFoundWithParams, Signature: []string{"Landroid/hardware/wifi/supplicant/P2pDeviceFoundEventParams;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnDeviceFoundWithParams, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/wifi/supplicant/P2pDeviceFoundEventParams;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnDeviceFoundWithParams, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1666,22 +1573,16 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnDeviceFoundWithParams(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pIfaceCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnDeviceFoundWithParams)
-	_compiledDescs := []string{
-		"Landroid/hardware/wifi/supplicant/P2pDeviceFoundEventParams;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := deviceFoundEventParams.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnDeviceFoundWithParams, _di, _err)
 				}
 			case 0:
@@ -1692,13 +1593,7 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnDeviceFoundWithParams(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnDeviceFoundWithParams, TransactionISupplicantP2pIfaceCallbackOnDeviceFoundWithParams)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnDeviceFoundWithParams, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1714,6 +1609,14 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGoNegotiationRequestWithParams(
 	ctx context.Context,
 	params P2pGoNegotiationReqEventParams,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnGoNegotiationRequestWithParams, binder.MethodMetadata{Code: TransactionISupplicantP2pIfaceCallbackOnGoNegotiationRequestWithParams, Signature: []string{"Landroid/hardware/wifi/supplicant/P2pGoNegotiationReqEventParams;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnGoNegotiationRequestWithParams, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/wifi/supplicant/P2pGoNegotiationReqEventParams;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnGoNegotiationRequestWithParams, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1721,22 +1624,16 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGoNegotiationRequestWithParams(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pIfaceCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnGoNegotiationRequestWithParams)
-	_compiledDescs := []string{
-		"Landroid/hardware/wifi/supplicant/P2pGoNegotiationReqEventParams;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := params.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnGoNegotiationRequestWithParams, _di, _err)
 				}
 			case 0:
@@ -1747,13 +1644,7 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGoNegotiationRequestWithParams(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnGoNegotiationRequestWithParams, TransactionISupplicantP2pIfaceCallbackOnGoNegotiationRequestWithParams)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnGoNegotiationRequestWithParams, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1769,6 +1660,14 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnInvitationReceivedWithParams(
 	ctx context.Context,
 	params P2pInvitationEventParams,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnInvitationReceivedWithParams, binder.MethodMetadata{Code: TransactionISupplicantP2pIfaceCallbackOnInvitationReceivedWithParams, Signature: []string{"Landroid/hardware/wifi/supplicant/P2pInvitationEventParams;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnInvitationReceivedWithParams, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/wifi/supplicant/P2pInvitationEventParams;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnInvitationReceivedWithParams, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1776,22 +1675,16 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnInvitationReceivedWithParams(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pIfaceCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnInvitationReceivedWithParams)
-	_compiledDescs := []string{
-		"Landroid/hardware/wifi/supplicant/P2pInvitationEventParams;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := params.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pIfaceCallback+"."+MethodISupplicantP2pIfaceCallbackOnInvitationReceivedWithParams, _di, _err)
 				}
 			case 0:
@@ -1802,13 +1695,7 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnInvitationReceivedWithParams(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnInvitationReceivedWithParams, TransactionISupplicantP2pIfaceCallbackOnInvitationReceivedWithParams)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pIfaceCallback, MethodISupplicantP2pIfaceCallbackOnInvitationReceivedWithParams, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1828,9 +1715,79 @@ type SupplicantP2pIfaceCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SupplicantP2pIfaceCallbackStub)(nil)
+var _ binder.MethodResolver = (*SupplicantP2pIfaceCallbackStub)(nil)
 
 func (s *SupplicantP2pIfaceCallbackStub) Descriptor() string {
 	return DescriptorISupplicantP2pIfaceCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SupplicantP2pIfaceCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISupplicantP2pIfaceCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISupplicantP2pIfaceCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISupplicantP2pIfaceCallbackOnDeviceFound:
+		return binder.MethodMetadata{Code: TransactionISupplicantP2pIfaceCallbackOnDeviceFound, Signature: []string{"[B", "[B", "[B", "Ljava/lang/String;", "I", "B", "I", "[B"}}, nil
+	case MethodISupplicantP2pIfaceCallbackOnDeviceLost:
+		return binder.MethodMetadata{Code: TransactionISupplicantP2pIfaceCallbackOnDeviceLost, Signature: []string{"[B"}}, nil
+	case MethodISupplicantP2pIfaceCallbackOnFindStopped:
+		return binder.MethodMetadata{Code: TransactionISupplicantP2pIfaceCallbackOnFindStopped, Signature: []string{}}, nil
+	case MethodISupplicantP2pIfaceCallbackOnGoNegotiationCompleted:
+		return binder.MethodMetadata{Code: TransactionISupplicantP2pIfaceCallbackOnGoNegotiationCompleted, Signature: []string{"I"}}, nil
+	case MethodISupplicantP2pIfaceCallbackOnGoNegotiationRequest:
+		return binder.MethodMetadata{Code: TransactionISupplicantP2pIfaceCallbackOnGoNegotiationRequest, Signature: []string{"[B", "I"}}, nil
+	case MethodISupplicantP2pIfaceCallbackOnGroupFormationFailure:
+		return binder.MethodMetadata{Code: TransactionISupplicantP2pIfaceCallbackOnGroupFormationFailure, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodISupplicantP2pIfaceCallbackOnGroupFormationSuccess:
+		return binder.MethodMetadata{Code: TransactionISupplicantP2pIfaceCallbackOnGroupFormationSuccess, Signature: []string{}}, nil
+	case MethodISupplicantP2pIfaceCallbackOnGroupRemoved:
+		return binder.MethodMetadata{Code: TransactionISupplicantP2pIfaceCallbackOnGroupRemoved, Signature: []string{"Ljava/lang/String;", "Z"}}, nil
+	case MethodISupplicantP2pIfaceCallbackOnGroupStarted:
+		return binder.MethodMetadata{Code: TransactionISupplicantP2pIfaceCallbackOnGroupStarted, Signature: []string{"Ljava/lang/String;", "Z", "[B", "I", "[B", "Ljava/lang/String;", "[B", "Z"}}, nil
+	case MethodISupplicantP2pIfaceCallbackOnInvitationReceived:
+		return binder.MethodMetadata{Code: TransactionISupplicantP2pIfaceCallbackOnInvitationReceived, Signature: []string{"[B", "[B", "[B", "I", "I"}}, nil
+	case MethodISupplicantP2pIfaceCallbackOnInvitationResult:
+		return binder.MethodMetadata{Code: TransactionISupplicantP2pIfaceCallbackOnInvitationResult, Signature: []string{"[B", "I"}}, nil
+	case MethodISupplicantP2pIfaceCallbackOnProvisionDiscoveryCompleted:
+		return binder.MethodMetadata{Code: TransactionISupplicantP2pIfaceCallbackOnProvisionDiscoveryCompleted, Signature: []string{"[B", "Z", "B", "I", "Ljava/lang/String;"}}, nil
+	case MethodISupplicantP2pIfaceCallbackOnR2DeviceFound:
+		return binder.MethodMetadata{Code: TransactionISupplicantP2pIfaceCallbackOnR2DeviceFound, Signature: []string{"[B", "[B", "[B", "Ljava/lang/String;", "I", "B", "I", "[B", "[B"}}, nil
+	case MethodISupplicantP2pIfaceCallbackOnServiceDiscoveryResponse:
+		return binder.MethodMetadata{Code: TransactionISupplicantP2pIfaceCallbackOnServiceDiscoveryResponse, Signature: []string{"[B", "C", "[B"}}, nil
+	case MethodISupplicantP2pIfaceCallbackOnStaAuthorized:
+		return binder.MethodMetadata{Code: TransactionISupplicantP2pIfaceCallbackOnStaAuthorized, Signature: []string{"[B", "[B"}}, nil
+	case MethodISupplicantP2pIfaceCallbackOnStaDeauthorized:
+		return binder.MethodMetadata{Code: TransactionISupplicantP2pIfaceCallbackOnStaDeauthorized, Signature: []string{"[B", "[B"}}, nil
+	case MethodISupplicantP2pIfaceCallbackOnGroupFrequencyChanged:
+		return binder.MethodMetadata{Code: TransactionISupplicantP2pIfaceCallbackOnGroupFrequencyChanged, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodISupplicantP2pIfaceCallbackOnDeviceFoundWithVendorElements:
+		return binder.MethodMetadata{Code: TransactionISupplicantP2pIfaceCallbackOnDeviceFoundWithVendorElements, Signature: []string{"[B", "[B", "[B", "Ljava/lang/String;", "I", "B", "I", "[B", "[B", "[B"}}, nil
+	case MethodISupplicantP2pIfaceCallbackOnGroupStartedWithParams:
+		return binder.MethodMetadata{Code: TransactionISupplicantP2pIfaceCallbackOnGroupStartedWithParams, Signature: []string{"Landroid/hardware/wifi/supplicant/P2pGroupStartedEventParams;"}}, nil
+	case MethodISupplicantP2pIfaceCallbackOnPeerClientJoined:
+		return binder.MethodMetadata{Code: TransactionISupplicantP2pIfaceCallbackOnPeerClientJoined, Signature: []string{"Landroid/hardware/wifi/supplicant/P2pPeerClientJoinedEventParams;"}}, nil
+	case MethodISupplicantP2pIfaceCallbackOnPeerClientDisconnected:
+		return binder.MethodMetadata{Code: TransactionISupplicantP2pIfaceCallbackOnPeerClientDisconnected, Signature: []string{"Landroid/hardware/wifi/supplicant/P2pPeerClientDisconnectedEventParams;"}}, nil
+	case MethodISupplicantP2pIfaceCallbackOnProvisionDiscoveryCompletedEvent:
+		return binder.MethodMetadata{Code: TransactionISupplicantP2pIfaceCallbackOnProvisionDiscoveryCompletedEvent, Signature: []string{"Landroid/hardware/wifi/supplicant/P2pProvisionDiscoveryCompletedEventParams;"}}, nil
+	case MethodISupplicantP2pIfaceCallbackOnDeviceFoundWithParams:
+		return binder.MethodMetadata{Code: TransactionISupplicantP2pIfaceCallbackOnDeviceFoundWithParams, Signature: []string{"Landroid/hardware/wifi/supplicant/P2pDeviceFoundEventParams;"}}, nil
+	case MethodISupplicantP2pIfaceCallbackOnGoNegotiationRequestWithParams:
+		return binder.MethodMetadata{Code: TransactionISupplicantP2pIfaceCallbackOnGoNegotiationRequestWithParams, Signature: []string{"Landroid/hardware/wifi/supplicant/P2pGoNegotiationReqEventParams;"}}, nil
+	case MethodISupplicantP2pIfaceCallbackOnInvitationReceivedWithParams:
+		return binder.MethodMetadata{Code: TransactionISupplicantP2pIfaceCallbackOnInvitationReceivedWithParams, Signature: []string{"Landroid/hardware/wifi/supplicant/P2pInvitationEventParams;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SupplicantP2pIfaceCallbackStub) OnTransaction(

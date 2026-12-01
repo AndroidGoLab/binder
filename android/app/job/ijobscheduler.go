@@ -94,36 +94,37 @@ func (p *JobSchedulerProxy) Schedule(
 	namespace string,
 	job JobInfo,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIJobScheduler, MethodIJobSchedulerSchedule)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerSchedule, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/app/job/JobInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerSchedule, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobScheduler+"."+MethodIJobSchedulerSchedule, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIJobScheduler)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobScheduler, MethodIJobSchedulerSchedule)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/app/job/JobInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(namespace)
 		_data.WriteInt32(1)
 		if _err := job.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerSchedule, _di, _err)
 				}
 			case 0:
@@ -136,13 +137,7 @@ func (p *JobSchedulerProxy) Schedule(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobScheduler, MethodIJobSchedulerSchedule)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIJobScheduler, MethodIJobSchedulerSchedule, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -184,26 +179,27 @@ func (p *JobSchedulerProxy) Enqueue(
 	job JobInfo,
 	work JobWorkItem,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIJobScheduler, MethodIJobSchedulerEnqueue)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerEnqueue, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/app/job/JobInfo;", "Landroid/app/job/JobWorkItem;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerEnqueue, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobScheduler+"."+MethodIJobSchedulerEnqueue, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIJobScheduler)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobScheduler, MethodIJobSchedulerEnqueue)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/app/job/JobInfo;",
-		"Landroid/app/job/JobWorkItem;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(namespace)
 		_data.WriteInt32(1)
 		if _err := job.MarshalParcel(ctx, _data); _err != nil {
@@ -214,11 +210,10 @@ func (p *JobSchedulerProxy) Enqueue(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerEnqueue, _di, _err)
 				}
 			case 0:
@@ -236,13 +231,7 @@ func (p *JobSchedulerProxy) Enqueue(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobScheduler, MethodIJobSchedulerEnqueue)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIJobScheduler, MethodIJobSchedulerEnqueue, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -285,6 +274,15 @@ func (p *JobSchedulerProxy) ScheduleAsPackage(
 	packageName string,
 	tag string,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIJobScheduler, MethodIJobSchedulerScheduleAsPackage)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerScheduleAsPackage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/app/job/JobInfo;", "Ljava/lang/String;", "I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerScheduleAsPackage, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -292,22 +290,12 @@ func (p *JobSchedulerProxy) ScheduleAsPackage(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobScheduler+"."+MethodIJobSchedulerScheduleAsPackage, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIJobScheduler)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobScheduler, MethodIJobSchedulerScheduleAsPackage)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/app/job/JobInfo;",
-		"Ljava/lang/String;",
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(namespace)
 		_data.WriteInt32(1)
 		if _err := job.MarshalParcel(ctx, _data); _err != nil {
@@ -317,11 +305,10 @@ func (p *JobSchedulerProxy) ScheduleAsPackage(
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(tag)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerScheduleAsPackage, _di, _err)
 				}
 			case 0:
@@ -340,13 +327,7 @@ func (p *JobSchedulerProxy) ScheduleAsPackage(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobScheduler, MethodIJobSchedulerScheduleAsPackage)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIJobScheduler, MethodIJobSchedulerScheduleAsPackage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -387,6 +368,14 @@ func (p *JobSchedulerProxy) Cancel(
 	namespace string,
 	jobId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIJobScheduler, MethodIJobSchedulerCancel)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerCancel, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerCancel, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -394,21 +383,14 @@ func (p *JobSchedulerProxy) Cancel(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIJobScheduler)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobScheduler, MethodIJobSchedulerCancel)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(namespace)
 		_data.WriteInt32(jobId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerCancel, _di, _err)
 				}
 			case 0:
@@ -418,13 +400,7 @@ func (p *JobSchedulerProxy) Cancel(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobScheduler, MethodIJobSchedulerCancel)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIJobScheduler, MethodIJobSchedulerCancel, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -450,6 +426,14 @@ func (p *JobSchedulerProxy) Cancel(
 func (p *JobSchedulerProxy) CancelAll(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIJobScheduler, MethodIJobSchedulerCancelAll)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerCancelAll, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerCancelAll, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -457,13 +441,18 @@ func (p *JobSchedulerProxy) CancelAll(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIJobScheduler)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobScheduler, MethodIJobSchedulerCancelAll)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIJobScheduler, MethodIJobSchedulerCancelAll, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerCancelAll, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -490,6 +479,14 @@ func (p *JobSchedulerProxy) CancelAllInNamespace(
 	ctx context.Context,
 	namespace string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIJobScheduler, MethodIJobSchedulerCancelAllInNamespace)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerCancelAllInNamespace, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerCancelAllInNamespace, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -497,19 +494,13 @@ func (p *JobSchedulerProxy) CancelAllInNamespace(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIJobScheduler)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobScheduler, MethodIJobSchedulerCancelAllInNamespace)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(namespace)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerCancelAllInNamespace, _di, _err)
 				}
 			case 0:
@@ -517,13 +508,7 @@ func (p *JobSchedulerProxy) CancelAllInNamespace(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobScheduler, MethodIJobSchedulerCancelAllInNamespace)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIJobScheduler, MethodIJobSchedulerCancelAllInNamespace, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -549,25 +534,38 @@ func (p *JobSchedulerProxy) CancelAllInNamespace(
 func (p *JobSchedulerProxy) GetAllPendingJobs(
 	ctx context.Context,
 ) (_result map[string]pm.ParceledListSlice, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIJobScheduler, MethodIJobSchedulerGetAllPendingJobs)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerGetAllPendingJobs, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerGetAllPendingJobs, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobScheduler+"."+MethodIJobSchedulerGetAllPendingJobs, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIJobScheduler)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobScheduler, MethodIJobSchedulerGetAllPendingJobs)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIJobScheduler, MethodIJobSchedulerGetAllPendingJobs, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerGetAllPendingJobs, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -626,31 +624,33 @@ func (p *JobSchedulerProxy) GetAllPendingJobsInNamespace(
 	ctx context.Context,
 	namespace string,
 ) (_result pm.ParceledListSlice, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIJobScheduler, MethodIJobSchedulerGetAllPendingJobsInNamespace)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerGetAllPendingJobsInNamespace, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerGetAllPendingJobsInNamespace, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobScheduler+"."+MethodIJobSchedulerGetAllPendingJobsInNamespace, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIJobScheduler)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobScheduler, MethodIJobSchedulerGetAllPendingJobsInNamespace)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(namespace)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerGetAllPendingJobsInNamespace, _di, _err)
 				}
 			case 0:
@@ -658,13 +658,7 @@ func (p *JobSchedulerProxy) GetAllPendingJobsInNamespace(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobScheduler, MethodIJobSchedulerGetAllPendingJobsInNamespace)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIJobScheduler, MethodIJobSchedulerGetAllPendingJobsInNamespace, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -710,33 +704,34 @@ func (p *JobSchedulerProxy) GetPendingJob(
 	namespace string,
 	jobId int32,
 ) (_result JobInfo, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIJobScheduler, MethodIJobSchedulerGetPendingJob)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerGetPendingJob, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerGetPendingJob, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobScheduler+"."+MethodIJobSchedulerGetPendingJob, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIJobScheduler)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobScheduler, MethodIJobSchedulerGetPendingJob)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(namespace)
 		_data.WriteInt32(jobId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerGetPendingJob, _di, _err)
 				}
 			case 0:
@@ -746,13 +741,7 @@ func (p *JobSchedulerProxy) GetPendingJob(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobScheduler, MethodIJobSchedulerGetPendingJob)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIJobScheduler, MethodIJobSchedulerGetPendingJob, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -798,6 +787,14 @@ func (p *JobSchedulerProxy) GetPendingJobReason(
 	namespace string,
 	jobId int32,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIJobScheduler, MethodIJobSchedulerGetPendingJobReason)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerGetPendingJobReason, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerGetPendingJobReason, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -805,21 +802,14 @@ func (p *JobSchedulerProxy) GetPendingJobReason(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIJobScheduler)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobScheduler, MethodIJobSchedulerGetPendingJobReason)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(namespace)
 		_data.WriteInt32(jobId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerGetPendingJobReason, _di, _err)
 				}
 			case 0:
@@ -829,13 +819,7 @@ func (p *JobSchedulerProxy) GetPendingJobReason(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobScheduler, MethodIJobSchedulerGetPendingJobReason)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIJobScheduler, MethodIJobSchedulerGetPendingJobReason, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -867,6 +851,14 @@ func (p *JobSchedulerProxy) CanRunUserInitiatedJobs(
 	ctx context.Context,
 	packageName string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIJobScheduler, MethodIJobSchedulerCanRunUserInitiatedJobs)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerCanRunUserInitiatedJobs, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerCanRunUserInitiatedJobs, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -874,19 +866,13 @@ func (p *JobSchedulerProxy) CanRunUserInitiatedJobs(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIJobScheduler)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobScheduler, MethodIJobSchedulerCanRunUserInitiatedJobs)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerCanRunUserInitiatedJobs, _di, _err)
 				}
 			case 0:
@@ -894,13 +880,7 @@ func (p *JobSchedulerProxy) CanRunUserInitiatedJobs(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobScheduler, MethodIJobSchedulerCanRunUserInitiatedJobs)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIJobScheduler, MethodIJobSchedulerCanRunUserInitiatedJobs, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -932,6 +912,14 @@ func (p *JobSchedulerProxy) HasRunUserInitiatedJobsPermission(
 	ctx context.Context,
 	packageName string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIJobScheduler, MethodIJobSchedulerHasRunUserInitiatedJobsPermission)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerHasRunUserInitiatedJobsPermission, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerHasRunUserInitiatedJobsPermission, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -940,21 +928,14 @@ func (p *JobSchedulerProxy) HasRunUserInitiatedJobsPermission(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIJobScheduler)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobScheduler, MethodIJobSchedulerHasRunUserInitiatedJobsPermission)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerHasRunUserInitiatedJobsPermission, _di, _err)
 				}
 			case 0:
@@ -964,13 +945,7 @@ func (p *JobSchedulerProxy) HasRunUserInitiatedJobsPermission(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobScheduler, MethodIJobSchedulerHasRunUserInitiatedJobsPermission)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIJobScheduler, MethodIJobSchedulerHasRunUserInitiatedJobsPermission, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1001,25 +976,38 @@ func (p *JobSchedulerProxy) HasRunUserInitiatedJobsPermission(
 func (p *JobSchedulerProxy) GetStartedJobs(
 	ctx context.Context,
 ) (_result []JobInfo, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIJobScheduler, MethodIJobSchedulerGetStartedJobs)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerGetStartedJobs, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerGetStartedJobs, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobScheduler+"."+MethodIJobSchedulerGetStartedJobs, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIJobScheduler)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobScheduler, MethodIJobSchedulerGetStartedJobs)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIJobScheduler, MethodIJobSchedulerGetStartedJobs, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerGetStartedJobs, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1076,6 +1064,14 @@ func (p *JobSchedulerProxy) GetStartedJobs(
 func (p *JobSchedulerProxy) GetAllJobSnapshots(
 	ctx context.Context,
 ) (_result pm.ParceledListSlice, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIJobScheduler, MethodIJobSchedulerGetAllJobSnapshots)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerGetAllJobSnapshots, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerGetAllJobSnapshots, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1083,13 +1079,18 @@ func (p *JobSchedulerProxy) GetAllJobSnapshots(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIJobScheduler)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobScheduler, MethodIJobSchedulerGetAllJobSnapshots)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIJobScheduler, MethodIJobSchedulerGetAllJobSnapshots, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerGetAllJobSnapshots, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1126,33 +1127,35 @@ func (p *JobSchedulerProxy) RegisterUserVisibleJobObserver(
 	ctx context.Context,
 	observer IUserVisibleJobObserver,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIJobScheduler, MethodIJobSchedulerRegisterUserVisibleJobObserver)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerRegisterUserVisibleJobObserver, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/job/IUserVisibleJobObserver;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerRegisterUserVisibleJobObserver, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobScheduler+"."+MethodIJobSchedulerRegisterUserVisibleJobObserver, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIJobScheduler)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobScheduler, MethodIJobSchedulerRegisterUserVisibleJobObserver)
-	_compiledDescs := []string{
-		"Landroid/app/job/IUserVisibleJobObserver;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerRegisterUserVisibleJobObserver, _di, _err)
 				}
 			case 0:
@@ -1162,13 +1165,7 @@ func (p *JobSchedulerProxy) RegisterUserVisibleJobObserver(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobScheduler, MethodIJobSchedulerRegisterUserVisibleJobObserver)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIJobScheduler, MethodIJobSchedulerRegisterUserVisibleJobObserver, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1203,33 +1200,35 @@ func (p *JobSchedulerProxy) UnregisterUserVisibleJobObserver(
 	ctx context.Context,
 	observer IUserVisibleJobObserver,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIJobScheduler, MethodIJobSchedulerUnregisterUserVisibleJobObserver)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerUnregisterUserVisibleJobObserver, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/job/IUserVisibleJobObserver;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerUnregisterUserVisibleJobObserver, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobScheduler+"."+MethodIJobSchedulerUnregisterUserVisibleJobObserver, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIJobScheduler)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobScheduler, MethodIJobSchedulerUnregisterUserVisibleJobObserver)
-	_compiledDescs := []string{
-		"Landroid/app/job/IUserVisibleJobObserver;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerUnregisterUserVisibleJobObserver, _di, _err)
 				}
 			case 0:
@@ -1239,13 +1238,7 @@ func (p *JobSchedulerProxy) UnregisterUserVisibleJobObserver(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobScheduler, MethodIJobSchedulerUnregisterUserVisibleJobObserver)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIJobScheduler, MethodIJobSchedulerUnregisterUserVisibleJobObserver, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1281,6 +1274,14 @@ func (p *JobSchedulerProxy) NotePendingUserRequestedAppStop(
 	packageName string,
 	debugReason string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIJobScheduler, MethodIJobSchedulerNotePendingUserRequestedAppStop)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerNotePendingUserRequestedAppStop, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerNotePendingUserRequestedAppStop, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1289,23 +1290,15 @@ func (p *JobSchedulerProxy) NotePendingUserRequestedAppStop(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIJobScheduler)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobScheduler, MethodIJobSchedulerNotePendingUserRequestedAppStop)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(debugReason)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIJobScheduler+"."+MethodIJobSchedulerNotePendingUserRequestedAppStop, _di, _err)
 				}
 			case 0:
@@ -1317,13 +1310,7 @@ func (p *JobSchedulerProxy) NotePendingUserRequestedAppStop(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobScheduler, MethodIJobSchedulerNotePendingUserRequestedAppStop)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIJobScheduler, MethodIJobSchedulerNotePendingUserRequestedAppStop, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1354,9 +1341,63 @@ type JobSchedulerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*JobSchedulerStub)(nil)
+var _ binder.MethodResolver = (*JobSchedulerStub)(nil)
 
 func (s *JobSchedulerStub) Descriptor() string {
 	return DescriptorIJobScheduler
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*JobSchedulerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIJobScheduler {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIJobScheduler, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIJobSchedulerSchedule:
+		return binder.MethodMetadata{Code: TransactionIJobSchedulerSchedule, Signature: []string{"Ljava/lang/String;", "Landroid/app/job/JobInfo;"}}, nil
+	case MethodIJobSchedulerEnqueue:
+		return binder.MethodMetadata{Code: TransactionIJobSchedulerEnqueue, Signature: []string{"Ljava/lang/String;", "Landroid/app/job/JobInfo;", "Landroid/app/job/JobWorkItem;"}}, nil
+	case MethodIJobSchedulerScheduleAsPackage:
+		return binder.MethodMetadata{Code: TransactionIJobSchedulerScheduleAsPackage, Signature: []string{"Ljava/lang/String;", "Landroid/app/job/JobInfo;", "Ljava/lang/String;", "I", "Ljava/lang/String;"}}, nil
+	case MethodIJobSchedulerCancel:
+		return binder.MethodMetadata{Code: TransactionIJobSchedulerCancel, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIJobSchedulerCancelAll:
+		return binder.MethodMetadata{Code: TransactionIJobSchedulerCancelAll, Signature: []string{}}, nil
+	case MethodIJobSchedulerCancelAllInNamespace:
+		return binder.MethodMetadata{Code: TransactionIJobSchedulerCancelAllInNamespace, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIJobSchedulerGetAllPendingJobs:
+		return binder.MethodMetadata{Code: TransactionIJobSchedulerGetAllPendingJobs, Signature: []string{}}, nil
+	case MethodIJobSchedulerGetAllPendingJobsInNamespace:
+		return binder.MethodMetadata{Code: TransactionIJobSchedulerGetAllPendingJobsInNamespace, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIJobSchedulerGetPendingJob:
+		return binder.MethodMetadata{Code: TransactionIJobSchedulerGetPendingJob, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIJobSchedulerGetPendingJobReason:
+		return binder.MethodMetadata{Code: TransactionIJobSchedulerGetPendingJobReason, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIJobSchedulerCanRunUserInitiatedJobs:
+		return binder.MethodMetadata{Code: TransactionIJobSchedulerCanRunUserInitiatedJobs, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIJobSchedulerHasRunUserInitiatedJobsPermission:
+		return binder.MethodMetadata{Code: TransactionIJobSchedulerHasRunUserInitiatedJobsPermission, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIJobSchedulerGetStartedJobs:
+		return binder.MethodMetadata{Code: TransactionIJobSchedulerGetStartedJobs, Signature: []string{}}, nil
+	case MethodIJobSchedulerGetAllJobSnapshots:
+		return binder.MethodMetadata{Code: TransactionIJobSchedulerGetAllJobSnapshots, Signature: []string{}}, nil
+	case MethodIJobSchedulerRegisterUserVisibleJobObserver:
+		return binder.MethodMetadata{Code: TransactionIJobSchedulerRegisterUserVisibleJobObserver, Signature: []string{"Landroid/app/job/IUserVisibleJobObserver;"}}, nil
+	case MethodIJobSchedulerUnregisterUserVisibleJobObserver:
+		return binder.MethodMetadata{Code: TransactionIJobSchedulerUnregisterUserVisibleJobObserver, Signature: []string{"Landroid/app/job/IUserVisibleJobObserver;"}}, nil
+	case MethodIJobSchedulerNotePendingUserRequestedAppStop:
+		return binder.MethodMetadata{Code: TransactionIJobSchedulerNotePendingUserRequestedAppStop, Signature: []string{"Ljava/lang/String;", "I", "Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *JobSchedulerStub) OnTransaction(

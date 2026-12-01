@@ -45,6 +45,14 @@ func (p *HdmiConnectionCallbackProxy) OnHotplugEvent(
 	connected bool,
 	portId int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIHdmiConnectionCallback, MethodIHdmiConnectionCallbackOnHotplugEvent, binder.MethodMetadata{Code: TransactionIHdmiConnectionCallbackOnHotplugEvent, Signature: []string{"Z", "I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIHdmiConnectionCallback+"."+MethodIHdmiConnectionCallbackOnHotplugEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIHdmiConnectionCallback+"."+MethodIHdmiConnectionCallbackOnHotplugEvent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -52,21 +60,14 @@ func (p *HdmiConnectionCallbackProxy) OnHotplugEvent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHdmiConnectionCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHdmiConnectionCallback, MethodIHdmiConnectionCallbackOnHotplugEvent)
-	_compiledDescs := []string{
-		"Z",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(connected)
 		_data.WriteInt32(portId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHdmiConnectionCallback+"."+MethodIHdmiConnectionCallbackOnHotplugEvent, _di, _err)
 				}
 			case 0:
@@ -76,13 +77,7 @@ func (p *HdmiConnectionCallbackProxy) OnHotplugEvent(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHdmiConnectionCallback, MethodIHdmiConnectionCallbackOnHotplugEvent, TransactionIHdmiConnectionCallbackOnHotplugEvent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiConnectionCallback, MethodIHdmiConnectionCallbackOnHotplugEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -102,9 +97,31 @@ type HdmiConnectionCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*HdmiConnectionCallbackStub)(nil)
+var _ binder.MethodResolver = (*HdmiConnectionCallbackStub)(nil)
 
 func (s *HdmiConnectionCallbackStub) Descriptor() string {
 	return DescriptorIHdmiConnectionCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*HdmiConnectionCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIHdmiConnectionCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIHdmiConnectionCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIHdmiConnectionCallbackOnHotplugEvent:
+		return binder.MethodMetadata{Code: TransactionIHdmiConnectionCallbackOnHotplugEvent, Signature: []string{"Z", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *HdmiConnectionCallbackStub) OnTransaction(

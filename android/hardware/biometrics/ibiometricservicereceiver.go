@@ -59,6 +59,14 @@ func (p *BiometricServiceReceiverProxy) OnAuthenticationSucceeded(
 	ctx context.Context,
 	authenticationType int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBiometricServiceReceiver, MethodIBiometricServiceReceiverOnAuthenticationSucceeded)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBiometricServiceReceiver+"."+MethodIBiometricServiceReceiverOnAuthenticationSucceeded, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBiometricServiceReceiver+"."+MethodIBiometricServiceReceiverOnAuthenticationSucceeded, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -66,19 +74,13 @@ func (p *BiometricServiceReceiverProxy) OnAuthenticationSucceeded(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBiometricServiceReceiver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBiometricServiceReceiver, MethodIBiometricServiceReceiverOnAuthenticationSucceeded)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(authenticationType)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBiometricServiceReceiver+"."+MethodIBiometricServiceReceiverOnAuthenticationSucceeded, _di, _err)
 				}
 			case 0:
@@ -86,13 +88,7 @@ func (p *BiometricServiceReceiverProxy) OnAuthenticationSucceeded(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricServiceReceiver, MethodIBiometricServiceReceiverOnAuthenticationSucceeded)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricServiceReceiver, MethodIBiometricServiceReceiverOnAuthenticationSucceeded, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -107,6 +103,14 @@ func (p *BiometricServiceReceiverProxy) OnAuthenticationSucceeded(
 func (p *BiometricServiceReceiverProxy) OnAuthenticationFailed(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBiometricServiceReceiver, MethodIBiometricServiceReceiverOnAuthenticationFailed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBiometricServiceReceiver+"."+MethodIBiometricServiceReceiverOnAuthenticationFailed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBiometricServiceReceiver+"."+MethodIBiometricServiceReceiverOnAuthenticationFailed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -114,13 +118,18 @@ func (p *BiometricServiceReceiverProxy) OnAuthenticationFailed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBiometricServiceReceiver)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricServiceReceiver, MethodIBiometricServiceReceiverOnAuthenticationFailed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricServiceReceiver, MethodIBiometricServiceReceiverOnAuthenticationFailed, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBiometricServiceReceiver+"."+MethodIBiometricServiceReceiverOnAuthenticationFailed, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -138,6 +147,14 @@ func (p *BiometricServiceReceiverProxy) OnError(
 	error_ int32,
 	vendorCode int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBiometricServiceReceiver, MethodIBiometricServiceReceiverOnError)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBiometricServiceReceiver+"."+MethodIBiometricServiceReceiverOnError, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBiometricServiceReceiver+"."+MethodIBiometricServiceReceiverOnError, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -145,23 +162,15 @@ func (p *BiometricServiceReceiverProxy) OnError(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBiometricServiceReceiver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBiometricServiceReceiver, MethodIBiometricServiceReceiverOnError)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(modality)
 		_data.WriteInt32(error_)
 		_data.WriteInt32(vendorCode)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBiometricServiceReceiver+"."+MethodIBiometricServiceReceiverOnError, _di, _err)
 				}
 			case 0:
@@ -173,13 +182,7 @@ func (p *BiometricServiceReceiverProxy) OnError(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricServiceReceiver, MethodIBiometricServiceReceiverOnError)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricServiceReceiver, MethodIBiometricServiceReceiverOnError, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -196,6 +199,14 @@ func (p *BiometricServiceReceiverProxy) OnAcquired(
 	acquiredInfo int32,
 	message string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBiometricServiceReceiver, MethodIBiometricServiceReceiverOnAcquired)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBiometricServiceReceiver+"."+MethodIBiometricServiceReceiverOnAcquired, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBiometricServiceReceiver+"."+MethodIBiometricServiceReceiverOnAcquired, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -203,21 +214,14 @@ func (p *BiometricServiceReceiverProxy) OnAcquired(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBiometricServiceReceiver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBiometricServiceReceiver, MethodIBiometricServiceReceiverOnAcquired)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(acquiredInfo)
 		_data.WriteString16(message)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBiometricServiceReceiver+"."+MethodIBiometricServiceReceiverOnAcquired, _di, _err)
 				}
 			case 0:
@@ -227,13 +231,7 @@ func (p *BiometricServiceReceiverProxy) OnAcquired(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricServiceReceiver, MethodIBiometricServiceReceiverOnAcquired)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricServiceReceiver, MethodIBiometricServiceReceiverOnAcquired, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -249,6 +247,14 @@ func (p *BiometricServiceReceiverProxy) OnDialogDismissed(
 	ctx context.Context,
 	reason int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBiometricServiceReceiver, MethodIBiometricServiceReceiverOnDialogDismissed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBiometricServiceReceiver+"."+MethodIBiometricServiceReceiverOnDialogDismissed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBiometricServiceReceiver+"."+MethodIBiometricServiceReceiverOnDialogDismissed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -256,19 +262,13 @@ func (p *BiometricServiceReceiverProxy) OnDialogDismissed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBiometricServiceReceiver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBiometricServiceReceiver, MethodIBiometricServiceReceiverOnDialogDismissed)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(reason)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBiometricServiceReceiver+"."+MethodIBiometricServiceReceiverOnDialogDismissed, _di, _err)
 				}
 			case 0:
@@ -276,13 +276,7 @@ func (p *BiometricServiceReceiverProxy) OnDialogDismissed(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricServiceReceiver, MethodIBiometricServiceReceiverOnDialogDismissed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricServiceReceiver, MethodIBiometricServiceReceiverOnDialogDismissed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -298,6 +292,14 @@ func (p *BiometricServiceReceiverProxy) OnSystemEvent(
 	ctx context.Context,
 	event int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBiometricServiceReceiver, MethodIBiometricServiceReceiverOnSystemEvent)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBiometricServiceReceiver+"."+MethodIBiometricServiceReceiverOnSystemEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBiometricServiceReceiver+"."+MethodIBiometricServiceReceiverOnSystemEvent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -305,19 +307,13 @@ func (p *BiometricServiceReceiverProxy) OnSystemEvent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBiometricServiceReceiver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBiometricServiceReceiver, MethodIBiometricServiceReceiverOnSystemEvent)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(event)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBiometricServiceReceiver+"."+MethodIBiometricServiceReceiverOnSystemEvent, _di, _err)
 				}
 			case 0:
@@ -325,13 +321,7 @@ func (p *BiometricServiceReceiverProxy) OnSystemEvent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricServiceReceiver, MethodIBiometricServiceReceiverOnSystemEvent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricServiceReceiver, MethodIBiometricServiceReceiverOnSystemEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -351,9 +341,41 @@ type BiometricServiceReceiverStub struct {
 }
 
 var _ binder.TransactionReceiver = (*BiometricServiceReceiverStub)(nil)
+var _ binder.MethodResolver = (*BiometricServiceReceiverStub)(nil)
 
 func (s *BiometricServiceReceiverStub) Descriptor() string {
 	return DescriptorIBiometricServiceReceiver
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*BiometricServiceReceiverStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIBiometricServiceReceiver {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIBiometricServiceReceiver, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIBiometricServiceReceiverOnAuthenticationSucceeded:
+		return binder.MethodMetadata{Code: TransactionIBiometricServiceReceiverOnAuthenticationSucceeded, Signature: []string{"I"}}, nil
+	case MethodIBiometricServiceReceiverOnAuthenticationFailed:
+		return binder.MethodMetadata{Code: TransactionIBiometricServiceReceiverOnAuthenticationFailed, Signature: []string{}}, nil
+	case MethodIBiometricServiceReceiverOnError:
+		return binder.MethodMetadata{Code: TransactionIBiometricServiceReceiverOnError, Signature: []string{"I", "I", "I"}}, nil
+	case MethodIBiometricServiceReceiverOnAcquired:
+		return binder.MethodMetadata{Code: TransactionIBiometricServiceReceiverOnAcquired, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodIBiometricServiceReceiverOnDialogDismissed:
+		return binder.MethodMetadata{Code: TransactionIBiometricServiceReceiverOnDialogDismissed, Signature: []string{"I"}}, nil
+	case MethodIBiometricServiceReceiverOnSystemEvent:
+		return binder.MethodMetadata{Code: TransactionIBiometricServiceReceiverOnSystemEvent, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *BiometricServiceReceiverStub) OnTransaction(

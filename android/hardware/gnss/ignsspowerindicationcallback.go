@@ -56,6 +56,14 @@ func (p *GnssPowerIndicationCallbackProxy) SetCapabilitiesCb(
 	ctx context.Context,
 	capabilities int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIGnssPowerIndicationCallback, MethodIGnssPowerIndicationCallbackSetCapabilitiesCb, binder.MethodMetadata{Code: TransactionIGnssPowerIndicationCallbackSetCapabilitiesCb, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGnssPowerIndicationCallback+"."+MethodIGnssPowerIndicationCallbackSetCapabilitiesCb, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGnssPowerIndicationCallback+"."+MethodIGnssPowerIndicationCallbackSetCapabilitiesCb, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -63,19 +71,13 @@ func (p *GnssPowerIndicationCallbackProxy) SetCapabilitiesCb(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGnssPowerIndicationCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssPowerIndicationCallback, MethodIGnssPowerIndicationCallbackSetCapabilitiesCb)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(capabilities)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnssPowerIndicationCallback+"."+MethodIGnssPowerIndicationCallbackSetCapabilitiesCb, _di, _err)
 				}
 			case 0:
@@ -83,13 +85,7 @@ func (p *GnssPowerIndicationCallbackProxy) SetCapabilitiesCb(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssPowerIndicationCallback, MethodIGnssPowerIndicationCallbackSetCapabilitiesCb, TransactionIGnssPowerIndicationCallbackSetCapabilitiesCb)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssPowerIndicationCallback, MethodIGnssPowerIndicationCallbackSetCapabilitiesCb, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -116,6 +112,14 @@ func (p *GnssPowerIndicationCallbackProxy) GnssPowerStatsCb(
 	ctx context.Context,
 	gnssPowerStats GnssPowerStats,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIGnssPowerIndicationCallback, MethodIGnssPowerIndicationCallbackGnssPowerStatsCb, binder.MethodMetadata{Code: TransactionIGnssPowerIndicationCallbackGnssPowerStatsCb, Signature: []string{"Landroid/hardware/gnss/GnssPowerStats;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGnssPowerIndicationCallback+"."+MethodIGnssPowerIndicationCallbackGnssPowerStatsCb, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/gnss/GnssPowerStats;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGnssPowerIndicationCallback+"."+MethodIGnssPowerIndicationCallbackGnssPowerStatsCb, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -123,22 +127,16 @@ func (p *GnssPowerIndicationCallbackProxy) GnssPowerStatsCb(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGnssPowerIndicationCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssPowerIndicationCallback, MethodIGnssPowerIndicationCallbackGnssPowerStatsCb)
-	_compiledDescs := []string{
-		"Landroid/hardware/gnss/GnssPowerStats;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := gnssPowerStats.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnssPowerIndicationCallback+"."+MethodIGnssPowerIndicationCallbackGnssPowerStatsCb, _di, _err)
 				}
 			case 0:
@@ -149,13 +147,7 @@ func (p *GnssPowerIndicationCallbackProxy) GnssPowerStatsCb(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssPowerIndicationCallback, MethodIGnssPowerIndicationCallbackGnssPowerStatsCb, TransactionIGnssPowerIndicationCallbackGnssPowerStatsCb)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssPowerIndicationCallback, MethodIGnssPowerIndicationCallbackGnssPowerStatsCb, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -175,9 +167,33 @@ type GnssPowerIndicationCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*GnssPowerIndicationCallbackStub)(nil)
+var _ binder.MethodResolver = (*GnssPowerIndicationCallbackStub)(nil)
 
 func (s *GnssPowerIndicationCallbackStub) Descriptor() string {
 	return DescriptorIGnssPowerIndicationCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*GnssPowerIndicationCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIGnssPowerIndicationCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIGnssPowerIndicationCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIGnssPowerIndicationCallbackSetCapabilitiesCb:
+		return binder.MethodMetadata{Code: TransactionIGnssPowerIndicationCallbackSetCapabilitiesCb, Signature: []string{"I"}}, nil
+	case MethodIGnssPowerIndicationCallbackGnssPowerStatsCb:
+		return binder.MethodMetadata{Code: TransactionIGnssPowerIndicationCallbackGnssPowerStatsCb, Signature: []string{"Landroid/hardware/gnss/GnssPowerStats;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *GnssPowerIndicationCallbackStub) OnTransaction(

@@ -367,6 +367,23 @@ func (b android14DisplayBinder) ResolveCode(
 	return b.IBinder.ResolveCode(ctx, descriptor, method)
 }
 
+// ResolveMethod selects the verified native Android 14 codes for this display operation.
+//
+// Example: getDisplayState must not be resolved from framework Java tables.
+func (b android14DisplayBinder) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if descriptor == DescriptorISurfaceComposer {
+		switch method {
+		case MethodISurfaceComposerGetPhysicalDisplayToken, MethodISurfaceComposerGetDisplayState, MethodISurfaceComposerGetStaticDisplayInfo:
+			return (*SurfaceComposerStub)(nil).ResolveMethod(ctx, descriptor, method)
+		}
+	}
+	return b.IBinder.ResolveMethod(ctx, descriptor, method)
+}
+
 // readAndroid10DisplayInfo reads the 64-bit native Android 10 DisplayInfo layout.
 //
 // Example: decode one entry of a getDisplayConfigs reply.

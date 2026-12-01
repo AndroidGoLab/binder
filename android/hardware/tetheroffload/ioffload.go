@@ -71,37 +71,37 @@ func (p *OffloadProxy) InitOffload(
 	fd2 int32,
 	cb ITetheringOffloadCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIOffload, MethodIOffloadInitOffload, binder.MethodMetadata{Code: TransactionIOffloadInitOffload, Signature: []string{"Landroid/os/ParcelFileDescriptor;", "Landroid/os/ParcelFileDescriptor;", "Landroid/hardware/tetheroffload/ITetheringOffloadCallback;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOffload+"."+MethodIOffloadInitOffload, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/ParcelFileDescriptor;", "Landroid/os/ParcelFileDescriptor;", "Landroid/hardware/tetheroffload/ITetheringOffloadCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOffload+"."+MethodIOffloadInitOffload, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOffload+"."+MethodIOffloadInitOffload, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIOffload)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOffload, MethodIOffloadInitOffload)
-	_compiledDescs := []string{
-		"Landroid/os/ParcelFileDescriptor;",
-		"Landroid/os/ParcelFileDescriptor;",
-		"Landroid/hardware/tetheroffload/ITetheringOffloadCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteParcelFileDescriptor(fd1)
 		_data.WriteParcelFileDescriptor(fd2)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOffload+"."+MethodIOffloadInitOffload, _di, _err)
 				}
 			case 0:
@@ -115,13 +115,7 @@ func (p *OffloadProxy) InitOffload(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIOffload, MethodIOffloadInitOffload, TransactionIOffloadInitOffload)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOffload, MethodIOffloadInitOffload, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -155,6 +149,14 @@ func (p *OffloadProxy) InitOffload(
 func (p *OffloadProxy) StopOffload(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIOffload, MethodIOffloadStopOffload, binder.MethodMetadata{Code: TransactionIOffloadStopOffload, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOffload+"."+MethodIOffloadStopOffload, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOffload+"."+MethodIOffloadStopOffload, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -162,13 +164,18 @@ func (p *OffloadProxy) StopOffload(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOffload)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIOffload, MethodIOffloadStopOffload, TransactionIOffloadStopOffload)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOffload, MethodIOffloadStopOffload, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOffload+"."+MethodIOffloadStopOffload, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -195,6 +202,14 @@ func (p *OffloadProxy) SetLocalPrefixes(
 	ctx context.Context,
 	prefixes []string,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIOffload, MethodIOffloadSetLocalPrefixes, binder.MethodMetadata{Code: TransactionIOffloadSetLocalPrefixes, Signature: []string{"[Ljava/lang/String;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOffload+"."+MethodIOffloadSetLocalPrefixes, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOffload+"."+MethodIOffloadSetLocalPrefixes, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -202,12 +217,7 @@ func (p *OffloadProxy) SetLocalPrefixes(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOffload)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOffload, MethodIOffloadSetLocalPrefixes)
-	_compiledDescs := []string{
-		"[Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		{
 			_data.WriteInt32(int32(len(prefixes)))
 			for _, _item := range prefixes {
@@ -215,11 +225,10 @@ func (p *OffloadProxy) SetLocalPrefixes(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOffload+"."+MethodIOffloadSetLocalPrefixes, _di, _err)
 				}
 			case 0:
@@ -232,13 +241,7 @@ func (p *OffloadProxy) SetLocalPrefixes(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIOffload, MethodIOffloadSetLocalPrefixes, TransactionIOffloadSetLocalPrefixes)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOffload, MethodIOffloadSetLocalPrefixes, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -265,6 +268,14 @@ func (p *OffloadProxy) GetForwardedStats(
 	ctx context.Context,
 	upstream string,
 ) (_result ForwardedStats, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIOffload, MethodIOffloadGetForwardedStats, binder.MethodMetadata{Code: TransactionIOffloadGetForwardedStats, Signature: []string{"Ljava/lang/String;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOffload+"."+MethodIOffloadGetForwardedStats, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIOffload+"."+MethodIOffloadGetForwardedStats, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -272,19 +283,13 @@ func (p *OffloadProxy) GetForwardedStats(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOffload)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOffload, MethodIOffloadGetForwardedStats)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(upstream)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOffload+"."+MethodIOffloadGetForwardedStats, _di, _err)
 				}
 			case 0:
@@ -292,13 +297,7 @@ func (p *OffloadProxy) GetForwardedStats(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIOffload, MethodIOffloadGetForwardedStats, TransactionIOffloadGetForwardedStats)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOffload, MethodIOffloadGetForwardedStats, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -337,6 +336,14 @@ func (p *OffloadProxy) SetDataWarningAndLimit(
 	warningBytes int64,
 	limitBytes int64,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIOffload, MethodIOffloadSetDataWarningAndLimit, binder.MethodMetadata{Code: TransactionIOffloadSetDataWarningAndLimit, Signature: []string{"Ljava/lang/String;", "J", "J"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOffload+"."+MethodIOffloadSetDataWarningAndLimit, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "J", "J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOffload+"."+MethodIOffloadSetDataWarningAndLimit, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -344,23 +351,15 @@ func (p *OffloadProxy) SetDataWarningAndLimit(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOffload)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOffload, MethodIOffloadSetDataWarningAndLimit)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"J",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(upstream)
 		_data.WriteInt64(warningBytes)
 		_data.WriteInt64(limitBytes)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOffload+"."+MethodIOffloadSetDataWarningAndLimit, _di, _err)
 				}
 			case 0:
@@ -372,13 +371,7 @@ func (p *OffloadProxy) SetDataWarningAndLimit(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIOffload, MethodIOffloadSetDataWarningAndLimit, TransactionIOffloadSetDataWarningAndLimit)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOffload, MethodIOffloadSetDataWarningAndLimit, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -408,6 +401,14 @@ func (p *OffloadProxy) SetUpstreamParameters(
 	v4Gw string,
 	v6Gws []string,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIOffload, MethodIOffloadSetUpstreamParameters, binder.MethodMetadata{Code: TransactionIOffloadSetUpstreamParameters, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "[Ljava/lang/String;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOffload+"."+MethodIOffloadSetUpstreamParameters, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "[Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOffload+"."+MethodIOffloadSetUpstreamParameters, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -415,15 +416,7 @@ func (p *OffloadProxy) SetUpstreamParameters(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOffload)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOffload, MethodIOffloadSetUpstreamParameters)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"[Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(iface)
 		_data.WriteString16(v4Addr)
 		_data.WriteString16(v4Gw)
@@ -434,11 +427,10 @@ func (p *OffloadProxy) SetUpstreamParameters(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOffload+"."+MethodIOffloadSetUpstreamParameters, _di, _err)
 				}
 			case 0:
@@ -457,13 +449,7 @@ func (p *OffloadProxy) SetUpstreamParameters(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIOffload, MethodIOffloadSetUpstreamParameters, TransactionIOffloadSetUpstreamParameters)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOffload, MethodIOffloadSetUpstreamParameters, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -491,6 +477,14 @@ func (p *OffloadProxy) AddDownstream(
 	iface string,
 	prefix string,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIOffload, MethodIOffloadAddDownstream, binder.MethodMetadata{Code: TransactionIOffloadAddDownstream, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOffload+"."+MethodIOffloadAddDownstream, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOffload+"."+MethodIOffloadAddDownstream, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -498,21 +492,14 @@ func (p *OffloadProxy) AddDownstream(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOffload)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOffload, MethodIOffloadAddDownstream)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(iface)
 		_data.WriteString16(prefix)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOffload+"."+MethodIOffloadAddDownstream, _di, _err)
 				}
 			case 0:
@@ -522,13 +509,7 @@ func (p *OffloadProxy) AddDownstream(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIOffload, MethodIOffloadAddDownstream, TransactionIOffloadAddDownstream)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOffload, MethodIOffloadAddDownstream, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -556,6 +537,14 @@ func (p *OffloadProxy) RemoveDownstream(
 	iface string,
 	prefix string,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIOffload, MethodIOffloadRemoveDownstream, binder.MethodMetadata{Code: TransactionIOffloadRemoveDownstream, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOffload+"."+MethodIOffloadRemoveDownstream, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOffload+"."+MethodIOffloadRemoveDownstream, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -563,21 +552,14 @@ func (p *OffloadProxy) RemoveDownstream(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOffload)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOffload, MethodIOffloadRemoveDownstream)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(iface)
 		_data.WriteString16(prefix)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOffload+"."+MethodIOffloadRemoveDownstream, _di, _err)
 				}
 			case 0:
@@ -587,13 +569,7 @@ func (p *OffloadProxy) RemoveDownstream(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIOffload, MethodIOffloadRemoveDownstream, TransactionIOffloadRemoveDownstream)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOffload, MethodIOffloadRemoveDownstream, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -624,9 +600,45 @@ type OffloadStub struct {
 }
 
 var _ binder.TransactionReceiver = (*OffloadStub)(nil)
+var _ binder.MethodResolver = (*OffloadStub)(nil)
 
 func (s *OffloadStub) Descriptor() string {
 	return DescriptorIOffload
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*OffloadStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIOffload {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIOffload, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIOffloadInitOffload:
+		return binder.MethodMetadata{Code: TransactionIOffloadInitOffload, Signature: []string{"Landroid/os/ParcelFileDescriptor;", "Landroid/os/ParcelFileDescriptor;", "Landroid/hardware/tetheroffload/ITetheringOffloadCallback;"}}, nil
+	case MethodIOffloadStopOffload:
+		return binder.MethodMetadata{Code: TransactionIOffloadStopOffload, Signature: []string{}}, nil
+	case MethodIOffloadSetLocalPrefixes:
+		return binder.MethodMetadata{Code: TransactionIOffloadSetLocalPrefixes, Signature: []string{"[Ljava/lang/String;"}}, nil
+	case MethodIOffloadGetForwardedStats:
+		return binder.MethodMetadata{Code: TransactionIOffloadGetForwardedStats, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIOffloadSetDataWarningAndLimit:
+		return binder.MethodMetadata{Code: TransactionIOffloadSetDataWarningAndLimit, Signature: []string{"Ljava/lang/String;", "J", "J"}}, nil
+	case MethodIOffloadSetUpstreamParameters:
+		return binder.MethodMetadata{Code: TransactionIOffloadSetUpstreamParameters, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "[Ljava/lang/String;"}}, nil
+	case MethodIOffloadAddDownstream:
+		return binder.MethodMetadata{Code: TransactionIOffloadAddDownstream, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIOffloadRemoveDownstream:
+		return binder.MethodMetadata{Code: TransactionIOffloadRemoveDownstream, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *OffloadStub) OnTransaction(

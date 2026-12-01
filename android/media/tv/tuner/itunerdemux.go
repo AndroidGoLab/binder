@@ -72,33 +72,35 @@ func (p *TunerDemuxProxy) SetFrontendDataSource(
 	ctx context.Context,
 	frontend ITunerFrontend,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITunerDemux, MethodITunerDemuxSetFrontendDataSource)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITunerDemux+"."+MethodITunerDemuxSetFrontendDataSource, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/tv/tuner/ITunerFrontend;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITunerDemux+"."+MethodITunerDemuxSetFrontendDataSource, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerDemux+"."+MethodITunerDemuxSetFrontendDataSource, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITunerDemux)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITunerDemux, MethodITunerDemuxSetFrontendDataSource)
-	_compiledDescs := []string{
-		"Landroid/media/tv/tuner/ITunerFrontend;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(frontend), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerDemux+"."+MethodITunerDemuxSetFrontendDataSource, _di, _err)
 				}
 			case 0:
@@ -108,13 +110,7 @@ func (p *TunerDemuxProxy) SetFrontendDataSource(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerDemux, MethodITunerDemuxSetFrontendDataSource)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerDemux, MethodITunerDemuxSetFrontendDataSource, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -149,6 +145,14 @@ func (p *TunerDemuxProxy) SetFrontendDataSourceById(
 	ctx context.Context,
 	frontendId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITunerDemux, MethodITunerDemuxSetFrontendDataSourceById)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITunerDemux+"."+MethodITunerDemuxSetFrontendDataSourceById, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITunerDemux+"."+MethodITunerDemuxSetFrontendDataSourceById, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -156,19 +160,13 @@ func (p *TunerDemuxProxy) SetFrontendDataSourceById(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITunerDemux)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITunerDemux, MethodITunerDemuxSetFrontendDataSourceById)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(frontendId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerDemux+"."+MethodITunerDemuxSetFrontendDataSourceById, _di, _err)
 				}
 			case 0:
@@ -176,13 +174,7 @@ func (p *TunerDemuxProxy) SetFrontendDataSourceById(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerDemux, MethodITunerDemuxSetFrontendDataSourceById)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerDemux, MethodITunerDemuxSetFrontendDataSourceById, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -211,26 +203,27 @@ func (p *TunerDemuxProxy) OpenFilter(
 	bufferSize int32,
 	cb ITunerFilterCallback,
 ) (_result ITunerFilter, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITunerDemux, MethodITunerDemuxOpenFilter)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorITunerDemux+"."+MethodITunerDemuxOpenFilter, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/tv/tuner/DemuxFilterType;", "I", "Landroid/media/tv/tuner/ITunerFilterCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorITunerDemux+"."+MethodITunerDemuxOpenFilter, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerDemux+"."+MethodITunerDemuxOpenFilter, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITunerDemux)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITunerDemux, MethodITunerDemuxOpenFilter)
-	_compiledDescs := []string{
-		"Landroid/hardware/tv/tuner/DemuxFilterType;",
-		"I",
-		"Landroid/media/tv/tuner/ITunerFilterCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := type_.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -240,11 +233,10 @@ func (p *TunerDemuxProxy) OpenFilter(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerDemux+"."+MethodITunerDemuxOpenFilter, _di, _err)
 				}
 			case 0:
@@ -261,13 +253,7 @@ func (p *TunerDemuxProxy) OpenFilter(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerDemux, MethodITunerDemuxOpenFilter)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITunerDemux, MethodITunerDemuxOpenFilter, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -309,25 +295,38 @@ func (p *TunerDemuxProxy) OpenFilter(
 func (p *TunerDemuxProxy) OpenTimeFilter(
 	ctx context.Context,
 ) (_result ITunerTimeFilter, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITunerDemux, MethodITunerDemuxOpenTimeFilter)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorITunerDemux+"."+MethodITunerDemuxOpenTimeFilter, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorITunerDemux+"."+MethodITunerDemuxOpenTimeFilter, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerDemux+"."+MethodITunerDemuxOpenTimeFilter, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITunerDemux)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerDemux, MethodITunerDemuxOpenTimeFilter)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITunerDemux, MethodITunerDemuxOpenTimeFilter, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerDemux+"."+MethodITunerDemuxOpenTimeFilter, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -370,33 +369,35 @@ func (p *TunerDemuxProxy) GetAvSyncHwId(
 	ctx context.Context,
 	tunerFilter ITunerFilter,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITunerDemux, MethodITunerDemuxGetAvSyncHwId)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorITunerDemux+"."+MethodITunerDemuxGetAvSyncHwId, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/tv/tuner/ITunerFilter;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorITunerDemux+"."+MethodITunerDemuxGetAvSyncHwId, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerDemux+"."+MethodITunerDemuxGetAvSyncHwId, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITunerDemux)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITunerDemux, MethodITunerDemuxGetAvSyncHwId)
-	_compiledDescs := []string{
-		"Landroid/media/tv/tuner/ITunerFilter;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(tunerFilter), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerDemux+"."+MethodITunerDemuxGetAvSyncHwId, _di, _err)
 				}
 			case 0:
@@ -406,13 +407,7 @@ func (p *TunerDemuxProxy) GetAvSyncHwId(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerDemux, MethodITunerDemuxGetAvSyncHwId)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITunerDemux, MethodITunerDemuxGetAvSyncHwId, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -452,6 +447,14 @@ func (p *TunerDemuxProxy) GetAvSyncTime(
 	ctx context.Context,
 	avSyncHwId int32,
 ) (_result int64, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITunerDemux, MethodITunerDemuxGetAvSyncTime)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorITunerDemux+"."+MethodITunerDemuxGetAvSyncTime, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorITunerDemux+"."+MethodITunerDemuxGetAvSyncTime, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -459,19 +462,13 @@ func (p *TunerDemuxProxy) GetAvSyncTime(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITunerDemux)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITunerDemux, MethodITunerDemuxGetAvSyncTime)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(avSyncHwId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerDemux+"."+MethodITunerDemuxGetAvSyncTime, _di, _err)
 				}
 			case 0:
@@ -479,13 +476,7 @@ func (p *TunerDemuxProxy) GetAvSyncTime(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerDemux, MethodITunerDemuxGetAvSyncTime)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITunerDemux, MethodITunerDemuxGetAvSyncTime, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -519,37 +510,37 @@ func (p *TunerDemuxProxy) OpenDvr(
 	bufferSize int32,
 	cb ITunerDvrCallback,
 ) (_result ITunerDvr, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITunerDemux, MethodITunerDemuxOpenDvr)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorITunerDemux+"."+MethodITunerDemuxOpenDvr, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"B", "I", "Landroid/media/tv/tuner/ITunerDvrCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorITunerDemux+"."+MethodITunerDemuxOpenDvr, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITunerDemux+"."+MethodITunerDemuxOpenDvr, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITunerDemux)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITunerDemux, MethodITunerDemuxOpenDvr)
-	_compiledDescs := []string{
-		"B",
-		"I",
-		"Landroid/media/tv/tuner/ITunerDvrCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WritePaddedByte(byte(dvbType))
 		_data.WriteInt32(bufferSize)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerDemux+"."+MethodITunerDemuxOpenDvr, _di, _err)
 				}
 			case 0:
@@ -563,13 +554,7 @@ func (p *TunerDemuxProxy) OpenDvr(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerDemux, MethodITunerDemuxOpenDvr)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITunerDemux, MethodITunerDemuxOpenDvr, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -612,6 +597,14 @@ func (p *TunerDemuxProxy) ConnectCiCam(
 	ctx context.Context,
 	ciCamId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITunerDemux, MethodITunerDemuxConnectCiCam)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITunerDemux+"."+MethodITunerDemuxConnectCiCam, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITunerDemux+"."+MethodITunerDemuxConnectCiCam, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -619,19 +612,13 @@ func (p *TunerDemuxProxy) ConnectCiCam(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITunerDemux)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITunerDemux, MethodITunerDemuxConnectCiCam)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(ciCamId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerDemux+"."+MethodITunerDemuxConnectCiCam, _di, _err)
 				}
 			case 0:
@@ -639,13 +626,7 @@ func (p *TunerDemuxProxy) ConnectCiCam(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerDemux, MethodITunerDemuxConnectCiCam)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerDemux, MethodITunerDemuxConnectCiCam, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -671,6 +652,14 @@ func (p *TunerDemuxProxy) ConnectCiCam(
 func (p *TunerDemuxProxy) DisconnectCiCam(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITunerDemux, MethodITunerDemuxDisconnectCiCam)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITunerDemux+"."+MethodITunerDemuxDisconnectCiCam, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITunerDemux+"."+MethodITunerDemuxDisconnectCiCam, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -678,13 +667,18 @@ func (p *TunerDemuxProxy) DisconnectCiCam(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITunerDemux)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerDemux, MethodITunerDemuxDisconnectCiCam)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerDemux, MethodITunerDemuxDisconnectCiCam, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerDemux+"."+MethodITunerDemuxDisconnectCiCam, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -710,6 +704,14 @@ func (p *TunerDemuxProxy) DisconnectCiCam(
 func (p *TunerDemuxProxy) Close(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITunerDemux, MethodITunerDemuxClose)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITunerDemux+"."+MethodITunerDemuxClose, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITunerDemux+"."+MethodITunerDemuxClose, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -717,13 +719,18 @@ func (p *TunerDemuxProxy) Close(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITunerDemux)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerDemux, MethodITunerDemuxClose)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerDemux, MethodITunerDemuxClose, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerDemux+"."+MethodITunerDemuxClose, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -754,9 +761,49 @@ type TunerDemuxStub struct {
 }
 
 var _ binder.TransactionReceiver = (*TunerDemuxStub)(nil)
+var _ binder.MethodResolver = (*TunerDemuxStub)(nil)
 
 func (s *TunerDemuxStub) Descriptor() string {
 	return DescriptorITunerDemux
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*TunerDemuxStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorITunerDemux {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorITunerDemux, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodITunerDemuxSetFrontendDataSource:
+		return binder.MethodMetadata{Code: TransactionITunerDemuxSetFrontendDataSource, Signature: []string{"Landroid/media/tv/tuner/ITunerFrontend;"}}, nil
+	case MethodITunerDemuxSetFrontendDataSourceById:
+		return binder.MethodMetadata{Code: TransactionITunerDemuxSetFrontendDataSourceById, Signature: []string{"I"}}, nil
+	case MethodITunerDemuxOpenFilter:
+		return binder.MethodMetadata{Code: TransactionITunerDemuxOpenFilter, Signature: []string{"Landroid/hardware/tv/tuner/DemuxFilterType;", "I", "Landroid/media/tv/tuner/ITunerFilterCallback;"}}, nil
+	case MethodITunerDemuxOpenTimeFilter:
+		return binder.MethodMetadata{Code: TransactionITunerDemuxOpenTimeFilter, Signature: []string{}}, nil
+	case MethodITunerDemuxGetAvSyncHwId:
+		return binder.MethodMetadata{Code: TransactionITunerDemuxGetAvSyncHwId, Signature: []string{"Landroid/media/tv/tuner/ITunerFilter;"}}, nil
+	case MethodITunerDemuxGetAvSyncTime:
+		return binder.MethodMetadata{Code: TransactionITunerDemuxGetAvSyncTime, Signature: []string{"I"}}, nil
+	case MethodITunerDemuxOpenDvr:
+		return binder.MethodMetadata{Code: TransactionITunerDemuxOpenDvr, Signature: []string{"B", "I", "Landroid/media/tv/tuner/ITunerDvrCallback;"}}, nil
+	case MethodITunerDemuxConnectCiCam:
+		return binder.MethodMetadata{Code: TransactionITunerDemuxConnectCiCam, Signature: []string{"I"}}, nil
+	case MethodITunerDemuxDisconnectCiCam:
+		return binder.MethodMetadata{Code: TransactionITunerDemuxDisconnectCiCam, Signature: []string{}}, nil
+	case MethodITunerDemuxClose:
+		return binder.MethodMetadata{Code: TransactionITunerDemuxClose, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *TunerDemuxStub) OnTransaction(

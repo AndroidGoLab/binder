@@ -50,6 +50,15 @@ func (p *ArtManagerProxy) SnapshotRuntimeProfile(
 	codePath string,
 	callback ISnapshotRuntimeProfileCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIArtManager, MethodIArtManagerSnapshotRuntimeProfile)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIArtManager+"."+MethodIArtManagerSnapshotRuntimeProfile, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Ljava/lang/String;", "Landroid/content/pm/dex/ISnapshotRuntimeProfileCallback;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIArtManager+"."+MethodIArtManagerSnapshotRuntimeProfile, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -57,22 +66,12 @@ func (p *ArtManagerProxy) SnapshotRuntimeProfile(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIArtManager+"."+MethodIArtManagerSnapshotRuntimeProfile, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIArtManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIArtManager, MethodIArtManagerSnapshotRuntimeProfile)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Landroid/content/pm/dex/ISnapshotRuntimeProfileCallback;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(profileType)
 		_data.WriteString16(packageName)
 		_data.WriteString16(codePath)
@@ -81,11 +80,10 @@ func (p *ArtManagerProxy) SnapshotRuntimeProfile(
 		}
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIArtManager+"."+MethodIArtManagerSnapshotRuntimeProfile, _di, _err)
 				}
 			case 0:
@@ -103,13 +101,7 @@ func (p *ArtManagerProxy) SnapshotRuntimeProfile(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIArtManager, MethodIArtManagerSnapshotRuntimeProfile)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIArtManager, MethodIArtManagerSnapshotRuntimeProfile, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -144,6 +136,14 @@ func (p *ArtManagerProxy) IsRuntimeProfilingEnabled(
 	ctx context.Context,
 	profileType int32,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIArtManager, MethodIArtManagerIsRuntimeProfilingEnabled)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIArtManager+"."+MethodIArtManagerIsRuntimeProfilingEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIArtManager+"."+MethodIArtManagerIsRuntimeProfilingEnabled, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -152,21 +152,14 @@ func (p *ArtManagerProxy) IsRuntimeProfilingEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIArtManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIArtManager, MethodIArtManagerIsRuntimeProfilingEnabled)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(profileType)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIArtManager+"."+MethodIArtManagerIsRuntimeProfilingEnabled, _di, _err)
 				}
 			case 0:
@@ -176,13 +169,7 @@ func (p *ArtManagerProxy) IsRuntimeProfilingEnabled(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIArtManager, MethodIArtManagerIsRuntimeProfilingEnabled)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIArtManager, MethodIArtManagerIsRuntimeProfilingEnabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -218,9 +205,33 @@ type ArtManagerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ArtManagerStub)(nil)
+var _ binder.MethodResolver = (*ArtManagerStub)(nil)
 
 func (s *ArtManagerStub) Descriptor() string {
 	return DescriptorIArtManager
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ArtManagerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIArtManager {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIArtManager, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIArtManagerSnapshotRuntimeProfile:
+		return binder.MethodMetadata{Code: TransactionIArtManagerSnapshotRuntimeProfile, Signature: []string{"I", "Ljava/lang/String;", "Ljava/lang/String;", "Landroid/content/pm/dex/ISnapshotRuntimeProfileCallback;", "Ljava/lang/String;"}}, nil
+	case MethodIArtManagerIsRuntimeProfilingEnabled:
+		return binder.MethodMetadata{Code: TransactionIArtManagerIsRuntimeProfilingEnabled, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ArtManagerStub) OnTransaction(

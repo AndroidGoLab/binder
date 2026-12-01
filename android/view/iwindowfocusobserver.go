@@ -47,33 +47,35 @@ func (p *WindowFocusObserverProxy) FocusGained(
 	ctx context.Context,
 	inputToken binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWindowFocusObserver, MethodIWindowFocusObserverFocusGained)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWindowFocusObserver+"."+MethodIWindowFocusObserverFocusGained, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWindowFocusObserver+"."+MethodIWindowFocusObserverFocusGained, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowFocusObserver+"."+MethodIWindowFocusObserverFocusGained, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIWindowFocusObserver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowFocusObserver, MethodIWindowFocusObserverFocusGained)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, inputToken, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowFocusObserver+"."+MethodIWindowFocusObserverFocusGained, _di, _err)
 				}
 			case 0:
@@ -83,13 +85,7 @@ func (p *WindowFocusObserverProxy) FocusGained(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowFocusObserver, MethodIWindowFocusObserverFocusGained)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowFocusObserver, MethodIWindowFocusObserverFocusGained, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -105,33 +101,35 @@ func (p *WindowFocusObserverProxy) FocusLost(
 	ctx context.Context,
 	inputToken binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWindowFocusObserver, MethodIWindowFocusObserverFocusLost)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWindowFocusObserver+"."+MethodIWindowFocusObserverFocusLost, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWindowFocusObserver+"."+MethodIWindowFocusObserverFocusLost, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindowFocusObserver+"."+MethodIWindowFocusObserverFocusLost, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIWindowFocusObserver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowFocusObserver, MethodIWindowFocusObserverFocusLost)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, inputToken, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowFocusObserver+"."+MethodIWindowFocusObserverFocusLost, _di, _err)
 				}
 			case 0:
@@ -141,13 +139,7 @@ func (p *WindowFocusObserverProxy) FocusLost(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowFocusObserver, MethodIWindowFocusObserverFocusLost)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowFocusObserver, MethodIWindowFocusObserverFocusLost, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -167,9 +159,33 @@ type WindowFocusObserverStub struct {
 }
 
 var _ binder.TransactionReceiver = (*WindowFocusObserverStub)(nil)
+var _ binder.MethodResolver = (*WindowFocusObserverStub)(nil)
 
 func (s *WindowFocusObserverStub) Descriptor() string {
 	return DescriptorIWindowFocusObserver
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*WindowFocusObserverStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIWindowFocusObserver {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIWindowFocusObserver, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIWindowFocusObserverFocusGained:
+		return binder.MethodMetadata{Code: TransactionIWindowFocusObserverFocusGained, Signature: []string{"Landroid/os/IBinder;"}}, nil
+	case MethodIWindowFocusObserverFocusLost:
+		return binder.MethodMetadata{Code: TransactionIWindowFocusObserverFocusLost, Signature: []string{"Landroid/os/IBinder;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *WindowFocusObserverStub) OnTransaction(

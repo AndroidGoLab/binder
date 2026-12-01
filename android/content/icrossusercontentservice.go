@@ -50,26 +50,27 @@ func (p *CrossUserContentServiceProxy) UpdateContent(
 	key string,
 	value int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICrossUserContentService, MethodICrossUserContentServiceUpdateContent)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICrossUserContentService+"."+MethodICrossUserContentServiceUpdateContent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/Uri;", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICrossUserContentService+"."+MethodICrossUserContentServiceUpdateContent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossUserContentService+"."+MethodICrossUserContentServiceUpdateContent, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorICrossUserContentService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICrossUserContentService, MethodICrossUserContentServiceUpdateContent)
-	_compiledDescs := []string{
-		"Landroid/net/Uri;",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -77,11 +78,10 @@ func (p *CrossUserContentServiceProxy) UpdateContent(
 		_data.WriteString16(key)
 		_data.WriteInt32(value)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICrossUserContentService+"."+MethodICrossUserContentServiceUpdateContent, _di, _err)
 				}
 			case 0:
@@ -96,13 +96,7 @@ func (p *CrossUserContentServiceProxy) UpdateContent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICrossUserContentService, MethodICrossUserContentServiceUpdateContent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICrossUserContentService, MethodICrossUserContentServiceUpdateContent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -137,6 +131,15 @@ func (p *CrossUserContentServiceProxy) NotifyForUriAsUser(
 	ctx context.Context,
 	uri net.Uri,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICrossUserContentService, MethodICrossUserContentServiceNotifyForUriAsUser)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICrossUserContentService+"."+MethodICrossUserContentServiceNotifyForUriAsUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/Uri;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICrossUserContentService+"."+MethodICrossUserContentServiceNotifyForUriAsUser, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -144,30 +147,22 @@ func (p *CrossUserContentServiceProxy) NotifyForUriAsUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossUserContentService+"."+MethodICrossUserContentServiceNotifyForUriAsUser, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorICrossUserContentService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICrossUserContentService, MethodICrossUserContentServiceNotifyForUriAsUser)
-	_compiledDescs := []string{
-		"Landroid/net/Uri;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICrossUserContentService+"."+MethodICrossUserContentServiceNotifyForUriAsUser, _di, _err)
 				}
 			case 0:
@@ -180,13 +175,7 @@ func (p *CrossUserContentServiceProxy) NotifyForUriAsUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICrossUserContentService, MethodICrossUserContentServiceNotifyForUriAsUser)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICrossUserContentService, MethodICrossUserContentServiceNotifyForUriAsUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -225,9 +214,33 @@ type CrossUserContentServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*CrossUserContentServiceStub)(nil)
+var _ binder.MethodResolver = (*CrossUserContentServiceStub)(nil)
 
 func (s *CrossUserContentServiceStub) Descriptor() string {
 	return DescriptorICrossUserContentService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*CrossUserContentServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorICrossUserContentService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorICrossUserContentService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodICrossUserContentServiceUpdateContent:
+		return binder.MethodMetadata{Code: TransactionICrossUserContentServiceUpdateContent, Signature: []string{"Landroid/net/Uri;", "Ljava/lang/String;", "I"}}, nil
+	case MethodICrossUserContentServiceNotifyForUriAsUser:
+		return binder.MethodMetadata{Code: TransactionICrossUserContentServiceNotifyForUriAsUser, Signature: []string{"Landroid/net/Uri;", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *CrossUserContentServiceStub) OnTransaction(

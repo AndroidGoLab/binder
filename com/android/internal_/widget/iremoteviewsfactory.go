@@ -75,6 +75,14 @@ var _ IRemoteViewsFactory = (*RemoteViewsFactoryProxy)(nil)
 func (p *RemoteViewsFactoryProxy) OnDataSetChanged(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryOnDataSetChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryOnDataSetChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryOnDataSetChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -82,13 +90,18 @@ func (p *RemoteViewsFactoryProxy) OnDataSetChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteViewsFactory)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryOnDataSetChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryOnDataSetChanged, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryOnDataSetChanged, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -114,6 +127,14 @@ func (p *RemoteViewsFactoryProxy) OnDataSetChanged(
 func (p *RemoteViewsFactoryProxy) OnDataSetChangedAsync(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryOnDataSetChangedAsync)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryOnDataSetChangedAsync, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryOnDataSetChangedAsync, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -121,13 +142,18 @@ func (p *RemoteViewsFactoryProxy) OnDataSetChangedAsync(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteViewsFactory)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryOnDataSetChangedAsync)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryOnDataSetChangedAsync, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryOnDataSetChangedAsync, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -143,34 +169,36 @@ func (p *RemoteViewsFactoryProxy) OnDestroy(
 	ctx context.Context,
 	intent content.Intent,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryOnDestroy)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryOnDestroy, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/Intent;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryOnDestroy, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryOnDestroy, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRemoteViewsFactory)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryOnDestroy)
-	_compiledDescs := []string{
-		"Landroid/content/Intent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryOnDestroy, _di, _err)
 				}
 			case 0:
@@ -181,13 +209,7 @@ func (p *RemoteViewsFactoryProxy) OnDestroy(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryOnDestroy)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryOnDestroy, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -202,6 +224,14 @@ func (p *RemoteViewsFactoryProxy) OnDestroy(
 func (p *RemoteViewsFactoryProxy) GetCount(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetCount)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetCount, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetCount, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -209,13 +239,18 @@ func (p *RemoteViewsFactoryProxy) GetCount(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteViewsFactory)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetCount)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetCount, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetCount, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -247,6 +282,14 @@ func (p *RemoteViewsFactoryProxy) GetViewAt(
 	ctx context.Context,
 	position int32,
 ) (_result androidWidget.RemoteViews, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetViewAt)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetViewAt, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetViewAt, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -254,19 +297,13 @@ func (p *RemoteViewsFactoryProxy) GetViewAt(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteViewsFactory)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetViewAt)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(position)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetViewAt, _di, _err)
 				}
 			case 0:
@@ -274,13 +311,7 @@ func (p *RemoteViewsFactoryProxy) GetViewAt(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetViewAt)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetViewAt, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -316,6 +347,14 @@ func (p *RemoteViewsFactoryProxy) GetViewAt(
 func (p *RemoteViewsFactoryProxy) GetLoadingView(
 	ctx context.Context,
 ) (_result androidWidget.RemoteViews, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetLoadingView)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetLoadingView, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetLoadingView, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -323,13 +362,18 @@ func (p *RemoteViewsFactoryProxy) GetLoadingView(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteViewsFactory)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetLoadingView)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetLoadingView, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetLoadingView, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -365,6 +409,14 @@ func (p *RemoteViewsFactoryProxy) GetLoadingView(
 func (p *RemoteViewsFactoryProxy) GetViewTypeCount(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetViewTypeCount)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetViewTypeCount, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetViewTypeCount, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -372,13 +424,18 @@ func (p *RemoteViewsFactoryProxy) GetViewTypeCount(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteViewsFactory)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetViewTypeCount)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetViewTypeCount, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetViewTypeCount, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -410,6 +467,14 @@ func (p *RemoteViewsFactoryProxy) GetItemId(
 	ctx context.Context,
 	position int32,
 ) (_result int64, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetItemId)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetItemId, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetItemId, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -417,19 +482,13 @@ func (p *RemoteViewsFactoryProxy) GetItemId(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteViewsFactory)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetItemId)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(position)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetItemId, _di, _err)
 				}
 			case 0:
@@ -437,13 +496,7 @@ func (p *RemoteViewsFactoryProxy) GetItemId(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetItemId)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetItemId, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -474,6 +527,14 @@ func (p *RemoteViewsFactoryProxy) GetItemId(
 func (p *RemoteViewsFactoryProxy) HasStableIds(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryHasStableIds)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryHasStableIds, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryHasStableIds, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -481,13 +542,18 @@ func (p *RemoteViewsFactoryProxy) HasStableIds(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteViewsFactory)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryHasStableIds)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryHasStableIds, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryHasStableIds, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -518,6 +584,14 @@ func (p *RemoteViewsFactoryProxy) HasStableIds(
 func (p *RemoteViewsFactoryProxy) IsCreated(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryIsCreated)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryIsCreated, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryIsCreated, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -525,13 +599,18 @@ func (p *RemoteViewsFactoryProxy) IsCreated(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteViewsFactory)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryIsCreated)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryIsCreated, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryIsCreated, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -562,6 +641,14 @@ func (p *RemoteViewsFactoryProxy) IsCreated(
 func (p *RemoteViewsFactoryProxy) GetRemoteCollectionItems(
 	ctx context.Context,
 ) (_result androidWidget.RemoteViewsRemoteCollectionItems, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetRemoteCollectionItems)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetRemoteCollectionItems, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetRemoteCollectionItems, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -569,13 +656,18 @@ func (p *RemoteViewsFactoryProxy) GetRemoteCollectionItems(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteViewsFactory)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetRemoteCollectionItems)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryGetRemoteCollectionItems, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteViewsFactory+"."+MethodIRemoteViewsFactoryGetRemoteCollectionItems, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -616,9 +708,51 @@ type RemoteViewsFactoryStub struct {
 }
 
 var _ binder.TransactionReceiver = (*RemoteViewsFactoryStub)(nil)
+var _ binder.MethodResolver = (*RemoteViewsFactoryStub)(nil)
 
 func (s *RemoteViewsFactoryStub) Descriptor() string {
 	return DescriptorIRemoteViewsFactory
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*RemoteViewsFactoryStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIRemoteViewsFactory {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIRemoteViewsFactory, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIRemoteViewsFactoryOnDataSetChanged:
+		return binder.MethodMetadata{Code: TransactionIRemoteViewsFactoryOnDataSetChanged, Signature: []string{}}, nil
+	case MethodIRemoteViewsFactoryOnDataSetChangedAsync:
+		return binder.MethodMetadata{Code: TransactionIRemoteViewsFactoryOnDataSetChangedAsync, Signature: []string{}}, nil
+	case MethodIRemoteViewsFactoryOnDestroy:
+		return binder.MethodMetadata{Code: TransactionIRemoteViewsFactoryOnDestroy, Signature: []string{"Landroid/content/Intent;"}}, nil
+	case MethodIRemoteViewsFactoryGetCount:
+		return binder.MethodMetadata{Code: TransactionIRemoteViewsFactoryGetCount, Signature: []string{}}, nil
+	case MethodIRemoteViewsFactoryGetViewAt:
+		return binder.MethodMetadata{Code: TransactionIRemoteViewsFactoryGetViewAt, Signature: []string{"I"}}, nil
+	case MethodIRemoteViewsFactoryGetLoadingView:
+		return binder.MethodMetadata{Code: TransactionIRemoteViewsFactoryGetLoadingView, Signature: []string{}}, nil
+	case MethodIRemoteViewsFactoryGetViewTypeCount:
+		return binder.MethodMetadata{Code: TransactionIRemoteViewsFactoryGetViewTypeCount, Signature: []string{}}, nil
+	case MethodIRemoteViewsFactoryGetItemId:
+		return binder.MethodMetadata{Code: TransactionIRemoteViewsFactoryGetItemId, Signature: []string{"I"}}, nil
+	case MethodIRemoteViewsFactoryHasStableIds:
+		return binder.MethodMetadata{Code: TransactionIRemoteViewsFactoryHasStableIds, Signature: []string{}}, nil
+	case MethodIRemoteViewsFactoryIsCreated:
+		return binder.MethodMetadata{Code: TransactionIRemoteViewsFactoryIsCreated, Signature: []string{}}, nil
+	case MethodIRemoteViewsFactoryGetRemoteCollectionItems:
+		return binder.MethodMetadata{Code: TransactionIRemoteViewsFactoryGetRemoteCollectionItems, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *RemoteViewsFactoryStub) OnTransaction(

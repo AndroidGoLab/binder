@@ -47,6 +47,14 @@ func (p *ConnectionProxy) Fetch(
 	ctx context.Context,
 	fetchInfos []IConnectionFetchInfo,
 ) (_result []IConnectionFetchResult, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIConnection, MethodIConnectionFetch, binder.MethodMetadata{Code: TransactionIConnectionFetch, Signature: []string{"[Landroid/hardware/media/bufferpool2/IConnection$FetchInfo;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIConnection+"."+MethodIConnectionFetch, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[Landroid/hardware/media/bufferpool2/IConnection$FetchInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIConnection+"."+MethodIConnectionFetch, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -54,12 +62,7 @@ func (p *ConnectionProxy) Fetch(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConnection, MethodIConnectionFetch)
-	_compiledDescs := []string{
-		"[Landroid/hardware/media/bufferpool2/IConnection$FetchInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		{
 			_data.WriteInt32(int32(len(fetchInfos)))
 			for _, _item := range fetchInfos {
@@ -70,11 +73,10 @@ func (p *ConnectionProxy) Fetch(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnection+"."+MethodIConnectionFetch, _di, _err)
 				}
 			case 0:
@@ -90,13 +92,7 @@ func (p *ConnectionProxy) Fetch(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIConnection, MethodIConnectionFetch, TransactionIConnectionFetch)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConnection, MethodIConnectionFetch, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -145,6 +141,14 @@ func (p *ConnectionProxy) Fetch(
 func (p *ConnectionProxy) Sync(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIConnection, MethodIConnectionSync, binder.MethodMetadata{Code: TransactionIConnectionSync, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIConnection+"."+MethodIConnectionSync, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIConnection+"."+MethodIConnectionSync, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -152,13 +156,18 @@ func (p *ConnectionProxy) Sync(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIConnection)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIConnection, MethodIConnectionSync, TransactionIConnectionSync)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConnection, MethodIConnectionSync, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIConnection+"."+MethodIConnectionSync, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -189,9 +198,33 @@ type ConnectionStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ConnectionStub)(nil)
+var _ binder.MethodResolver = (*ConnectionStub)(nil)
 
 func (s *ConnectionStub) Descriptor() string {
 	return DescriptorIConnection
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ConnectionStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIConnection {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIConnection, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIConnectionFetch:
+		return binder.MethodMetadata{Code: TransactionIConnectionFetch, Signature: []string{"[Landroid/hardware/media/bufferpool2/IConnection$FetchInfo;"}}, nil
+	case MethodIConnectionSync:
+		return binder.MethodMetadata{Code: TransactionIConnectionSync, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ConnectionStub) OnTransaction(

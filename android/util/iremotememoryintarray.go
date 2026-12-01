@@ -67,6 +67,14 @@ var _ IRemoteMemoryIntArray = (*RemoteMemoryIntArrayProxy)(nil)
 func (p *RemoteMemoryIntArrayProxy) PeekInstance(
 	ctx context.Context,
 ) (_result MemoryIntArray, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArrayPeekInstance)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayPeekInstance, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayPeekInstance, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -74,13 +82,18 @@ func (p *RemoteMemoryIntArrayProxy) PeekInstance(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteMemoryIntArray)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArrayPeekInstance)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArrayPeekInstance, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayPeekInstance, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -117,6 +130,14 @@ func (p *RemoteMemoryIntArrayProxy) Create(
 	ctx context.Context,
 	size int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArrayCreate)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayCreate, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayCreate, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -124,19 +145,13 @@ func (p *RemoteMemoryIntArrayProxy) Create(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteMemoryIntArray)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArrayCreate)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(size)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayCreate, _di, _err)
 				}
 			case 0:
@@ -144,13 +159,7 @@ func (p *RemoteMemoryIntArrayProxy) Create(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArrayCreate)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArrayCreate, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -176,6 +185,14 @@ func (p *RemoteMemoryIntArrayProxy) Create(
 func (p *RemoteMemoryIntArrayProxy) IsWritable(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArrayIsWritable)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayIsWritable, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayIsWritable, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -183,13 +200,18 @@ func (p *RemoteMemoryIntArrayProxy) IsWritable(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteMemoryIntArray)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArrayIsWritable)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArrayIsWritable, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayIsWritable, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -221,6 +243,14 @@ func (p *RemoteMemoryIntArrayProxy) Get(
 	ctx context.Context,
 	index int32,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArrayGet)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayGet, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayGet, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -228,19 +258,13 @@ func (p *RemoteMemoryIntArrayProxy) Get(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteMemoryIntArray)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArrayGet)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(index)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayGet, _di, _err)
 				}
 			case 0:
@@ -248,13 +272,7 @@ func (p *RemoteMemoryIntArrayProxy) Get(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArrayGet)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArrayGet, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -287,6 +305,14 @@ func (p *RemoteMemoryIntArrayProxy) Set(
 	index int32,
 	value int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArraySet)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArraySet, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArraySet, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -294,21 +320,14 @@ func (p *RemoteMemoryIntArrayProxy) Set(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteMemoryIntArray)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArraySet)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(index)
 		_data.WriteInt32(value)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArraySet, _di, _err)
 				}
 			case 0:
@@ -318,13 +337,7 @@ func (p *RemoteMemoryIntArrayProxy) Set(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArraySet)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArraySet, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -350,6 +363,14 @@ func (p *RemoteMemoryIntArrayProxy) Set(
 func (p *RemoteMemoryIntArrayProxy) Size(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArraySize)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArraySize, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArraySize, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -357,13 +378,18 @@ func (p *RemoteMemoryIntArrayProxy) Size(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteMemoryIntArray)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArraySize)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArraySize, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArraySize, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -394,6 +420,14 @@ func (p *RemoteMemoryIntArrayProxy) Size(
 func (p *RemoteMemoryIntArrayProxy) Close(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArrayClose)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayClose, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayClose, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -401,13 +435,18 @@ func (p *RemoteMemoryIntArrayProxy) Close(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteMemoryIntArray)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArrayClose)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArrayClose, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayClose, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -433,6 +472,14 @@ func (p *RemoteMemoryIntArrayProxy) Close(
 func (p *RemoteMemoryIntArrayProxy) IsClosed(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArrayIsClosed)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayIsClosed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayIsClosed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -440,13 +487,18 @@ func (p *RemoteMemoryIntArrayProxy) IsClosed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteMemoryIntArray)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArrayIsClosed)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArrayIsClosed, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayIsClosed, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -478,6 +530,14 @@ func (p *RemoteMemoryIntArrayProxy) AccessLastElementInRemoteProcess(
 	ctx context.Context,
 	array MemoryIntArray,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArrayAccessLastElementInRemoteProcess)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayAccessLastElementInRemoteProcess, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/util/MemoryIntArray;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayAccessLastElementInRemoteProcess, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -485,22 +545,16 @@ func (p *RemoteMemoryIntArrayProxy) AccessLastElementInRemoteProcess(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteMemoryIntArray)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArrayAccessLastElementInRemoteProcess)
-	_compiledDescs := []string{
-		"Landroid/util/MemoryIntArray;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := array.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteMemoryIntArray+"."+MethodIRemoteMemoryIntArrayAccessLastElementInRemoteProcess, _di, _err)
 				}
 			case 0:
@@ -511,13 +565,7 @@ func (p *RemoteMemoryIntArrayProxy) AccessLastElementInRemoteProcess(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArrayAccessLastElementInRemoteProcess)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteMemoryIntArray, MethodIRemoteMemoryIntArrayAccessLastElementInRemoteProcess, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -548,9 +596,47 @@ type RemoteMemoryIntArrayStub struct {
 }
 
 var _ binder.TransactionReceiver = (*RemoteMemoryIntArrayStub)(nil)
+var _ binder.MethodResolver = (*RemoteMemoryIntArrayStub)(nil)
 
 func (s *RemoteMemoryIntArrayStub) Descriptor() string {
 	return DescriptorIRemoteMemoryIntArray
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*RemoteMemoryIntArrayStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIRemoteMemoryIntArray {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIRemoteMemoryIntArray, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIRemoteMemoryIntArrayPeekInstance:
+		return binder.MethodMetadata{Code: TransactionIRemoteMemoryIntArrayPeekInstance, Signature: []string{}}, nil
+	case MethodIRemoteMemoryIntArrayCreate:
+		return binder.MethodMetadata{Code: TransactionIRemoteMemoryIntArrayCreate, Signature: []string{"I"}}, nil
+	case MethodIRemoteMemoryIntArrayIsWritable:
+		return binder.MethodMetadata{Code: TransactionIRemoteMemoryIntArrayIsWritable, Signature: []string{}}, nil
+	case MethodIRemoteMemoryIntArrayGet:
+		return binder.MethodMetadata{Code: TransactionIRemoteMemoryIntArrayGet, Signature: []string{"I"}}, nil
+	case MethodIRemoteMemoryIntArraySet:
+		return binder.MethodMetadata{Code: TransactionIRemoteMemoryIntArraySet, Signature: []string{"I", "I"}}, nil
+	case MethodIRemoteMemoryIntArraySize:
+		return binder.MethodMetadata{Code: TransactionIRemoteMemoryIntArraySize, Signature: []string{}}, nil
+	case MethodIRemoteMemoryIntArrayClose:
+		return binder.MethodMetadata{Code: TransactionIRemoteMemoryIntArrayClose, Signature: []string{}}, nil
+	case MethodIRemoteMemoryIntArrayIsClosed:
+		return binder.MethodMetadata{Code: TransactionIRemoteMemoryIntArrayIsClosed, Signature: []string{}}, nil
+	case MethodIRemoteMemoryIntArrayAccessLastElementInRemoteProcess:
+		return binder.MethodMetadata{Code: TransactionIRemoteMemoryIntArrayAccessLastElementInRemoteProcess, Signature: []string{"Landroid/util/MemoryIntArray;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *RemoteMemoryIntArrayStub) OnTransaction(

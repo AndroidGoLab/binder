@@ -55,6 +55,14 @@ var _ IOemLock = (*OemLockProxy)(nil)
 func (p *OemLockProxy) GetName(
 	ctx context.Context,
 ) (_result string, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIOemLock, MethodIOemLockGetName, binder.MethodMetadata{Code: TransactionIOemLockGetName, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOemLock+"."+MethodIOemLockGetName, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIOemLock+"."+MethodIOemLockGetName, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -62,13 +70,18 @@ func (p *OemLockProxy) GetName(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOemLock)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIOemLock, MethodIOemLockGetName, TransactionIOemLockGetName)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOemLock, MethodIOemLockGetName, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOemLock+"."+MethodIOemLockGetName, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -99,6 +112,14 @@ func (p *OemLockProxy) GetName(
 func (p *OemLockProxy) IsOemUnlockAllowedByCarrier(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIOemLock, MethodIOemLockIsOemUnlockAllowedByCarrier, binder.MethodMetadata{Code: TransactionIOemLockIsOemUnlockAllowedByCarrier, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOemLock+"."+MethodIOemLockIsOemUnlockAllowedByCarrier, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIOemLock+"."+MethodIOemLockIsOemUnlockAllowedByCarrier, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -106,13 +127,18 @@ func (p *OemLockProxy) IsOemUnlockAllowedByCarrier(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOemLock)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIOemLock, MethodIOemLockIsOemUnlockAllowedByCarrier, TransactionIOemLockIsOemUnlockAllowedByCarrier)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOemLock, MethodIOemLockIsOemUnlockAllowedByCarrier, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOemLock+"."+MethodIOemLockIsOemUnlockAllowedByCarrier, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -143,6 +169,14 @@ func (p *OemLockProxy) IsOemUnlockAllowedByCarrier(
 func (p *OemLockProxy) IsOemUnlockAllowedByDevice(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIOemLock, MethodIOemLockIsOemUnlockAllowedByDevice, binder.MethodMetadata{Code: TransactionIOemLockIsOemUnlockAllowedByDevice, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOemLock+"."+MethodIOemLockIsOemUnlockAllowedByDevice, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIOemLock+"."+MethodIOemLockIsOemUnlockAllowedByDevice, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -150,13 +184,18 @@ func (p *OemLockProxy) IsOemUnlockAllowedByDevice(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOemLock)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIOemLock, MethodIOemLockIsOemUnlockAllowedByDevice, TransactionIOemLockIsOemUnlockAllowedByDevice)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOemLock, MethodIOemLockIsOemUnlockAllowedByDevice, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOemLock+"."+MethodIOemLockIsOemUnlockAllowedByDevice, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -189,6 +228,14 @@ func (p *OemLockProxy) SetOemUnlockAllowedByCarrier(
 	allowed bool,
 	signature []byte,
 ) (_result OemLockSecureStatus, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIOemLock, MethodIOemLockSetOemUnlockAllowedByCarrier, binder.MethodMetadata{Code: TransactionIOemLockSetOemUnlockAllowedByCarrier, Signature: []string{"Z", "[B"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOemLock+"."+MethodIOemLockSetOemUnlockAllowedByCarrier, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIOemLock+"."+MethodIOemLockSetOemUnlockAllowedByCarrier, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -196,13 +243,7 @@ func (p *OemLockProxy) SetOemUnlockAllowedByCarrier(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOemLock)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOemLock, MethodIOemLockSetOemUnlockAllowedByCarrier)
-	_compiledDescs := []string{
-		"Z",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(allowed)
 		if signature == nil {
 			_data.WriteInt32(0)
@@ -210,11 +251,10 @@ func (p *OemLockProxy) SetOemUnlockAllowedByCarrier(
 			_data.WriteByteArray(signature)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOemLock+"."+MethodIOemLockSetOemUnlockAllowedByCarrier, _di, _err)
 				}
 			case 0:
@@ -228,13 +268,7 @@ func (p *OemLockProxy) SetOemUnlockAllowedByCarrier(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIOemLock, MethodIOemLockSetOemUnlockAllowedByCarrier, TransactionIOemLockSetOemUnlockAllowedByCarrier)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOemLock, MethodIOemLockSetOemUnlockAllowedByCarrier, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -267,6 +301,14 @@ func (p *OemLockProxy) SetOemUnlockAllowedByDevice(
 	ctx context.Context,
 	allowed bool,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIOemLock, MethodIOemLockSetOemUnlockAllowedByDevice, binder.MethodMetadata{Code: TransactionIOemLockSetOemUnlockAllowedByDevice, Signature: []string{"Z"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOemLock+"."+MethodIOemLockSetOemUnlockAllowedByDevice, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOemLock+"."+MethodIOemLockSetOemUnlockAllowedByDevice, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -274,19 +316,13 @@ func (p *OemLockProxy) SetOemUnlockAllowedByDevice(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOemLock)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOemLock, MethodIOemLockSetOemUnlockAllowedByDevice)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(allowed)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOemLock+"."+MethodIOemLockSetOemUnlockAllowedByDevice, _di, _err)
 				}
 			case 0:
@@ -294,13 +330,7 @@ func (p *OemLockProxy) SetOemUnlockAllowedByDevice(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIOemLock, MethodIOemLockSetOemUnlockAllowedByDevice, TransactionIOemLockSetOemUnlockAllowedByDevice)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOemLock, MethodIOemLockSetOemUnlockAllowedByDevice, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -331,9 +361,39 @@ type OemLockStub struct {
 }
 
 var _ binder.TransactionReceiver = (*OemLockStub)(nil)
+var _ binder.MethodResolver = (*OemLockStub)(nil)
 
 func (s *OemLockStub) Descriptor() string {
 	return DescriptorIOemLock
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*OemLockStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIOemLock {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIOemLock, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIOemLockGetName:
+		return binder.MethodMetadata{Code: TransactionIOemLockGetName, Signature: []string{}}, nil
+	case MethodIOemLockIsOemUnlockAllowedByCarrier:
+		return binder.MethodMetadata{Code: TransactionIOemLockIsOemUnlockAllowedByCarrier, Signature: []string{}}, nil
+	case MethodIOemLockIsOemUnlockAllowedByDevice:
+		return binder.MethodMetadata{Code: TransactionIOemLockIsOemUnlockAllowedByDevice, Signature: []string{}}, nil
+	case MethodIOemLockSetOemUnlockAllowedByCarrier:
+		return binder.MethodMetadata{Code: TransactionIOemLockSetOemUnlockAllowedByCarrier, Signature: []string{"Z", "[B"}}, nil
+	case MethodIOemLockSetOemUnlockAllowedByDevice:
+		return binder.MethodMetadata{Code: TransactionIOemLockSetOemUnlockAllowedByDevice, Signature: []string{"Z"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *OemLockStub) OnTransaction(

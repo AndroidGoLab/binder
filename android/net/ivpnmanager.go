@@ -118,6 +118,14 @@ func (p *VpnManagerProxy) PrepareVpn(
 	oldPackage string,
 	newPackage string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVpnManager, MethodIVpnManagerPrepareVpn)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerPrepareVpn, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerPrepareVpn, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -126,23 +134,15 @@ func (p *VpnManagerProxy) PrepareVpn(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVpnManager, MethodIVpnManagerPrepareVpn)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(oldPackage)
 		_data.WriteString16(newPackage)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVpnManager+"."+MethodIVpnManagerPrepareVpn, _di, _err)
 				}
 			case 0:
@@ -154,13 +154,7 @@ func (p *VpnManagerProxy) PrepareVpn(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerPrepareVpn)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerPrepareVpn, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -193,6 +187,14 @@ func (p *VpnManagerProxy) SetVpnPackageAuthorization(
 	packageName string,
 	vpnType int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVpnManager, MethodIVpnManagerSetVpnPackageAuthorization)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerSetVpnPackageAuthorization, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerSetVpnPackageAuthorization, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -201,23 +203,15 @@ func (p *VpnManagerProxy) SetVpnPackageAuthorization(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVpnManager, MethodIVpnManagerSetVpnPackageAuthorization)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(vpnType)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVpnManager+"."+MethodIVpnManagerSetVpnPackageAuthorization, _di, _err)
 				}
 			case 0:
@@ -229,13 +223,7 @@ func (p *VpnManagerProxy) SetVpnPackageAuthorization(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerSetVpnPackageAuthorization)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerSetVpnPackageAuthorization, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -262,34 +250,36 @@ func (p *VpnManagerProxy) EstablishVpn(
 	ctx context.Context,
 	config internalNet.VpnConfig,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVpnManager, MethodIVpnManagerEstablishVpn)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerEstablishVpn, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/net/VpnConfig;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerEstablishVpn, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerEstablishVpn, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVpnManager, MethodIVpnManagerEstablishVpn)
-	_compiledDescs := []string{
-		"Lcom/android/internal/net/VpnConfig;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := config.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVpnManager+"."+MethodIVpnManagerEstablishVpn, _di, _err)
 				}
 			case 0:
@@ -300,13 +290,7 @@ func (p *VpnManagerProxy) EstablishVpn(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerEstablishVpn)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerEstablishVpn, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -347,6 +331,14 @@ func (p *VpnManagerProxy) AddVpnAddress(
 	address string,
 	prefixLength int32,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVpnManager, MethodIVpnManagerAddVpnAddress)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerAddVpnAddress, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerAddVpnAddress, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -354,21 +346,14 @@ func (p *VpnManagerProxy) AddVpnAddress(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVpnManager, MethodIVpnManagerAddVpnAddress)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(address)
 		_data.WriteInt32(prefixLength)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVpnManager+"."+MethodIVpnManagerAddVpnAddress, _di, _err)
 				}
 			case 0:
@@ -378,13 +363,7 @@ func (p *VpnManagerProxy) AddVpnAddress(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerAddVpnAddress)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerAddVpnAddress, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -417,6 +396,14 @@ func (p *VpnManagerProxy) RemoveVpnAddress(
 	address string,
 	prefixLength int32,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVpnManager, MethodIVpnManagerRemoveVpnAddress)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerRemoveVpnAddress, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerRemoveVpnAddress, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -424,21 +411,14 @@ func (p *VpnManagerProxy) RemoveVpnAddress(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVpnManager, MethodIVpnManagerRemoveVpnAddress)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(address)
 		_data.WriteInt32(prefixLength)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVpnManager+"."+MethodIVpnManagerRemoveVpnAddress, _di, _err)
 				}
 			case 0:
@@ -448,13 +428,7 @@ func (p *VpnManagerProxy) RemoveVpnAddress(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerRemoveVpnAddress)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerRemoveVpnAddress, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -486,6 +460,14 @@ func (p *VpnManagerProxy) SetUnderlyingNetworksForVpn(
 	ctx context.Context,
 	networks []Network,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVpnManager, MethodIVpnManagerSetUnderlyingNetworksForVpn)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerSetUnderlyingNetworksForVpn, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[Landroid/net/Network;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerSetUnderlyingNetworksForVpn, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -493,12 +475,7 @@ func (p *VpnManagerProxy) SetUnderlyingNetworksForVpn(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVpnManager, MethodIVpnManagerSetUnderlyingNetworksForVpn)
-	_compiledDescs := []string{
-		"[Landroid/net/Network;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if networks == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -511,11 +488,10 @@ func (p *VpnManagerProxy) SetUnderlyingNetworksForVpn(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVpnManager+"."+MethodIVpnManagerSetUnderlyingNetworksForVpn, _di, _err)
 				}
 			case 0:
@@ -533,13 +509,7 @@ func (p *VpnManagerProxy) SetUnderlyingNetworksForVpn(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerSetUnderlyingNetworksForVpn)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerSetUnderlyingNetworksForVpn, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -572,6 +542,14 @@ func (p *VpnManagerProxy) ProvisionVpnProfile(
 	profile internalNet.VpnProfile,
 	packageName string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVpnManager, MethodIVpnManagerProvisionVpnProfile)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerProvisionVpnProfile, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/net/VpnProfile;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerProvisionVpnProfile, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -579,24 +557,17 @@ func (p *VpnManagerProxy) ProvisionVpnProfile(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVpnManager, MethodIVpnManagerProvisionVpnProfile)
-	_compiledDescs := []string{
-		"Lcom/android/internal/net/VpnProfile;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := profile.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVpnManager+"."+MethodIVpnManagerProvisionVpnProfile, _di, _err)
 				}
 			case 0:
@@ -609,13 +580,7 @@ func (p *VpnManagerProxy) ProvisionVpnProfile(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerProvisionVpnProfile)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerProvisionVpnProfile, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -647,6 +612,14 @@ func (p *VpnManagerProxy) DeleteVpnProfile(
 	ctx context.Context,
 	packageName string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVpnManager, MethodIVpnManagerDeleteVpnProfile)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerDeleteVpnProfile, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerDeleteVpnProfile, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -654,19 +627,13 @@ func (p *VpnManagerProxy) DeleteVpnProfile(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVpnManager, MethodIVpnManagerDeleteVpnProfile)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVpnManager+"."+MethodIVpnManagerDeleteVpnProfile, _di, _err)
 				}
 			case 0:
@@ -674,13 +641,7 @@ func (p *VpnManagerProxy) DeleteVpnProfile(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerDeleteVpnProfile)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerDeleteVpnProfile, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -707,6 +668,14 @@ func (p *VpnManagerProxy) StartVpnProfile(
 	ctx context.Context,
 	packageName string,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVpnManager, MethodIVpnManagerStartVpnProfile)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerStartVpnProfile, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerStartVpnProfile, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -714,19 +683,13 @@ func (p *VpnManagerProxy) StartVpnProfile(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVpnManager, MethodIVpnManagerStartVpnProfile)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVpnManager+"."+MethodIVpnManagerStartVpnProfile, _di, _err)
 				}
 			case 0:
@@ -734,13 +697,7 @@ func (p *VpnManagerProxy) StartVpnProfile(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerStartVpnProfile)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerStartVpnProfile, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -772,6 +729,14 @@ func (p *VpnManagerProxy) StopVpnProfile(
 	ctx context.Context,
 	packageName string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVpnManager, MethodIVpnManagerStopVpnProfile)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerStopVpnProfile, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerStopVpnProfile, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -779,19 +744,13 @@ func (p *VpnManagerProxy) StopVpnProfile(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVpnManager, MethodIVpnManagerStopVpnProfile)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVpnManager+"."+MethodIVpnManagerStopVpnProfile, _di, _err)
 				}
 			case 0:
@@ -799,13 +758,7 @@ func (p *VpnManagerProxy) StopVpnProfile(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerStopVpnProfile)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerStopVpnProfile, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -832,6 +785,14 @@ func (p *VpnManagerProxy) GetProvisionedVpnProfileState(
 	ctx context.Context,
 	packageName string,
 ) (_result VpnProfileState, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVpnManager, MethodIVpnManagerGetProvisionedVpnProfileState)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetProvisionedVpnProfileState, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetProvisionedVpnProfileState, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -839,19 +800,13 @@ func (p *VpnManagerProxy) GetProvisionedVpnProfileState(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVpnManager, MethodIVpnManagerGetProvisionedVpnProfileState)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetProvisionedVpnProfileState, _di, _err)
 				}
 			case 0:
@@ -859,13 +814,7 @@ func (p *VpnManagerProxy) GetProvisionedVpnProfileState(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerGetProvisionedVpnProfileState)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerGetProvisionedVpnProfileState, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -903,6 +852,14 @@ func (p *VpnManagerProxy) SetAppExclusionList(
 	vpnPackage string,
 	excludedApps []string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVpnManager, MethodIVpnManagerSetAppExclusionList)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerSetAppExclusionList, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerSetAppExclusionList, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -911,14 +868,7 @@ func (p *VpnManagerProxy) SetAppExclusionList(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVpnManager, MethodIVpnManagerSetAppExclusionList)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(vpnPackage)
 		if excludedApps == nil {
@@ -930,11 +880,10 @@ func (p *VpnManagerProxy) SetAppExclusionList(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVpnManager+"."+MethodIVpnManagerSetAppExclusionList, _di, _err)
 				}
 			case 0:
@@ -953,13 +902,7 @@ func (p *VpnManagerProxy) SetAppExclusionList(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerSetAppExclusionList)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerSetAppExclusionList, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -991,6 +934,14 @@ func (p *VpnManagerProxy) GetAppExclusionList(
 	ctx context.Context,
 	vpnPackage string,
 ) (_result []string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVpnManager, MethodIVpnManagerGetAppExclusionList)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetAppExclusionList, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetAppExclusionList, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -999,21 +950,14 @@ func (p *VpnManagerProxy) GetAppExclusionList(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVpnManager, MethodIVpnManagerGetAppExclusionList)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(vpnPackage)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetAppExclusionList, _di, _err)
 				}
 			case 0:
@@ -1023,13 +967,7 @@ func (p *VpnManagerProxy) GetAppExclusionList(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerGetAppExclusionList)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerGetAppExclusionList, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1074,6 +1012,14 @@ func (p *VpnManagerProxy) IsAlwaysOnVpnPackageSupported(
 	ctx context.Context,
 	packageName string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVpnManager, MethodIVpnManagerIsAlwaysOnVpnPackageSupported)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerIsAlwaysOnVpnPackageSupported, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerIsAlwaysOnVpnPackageSupported, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1082,21 +1028,14 @@ func (p *VpnManagerProxy) IsAlwaysOnVpnPackageSupported(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVpnManager, MethodIVpnManagerIsAlwaysOnVpnPackageSupported)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVpnManager+"."+MethodIVpnManagerIsAlwaysOnVpnPackageSupported, _di, _err)
 				}
 			case 0:
@@ -1106,13 +1045,7 @@ func (p *VpnManagerProxy) IsAlwaysOnVpnPackageSupported(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerIsAlwaysOnVpnPackageSupported)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerIsAlwaysOnVpnPackageSupported, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1146,6 +1079,14 @@ func (p *VpnManagerProxy) SetAlwaysOnVpnPackage(
 	lockdown bool,
 	lockdownAllowlist []string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVpnManager, MethodIVpnManagerSetAlwaysOnVpnPackage)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerSetAlwaysOnVpnPackage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Z", "Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerSetAlwaysOnVpnPackage, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1154,15 +1095,7 @@ func (p *VpnManagerProxy) SetAlwaysOnVpnPackage(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVpnManager, MethodIVpnManagerSetAlwaysOnVpnPackage)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-		"Z",
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(packageName)
 		_data.WriteBool(lockdown)
@@ -1175,11 +1108,10 @@ func (p *VpnManagerProxy) SetAlwaysOnVpnPackage(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVpnManager+"."+MethodIVpnManagerSetAlwaysOnVpnPackage, _di, _err)
 				}
 			case 0:
@@ -1200,13 +1132,7 @@ func (p *VpnManagerProxy) SetAlwaysOnVpnPackage(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerSetAlwaysOnVpnPackage)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerSetAlwaysOnVpnPackage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1237,6 +1163,14 @@ func (p *VpnManagerProxy) SetAlwaysOnVpnPackage(
 func (p *VpnManagerProxy) GetAlwaysOnVpnPackage(
 	ctx context.Context,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVpnManager, MethodIVpnManagerGetAlwaysOnVpnPackage)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetAlwaysOnVpnPackage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetAlwaysOnVpnPackage, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1245,19 +1179,13 @@ func (p *VpnManagerProxy) GetAlwaysOnVpnPackage(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVpnManager, MethodIVpnManagerGetAlwaysOnVpnPackage)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetAlwaysOnVpnPackage, _di, _err)
 				}
 			case 0:
@@ -1265,13 +1193,7 @@ func (p *VpnManagerProxy) GetAlwaysOnVpnPackage(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerGetAlwaysOnVpnPackage)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerGetAlwaysOnVpnPackage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1302,6 +1224,14 @@ func (p *VpnManagerProxy) GetAlwaysOnVpnPackage(
 func (p *VpnManagerProxy) IsVpnLockdownEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVpnManager, MethodIVpnManagerIsVpnLockdownEnabled)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerIsVpnLockdownEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerIsVpnLockdownEnabled, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1310,19 +1240,13 @@ func (p *VpnManagerProxy) IsVpnLockdownEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVpnManager, MethodIVpnManagerIsVpnLockdownEnabled)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVpnManager+"."+MethodIVpnManagerIsVpnLockdownEnabled, _di, _err)
 				}
 			case 0:
@@ -1330,13 +1254,7 @@ func (p *VpnManagerProxy) IsVpnLockdownEnabled(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerIsVpnLockdownEnabled)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerIsVpnLockdownEnabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1367,6 +1285,14 @@ func (p *VpnManagerProxy) IsVpnLockdownEnabled(
 func (p *VpnManagerProxy) GetVpnLockdownAllowlist(
 	ctx context.Context,
 ) (_result []string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVpnManager, MethodIVpnManagerGetVpnLockdownAllowlist)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetVpnLockdownAllowlist, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetVpnLockdownAllowlist, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1375,19 +1301,13 @@ func (p *VpnManagerProxy) GetVpnLockdownAllowlist(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVpnManager, MethodIVpnManagerGetVpnLockdownAllowlist)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetVpnLockdownAllowlist, _di, _err)
 				}
 			case 0:
@@ -1395,13 +1315,7 @@ func (p *VpnManagerProxy) GetVpnLockdownAllowlist(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerGetVpnLockdownAllowlist)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerGetVpnLockdownAllowlist, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1445,6 +1359,14 @@ func (p *VpnManagerProxy) GetVpnLockdownAllowlist(
 func (p *VpnManagerProxy) IsCallerCurrentAlwaysOnVpnApp(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVpnManager, MethodIVpnManagerIsCallerCurrentAlwaysOnVpnApp)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerIsCallerCurrentAlwaysOnVpnApp, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerIsCallerCurrentAlwaysOnVpnApp, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1452,13 +1374,18 @@ func (p *VpnManagerProxy) IsCallerCurrentAlwaysOnVpnApp(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerIsCallerCurrentAlwaysOnVpnApp)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerIsCallerCurrentAlwaysOnVpnApp, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVpnManager+"."+MethodIVpnManagerIsCallerCurrentAlwaysOnVpnApp, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1489,6 +1416,14 @@ func (p *VpnManagerProxy) IsCallerCurrentAlwaysOnVpnApp(
 func (p *VpnManagerProxy) IsCallerCurrentAlwaysOnVpnLockdownApp(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVpnManager, MethodIVpnManagerIsCallerCurrentAlwaysOnVpnLockdownApp)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerIsCallerCurrentAlwaysOnVpnLockdownApp, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerIsCallerCurrentAlwaysOnVpnLockdownApp, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1496,13 +1431,18 @@ func (p *VpnManagerProxy) IsCallerCurrentAlwaysOnVpnLockdownApp(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerIsCallerCurrentAlwaysOnVpnLockdownApp)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerIsCallerCurrentAlwaysOnVpnLockdownApp, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVpnManager+"."+MethodIVpnManagerIsCallerCurrentAlwaysOnVpnLockdownApp, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1534,6 +1474,14 @@ func (p *VpnManagerProxy) StartLegacyVpn(
 	ctx context.Context,
 	profile internalNet.VpnProfile,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVpnManager, MethodIVpnManagerStartLegacyVpn)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerStartLegacyVpn, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/net/VpnProfile;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerStartLegacyVpn, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1541,22 +1489,16 @@ func (p *VpnManagerProxy) StartLegacyVpn(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVpnManager, MethodIVpnManagerStartLegacyVpn)
-	_compiledDescs := []string{
-		"Lcom/android/internal/net/VpnProfile;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := profile.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVpnManager+"."+MethodIVpnManagerStartLegacyVpn, _di, _err)
 				}
 			case 0:
@@ -1567,13 +1509,7 @@ func (p *VpnManagerProxy) StartLegacyVpn(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerStartLegacyVpn)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerStartLegacyVpn, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1599,6 +1535,15 @@ func (p *VpnManagerProxy) StartLegacyVpn(
 func (p *VpnManagerProxy) GetLegacyVpnInfo(
 	ctx context.Context,
 ) (_result internalNet.LegacyVpnInfo, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVpnManager, MethodIVpnManagerGetLegacyVpnInfo)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetLegacyVpnInfo, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetLegacyVpnInfo, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1606,25 +1551,18 @@ func (p *VpnManagerProxy) GetLegacyVpnInfo(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerGetLegacyVpnInfo, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVpnManager, MethodIVpnManagerGetLegacyVpnInfo)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetLegacyVpnInfo, _di, _err)
 				}
 			case 0:
@@ -1632,13 +1570,7 @@ func (p *VpnManagerProxy) GetLegacyVpnInfo(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerGetLegacyVpnInfo)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerGetLegacyVpnInfo, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1682,6 +1614,14 @@ func (p *VpnManagerProxy) GetLegacyVpnInfo(
 func (p *VpnManagerProxy) UpdateLockdownVpn(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVpnManager, MethodIVpnManagerUpdateLockdownVpn)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerUpdateLockdownVpn, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerUpdateLockdownVpn, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1689,13 +1629,18 @@ func (p *VpnManagerProxy) UpdateLockdownVpn(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerUpdateLockdownVpn)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerUpdateLockdownVpn, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVpnManager+"."+MethodIVpnManagerUpdateLockdownVpn, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1726,6 +1671,15 @@ func (p *VpnManagerProxy) UpdateLockdownVpn(
 func (p *VpnManagerProxy) GetVpnConfig(
 	ctx context.Context,
 ) (_result internalNet.VpnConfig, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVpnManager, MethodIVpnManagerGetVpnConfig)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetVpnConfig, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetVpnConfig, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1733,25 +1687,18 @@ func (p *VpnManagerProxy) GetVpnConfig(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVpnManager+"."+MethodIVpnManagerGetVpnConfig, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVpnManager, MethodIVpnManagerGetVpnConfig)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVpnManager+"."+MethodIVpnManagerGetVpnConfig, _di, _err)
 				}
 			case 0:
@@ -1759,13 +1706,7 @@ func (p *VpnManagerProxy) GetVpnConfig(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerGetVpnConfig)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerGetVpnConfig, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1809,6 +1750,14 @@ func (p *VpnManagerProxy) GetVpnConfig(
 func (p *VpnManagerProxy) FactoryReset(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVpnManager, MethodIVpnManagerFactoryReset)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerFactoryReset, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVpnManager+"."+MethodIVpnManagerFactoryReset, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1816,13 +1765,18 @@ func (p *VpnManagerProxy) FactoryReset(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerFactoryReset)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVpnManager, MethodIVpnManagerFactoryReset, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVpnManager+"."+MethodIVpnManagerFactoryReset, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1853,9 +1807,79 @@ type VpnManagerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*VpnManagerStub)(nil)
+var _ binder.MethodResolver = (*VpnManagerStub)(nil)
 
 func (s *VpnManagerStub) Descriptor() string {
 	return DescriptorIVpnManager
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*VpnManagerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIVpnManager {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIVpnManager, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIVpnManagerPrepareVpn:
+		return binder.MethodMetadata{Code: TransactionIVpnManagerPrepareVpn, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "I"}}, nil
+	case MethodIVpnManagerSetVpnPackageAuthorization:
+		return binder.MethodMetadata{Code: TransactionIVpnManagerSetVpnPackageAuthorization, Signature: []string{"Ljava/lang/String;", "I", "I"}}, nil
+	case MethodIVpnManagerEstablishVpn:
+		return binder.MethodMetadata{Code: TransactionIVpnManagerEstablishVpn, Signature: []string{"Lcom/android/internal/net/VpnConfig;"}}, nil
+	case MethodIVpnManagerAddVpnAddress:
+		return binder.MethodMetadata{Code: TransactionIVpnManagerAddVpnAddress, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIVpnManagerRemoveVpnAddress:
+		return binder.MethodMetadata{Code: TransactionIVpnManagerRemoveVpnAddress, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIVpnManagerSetUnderlyingNetworksForVpn:
+		return binder.MethodMetadata{Code: TransactionIVpnManagerSetUnderlyingNetworksForVpn, Signature: []string{"[Landroid/net/Network;"}}, nil
+	case MethodIVpnManagerProvisionVpnProfile:
+		return binder.MethodMetadata{Code: TransactionIVpnManagerProvisionVpnProfile, Signature: []string{"Lcom/android/internal/net/VpnProfile;", "Ljava/lang/String;"}}, nil
+	case MethodIVpnManagerDeleteVpnProfile:
+		return binder.MethodMetadata{Code: TransactionIVpnManagerDeleteVpnProfile, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIVpnManagerStartVpnProfile:
+		return binder.MethodMetadata{Code: TransactionIVpnManagerStartVpnProfile, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIVpnManagerStopVpnProfile:
+		return binder.MethodMetadata{Code: TransactionIVpnManagerStopVpnProfile, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIVpnManagerGetProvisionedVpnProfileState:
+		return binder.MethodMetadata{Code: TransactionIVpnManagerGetProvisionedVpnProfileState, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIVpnManagerSetAppExclusionList:
+		return binder.MethodMetadata{Code: TransactionIVpnManagerSetAppExclusionList, Signature: []string{"I", "Ljava/lang/String;", "Ljava/util/List;"}}, nil
+	case MethodIVpnManagerGetAppExclusionList:
+		return binder.MethodMetadata{Code: TransactionIVpnManagerGetAppExclusionList, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodIVpnManagerIsAlwaysOnVpnPackageSupported:
+		return binder.MethodMetadata{Code: TransactionIVpnManagerIsAlwaysOnVpnPackageSupported, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodIVpnManagerSetAlwaysOnVpnPackage:
+		return binder.MethodMetadata{Code: TransactionIVpnManagerSetAlwaysOnVpnPackage, Signature: []string{"I", "Ljava/lang/String;", "Z", "Ljava/util/List;"}}, nil
+	case MethodIVpnManagerGetAlwaysOnVpnPackage:
+		return binder.MethodMetadata{Code: TransactionIVpnManagerGetAlwaysOnVpnPackage, Signature: []string{"I"}}, nil
+	case MethodIVpnManagerIsVpnLockdownEnabled:
+		return binder.MethodMetadata{Code: TransactionIVpnManagerIsVpnLockdownEnabled, Signature: []string{"I"}}, nil
+	case MethodIVpnManagerGetVpnLockdownAllowlist:
+		return binder.MethodMetadata{Code: TransactionIVpnManagerGetVpnLockdownAllowlist, Signature: []string{"I"}}, nil
+	case MethodIVpnManagerIsCallerCurrentAlwaysOnVpnApp:
+		return binder.MethodMetadata{Code: TransactionIVpnManagerIsCallerCurrentAlwaysOnVpnApp, Signature: []string{}}, nil
+	case MethodIVpnManagerIsCallerCurrentAlwaysOnVpnLockdownApp:
+		return binder.MethodMetadata{Code: TransactionIVpnManagerIsCallerCurrentAlwaysOnVpnLockdownApp, Signature: []string{}}, nil
+	case MethodIVpnManagerStartLegacyVpn:
+		return binder.MethodMetadata{Code: TransactionIVpnManagerStartLegacyVpn, Signature: []string{"Lcom/android/internal/net/VpnProfile;"}}, nil
+	case MethodIVpnManagerGetLegacyVpnInfo:
+		return binder.MethodMetadata{Code: TransactionIVpnManagerGetLegacyVpnInfo, Signature: []string{"I"}}, nil
+	case MethodIVpnManagerUpdateLockdownVpn:
+		return binder.MethodMetadata{Code: TransactionIVpnManagerUpdateLockdownVpn, Signature: []string{}}, nil
+	case MethodIVpnManagerGetVpnConfig:
+		return binder.MethodMetadata{Code: TransactionIVpnManagerGetVpnConfig, Signature: []string{"I"}}, nil
+	case MethodIVpnManagerFactoryReset:
+		return binder.MethodMetadata{Code: TransactionIVpnManagerFactoryReset, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *VpnManagerStub) OnTransaction(

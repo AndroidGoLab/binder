@@ -45,6 +45,14 @@ func (p *SuspendCallbackProxy) NotifyWakeup(
 	success bool,
 	wakeupReasons []string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISuspendCallback, MethodISuspendCallbackNotifyWakeup)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISuspendCallback+"."+MethodISuspendCallbackNotifyWakeup, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "[Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISuspendCallback+"."+MethodISuspendCallbackNotifyWakeup, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -52,13 +60,7 @@ func (p *SuspendCallbackProxy) NotifyWakeup(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISuspendCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISuspendCallback, MethodISuspendCallbackNotifyWakeup)
-	_compiledDescs := []string{
-		"Z",
-		"[Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(success)
 		{
 			_data.WriteInt32(int32(len(wakeupReasons)))
@@ -67,11 +69,10 @@ func (p *SuspendCallbackProxy) NotifyWakeup(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISuspendCallback+"."+MethodISuspendCallbackNotifyWakeup, _di, _err)
 				}
 			case 0:
@@ -86,13 +87,7 @@ func (p *SuspendCallbackProxy) NotifyWakeup(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISuspendCallback, MethodISuspendCallbackNotifyWakeup)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISuspendCallback, MethodISuspendCallbackNotifyWakeup, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -123,9 +118,31 @@ type SuspendCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SuspendCallbackStub)(nil)
+var _ binder.MethodResolver = (*SuspendCallbackStub)(nil)
 
 func (s *SuspendCallbackStub) Descriptor() string {
 	return DescriptorISuspendCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SuspendCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISuspendCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISuspendCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISuspendCallbackNotifyWakeup:
+		return binder.MethodMetadata{Code: TransactionISuspendCallbackNotifyWakeup, Signature: []string{"Z", "[Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SuspendCallbackStub) OnTransaction(

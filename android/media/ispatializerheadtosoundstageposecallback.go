@@ -44,6 +44,14 @@ func (p *SpatializerHeadToSoundStagePoseCallbackProxy) DispatchPoseChanged(
 	ctx context.Context,
 	pose []float32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISpatializerHeadToSoundStagePoseCallback, MethodISpatializerHeadToSoundStagePoseCallbackDispatchPoseChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISpatializerHeadToSoundStagePoseCallback+"."+MethodISpatializerHeadToSoundStagePoseCallbackDispatchPoseChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[F"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISpatializerHeadToSoundStagePoseCallback+"."+MethodISpatializerHeadToSoundStagePoseCallbackDispatchPoseChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -51,12 +59,7 @@ func (p *SpatializerHeadToSoundStagePoseCallbackProxy) DispatchPoseChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISpatializerHeadToSoundStagePoseCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISpatializerHeadToSoundStagePoseCallback, MethodISpatializerHeadToSoundStagePoseCallbackDispatchPoseChanged)
-	_compiledDescs := []string{
-		"[F",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if pose == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -66,11 +69,10 @@ func (p *SpatializerHeadToSoundStagePoseCallbackProxy) DispatchPoseChanged(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISpatializerHeadToSoundStagePoseCallback+"."+MethodISpatializerHeadToSoundStagePoseCallbackDispatchPoseChanged, _di, _err)
 				}
 			case 0:
@@ -85,13 +87,7 @@ func (p *SpatializerHeadToSoundStagePoseCallbackProxy) DispatchPoseChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializerHeadToSoundStagePoseCallback, MethodISpatializerHeadToSoundStagePoseCallbackDispatchPoseChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializerHeadToSoundStagePoseCallback, MethodISpatializerHeadToSoundStagePoseCallbackDispatchPoseChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -111,9 +107,31 @@ type SpatializerHeadToSoundStagePoseCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SpatializerHeadToSoundStagePoseCallbackStub)(nil)
+var _ binder.MethodResolver = (*SpatializerHeadToSoundStagePoseCallbackStub)(nil)
 
 func (s *SpatializerHeadToSoundStagePoseCallbackStub) Descriptor() string {
 	return DescriptorISpatializerHeadToSoundStagePoseCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SpatializerHeadToSoundStagePoseCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISpatializerHeadToSoundStagePoseCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISpatializerHeadToSoundStagePoseCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISpatializerHeadToSoundStagePoseCallbackDispatchPoseChanged:
+		return binder.MethodMetadata{Code: TransactionISpatializerHeadToSoundStagePoseCallbackDispatchPoseChanged, Signature: []string{"[F"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SpatializerHeadToSoundStagePoseCallbackStub) OnTransaction(

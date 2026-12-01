@@ -66,36 +66,37 @@ func (p *WearableSensingManagerProxy) ProvideConnection(
 	parcelFileDescriptor int32,
 	callback os.RemoteCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWearableSensingManager, MethodIWearableSensingManagerProvideConnection)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerProvideConnection, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/ParcelFileDescriptor;", "Landroid/os/RemoteCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerProvideConnection, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerProvideConnection, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIWearableSensingManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWearableSensingManager, MethodIWearableSensingManagerProvideConnection)
-	_compiledDescs := []string{
-		"Landroid/os/ParcelFileDescriptor;",
-		"Landroid/os/RemoteCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteParcelFileDescriptor(parcelFileDescriptor)
 		_data.WriteInt32(1)
 		if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerProvideConnection, _di, _err)
 				}
 			case 0:
@@ -108,13 +109,7 @@ func (p *WearableSensingManagerProxy) ProvideConnection(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWearableSensingManager, MethodIWearableSensingManagerProvideConnection)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWearableSensingManager, MethodIWearableSensingManagerProvideConnection, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -150,36 +145,37 @@ func (p *WearableSensingManagerProxy) ProvideDataStream(
 	parcelFileDescriptor int32,
 	callback os.RemoteCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWearableSensingManager, MethodIWearableSensingManagerProvideDataStream)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerProvideDataStream, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/ParcelFileDescriptor;", "Landroid/os/RemoteCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerProvideDataStream, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerProvideDataStream, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIWearableSensingManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWearableSensingManager, MethodIWearableSensingManagerProvideDataStream)
-	_compiledDescs := []string{
-		"Landroid/os/ParcelFileDescriptor;",
-		"Landroid/os/RemoteCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteParcelFileDescriptor(parcelFileDescriptor)
 		_data.WriteInt32(1)
 		if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerProvideDataStream, _di, _err)
 				}
 			case 0:
@@ -192,13 +188,7 @@ func (p *WearableSensingManagerProxy) ProvideDataStream(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWearableSensingManager, MethodIWearableSensingManagerProvideDataStream)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWearableSensingManager, MethodIWearableSensingManagerProvideDataStream, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -235,26 +225,27 @@ func (p *WearableSensingManagerProxy) ProvideData(
 	sharedMemory os.SharedMemory,
 	callback os.RemoteCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWearableSensingManager, MethodIWearableSensingManagerProvideData)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerProvideData, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/PersistableBundle;", "Landroid/os/SharedMemory;", "Landroid/os/RemoteCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerProvideData, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerProvideData, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIWearableSensingManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWearableSensingManager, MethodIWearableSensingManagerProvideData)
-	_compiledDescs := []string{
-		"Landroid/os/PersistableBundle;",
-		"Landroid/os/SharedMemory;",
-		"Landroid/os/RemoteCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := data.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -268,11 +259,10 @@ func (p *WearableSensingManagerProxy) ProvideData(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerProvideData, _di, _err)
 				}
 			case 0:
@@ -293,13 +283,7 @@ func (p *WearableSensingManagerProxy) ProvideData(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWearableSensingManager, MethodIWearableSensingManagerProvideData)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWearableSensingManager, MethodIWearableSensingManagerProvideData, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -336,26 +320,27 @@ func (p *WearableSensingManagerProxy) RegisterDataRequestObserver(
 	dataRequestPendingIntent app.PendingIntent,
 	statusCallback os.RemoteCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWearableSensingManager, MethodIWearableSensingManagerRegisterDataRequestObserver)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerRegisterDataRequestObserver, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/app/PendingIntent;", "Landroid/os/RemoteCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerRegisterDataRequestObserver, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerRegisterDataRequestObserver, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIWearableSensingManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWearableSensingManager, MethodIWearableSensingManagerRegisterDataRequestObserver)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/app/PendingIntent;",
-		"Landroid/os/RemoteCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(dataType)
 		_data.WriteInt32(1)
 		if _err := dataRequestPendingIntent.MarshalParcel(ctx, _data); _err != nil {
@@ -366,11 +351,10 @@ func (p *WearableSensingManagerProxy) RegisterDataRequestObserver(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerRegisterDataRequestObserver, _di, _err)
 				}
 			case 0:
@@ -388,13 +372,7 @@ func (p *WearableSensingManagerProxy) RegisterDataRequestObserver(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWearableSensingManager, MethodIWearableSensingManagerRegisterDataRequestObserver)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWearableSensingManager, MethodIWearableSensingManagerRegisterDataRequestObserver, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -431,26 +409,27 @@ func (p *WearableSensingManagerProxy) UnregisterDataRequestObserver(
 	dataRequestPendingIntent app.PendingIntent,
 	statusCallback os.RemoteCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWearableSensingManager, MethodIWearableSensingManagerUnregisterDataRequestObserver)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerUnregisterDataRequestObserver, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/app/PendingIntent;", "Landroid/os/RemoteCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerUnregisterDataRequestObserver, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerUnregisterDataRequestObserver, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIWearableSensingManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWearableSensingManager, MethodIWearableSensingManagerUnregisterDataRequestObserver)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/app/PendingIntent;",
-		"Landroid/os/RemoteCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(dataType)
 		_data.WriteInt32(1)
 		if _err := dataRequestPendingIntent.MarshalParcel(ctx, _data); _err != nil {
@@ -461,11 +440,10 @@ func (p *WearableSensingManagerProxy) UnregisterDataRequestObserver(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerUnregisterDataRequestObserver, _di, _err)
 				}
 			case 0:
@@ -483,13 +461,7 @@ func (p *WearableSensingManagerProxy) UnregisterDataRequestObserver(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWearableSensingManager, MethodIWearableSensingManagerUnregisterDataRequestObserver)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWearableSensingManager, MethodIWearableSensingManagerUnregisterDataRequestObserver, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -525,25 +497,27 @@ func (p *WearableSensingManagerProxy) StartHotwordRecognition(
 	targetVisComponentName content.ComponentName,
 	statusCallback os.RemoteCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWearableSensingManager, MethodIWearableSensingManagerStartHotwordRecognition)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerStartHotwordRecognition, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;", "Landroid/os/RemoteCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerStartHotwordRecognition, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerStartHotwordRecognition, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIWearableSensingManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWearableSensingManager, MethodIWearableSensingManagerStartHotwordRecognition)
-	_compiledDescs := []string{
-		"Landroid/content/ComponentName;",
-		"Landroid/os/RemoteCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := targetVisComponentName.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -553,11 +527,10 @@ func (p *WearableSensingManagerProxy) StartHotwordRecognition(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerStartHotwordRecognition, _di, _err)
 				}
 			case 0:
@@ -573,13 +546,7 @@ func (p *WearableSensingManagerProxy) StartHotwordRecognition(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWearableSensingManager, MethodIWearableSensingManagerStartHotwordRecognition)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWearableSensingManager, MethodIWearableSensingManagerStartHotwordRecognition, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -614,34 +581,36 @@ func (p *WearableSensingManagerProxy) StopHotwordRecognition(
 	ctx context.Context,
 	statusCallback os.RemoteCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWearableSensingManager, MethodIWearableSensingManagerStopHotwordRecognition)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerStopHotwordRecognition, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/RemoteCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerStopHotwordRecognition, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerStopHotwordRecognition, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIWearableSensingManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWearableSensingManager, MethodIWearableSensingManagerStopHotwordRecognition)
-	_compiledDescs := []string{
-		"Landroid/os/RemoteCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := statusCallback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWearableSensingManager+"."+MethodIWearableSensingManagerStopHotwordRecognition, _di, _err)
 				}
 			case 0:
@@ -652,13 +621,7 @@ func (p *WearableSensingManagerProxy) StopHotwordRecognition(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWearableSensingManager, MethodIWearableSensingManagerStopHotwordRecognition)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWearableSensingManager, MethodIWearableSensingManagerStopHotwordRecognition, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -697,9 +660,43 @@ type WearableSensingManagerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*WearableSensingManagerStub)(nil)
+var _ binder.MethodResolver = (*WearableSensingManagerStub)(nil)
 
 func (s *WearableSensingManagerStub) Descriptor() string {
 	return DescriptorIWearableSensingManager
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*WearableSensingManagerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIWearableSensingManager {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIWearableSensingManager, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIWearableSensingManagerProvideConnection:
+		return binder.MethodMetadata{Code: TransactionIWearableSensingManagerProvideConnection, Signature: []string{"Landroid/os/ParcelFileDescriptor;", "Landroid/os/RemoteCallback;"}}, nil
+	case MethodIWearableSensingManagerProvideDataStream:
+		return binder.MethodMetadata{Code: TransactionIWearableSensingManagerProvideDataStream, Signature: []string{"Landroid/os/ParcelFileDescriptor;", "Landroid/os/RemoteCallback;"}}, nil
+	case MethodIWearableSensingManagerProvideData:
+		return binder.MethodMetadata{Code: TransactionIWearableSensingManagerProvideData, Signature: []string{"Landroid/os/PersistableBundle;", "Landroid/os/SharedMemory;", "Landroid/os/RemoteCallback;"}}, nil
+	case MethodIWearableSensingManagerRegisterDataRequestObserver:
+		return binder.MethodMetadata{Code: TransactionIWearableSensingManagerRegisterDataRequestObserver, Signature: []string{"I", "Landroid/app/PendingIntent;", "Landroid/os/RemoteCallback;"}}, nil
+	case MethodIWearableSensingManagerUnregisterDataRequestObserver:
+		return binder.MethodMetadata{Code: TransactionIWearableSensingManagerUnregisterDataRequestObserver, Signature: []string{"I", "Landroid/app/PendingIntent;", "Landroid/os/RemoteCallback;"}}, nil
+	case MethodIWearableSensingManagerStartHotwordRecognition:
+		return binder.MethodMetadata{Code: TransactionIWearableSensingManagerStartHotwordRecognition, Signature: []string{"Landroid/content/ComponentName;", "Landroid/os/RemoteCallback;"}}, nil
+	case MethodIWearableSensingManagerStopHotwordRecognition:
+		return binder.MethodMetadata{Code: TransactionIWearableSensingManagerStopHotwordRecognition, Signature: []string{"Landroid/os/RemoteCallback;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *WearableSensingManagerStub) OnTransaction(

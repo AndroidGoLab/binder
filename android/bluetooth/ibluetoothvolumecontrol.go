@@ -133,34 +133,36 @@ func (p *BluetoothVolumeControlProxy) GetConnectedDevices(
 	ctx context.Context,
 	attributionSource content.AttributionSource,
 ) (_result []BluetoothDevice, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetConnectedDevices)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetConnectedDevices, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/AttributionSource;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetConnectedDevices, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetConnectedDevices, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothVolumeControl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetConnectedDevices)
-	_compiledDescs := []string{
-		"Landroid/content/AttributionSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetConnectedDevices, _di, _err)
 				}
 			case 0:
@@ -171,13 +173,7 @@ func (p *BluetoothVolumeControlProxy) GetConnectedDevices(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetConnectedDevices)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetConnectedDevices, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -236,25 +232,27 @@ func (p *BluetoothVolumeControlProxy) GetDevicesMatchingConnectionStates(
 	states []int32,
 	attributionSource content.AttributionSource,
 ) (_result []BluetoothDevice, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetDevicesMatchingConnectionStates)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetDevicesMatchingConnectionStates, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[I", "Landroid/content/AttributionSource;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetDevicesMatchingConnectionStates, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetDevicesMatchingConnectionStates, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothVolumeControl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetDevicesMatchingConnectionStates)
-	_compiledDescs := []string{
-		"[I",
-		"Landroid/content/AttributionSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if states == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -268,11 +266,10 @@ func (p *BluetoothVolumeControlProxy) GetDevicesMatchingConnectionStates(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetDevicesMatchingConnectionStates, _di, _err)
 				}
 			case 0:
@@ -292,13 +289,7 @@ func (p *BluetoothVolumeControlProxy) GetDevicesMatchingConnectionStates(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetDevicesMatchingConnectionStates)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetDevicesMatchingConnectionStates, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -357,25 +348,27 @@ func (p *BluetoothVolumeControlProxy) GetConnectionState(
 	device BluetoothDevice,
 	attributionSource content.AttributionSource,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetConnectionState)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetConnectionState, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetConnectionState, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetConnectionState, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothVolumeControl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetConnectionState)
-	_compiledDescs := []string{
-		"Landroid/bluetooth/BluetoothDevice;",
-		"Landroid/content/AttributionSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -385,11 +378,10 @@ func (p *BluetoothVolumeControlProxy) GetConnectionState(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetConnectionState, _di, _err)
 				}
 			case 0:
@@ -405,13 +397,7 @@ func (p *BluetoothVolumeControlProxy) GetConnectionState(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetConnectionState)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetConnectionState, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -453,26 +439,27 @@ func (p *BluetoothVolumeControlProxy) SetConnectionPolicy(
 	connectionPolicy int32,
 	attributionSource content.AttributionSource,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlSetConnectionPolicy)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlSetConnectionPolicy, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;", "I", "Landroid/content/AttributionSource;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlSetConnectionPolicy, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlSetConnectionPolicy, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothVolumeControl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlSetConnectionPolicy)
-	_compiledDescs := []string{
-		"Landroid/bluetooth/BluetoothDevice;",
-		"I",
-		"Landroid/content/AttributionSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -483,11 +470,10 @@ func (p *BluetoothVolumeControlProxy) SetConnectionPolicy(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlSetConnectionPolicy, _di, _err)
 				}
 			case 0:
@@ -505,13 +491,7 @@ func (p *BluetoothVolumeControlProxy) SetConnectionPolicy(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlSetConnectionPolicy)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlSetConnectionPolicy, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -552,25 +532,27 @@ func (p *BluetoothVolumeControlProxy) GetConnectionPolicy(
 	device BluetoothDevice,
 	attributionSource content.AttributionSource,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetConnectionPolicy)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetConnectionPolicy, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetConnectionPolicy, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetConnectionPolicy, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothVolumeControl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetConnectionPolicy)
-	_compiledDescs := []string{
-		"Landroid/bluetooth/BluetoothDevice;",
-		"Landroid/content/AttributionSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -580,11 +562,10 @@ func (p *BluetoothVolumeControlProxy) GetConnectionPolicy(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetConnectionPolicy, _di, _err)
 				}
 			case 0:
@@ -600,13 +581,7 @@ func (p *BluetoothVolumeControlProxy) GetConnectionPolicy(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetConnectionPolicy)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetConnectionPolicy, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -647,25 +622,27 @@ func (p *BluetoothVolumeControlProxy) IsVolumeOffsetAvailable(
 	device BluetoothDevice,
 	attributionSource content.AttributionSource,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlIsVolumeOffsetAvailable)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlIsVolumeOffsetAvailable, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlIsVolumeOffsetAvailable, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlIsVolumeOffsetAvailable, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothVolumeControl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlIsVolumeOffsetAvailable)
-	_compiledDescs := []string{
-		"Landroid/bluetooth/BluetoothDevice;",
-		"Landroid/content/AttributionSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -675,11 +652,10 @@ func (p *BluetoothVolumeControlProxy) IsVolumeOffsetAvailable(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlIsVolumeOffsetAvailable, _di, _err)
 				}
 			case 0:
@@ -695,13 +671,7 @@ func (p *BluetoothVolumeControlProxy) IsVolumeOffsetAvailable(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlIsVolumeOffsetAvailable)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlIsVolumeOffsetAvailable, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -742,25 +712,27 @@ func (p *BluetoothVolumeControlProxy) GetNumberOfVolumeOffsetInstances(
 	device BluetoothDevice,
 	attributionSource content.AttributionSource,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetNumberOfVolumeOffsetInstances)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetNumberOfVolumeOffsetInstances, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetNumberOfVolumeOffsetInstances, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetNumberOfVolumeOffsetInstances, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothVolumeControl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetNumberOfVolumeOffsetInstances)
-	_compiledDescs := []string{
-		"Landroid/bluetooth/BluetoothDevice;",
-		"Landroid/content/AttributionSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -770,11 +742,10 @@ func (p *BluetoothVolumeControlProxy) GetNumberOfVolumeOffsetInstances(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetNumberOfVolumeOffsetInstances, _di, _err)
 				}
 			case 0:
@@ -790,13 +761,7 @@ func (p *BluetoothVolumeControlProxy) GetNumberOfVolumeOffsetInstances(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetNumberOfVolumeOffsetInstances)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetNumberOfVolumeOffsetInstances, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -839,27 +804,27 @@ func (p *BluetoothVolumeControlProxy) SetVolumeOffset(
 	volumeOffset int32,
 	attributionSource content.AttributionSource,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlSetVolumeOffset)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlSetVolumeOffset, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;", "I", "I", "Landroid/content/AttributionSource;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlSetVolumeOffset, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlSetVolumeOffset, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothVolumeControl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlSetVolumeOffset)
-	_compiledDescs := []string{
-		"Landroid/bluetooth/BluetoothDevice;",
-		"I",
-		"I",
-		"Landroid/content/AttributionSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -871,11 +836,10 @@ func (p *BluetoothVolumeControlProxy) SetVolumeOffset(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlSetVolumeOffset, _di, _err)
 				}
 			case 0:
@@ -895,13 +859,7 @@ func (p *BluetoothVolumeControlProxy) SetVolumeOffset(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlSetVolumeOffset)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlSetVolumeOffset, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -920,27 +878,27 @@ func (p *BluetoothVolumeControlProxy) SetDeviceVolume(
 	isGroupOp bool,
 	attributionSource content.AttributionSource,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlSetDeviceVolume)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlSetDeviceVolume, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;", "I", "Z", "Landroid/content/AttributionSource;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlSetDeviceVolume, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlSetDeviceVolume, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothVolumeControl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlSetDeviceVolume)
-	_compiledDescs := []string{
-		"Landroid/bluetooth/BluetoothDevice;",
-		"I",
-		"Z",
-		"Landroid/content/AttributionSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -952,11 +910,10 @@ func (p *BluetoothVolumeControlProxy) SetDeviceVolume(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlSetDeviceVolume, _di, _err)
 				}
 			case 0:
@@ -976,13 +933,7 @@ func (p *BluetoothVolumeControlProxy) SetDeviceVolume(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlSetDeviceVolume)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlSetDeviceVolume, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -999,25 +950,27 @@ func (p *BluetoothVolumeControlProxy) RegisterCallback(
 	callback IBluetoothVolumeControlCallback,
 	attributionSource content.AttributionSource,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlRegisterCallback)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlRegisterCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/IBluetoothVolumeControlCallback;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlRegisterCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlRegisterCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothVolumeControl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlRegisterCallback)
-	_compiledDescs := []string{
-		"Landroid/bluetooth/IBluetoothVolumeControlCallback;",
-		"Landroid/content/AttributionSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -1026,11 +979,10 @@ func (p *BluetoothVolumeControlProxy) RegisterCallback(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlRegisterCallback, _di, _err)
 				}
 			case 0:
@@ -1045,13 +997,7 @@ func (p *BluetoothVolumeControlProxy) RegisterCallback(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlRegisterCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlRegisterCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1068,25 +1014,27 @@ func (p *BluetoothVolumeControlProxy) UnregisterCallback(
 	callback IBluetoothVolumeControlCallback,
 	attributionSource content.AttributionSource,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlUnregisterCallback)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlUnregisterCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/IBluetoothVolumeControlCallback;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlUnregisterCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlUnregisterCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothVolumeControl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlUnregisterCallback)
-	_compiledDescs := []string{
-		"Landroid/bluetooth/IBluetoothVolumeControlCallback;",
-		"Landroid/content/AttributionSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -1095,11 +1043,10 @@ func (p *BluetoothVolumeControlProxy) UnregisterCallback(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlUnregisterCallback, _di, _err)
 				}
 			case 0:
@@ -1114,13 +1061,7 @@ func (p *BluetoothVolumeControlProxy) UnregisterCallback(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlUnregisterCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlUnregisterCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1137,25 +1078,27 @@ func (p *BluetoothVolumeControlProxy) NotifyNewRegisteredCallback(
 	callback IBluetoothVolumeControlCallback,
 	attributionSource content.AttributionSource,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlNotifyNewRegisteredCallback)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlNotifyNewRegisteredCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/IBluetoothVolumeControlCallback;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlNotifyNewRegisteredCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlNotifyNewRegisteredCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothVolumeControl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlNotifyNewRegisteredCallback)
-	_compiledDescs := []string{
-		"Landroid/bluetooth/IBluetoothVolumeControlCallback;",
-		"Landroid/content/AttributionSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -1164,11 +1107,10 @@ func (p *BluetoothVolumeControlProxy) NotifyNewRegisteredCallback(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlNotifyNewRegisteredCallback, _di, _err)
 				}
 			case 0:
@@ -1183,13 +1125,7 @@ func (p *BluetoothVolumeControlProxy) NotifyNewRegisteredCallback(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlNotifyNewRegisteredCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlNotifyNewRegisteredCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1206,25 +1142,27 @@ func (p *BluetoothVolumeControlProxy) GetNumberOfAudioInputControlServices(
 	attributionSource content.AttributionSource,
 	device BluetoothDevice,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetNumberOfAudioInputControlServices)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetNumberOfAudioInputControlServices, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/AttributionSource;", "Landroid/bluetooth/BluetoothDevice;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetNumberOfAudioInputControlServices, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetNumberOfAudioInputControlServices, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothVolumeControl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetNumberOfAudioInputControlServices)
-	_compiledDescs := []string{
-		"Landroid/content/AttributionSource;",
-		"Landroid/bluetooth/BluetoothDevice;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -1234,11 +1172,10 @@ func (p *BluetoothVolumeControlProxy) GetNumberOfAudioInputControlServices(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetNumberOfAudioInputControlServices, _di, _err)
 				}
 			case 0:
@@ -1254,13 +1191,7 @@ func (p *BluetoothVolumeControlProxy) GetNumberOfAudioInputControlServices(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetNumberOfAudioInputControlServices)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetNumberOfAudioInputControlServices, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1303,27 +1234,27 @@ func (p *BluetoothVolumeControlProxy) RegisterAudioInputControlCallback(
 	instanceId int32,
 	callback IAudioInputCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlRegisterAudioInputControlCallback)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlRegisterAudioInputControlCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/AttributionSource;", "Landroid/bluetooth/BluetoothDevice;", "I", "Landroid/bluetooth/IAudioInputCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlRegisterAudioInputControlCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlRegisterAudioInputControlCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothVolumeControl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlRegisterAudioInputControlCallback)
-	_compiledDescs := []string{
-		"Landroid/content/AttributionSource;",
-		"Landroid/bluetooth/BluetoothDevice;",
-		"I",
-		"Landroid/bluetooth/IAudioInputCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -1337,11 +1268,10 @@ func (p *BluetoothVolumeControlProxy) RegisterAudioInputControlCallback(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlRegisterAudioInputControlCallback, _di, _err)
 				}
 			case 0:
@@ -1363,13 +1293,7 @@ func (p *BluetoothVolumeControlProxy) RegisterAudioInputControlCallback(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlRegisterAudioInputControlCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlRegisterAudioInputControlCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1388,27 +1312,27 @@ func (p *BluetoothVolumeControlProxy) UnregisterAudioInputControlCallback(
 	instanceId int32,
 	callback IAudioInputCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlUnregisterAudioInputControlCallback)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlUnregisterAudioInputControlCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/AttributionSource;", "Landroid/bluetooth/BluetoothDevice;", "I", "Landroid/bluetooth/IAudioInputCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlUnregisterAudioInputControlCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlUnregisterAudioInputControlCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothVolumeControl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlUnregisterAudioInputControlCallback)
-	_compiledDescs := []string{
-		"Landroid/content/AttributionSource;",
-		"Landroid/bluetooth/BluetoothDevice;",
-		"I",
-		"Landroid/bluetooth/IAudioInputCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -1422,11 +1346,10 @@ func (p *BluetoothVolumeControlProxy) UnregisterAudioInputControlCallback(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlUnregisterAudioInputControlCallback, _di, _err)
 				}
 			case 0:
@@ -1448,13 +1371,7 @@ func (p *BluetoothVolumeControlProxy) UnregisterAudioInputControlCallback(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlUnregisterAudioInputControlCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlUnregisterAudioInputControlCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1472,26 +1389,27 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputGainSettingUnit(
 	device BluetoothDevice,
 	instanceId int32,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetAudioInputGainSettingUnit)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetAudioInputGainSettingUnit, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/AttributionSource;", "Landroid/bluetooth/BluetoothDevice;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetAudioInputGainSettingUnit, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetAudioInputGainSettingUnit, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothVolumeControl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetAudioInputGainSettingUnit)
-	_compiledDescs := []string{
-		"Landroid/content/AttributionSource;",
-		"Landroid/bluetooth/BluetoothDevice;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -1502,11 +1420,10 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputGainSettingUnit(
 		}
 		_data.WriteInt32(instanceId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetAudioInputGainSettingUnit, _di, _err)
 				}
 			case 0:
@@ -1524,13 +1441,7 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputGainSettingUnit(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetAudioInputGainSettingUnit)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetAudioInputGainSettingUnit, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1572,26 +1483,27 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputGainSettingMin(
 	device BluetoothDevice,
 	instanceId int32,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetAudioInputGainSettingMin)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetAudioInputGainSettingMin, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/AttributionSource;", "Landroid/bluetooth/BluetoothDevice;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetAudioInputGainSettingMin, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetAudioInputGainSettingMin, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothVolumeControl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetAudioInputGainSettingMin)
-	_compiledDescs := []string{
-		"Landroid/content/AttributionSource;",
-		"Landroid/bluetooth/BluetoothDevice;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -1602,11 +1514,10 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputGainSettingMin(
 		}
 		_data.WriteInt32(instanceId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetAudioInputGainSettingMin, _di, _err)
 				}
 			case 0:
@@ -1624,13 +1535,7 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputGainSettingMin(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetAudioInputGainSettingMin)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetAudioInputGainSettingMin, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1672,26 +1577,27 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputGainSettingMax(
 	device BluetoothDevice,
 	instanceId int32,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetAudioInputGainSettingMax)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetAudioInputGainSettingMax, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/AttributionSource;", "Landroid/bluetooth/BluetoothDevice;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetAudioInputGainSettingMax, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetAudioInputGainSettingMax, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothVolumeControl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetAudioInputGainSettingMax)
-	_compiledDescs := []string{
-		"Landroid/content/AttributionSource;",
-		"Landroid/bluetooth/BluetoothDevice;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -1702,11 +1608,10 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputGainSettingMax(
 		}
 		_data.WriteInt32(instanceId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetAudioInputGainSettingMax, _di, _err)
 				}
 			case 0:
@@ -1724,13 +1629,7 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputGainSettingMax(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetAudioInputGainSettingMax)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetAudioInputGainSettingMax, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1772,26 +1671,27 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputDescription(
 	device BluetoothDevice,
 	instanceId int32,
 ) (_result string, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetAudioInputDescription)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetAudioInputDescription, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/AttributionSource;", "Landroid/bluetooth/BluetoothDevice;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetAudioInputDescription, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetAudioInputDescription, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothVolumeControl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetAudioInputDescription)
-	_compiledDescs := []string{
-		"Landroid/content/AttributionSource;",
-		"Landroid/bluetooth/BluetoothDevice;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -1802,11 +1702,10 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputDescription(
 		}
 		_data.WriteInt32(instanceId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetAudioInputDescription, _di, _err)
 				}
 			case 0:
@@ -1824,13 +1723,7 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputDescription(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetAudioInputDescription)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetAudioInputDescription, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1872,26 +1765,27 @@ func (p *BluetoothVolumeControlProxy) IsAudioInputDescriptionWritable(
 	device BluetoothDevice,
 	instanceId int32,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlIsAudioInputDescriptionWritable)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlIsAudioInputDescriptionWritable, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/AttributionSource;", "Landroid/bluetooth/BluetoothDevice;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlIsAudioInputDescriptionWritable, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlIsAudioInputDescriptionWritable, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothVolumeControl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlIsAudioInputDescriptionWritable)
-	_compiledDescs := []string{
-		"Landroid/content/AttributionSource;",
-		"Landroid/bluetooth/BluetoothDevice;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -1902,11 +1796,10 @@ func (p *BluetoothVolumeControlProxy) IsAudioInputDescriptionWritable(
 		}
 		_data.WriteInt32(instanceId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlIsAudioInputDescriptionWritable, _di, _err)
 				}
 			case 0:
@@ -1924,13 +1817,7 @@ func (p *BluetoothVolumeControlProxy) IsAudioInputDescriptionWritable(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlIsAudioInputDescriptionWritable)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlIsAudioInputDescriptionWritable, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1973,27 +1860,27 @@ func (p *BluetoothVolumeControlProxy) SetAudioInputDescription(
 	instanceId int32,
 	description string,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlSetAudioInputDescription)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlSetAudioInputDescription, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/AttributionSource;", "Landroid/bluetooth/BluetoothDevice;", "I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlSetAudioInputDescription, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlSetAudioInputDescription, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothVolumeControl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlSetAudioInputDescription)
-	_compiledDescs := []string{
-		"Landroid/content/AttributionSource;",
-		"Landroid/bluetooth/BluetoothDevice;",
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -2005,11 +1892,10 @@ func (p *BluetoothVolumeControlProxy) SetAudioInputDescription(
 		_data.WriteInt32(instanceId)
 		_data.WriteString16(description)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlSetAudioInputDescription, _di, _err)
 				}
 			case 0:
@@ -2029,13 +1915,7 @@ func (p *BluetoothVolumeControlProxy) SetAudioInputDescription(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlSetAudioInputDescription)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlSetAudioInputDescription, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2077,26 +1957,27 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputStatus(
 	device BluetoothDevice,
 	instanceId int32,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetAudioInputStatus)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetAudioInputStatus, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/AttributionSource;", "Landroid/bluetooth/BluetoothDevice;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetAudioInputStatus, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetAudioInputStatus, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothVolumeControl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetAudioInputStatus)
-	_compiledDescs := []string{
-		"Landroid/content/AttributionSource;",
-		"Landroid/bluetooth/BluetoothDevice;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -2107,11 +1988,10 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputStatus(
 		}
 		_data.WriteInt32(instanceId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetAudioInputStatus, _di, _err)
 				}
 			case 0:
@@ -2129,13 +2009,7 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputStatus(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetAudioInputStatus)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetAudioInputStatus, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2177,26 +2051,27 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputType(
 	device BluetoothDevice,
 	instanceId int32,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetAudioInputType)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetAudioInputType, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/AttributionSource;", "Landroid/bluetooth/BluetoothDevice;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetAudioInputType, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetAudioInputType, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothVolumeControl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetAudioInputType)
-	_compiledDescs := []string{
-		"Landroid/content/AttributionSource;",
-		"Landroid/bluetooth/BluetoothDevice;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -2207,11 +2082,10 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputType(
 		}
 		_data.WriteInt32(instanceId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetAudioInputType, _di, _err)
 				}
 			case 0:
@@ -2229,13 +2103,7 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputType(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetAudioInputType)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetAudioInputType, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2277,26 +2145,27 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputGainSetting(
 	device BluetoothDevice,
 	instanceId int32,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetAudioInputGainSetting)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetAudioInputGainSetting, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/AttributionSource;", "Landroid/bluetooth/BluetoothDevice;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetAudioInputGainSetting, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetAudioInputGainSetting, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothVolumeControl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetAudioInputGainSetting)
-	_compiledDescs := []string{
-		"Landroid/content/AttributionSource;",
-		"Landroid/bluetooth/BluetoothDevice;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -2307,11 +2176,10 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputGainSetting(
 		}
 		_data.WriteInt32(instanceId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetAudioInputGainSetting, _di, _err)
 				}
 			case 0:
@@ -2329,13 +2197,7 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputGainSetting(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetAudioInputGainSetting)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetAudioInputGainSetting, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2378,27 +2240,27 @@ func (p *BluetoothVolumeControlProxy) SetAudioInputGainSetting(
 	instanceId int32,
 	gainSetting int32,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlSetAudioInputGainSetting)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlSetAudioInputGainSetting, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/AttributionSource;", "Landroid/bluetooth/BluetoothDevice;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlSetAudioInputGainSetting, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlSetAudioInputGainSetting, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothVolumeControl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlSetAudioInputGainSetting)
-	_compiledDescs := []string{
-		"Landroid/content/AttributionSource;",
-		"Landroid/bluetooth/BluetoothDevice;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -2410,11 +2272,10 @@ func (p *BluetoothVolumeControlProxy) SetAudioInputGainSetting(
 		_data.WriteInt32(instanceId)
 		_data.WriteInt32(gainSetting)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlSetAudioInputGainSetting, _di, _err)
 				}
 			case 0:
@@ -2434,13 +2295,7 @@ func (p *BluetoothVolumeControlProxy) SetAudioInputGainSetting(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlSetAudioInputGainSetting)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlSetAudioInputGainSetting, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2482,26 +2337,27 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputGainMode(
 	device BluetoothDevice,
 	instanceId int32,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetAudioInputGainMode)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetAudioInputGainMode, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/AttributionSource;", "Landroid/bluetooth/BluetoothDevice;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetAudioInputGainMode, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetAudioInputGainMode, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothVolumeControl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetAudioInputGainMode)
-	_compiledDescs := []string{
-		"Landroid/content/AttributionSource;",
-		"Landroid/bluetooth/BluetoothDevice;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -2512,11 +2368,10 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputGainMode(
 		}
 		_data.WriteInt32(instanceId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetAudioInputGainMode, _di, _err)
 				}
 			case 0:
@@ -2534,13 +2389,7 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputGainMode(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetAudioInputGainMode)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetAudioInputGainMode, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2583,27 +2432,27 @@ func (p *BluetoothVolumeControlProxy) SetAudioInputGainMode(
 	instanceId int32,
 	gainMode int32,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlSetAudioInputGainMode)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlSetAudioInputGainMode, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/AttributionSource;", "Landroid/bluetooth/BluetoothDevice;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlSetAudioInputGainMode, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlSetAudioInputGainMode, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothVolumeControl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlSetAudioInputGainMode)
-	_compiledDescs := []string{
-		"Landroid/content/AttributionSource;",
-		"Landroid/bluetooth/BluetoothDevice;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -2615,11 +2464,10 @@ func (p *BluetoothVolumeControlProxy) SetAudioInputGainMode(
 		_data.WriteInt32(instanceId)
 		_data.WriteInt32(gainMode)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlSetAudioInputGainMode, _di, _err)
 				}
 			case 0:
@@ -2639,13 +2487,7 @@ func (p *BluetoothVolumeControlProxy) SetAudioInputGainMode(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlSetAudioInputGainMode)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlSetAudioInputGainMode, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2687,26 +2529,27 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputMute(
 	device BluetoothDevice,
 	instanceId int32,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetAudioInputMute)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetAudioInputMute, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/AttributionSource;", "Landroid/bluetooth/BluetoothDevice;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetAudioInputMute, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetAudioInputMute, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothVolumeControl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetAudioInputMute)
-	_compiledDescs := []string{
-		"Landroid/content/AttributionSource;",
-		"Landroid/bluetooth/BluetoothDevice;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -2717,11 +2560,10 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputMute(
 		}
 		_data.WriteInt32(instanceId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlGetAudioInputMute, _di, _err)
 				}
 			case 0:
@@ -2739,13 +2581,7 @@ func (p *BluetoothVolumeControlProxy) GetAudioInputMute(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetAudioInputMute)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlGetAudioInputMute, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2788,27 +2624,27 @@ func (p *BluetoothVolumeControlProxy) SetAudioInputMute(
 	instanceId int32,
 	mute int32,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlSetAudioInputMute)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlSetAudioInputMute, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/AttributionSource;", "Landroid/bluetooth/BluetoothDevice;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlSetAudioInputMute, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlSetAudioInputMute, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothVolumeControl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlSetAudioInputMute)
-	_compiledDescs := []string{
-		"Landroid/content/AttributionSource;",
-		"Landroid/bluetooth/BluetoothDevice;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -2820,11 +2656,10 @@ func (p *BluetoothVolumeControlProxy) SetAudioInputMute(
 		_data.WriteInt32(instanceId)
 		_data.WriteInt32(mute)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothVolumeControl+"."+MethodIBluetoothVolumeControlSetAudioInputMute, _di, _err)
 				}
 			case 0:
@@ -2844,13 +2679,7 @@ func (p *BluetoothVolumeControlProxy) SetAudioInputMute(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlSetAudioInputMute)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothVolumeControl, MethodIBluetoothVolumeControlSetAudioInputMute, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2894,9 +2723,87 @@ type BluetoothVolumeControlStub struct {
 }
 
 var _ binder.TransactionReceiver = (*BluetoothVolumeControlStub)(nil)
+var _ binder.MethodResolver = (*BluetoothVolumeControlStub)(nil)
 
 func (s *BluetoothVolumeControlStub) Descriptor() string {
 	return DescriptorIBluetoothVolumeControl
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*BluetoothVolumeControlStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIBluetoothVolumeControl {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIBluetoothVolumeControl, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIBluetoothVolumeControlGetConnectedDevices:
+		return binder.MethodMetadata{Code: TransactionIBluetoothVolumeControlGetConnectedDevices, Signature: []string{"Landroid/content/AttributionSource;"}}, nil
+	case MethodIBluetoothVolumeControlGetDevicesMatchingConnectionStates:
+		return binder.MethodMetadata{Code: TransactionIBluetoothVolumeControlGetDevicesMatchingConnectionStates, Signature: []string{"[I", "Landroid/content/AttributionSource;"}}, nil
+	case MethodIBluetoothVolumeControlGetConnectionState:
+		return binder.MethodMetadata{Code: TransactionIBluetoothVolumeControlGetConnectionState, Signature: []string{"Landroid/bluetooth/BluetoothDevice;", "Landroid/content/AttributionSource;"}}, nil
+	case MethodIBluetoothVolumeControlSetConnectionPolicy:
+		return binder.MethodMetadata{Code: TransactionIBluetoothVolumeControlSetConnectionPolicy, Signature: []string{"Landroid/bluetooth/BluetoothDevice;", "I", "Landroid/content/AttributionSource;"}}, nil
+	case MethodIBluetoothVolumeControlGetConnectionPolicy:
+		return binder.MethodMetadata{Code: TransactionIBluetoothVolumeControlGetConnectionPolicy, Signature: []string{"Landroid/bluetooth/BluetoothDevice;", "Landroid/content/AttributionSource;"}}, nil
+	case MethodIBluetoothVolumeControlIsVolumeOffsetAvailable:
+		return binder.MethodMetadata{Code: TransactionIBluetoothVolumeControlIsVolumeOffsetAvailable, Signature: []string{"Landroid/bluetooth/BluetoothDevice;", "Landroid/content/AttributionSource;"}}, nil
+	case MethodIBluetoothVolumeControlGetNumberOfVolumeOffsetInstances:
+		return binder.MethodMetadata{Code: TransactionIBluetoothVolumeControlGetNumberOfVolumeOffsetInstances, Signature: []string{"Landroid/bluetooth/BluetoothDevice;", "Landroid/content/AttributionSource;"}}, nil
+	case MethodIBluetoothVolumeControlSetVolumeOffset:
+		return binder.MethodMetadata{Code: TransactionIBluetoothVolumeControlSetVolumeOffset, Signature: []string{"Landroid/bluetooth/BluetoothDevice;", "I", "I", "Landroid/content/AttributionSource;"}}, nil
+	case MethodIBluetoothVolumeControlSetDeviceVolume:
+		return binder.MethodMetadata{Code: TransactionIBluetoothVolumeControlSetDeviceVolume, Signature: []string{"Landroid/bluetooth/BluetoothDevice;", "I", "Z", "Landroid/content/AttributionSource;"}}, nil
+	case MethodIBluetoothVolumeControlRegisterCallback:
+		return binder.MethodMetadata{Code: TransactionIBluetoothVolumeControlRegisterCallback, Signature: []string{"Landroid/bluetooth/IBluetoothVolumeControlCallback;", "Landroid/content/AttributionSource;"}}, nil
+	case MethodIBluetoothVolumeControlUnregisterCallback:
+		return binder.MethodMetadata{Code: TransactionIBluetoothVolumeControlUnregisterCallback, Signature: []string{"Landroid/bluetooth/IBluetoothVolumeControlCallback;", "Landroid/content/AttributionSource;"}}, nil
+	case MethodIBluetoothVolumeControlNotifyNewRegisteredCallback:
+		return binder.MethodMetadata{Code: TransactionIBluetoothVolumeControlNotifyNewRegisteredCallback, Signature: []string{"Landroid/bluetooth/IBluetoothVolumeControlCallback;", "Landroid/content/AttributionSource;"}}, nil
+	case MethodIBluetoothVolumeControlGetNumberOfAudioInputControlServices:
+		return binder.MethodMetadata{Code: TransactionIBluetoothVolumeControlGetNumberOfAudioInputControlServices, Signature: []string{"Landroid/content/AttributionSource;", "Landroid/bluetooth/BluetoothDevice;"}}, nil
+	case MethodIBluetoothVolumeControlRegisterAudioInputControlCallback:
+		return binder.MethodMetadata{Code: TransactionIBluetoothVolumeControlRegisterAudioInputControlCallback, Signature: []string{"Landroid/content/AttributionSource;", "Landroid/bluetooth/BluetoothDevice;", "I", "Landroid/bluetooth/IAudioInputCallback;"}}, nil
+	case MethodIBluetoothVolumeControlUnregisterAudioInputControlCallback:
+		return binder.MethodMetadata{Code: TransactionIBluetoothVolumeControlUnregisterAudioInputControlCallback, Signature: []string{"Landroid/content/AttributionSource;", "Landroid/bluetooth/BluetoothDevice;", "I", "Landroid/bluetooth/IAudioInputCallback;"}}, nil
+	case MethodIBluetoothVolumeControlGetAudioInputGainSettingUnit:
+		return binder.MethodMetadata{Code: TransactionIBluetoothVolumeControlGetAudioInputGainSettingUnit, Signature: []string{"Landroid/content/AttributionSource;", "Landroid/bluetooth/BluetoothDevice;", "I"}}, nil
+	case MethodIBluetoothVolumeControlGetAudioInputGainSettingMin:
+		return binder.MethodMetadata{Code: TransactionIBluetoothVolumeControlGetAudioInputGainSettingMin, Signature: []string{"Landroid/content/AttributionSource;", "Landroid/bluetooth/BluetoothDevice;", "I"}}, nil
+	case MethodIBluetoothVolumeControlGetAudioInputGainSettingMax:
+		return binder.MethodMetadata{Code: TransactionIBluetoothVolumeControlGetAudioInputGainSettingMax, Signature: []string{"Landroid/content/AttributionSource;", "Landroid/bluetooth/BluetoothDevice;", "I"}}, nil
+	case MethodIBluetoothVolumeControlGetAudioInputDescription:
+		return binder.MethodMetadata{Code: TransactionIBluetoothVolumeControlGetAudioInputDescription, Signature: []string{"Landroid/content/AttributionSource;", "Landroid/bluetooth/BluetoothDevice;", "I"}}, nil
+	case MethodIBluetoothVolumeControlIsAudioInputDescriptionWritable:
+		return binder.MethodMetadata{Code: TransactionIBluetoothVolumeControlIsAudioInputDescriptionWritable, Signature: []string{"Landroid/content/AttributionSource;", "Landroid/bluetooth/BluetoothDevice;", "I"}}, nil
+	case MethodIBluetoothVolumeControlSetAudioInputDescription:
+		return binder.MethodMetadata{Code: TransactionIBluetoothVolumeControlSetAudioInputDescription, Signature: []string{"Landroid/content/AttributionSource;", "Landroid/bluetooth/BluetoothDevice;", "I", "Ljava/lang/String;"}}, nil
+	case MethodIBluetoothVolumeControlGetAudioInputStatus:
+		return binder.MethodMetadata{Code: TransactionIBluetoothVolumeControlGetAudioInputStatus, Signature: []string{"Landroid/content/AttributionSource;", "Landroid/bluetooth/BluetoothDevice;", "I"}}, nil
+	case MethodIBluetoothVolumeControlGetAudioInputType:
+		return binder.MethodMetadata{Code: TransactionIBluetoothVolumeControlGetAudioInputType, Signature: []string{"Landroid/content/AttributionSource;", "Landroid/bluetooth/BluetoothDevice;", "I"}}, nil
+	case MethodIBluetoothVolumeControlGetAudioInputGainSetting:
+		return binder.MethodMetadata{Code: TransactionIBluetoothVolumeControlGetAudioInputGainSetting, Signature: []string{"Landroid/content/AttributionSource;", "Landroid/bluetooth/BluetoothDevice;", "I"}}, nil
+	case MethodIBluetoothVolumeControlSetAudioInputGainSetting:
+		return binder.MethodMetadata{Code: TransactionIBluetoothVolumeControlSetAudioInputGainSetting, Signature: []string{"Landroid/content/AttributionSource;", "Landroid/bluetooth/BluetoothDevice;", "I", "I"}}, nil
+	case MethodIBluetoothVolumeControlGetAudioInputGainMode:
+		return binder.MethodMetadata{Code: TransactionIBluetoothVolumeControlGetAudioInputGainMode, Signature: []string{"Landroid/content/AttributionSource;", "Landroid/bluetooth/BluetoothDevice;", "I"}}, nil
+	case MethodIBluetoothVolumeControlSetAudioInputGainMode:
+		return binder.MethodMetadata{Code: TransactionIBluetoothVolumeControlSetAudioInputGainMode, Signature: []string{"Landroid/content/AttributionSource;", "Landroid/bluetooth/BluetoothDevice;", "I", "I"}}, nil
+	case MethodIBluetoothVolumeControlGetAudioInputMute:
+		return binder.MethodMetadata{Code: TransactionIBluetoothVolumeControlGetAudioInputMute, Signature: []string{"Landroid/content/AttributionSource;", "Landroid/bluetooth/BluetoothDevice;", "I"}}, nil
+	case MethodIBluetoothVolumeControlSetAudioInputMute:
+		return binder.MethodMetadata{Code: TransactionIBluetoothVolumeControlSetAudioInputMute, Signature: []string{"Landroid/content/AttributionSource;", "Landroid/bluetooth/BluetoothDevice;", "I", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *BluetoothVolumeControlStub) OnTransaction(

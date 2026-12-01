@@ -75,6 +75,14 @@ func (p *NetworkManagementEventObserverProxy) InterfaceStatusChanged(
 	iface string,
 	up bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceStatusChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceStatusChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceStatusChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -82,21 +90,14 @@ func (p *NetworkManagementEventObserverProxy) InterfaceStatusChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementEventObserver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceStatusChanged)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(iface)
 		_data.WriteBool(up)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceStatusChanged, _di, _err)
 				}
 			case 0:
@@ -106,13 +107,7 @@ func (p *NetworkManagementEventObserverProxy) InterfaceStatusChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceStatusChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceStatusChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -129,6 +124,14 @@ func (p *NetworkManagementEventObserverProxy) InterfaceLinkStateChanged(
 	iface string,
 	up bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceLinkStateChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceLinkStateChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceLinkStateChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -136,21 +139,14 @@ func (p *NetworkManagementEventObserverProxy) InterfaceLinkStateChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementEventObserver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceLinkStateChanged)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(iface)
 		_data.WriteBool(up)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceLinkStateChanged, _di, _err)
 				}
 			case 0:
@@ -160,13 +156,7 @@ func (p *NetworkManagementEventObserverProxy) InterfaceLinkStateChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceLinkStateChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceLinkStateChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -182,6 +172,14 @@ func (p *NetworkManagementEventObserverProxy) InterfaceAdded(
 	ctx context.Context,
 	iface string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceAdded)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceAdded, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceAdded, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -189,19 +187,13 @@ func (p *NetworkManagementEventObserverProxy) InterfaceAdded(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementEventObserver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceAdded)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(iface)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceAdded, _di, _err)
 				}
 			case 0:
@@ -209,13 +201,7 @@ func (p *NetworkManagementEventObserverProxy) InterfaceAdded(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceAdded)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceAdded, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -231,6 +217,14 @@ func (p *NetworkManagementEventObserverProxy) InterfaceRemoved(
 	ctx context.Context,
 	iface string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceRemoved)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceRemoved, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceRemoved, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -238,19 +232,13 @@ func (p *NetworkManagementEventObserverProxy) InterfaceRemoved(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementEventObserver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceRemoved)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(iface)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceRemoved, _di, _err)
 				}
 			case 0:
@@ -258,13 +246,7 @@ func (p *NetworkManagementEventObserverProxy) InterfaceRemoved(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceRemoved)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceRemoved, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -284,6 +266,14 @@ func (p *NetworkManagementEventObserverProxy) AddressUpdated(
 	if address != nil {
 		return fmt.Errorf("android.net.LinkAddress address: %w", parcel.ErrIncompleteCodec)
 	}
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverAddressUpdated)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverAddressUpdated, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/net/LinkAddress;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverAddressUpdated, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -291,21 +281,14 @@ func (p *NetworkManagementEventObserverProxy) AddressUpdated(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementEventObserver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverAddressUpdated)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/net/LinkAddress;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(iface)
 		_data.WriteInt32(0)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverAddressUpdated, _di, _err)
 				}
 			case 0:
@@ -315,13 +298,7 @@ func (p *NetworkManagementEventObserverProxy) AddressUpdated(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverAddressUpdated)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverAddressUpdated, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -341,6 +318,14 @@ func (p *NetworkManagementEventObserverProxy) AddressRemoved(
 	if address != nil {
 		return fmt.Errorf("android.net.LinkAddress address: %w", parcel.ErrIncompleteCodec)
 	}
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverAddressRemoved)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverAddressRemoved, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/net/LinkAddress;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverAddressRemoved, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -348,21 +333,14 @@ func (p *NetworkManagementEventObserverProxy) AddressRemoved(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementEventObserver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverAddressRemoved)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/net/LinkAddress;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(iface)
 		_data.WriteInt32(0)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverAddressRemoved, _di, _err)
 				}
 			case 0:
@@ -372,13 +350,7 @@ func (p *NetworkManagementEventObserverProxy) AddressRemoved(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverAddressRemoved)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverAddressRemoved, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -395,6 +367,14 @@ func (p *NetworkManagementEventObserverProxy) LimitReached(
 	limitName string,
 	iface string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverLimitReached)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverLimitReached, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverLimitReached, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -402,21 +382,14 @@ func (p *NetworkManagementEventObserverProxy) LimitReached(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementEventObserver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverLimitReached)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(limitName)
 		_data.WriteString16(iface)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverLimitReached, _di, _err)
 				}
 			case 0:
@@ -426,13 +399,7 @@ func (p *NetworkManagementEventObserverProxy) LimitReached(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverLimitReached)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverLimitReached, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -451,6 +418,14 @@ func (p *NetworkManagementEventObserverProxy) InterfaceClassDataActivityChanged(
 	tsNanos int64,
 	uid int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceClassDataActivityChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceClassDataActivityChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z", "J", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceClassDataActivityChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -458,25 +433,16 @@ func (p *NetworkManagementEventObserverProxy) InterfaceClassDataActivityChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementEventObserver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceClassDataActivityChanged)
-	_compiledDescs := []string{
-		"I",
-		"Z",
-		"J",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(label)
 		_data.WriteBool(active)
 		_data.WriteInt64(tsNanos)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceClassDataActivityChanged, _di, _err)
 				}
 			case 0:
@@ -490,13 +456,7 @@ func (p *NetworkManagementEventObserverProxy) InterfaceClassDataActivityChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceClassDataActivityChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceClassDataActivityChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -514,6 +474,14 @@ func (p *NetworkManagementEventObserverProxy) InterfaceDnsServerInfo(
 	lifetime int64,
 	servers []string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceDnsServerInfo)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceDnsServerInfo, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "J", "[Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceDnsServerInfo, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -521,14 +489,7 @@ func (p *NetworkManagementEventObserverProxy) InterfaceDnsServerInfo(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementEventObserver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceDnsServerInfo)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"J",
-		"[Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(iface)
 		_data.WriteInt64(lifetime)
 		if servers == nil {
@@ -540,11 +501,10 @@ func (p *NetworkManagementEventObserverProxy) InterfaceDnsServerInfo(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverInterfaceDnsServerInfo, _di, _err)
 				}
 			case 0:
@@ -563,13 +523,7 @@ func (p *NetworkManagementEventObserverProxy) InterfaceDnsServerInfo(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceDnsServerInfo)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverInterfaceDnsServerInfo, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -588,6 +542,14 @@ func (p *NetworkManagementEventObserverProxy) RouteUpdated(
 	if route != nil {
 		return fmt.Errorf("android.net.RouteInfo route: %w", parcel.ErrIncompleteCodec)
 	}
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverRouteUpdated)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverRouteUpdated, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/RouteInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverRouteUpdated, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -595,19 +557,13 @@ func (p *NetworkManagementEventObserverProxy) RouteUpdated(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementEventObserver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverRouteUpdated)
-	_compiledDescs := []string{
-		"Landroid/net/RouteInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(0)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverRouteUpdated, _di, _err)
 				}
 			case 0:
@@ -615,13 +571,7 @@ func (p *NetworkManagementEventObserverProxy) RouteUpdated(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverRouteUpdated)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverRouteUpdated, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -640,6 +590,14 @@ func (p *NetworkManagementEventObserverProxy) RouteRemoved(
 	if route != nil {
 		return fmt.Errorf("android.net.RouteInfo route: %w", parcel.ErrIncompleteCodec)
 	}
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverRouteRemoved)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverRouteRemoved, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/RouteInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverRouteRemoved, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -647,19 +605,13 @@ func (p *NetworkManagementEventObserverProxy) RouteRemoved(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementEventObserver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverRouteRemoved)
-	_compiledDescs := []string{
-		"Landroid/net/RouteInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(0)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkManagementEventObserver+"."+MethodINetworkManagementEventObserverRouteRemoved, _di, _err)
 				}
 			case 0:
@@ -667,13 +619,7 @@ func (p *NetworkManagementEventObserverProxy) RouteRemoved(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverRouteRemoved)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverRouteRemoved, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -693,9 +639,51 @@ type NetworkManagementEventObserverStub struct {
 }
 
 var _ binder.TransactionReceiver = (*NetworkManagementEventObserverStub)(nil)
+var _ binder.MethodResolver = (*NetworkManagementEventObserverStub)(nil)
 
 func (s *NetworkManagementEventObserverStub) Descriptor() string {
 	return DescriptorINetworkManagementEventObserver
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*NetworkManagementEventObserverStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorINetworkManagementEventObserver {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorINetworkManagementEventObserver, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodINetworkManagementEventObserverInterfaceStatusChanged:
+		return binder.MethodMetadata{Code: TransactionINetworkManagementEventObserverInterfaceStatusChanged, Signature: []string{"Ljava/lang/String;", "Z"}}, nil
+	case MethodINetworkManagementEventObserverInterfaceLinkStateChanged:
+		return binder.MethodMetadata{Code: TransactionINetworkManagementEventObserverInterfaceLinkStateChanged, Signature: []string{"Ljava/lang/String;", "Z"}}, nil
+	case MethodINetworkManagementEventObserverInterfaceAdded:
+		return binder.MethodMetadata{Code: TransactionINetworkManagementEventObserverInterfaceAdded, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodINetworkManagementEventObserverInterfaceRemoved:
+		return binder.MethodMetadata{Code: TransactionINetworkManagementEventObserverInterfaceRemoved, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodINetworkManagementEventObserverAddressUpdated:
+		return binder.MethodMetadata{Code: TransactionINetworkManagementEventObserverAddressUpdated, Signature: []string{"Ljava/lang/String;", "Landroid/net/LinkAddress;"}}, nil
+	case MethodINetworkManagementEventObserverAddressRemoved:
+		return binder.MethodMetadata{Code: TransactionINetworkManagementEventObserverAddressRemoved, Signature: []string{"Ljava/lang/String;", "Landroid/net/LinkAddress;"}}, nil
+	case MethodINetworkManagementEventObserverLimitReached:
+		return binder.MethodMetadata{Code: TransactionINetworkManagementEventObserverLimitReached, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodINetworkManagementEventObserverInterfaceClassDataActivityChanged:
+		return binder.MethodMetadata{Code: TransactionINetworkManagementEventObserverInterfaceClassDataActivityChanged, Signature: []string{"I", "Z", "J", "I"}}, nil
+	case MethodINetworkManagementEventObserverInterfaceDnsServerInfo:
+		return binder.MethodMetadata{Code: TransactionINetworkManagementEventObserverInterfaceDnsServerInfo, Signature: []string{"Ljava/lang/String;", "J", "[Ljava/lang/String;"}}, nil
+	case MethodINetworkManagementEventObserverRouteUpdated:
+		return binder.MethodMetadata{Code: TransactionINetworkManagementEventObserverRouteUpdated, Signature: []string{"Landroid/net/RouteInfo;"}}, nil
+	case MethodINetworkManagementEventObserverRouteRemoved:
+		return binder.MethodMetadata{Code: TransactionINetworkManagementEventObserverRouteRemoved, Signature: []string{"Landroid/net/RouteInfo;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *NetworkManagementEventObserverStub) OnTransaction(

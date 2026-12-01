@@ -58,35 +58,36 @@ func (p *MbmsGroupCallServiceProxy) Initialize(
 	callback mbms.IMbmsGroupCallSessionCallback,
 	subId int32,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceInitialize)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceInitialize, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/mbms/IMbmsGroupCallSessionCallback;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceInitialize, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceInitialize, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIMbmsGroupCallService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceInitialize)
-	_compiledDescs := []string{
-		"Landroid/telephony/mbms/IMbmsGroupCallSessionCallback;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(subId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceInitialize, _di, _err)
 				}
 			case 0:
@@ -98,13 +99,7 @@ func (p *MbmsGroupCallServiceProxy) Initialize(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceInitialize)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceInitialize, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -145,6 +140,14 @@ func (p *MbmsGroupCallServiceProxy) StopGroupCall(
 	subId int32,
 	tmgi int64,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceStopGroupCall)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceStopGroupCall, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceStopGroupCall, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -152,21 +155,14 @@ func (p *MbmsGroupCallServiceProxy) StopGroupCall(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMbmsGroupCallService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceStopGroupCall)
-	_compiledDescs := []string{
-		"I",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(subId)
 		_data.WriteInt64(tmgi)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceStopGroupCall, _di, _err)
 				}
 			case 0:
@@ -176,13 +172,7 @@ func (p *MbmsGroupCallServiceProxy) StopGroupCall(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceStopGroupCall)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceStopGroupCall, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -212,6 +202,14 @@ func (p *MbmsGroupCallServiceProxy) UpdateGroupCall(
 	saiList []any,
 	frequencyList []any,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceUpdateGroupCall)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceUpdateGroupCall, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "J", "Ljava/util/List;", "Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceUpdateGroupCall, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -219,15 +217,7 @@ func (p *MbmsGroupCallServiceProxy) UpdateGroupCall(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMbmsGroupCallService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceUpdateGroupCall)
-	_compiledDescs := []string{
-		"I",
-		"J",
-		"Ljava/util/List;",
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(subscriptionId)
 		_data.WriteInt64(tmgi)
 		if saiList == nil {
@@ -241,11 +231,10 @@ func (p *MbmsGroupCallServiceProxy) UpdateGroupCall(
 			_data.WriteInt32(int32(len(frequencyList)))
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceUpdateGroupCall, _di, _err)
 				}
 			case 0:
@@ -267,13 +256,7 @@ func (p *MbmsGroupCallServiceProxy) UpdateGroupCall(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceUpdateGroupCall)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceUpdateGroupCall, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -304,28 +287,27 @@ func (p *MbmsGroupCallServiceProxy) StartGroupCall(
 	frequencyList []any,
 	callback mbms.IGroupCallCallback,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceStartGroupCall)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceStartGroupCall, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "J", "Ljava/util/List;", "Ljava/util/List;", "Landroid/telephony/mbms/IGroupCallCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceStartGroupCall, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceStartGroupCall, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIMbmsGroupCallService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceStartGroupCall)
-	_compiledDescs := []string{
-		"I",
-		"J",
-		"Ljava/util/List;",
-		"Ljava/util/List;",
-		"Landroid/telephony/mbms/IGroupCallCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(subscriptionId)
 		_data.WriteInt64(tmgi)
 		if saiList == nil {
@@ -342,11 +324,10 @@ func (p *MbmsGroupCallServiceProxy) StartGroupCall(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceStartGroupCall, _di, _err)
 				}
 			case 0:
@@ -372,13 +353,7 @@ func (p *MbmsGroupCallServiceProxy) StartGroupCall(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceStartGroupCall)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceStartGroupCall, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -418,6 +393,14 @@ func (p *MbmsGroupCallServiceProxy) Dispose(
 	ctx context.Context,
 	subId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceDispose)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceDispose, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceDispose, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -425,19 +408,13 @@ func (p *MbmsGroupCallServiceProxy) Dispose(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMbmsGroupCallService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceDispose)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(subId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMbmsGroupCallService+"."+MethodIMbmsGroupCallServiceDispose, _di, _err)
 				}
 			case 0:
@@ -445,13 +422,7 @@ func (p *MbmsGroupCallServiceProxy) Dispose(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceDispose)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsGroupCallService, MethodIMbmsGroupCallServiceDispose, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -482,9 +453,39 @@ type MbmsGroupCallServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*MbmsGroupCallServiceStub)(nil)
+var _ binder.MethodResolver = (*MbmsGroupCallServiceStub)(nil)
 
 func (s *MbmsGroupCallServiceStub) Descriptor() string {
 	return DescriptorIMbmsGroupCallService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*MbmsGroupCallServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIMbmsGroupCallService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIMbmsGroupCallService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIMbmsGroupCallServiceInitialize:
+		return binder.MethodMetadata{Code: TransactionIMbmsGroupCallServiceInitialize, Signature: []string{"Landroid/telephony/mbms/IMbmsGroupCallSessionCallback;", "I"}}, nil
+	case MethodIMbmsGroupCallServiceStopGroupCall:
+		return binder.MethodMetadata{Code: TransactionIMbmsGroupCallServiceStopGroupCall, Signature: []string{"I", "J"}}, nil
+	case MethodIMbmsGroupCallServiceUpdateGroupCall:
+		return binder.MethodMetadata{Code: TransactionIMbmsGroupCallServiceUpdateGroupCall, Signature: []string{"I", "J", "Ljava/util/List;", "Ljava/util/List;"}}, nil
+	case MethodIMbmsGroupCallServiceStartGroupCall:
+		return binder.MethodMetadata{Code: TransactionIMbmsGroupCallServiceStartGroupCall, Signature: []string{"I", "J", "Ljava/util/List;", "Ljava/util/List;", "Landroid/telephony/mbms/IGroupCallCallback;"}}, nil
+	case MethodIMbmsGroupCallServiceDispose:
+		return binder.MethodMetadata{Code: TransactionIMbmsGroupCallServiceDispose, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *MbmsGroupCallServiceStub) OnTransaction(

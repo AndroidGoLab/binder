@@ -94,27 +94,27 @@ func (p *ImageServiceProxy) CreateBackingImage(
 	flags int32,
 	on_progress IProgressCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImageService, MethodIImageServiceCreateBackingImage)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImageService+"."+MethodIImageServiceCreateBackingImage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "J", "I", "Landroid/gsi/IProgressCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImageService+"."+MethodIImageServiceCreateBackingImage, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageService+"."+MethodIImageServiceCreateBackingImage, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIImageService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImageService, MethodIImageServiceCreateBackingImage)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"J",
-		"I",
-		"Landroid/gsi/IProgressCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(name)
 		_data.WriteInt64(size)
 		_data.WriteInt32(flags)
@@ -122,11 +122,10 @@ func (p *ImageServiceProxy) CreateBackingImage(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageService+"."+MethodIImageServiceCreateBackingImage, _di, _err)
 				}
 			case 0:
@@ -142,13 +141,7 @@ func (p *ImageServiceProxy) CreateBackingImage(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageService, MethodIImageServiceCreateBackingImage)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImageService, MethodIImageServiceCreateBackingImage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -183,6 +176,14 @@ func (p *ImageServiceProxy) DeleteBackingImage(
 	ctx context.Context,
 	name string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImageService, MethodIImageServiceDeleteBackingImage)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImageService+"."+MethodIImageServiceDeleteBackingImage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImageService+"."+MethodIImageServiceDeleteBackingImage, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -190,19 +191,13 @@ func (p *ImageServiceProxy) DeleteBackingImage(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImageService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImageService, MethodIImageServiceDeleteBackingImage)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(name)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageService+"."+MethodIImageServiceDeleteBackingImage, _di, _err)
 				}
 			case 0:
@@ -210,13 +205,7 @@ func (p *ImageServiceProxy) DeleteBackingImage(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageService, MethodIImageServiceDeleteBackingImage)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImageService, MethodIImageServiceDeleteBackingImage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -244,6 +233,14 @@ func (p *ImageServiceProxy) MapImageDevice(
 	name string,
 	timeout_ms int32,
 ) (_outMapping MappedImage, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImageService, MethodIImageServiceMapImageDevice)
+	if _err != nil {
+		return _outMapping, fmt.Errorf("resolving %s: %w", DescriptorIImageService+"."+MethodIImageServiceMapImageDevice, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Landroid/gsi/MappedImage;"}, _method.Signature, false)
+	if _err != nil {
+		return _outMapping, fmt.Errorf("%s: %w", DescriptorIImageService+"."+MethodIImageServiceMapImageDevice, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -251,22 +248,14 @@ func (p *ImageServiceProxy) MapImageDevice(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImageService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImageService, MethodIImageServiceMapImageDevice)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"Landroid/gsi/MappedImage;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(name)
 		_data.WriteInt32(timeout_ms)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _outMapping, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageService+"."+MethodIImageServiceMapImageDevice, _di, _err)
 				}
 			case 0:
@@ -277,13 +266,7 @@ func (p *ImageServiceProxy) MapImageDevice(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageService, MethodIImageServiceMapImageDevice)
-	if _err != nil {
-		return _outMapping, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageService, MethodIImageServiceMapImageDevice, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -340,6 +323,14 @@ func (p *ImageServiceProxy) UnmapImageDevice(
 	ctx context.Context,
 	name string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImageService, MethodIImageServiceUnmapImageDevice)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImageService+"."+MethodIImageServiceUnmapImageDevice, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImageService+"."+MethodIImageServiceUnmapImageDevice, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -347,19 +338,13 @@ func (p *ImageServiceProxy) UnmapImageDevice(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImageService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImageService, MethodIImageServiceUnmapImageDevice)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(name)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageService+"."+MethodIImageServiceUnmapImageDevice, _di, _err)
 				}
 			case 0:
@@ -367,13 +352,7 @@ func (p *ImageServiceProxy) UnmapImageDevice(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageService, MethodIImageServiceUnmapImageDevice)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImageService, MethodIImageServiceUnmapImageDevice, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -400,6 +379,14 @@ func (p *ImageServiceProxy) BackingImageExists(
 	ctx context.Context,
 	name string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImageService, MethodIImageServiceBackingImageExists)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImageService+"."+MethodIImageServiceBackingImageExists, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImageService+"."+MethodIImageServiceBackingImageExists, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -407,19 +394,13 @@ func (p *ImageServiceProxy) BackingImageExists(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImageService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImageService, MethodIImageServiceBackingImageExists)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(name)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageService+"."+MethodIImageServiceBackingImageExists, _di, _err)
 				}
 			case 0:
@@ -427,13 +408,7 @@ func (p *ImageServiceProxy) BackingImageExists(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageService, MethodIImageServiceBackingImageExists)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageService, MethodIImageServiceBackingImageExists, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -465,6 +440,14 @@ func (p *ImageServiceProxy) IsImageMapped(
 	ctx context.Context,
 	name string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImageService, MethodIImageServiceIsImageMapped)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImageService+"."+MethodIImageServiceIsImageMapped, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImageService+"."+MethodIImageServiceIsImageMapped, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -472,19 +455,13 @@ func (p *ImageServiceProxy) IsImageMapped(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImageService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImageService, MethodIImageServiceIsImageMapped)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(name)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageService+"."+MethodIImageServiceIsImageMapped, _di, _err)
 				}
 			case 0:
@@ -492,13 +469,7 @@ func (p *ImageServiceProxy) IsImageMapped(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageService, MethodIImageServiceIsImageMapped)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageService, MethodIImageServiceIsImageMapped, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -530,6 +501,14 @@ func (p *ImageServiceProxy) GetAvbPublicKey(
 	ctx context.Context,
 	name string,
 ) (_result int32, _outDst AvbPublicKey, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImageService, MethodIImageServiceGetAvbPublicKey)
+	if _err != nil {
+		return _result, _outDst, fmt.Errorf("resolving %s: %w", DescriptorIImageService+"."+MethodIImageServiceGetAvbPublicKey, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/gsi/AvbPublicKey;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, _outDst, fmt.Errorf("%s: %w", DescriptorIImageService+"."+MethodIImageServiceGetAvbPublicKey, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -537,20 +516,13 @@ func (p *ImageServiceProxy) GetAvbPublicKey(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImageService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImageService, MethodIImageServiceGetAvbPublicKey)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/gsi/AvbPublicKey;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(name)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, _outDst, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageService+"."+MethodIImageServiceGetAvbPublicKey, _di, _err)
 				}
 			case 0:
@@ -559,13 +531,7 @@ func (p *ImageServiceProxy) GetAvbPublicKey(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageService, MethodIImageServiceGetAvbPublicKey)
-	if _err != nil {
-		return _result, _outDst, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageService, MethodIImageServiceGetAvbPublicKey, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -626,6 +592,14 @@ func (p *ImageServiceProxy) GetAvbPublicKey(
 func (p *ImageServiceProxy) GetAllBackingImages(
 	ctx context.Context,
 ) (_result []string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImageService, MethodIImageServiceGetAllBackingImages)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImageService+"."+MethodIImageServiceGetAllBackingImages, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImageService+"."+MethodIImageServiceGetAllBackingImages, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -633,13 +607,18 @@ func (p *ImageServiceProxy) GetAllBackingImages(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImageService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageService, MethodIImageServiceGetAllBackingImages)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageService, MethodIImageServiceGetAllBackingImages, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageService+"."+MethodIImageServiceGetAllBackingImages, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -685,6 +664,14 @@ func (p *ImageServiceProxy) ZeroFillNewImage(
 	name string,
 	bytes int64,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImageService, MethodIImageServiceZeroFillNewImage)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImageService+"."+MethodIImageServiceZeroFillNewImage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImageService+"."+MethodIImageServiceZeroFillNewImage, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -692,21 +679,14 @@ func (p *ImageServiceProxy) ZeroFillNewImage(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImageService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImageService, MethodIImageServiceZeroFillNewImage)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(name)
 		_data.WriteInt64(bytes)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageService+"."+MethodIImageServiceZeroFillNewImage, _di, _err)
 				}
 			case 0:
@@ -716,13 +696,7 @@ func (p *ImageServiceProxy) ZeroFillNewImage(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageService, MethodIImageServiceZeroFillNewImage)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImageService, MethodIImageServiceZeroFillNewImage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -748,6 +722,14 @@ func (p *ImageServiceProxy) ZeroFillNewImage(
 func (p *ImageServiceProxy) RemoveAllImages(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImageService, MethodIImageServiceRemoveAllImages)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImageService+"."+MethodIImageServiceRemoveAllImages, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImageService+"."+MethodIImageServiceRemoveAllImages, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -755,13 +737,18 @@ func (p *ImageServiceProxy) RemoveAllImages(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImageService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageService, MethodIImageServiceRemoveAllImages)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImageService, MethodIImageServiceRemoveAllImages, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageService+"."+MethodIImageServiceRemoveAllImages, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -788,6 +775,14 @@ func (p *ImageServiceProxy) DisableImage(
 	ctx context.Context,
 	name string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImageService, MethodIImageServiceDisableImage)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImageService+"."+MethodIImageServiceDisableImage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImageService+"."+MethodIImageServiceDisableImage, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -795,19 +790,13 @@ func (p *ImageServiceProxy) DisableImage(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImageService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImageService, MethodIImageServiceDisableImage)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(name)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageService+"."+MethodIImageServiceDisableImage, _di, _err)
 				}
 			case 0:
@@ -815,13 +804,7 @@ func (p *ImageServiceProxy) DisableImage(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageService, MethodIImageServiceDisableImage)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImageService, MethodIImageServiceDisableImage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -847,6 +830,14 @@ func (p *ImageServiceProxy) DisableImage(
 func (p *ImageServiceProxy) RemoveDisabledImages(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImageService, MethodIImageServiceRemoveDisabledImages)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImageService+"."+MethodIImageServiceRemoveDisabledImages, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImageService+"."+MethodIImageServiceRemoveDisabledImages, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -854,13 +845,18 @@ func (p *ImageServiceProxy) RemoveDisabledImages(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImageService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageService, MethodIImageServiceRemoveDisabledImages)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImageService, MethodIImageServiceRemoveDisabledImages, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageService+"."+MethodIImageServiceRemoveDisabledImages, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -887,6 +883,14 @@ func (p *ImageServiceProxy) IsImageDisabled(
 	ctx context.Context,
 	name string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImageService, MethodIImageServiceIsImageDisabled)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImageService+"."+MethodIImageServiceIsImageDisabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImageService+"."+MethodIImageServiceIsImageDisabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -894,19 +898,13 @@ func (p *ImageServiceProxy) IsImageDisabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImageService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImageService, MethodIImageServiceIsImageDisabled)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(name)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageService+"."+MethodIImageServiceIsImageDisabled, _di, _err)
 				}
 			case 0:
@@ -914,13 +912,7 @@ func (p *ImageServiceProxy) IsImageDisabled(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageService, MethodIImageServiceIsImageDisabled)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageService, MethodIImageServiceIsImageDisabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -952,6 +944,14 @@ func (p *ImageServiceProxy) GetMappedImageDevice(
 	ctx context.Context,
 	name string,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImageService, MethodIImageServiceGetMappedImageDevice)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImageService+"."+MethodIImageServiceGetMappedImageDevice, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImageService+"."+MethodIImageServiceGetMappedImageDevice, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -959,19 +959,13 @@ func (p *ImageServiceProxy) GetMappedImageDevice(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImageService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImageService, MethodIImageServiceGetMappedImageDevice)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(name)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageService+"."+MethodIImageServiceGetMappedImageDevice, _di, _err)
 				}
 			case 0:
@@ -979,13 +973,7 @@ func (p *ImageServiceProxy) GetMappedImageDevice(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageService, MethodIImageServiceGetMappedImageDevice)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageService, MethodIImageServiceGetMappedImageDevice, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1021,9 +1009,57 @@ type ImageServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ImageServiceStub)(nil)
+var _ binder.MethodResolver = (*ImageServiceStub)(nil)
 
 func (s *ImageServiceStub) Descriptor() string {
 	return DescriptorIImageService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ImageServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIImageService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIImageService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIImageServiceCreateBackingImage:
+		return binder.MethodMetadata{Code: TransactionIImageServiceCreateBackingImage, Signature: []string{"Ljava/lang/String;", "J", "I", "Landroid/gsi/IProgressCallback;"}}, nil
+	case MethodIImageServiceDeleteBackingImage:
+		return binder.MethodMetadata{Code: TransactionIImageServiceDeleteBackingImage, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIImageServiceMapImageDevice:
+		return binder.MethodMetadata{Code: TransactionIImageServiceMapImageDevice, Signature: []string{"Ljava/lang/String;", "I", "Landroid/gsi/MappedImage;"}}, nil
+	case MethodIImageServiceUnmapImageDevice:
+		return binder.MethodMetadata{Code: TransactionIImageServiceUnmapImageDevice, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIImageServiceBackingImageExists:
+		return binder.MethodMetadata{Code: TransactionIImageServiceBackingImageExists, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIImageServiceIsImageMapped:
+		return binder.MethodMetadata{Code: TransactionIImageServiceIsImageMapped, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIImageServiceGetAvbPublicKey:
+		return binder.MethodMetadata{Code: TransactionIImageServiceGetAvbPublicKey, Signature: []string{"Ljava/lang/String;", "Landroid/gsi/AvbPublicKey;"}}, nil
+	case MethodIImageServiceGetAllBackingImages:
+		return binder.MethodMetadata{Code: TransactionIImageServiceGetAllBackingImages, Signature: []string{}}, nil
+	case MethodIImageServiceZeroFillNewImage:
+		return binder.MethodMetadata{Code: TransactionIImageServiceZeroFillNewImage, Signature: []string{"Ljava/lang/String;", "J"}}, nil
+	case MethodIImageServiceRemoveAllImages:
+		return binder.MethodMetadata{Code: TransactionIImageServiceRemoveAllImages, Signature: []string{}}, nil
+	case MethodIImageServiceDisableImage:
+		return binder.MethodMetadata{Code: TransactionIImageServiceDisableImage, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIImageServiceRemoveDisabledImages:
+		return binder.MethodMetadata{Code: TransactionIImageServiceRemoveDisabledImages, Signature: []string{}}, nil
+	case MethodIImageServiceIsImageDisabled:
+		return binder.MethodMetadata{Code: TransactionIImageServiceIsImageDisabled, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIImageServiceGetMappedImageDevice:
+		return binder.MethodMetadata{Code: TransactionIImageServiceGetMappedImageDevice, Signature: []string{"Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ImageServiceStub) OnTransaction(

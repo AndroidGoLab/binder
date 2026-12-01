@@ -62,6 +62,14 @@ func (p *BpcTestAppCmdServiceProxy) CreateSystemBinders(
 	ctx context.Context,
 	count int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceCreateSystemBinders)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceCreateSystemBinders, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceCreateSystemBinders, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -69,19 +77,13 @@ func (p *BpcTestAppCmdServiceProxy) CreateSystemBinders(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBpcTestAppCmdService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceCreateSystemBinders)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(count)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceCreateSystemBinders, _di, _err)
 				}
 			case 0:
@@ -89,13 +91,7 @@ func (p *BpcTestAppCmdServiceProxy) CreateSystemBinders(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceCreateSystemBinders)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceCreateSystemBinders, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -122,6 +118,14 @@ func (p *BpcTestAppCmdServiceProxy) ReleaseSystemBinders(
 	ctx context.Context,
 	count int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceReleaseSystemBinders)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceReleaseSystemBinders, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceReleaseSystemBinders, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -129,19 +133,13 @@ func (p *BpcTestAppCmdServiceProxy) ReleaseSystemBinders(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBpcTestAppCmdService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceReleaseSystemBinders)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(count)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceReleaseSystemBinders, _di, _err)
 				}
 			case 0:
@@ -149,13 +147,7 @@ func (p *BpcTestAppCmdServiceProxy) ReleaseSystemBinders(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceReleaseSystemBinders)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceReleaseSystemBinders, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -182,6 +174,14 @@ func (p *BpcTestAppCmdServiceProxy) CreateTestBinders(
 	ctx context.Context,
 	count int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceCreateTestBinders)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceCreateTestBinders, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceCreateTestBinders, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -189,19 +189,13 @@ func (p *BpcTestAppCmdServiceProxy) CreateTestBinders(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBpcTestAppCmdService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceCreateTestBinders)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(count)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceCreateTestBinders, _di, _err)
 				}
 			case 0:
@@ -209,13 +203,7 @@ func (p *BpcTestAppCmdServiceProxy) CreateTestBinders(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceCreateTestBinders)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceCreateTestBinders, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -242,6 +230,14 @@ func (p *BpcTestAppCmdServiceProxy) ReleaseTestBinders(
 	ctx context.Context,
 	count int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceReleaseTestBinders)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceReleaseTestBinders, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceReleaseTestBinders, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -249,19 +245,13 @@ func (p *BpcTestAppCmdServiceProxy) ReleaseTestBinders(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBpcTestAppCmdService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceReleaseTestBinders)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(count)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceReleaseTestBinders, _di, _err)
 				}
 			case 0:
@@ -269,13 +259,7 @@ func (p *BpcTestAppCmdServiceProxy) ReleaseTestBinders(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceReleaseTestBinders)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceReleaseTestBinders, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -301,6 +285,14 @@ func (p *BpcTestAppCmdServiceProxy) ReleaseTestBinders(
 func (p *BpcTestAppCmdServiceProxy) ReleaseAllBinders(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceReleaseAllBinders)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceReleaseAllBinders, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceReleaseAllBinders, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -308,13 +300,18 @@ func (p *BpcTestAppCmdServiceProxy) ReleaseAllBinders(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBpcTestAppCmdService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceReleaseAllBinders)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceReleaseAllBinders, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceReleaseAllBinders, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -340,6 +337,14 @@ func (p *BpcTestAppCmdServiceProxy) ReleaseAllBinders(
 func (p *BpcTestAppCmdServiceProxy) BindToTestService(
 	ctx context.Context,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceBindToTestService)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceBindToTestService, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceBindToTestService, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -347,13 +352,18 @@ func (p *BpcTestAppCmdServiceProxy) BindToTestService(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBpcTestAppCmdService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceBindToTestService)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceBindToTestService, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceBindToTestService, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -384,6 +394,14 @@ func (p *BpcTestAppCmdServiceProxy) BindToTestService(
 func (p *BpcTestAppCmdServiceProxy) UnbindFromTestService(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceUnbindFromTestService)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceUnbindFromTestService, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceUnbindFromTestService, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -391,13 +409,18 @@ func (p *BpcTestAppCmdServiceProxy) UnbindFromTestService(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBpcTestAppCmdService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceUnbindFromTestService)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBpcTestAppCmdService, MethodIBpcTestAppCmdServiceUnbindFromTestService, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBpcTestAppCmdService+"."+MethodIBpcTestAppCmdServiceUnbindFromTestService, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -428,9 +451,43 @@ type BpcTestAppCmdServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*BpcTestAppCmdServiceStub)(nil)
+var _ binder.MethodResolver = (*BpcTestAppCmdServiceStub)(nil)
 
 func (s *BpcTestAppCmdServiceStub) Descriptor() string {
 	return DescriptorIBpcTestAppCmdService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*BpcTestAppCmdServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIBpcTestAppCmdService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIBpcTestAppCmdService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIBpcTestAppCmdServiceCreateSystemBinders:
+		return binder.MethodMetadata{Code: TransactionIBpcTestAppCmdServiceCreateSystemBinders, Signature: []string{"I"}}, nil
+	case MethodIBpcTestAppCmdServiceReleaseSystemBinders:
+		return binder.MethodMetadata{Code: TransactionIBpcTestAppCmdServiceReleaseSystemBinders, Signature: []string{"I"}}, nil
+	case MethodIBpcTestAppCmdServiceCreateTestBinders:
+		return binder.MethodMetadata{Code: TransactionIBpcTestAppCmdServiceCreateTestBinders, Signature: []string{"I"}}, nil
+	case MethodIBpcTestAppCmdServiceReleaseTestBinders:
+		return binder.MethodMetadata{Code: TransactionIBpcTestAppCmdServiceReleaseTestBinders, Signature: []string{"I"}}, nil
+	case MethodIBpcTestAppCmdServiceReleaseAllBinders:
+		return binder.MethodMetadata{Code: TransactionIBpcTestAppCmdServiceReleaseAllBinders, Signature: []string{}}, nil
+	case MethodIBpcTestAppCmdServiceBindToTestService:
+		return binder.MethodMetadata{Code: TransactionIBpcTestAppCmdServiceBindToTestService, Signature: []string{}}, nil
+	case MethodIBpcTestAppCmdServiceUnbindFromTestService:
+		return binder.MethodMetadata{Code: TransactionIBpcTestAppCmdServiceUnbindFromTestService, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *BpcTestAppCmdServiceStub) OnTransaction(

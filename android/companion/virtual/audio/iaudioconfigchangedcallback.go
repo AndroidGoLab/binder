@@ -48,6 +48,14 @@ func (p *AudioConfigChangedCallbackProxy) OnPlaybackConfigChanged(
 	ctx context.Context,
 	configs []media.AudioPlaybackConfiguration,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioConfigChangedCallback, MethodIAudioConfigChangedCallbackOnPlaybackConfigChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAudioConfigChangedCallback+"."+MethodIAudioConfigChangedCallbackOnPlaybackConfigChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAudioConfigChangedCallback+"."+MethodIAudioConfigChangedCallbackOnPlaybackConfigChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -55,12 +63,7 @@ func (p *AudioConfigChangedCallbackProxy) OnPlaybackConfigChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioConfigChangedCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioConfigChangedCallback, MethodIAudioConfigChangedCallbackOnPlaybackConfigChanged)
-	_compiledDescs := []string{
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if configs == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -73,11 +76,10 @@ func (p *AudioConfigChangedCallbackProxy) OnPlaybackConfigChanged(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioConfigChangedCallback+"."+MethodIAudioConfigChangedCallbackOnPlaybackConfigChanged, _di, _err)
 				}
 			case 0:
@@ -95,13 +97,7 @@ func (p *AudioConfigChangedCallbackProxy) OnPlaybackConfigChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioConfigChangedCallback, MethodIAudioConfigChangedCallbackOnPlaybackConfigChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioConfigChangedCallback, MethodIAudioConfigChangedCallbackOnPlaybackConfigChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -117,6 +113,14 @@ func (p *AudioConfigChangedCallbackProxy) OnRecordingConfigChanged(
 	ctx context.Context,
 	configs []media.AudioRecordingConfiguration,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioConfigChangedCallback, MethodIAudioConfigChangedCallbackOnRecordingConfigChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAudioConfigChangedCallback+"."+MethodIAudioConfigChangedCallbackOnRecordingConfigChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAudioConfigChangedCallback+"."+MethodIAudioConfigChangedCallbackOnRecordingConfigChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -124,12 +128,7 @@ func (p *AudioConfigChangedCallbackProxy) OnRecordingConfigChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioConfigChangedCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioConfigChangedCallback, MethodIAudioConfigChangedCallbackOnRecordingConfigChanged)
-	_compiledDescs := []string{
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if configs == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -142,11 +141,10 @@ func (p *AudioConfigChangedCallbackProxy) OnRecordingConfigChanged(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioConfigChangedCallback+"."+MethodIAudioConfigChangedCallbackOnRecordingConfigChanged, _di, _err)
 				}
 			case 0:
@@ -164,13 +162,7 @@ func (p *AudioConfigChangedCallbackProxy) OnRecordingConfigChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioConfigChangedCallback, MethodIAudioConfigChangedCallbackOnRecordingConfigChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioConfigChangedCallback, MethodIAudioConfigChangedCallbackOnRecordingConfigChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -190,9 +182,33 @@ type AudioConfigChangedCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*AudioConfigChangedCallbackStub)(nil)
+var _ binder.MethodResolver = (*AudioConfigChangedCallbackStub)(nil)
 
 func (s *AudioConfigChangedCallbackStub) Descriptor() string {
 	return DescriptorIAudioConfigChangedCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*AudioConfigChangedCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIAudioConfigChangedCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIAudioConfigChangedCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIAudioConfigChangedCallbackOnPlaybackConfigChanged:
+		return binder.MethodMetadata{Code: TransactionIAudioConfigChangedCallbackOnPlaybackConfigChanged, Signature: []string{"Ljava/util/List;"}}, nil
+	case MethodIAudioConfigChangedCallbackOnRecordingConfigChanged:
+		return binder.MethodMetadata{Code: TransactionIAudioConfigChangedCallbackOnRecordingConfigChanged, Signature: []string{"Ljava/util/List;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *AudioConfigChangedCallbackStub) OnTransaction(

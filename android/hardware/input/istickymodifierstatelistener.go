@@ -45,6 +45,14 @@ func (p *StickyModifierStateListenerProxy) OnStickyModifierStateChanged(
 	modifierState int32,
 	lockedModifierState int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIStickyModifierStateListener, MethodIStickyModifierStateListenerOnStickyModifierStateChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIStickyModifierStateListener+"."+MethodIStickyModifierStateListenerOnStickyModifierStateChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIStickyModifierStateListener+"."+MethodIStickyModifierStateListenerOnStickyModifierStateChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -52,21 +60,14 @@ func (p *StickyModifierStateListenerProxy) OnStickyModifierStateChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIStickyModifierStateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStickyModifierStateListener, MethodIStickyModifierStateListenerOnStickyModifierStateChanged)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(modifierState)
 		_data.WriteInt32(lockedModifierState)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStickyModifierStateListener+"."+MethodIStickyModifierStateListenerOnStickyModifierStateChanged, _di, _err)
 				}
 			case 0:
@@ -76,13 +77,7 @@ func (p *StickyModifierStateListenerProxy) OnStickyModifierStateChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStickyModifierStateListener, MethodIStickyModifierStateListenerOnStickyModifierStateChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStickyModifierStateListener, MethodIStickyModifierStateListenerOnStickyModifierStateChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -102,9 +97,31 @@ type StickyModifierStateListenerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*StickyModifierStateListenerStub)(nil)
+var _ binder.MethodResolver = (*StickyModifierStateListenerStub)(nil)
 
 func (s *StickyModifierStateListenerStub) Descriptor() string {
 	return DescriptorIStickyModifierStateListener
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*StickyModifierStateListenerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIStickyModifierStateListener {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIStickyModifierStateListener, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIStickyModifierStateListenerOnStickyModifierStateChanged:
+		return binder.MethodMetadata{Code: TransactionIStickyModifierStateListenerOnStickyModifierStateChanged, Signature: []string{"I", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *StickyModifierStateListenerStub) OnTransaction(

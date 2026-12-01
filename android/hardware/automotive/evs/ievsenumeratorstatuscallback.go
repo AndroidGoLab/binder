@@ -44,6 +44,14 @@ func (p *EvsEnumeratorStatusCallbackProxy) DeviceStatusChanged(
 	ctx context.Context,
 	status []DeviceStatus,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEvsEnumeratorStatusCallback, MethodIEvsEnumeratorStatusCallbackDeviceStatusChanged, binder.MethodMetadata{Code: TransactionIEvsEnumeratorStatusCallbackDeviceStatusChanged, Signature: []string{"[Landroid/hardware/automotive/evs/DeviceStatus;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIEvsEnumeratorStatusCallback+"."+MethodIEvsEnumeratorStatusCallbackDeviceStatusChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[Landroid/hardware/automotive/evs/DeviceStatus;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIEvsEnumeratorStatusCallback+"."+MethodIEvsEnumeratorStatusCallbackDeviceStatusChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -51,12 +59,7 @@ func (p *EvsEnumeratorStatusCallbackProxy) DeviceStatusChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIEvsEnumeratorStatusCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEvsEnumeratorStatusCallback, MethodIEvsEnumeratorStatusCallbackDeviceStatusChanged)
-	_compiledDescs := []string{
-		"[Landroid/hardware/automotive/evs/DeviceStatus;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		{
 			_data.WriteInt32(int32(len(status)))
 			for _, _item := range status {
@@ -67,11 +70,10 @@ func (p *EvsEnumeratorStatusCallbackProxy) DeviceStatusChanged(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsEnumeratorStatusCallback+"."+MethodIEvsEnumeratorStatusCallbackDeviceStatusChanged, _di, _err)
 				}
 			case 0:
@@ -87,13 +89,7 @@ func (p *EvsEnumeratorStatusCallbackProxy) DeviceStatusChanged(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsEnumeratorStatusCallback, MethodIEvsEnumeratorStatusCallbackDeviceStatusChanged, TransactionIEvsEnumeratorStatusCallbackDeviceStatusChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsEnumeratorStatusCallback, MethodIEvsEnumeratorStatusCallbackDeviceStatusChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -113,9 +109,31 @@ type EvsEnumeratorStatusCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*EvsEnumeratorStatusCallbackStub)(nil)
+var _ binder.MethodResolver = (*EvsEnumeratorStatusCallbackStub)(nil)
 
 func (s *EvsEnumeratorStatusCallbackStub) Descriptor() string {
 	return DescriptorIEvsEnumeratorStatusCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*EvsEnumeratorStatusCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIEvsEnumeratorStatusCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIEvsEnumeratorStatusCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIEvsEnumeratorStatusCallbackDeviceStatusChanged:
+		return binder.MethodMetadata{Code: TransactionIEvsEnumeratorStatusCallbackDeviceStatusChanged, Signature: []string{"[Landroid/hardware/automotive/evs/DeviceStatus;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *EvsEnumeratorStatusCallbackStub) OnTransaction(

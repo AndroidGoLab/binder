@@ -45,6 +45,14 @@ func (p *TransactionReadyCallbackProxy) OnTransactionReady(
 	ctx context.Context,
 	t *types.SurfaceControlTransaction,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITransactionReadyCallback, MethodITransactionReadyCallbackOnTransactionReady)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITransactionReadyCallback+"."+MethodITransactionReadyCallbackOnTransactionReady, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/SurfaceControl$Transaction;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITransactionReadyCallback+"."+MethodITransactionReadyCallbackOnTransactionReady, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -52,12 +60,7 @@ func (p *TransactionReadyCallbackProxy) OnTransactionReady(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITransactionReadyCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITransactionReadyCallback, MethodITransactionReadyCallbackOnTransactionReady)
-	_compiledDescs := []string{
-		"Landroid/view/SurfaceControl$Transaction;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if t != nil {
 			_data.WriteInt32(1)
 			if _err := (*t).MarshalParcel(ctx, _data); _err != nil {
@@ -67,11 +70,10 @@ func (p *TransactionReadyCallbackProxy) OnTransactionReady(
 			_data.WriteInt32(0)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITransactionReadyCallback+"."+MethodITransactionReadyCallbackOnTransactionReady, _di, _err)
 				}
 			case 0:
@@ -86,13 +88,7 @@ func (p *TransactionReadyCallbackProxy) OnTransactionReady(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITransactionReadyCallback, MethodITransactionReadyCallbackOnTransactionReady)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITransactionReadyCallback, MethodITransactionReadyCallbackOnTransactionReady, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -123,9 +119,31 @@ type TransactionReadyCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*TransactionReadyCallbackStub)(nil)
+var _ binder.MethodResolver = (*TransactionReadyCallbackStub)(nil)
 
 func (s *TransactionReadyCallbackStub) Descriptor() string {
 	return DescriptorITransactionReadyCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*TransactionReadyCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorITransactionReadyCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorITransactionReadyCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodITransactionReadyCallbackOnTransactionReady:
+		return binder.MethodMetadata{Code: TransactionITransactionReadyCallbackOnTransactionReady, Signature: []string{"Landroid/view/SurfaceControl$Transaction;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *TransactionReadyCallbackStub) OnTransaction(

@@ -87,31 +87,33 @@ func (p *SupplicantProxy) AddP2pInterface(
 	ctx context.Context,
 	ifName string,
 ) (_result ISupplicantP2pIface, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantAddP2pInterface, binder.MethodMetadata{Code: TransactionISupplicantAddP2pInterface, Signature: []string{"Ljava/lang/String;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISupplicant+"."+MethodISupplicantAddP2pInterface, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISupplicant+"."+MethodISupplicantAddP2pInterface, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicant+"."+MethodISupplicantAddP2pInterface, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISupplicant)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicant, MethodISupplicantAddP2pInterface)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(ifName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicant+"."+MethodISupplicantAddP2pInterface, _di, _err)
 				}
 			case 0:
@@ -119,13 +121,7 @@ func (p *SupplicantProxy) AddP2pInterface(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantAddP2pInterface, TransactionISupplicantAddP2pInterface)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicant, MethodISupplicantAddP2pInterface, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -168,31 +164,33 @@ func (p *SupplicantProxy) AddStaInterface(
 	ctx context.Context,
 	ifName string,
 ) (_result ISupplicantStaIface, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantAddStaInterface, binder.MethodMetadata{Code: TransactionISupplicantAddStaInterface, Signature: []string{"Ljava/lang/String;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISupplicant+"."+MethodISupplicantAddStaInterface, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISupplicant+"."+MethodISupplicantAddStaInterface, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicant+"."+MethodISupplicantAddStaInterface, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISupplicant)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicant, MethodISupplicantAddStaInterface)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(ifName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicant+"."+MethodISupplicantAddStaInterface, _di, _err)
 				}
 			case 0:
@@ -200,13 +198,7 @@ func (p *SupplicantProxy) AddStaInterface(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantAddStaInterface, TransactionISupplicantAddStaInterface)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicant, MethodISupplicantAddStaInterface, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -248,6 +240,14 @@ func (p *SupplicantProxy) AddStaInterface(
 func (p *SupplicantProxy) GetDebugLevel(
 	ctx context.Context,
 ) (_result DebugLevel, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantGetDebugLevel, binder.MethodMetadata{Code: TransactionISupplicantGetDebugLevel, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISupplicant+"."+MethodISupplicantGetDebugLevel, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISupplicant+"."+MethodISupplicantGetDebugLevel, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -255,13 +255,18 @@ func (p *SupplicantProxy) GetDebugLevel(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicant)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantGetDebugLevel, TransactionISupplicantGetDebugLevel)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicant, MethodISupplicantGetDebugLevel, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicant+"."+MethodISupplicantGetDebugLevel, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -294,31 +299,33 @@ func (p *SupplicantProxy) GetP2pInterface(
 	ctx context.Context,
 	ifName string,
 ) (_result ISupplicantP2pIface, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantGetP2pInterface, binder.MethodMetadata{Code: TransactionISupplicantGetP2pInterface, Signature: []string{"Ljava/lang/String;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISupplicant+"."+MethodISupplicantGetP2pInterface, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISupplicant+"."+MethodISupplicantGetP2pInterface, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicant+"."+MethodISupplicantGetP2pInterface, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISupplicant)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicant, MethodISupplicantGetP2pInterface)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(ifName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicant+"."+MethodISupplicantGetP2pInterface, _di, _err)
 				}
 			case 0:
@@ -326,13 +333,7 @@ func (p *SupplicantProxy) GetP2pInterface(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantGetP2pInterface, TransactionISupplicantGetP2pInterface)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicant, MethodISupplicantGetP2pInterface, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -375,31 +376,33 @@ func (p *SupplicantProxy) GetStaInterface(
 	ctx context.Context,
 	ifName string,
 ) (_result ISupplicantStaIface, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantGetStaInterface, binder.MethodMetadata{Code: TransactionISupplicantGetStaInterface, Signature: []string{"Ljava/lang/String;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISupplicant+"."+MethodISupplicantGetStaInterface, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISupplicant+"."+MethodISupplicantGetStaInterface, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicant+"."+MethodISupplicantGetStaInterface, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISupplicant)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicant, MethodISupplicantGetStaInterface)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(ifName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicant+"."+MethodISupplicantGetStaInterface, _di, _err)
 				}
 			case 0:
@@ -407,13 +410,7 @@ func (p *SupplicantProxy) GetStaInterface(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantGetStaInterface, TransactionISupplicantGetStaInterface)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicant, MethodISupplicantGetStaInterface, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -455,6 +452,14 @@ func (p *SupplicantProxy) GetStaInterface(
 func (p *SupplicantProxy) IsDebugShowKeysEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantIsDebugShowKeysEnabled, binder.MethodMetadata{Code: TransactionISupplicantIsDebugShowKeysEnabled, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISupplicant+"."+MethodISupplicantIsDebugShowKeysEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISupplicant+"."+MethodISupplicantIsDebugShowKeysEnabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -462,13 +467,18 @@ func (p *SupplicantProxy) IsDebugShowKeysEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicant)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantIsDebugShowKeysEnabled, TransactionISupplicantIsDebugShowKeysEnabled)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicant, MethodISupplicantIsDebugShowKeysEnabled, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicant+"."+MethodISupplicantIsDebugShowKeysEnabled, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -499,6 +509,14 @@ func (p *SupplicantProxy) IsDebugShowKeysEnabled(
 func (p *SupplicantProxy) IsDebugShowTimestampEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantIsDebugShowTimestampEnabled, binder.MethodMetadata{Code: TransactionISupplicantIsDebugShowTimestampEnabled, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISupplicant+"."+MethodISupplicantIsDebugShowTimestampEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISupplicant+"."+MethodISupplicantIsDebugShowTimestampEnabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -506,13 +524,18 @@ func (p *SupplicantProxy) IsDebugShowTimestampEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicant)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantIsDebugShowTimestampEnabled, TransactionISupplicantIsDebugShowTimestampEnabled)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicant, MethodISupplicantIsDebugShowTimestampEnabled, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicant+"."+MethodISupplicantIsDebugShowTimestampEnabled, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -543,6 +566,14 @@ func (p *SupplicantProxy) IsDebugShowTimestampEnabled(
 func (p *SupplicantProxy) ListInterfaces(
 	ctx context.Context,
 ) (_result []IfaceInfo, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantListInterfaces, binder.MethodMetadata{Code: TransactionISupplicantListInterfaces, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISupplicant+"."+MethodISupplicantListInterfaces, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISupplicant+"."+MethodISupplicantListInterfaces, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -550,13 +581,18 @@ func (p *SupplicantProxy) ListInterfaces(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicant)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantListInterfaces, TransactionISupplicantListInterfaces)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicant, MethodISupplicantListInterfaces, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicant+"."+MethodISupplicantListInterfaces, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -606,33 +642,35 @@ func (p *SupplicantProxy) RegisterCallback(
 	ctx context.Context,
 	callback ISupplicantCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantRegisterCallback, binder.MethodMetadata{Code: TransactionISupplicantRegisterCallback, Signature: []string{"Landroid/hardware/wifi/supplicant/ISupplicantCallback;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISupplicant+"."+MethodISupplicantRegisterCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/wifi/supplicant/ISupplicantCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISupplicant+"."+MethodISupplicantRegisterCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicant+"."+MethodISupplicantRegisterCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISupplicant)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicant, MethodISupplicantRegisterCallback)
-	_compiledDescs := []string{
-		"Landroid/hardware/wifi/supplicant/ISupplicantCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicant+"."+MethodISupplicantRegisterCallback, _di, _err)
 				}
 			case 0:
@@ -642,13 +680,7 @@ func (p *SupplicantProxy) RegisterCallback(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantRegisterCallback, TransactionISupplicantRegisterCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicant, MethodISupplicantRegisterCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -683,6 +715,14 @@ func (p *SupplicantProxy) RemoveInterface(
 	ctx context.Context,
 	ifaceInfo IfaceInfo,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantRemoveInterface, binder.MethodMetadata{Code: TransactionISupplicantRemoveInterface, Signature: []string{"Landroid/hardware/wifi/supplicant/IfaceInfo;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISupplicant+"."+MethodISupplicantRemoveInterface, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/wifi/supplicant/IfaceInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISupplicant+"."+MethodISupplicantRemoveInterface, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -690,22 +730,16 @@ func (p *SupplicantProxy) RemoveInterface(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicant)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicant, MethodISupplicantRemoveInterface)
-	_compiledDescs := []string{
-		"Landroid/hardware/wifi/supplicant/IfaceInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := ifaceInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicant+"."+MethodISupplicantRemoveInterface, _di, _err)
 				}
 			case 0:
@@ -716,13 +750,7 @@ func (p *SupplicantProxy) RemoveInterface(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantRemoveInterface, TransactionISupplicantRemoveInterface)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicant, MethodISupplicantRemoveInterface, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -749,6 +777,14 @@ func (p *SupplicantProxy) SetConcurrencyPriority(
 	ctx context.Context,
 	type_ IfaceType,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantSetConcurrencyPriority, binder.MethodMetadata{Code: TransactionISupplicantSetConcurrencyPriority, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISupplicant+"."+MethodISupplicantSetConcurrencyPriority, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISupplicant+"."+MethodISupplicantSetConcurrencyPriority, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -756,19 +792,13 @@ func (p *SupplicantProxy) SetConcurrencyPriority(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicant)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicant, MethodISupplicantSetConcurrencyPriority)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(type_))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicant+"."+MethodISupplicantSetConcurrencyPriority, _di, _err)
 				}
 			case 0:
@@ -776,13 +806,7 @@ func (p *SupplicantProxy) SetConcurrencyPriority(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantSetConcurrencyPriority, TransactionISupplicantSetConcurrencyPriority)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicant, MethodISupplicantSetConcurrencyPriority, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -811,6 +835,14 @@ func (p *SupplicantProxy) SetDebugParams(
 	showTimestamp bool,
 	showKeys bool,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantSetDebugParams, binder.MethodMetadata{Code: TransactionISupplicantSetDebugParams, Signature: []string{"I", "Z", "Z"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISupplicant+"."+MethodISupplicantSetDebugParams, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISupplicant+"."+MethodISupplicantSetDebugParams, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -818,23 +850,15 @@ func (p *SupplicantProxy) SetDebugParams(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicant)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicant, MethodISupplicantSetDebugParams)
-	_compiledDescs := []string{
-		"I",
-		"Z",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(level))
 		_data.WriteBool(showTimestamp)
 		_data.WriteBool(showKeys)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicant+"."+MethodISupplicantSetDebugParams, _di, _err)
 				}
 			case 0:
@@ -846,13 +870,7 @@ func (p *SupplicantProxy) SetDebugParams(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantSetDebugParams, TransactionISupplicantSetDebugParams)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicant, MethodISupplicantSetDebugParams, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -878,6 +896,14 @@ func (p *SupplicantProxy) SetDebugParams(
 func (p *SupplicantProxy) Terminate(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantTerminate, binder.MethodMetadata{Code: TransactionISupplicantTerminate, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISupplicant+"."+MethodISupplicantTerminate, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISupplicant+"."+MethodISupplicantTerminate, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -885,13 +911,18 @@ func (p *SupplicantProxy) Terminate(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicant)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantTerminate, TransactionISupplicantTerminate)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicant, MethodISupplicantTerminate, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicant+"."+MethodISupplicantTerminate, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -907,33 +938,35 @@ func (p *SupplicantProxy) RegisterNonStandardCertCallback(
 	ctx context.Context,
 	callback INonStandardCertCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantRegisterNonStandardCertCallback, binder.MethodMetadata{Code: TransactionISupplicantRegisterNonStandardCertCallback, Signature: []string{"Landroid/hardware/wifi/supplicant/INonStandardCertCallback;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISupplicant+"."+MethodISupplicantRegisterNonStandardCertCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/wifi/supplicant/INonStandardCertCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISupplicant+"."+MethodISupplicantRegisterNonStandardCertCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISupplicant+"."+MethodISupplicantRegisterNonStandardCertCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISupplicant)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicant, MethodISupplicantRegisterNonStandardCertCallback)
-	_compiledDescs := []string{
-		"Landroid/hardware/wifi/supplicant/INonStandardCertCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicant+"."+MethodISupplicantRegisterNonStandardCertCallback, _di, _err)
 				}
 			case 0:
@@ -943,13 +976,7 @@ func (p *SupplicantProxy) RegisterNonStandardCertCallback(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicant, MethodISupplicantRegisterNonStandardCertCallback, TransactionISupplicantRegisterNonStandardCertCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicant, MethodISupplicantRegisterNonStandardCertCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -988,9 +1015,57 @@ type SupplicantStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SupplicantStub)(nil)
+var _ binder.MethodResolver = (*SupplicantStub)(nil)
 
 func (s *SupplicantStub) Descriptor() string {
 	return DescriptorISupplicant
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SupplicantStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISupplicant {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISupplicant, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISupplicantAddP2pInterface:
+		return binder.MethodMetadata{Code: TransactionISupplicantAddP2pInterface, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodISupplicantAddStaInterface:
+		return binder.MethodMetadata{Code: TransactionISupplicantAddStaInterface, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodISupplicantGetDebugLevel:
+		return binder.MethodMetadata{Code: TransactionISupplicantGetDebugLevel, Signature: []string{}}, nil
+	case MethodISupplicantGetP2pInterface:
+		return binder.MethodMetadata{Code: TransactionISupplicantGetP2pInterface, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodISupplicantGetStaInterface:
+		return binder.MethodMetadata{Code: TransactionISupplicantGetStaInterface, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodISupplicantIsDebugShowKeysEnabled:
+		return binder.MethodMetadata{Code: TransactionISupplicantIsDebugShowKeysEnabled, Signature: []string{}}, nil
+	case MethodISupplicantIsDebugShowTimestampEnabled:
+		return binder.MethodMetadata{Code: TransactionISupplicantIsDebugShowTimestampEnabled, Signature: []string{}}, nil
+	case MethodISupplicantListInterfaces:
+		return binder.MethodMetadata{Code: TransactionISupplicantListInterfaces, Signature: []string{}}, nil
+	case MethodISupplicantRegisterCallback:
+		return binder.MethodMetadata{Code: TransactionISupplicantRegisterCallback, Signature: []string{"Landroid/hardware/wifi/supplicant/ISupplicantCallback;"}}, nil
+	case MethodISupplicantRemoveInterface:
+		return binder.MethodMetadata{Code: TransactionISupplicantRemoveInterface, Signature: []string{"Landroid/hardware/wifi/supplicant/IfaceInfo;"}}, nil
+	case MethodISupplicantSetConcurrencyPriority:
+		return binder.MethodMetadata{Code: TransactionISupplicantSetConcurrencyPriority, Signature: []string{"I"}}, nil
+	case MethodISupplicantSetDebugParams:
+		return binder.MethodMetadata{Code: TransactionISupplicantSetDebugParams, Signature: []string{"I", "Z", "Z"}}, nil
+	case MethodISupplicantTerminate:
+		return binder.MethodMetadata{Code: TransactionISupplicantTerminate, Signature: []string{}}, nil
+	case MethodISupplicantRegisterNonStandardCertCallback:
+		return binder.MethodMetadata{Code: TransactionISupplicantRegisterNonStandardCertCallback, Signature: []string{"Landroid/hardware/wifi/supplicant/INonStandardCertCallback;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SupplicantStub) OnTransaction(

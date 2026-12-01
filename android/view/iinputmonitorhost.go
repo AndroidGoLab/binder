@@ -46,6 +46,14 @@ var _ IInputMonitorHost = (*InputMonitorHostProxy)(nil)
 func (p *InputMonitorHostProxy) PilferPointers(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputMonitorHost, MethodIInputMonitorHostPilferPointers)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInputMonitorHost+"."+MethodIInputMonitorHostPilferPointers, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInputMonitorHost+"."+MethodIInputMonitorHostPilferPointers, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -53,13 +61,18 @@ func (p *InputMonitorHostProxy) PilferPointers(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputMonitorHost)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMonitorHost, MethodIInputMonitorHostPilferPointers)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMonitorHost, MethodIInputMonitorHostPilferPointers, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputMonitorHost+"."+MethodIInputMonitorHostPilferPointers, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -74,6 +87,14 @@ func (p *InputMonitorHostProxy) PilferPointers(
 func (p *InputMonitorHostProxy) Dispose(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputMonitorHost, MethodIInputMonitorHostDispose)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInputMonitorHost+"."+MethodIInputMonitorHostDispose, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInputMonitorHost+"."+MethodIInputMonitorHostDispose, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -81,13 +102,18 @@ func (p *InputMonitorHostProxy) Dispose(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputMonitorHost)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputMonitorHost, MethodIInputMonitorHostDispose)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputMonitorHost, MethodIInputMonitorHostDispose, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputMonitorHost+"."+MethodIInputMonitorHostDispose, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -107,9 +133,33 @@ type InputMonitorHostStub struct {
 }
 
 var _ binder.TransactionReceiver = (*InputMonitorHostStub)(nil)
+var _ binder.MethodResolver = (*InputMonitorHostStub)(nil)
 
 func (s *InputMonitorHostStub) Descriptor() string {
 	return DescriptorIInputMonitorHost
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*InputMonitorHostStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIInputMonitorHost {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIInputMonitorHost, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIInputMonitorHostPilferPointers:
+		return binder.MethodMetadata{Code: TransactionIInputMonitorHostPilferPointers, Signature: []string{}}, nil
+	case MethodIInputMonitorHostDispose:
+		return binder.MethodMetadata{Code: TransactionIInputMonitorHostDispose, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *InputMonitorHostStub) OnTransaction(

@@ -63,33 +63,35 @@ func (p *GnssBatchingProxy) Init(
 	ctx context.Context,
 	callback IGnssBatchingCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIGnssBatching, MethodIGnssBatchingInit, binder.MethodMetadata{Code: TransactionIGnssBatchingInit, Signature: []string{"Landroid/hardware/gnss/IGnssBatchingCallback;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGnssBatching+"."+MethodIGnssBatchingInit, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/gnss/IGnssBatchingCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGnssBatching+"."+MethodIGnssBatchingInit, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssBatching+"."+MethodIGnssBatchingInit, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIGnssBatching)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssBatching, MethodIGnssBatchingInit)
-	_compiledDescs := []string{
-		"Landroid/hardware/gnss/IGnssBatchingCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnssBatching+"."+MethodIGnssBatchingInit, _di, _err)
 				}
 			case 0:
@@ -99,13 +101,7 @@ func (p *GnssBatchingProxy) Init(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssBatching, MethodIGnssBatchingInit, TransactionIGnssBatchingInit)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssBatching, MethodIGnssBatchingInit, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -139,6 +135,14 @@ func (p *GnssBatchingProxy) Init(
 func (p *GnssBatchingProxy) GetBatchSize(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIGnssBatching, MethodIGnssBatchingGetBatchSize, binder.MethodMetadata{Code: TransactionIGnssBatchingGetBatchSize, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGnssBatching+"."+MethodIGnssBatchingGetBatchSize, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIGnssBatching+"."+MethodIGnssBatchingGetBatchSize, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -146,13 +150,18 @@ func (p *GnssBatchingProxy) GetBatchSize(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGnssBatching)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssBatching, MethodIGnssBatchingGetBatchSize, TransactionIGnssBatchingGetBatchSize)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssBatching, MethodIGnssBatchingGetBatchSize, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnssBatching+"."+MethodIGnssBatchingGetBatchSize, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -184,6 +193,14 @@ func (p *GnssBatchingProxy) Start(
 	ctx context.Context,
 	options IGnssBatchingOptions,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIGnssBatching, MethodIGnssBatchingStart, binder.MethodMetadata{Code: TransactionIGnssBatchingStart, Signature: []string{"Landroid/hardware/gnss/IGnssBatching$Options;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGnssBatching+"."+MethodIGnssBatchingStart, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/gnss/IGnssBatching$Options;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGnssBatching+"."+MethodIGnssBatchingStart, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -191,22 +208,16 @@ func (p *GnssBatchingProxy) Start(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGnssBatching)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssBatching, MethodIGnssBatchingStart)
-	_compiledDescs := []string{
-		"Landroid/hardware/gnss/IGnssBatching$Options;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := options.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnssBatching+"."+MethodIGnssBatchingStart, _di, _err)
 				}
 			case 0:
@@ -217,13 +228,7 @@ func (p *GnssBatchingProxy) Start(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssBatching, MethodIGnssBatchingStart, TransactionIGnssBatchingStart)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssBatching, MethodIGnssBatchingStart, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -249,6 +254,14 @@ func (p *GnssBatchingProxy) Start(
 func (p *GnssBatchingProxy) Flush(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIGnssBatching, MethodIGnssBatchingFlush, binder.MethodMetadata{Code: TransactionIGnssBatchingFlush, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGnssBatching+"."+MethodIGnssBatchingFlush, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGnssBatching+"."+MethodIGnssBatchingFlush, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -256,13 +269,18 @@ func (p *GnssBatchingProxy) Flush(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGnssBatching)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssBatching, MethodIGnssBatchingFlush, TransactionIGnssBatchingFlush)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssBatching, MethodIGnssBatchingFlush, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnssBatching+"."+MethodIGnssBatchingFlush, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -288,6 +306,14 @@ func (p *GnssBatchingProxy) Flush(
 func (p *GnssBatchingProxy) Stop(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIGnssBatching, MethodIGnssBatchingStop, binder.MethodMetadata{Code: TransactionIGnssBatchingStop, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGnssBatching+"."+MethodIGnssBatchingStop, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGnssBatching+"."+MethodIGnssBatchingStop, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -295,13 +321,18 @@ func (p *GnssBatchingProxy) Stop(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGnssBatching)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssBatching, MethodIGnssBatchingStop, TransactionIGnssBatchingStop)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssBatching, MethodIGnssBatchingStop, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnssBatching+"."+MethodIGnssBatchingStop, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -327,6 +358,14 @@ func (p *GnssBatchingProxy) Stop(
 func (p *GnssBatchingProxy) Cleanup(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIGnssBatching, MethodIGnssBatchingCleanup, binder.MethodMetadata{Code: TransactionIGnssBatchingCleanup, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGnssBatching+"."+MethodIGnssBatchingCleanup, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGnssBatching+"."+MethodIGnssBatchingCleanup, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -334,13 +373,18 @@ func (p *GnssBatchingProxy) Cleanup(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGnssBatching)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssBatching, MethodIGnssBatchingCleanup, TransactionIGnssBatchingCleanup)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssBatching, MethodIGnssBatchingCleanup, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnssBatching+"."+MethodIGnssBatchingCleanup, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -371,9 +415,41 @@ type GnssBatchingStub struct {
 }
 
 var _ binder.TransactionReceiver = (*GnssBatchingStub)(nil)
+var _ binder.MethodResolver = (*GnssBatchingStub)(nil)
 
 func (s *GnssBatchingStub) Descriptor() string {
 	return DescriptorIGnssBatching
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*GnssBatchingStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIGnssBatching {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIGnssBatching, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIGnssBatchingInit:
+		return binder.MethodMetadata{Code: TransactionIGnssBatchingInit, Signature: []string{"Landroid/hardware/gnss/IGnssBatchingCallback;"}}, nil
+	case MethodIGnssBatchingGetBatchSize:
+		return binder.MethodMetadata{Code: TransactionIGnssBatchingGetBatchSize, Signature: []string{}}, nil
+	case MethodIGnssBatchingStart:
+		return binder.MethodMetadata{Code: TransactionIGnssBatchingStart, Signature: []string{"Landroid/hardware/gnss/IGnssBatching$Options;"}}, nil
+	case MethodIGnssBatchingFlush:
+		return binder.MethodMetadata{Code: TransactionIGnssBatchingFlush, Signature: []string{}}, nil
+	case MethodIGnssBatchingStop:
+		return binder.MethodMetadata{Code: TransactionIGnssBatchingStop, Signature: []string{}}, nil
+	case MethodIGnssBatchingCleanup:
+		return binder.MethodMetadata{Code: TransactionIGnssBatchingCleanup, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *GnssBatchingStub) OnTransaction(

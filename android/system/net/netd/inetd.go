@@ -74,6 +74,14 @@ func (p *NetdProxy) AddInterfaceToOemNetwork(
 	networkHandle int64,
 	ifname string,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorINetd, MethodINetdAddInterfaceToOemNetwork, binder.MethodMetadata{Code: TransactionINetdAddInterfaceToOemNetwork, Signature: []string{"J", "Ljava/lang/String;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINetd+"."+MethodINetdAddInterfaceToOemNetwork, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINetd+"."+MethodINetdAddInterfaceToOemNetwork, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -81,21 +89,14 @@ func (p *NetdProxy) AddInterfaceToOemNetwork(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetd)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetd, MethodINetdAddInterfaceToOemNetwork)
-	_compiledDescs := []string{
-		"J",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(networkHandle)
 		_data.WriteString16(ifname)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetd+"."+MethodINetdAddInterfaceToOemNetwork, _di, _err)
 				}
 			case 0:
@@ -105,13 +106,7 @@ func (p *NetdProxy) AddInterfaceToOemNetwork(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorINetd, MethodINetdAddInterfaceToOemNetwork, TransactionINetdAddInterfaceToOemNetwork)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetd, MethodINetdAddInterfaceToOemNetwork, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -141,6 +136,14 @@ func (p *NetdProxy) AddRouteToOemNetwork(
 	destination string,
 	nexthop string,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorINetd, MethodINetdAddRouteToOemNetwork, binder.MethodMetadata{Code: TransactionINetdAddRouteToOemNetwork, Signature: []string{"J", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINetd+"."+MethodINetdAddRouteToOemNetwork, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINetd+"."+MethodINetdAddRouteToOemNetwork, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -148,25 +151,16 @@ func (p *NetdProxy) AddRouteToOemNetwork(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetd)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetd, MethodINetdAddRouteToOemNetwork)
-	_compiledDescs := []string{
-		"J",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(networkHandle)
 		_data.WriteString16(ifname)
 		_data.WriteString16(destination)
 		_data.WriteString16(nexthop)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetd+"."+MethodINetdAddRouteToOemNetwork, _di, _err)
 				}
 			case 0:
@@ -180,13 +174,7 @@ func (p *NetdProxy) AddRouteToOemNetwork(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorINetd, MethodINetdAddRouteToOemNetwork, TransactionINetdAddRouteToOemNetwork)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetd, MethodINetdAddRouteToOemNetwork, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -212,6 +200,14 @@ func (p *NetdProxy) AddRouteToOemNetwork(
 func (p *NetdProxy) CreateOemNetwork(
 	ctx context.Context,
 ) (_result INetdOemNetwork, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorINetd, MethodINetdCreateOemNetwork, binder.MethodMetadata{Code: TransactionINetdCreateOemNetwork, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorINetd+"."+MethodINetdCreateOemNetwork, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorINetd+"."+MethodINetdCreateOemNetwork, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -219,13 +215,18 @@ func (p *NetdProxy) CreateOemNetwork(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetd)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorINetd, MethodINetdCreateOemNetwork, TransactionINetdCreateOemNetwork)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetd, MethodINetdCreateOemNetwork, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINetd+"."+MethodINetdCreateOemNetwork, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -262,6 +263,14 @@ func (p *NetdProxy) DestroyOemNetwork(
 	ctx context.Context,
 	networkHandle int64,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorINetd, MethodINetdDestroyOemNetwork, binder.MethodMetadata{Code: TransactionINetdDestroyOemNetwork, Signature: []string{"J"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINetd+"."+MethodINetdDestroyOemNetwork, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINetd+"."+MethodINetdDestroyOemNetwork, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -269,19 +278,13 @@ func (p *NetdProxy) DestroyOemNetwork(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetd)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetd, MethodINetdDestroyOemNetwork)
-	_compiledDescs := []string{
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(networkHandle)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetd+"."+MethodINetdDestroyOemNetwork, _di, _err)
 				}
 			case 0:
@@ -289,13 +292,7 @@ func (p *NetdProxy) DestroyOemNetwork(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorINetd, MethodINetdDestroyOemNetwork, TransactionINetdDestroyOemNetwork)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetd, MethodINetdDestroyOemNetwork, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -323,6 +320,14 @@ func (p *NetdProxy) RemoveInterfaceFromOemNetwork(
 	networkHandle int64,
 	ifname string,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorINetd, MethodINetdRemoveInterfaceFromOemNetwork, binder.MethodMetadata{Code: TransactionINetdRemoveInterfaceFromOemNetwork, Signature: []string{"J", "Ljava/lang/String;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINetd+"."+MethodINetdRemoveInterfaceFromOemNetwork, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINetd+"."+MethodINetdRemoveInterfaceFromOemNetwork, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -330,21 +335,14 @@ func (p *NetdProxy) RemoveInterfaceFromOemNetwork(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetd)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetd, MethodINetdRemoveInterfaceFromOemNetwork)
-	_compiledDescs := []string{
-		"J",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(networkHandle)
 		_data.WriteString16(ifname)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetd+"."+MethodINetdRemoveInterfaceFromOemNetwork, _di, _err)
 				}
 			case 0:
@@ -354,13 +352,7 @@ func (p *NetdProxy) RemoveInterfaceFromOemNetwork(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorINetd, MethodINetdRemoveInterfaceFromOemNetwork, TransactionINetdRemoveInterfaceFromOemNetwork)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetd, MethodINetdRemoveInterfaceFromOemNetwork, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -390,6 +382,14 @@ func (p *NetdProxy) RemoveRouteFromOemNetwork(
 	destination string,
 	nexthop string,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorINetd, MethodINetdRemoveRouteFromOemNetwork, binder.MethodMetadata{Code: TransactionINetdRemoveRouteFromOemNetwork, Signature: []string{"J", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINetd+"."+MethodINetdRemoveRouteFromOemNetwork, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINetd+"."+MethodINetdRemoveRouteFromOemNetwork, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -397,25 +397,16 @@ func (p *NetdProxy) RemoveRouteFromOemNetwork(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetd)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetd, MethodINetdRemoveRouteFromOemNetwork)
-	_compiledDescs := []string{
-		"J",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(networkHandle)
 		_data.WriteString16(ifname)
 		_data.WriteString16(destination)
 		_data.WriteString16(nexthop)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetd+"."+MethodINetdRemoveRouteFromOemNetwork, _di, _err)
 				}
 			case 0:
@@ -429,13 +420,7 @@ func (p *NetdProxy) RemoveRouteFromOemNetwork(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorINetd, MethodINetdRemoveRouteFromOemNetwork, TransactionINetdRemoveRouteFromOemNetwork)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetd, MethodINetdRemoveRouteFromOemNetwork, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -464,6 +449,14 @@ func (p *NetdProxy) SetForwardingBetweenInterfaces(
 	outputIfName string,
 	enable bool,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorINetd, MethodINetdSetForwardingBetweenInterfaces, binder.MethodMetadata{Code: TransactionINetdSetForwardingBetweenInterfaces, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "Z"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINetd+"."+MethodINetdSetForwardingBetweenInterfaces, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINetd+"."+MethodINetdSetForwardingBetweenInterfaces, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -471,23 +464,15 @@ func (p *NetdProxy) SetForwardingBetweenInterfaces(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetd)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetd, MethodINetdSetForwardingBetweenInterfaces)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(inputIfName)
 		_data.WriteString16(outputIfName)
 		_data.WriteBool(enable)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetd+"."+MethodINetdSetForwardingBetweenInterfaces, _di, _err)
 				}
 			case 0:
@@ -499,13 +484,7 @@ func (p *NetdProxy) SetForwardingBetweenInterfaces(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorINetd, MethodINetdSetForwardingBetweenInterfaces, TransactionINetdSetForwardingBetweenInterfaces)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetd, MethodINetdSetForwardingBetweenInterfaces, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -532,6 +511,14 @@ func (p *NetdProxy) SetIpForwardEnable(
 	ctx context.Context,
 	enable bool,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorINetd, MethodINetdSetIpForwardEnable, binder.MethodMetadata{Code: TransactionINetdSetIpForwardEnable, Signature: []string{"Z"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINetd+"."+MethodINetdSetIpForwardEnable, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINetd+"."+MethodINetdSetIpForwardEnable, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -539,19 +526,13 @@ func (p *NetdProxy) SetIpForwardEnable(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetd)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetd, MethodINetdSetIpForwardEnable)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(enable)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetd+"."+MethodINetdSetIpForwardEnable, _di, _err)
 				}
 			case 0:
@@ -559,13 +540,7 @@ func (p *NetdProxy) SetIpForwardEnable(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorINetd, MethodINetdSetIpForwardEnable, TransactionINetdSetIpForwardEnable)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetd, MethodINetdSetIpForwardEnable, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -596,9 +571,45 @@ type NetdStub struct {
 }
 
 var _ binder.TransactionReceiver = (*NetdStub)(nil)
+var _ binder.MethodResolver = (*NetdStub)(nil)
 
 func (s *NetdStub) Descriptor() string {
 	return DescriptorINetd
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*NetdStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorINetd {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorINetd, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodINetdAddInterfaceToOemNetwork:
+		return binder.MethodMetadata{Code: TransactionINetdAddInterfaceToOemNetwork, Signature: []string{"J", "Ljava/lang/String;"}}, nil
+	case MethodINetdAddRouteToOemNetwork:
+		return binder.MethodMetadata{Code: TransactionINetdAddRouteToOemNetwork, Signature: []string{"J", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodINetdCreateOemNetwork:
+		return binder.MethodMetadata{Code: TransactionINetdCreateOemNetwork, Signature: []string{}}, nil
+	case MethodINetdDestroyOemNetwork:
+		return binder.MethodMetadata{Code: TransactionINetdDestroyOemNetwork, Signature: []string{"J"}}, nil
+	case MethodINetdRemoveInterfaceFromOemNetwork:
+		return binder.MethodMetadata{Code: TransactionINetdRemoveInterfaceFromOemNetwork, Signature: []string{"J", "Ljava/lang/String;"}}, nil
+	case MethodINetdRemoveRouteFromOemNetwork:
+		return binder.MethodMetadata{Code: TransactionINetdRemoveRouteFromOemNetwork, Signature: []string{"J", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodINetdSetForwardingBetweenInterfaces:
+		return binder.MethodMetadata{Code: TransactionINetdSetForwardingBetweenInterfaces, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "Z"}}, nil
+	case MethodINetdSetIpForwardEnable:
+		return binder.MethodMetadata{Code: TransactionINetdSetIpForwardEnable, Signature: []string{"Z"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *NetdStub) OnTransaction(

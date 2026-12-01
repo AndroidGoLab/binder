@@ -65,6 +65,14 @@ func (p *DumpstateListenerProxy) OnProgress(
 	ctx context.Context,
 	progress int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDumpstateListener, MethodIDumpstateListenerOnProgress)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDumpstateListener+"."+MethodIDumpstateListenerOnProgress, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDumpstateListener+"."+MethodIDumpstateListenerOnProgress, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -72,19 +80,13 @@ func (p *DumpstateListenerProxy) OnProgress(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDumpstateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDumpstateListener, MethodIDumpstateListenerOnProgress)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(progress)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDumpstateListener+"."+MethodIDumpstateListenerOnProgress, _di, _err)
 				}
 			case 0:
@@ -92,13 +94,7 @@ func (p *DumpstateListenerProxy) OnProgress(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDumpstateListener, MethodIDumpstateListenerOnProgress)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDumpstateListener, MethodIDumpstateListenerOnProgress, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -114,6 +110,14 @@ func (p *DumpstateListenerProxy) OnError(
 	ctx context.Context,
 	errorCode int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDumpstateListener, MethodIDumpstateListenerOnError)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDumpstateListener+"."+MethodIDumpstateListenerOnError, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDumpstateListener+"."+MethodIDumpstateListenerOnError, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -121,19 +125,13 @@ func (p *DumpstateListenerProxy) OnError(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDumpstateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDumpstateListener, MethodIDumpstateListenerOnError)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(errorCode)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDumpstateListener+"."+MethodIDumpstateListenerOnError, _di, _err)
 				}
 			case 0:
@@ -141,13 +139,7 @@ func (p *DumpstateListenerProxy) OnError(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDumpstateListener, MethodIDumpstateListenerOnError)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDumpstateListener, MethodIDumpstateListenerOnError, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -163,6 +155,14 @@ func (p *DumpstateListenerProxy) OnFinished(
 	ctx context.Context,
 	bugreportFile string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDumpstateListener, MethodIDumpstateListenerOnFinished)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDumpstateListener+"."+MethodIDumpstateListenerOnFinished, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDumpstateListener+"."+MethodIDumpstateListenerOnFinished, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -170,19 +170,13 @@ func (p *DumpstateListenerProxy) OnFinished(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDumpstateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDumpstateListener, MethodIDumpstateListenerOnFinished)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(bugreportFile)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDumpstateListener+"."+MethodIDumpstateListenerOnFinished, _di, _err)
 				}
 			case 0:
@@ -190,13 +184,7 @@ func (p *DumpstateListenerProxy) OnFinished(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDumpstateListener, MethodIDumpstateListenerOnFinished)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDumpstateListener, MethodIDumpstateListenerOnFinished, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -212,6 +200,14 @@ func (p *DumpstateListenerProxy) OnScreenshotTaken(
 	ctx context.Context,
 	success bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDumpstateListener, MethodIDumpstateListenerOnScreenshotTaken)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDumpstateListener+"."+MethodIDumpstateListenerOnScreenshotTaken, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDumpstateListener+"."+MethodIDumpstateListenerOnScreenshotTaken, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -219,19 +215,13 @@ func (p *DumpstateListenerProxy) OnScreenshotTaken(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDumpstateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDumpstateListener, MethodIDumpstateListenerOnScreenshotTaken)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(success)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDumpstateListener+"."+MethodIDumpstateListenerOnScreenshotTaken, _di, _err)
 				}
 			case 0:
@@ -239,13 +229,7 @@ func (p *DumpstateListenerProxy) OnScreenshotTaken(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDumpstateListener, MethodIDumpstateListenerOnScreenshotTaken)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDumpstateListener, MethodIDumpstateListenerOnScreenshotTaken, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -260,6 +244,14 @@ func (p *DumpstateListenerProxy) OnScreenshotTaken(
 func (p *DumpstateListenerProxy) OnUiIntensiveBugreportDumpsFinished(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDumpstateListener, MethodIDumpstateListenerOnUiIntensiveBugreportDumpsFinished)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDumpstateListener+"."+MethodIDumpstateListenerOnUiIntensiveBugreportDumpsFinished, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDumpstateListener+"."+MethodIDumpstateListenerOnUiIntensiveBugreportDumpsFinished, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -267,13 +259,18 @@ func (p *DumpstateListenerProxy) OnUiIntensiveBugreportDumpsFinished(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDumpstateListener)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDumpstateListener, MethodIDumpstateListenerOnUiIntensiveBugreportDumpsFinished)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDumpstateListener, MethodIDumpstateListenerOnUiIntensiveBugreportDumpsFinished, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDumpstateListener+"."+MethodIDumpstateListenerOnUiIntensiveBugreportDumpsFinished, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -293,9 +290,39 @@ type DumpstateListenerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*DumpstateListenerStub)(nil)
+var _ binder.MethodResolver = (*DumpstateListenerStub)(nil)
 
 func (s *DumpstateListenerStub) Descriptor() string {
 	return DescriptorIDumpstateListener
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*DumpstateListenerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIDumpstateListener {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIDumpstateListener, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIDumpstateListenerOnProgress:
+		return binder.MethodMetadata{Code: TransactionIDumpstateListenerOnProgress, Signature: []string{"I"}}, nil
+	case MethodIDumpstateListenerOnError:
+		return binder.MethodMetadata{Code: TransactionIDumpstateListenerOnError, Signature: []string{"I"}}, nil
+	case MethodIDumpstateListenerOnFinished:
+		return binder.MethodMetadata{Code: TransactionIDumpstateListenerOnFinished, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIDumpstateListenerOnScreenshotTaken:
+		return binder.MethodMetadata{Code: TransactionIDumpstateListenerOnScreenshotTaken, Signature: []string{"Z"}}, nil
+	case MethodIDumpstateListenerOnUiIntensiveBugreportDumpsFinished:
+		return binder.MethodMetadata{Code: TransactionIDumpstateListenerOnUiIntensiveBugreportDumpsFinished, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *DumpstateListenerStub) OnTransaction(

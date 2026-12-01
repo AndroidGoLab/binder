@@ -53,6 +53,14 @@ func (p *KeyguardStateCallbackProxy) OnShowingStateChanged(
 	ctx context.Context,
 	showing bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyguardStateCallback, MethodIKeyguardStateCallbackOnShowingStateChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIKeyguardStateCallback+"."+MethodIKeyguardStateCallbackOnShowingStateChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIKeyguardStateCallback+"."+MethodIKeyguardStateCallbackOnShowingStateChanged, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -61,21 +69,14 @@ func (p *KeyguardStateCallbackProxy) OnShowingStateChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardStateCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyguardStateCallback, MethodIKeyguardStateCallbackOnShowingStateChanged)
-	_compiledDescs := []string{
-		"Z",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(showing)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyguardStateCallback+"."+MethodIKeyguardStateCallbackOnShowingStateChanged, _di, _err)
 				}
 			case 0:
@@ -85,13 +86,7 @@ func (p *KeyguardStateCallbackProxy) OnShowingStateChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardStateCallback, MethodIKeyguardStateCallbackOnShowingStateChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardStateCallback, MethodIKeyguardStateCallbackOnShowingStateChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -118,6 +113,14 @@ func (p *KeyguardStateCallbackProxy) OnSimSecureStateChanged(
 	ctx context.Context,
 	simSecure bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyguardStateCallback, MethodIKeyguardStateCallbackOnSimSecureStateChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIKeyguardStateCallback+"."+MethodIKeyguardStateCallbackOnSimSecureStateChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIKeyguardStateCallback+"."+MethodIKeyguardStateCallbackOnSimSecureStateChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -125,19 +128,13 @@ func (p *KeyguardStateCallbackProxy) OnSimSecureStateChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardStateCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyguardStateCallback, MethodIKeyguardStateCallbackOnSimSecureStateChanged)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(simSecure)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyguardStateCallback+"."+MethodIKeyguardStateCallbackOnSimSecureStateChanged, _di, _err)
 				}
 			case 0:
@@ -145,13 +142,7 @@ func (p *KeyguardStateCallbackProxy) OnSimSecureStateChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardStateCallback, MethodIKeyguardStateCallbackOnSimSecureStateChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardStateCallback, MethodIKeyguardStateCallbackOnSimSecureStateChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -178,6 +169,14 @@ func (p *KeyguardStateCallbackProxy) OnInputRestrictedStateChanged(
 	ctx context.Context,
 	inputRestricted bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyguardStateCallback, MethodIKeyguardStateCallbackOnInputRestrictedStateChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIKeyguardStateCallback+"."+MethodIKeyguardStateCallbackOnInputRestrictedStateChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIKeyguardStateCallback+"."+MethodIKeyguardStateCallbackOnInputRestrictedStateChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -185,19 +184,13 @@ func (p *KeyguardStateCallbackProxy) OnInputRestrictedStateChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardStateCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyguardStateCallback, MethodIKeyguardStateCallbackOnInputRestrictedStateChanged)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(inputRestricted)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyguardStateCallback+"."+MethodIKeyguardStateCallbackOnInputRestrictedStateChanged, _di, _err)
 				}
 			case 0:
@@ -205,13 +198,7 @@ func (p *KeyguardStateCallbackProxy) OnInputRestrictedStateChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardStateCallback, MethodIKeyguardStateCallbackOnInputRestrictedStateChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardStateCallback, MethodIKeyguardStateCallbackOnInputRestrictedStateChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -238,6 +225,14 @@ func (p *KeyguardStateCallbackProxy) OnTrustedChanged(
 	ctx context.Context,
 	trusted bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyguardStateCallback, MethodIKeyguardStateCallbackOnTrustedChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIKeyguardStateCallback+"."+MethodIKeyguardStateCallbackOnTrustedChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIKeyguardStateCallback+"."+MethodIKeyguardStateCallbackOnTrustedChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -245,19 +240,13 @@ func (p *KeyguardStateCallbackProxy) OnTrustedChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardStateCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyguardStateCallback, MethodIKeyguardStateCallbackOnTrustedChanged)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(trusted)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyguardStateCallback+"."+MethodIKeyguardStateCallbackOnTrustedChanged, _di, _err)
 				}
 			case 0:
@@ -265,13 +254,7 @@ func (p *KeyguardStateCallbackProxy) OnTrustedChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardStateCallback, MethodIKeyguardStateCallbackOnTrustedChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardStateCallback, MethodIKeyguardStateCallbackOnTrustedChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -302,9 +285,37 @@ type KeyguardStateCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*KeyguardStateCallbackStub)(nil)
+var _ binder.MethodResolver = (*KeyguardStateCallbackStub)(nil)
 
 func (s *KeyguardStateCallbackStub) Descriptor() string {
 	return DescriptorIKeyguardStateCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*KeyguardStateCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIKeyguardStateCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIKeyguardStateCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIKeyguardStateCallbackOnShowingStateChanged:
+		return binder.MethodMetadata{Code: TransactionIKeyguardStateCallbackOnShowingStateChanged, Signature: []string{"Z", "I"}}, nil
+	case MethodIKeyguardStateCallbackOnSimSecureStateChanged:
+		return binder.MethodMetadata{Code: TransactionIKeyguardStateCallbackOnSimSecureStateChanged, Signature: []string{"Z"}}, nil
+	case MethodIKeyguardStateCallbackOnInputRestrictedStateChanged:
+		return binder.MethodMetadata{Code: TransactionIKeyguardStateCallbackOnInputRestrictedStateChanged, Signature: []string{"Z"}}, nil
+	case MethodIKeyguardStateCallbackOnTrustedChanged:
+		return binder.MethodMetadata{Code: TransactionIKeyguardStateCallbackOnTrustedChanged, Signature: []string{"Z"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *KeyguardStateCallbackStub) OnTransaction(

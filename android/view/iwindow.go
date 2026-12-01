@@ -96,6 +96,14 @@ func (p *WindowProxy) ExecuteCommand(
 	parameters string,
 	descriptor int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWindow, MethodIWindowExecuteCommand)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWindow+"."+MethodIWindowExecuteCommand, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Landroid/os/ParcelFileDescriptor;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWindow+"."+MethodIWindowExecuteCommand, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -103,23 +111,15 @@ func (p *WindowProxy) ExecuteCommand(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWindow)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindow, MethodIWindowExecuteCommand)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Landroid/os/ParcelFileDescriptor;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(command)
 		_data.WriteString16(parameters)
 		_data.WriteParcelFileDescriptor(descriptor)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindow+"."+MethodIWindowExecuteCommand, _di, _err)
 				}
 			case 0:
@@ -131,13 +131,7 @@ func (p *WindowProxy) ExecuteCommand(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindow, MethodIWindowExecuteCommand)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindow, MethodIWindowExecuteCommand, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -161,6 +155,14 @@ func (p *WindowProxy) Resized(
 	syncSeqId int32,
 	dragResizing bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWindow, MethodIWindowResized)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWindow+"."+MethodIWindowResized, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/window/ClientWindowFrames;", "Z", "Landroid/util/MergedConfiguration;", "Landroid/view/InsetsState;", "Z", "Z", "I", "I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWindow+"."+MethodIWindowResized, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -168,20 +170,7 @@ func (p *WindowProxy) Resized(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWindow)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindow, MethodIWindowResized)
-	_compiledDescs := []string{
-		"Landroid/window/ClientWindowFrames;",
-		"Z",
-		"Landroid/util/MergedConfiguration;",
-		"Landroid/view/InsetsState;",
-		"Z",
-		"Z",
-		"I",
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := frames.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -201,11 +190,10 @@ func (p *WindowProxy) Resized(
 		_data.WriteInt32(syncSeqId)
 		_data.WriteBool(dragResizing)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindow+"."+MethodIWindowResized, _di, _err)
 				}
 			case 0:
@@ -238,13 +226,7 @@ func (p *WindowProxy) Resized(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindow, MethodIWindowResized)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindow, MethodIWindowResized, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -261,6 +243,14 @@ func (p *WindowProxy) InsetsControlChanged(
 	insetsState InsetsState,
 	activeControls []InsetsSourceControl,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWindow, MethodIWindowInsetsControlChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWindow+"."+MethodIWindowInsetsControlChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/InsetsState;", "[Landroid/view/InsetsSourceControl;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWindow+"."+MethodIWindowInsetsControlChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -268,13 +258,7 @@ func (p *WindowProxy) InsetsControlChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWindow)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindow, MethodIWindowInsetsControlChanged)
-	_compiledDescs := []string{
-		"Landroid/view/InsetsState;",
-		"[Landroid/view/InsetsSourceControl;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := insetsState.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -291,11 +275,10 @@ func (p *WindowProxy) InsetsControlChanged(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindow+"."+MethodIWindowInsetsControlChanged, _di, _err)
 				}
 			case 0:
@@ -318,13 +301,7 @@ func (p *WindowProxy) InsetsControlChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindow, MethodIWindowInsetsControlChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindow, MethodIWindowInsetsControlChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -342,6 +319,14 @@ func (p *WindowProxy) ShowInsets(
 	fromIme bool,
 	statsToken *inputmethod.ImeTrackerToken,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWindow, MethodIWindowShowInsets)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWindow+"."+MethodIWindowShowInsets, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z", "Landroid/view/inputmethod/ImeTracker$Token;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWindow+"."+MethodIWindowShowInsets, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -349,14 +334,7 @@ func (p *WindowProxy) ShowInsets(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWindow)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindow, MethodIWindowShowInsets)
-	_compiledDescs := []string{
-		"I",
-		"Z",
-		"Landroid/view/inputmethod/ImeTracker$Token;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(types)
 		_data.WriteBool(fromIme)
 		if statsToken != nil {
@@ -368,11 +346,10 @@ func (p *WindowProxy) ShowInsets(
 			_data.WriteInt32(0)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindow+"."+MethodIWindowShowInsets, _di, _err)
 				}
 			case 0:
@@ -391,13 +368,7 @@ func (p *WindowProxy) ShowInsets(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindow, MethodIWindowShowInsets)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindow, MethodIWindowShowInsets, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -415,6 +386,14 @@ func (p *WindowProxy) HideInsets(
 	fromIme bool,
 	statsToken *inputmethod.ImeTrackerToken,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWindow, MethodIWindowHideInsets)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWindow+"."+MethodIWindowHideInsets, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z", "Landroid/view/inputmethod/ImeTracker$Token;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWindow+"."+MethodIWindowHideInsets, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -422,14 +401,7 @@ func (p *WindowProxy) HideInsets(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWindow)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindow, MethodIWindowHideInsets)
-	_compiledDescs := []string{
-		"I",
-		"Z",
-		"Landroid/view/inputmethod/ImeTracker$Token;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(types)
 		_data.WriteBool(fromIme)
 		if statsToken != nil {
@@ -441,11 +413,10 @@ func (p *WindowProxy) HideInsets(
 			_data.WriteInt32(0)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindow+"."+MethodIWindowHideInsets, _di, _err)
 				}
 			case 0:
@@ -464,13 +435,7 @@ func (p *WindowProxy) HideInsets(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindow, MethodIWindowHideInsets)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindow, MethodIWindowHideInsets, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -487,6 +452,14 @@ func (p *WindowProxy) Moved(
 	newX int32,
 	newY int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWindow, MethodIWindowMoved)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWindow+"."+MethodIWindowMoved, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWindow+"."+MethodIWindowMoved, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -494,21 +467,14 @@ func (p *WindowProxy) Moved(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWindow)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindow, MethodIWindowMoved)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(newX)
 		_data.WriteInt32(newY)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindow+"."+MethodIWindowMoved, _di, _err)
 				}
 			case 0:
@@ -518,13 +484,7 @@ func (p *WindowProxy) Moved(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindow, MethodIWindowMoved)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindow, MethodIWindowMoved, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -540,6 +500,14 @@ func (p *WindowProxy) DispatchAppVisibility(
 	ctx context.Context,
 	visible bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWindow, MethodIWindowDispatchAppVisibility)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWindow+"."+MethodIWindowDispatchAppVisibility, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWindow+"."+MethodIWindowDispatchAppVisibility, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -547,19 +515,13 @@ func (p *WindowProxy) DispatchAppVisibility(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWindow)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindow, MethodIWindowDispatchAppVisibility)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(visible)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindow+"."+MethodIWindowDispatchAppVisibility, _di, _err)
 				}
 			case 0:
@@ -567,13 +529,7 @@ func (p *WindowProxy) DispatchAppVisibility(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindow, MethodIWindowDispatchAppVisibility)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindow, MethodIWindowDispatchAppVisibility, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -588,6 +544,14 @@ func (p *WindowProxy) DispatchAppVisibility(
 func (p *WindowProxy) DispatchGetNewSurface(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWindow, MethodIWindowDispatchGetNewSurface)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWindow+"."+MethodIWindowDispatchGetNewSurface, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWindow+"."+MethodIWindowDispatchGetNewSurface, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -595,13 +559,18 @@ func (p *WindowProxy) DispatchGetNewSurface(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWindow)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindow, MethodIWindowDispatchGetNewSurface)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindow, MethodIWindowDispatchGetNewSurface, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindow+"."+MethodIWindowDispatchGetNewSurface, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -617,6 +586,14 @@ func (p *WindowProxy) CloseSystemDialogs(
 	ctx context.Context,
 	reason string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWindow, MethodIWindowCloseSystemDialogs)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWindow+"."+MethodIWindowCloseSystemDialogs, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWindow+"."+MethodIWindowCloseSystemDialogs, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -624,19 +601,13 @@ func (p *WindowProxy) CloseSystemDialogs(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWindow)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindow, MethodIWindowCloseSystemDialogs)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(reason)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindow+"."+MethodIWindowCloseSystemDialogs, _di, _err)
 				}
 			case 0:
@@ -644,13 +615,7 @@ func (p *WindowProxy) CloseSystemDialogs(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindow, MethodIWindowCloseSystemDialogs)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindow, MethodIWindowCloseSystemDialogs, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -671,6 +636,14 @@ func (p *WindowProxy) DispatchWallpaperOffsets(
 	zoom float32,
 	sync bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWindow, MethodIWindowDispatchWallpaperOffsets)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWindow+"."+MethodIWindowDispatchWallpaperOffsets, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"F", "F", "F", "F", "F", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWindow+"."+MethodIWindowDispatchWallpaperOffsets, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -678,17 +651,7 @@ func (p *WindowProxy) DispatchWallpaperOffsets(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWindow)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindow, MethodIWindowDispatchWallpaperOffsets)
-	_compiledDescs := []string{
-		"F",
-		"F",
-		"F",
-		"F",
-		"F",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteFloat32(x)
 		_data.WriteFloat32(y)
 		_data.WriteFloat32(xStep)
@@ -696,11 +659,10 @@ func (p *WindowProxy) DispatchWallpaperOffsets(
 		_data.WriteFloat32(zoom)
 		_data.WriteBool(sync)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindow+"."+MethodIWindowDispatchWallpaperOffsets, _di, _err)
 				}
 			case 0:
@@ -718,13 +680,7 @@ func (p *WindowProxy) DispatchWallpaperOffsets(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindow, MethodIWindowDispatchWallpaperOffsets)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindow, MethodIWindowDispatchWallpaperOffsets, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -745,29 +701,27 @@ func (p *WindowProxy) DispatchWallpaperCommand(
 	extras osTypes.Bundle,
 	sync bool,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWindow, MethodIWindowDispatchWallpaperCommand)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWindow+"."+MethodIWindowDispatchWallpaperCommand, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "I", "I", "Landroid/os/Bundle;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWindow+"."+MethodIWindowDispatchWallpaperCommand, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindow+"."+MethodIWindowDispatchWallpaperCommand, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIWindow)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindow, MethodIWindowDispatchWallpaperCommand)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"I",
-		"I",
-		"Landroid/os/Bundle;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(action)
 		_data.WriteInt32(x)
 		_data.WriteInt32(y)
@@ -778,11 +732,10 @@ func (p *WindowProxy) DispatchWallpaperCommand(
 		}
 		_data.WriteBool(sync)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindow+"."+MethodIWindowDispatchWallpaperCommand, _di, _err)
 				}
 			case 0:
@@ -803,13 +756,7 @@ func (p *WindowProxy) DispatchWallpaperCommand(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindow, MethodIWindowDispatchWallpaperCommand)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindow, MethodIWindowDispatchWallpaperCommand, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -825,6 +772,14 @@ func (p *WindowProxy) DispatchDragEvent(
 	ctx context.Context,
 	event DragEvent,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWindow, MethodIWindowDispatchDragEvent)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWindow+"."+MethodIWindowDispatchDragEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/DragEvent;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWindow+"."+MethodIWindowDispatchDragEvent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -832,22 +787,16 @@ func (p *WindowProxy) DispatchDragEvent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWindow)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindow, MethodIWindowDispatchDragEvent)
-	_compiledDescs := []string{
-		"Landroid/view/DragEvent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindow+"."+MethodIWindowDispatchDragEvent, _di, _err)
 				}
 			case 0:
@@ -858,13 +807,7 @@ func (p *WindowProxy) DispatchDragEvent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindow, MethodIWindowDispatchDragEvent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindow, MethodIWindowDispatchDragEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -881,6 +824,14 @@ func (p *WindowProxy) UpdatePointerIcon(
 	x float32,
 	y float32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWindow, MethodIWindowUpdatePointerIcon)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWindow+"."+MethodIWindowUpdatePointerIcon, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"F", "F"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWindow+"."+MethodIWindowUpdatePointerIcon, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -888,21 +839,14 @@ func (p *WindowProxy) UpdatePointerIcon(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWindow)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindow, MethodIWindowUpdatePointerIcon)
-	_compiledDescs := []string{
-		"F",
-		"F",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteFloat32(x)
 		_data.WriteFloat32(y)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindow+"."+MethodIWindowUpdatePointerIcon, _di, _err)
 				}
 			case 0:
@@ -912,13 +856,7 @@ func (p *WindowProxy) UpdatePointerIcon(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindow, MethodIWindowUpdatePointerIcon)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindow, MethodIWindowUpdatePointerIcon, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -933,6 +871,14 @@ func (p *WindowProxy) UpdatePointerIcon(
 func (p *WindowProxy) DispatchWindowShown(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWindow, MethodIWindowDispatchWindowShown)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWindow+"."+MethodIWindowDispatchWindowShown, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWindow+"."+MethodIWindowDispatchWindowShown, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -940,13 +886,18 @@ func (p *WindowProxy) DispatchWindowShown(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWindow)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindow, MethodIWindowDispatchWindowShown)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindow, MethodIWindowDispatchWindowShown, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindow+"."+MethodIWindowDispatchWindowShown, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -963,35 +914,36 @@ func (p *WindowProxy) RequestAppKeyboardShortcuts(
 	receiver os.IResultReceiver,
 	deviceId int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWindow, MethodIWindowRequestAppKeyboardShortcuts)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWindow+"."+MethodIWindowRequestAppKeyboardShortcuts, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/os/IResultReceiver;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWindow+"."+MethodIWindowRequestAppKeyboardShortcuts, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindow+"."+MethodIWindowRequestAppKeyboardShortcuts, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIWindow)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindow, MethodIWindowRequestAppKeyboardShortcuts)
-	_compiledDescs := []string{
-		"Lcom/android/internal/os/IResultReceiver;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(receiver), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(deviceId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindow+"."+MethodIWindowRequestAppKeyboardShortcuts, _di, _err)
 				}
 			case 0:
@@ -1003,13 +955,7 @@ func (p *WindowProxy) RequestAppKeyboardShortcuts(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindow, MethodIWindowRequestAppKeyboardShortcuts)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindow, MethodIWindowRequestAppKeyboardShortcuts, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1025,33 +971,35 @@ func (p *WindowProxy) RequestScrollCapture(
 	ctx context.Context,
 	callbacks IScrollCaptureResponseListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWindow, MethodIWindowRequestScrollCapture)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWindow+"."+MethodIWindowRequestScrollCapture, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/IScrollCaptureResponseListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWindow+"."+MethodIWindowRequestScrollCapture, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWindow+"."+MethodIWindowRequestScrollCapture, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIWindow)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindow, MethodIWindowRequestScrollCapture)
-	_compiledDescs := []string{
-		"Landroid/view/IScrollCaptureResponseListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbacks), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindow+"."+MethodIWindowRequestScrollCapture, _di, _err)
 				}
 			case 0:
@@ -1061,13 +1009,7 @@ func (p *WindowProxy) RequestScrollCapture(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindow, MethodIWindowRequestScrollCapture)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindow, MethodIWindowRequestScrollCapture, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1087,9 +1029,61 @@ type WindowStub struct {
 }
 
 var _ binder.TransactionReceiver = (*WindowStub)(nil)
+var _ binder.MethodResolver = (*WindowStub)(nil)
 
 func (s *WindowStub) Descriptor() string {
 	return DescriptorIWindow
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*WindowStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIWindow {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIWindow, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIWindowExecuteCommand:
+		return binder.MethodMetadata{Code: TransactionIWindowExecuteCommand, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "Landroid/os/ParcelFileDescriptor;"}}, nil
+	case MethodIWindowResized:
+		return binder.MethodMetadata{Code: TransactionIWindowResized, Signature: []string{"Landroid/window/ClientWindowFrames;", "Z", "Landroid/util/MergedConfiguration;", "Landroid/view/InsetsState;", "Z", "Z", "I", "I", "Z"}}, nil
+	case MethodIWindowInsetsControlChanged:
+		return binder.MethodMetadata{Code: TransactionIWindowInsetsControlChanged, Signature: []string{"Landroid/view/InsetsState;", "[Landroid/view/InsetsSourceControl;"}}, nil
+	case MethodIWindowShowInsets:
+		return binder.MethodMetadata{Code: TransactionIWindowShowInsets, Signature: []string{"I", "Z", "Landroid/view/inputmethod/ImeTracker$Token;"}}, nil
+	case MethodIWindowHideInsets:
+		return binder.MethodMetadata{Code: TransactionIWindowHideInsets, Signature: []string{"I", "Z", "Landroid/view/inputmethod/ImeTracker$Token;"}}, nil
+	case MethodIWindowMoved:
+		return binder.MethodMetadata{Code: TransactionIWindowMoved, Signature: []string{"I", "I"}}, nil
+	case MethodIWindowDispatchAppVisibility:
+		return binder.MethodMetadata{Code: TransactionIWindowDispatchAppVisibility, Signature: []string{"Z"}}, nil
+	case MethodIWindowDispatchGetNewSurface:
+		return binder.MethodMetadata{Code: TransactionIWindowDispatchGetNewSurface, Signature: []string{}}, nil
+	case MethodIWindowCloseSystemDialogs:
+		return binder.MethodMetadata{Code: TransactionIWindowCloseSystemDialogs, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIWindowDispatchWallpaperOffsets:
+		return binder.MethodMetadata{Code: TransactionIWindowDispatchWallpaperOffsets, Signature: []string{"F", "F", "F", "F", "F", "Z"}}, nil
+	case MethodIWindowDispatchWallpaperCommand:
+		return binder.MethodMetadata{Code: TransactionIWindowDispatchWallpaperCommand, Signature: []string{"Ljava/lang/String;", "I", "I", "I", "Landroid/os/Bundle;", "Z"}}, nil
+	case MethodIWindowDispatchDragEvent:
+		return binder.MethodMetadata{Code: TransactionIWindowDispatchDragEvent, Signature: []string{"Landroid/view/DragEvent;"}}, nil
+	case MethodIWindowUpdatePointerIcon:
+		return binder.MethodMetadata{Code: TransactionIWindowUpdatePointerIcon, Signature: []string{"F", "F"}}, nil
+	case MethodIWindowDispatchWindowShown:
+		return binder.MethodMetadata{Code: TransactionIWindowDispatchWindowShown, Signature: []string{}}, nil
+	case MethodIWindowRequestAppKeyboardShortcuts:
+		return binder.MethodMetadata{Code: TransactionIWindowRequestAppKeyboardShortcuts, Signature: []string{"Lcom/android/internal/os/IResultReceiver;", "I"}}, nil
+	case MethodIWindowRequestScrollCapture:
+		return binder.MethodMetadata{Code: TransactionIWindowRequestScrollCapture, Signature: []string{"Landroid/view/IScrollCaptureResponseListener;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *WindowStub) OnTransaction(

@@ -59,25 +59,38 @@ var _ ISecretkeeper = (*SecretkeeperProxy)(nil)
 func (p *SecretkeeperProxy) GetAuthGraphKe(
 	ctx context.Context,
 ) (_result authgraph.IAuthGraphKeyExchange, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISecretkeeper, MethodISecretkeeperGetAuthGraphKe, binder.MethodMetadata{Code: TransactionISecretkeeperGetAuthGraphKe, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISecretkeeper+"."+MethodISecretkeeperGetAuthGraphKe, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISecretkeeper+"."+MethodISecretkeeperGetAuthGraphKe, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecretkeeper+"."+MethodISecretkeeperGetAuthGraphKe, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISecretkeeper)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecretkeeper, MethodISecretkeeperGetAuthGraphKe, TransactionISecretkeeperGetAuthGraphKe)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecretkeeper, MethodISecretkeeperGetAuthGraphKe, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISecretkeeper+"."+MethodISecretkeeperGetAuthGraphKe, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -120,6 +133,14 @@ func (p *SecretkeeperProxy) ProcessSecretManagementRequest(
 	ctx context.Context,
 	request []byte,
 ) (_result []byte, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISecretkeeper, MethodISecretkeeperProcessSecretManagementRequest, binder.MethodMetadata{Code: TransactionISecretkeeperProcessSecretManagementRequest, Signature: []string{"[B"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISecretkeeper+"."+MethodISecretkeeperProcessSecretManagementRequest, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISecretkeeper+"."+MethodISecretkeeperProcessSecretManagementRequest, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -127,23 +148,17 @@ func (p *SecretkeeperProxy) ProcessSecretManagementRequest(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISecretkeeper)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISecretkeeper, MethodISecretkeeperProcessSecretManagementRequest)
-	_compiledDescs := []string{
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if request == nil {
 			_data.WriteInt32(0)
 		} else {
 			_data.WriteByteArray(request)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISecretkeeper+"."+MethodISecretkeeperProcessSecretManagementRequest, _di, _err)
 				}
 			case 0:
@@ -155,13 +170,7 @@ func (p *SecretkeeperProxy) ProcessSecretManagementRequest(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecretkeeper, MethodISecretkeeperProcessSecretManagementRequest, TransactionISecretkeeperProcessSecretManagementRequest)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecretkeeper, MethodISecretkeeperProcessSecretManagementRequest, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -193,6 +202,14 @@ func (p *SecretkeeperProxy) DeleteIds(
 	ctx context.Context,
 	ids []SecretId,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISecretkeeper, MethodISecretkeeperDeleteIds, binder.MethodMetadata{Code: TransactionISecretkeeperDeleteIds, Signature: []string{"[Landroid/hardware/security/secretkeeper/SecretId;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISecretkeeper+"."+MethodISecretkeeperDeleteIds, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[Landroid/hardware/security/secretkeeper/SecretId;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISecretkeeper+"."+MethodISecretkeeperDeleteIds, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -200,12 +217,7 @@ func (p *SecretkeeperProxy) DeleteIds(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISecretkeeper)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISecretkeeper, MethodISecretkeeperDeleteIds)
-	_compiledDescs := []string{
-		"[Landroid/hardware/security/secretkeeper/SecretId;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		{
 			_data.WriteInt32(int32(len(ids)))
 			for _, _item := range ids {
@@ -216,11 +228,10 @@ func (p *SecretkeeperProxy) DeleteIds(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISecretkeeper+"."+MethodISecretkeeperDeleteIds, _di, _err)
 				}
 			case 0:
@@ -236,13 +247,7 @@ func (p *SecretkeeperProxy) DeleteIds(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecretkeeper, MethodISecretkeeperDeleteIds, TransactionISecretkeeperDeleteIds)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISecretkeeper, MethodISecretkeeperDeleteIds, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -268,6 +273,14 @@ func (p *SecretkeeperProxy) DeleteIds(
 func (p *SecretkeeperProxy) DeleteAll(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISecretkeeper, MethodISecretkeeperDeleteAll, binder.MethodMetadata{Code: TransactionISecretkeeperDeleteAll, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISecretkeeper+"."+MethodISecretkeeperDeleteAll, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISecretkeeper+"."+MethodISecretkeeperDeleteAll, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -275,13 +288,18 @@ func (p *SecretkeeperProxy) DeleteAll(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISecretkeeper)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecretkeeper, MethodISecretkeeperDeleteAll, TransactionISecretkeeperDeleteAll)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISecretkeeper, MethodISecretkeeperDeleteAll, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISecretkeeper+"."+MethodISecretkeeperDeleteAll, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -312,9 +330,37 @@ type SecretkeeperStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SecretkeeperStub)(nil)
+var _ binder.MethodResolver = (*SecretkeeperStub)(nil)
 
 func (s *SecretkeeperStub) Descriptor() string {
 	return DescriptorISecretkeeper
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SecretkeeperStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISecretkeeper {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISecretkeeper, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISecretkeeperGetAuthGraphKe:
+		return binder.MethodMetadata{Code: TransactionISecretkeeperGetAuthGraphKe, Signature: []string{}}, nil
+	case MethodISecretkeeperProcessSecretManagementRequest:
+		return binder.MethodMetadata{Code: TransactionISecretkeeperProcessSecretManagementRequest, Signature: []string{"[B"}}, nil
+	case MethodISecretkeeperDeleteIds:
+		return binder.MethodMetadata{Code: TransactionISecretkeeperDeleteIds, Signature: []string{"[Landroid/hardware/security/secretkeeper/SecretId;"}}, nil
+	case MethodISecretkeeperDeleteAll:
+		return binder.MethodMetadata{Code: TransactionISecretkeeperDeleteAll, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SecretkeeperStub) OnTransaction(

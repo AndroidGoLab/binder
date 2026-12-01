@@ -131,6 +131,14 @@ func (p *KeyChainServiceProxy) RequestPrivateKey(
 	ctx context.Context,
 	alias string,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceRequestPrivateKey)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceRequestPrivateKey, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceRequestPrivateKey, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -138,19 +146,13 @@ func (p *KeyChainServiceProxy) RequestPrivateKey(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyChainService, MethodIKeyChainServiceRequestPrivateKey)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(alias)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceRequestPrivateKey, _di, _err)
 				}
 			case 0:
@@ -158,13 +160,7 @@ func (p *KeyChainServiceProxy) RequestPrivateKey(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceRequestPrivateKey)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceRequestPrivateKey, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -196,6 +192,14 @@ func (p *KeyChainServiceProxy) GetCertificate(
 	ctx context.Context,
 	alias string,
 ) (_result []byte, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetCertificate)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCertificate, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCertificate, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -203,19 +207,13 @@ func (p *KeyChainServiceProxy) GetCertificate(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetCertificate)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(alias)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCertificate, _di, _err)
 				}
 			case 0:
@@ -223,13 +221,7 @@ func (p *KeyChainServiceProxy) GetCertificate(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetCertificate)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceGetCertificate, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -261,6 +253,14 @@ func (p *KeyChainServiceProxy) GetCaCertificates(
 	ctx context.Context,
 	alias string,
 ) (_result []byte, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetCaCertificates)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCaCertificates, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCaCertificates, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -268,19 +268,13 @@ func (p *KeyChainServiceProxy) GetCaCertificates(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetCaCertificates)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(alias)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCaCertificates, _di, _err)
 				}
 			case 0:
@@ -288,13 +282,7 @@ func (p *KeyChainServiceProxy) GetCaCertificates(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetCaCertificates)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceGetCaCertificates, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -326,6 +314,14 @@ func (p *KeyChainServiceProxy) IsUserSelectable(
 	ctx context.Context,
 	alias string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceIsUserSelectable)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceIsUserSelectable, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceIsUserSelectable, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -333,19 +329,13 @@ func (p *KeyChainServiceProxy) IsUserSelectable(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyChainService, MethodIKeyChainServiceIsUserSelectable)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(alias)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceIsUserSelectable, _di, _err)
 				}
 			case 0:
@@ -353,13 +343,7 @@ func (p *KeyChainServiceProxy) IsUserSelectable(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceIsUserSelectable)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceIsUserSelectable, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -392,6 +376,14 @@ func (p *KeyChainServiceProxy) SetUserSelectable(
 	alias string,
 	isUserSelectable bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceSetUserSelectable)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceSetUserSelectable, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceSetUserSelectable, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -399,21 +391,14 @@ func (p *KeyChainServiceProxy) SetUserSelectable(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyChainService, MethodIKeyChainServiceSetUserSelectable)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(alias)
 		_data.WriteBool(isUserSelectable)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceSetUserSelectable, _di, _err)
 				}
 			case 0:
@@ -423,13 +408,7 @@ func (p *KeyChainServiceProxy) SetUserSelectable(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceSetUserSelectable)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceSetUserSelectable, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -457,6 +436,14 @@ func (p *KeyChainServiceProxy) GenerateKeyPair(
 	algorithm string,
 	spec keystore.ParcelableKeyGenParameterSpec,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGenerateKeyPair)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGenerateKeyPair, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/security/keystore/ParcelableKeyGenParameterSpec;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGenerateKeyPair, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -464,24 +451,17 @@ func (p *KeyChainServiceProxy) GenerateKeyPair(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGenerateKeyPair)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/security/keystore/ParcelableKeyGenParameterSpec;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(algorithm)
 		_data.WriteInt32(1)
 		if _err := spec.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGenerateKeyPair, _di, _err)
 				}
 			case 0:
@@ -494,13 +474,7 @@ func (p *KeyChainServiceProxy) GenerateKeyPair(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGenerateKeyPair)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceGenerateKeyPair, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -534,6 +508,14 @@ func (p *KeyChainServiceProxy) SetKeyPairCertificate(
 	userCert []byte,
 	certChain []byte,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceSetKeyPairCertificate)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceSetKeyPairCertificate, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "[B", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceSetKeyPairCertificate, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -541,23 +523,15 @@ func (p *KeyChainServiceProxy) SetKeyPairCertificate(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyChainService, MethodIKeyChainServiceSetKeyPairCertificate)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"[B",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(alias)
 		_data.WriteByteArray(userCert)
 		_data.WriteByteArray(certChain)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceSetKeyPairCertificate, _di, _err)
 				}
 			case 0:
@@ -569,13 +543,7 @@ func (p *KeyChainServiceProxy) SetKeyPairCertificate(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceSetKeyPairCertificate)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceSetKeyPairCertificate, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -607,6 +575,14 @@ func (p *KeyChainServiceProxy) InstallCaCertificate(
 	ctx context.Context,
 	caCertificate []byte,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceInstallCaCertificate)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceInstallCaCertificate, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceInstallCaCertificate, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -614,19 +590,13 @@ func (p *KeyChainServiceProxy) InstallCaCertificate(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyChainService, MethodIKeyChainServiceInstallCaCertificate)
-	_compiledDescs := []string{
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteByteArray(caCertificate)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceInstallCaCertificate, _di, _err)
 				}
 			case 0:
@@ -634,13 +604,7 @@ func (p *KeyChainServiceProxy) InstallCaCertificate(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceInstallCaCertificate)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceInstallCaCertificate, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -676,6 +640,14 @@ func (p *KeyChainServiceProxy) InstallKeyPair(
 	alias string,
 	uid int32,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceInstallKeyPair)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceInstallKeyPair, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "[B", "[B", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceInstallKeyPair, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -683,27 +655,17 @@ func (p *KeyChainServiceProxy) InstallKeyPair(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyChainService, MethodIKeyChainServiceInstallKeyPair)
-	_compiledDescs := []string{
-		"[B",
-		"[B",
-		"[B",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteByteArray(privateKey)
 		_data.WriteByteArray(userCert)
 		_data.WriteByteArray(certChain)
 		_data.WriteString16(alias)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceInstallKeyPair, _di, _err)
 				}
 			case 0:
@@ -719,13 +681,7 @@ func (p *KeyChainServiceProxy) InstallKeyPair(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceInstallKeyPair)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceInstallKeyPair, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -757,6 +713,14 @@ func (p *KeyChainServiceProxy) RemoveKeyPair(
 	ctx context.Context,
 	alias string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceRemoveKeyPair)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceRemoveKeyPair, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceRemoveKeyPair, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -764,19 +728,13 @@ func (p *KeyChainServiceProxy) RemoveKeyPair(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyChainService, MethodIKeyChainServiceRemoveKeyPair)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(alias)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceRemoveKeyPair, _di, _err)
 				}
 			case 0:
@@ -784,13 +742,7 @@ func (p *KeyChainServiceProxy) RemoveKeyPair(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceRemoveKeyPair)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceRemoveKeyPair, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -822,6 +774,14 @@ func (p *KeyChainServiceProxy) ContainsKeyPair(
 	ctx context.Context,
 	alias string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceContainsKeyPair)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceContainsKeyPair, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceContainsKeyPair, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -829,19 +789,13 @@ func (p *KeyChainServiceProxy) ContainsKeyPair(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyChainService, MethodIKeyChainServiceContainsKeyPair)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(alias)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceContainsKeyPair, _di, _err)
 				}
 			case 0:
@@ -849,13 +803,7 @@ func (p *KeyChainServiceProxy) ContainsKeyPair(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceContainsKeyPair)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceContainsKeyPair, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -887,6 +835,14 @@ func (p *KeyChainServiceProxy) GetGrants(
 	ctx context.Context,
 	alias string,
 ) (_result []int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetGrants)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetGrants, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetGrants, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -894,19 +850,13 @@ func (p *KeyChainServiceProxy) GetGrants(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetGrants)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(alias)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetGrants, _di, _err)
 				}
 			case 0:
@@ -914,13 +864,7 @@ func (p *KeyChainServiceProxy) GetGrants(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetGrants)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceGetGrants, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -965,6 +909,14 @@ func (p *KeyChainServiceProxy) DeleteCaCertificate(
 	ctx context.Context,
 	alias string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceDeleteCaCertificate)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceDeleteCaCertificate, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceDeleteCaCertificate, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -972,19 +924,13 @@ func (p *KeyChainServiceProxy) DeleteCaCertificate(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyChainService, MethodIKeyChainServiceDeleteCaCertificate)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(alias)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceDeleteCaCertificate, _di, _err)
 				}
 			case 0:
@@ -992,13 +938,7 @@ func (p *KeyChainServiceProxy) DeleteCaCertificate(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceDeleteCaCertificate)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceDeleteCaCertificate, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1029,6 +969,14 @@ func (p *KeyChainServiceProxy) DeleteCaCertificate(
 func (p *KeyChainServiceProxy) Reset(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceReset)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceReset, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceReset, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1036,13 +984,18 @@ func (p *KeyChainServiceProxy) Reset(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceReset)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceReset, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceReset, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1073,6 +1026,14 @@ func (p *KeyChainServiceProxy) Reset(
 func (p *KeyChainServiceProxy) GetUserCaAliases(
 	ctx context.Context,
 ) (_result pm.StringParceledListSlice, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetUserCaAliases)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetUserCaAliases, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetUserCaAliases, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1080,13 +1041,18 @@ func (p *KeyChainServiceProxy) GetUserCaAliases(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetUserCaAliases)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceGetUserCaAliases, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetUserCaAliases, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1122,6 +1088,14 @@ func (p *KeyChainServiceProxy) GetUserCaAliases(
 func (p *KeyChainServiceProxy) GetSystemCaAliases(
 	ctx context.Context,
 ) (_result pm.StringParceledListSlice, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetSystemCaAliases)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetSystemCaAliases, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetSystemCaAliases, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1129,13 +1103,18 @@ func (p *KeyChainServiceProxy) GetSystemCaAliases(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetSystemCaAliases)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceGetSystemCaAliases, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetSystemCaAliases, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1172,6 +1151,14 @@ func (p *KeyChainServiceProxy) ContainsCaAlias(
 	ctx context.Context,
 	alias string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceContainsCaAlias)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceContainsCaAlias, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceContainsCaAlias, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1179,19 +1166,13 @@ func (p *KeyChainServiceProxy) ContainsCaAlias(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyChainService, MethodIKeyChainServiceContainsCaAlias)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(alias)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceContainsCaAlias, _di, _err)
 				}
 			case 0:
@@ -1199,13 +1180,7 @@ func (p *KeyChainServiceProxy) ContainsCaAlias(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceContainsCaAlias)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceContainsCaAlias, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1238,6 +1213,14 @@ func (p *KeyChainServiceProxy) GetEncodedCaCertificate(
 	alias string,
 	includeDeletedSystem bool,
 ) (_result []byte, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetEncodedCaCertificate)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetEncodedCaCertificate, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetEncodedCaCertificate, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1245,21 +1228,14 @@ func (p *KeyChainServiceProxy) GetEncodedCaCertificate(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetEncodedCaCertificate)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(alias)
 		_data.WriteBool(includeDeletedSystem)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetEncodedCaCertificate, _di, _err)
 				}
 			case 0:
@@ -1269,13 +1245,7 @@ func (p *KeyChainServiceProxy) GetEncodedCaCertificate(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetEncodedCaCertificate)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceGetEncodedCaCertificate, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1308,6 +1278,14 @@ func (p *KeyChainServiceProxy) GetCaCertificateChainAliases(
 	rootAlias string,
 	includeDeletedSystem bool,
 ) (_result []string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetCaCertificateChainAliases)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCaCertificateChainAliases, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCaCertificateChainAliases, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1315,21 +1293,14 @@ func (p *KeyChainServiceProxy) GetCaCertificateChainAliases(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetCaCertificateChainAliases)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(rootAlias)
 		_data.WriteBool(includeDeletedSystem)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCaCertificateChainAliases, _di, _err)
 				}
 			case 0:
@@ -1339,13 +1310,7 @@ func (p *KeyChainServiceProxy) GetCaCertificateChainAliases(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetCaCertificateChainAliases)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceGetCaCertificateChainAliases, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1391,6 +1356,14 @@ func (p *KeyChainServiceProxy) SetCredentialManagementApp(
 	packageName string,
 	policy AppUriAuthenticationPolicy,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceSetCredentialManagementApp)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceSetCredentialManagementApp, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/security/AppUriAuthenticationPolicy;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceSetCredentialManagementApp, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1398,24 +1371,17 @@ func (p *KeyChainServiceProxy) SetCredentialManagementApp(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyChainService, MethodIKeyChainServiceSetCredentialManagementApp)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/security/AppUriAuthenticationPolicy;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
 		if _err := policy.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceSetCredentialManagementApp, _di, _err)
 				}
 			case 0:
@@ -1428,13 +1394,7 @@ func (p *KeyChainServiceProxy) SetCredentialManagementApp(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceSetCredentialManagementApp)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceSetCredentialManagementApp, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1460,6 +1420,14 @@ func (p *KeyChainServiceProxy) SetCredentialManagementApp(
 func (p *KeyChainServiceProxy) HasCredentialManagementApp(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceHasCredentialManagementApp)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceHasCredentialManagementApp, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceHasCredentialManagementApp, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1467,13 +1435,18 @@ func (p *KeyChainServiceProxy) HasCredentialManagementApp(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceHasCredentialManagementApp)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceHasCredentialManagementApp, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceHasCredentialManagementApp, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1504,6 +1477,14 @@ func (p *KeyChainServiceProxy) HasCredentialManagementApp(
 func (p *KeyChainServiceProxy) GetCredentialManagementAppPackageName(
 	ctx context.Context,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetCredentialManagementAppPackageName)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCredentialManagementAppPackageName, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCredentialManagementAppPackageName, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1511,13 +1492,18 @@ func (p *KeyChainServiceProxy) GetCredentialManagementAppPackageName(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetCredentialManagementAppPackageName)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceGetCredentialManagementAppPackageName, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCredentialManagementAppPackageName, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1548,6 +1534,14 @@ func (p *KeyChainServiceProxy) GetCredentialManagementAppPackageName(
 func (p *KeyChainServiceProxy) GetCredentialManagementAppPolicy(
 	ctx context.Context,
 ) (_result AppUriAuthenticationPolicy, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetCredentialManagementAppPolicy)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCredentialManagementAppPolicy, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCredentialManagementAppPolicy, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1555,13 +1549,18 @@ func (p *KeyChainServiceProxy) GetCredentialManagementAppPolicy(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetCredentialManagementAppPolicy)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceGetCredentialManagementAppPolicy, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetCredentialManagementAppPolicy, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1599,36 +1598,37 @@ func (p *KeyChainServiceProxy) GetPredefinedAliasForPackageAndUri(
 	packageName string,
 	uri net.Uri,
 ) (_result string, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetPredefinedAliasForPackageAndUri)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetPredefinedAliasForPackageAndUri, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/net/Uri;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetPredefinedAliasForPackageAndUri, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetPredefinedAliasForPackageAndUri, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetPredefinedAliasForPackageAndUri)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/net/Uri;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
 		if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetPredefinedAliasForPackageAndUri, _di, _err)
 				}
 			case 0:
@@ -1641,13 +1641,7 @@ func (p *KeyChainServiceProxy) GetPredefinedAliasForPackageAndUri(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetPredefinedAliasForPackageAndUri)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceGetPredefinedAliasForPackageAndUri, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1686,6 +1680,14 @@ func (p *KeyChainServiceProxy) GetPredefinedAliasForPackageAndUri(
 func (p *KeyChainServiceProxy) RemoveCredentialManagementApp(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceRemoveCredentialManagementApp)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceRemoveCredentialManagementApp, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceRemoveCredentialManagementApp, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1693,13 +1695,18 @@ func (p *KeyChainServiceProxy) RemoveCredentialManagementApp(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceRemoveCredentialManagementApp)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceRemoveCredentialManagementApp, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceRemoveCredentialManagementApp, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1726,6 +1733,14 @@ func (p *KeyChainServiceProxy) IsCredentialManagementApp(
 	ctx context.Context,
 	packageName string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceIsCredentialManagementApp)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceIsCredentialManagementApp, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceIsCredentialManagementApp, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1733,19 +1748,13 @@ func (p *KeyChainServiceProxy) IsCredentialManagementApp(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyChainService, MethodIKeyChainServiceIsCredentialManagementApp)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceIsCredentialManagementApp, _di, _err)
 				}
 			case 0:
@@ -1753,13 +1762,7 @@ func (p *KeyChainServiceProxy) IsCredentialManagementApp(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceIsCredentialManagementApp)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceIsCredentialManagementApp, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1793,6 +1796,14 @@ func (p *KeyChainServiceProxy) SetGrant(
 	alias string,
 	value bool,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceSetGrant)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceSetGrant, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceSetGrant, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1800,23 +1811,15 @@ func (p *KeyChainServiceProxy) SetGrant(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyChainService, MethodIKeyChainServiceSetGrant)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(uid)
 		_data.WriteString16(alias)
 		_data.WriteBool(value)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceSetGrant, _di, _err)
 				}
 			case 0:
@@ -1828,13 +1831,7 @@ func (p *KeyChainServiceProxy) SetGrant(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceSetGrant)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceSetGrant, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1867,6 +1864,14 @@ func (p *KeyChainServiceProxy) HasGrant(
 	uid int32,
 	alias string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceHasGrant)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceHasGrant, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceHasGrant, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1874,21 +1879,14 @@ func (p *KeyChainServiceProxy) HasGrant(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyChainService, MethodIKeyChainServiceHasGrant)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(uid)
 		_data.WriteString16(alias)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceHasGrant, _di, _err)
 				}
 			case 0:
@@ -1898,13 +1896,7 @@ func (p *KeyChainServiceProxy) HasGrant(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceHasGrant)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceHasGrant, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1936,6 +1928,14 @@ func (p *KeyChainServiceProxy) GetWifiKeyGrantAsUser(
 	ctx context.Context,
 	alias string,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetWifiKeyGrantAsUser)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetWifiKeyGrantAsUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetWifiKeyGrantAsUser, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1943,19 +1943,13 @@ func (p *KeyChainServiceProxy) GetWifiKeyGrantAsUser(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyChainService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetWifiKeyGrantAsUser)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(alias)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyChainService+"."+MethodIKeyChainServiceGetWifiKeyGrantAsUser, _di, _err)
 				}
 			case 0:
@@ -1963,13 +1957,7 @@ func (p *KeyChainServiceProxy) GetWifiKeyGrantAsUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyChainService, MethodIKeyChainServiceGetWifiKeyGrantAsUser)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyChainService, MethodIKeyChainServiceGetWifiKeyGrantAsUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2005,9 +1993,87 @@ type KeyChainServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*KeyChainServiceStub)(nil)
+var _ binder.MethodResolver = (*KeyChainServiceStub)(nil)
 
 func (s *KeyChainServiceStub) Descriptor() string {
 	return DescriptorIKeyChainService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*KeyChainServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIKeyChainService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIKeyChainService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIKeyChainServiceRequestPrivateKey:
+		return binder.MethodMetadata{Code: TransactionIKeyChainServiceRequestPrivateKey, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIKeyChainServiceGetCertificate:
+		return binder.MethodMetadata{Code: TransactionIKeyChainServiceGetCertificate, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIKeyChainServiceGetCaCertificates:
+		return binder.MethodMetadata{Code: TransactionIKeyChainServiceGetCaCertificates, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIKeyChainServiceIsUserSelectable:
+		return binder.MethodMetadata{Code: TransactionIKeyChainServiceIsUserSelectable, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIKeyChainServiceSetUserSelectable:
+		return binder.MethodMetadata{Code: TransactionIKeyChainServiceSetUserSelectable, Signature: []string{"Ljava/lang/String;", "Z"}}, nil
+	case MethodIKeyChainServiceGenerateKeyPair:
+		return binder.MethodMetadata{Code: TransactionIKeyChainServiceGenerateKeyPair, Signature: []string{"Ljava/lang/String;", "Landroid/security/keystore/ParcelableKeyGenParameterSpec;"}}, nil
+	case MethodIKeyChainServiceSetKeyPairCertificate:
+		return binder.MethodMetadata{Code: TransactionIKeyChainServiceSetKeyPairCertificate, Signature: []string{"Ljava/lang/String;", "[B", "[B"}}, nil
+	case MethodIKeyChainServiceInstallCaCertificate:
+		return binder.MethodMetadata{Code: TransactionIKeyChainServiceInstallCaCertificate, Signature: []string{"[B"}}, nil
+	case MethodIKeyChainServiceInstallKeyPair:
+		return binder.MethodMetadata{Code: TransactionIKeyChainServiceInstallKeyPair, Signature: []string{"[B", "[B", "[B", "Ljava/lang/String;", "I"}}, nil
+	case MethodIKeyChainServiceRemoveKeyPair:
+		return binder.MethodMetadata{Code: TransactionIKeyChainServiceRemoveKeyPair, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIKeyChainServiceContainsKeyPair:
+		return binder.MethodMetadata{Code: TransactionIKeyChainServiceContainsKeyPair, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIKeyChainServiceGetGrants:
+		return binder.MethodMetadata{Code: TransactionIKeyChainServiceGetGrants, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIKeyChainServiceDeleteCaCertificate:
+		return binder.MethodMetadata{Code: TransactionIKeyChainServiceDeleteCaCertificate, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIKeyChainServiceReset:
+		return binder.MethodMetadata{Code: TransactionIKeyChainServiceReset, Signature: []string{}}, nil
+	case MethodIKeyChainServiceGetUserCaAliases:
+		return binder.MethodMetadata{Code: TransactionIKeyChainServiceGetUserCaAliases, Signature: []string{}}, nil
+	case MethodIKeyChainServiceGetSystemCaAliases:
+		return binder.MethodMetadata{Code: TransactionIKeyChainServiceGetSystemCaAliases, Signature: []string{}}, nil
+	case MethodIKeyChainServiceContainsCaAlias:
+		return binder.MethodMetadata{Code: TransactionIKeyChainServiceContainsCaAlias, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIKeyChainServiceGetEncodedCaCertificate:
+		return binder.MethodMetadata{Code: TransactionIKeyChainServiceGetEncodedCaCertificate, Signature: []string{"Ljava/lang/String;", "Z"}}, nil
+	case MethodIKeyChainServiceGetCaCertificateChainAliases:
+		return binder.MethodMetadata{Code: TransactionIKeyChainServiceGetCaCertificateChainAliases, Signature: []string{"Ljava/lang/String;", "Z"}}, nil
+	case MethodIKeyChainServiceSetCredentialManagementApp:
+		return binder.MethodMetadata{Code: TransactionIKeyChainServiceSetCredentialManagementApp, Signature: []string{"Ljava/lang/String;", "Landroid/security/AppUriAuthenticationPolicy;"}}, nil
+	case MethodIKeyChainServiceHasCredentialManagementApp:
+		return binder.MethodMetadata{Code: TransactionIKeyChainServiceHasCredentialManagementApp, Signature: []string{}}, nil
+	case MethodIKeyChainServiceGetCredentialManagementAppPackageName:
+		return binder.MethodMetadata{Code: TransactionIKeyChainServiceGetCredentialManagementAppPackageName, Signature: []string{}}, nil
+	case MethodIKeyChainServiceGetCredentialManagementAppPolicy:
+		return binder.MethodMetadata{Code: TransactionIKeyChainServiceGetCredentialManagementAppPolicy, Signature: []string{}}, nil
+	case MethodIKeyChainServiceGetPredefinedAliasForPackageAndUri:
+		return binder.MethodMetadata{Code: TransactionIKeyChainServiceGetPredefinedAliasForPackageAndUri, Signature: []string{"Ljava/lang/String;", "Landroid/net/Uri;"}}, nil
+	case MethodIKeyChainServiceRemoveCredentialManagementApp:
+		return binder.MethodMetadata{Code: TransactionIKeyChainServiceRemoveCredentialManagementApp, Signature: []string{}}, nil
+	case MethodIKeyChainServiceIsCredentialManagementApp:
+		return binder.MethodMetadata{Code: TransactionIKeyChainServiceIsCredentialManagementApp, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIKeyChainServiceSetGrant:
+		return binder.MethodMetadata{Code: TransactionIKeyChainServiceSetGrant, Signature: []string{"I", "Ljava/lang/String;", "Z"}}, nil
+	case MethodIKeyChainServiceHasGrant:
+		return binder.MethodMetadata{Code: TransactionIKeyChainServiceHasGrant, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodIKeyChainServiceGetWifiKeyGrantAsUser:
+		return binder.MethodMetadata{Code: TransactionIKeyChainServiceGetWifiKeyGrantAsUser, Signature: []string{"Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *KeyChainServiceStub) OnTransaction(

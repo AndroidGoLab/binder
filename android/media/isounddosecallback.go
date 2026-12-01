@@ -48,6 +48,14 @@ func (p *SoundDoseCallbackProxy) OnMomentaryExposure(
 	currentMel float32,
 	deviceId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISoundDoseCallback, MethodISoundDoseCallbackOnMomentaryExposure)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISoundDoseCallback+"."+MethodISoundDoseCallbackOnMomentaryExposure, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"F", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISoundDoseCallback+"."+MethodISoundDoseCallbackOnMomentaryExposure, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -55,21 +63,14 @@ func (p *SoundDoseCallbackProxy) OnMomentaryExposure(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISoundDoseCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundDoseCallback, MethodISoundDoseCallbackOnMomentaryExposure)
-	_compiledDescs := []string{
-		"F",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteFloat32(currentMel)
 		_data.WriteInt32(deviceId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundDoseCallback+"."+MethodISoundDoseCallbackOnMomentaryExposure, _di, _err)
 				}
 			case 0:
@@ -79,13 +80,7 @@ func (p *SoundDoseCallbackProxy) OnMomentaryExposure(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundDoseCallback, MethodISoundDoseCallbackOnMomentaryExposure)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundDoseCallback, MethodISoundDoseCallbackOnMomentaryExposure, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -102,6 +97,14 @@ func (p *SoundDoseCallbackProxy) OnNewCsdValue(
 	currentCsd float32,
 	records []SoundDoseRecord,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISoundDoseCallback, MethodISoundDoseCallbackOnNewCsdValue)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISoundDoseCallback+"."+MethodISoundDoseCallbackOnNewCsdValue, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"F", "[Landroid/media/SoundDoseRecord;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISoundDoseCallback+"."+MethodISoundDoseCallbackOnNewCsdValue, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -109,13 +112,7 @@ func (p *SoundDoseCallbackProxy) OnNewCsdValue(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISoundDoseCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundDoseCallback, MethodISoundDoseCallbackOnNewCsdValue)
-	_compiledDescs := []string{
-		"F",
-		"[Landroid/media/SoundDoseRecord;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteFloat32(currentCsd)
 		if records == nil {
 			_data.WriteInt32(-1)
@@ -129,11 +126,10 @@ func (p *SoundDoseCallbackProxy) OnNewCsdValue(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundDoseCallback+"."+MethodISoundDoseCallbackOnNewCsdValue, _di, _err)
 				}
 			case 0:
@@ -153,13 +149,7 @@ func (p *SoundDoseCallbackProxy) OnNewCsdValue(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundDoseCallback, MethodISoundDoseCallbackOnNewCsdValue)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundDoseCallback, MethodISoundDoseCallbackOnNewCsdValue, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -179,9 +169,33 @@ type SoundDoseCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SoundDoseCallbackStub)(nil)
+var _ binder.MethodResolver = (*SoundDoseCallbackStub)(nil)
 
 func (s *SoundDoseCallbackStub) Descriptor() string {
 	return DescriptorISoundDoseCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SoundDoseCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISoundDoseCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISoundDoseCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISoundDoseCallbackOnMomentaryExposure:
+		return binder.MethodMetadata{Code: TransactionISoundDoseCallbackOnMomentaryExposure, Signature: []string{"F", "I"}}, nil
+	case MethodISoundDoseCallbackOnNewCsdValue:
+		return binder.MethodMetadata{Code: TransactionISoundDoseCallbackOnNewCsdValue, Signature: []string{"F", "[Landroid/media/SoundDoseRecord;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SoundDoseCallbackStub) OnTransaction(

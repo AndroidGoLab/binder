@@ -61,6 +61,14 @@ func (p *BluetoothHapClientCallbackProxy) OnPresetSelected(
 	presetIndex int32,
 	reasonCode int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothHapClientCallback, MethodIBluetoothHapClientCallbackOnPresetSelected)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBluetoothHapClientCallback+"."+MethodIBluetoothHapClientCallbackOnPresetSelected, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBluetoothHapClientCallback+"."+MethodIBluetoothHapClientCallbackOnPresetSelected, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -68,14 +76,7 @@ func (p *BluetoothHapClientCallbackProxy) OnPresetSelected(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHapClientCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHapClientCallback, MethodIBluetoothHapClientCallbackOnPresetSelected)
-	_compiledDescs := []string{
-		"Landroid/bluetooth/BluetoothDevice;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -83,11 +84,10 @@ func (p *BluetoothHapClientCallbackProxy) OnPresetSelected(
 		_data.WriteInt32(presetIndex)
 		_data.WriteInt32(reasonCode)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHapClientCallback+"."+MethodIBluetoothHapClientCallbackOnPresetSelected, _di, _err)
 				}
 			case 0:
@@ -102,13 +102,7 @@ func (p *BluetoothHapClientCallbackProxy) OnPresetSelected(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHapClientCallback, MethodIBluetoothHapClientCallbackOnPresetSelected)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHapClientCallback, MethodIBluetoothHapClientCallbackOnPresetSelected, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -125,6 +119,14 @@ func (p *BluetoothHapClientCallbackProxy) OnPresetSelectionFailed(
 	device BluetoothDevice,
 	statusCode int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothHapClientCallback, MethodIBluetoothHapClientCallbackOnPresetSelectionFailed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBluetoothHapClientCallback+"."+MethodIBluetoothHapClientCallbackOnPresetSelectionFailed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBluetoothHapClientCallback+"."+MethodIBluetoothHapClientCallbackOnPresetSelectionFailed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -132,24 +134,17 @@ func (p *BluetoothHapClientCallbackProxy) OnPresetSelectionFailed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHapClientCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHapClientCallback, MethodIBluetoothHapClientCallbackOnPresetSelectionFailed)
-	_compiledDescs := []string{
-		"Landroid/bluetooth/BluetoothDevice;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(statusCode)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHapClientCallback+"."+MethodIBluetoothHapClientCallbackOnPresetSelectionFailed, _di, _err)
 				}
 			case 0:
@@ -162,13 +157,7 @@ func (p *BluetoothHapClientCallbackProxy) OnPresetSelectionFailed(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHapClientCallback, MethodIBluetoothHapClientCallbackOnPresetSelectionFailed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHapClientCallback, MethodIBluetoothHapClientCallbackOnPresetSelectionFailed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -185,6 +174,14 @@ func (p *BluetoothHapClientCallbackProxy) OnPresetSelectionForGroupFailed(
 	hapGroupId int32,
 	statusCode int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothHapClientCallback, MethodIBluetoothHapClientCallbackOnPresetSelectionForGroupFailed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBluetoothHapClientCallback+"."+MethodIBluetoothHapClientCallbackOnPresetSelectionForGroupFailed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBluetoothHapClientCallback+"."+MethodIBluetoothHapClientCallbackOnPresetSelectionForGroupFailed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -192,21 +189,14 @@ func (p *BluetoothHapClientCallbackProxy) OnPresetSelectionForGroupFailed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHapClientCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHapClientCallback, MethodIBluetoothHapClientCallbackOnPresetSelectionForGroupFailed)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(hapGroupId)
 		_data.WriteInt32(statusCode)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHapClientCallback+"."+MethodIBluetoothHapClientCallbackOnPresetSelectionForGroupFailed, _di, _err)
 				}
 			case 0:
@@ -216,13 +206,7 @@ func (p *BluetoothHapClientCallbackProxy) OnPresetSelectionForGroupFailed(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHapClientCallback, MethodIBluetoothHapClientCallbackOnPresetSelectionForGroupFailed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHapClientCallback, MethodIBluetoothHapClientCallbackOnPresetSelectionForGroupFailed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -240,6 +224,14 @@ func (p *BluetoothHapClientCallbackProxy) OnPresetInfoChanged(
 	presetInfoList []BluetoothHapPresetInfo,
 	statusCode int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothHapClientCallback, MethodIBluetoothHapClientCallbackOnPresetInfoChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBluetoothHapClientCallback+"."+MethodIBluetoothHapClientCallbackOnPresetInfoChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;", "Ljava/util/List;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBluetoothHapClientCallback+"."+MethodIBluetoothHapClientCallbackOnPresetInfoChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -247,14 +239,7 @@ func (p *BluetoothHapClientCallbackProxy) OnPresetInfoChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHapClientCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHapClientCallback, MethodIBluetoothHapClientCallbackOnPresetInfoChanged)
-	_compiledDescs := []string{
-		"Landroid/bluetooth/BluetoothDevice;",
-		"Ljava/util/List;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -272,11 +257,10 @@ func (p *BluetoothHapClientCallbackProxy) OnPresetInfoChanged(
 		}
 		_data.WriteInt32(statusCode)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHapClientCallback+"."+MethodIBluetoothHapClientCallbackOnPresetInfoChanged, _di, _err)
 				}
 			case 0:
@@ -301,13 +285,7 @@ func (p *BluetoothHapClientCallbackProxy) OnPresetInfoChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHapClientCallback, MethodIBluetoothHapClientCallbackOnPresetInfoChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHapClientCallback, MethodIBluetoothHapClientCallbackOnPresetInfoChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -324,6 +302,14 @@ func (p *BluetoothHapClientCallbackProxy) OnSetPresetNameFailed(
 	device BluetoothDevice,
 	status int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothHapClientCallback, MethodIBluetoothHapClientCallbackOnSetPresetNameFailed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBluetoothHapClientCallback+"."+MethodIBluetoothHapClientCallbackOnSetPresetNameFailed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBluetoothHapClientCallback+"."+MethodIBluetoothHapClientCallbackOnSetPresetNameFailed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -331,24 +317,17 @@ func (p *BluetoothHapClientCallbackProxy) OnSetPresetNameFailed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHapClientCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHapClientCallback, MethodIBluetoothHapClientCallbackOnSetPresetNameFailed)
-	_compiledDescs := []string{
-		"Landroid/bluetooth/BluetoothDevice;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(status)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHapClientCallback+"."+MethodIBluetoothHapClientCallbackOnSetPresetNameFailed, _di, _err)
 				}
 			case 0:
@@ -361,13 +340,7 @@ func (p *BluetoothHapClientCallbackProxy) OnSetPresetNameFailed(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHapClientCallback, MethodIBluetoothHapClientCallbackOnSetPresetNameFailed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHapClientCallback, MethodIBluetoothHapClientCallbackOnSetPresetNameFailed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -384,6 +357,14 @@ func (p *BluetoothHapClientCallbackProxy) OnSetPresetNameForGroupFailed(
 	hapGroupId int32,
 	status int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothHapClientCallback, MethodIBluetoothHapClientCallbackOnSetPresetNameForGroupFailed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBluetoothHapClientCallback+"."+MethodIBluetoothHapClientCallbackOnSetPresetNameForGroupFailed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBluetoothHapClientCallback+"."+MethodIBluetoothHapClientCallbackOnSetPresetNameForGroupFailed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -391,21 +372,14 @@ func (p *BluetoothHapClientCallbackProxy) OnSetPresetNameForGroupFailed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHapClientCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHapClientCallback, MethodIBluetoothHapClientCallbackOnSetPresetNameForGroupFailed)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(hapGroupId)
 		_data.WriteInt32(status)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHapClientCallback+"."+MethodIBluetoothHapClientCallbackOnSetPresetNameForGroupFailed, _di, _err)
 				}
 			case 0:
@@ -415,13 +389,7 @@ func (p *BluetoothHapClientCallbackProxy) OnSetPresetNameForGroupFailed(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothHapClientCallback, MethodIBluetoothHapClientCallbackOnSetPresetNameForGroupFailed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHapClientCallback, MethodIBluetoothHapClientCallbackOnSetPresetNameForGroupFailed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -441,9 +409,41 @@ type BluetoothHapClientCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*BluetoothHapClientCallbackStub)(nil)
+var _ binder.MethodResolver = (*BluetoothHapClientCallbackStub)(nil)
 
 func (s *BluetoothHapClientCallbackStub) Descriptor() string {
 	return DescriptorIBluetoothHapClientCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*BluetoothHapClientCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIBluetoothHapClientCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIBluetoothHapClientCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIBluetoothHapClientCallbackOnPresetSelected:
+		return binder.MethodMetadata{Code: TransactionIBluetoothHapClientCallbackOnPresetSelected, Signature: []string{"Landroid/bluetooth/BluetoothDevice;", "I", "I"}}, nil
+	case MethodIBluetoothHapClientCallbackOnPresetSelectionFailed:
+		return binder.MethodMetadata{Code: TransactionIBluetoothHapClientCallbackOnPresetSelectionFailed, Signature: []string{"Landroid/bluetooth/BluetoothDevice;", "I"}}, nil
+	case MethodIBluetoothHapClientCallbackOnPresetSelectionForGroupFailed:
+		return binder.MethodMetadata{Code: TransactionIBluetoothHapClientCallbackOnPresetSelectionForGroupFailed, Signature: []string{"I", "I"}}, nil
+	case MethodIBluetoothHapClientCallbackOnPresetInfoChanged:
+		return binder.MethodMetadata{Code: TransactionIBluetoothHapClientCallbackOnPresetInfoChanged, Signature: []string{"Landroid/bluetooth/BluetoothDevice;", "Ljava/util/List;", "I"}}, nil
+	case MethodIBluetoothHapClientCallbackOnSetPresetNameFailed:
+		return binder.MethodMetadata{Code: TransactionIBluetoothHapClientCallbackOnSetPresetNameFailed, Signature: []string{"Landroid/bluetooth/BluetoothDevice;", "I"}}, nil
+	case MethodIBluetoothHapClientCallbackOnSetPresetNameForGroupFailed:
+		return binder.MethodMetadata{Code: TransactionIBluetoothHapClientCallbackOnSetPresetNameForGroupFailed, Signature: []string{"I", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *BluetoothHapClientCallbackStub) OnTransaction(

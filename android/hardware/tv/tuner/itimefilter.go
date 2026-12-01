@@ -56,6 +56,14 @@ func (p *TimeFilterProxy) SetTimeStamp(
 	ctx context.Context,
 	timeStamp int64,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorITimeFilter, MethodITimeFilterSetTimeStamp, binder.MethodMetadata{Code: TransactionITimeFilterSetTimeStamp, Signature: []string{"J"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITimeFilter+"."+MethodITimeFilterSetTimeStamp, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITimeFilter+"."+MethodITimeFilterSetTimeStamp, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -63,19 +71,13 @@ func (p *TimeFilterProxy) SetTimeStamp(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITimeFilter)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITimeFilter, MethodITimeFilterSetTimeStamp)
-	_compiledDescs := []string{
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(timeStamp)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITimeFilter+"."+MethodITimeFilterSetTimeStamp, _di, _err)
 				}
 			case 0:
@@ -83,13 +85,7 @@ func (p *TimeFilterProxy) SetTimeStamp(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITimeFilter, MethodITimeFilterSetTimeStamp, TransactionITimeFilterSetTimeStamp)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITimeFilter, MethodITimeFilterSetTimeStamp, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -115,6 +111,14 @@ func (p *TimeFilterProxy) SetTimeStamp(
 func (p *TimeFilterProxy) ClearTimeStamp(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorITimeFilter, MethodITimeFilterClearTimeStamp, binder.MethodMetadata{Code: TransactionITimeFilterClearTimeStamp, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITimeFilter+"."+MethodITimeFilterClearTimeStamp, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITimeFilter+"."+MethodITimeFilterClearTimeStamp, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -122,13 +126,18 @@ func (p *TimeFilterProxy) ClearTimeStamp(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITimeFilter)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITimeFilter, MethodITimeFilterClearTimeStamp, TransactionITimeFilterClearTimeStamp)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITimeFilter, MethodITimeFilterClearTimeStamp, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITimeFilter+"."+MethodITimeFilterClearTimeStamp, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -154,6 +163,14 @@ func (p *TimeFilterProxy) ClearTimeStamp(
 func (p *TimeFilterProxy) GetTimeStamp(
 	ctx context.Context,
 ) (_result int64, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorITimeFilter, MethodITimeFilterGetTimeStamp, binder.MethodMetadata{Code: TransactionITimeFilterGetTimeStamp, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorITimeFilter+"."+MethodITimeFilterGetTimeStamp, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorITimeFilter+"."+MethodITimeFilterGetTimeStamp, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -161,13 +178,18 @@ func (p *TimeFilterProxy) GetTimeStamp(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITimeFilter)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITimeFilter, MethodITimeFilterGetTimeStamp, TransactionITimeFilterGetTimeStamp)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITimeFilter, MethodITimeFilterGetTimeStamp, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITimeFilter+"."+MethodITimeFilterGetTimeStamp, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -198,6 +220,14 @@ func (p *TimeFilterProxy) GetTimeStamp(
 func (p *TimeFilterProxy) GetSourceTime(
 	ctx context.Context,
 ) (_result int64, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorITimeFilter, MethodITimeFilterGetSourceTime, binder.MethodMetadata{Code: TransactionITimeFilterGetSourceTime, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorITimeFilter+"."+MethodITimeFilterGetSourceTime, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorITimeFilter+"."+MethodITimeFilterGetSourceTime, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -205,13 +235,18 @@ func (p *TimeFilterProxy) GetSourceTime(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITimeFilter)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITimeFilter, MethodITimeFilterGetSourceTime, TransactionITimeFilterGetSourceTime)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITimeFilter, MethodITimeFilterGetSourceTime, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITimeFilter+"."+MethodITimeFilterGetSourceTime, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -242,6 +277,14 @@ func (p *TimeFilterProxy) GetSourceTime(
 func (p *TimeFilterProxy) Close(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorITimeFilter, MethodITimeFilterClose, binder.MethodMetadata{Code: TransactionITimeFilterClose, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITimeFilter+"."+MethodITimeFilterClose, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITimeFilter+"."+MethodITimeFilterClose, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -249,13 +292,18 @@ func (p *TimeFilterProxy) Close(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITimeFilter)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITimeFilter, MethodITimeFilterClose, TransactionITimeFilterClose)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITimeFilter, MethodITimeFilterClose, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITimeFilter+"."+MethodITimeFilterClose, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -286,9 +334,39 @@ type TimeFilterStub struct {
 }
 
 var _ binder.TransactionReceiver = (*TimeFilterStub)(nil)
+var _ binder.MethodResolver = (*TimeFilterStub)(nil)
 
 func (s *TimeFilterStub) Descriptor() string {
 	return DescriptorITimeFilter
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*TimeFilterStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorITimeFilter {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorITimeFilter, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodITimeFilterSetTimeStamp:
+		return binder.MethodMetadata{Code: TransactionITimeFilterSetTimeStamp, Signature: []string{"J"}}, nil
+	case MethodITimeFilterClearTimeStamp:
+		return binder.MethodMetadata{Code: TransactionITimeFilterClearTimeStamp, Signature: []string{}}, nil
+	case MethodITimeFilterGetTimeStamp:
+		return binder.MethodMetadata{Code: TransactionITimeFilterGetTimeStamp, Signature: []string{}}, nil
+	case MethodITimeFilterGetSourceTime:
+		return binder.MethodMetadata{Code: TransactionITimeFilterGetSourceTime, Signature: []string{}}, nil
+	case MethodITimeFilterClose:
+		return binder.MethodMetadata{Code: TransactionITimeFilterClose, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *TimeFilterStub) OnTransaction(

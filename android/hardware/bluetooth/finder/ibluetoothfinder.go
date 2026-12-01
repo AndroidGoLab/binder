@@ -50,6 +50,14 @@ func (p *BluetoothFinderProxy) SendEids(
 	ctx context.Context,
 	eids []Eid,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBluetoothFinder, MethodIBluetoothFinderSendEids, binder.MethodMetadata{Code: TransactionIBluetoothFinderSendEids, Signature: []string{"[Landroid/hardware/bluetooth/finder/Eid;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBluetoothFinder+"."+MethodIBluetoothFinderSendEids, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[Landroid/hardware/bluetooth/finder/Eid;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBluetoothFinder+"."+MethodIBluetoothFinderSendEids, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -57,12 +65,7 @@ func (p *BluetoothFinderProxy) SendEids(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothFinder)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothFinder, MethodIBluetoothFinderSendEids)
-	_compiledDescs := []string{
-		"[Landroid/hardware/bluetooth/finder/Eid;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		{
 			_data.WriteInt32(int32(len(eids)))
 			for _, _item := range eids {
@@ -73,11 +76,10 @@ func (p *BluetoothFinderProxy) SendEids(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothFinder+"."+MethodIBluetoothFinderSendEids, _di, _err)
 				}
 			case 0:
@@ -93,13 +95,7 @@ func (p *BluetoothFinderProxy) SendEids(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothFinder, MethodIBluetoothFinderSendEids, TransactionIBluetoothFinderSendEids)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothFinder, MethodIBluetoothFinderSendEids, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -126,6 +122,14 @@ func (p *BluetoothFinderProxy) SetPoweredOffFinderMode(
 	ctx context.Context,
 	enable bool,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBluetoothFinder, MethodIBluetoothFinderSetPoweredOffFinderMode, binder.MethodMetadata{Code: TransactionIBluetoothFinderSetPoweredOffFinderMode, Signature: []string{"Z"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBluetoothFinder+"."+MethodIBluetoothFinderSetPoweredOffFinderMode, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBluetoothFinder+"."+MethodIBluetoothFinderSetPoweredOffFinderMode, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -133,19 +137,13 @@ func (p *BluetoothFinderProxy) SetPoweredOffFinderMode(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothFinder)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothFinder, MethodIBluetoothFinderSetPoweredOffFinderMode)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(enable)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothFinder+"."+MethodIBluetoothFinderSetPoweredOffFinderMode, _di, _err)
 				}
 			case 0:
@@ -153,13 +151,7 @@ func (p *BluetoothFinderProxy) SetPoweredOffFinderMode(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothFinder, MethodIBluetoothFinderSetPoweredOffFinderMode, TransactionIBluetoothFinderSetPoweredOffFinderMode)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothFinder, MethodIBluetoothFinderSetPoweredOffFinderMode, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -185,6 +177,14 @@ func (p *BluetoothFinderProxy) SetPoweredOffFinderMode(
 func (p *BluetoothFinderProxy) GetPoweredOffFinderMode(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBluetoothFinder, MethodIBluetoothFinderGetPoweredOffFinderMode, binder.MethodMetadata{Code: TransactionIBluetoothFinderGetPoweredOffFinderMode, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothFinder+"."+MethodIBluetoothFinderGetPoweredOffFinderMode, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothFinder+"."+MethodIBluetoothFinderGetPoweredOffFinderMode, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -192,13 +192,18 @@ func (p *BluetoothFinderProxy) GetPoweredOffFinderMode(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothFinder)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothFinder, MethodIBluetoothFinderGetPoweredOffFinderMode, TransactionIBluetoothFinderGetPoweredOffFinderMode)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothFinder, MethodIBluetoothFinderGetPoweredOffFinderMode, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothFinder+"."+MethodIBluetoothFinderGetPoweredOffFinderMode, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -234,9 +239,35 @@ type BluetoothFinderStub struct {
 }
 
 var _ binder.TransactionReceiver = (*BluetoothFinderStub)(nil)
+var _ binder.MethodResolver = (*BluetoothFinderStub)(nil)
 
 func (s *BluetoothFinderStub) Descriptor() string {
 	return DescriptorIBluetoothFinder
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*BluetoothFinderStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIBluetoothFinder {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIBluetoothFinder, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIBluetoothFinderSendEids:
+		return binder.MethodMetadata{Code: TransactionIBluetoothFinderSendEids, Signature: []string{"[Landroid/hardware/bluetooth/finder/Eid;"}}, nil
+	case MethodIBluetoothFinderSetPoweredOffFinderMode:
+		return binder.MethodMetadata{Code: TransactionIBluetoothFinderSetPoweredOffFinderMode, Signature: []string{"Z"}}, nil
+	case MethodIBluetoothFinderGetPoweredOffFinderMode:
+		return binder.MethodMetadata{Code: TransactionIBluetoothFinderGetPoweredOffFinderMode, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *BluetoothFinderStub) OnTransaction(

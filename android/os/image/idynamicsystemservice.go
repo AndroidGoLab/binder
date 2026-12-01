@@ -90,6 +90,14 @@ func (p *DynamicSystemServiceProxy) StartInstallation(
 	ctx context.Context,
 	dsuSlot string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceStartInstallation)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceStartInstallation, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceStartInstallation, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -97,19 +105,13 @@ func (p *DynamicSystemServiceProxy) StartInstallation(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceStartInstallation)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(dsuSlot)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceStartInstallation, _di, _err)
 				}
 			case 0:
@@ -117,13 +119,7 @@ func (p *DynamicSystemServiceProxy) StartInstallation(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceStartInstallation)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDynamicSystemService, MethodIDynamicSystemServiceStartInstallation, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -157,6 +153,14 @@ func (p *DynamicSystemServiceProxy) CreatePartition(
 	size int64,
 	readOnly bool,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceCreatePartition)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceCreatePartition, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "J", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceCreatePartition, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -164,23 +168,15 @@ func (p *DynamicSystemServiceProxy) CreatePartition(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceCreatePartition)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"J",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(name)
 		_data.WriteInt64(size)
 		_data.WriteBool(readOnly)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceCreatePartition, _di, _err)
 				}
 			case 0:
@@ -192,13 +188,7 @@ func (p *DynamicSystemServiceProxy) CreatePartition(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceCreatePartition)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDynamicSystemService, MethodIDynamicSystemServiceCreatePartition, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -229,6 +219,14 @@ func (p *DynamicSystemServiceProxy) CreatePartition(
 func (p *DynamicSystemServiceProxy) ClosePartition(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceClosePartition)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceClosePartition, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceClosePartition, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -236,13 +234,18 @@ func (p *DynamicSystemServiceProxy) ClosePartition(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceClosePartition)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDynamicSystemService, MethodIDynamicSystemServiceClosePartition, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceClosePartition, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -273,6 +276,14 @@ func (p *DynamicSystemServiceProxy) ClosePartition(
 func (p *DynamicSystemServiceProxy) FinishInstallation(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceFinishInstallation)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceFinishInstallation, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceFinishInstallation, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -280,13 +291,18 @@ func (p *DynamicSystemServiceProxy) FinishInstallation(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceFinishInstallation)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDynamicSystemService, MethodIDynamicSystemServiceFinishInstallation, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceFinishInstallation, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -317,6 +333,14 @@ func (p *DynamicSystemServiceProxy) FinishInstallation(
 func (p *DynamicSystemServiceProxy) GetInstallationProgress(
 	ctx context.Context,
 ) (_result gsi.GsiProgress, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceGetInstallationProgress)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceGetInstallationProgress, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceGetInstallationProgress, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -324,13 +348,18 @@ func (p *DynamicSystemServiceProxy) GetInstallationProgress(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceGetInstallationProgress)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDynamicSystemService, MethodIDynamicSystemServiceGetInstallationProgress, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceGetInstallationProgress, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -366,6 +395,14 @@ func (p *DynamicSystemServiceProxy) GetInstallationProgress(
 func (p *DynamicSystemServiceProxy) Abort(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceAbort)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceAbort, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceAbort, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -373,13 +410,18 @@ func (p *DynamicSystemServiceProxy) Abort(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceAbort)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDynamicSystemService, MethodIDynamicSystemServiceAbort, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceAbort, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -410,6 +452,14 @@ func (p *DynamicSystemServiceProxy) Abort(
 func (p *DynamicSystemServiceProxy) IsInUse(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceIsInUse)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceIsInUse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceIsInUse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -417,13 +467,18 @@ func (p *DynamicSystemServiceProxy) IsInUse(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceIsInUse)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDynamicSystemService, MethodIDynamicSystemServiceIsInUse, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceIsInUse, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -454,6 +509,14 @@ func (p *DynamicSystemServiceProxy) IsInUse(
 func (p *DynamicSystemServiceProxy) IsInstalled(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceIsInstalled)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceIsInstalled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceIsInstalled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -461,13 +524,18 @@ func (p *DynamicSystemServiceProxy) IsInstalled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceIsInstalled)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDynamicSystemService, MethodIDynamicSystemServiceIsInstalled, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceIsInstalled, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -498,6 +566,14 @@ func (p *DynamicSystemServiceProxy) IsInstalled(
 func (p *DynamicSystemServiceProxy) IsEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceIsEnabled)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceIsEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceIsEnabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -505,13 +581,18 @@ func (p *DynamicSystemServiceProxy) IsEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceIsEnabled)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDynamicSystemService, MethodIDynamicSystemServiceIsEnabled, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceIsEnabled, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -542,6 +623,14 @@ func (p *DynamicSystemServiceProxy) IsEnabled(
 func (p *DynamicSystemServiceProxy) Remove(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceRemove)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceRemove, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceRemove, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -549,13 +638,18 @@ func (p *DynamicSystemServiceProxy) Remove(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceRemove)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDynamicSystemService, MethodIDynamicSystemServiceRemove, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceRemove, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -588,6 +682,14 @@ func (p *DynamicSystemServiceProxy) SetEnable(
 	enable bool,
 	oneShot bool,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceSetEnable)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceSetEnable, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceSetEnable, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -595,21 +697,14 @@ func (p *DynamicSystemServiceProxy) SetEnable(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceSetEnable)
-	_compiledDescs := []string{
-		"Z",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(enable)
 		_data.WriteBool(oneShot)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceSetEnable, _di, _err)
 				}
 			case 0:
@@ -619,13 +714,7 @@ func (p *DynamicSystemServiceProxy) SetEnable(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceSetEnable)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDynamicSystemService, MethodIDynamicSystemServiceSetEnable, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -658,6 +747,14 @@ func (p *DynamicSystemServiceProxy) SetAshmem(
 	fd int32,
 	size int64,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceSetAshmem)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceSetAshmem, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/ParcelFileDescriptor;", "J"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceSetAshmem, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -665,21 +762,14 @@ func (p *DynamicSystemServiceProxy) SetAshmem(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceSetAshmem)
-	_compiledDescs := []string{
-		"Landroid/os/ParcelFileDescriptor;",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteParcelFileDescriptor(fd)
 		_data.WriteInt64(size)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceSetAshmem, _di, _err)
 				}
 			case 0:
@@ -689,13 +779,7 @@ func (p *DynamicSystemServiceProxy) SetAshmem(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceSetAshmem)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDynamicSystemService, MethodIDynamicSystemServiceSetAshmem, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -727,6 +811,14 @@ func (p *DynamicSystemServiceProxy) SubmitFromAshmem(
 	ctx context.Context,
 	bytes int64,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceSubmitFromAshmem)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceSubmitFromAshmem, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceSubmitFromAshmem, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -734,19 +826,13 @@ func (p *DynamicSystemServiceProxy) SubmitFromAshmem(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceSubmitFromAshmem)
-	_compiledDescs := []string{
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(bytes)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceSubmitFromAshmem, _di, _err)
 				}
 			case 0:
@@ -754,13 +840,7 @@ func (p *DynamicSystemServiceProxy) SubmitFromAshmem(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceSubmitFromAshmem)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDynamicSystemService, MethodIDynamicSystemServiceSubmitFromAshmem, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -791,6 +871,14 @@ func (p *DynamicSystemServiceProxy) SubmitFromAshmem(
 func (p *DynamicSystemServiceProxy) GetAvbPublicKey(
 	ctx context.Context,
 ) (_result bool, _outDst gsi.AvbPublicKey, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceGetAvbPublicKey)
+	if _err != nil {
+		return _result, _outDst, fmt.Errorf("resolving %s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceGetAvbPublicKey, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/gsi/AvbPublicKey;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, _outDst, fmt.Errorf("%s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceGetAvbPublicKey, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -798,31 +886,19 @@ func (p *DynamicSystemServiceProxy) GetAvbPublicKey(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceGetAvbPublicKey)
-	_compiledDescs := []string{
-		"Landroid/gsi/AvbPublicKey;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, _outDst, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceGetAvbPublicKey, _di, _err)
 				}
 			case 0:
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceGetAvbPublicKey)
-	if _err != nil {
-		return _result, _outDst, fmt.Errorf("resolving %s.%s: %w", DescriptorIDynamicSystemService, MethodIDynamicSystemServiceGetAvbPublicKey, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -883,6 +959,14 @@ func (p *DynamicSystemServiceProxy) GetAvbPublicKey(
 func (p *DynamicSystemServiceProxy) SuggestScratchSize(
 	ctx context.Context,
 ) (_result int64, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceSuggestScratchSize)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceSuggestScratchSize, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceSuggestScratchSize, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -890,13 +974,18 @@ func (p *DynamicSystemServiceProxy) SuggestScratchSize(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceSuggestScratchSize)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDynamicSystemService, MethodIDynamicSystemServiceSuggestScratchSize, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceSuggestScratchSize, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -927,6 +1016,14 @@ func (p *DynamicSystemServiceProxy) SuggestScratchSize(
 func (p *DynamicSystemServiceProxy) GetActiveDsuSlot(
 	ctx context.Context,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceGetActiveDsuSlot)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceGetActiveDsuSlot, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceGetActiveDsuSlot, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -934,13 +1031,18 @@ func (p *DynamicSystemServiceProxy) GetActiveDsuSlot(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDynamicSystemService, MethodIDynamicSystemServiceGetActiveDsuSlot)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDynamicSystemService, MethodIDynamicSystemServiceGetActiveDsuSlot, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDynamicSystemService+"."+MethodIDynamicSystemServiceGetActiveDsuSlot, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -976,9 +1078,61 @@ type DynamicSystemServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*DynamicSystemServiceStub)(nil)
+var _ binder.MethodResolver = (*DynamicSystemServiceStub)(nil)
 
 func (s *DynamicSystemServiceStub) Descriptor() string {
 	return DescriptorIDynamicSystemService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*DynamicSystemServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIDynamicSystemService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIDynamicSystemService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIDynamicSystemServiceStartInstallation:
+		return binder.MethodMetadata{Code: TransactionIDynamicSystemServiceStartInstallation, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIDynamicSystemServiceCreatePartition:
+		return binder.MethodMetadata{Code: TransactionIDynamicSystemServiceCreatePartition, Signature: []string{"Ljava/lang/String;", "J", "Z"}}, nil
+	case MethodIDynamicSystemServiceClosePartition:
+		return binder.MethodMetadata{Code: TransactionIDynamicSystemServiceClosePartition, Signature: []string{}}, nil
+	case MethodIDynamicSystemServiceFinishInstallation:
+		return binder.MethodMetadata{Code: TransactionIDynamicSystemServiceFinishInstallation, Signature: []string{}}, nil
+	case MethodIDynamicSystemServiceGetInstallationProgress:
+		return binder.MethodMetadata{Code: TransactionIDynamicSystemServiceGetInstallationProgress, Signature: []string{}}, nil
+	case MethodIDynamicSystemServiceAbort:
+		return binder.MethodMetadata{Code: TransactionIDynamicSystemServiceAbort, Signature: []string{}}, nil
+	case MethodIDynamicSystemServiceIsInUse:
+		return binder.MethodMetadata{Code: TransactionIDynamicSystemServiceIsInUse, Signature: []string{}}, nil
+	case MethodIDynamicSystemServiceIsInstalled:
+		return binder.MethodMetadata{Code: TransactionIDynamicSystemServiceIsInstalled, Signature: []string{}}, nil
+	case MethodIDynamicSystemServiceIsEnabled:
+		return binder.MethodMetadata{Code: TransactionIDynamicSystemServiceIsEnabled, Signature: []string{}}, nil
+	case MethodIDynamicSystemServiceRemove:
+		return binder.MethodMetadata{Code: TransactionIDynamicSystemServiceRemove, Signature: []string{}}, nil
+	case MethodIDynamicSystemServiceSetEnable:
+		return binder.MethodMetadata{Code: TransactionIDynamicSystemServiceSetEnable, Signature: []string{"Z", "Z"}}, nil
+	case MethodIDynamicSystemServiceSetAshmem:
+		return binder.MethodMetadata{Code: TransactionIDynamicSystemServiceSetAshmem, Signature: []string{"Landroid/os/ParcelFileDescriptor;", "J"}}, nil
+	case MethodIDynamicSystemServiceSubmitFromAshmem:
+		return binder.MethodMetadata{Code: TransactionIDynamicSystemServiceSubmitFromAshmem, Signature: []string{"J"}}, nil
+	case MethodIDynamicSystemServiceGetAvbPublicKey:
+		return binder.MethodMetadata{Code: TransactionIDynamicSystemServiceGetAvbPublicKey, Signature: []string{"Landroid/gsi/AvbPublicKey;"}}, nil
+	case MethodIDynamicSystemServiceSuggestScratchSize:
+		return binder.MethodMetadata{Code: TransactionIDynamicSystemServiceSuggestScratchSize, Signature: []string{}}, nil
+	case MethodIDynamicSystemServiceGetActiveDsuSlot:
+		return binder.MethodMetadata{Code: TransactionIDynamicSystemServiceGetActiveDsuSlot, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *DynamicSystemServiceStub) OnTransaction(

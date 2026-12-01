@@ -48,6 +48,14 @@ func (p *ContentCaptureDirectManagerProxy) SendEvents(
 	reason int32,
 	options content.ContentCaptureOptions,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentCaptureDirectManager, MethodIContentCaptureDirectManagerSendEvents)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIContentCaptureDirectManager+"."+MethodIContentCaptureDirectManagerSendEvents, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/pm/ParceledListSlice;", "I", "Landroid/content/ContentCaptureOptions;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIContentCaptureDirectManager+"."+MethodIContentCaptureDirectManagerSendEvents, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -55,14 +63,7 @@ func (p *ContentCaptureDirectManagerProxy) SendEvents(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContentCaptureDirectManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentCaptureDirectManager, MethodIContentCaptureDirectManagerSendEvents)
-	_compiledDescs := []string{
-		"Landroid/content/pm/ParceledListSlice;",
-		"I",
-		"Landroid/content/ContentCaptureOptions;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := events.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -73,11 +74,10 @@ func (p *ContentCaptureDirectManagerProxy) SendEvents(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentCaptureDirectManager+"."+MethodIContentCaptureDirectManagerSendEvents, _di, _err)
 				}
 			case 0:
@@ -95,13 +95,7 @@ func (p *ContentCaptureDirectManagerProxy) SendEvents(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentCaptureDirectManager, MethodIContentCaptureDirectManagerSendEvents)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentCaptureDirectManager, MethodIContentCaptureDirectManagerSendEvents, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -121,9 +115,31 @@ type ContentCaptureDirectManagerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ContentCaptureDirectManagerStub)(nil)
+var _ binder.MethodResolver = (*ContentCaptureDirectManagerStub)(nil)
 
 func (s *ContentCaptureDirectManagerStub) Descriptor() string {
 	return DescriptorIContentCaptureDirectManager
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ContentCaptureDirectManagerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIContentCaptureDirectManager {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIContentCaptureDirectManager, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIContentCaptureDirectManagerSendEvents:
+		return binder.MethodMetadata{Code: TransactionIContentCaptureDirectManagerSendEvents, Signature: []string{"Landroid/content/pm/ParceledListSlice;", "I", "Landroid/content/ContentCaptureOptions;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ContentCaptureDirectManagerStub) OnTransaction(

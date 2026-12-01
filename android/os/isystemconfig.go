@@ -69,6 +69,14 @@ var _ ISystemConfig = (*SystemConfigProxy)(nil)
 func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierApps(
 	ctx context.Context,
 ) (_result []string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISystemConfig, MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierApps)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierApps, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierApps, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -76,13 +84,18 @@ func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierApps(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISystemConfig)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemConfig, MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierApps)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISystemConfig, MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierApps, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierApps, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -126,6 +139,14 @@ func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierApps(
 func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierAssociatedApps(
 	ctx context.Context,
 ) (_result map[any]any, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISystemConfig, MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedApps)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedApps, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedApps, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -133,13 +154,18 @@ func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierAssociatedApp
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISystemConfig)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemConfig, MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedApps)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISystemConfig, MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedApps, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedApps, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -186,6 +212,14 @@ func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierAssociatedApp
 func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries(
 	ctx context.Context,
 ) (_result map[any]any, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISystemConfig, MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -193,13 +227,18 @@ func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierAssociatedApp
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISystemConfig)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemConfig, MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISystemConfig, MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -247,6 +286,14 @@ func (p *SystemConfigProxy) GetSystemPermissionUids(
 	ctx context.Context,
 	permissionName string,
 ) (_result []int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISystemConfig, MethodISystemConfigGetSystemPermissionUids)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetSystemPermissionUids, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetSystemPermissionUids, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -254,19 +301,13 @@ func (p *SystemConfigProxy) GetSystemPermissionUids(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISystemConfig)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISystemConfig, MethodISystemConfigGetSystemPermissionUids)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(permissionName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetSystemPermissionUids, _di, _err)
 				}
 			case 0:
@@ -274,13 +315,7 @@ func (p *SystemConfigProxy) GetSystemPermissionUids(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemConfig, MethodISystemConfigGetSystemPermissionUids)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISystemConfig, MethodISystemConfigGetSystemPermissionUids, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -325,6 +360,14 @@ func (p *SystemConfigProxy) GetEnabledComponentOverrides(
 	ctx context.Context,
 	packageName string,
 ) (_result []types.ComponentName, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISystemConfig, MethodISystemConfigGetEnabledComponentOverrides)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetEnabledComponentOverrides, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetEnabledComponentOverrides, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -332,19 +375,13 @@ func (p *SystemConfigProxy) GetEnabledComponentOverrides(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISystemConfig)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISystemConfig, MethodISystemConfigGetEnabledComponentOverrides)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetEnabledComponentOverrides, _di, _err)
 				}
 			case 0:
@@ -352,13 +389,7 @@ func (p *SystemConfigProxy) GetEnabledComponentOverrides(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemConfig, MethodISystemConfigGetEnabledComponentOverrides)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISystemConfig, MethodISystemConfigGetEnabledComponentOverrides, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -407,6 +438,14 @@ func (p *SystemConfigProxy) GetEnabledComponentOverrides(
 func (p *SystemConfigProxy) GetDefaultVrComponents(
 	ctx context.Context,
 ) (_result []types.ComponentName, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISystemConfig, MethodISystemConfigGetDefaultVrComponents)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetDefaultVrComponents, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetDefaultVrComponents, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -414,13 +453,18 @@ func (p *SystemConfigProxy) GetDefaultVrComponents(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISystemConfig)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemConfig, MethodISystemConfigGetDefaultVrComponents)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISystemConfig, MethodISystemConfigGetDefaultVrComponents, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetDefaultVrComponents, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -469,6 +513,14 @@ func (p *SystemConfigProxy) GetDefaultVrComponents(
 func (p *SystemConfigProxy) GetPreventUserDisablePackages(
 	ctx context.Context,
 ) (_result []string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISystemConfig, MethodISystemConfigGetPreventUserDisablePackages)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetPreventUserDisablePackages, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetPreventUserDisablePackages, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -476,13 +528,18 @@ func (p *SystemConfigProxy) GetPreventUserDisablePackages(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISystemConfig)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemConfig, MethodISystemConfigGetPreventUserDisablePackages)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISystemConfig, MethodISystemConfigGetPreventUserDisablePackages, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetPreventUserDisablePackages, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -526,6 +583,14 @@ func (p *SystemConfigProxy) GetPreventUserDisablePackages(
 func (p *SystemConfigProxy) GetEnhancedConfirmationTrustedPackages(
 	ctx context.Context,
 ) (_result []pmTypes.SignedPackageParcel, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISystemConfig, MethodISystemConfigGetEnhancedConfirmationTrustedPackages)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetEnhancedConfirmationTrustedPackages, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetEnhancedConfirmationTrustedPackages, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -533,13 +598,18 @@ func (p *SystemConfigProxy) GetEnhancedConfirmationTrustedPackages(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISystemConfig)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemConfig, MethodISystemConfigGetEnhancedConfirmationTrustedPackages)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISystemConfig, MethodISystemConfigGetEnhancedConfirmationTrustedPackages, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetEnhancedConfirmationTrustedPackages, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -588,6 +658,14 @@ func (p *SystemConfigProxy) GetEnhancedConfirmationTrustedPackages(
 func (p *SystemConfigProxy) GetEnhancedConfirmationTrustedInstallers(
 	ctx context.Context,
 ) (_result []pmTypes.SignedPackageParcel, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISystemConfig, MethodISystemConfigGetEnhancedConfirmationTrustedInstallers)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetEnhancedConfirmationTrustedInstallers, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetEnhancedConfirmationTrustedInstallers, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -595,13 +673,18 @@ func (p *SystemConfigProxy) GetEnhancedConfirmationTrustedInstallers(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISystemConfig)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISystemConfig, MethodISystemConfigGetEnhancedConfirmationTrustedInstallers)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISystemConfig, MethodISystemConfigGetEnhancedConfirmationTrustedInstallers, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISystemConfig+"."+MethodISystemConfigGetEnhancedConfirmationTrustedInstallers, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -655,9 +738,47 @@ type SystemConfigStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SystemConfigStub)(nil)
+var _ binder.MethodResolver = (*SystemConfigStub)(nil)
 
 func (s *SystemConfigStub) Descriptor() string {
 	return DescriptorISystemConfig
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SystemConfigStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISystemConfig {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISystemConfig, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierApps:
+		return binder.MethodMetadata{Code: TransactionISystemConfigGetDisabledUntilUsedPreinstalledCarrierApps, Signature: []string{}}, nil
+	case MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedApps:
+		return binder.MethodMetadata{Code: TransactionISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedApps, Signature: []string{}}, nil
+	case MethodISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries:
+		return binder.MethodMetadata{Code: TransactionISystemConfigGetDisabledUntilUsedPreinstalledCarrierAssociatedAppEntries, Signature: []string{}}, nil
+	case MethodISystemConfigGetSystemPermissionUids:
+		return binder.MethodMetadata{Code: TransactionISystemConfigGetSystemPermissionUids, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodISystemConfigGetEnabledComponentOverrides:
+		return binder.MethodMetadata{Code: TransactionISystemConfigGetEnabledComponentOverrides, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodISystemConfigGetDefaultVrComponents:
+		return binder.MethodMetadata{Code: TransactionISystemConfigGetDefaultVrComponents, Signature: []string{}}, nil
+	case MethodISystemConfigGetPreventUserDisablePackages:
+		return binder.MethodMetadata{Code: TransactionISystemConfigGetPreventUserDisablePackages, Signature: []string{}}, nil
+	case MethodISystemConfigGetEnhancedConfirmationTrustedPackages:
+		return binder.MethodMetadata{Code: TransactionISystemConfigGetEnhancedConfirmationTrustedPackages, Signature: []string{}}, nil
+	case MethodISystemConfigGetEnhancedConfirmationTrustedInstallers:
+		return binder.MethodMetadata{Code: TransactionISystemConfigGetEnhancedConfirmationTrustedInstallers, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SystemConfigStub) OnTransaction(

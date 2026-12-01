@@ -49,6 +49,14 @@ var _ IPipAnimationListener = (*PipAnimationListenerProxy)(nil)
 func (p *PipAnimationListenerProxy) OnPipAnimationStarted(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPipAnimationListener, MethodIPipAnimationListenerOnPipAnimationStarted)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPipAnimationListener+"."+MethodIPipAnimationListenerOnPipAnimationStarted, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPipAnimationListener+"."+MethodIPipAnimationListenerOnPipAnimationStarted, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -56,13 +64,18 @@ func (p *PipAnimationListenerProxy) OnPipAnimationStarted(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPipAnimationListener)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPipAnimationListener, MethodIPipAnimationListenerOnPipAnimationStarted)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPipAnimationListener, MethodIPipAnimationListenerOnPipAnimationStarted, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPipAnimationListener+"."+MethodIPipAnimationListenerOnPipAnimationStarted, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -79,6 +92,14 @@ func (p *PipAnimationListenerProxy) OnPipResourceDimensionsChanged(
 	cornerRadius int32,
 	shadowRadius int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPipAnimationListener, MethodIPipAnimationListenerOnPipResourceDimensionsChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPipAnimationListener+"."+MethodIPipAnimationListenerOnPipResourceDimensionsChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPipAnimationListener+"."+MethodIPipAnimationListenerOnPipResourceDimensionsChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -86,21 +107,14 @@ func (p *PipAnimationListenerProxy) OnPipResourceDimensionsChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPipAnimationListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPipAnimationListener, MethodIPipAnimationListenerOnPipResourceDimensionsChanged)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(cornerRadius)
 		_data.WriteInt32(shadowRadius)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPipAnimationListener+"."+MethodIPipAnimationListenerOnPipResourceDimensionsChanged, _di, _err)
 				}
 			case 0:
@@ -110,13 +124,7 @@ func (p *PipAnimationListenerProxy) OnPipResourceDimensionsChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPipAnimationListener, MethodIPipAnimationListenerOnPipResourceDimensionsChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPipAnimationListener, MethodIPipAnimationListenerOnPipResourceDimensionsChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -131,6 +139,14 @@ func (p *PipAnimationListenerProxy) OnPipResourceDimensionsChanged(
 func (p *PipAnimationListenerProxy) OnExpandPip(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPipAnimationListener, MethodIPipAnimationListenerOnExpandPip)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPipAnimationListener+"."+MethodIPipAnimationListenerOnExpandPip, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPipAnimationListener+"."+MethodIPipAnimationListenerOnExpandPip, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -138,13 +154,18 @@ func (p *PipAnimationListenerProxy) OnExpandPip(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPipAnimationListener)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPipAnimationListener, MethodIPipAnimationListenerOnExpandPip)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPipAnimationListener, MethodIPipAnimationListenerOnExpandPip, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPipAnimationListener+"."+MethodIPipAnimationListenerOnExpandPip, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -164,9 +185,35 @@ type PipAnimationListenerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*PipAnimationListenerStub)(nil)
+var _ binder.MethodResolver = (*PipAnimationListenerStub)(nil)
 
 func (s *PipAnimationListenerStub) Descriptor() string {
 	return DescriptorIPipAnimationListener
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*PipAnimationListenerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIPipAnimationListener {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIPipAnimationListener, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIPipAnimationListenerOnPipAnimationStarted:
+		return binder.MethodMetadata{Code: TransactionIPipAnimationListenerOnPipAnimationStarted, Signature: []string{}}, nil
+	case MethodIPipAnimationListenerOnPipResourceDimensionsChanged:
+		return binder.MethodMetadata{Code: TransactionIPipAnimationListenerOnPipResourceDimensionsChanged, Signature: []string{"I", "I"}}, nil
+	case MethodIPipAnimationListenerOnExpandPip:
+		return binder.MethodMetadata{Code: TransactionIPipAnimationListenerOnExpandPip, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *PipAnimationListenerStub) OnTransaction(

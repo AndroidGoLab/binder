@@ -51,25 +51,27 @@ func (p *CredentialProviderServiceProxy) OnBeginGetCredential(
 	request BeginGetCredentialRequest,
 	callback IBeginGetCredentialCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICredentialProviderService, MethodICredentialProviderServiceOnBeginGetCredential)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICredentialProviderService+"."+MethodICredentialProviderServiceOnBeginGetCredential, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/credentials/BeginGetCredentialRequest;", "Landroid/service/credentials/IBeginGetCredentialCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICredentialProviderService+"."+MethodICredentialProviderServiceOnBeginGetCredential, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICredentialProviderService+"."+MethodICredentialProviderServiceOnBeginGetCredential, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorICredentialProviderService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICredentialProviderService, MethodICredentialProviderServiceOnBeginGetCredential)
-	_compiledDescs := []string{
-		"Landroid/service/credentials/BeginGetCredentialRequest;",
-		"Landroid/service/credentials/IBeginGetCredentialCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -78,11 +80,10 @@ func (p *CredentialProviderServiceProxy) OnBeginGetCredential(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICredentialProviderService+"."+MethodICredentialProviderServiceOnBeginGetCredential, _di, _err)
 				}
 			case 0:
@@ -97,13 +98,7 @@ func (p *CredentialProviderServiceProxy) OnBeginGetCredential(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICredentialProviderService, MethodICredentialProviderServiceOnBeginGetCredential)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICredentialProviderService, MethodICredentialProviderServiceOnBeginGetCredential, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -120,25 +115,27 @@ func (p *CredentialProviderServiceProxy) OnBeginCreateCredential(
 	request BeginCreateCredentialRequest,
 	callback IBeginCreateCredentialCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICredentialProviderService, MethodICredentialProviderServiceOnBeginCreateCredential)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICredentialProviderService+"."+MethodICredentialProviderServiceOnBeginCreateCredential, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/credentials/BeginCreateCredentialRequest;", "Landroid/service/credentials/IBeginCreateCredentialCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICredentialProviderService+"."+MethodICredentialProviderServiceOnBeginCreateCredential, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICredentialProviderService+"."+MethodICredentialProviderServiceOnBeginCreateCredential, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorICredentialProviderService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICredentialProviderService, MethodICredentialProviderServiceOnBeginCreateCredential)
-	_compiledDescs := []string{
-		"Landroid/service/credentials/BeginCreateCredentialRequest;",
-		"Landroid/service/credentials/IBeginCreateCredentialCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -147,11 +144,10 @@ func (p *CredentialProviderServiceProxy) OnBeginCreateCredential(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICredentialProviderService+"."+MethodICredentialProviderServiceOnBeginCreateCredential, _di, _err)
 				}
 			case 0:
@@ -166,13 +162,7 @@ func (p *CredentialProviderServiceProxy) OnBeginCreateCredential(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICredentialProviderService, MethodICredentialProviderServiceOnBeginCreateCredential)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICredentialProviderService, MethodICredentialProviderServiceOnBeginCreateCredential, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -189,25 +179,27 @@ func (p *CredentialProviderServiceProxy) OnClearCredentialState(
 	request ClearCredentialStateRequest,
 	callback IClearCredentialStateCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICredentialProviderService, MethodICredentialProviderServiceOnClearCredentialState)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICredentialProviderService+"."+MethodICredentialProviderServiceOnClearCredentialState, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/credentials/ClearCredentialStateRequest;", "Landroid/service/credentials/IClearCredentialStateCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICredentialProviderService+"."+MethodICredentialProviderServiceOnClearCredentialState, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICredentialProviderService+"."+MethodICredentialProviderServiceOnClearCredentialState, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorICredentialProviderService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICredentialProviderService, MethodICredentialProviderServiceOnClearCredentialState)
-	_compiledDescs := []string{
-		"Landroid/service/credentials/ClearCredentialStateRequest;",
-		"Landroid/service/credentials/IClearCredentialStateCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -216,11 +208,10 @@ func (p *CredentialProviderServiceProxy) OnClearCredentialState(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICredentialProviderService+"."+MethodICredentialProviderServiceOnClearCredentialState, _di, _err)
 				}
 			case 0:
@@ -235,13 +226,7 @@ func (p *CredentialProviderServiceProxy) OnClearCredentialState(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICredentialProviderService, MethodICredentialProviderServiceOnClearCredentialState)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICredentialProviderService, MethodICredentialProviderServiceOnClearCredentialState, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -261,9 +246,35 @@ type CredentialProviderServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*CredentialProviderServiceStub)(nil)
+var _ binder.MethodResolver = (*CredentialProviderServiceStub)(nil)
 
 func (s *CredentialProviderServiceStub) Descriptor() string {
 	return DescriptorICredentialProviderService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*CredentialProviderServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorICredentialProviderService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorICredentialProviderService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodICredentialProviderServiceOnBeginGetCredential:
+		return binder.MethodMetadata{Code: TransactionICredentialProviderServiceOnBeginGetCredential, Signature: []string{"Landroid/service/credentials/BeginGetCredentialRequest;", "Landroid/service/credentials/IBeginGetCredentialCallback;"}}, nil
+	case MethodICredentialProviderServiceOnBeginCreateCredential:
+		return binder.MethodMetadata{Code: TransactionICredentialProviderServiceOnBeginCreateCredential, Signature: []string{"Landroid/service/credentials/BeginCreateCredentialRequest;", "Landroid/service/credentials/IBeginCreateCredentialCallback;"}}, nil
+	case MethodICredentialProviderServiceOnClearCredentialState:
+		return binder.MethodMetadata{Code: TransactionICredentialProviderServiceOnClearCredentialState, Signature: []string{"Landroid/service/credentials/ClearCredentialStateRequest;", "Landroid/service/credentials/IClearCredentialStateCallback;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *CredentialProviderServiceStub) OnTransaction(

@@ -47,6 +47,14 @@ func (p *SupplicantCallbackProxy) OnInterfaceCreated(
 	ctx context.Context,
 	ifaceName string,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantCallback, MethodISupplicantCallbackOnInterfaceCreated, binder.MethodMetadata{Code: TransactionISupplicantCallbackOnInterfaceCreated, Signature: []string{"Ljava/lang/String;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISupplicantCallback+"."+MethodISupplicantCallbackOnInterfaceCreated, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISupplicantCallback+"."+MethodISupplicantCallbackOnInterfaceCreated, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -54,19 +62,13 @@ func (p *SupplicantCallbackProxy) OnInterfaceCreated(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantCallback, MethodISupplicantCallbackOnInterfaceCreated)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(ifaceName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantCallback+"."+MethodISupplicantCallbackOnInterfaceCreated, _di, _err)
 				}
 			case 0:
@@ -74,13 +76,7 @@ func (p *SupplicantCallbackProxy) OnInterfaceCreated(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantCallback, MethodISupplicantCallbackOnInterfaceCreated, TransactionISupplicantCallbackOnInterfaceCreated)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantCallback, MethodISupplicantCallbackOnInterfaceCreated, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -96,6 +92,14 @@ func (p *SupplicantCallbackProxy) OnInterfaceRemoved(
 	ctx context.Context,
 	ifaceName string,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantCallback, MethodISupplicantCallbackOnInterfaceRemoved, binder.MethodMetadata{Code: TransactionISupplicantCallbackOnInterfaceRemoved, Signature: []string{"Ljava/lang/String;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISupplicantCallback+"."+MethodISupplicantCallbackOnInterfaceRemoved, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISupplicantCallback+"."+MethodISupplicantCallbackOnInterfaceRemoved, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -103,19 +107,13 @@ func (p *SupplicantCallbackProxy) OnInterfaceRemoved(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantCallback, MethodISupplicantCallbackOnInterfaceRemoved)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(ifaceName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantCallback+"."+MethodISupplicantCallbackOnInterfaceRemoved, _di, _err)
 				}
 			case 0:
@@ -123,13 +121,7 @@ func (p *SupplicantCallbackProxy) OnInterfaceRemoved(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantCallback, MethodISupplicantCallbackOnInterfaceRemoved, TransactionISupplicantCallbackOnInterfaceRemoved)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantCallback, MethodISupplicantCallbackOnInterfaceRemoved, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -149,9 +141,33 @@ type SupplicantCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SupplicantCallbackStub)(nil)
+var _ binder.MethodResolver = (*SupplicantCallbackStub)(nil)
 
 func (s *SupplicantCallbackStub) Descriptor() string {
 	return DescriptorISupplicantCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SupplicantCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISupplicantCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISupplicantCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISupplicantCallbackOnInterfaceCreated:
+		return binder.MethodMetadata{Code: TransactionISupplicantCallbackOnInterfaceCreated, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodISupplicantCallbackOnInterfaceRemoved:
+		return binder.MethodMetadata{Code: TransactionISupplicantCallbackOnInterfaceRemoved, Signature: []string{"Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SupplicantCallbackStub) OnTransaction(

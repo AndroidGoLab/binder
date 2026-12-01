@@ -45,6 +45,14 @@ func (p *CancelSessionCallbackProxy) OnComplete(
 	resultCode int32,
 	response []byte,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICancelSessionCallback, MethodICancelSessionCallbackOnComplete)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICancelSessionCallback+"."+MethodICancelSessionCallbackOnComplete, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICancelSessionCallback+"."+MethodICancelSessionCallbackOnComplete, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -52,21 +60,14 @@ func (p *CancelSessionCallbackProxy) OnComplete(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICancelSessionCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICancelSessionCallback, MethodICancelSessionCallbackOnComplete)
-	_compiledDescs := []string{
-		"I",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(resultCode)
 		_data.WriteByteArray(response)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICancelSessionCallback+"."+MethodICancelSessionCallbackOnComplete, _di, _err)
 				}
 			case 0:
@@ -76,13 +77,7 @@ func (p *CancelSessionCallbackProxy) OnComplete(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICancelSessionCallback, MethodICancelSessionCallbackOnComplete)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICancelSessionCallback, MethodICancelSessionCallbackOnComplete, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -102,9 +97,31 @@ type CancelSessionCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*CancelSessionCallbackStub)(nil)
+var _ binder.MethodResolver = (*CancelSessionCallbackStub)(nil)
 
 func (s *CancelSessionCallbackStub) Descriptor() string {
 	return DescriptorICancelSessionCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*CancelSessionCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorICancelSessionCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorICancelSessionCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodICancelSessionCallbackOnComplete:
+		return binder.MethodMetadata{Code: TransactionICancelSessionCallbackOnComplete, Signature: []string{"I", "[B"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *CancelSessionCallbackStub) OnTransaction(

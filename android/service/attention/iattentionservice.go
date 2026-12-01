@@ -53,33 +53,35 @@ func (p *AttentionServiceProxy) CheckAttention(
 	ctx context.Context,
 	callback IAttentionCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAttentionService, MethodIAttentionServiceCheckAttention)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAttentionService+"."+MethodIAttentionServiceCheckAttention, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/attention/IAttentionCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAttentionService+"."+MethodIAttentionServiceCheckAttention, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAttentionService+"."+MethodIAttentionServiceCheckAttention, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAttentionService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAttentionService, MethodIAttentionServiceCheckAttention)
-	_compiledDescs := []string{
-		"Landroid/service/attention/IAttentionCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAttentionService+"."+MethodIAttentionServiceCheckAttention, _di, _err)
 				}
 			case 0:
@@ -89,13 +91,7 @@ func (p *AttentionServiceProxy) CheckAttention(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAttentionService, MethodIAttentionServiceCheckAttention)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAttentionService, MethodIAttentionServiceCheckAttention, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -111,33 +107,35 @@ func (p *AttentionServiceProxy) CancelAttentionCheck(
 	ctx context.Context,
 	callback IAttentionCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAttentionService, MethodIAttentionServiceCancelAttentionCheck)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAttentionService+"."+MethodIAttentionServiceCancelAttentionCheck, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/attention/IAttentionCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAttentionService+"."+MethodIAttentionServiceCancelAttentionCheck, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAttentionService+"."+MethodIAttentionServiceCancelAttentionCheck, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAttentionService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAttentionService, MethodIAttentionServiceCancelAttentionCheck)
-	_compiledDescs := []string{
-		"Landroid/service/attention/IAttentionCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAttentionService+"."+MethodIAttentionServiceCancelAttentionCheck, _di, _err)
 				}
 			case 0:
@@ -147,13 +145,7 @@ func (p *AttentionServiceProxy) CancelAttentionCheck(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAttentionService, MethodIAttentionServiceCancelAttentionCheck)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAttentionService, MethodIAttentionServiceCancelAttentionCheck, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -169,33 +161,35 @@ func (p *AttentionServiceProxy) OnStartProximityUpdates(
 	ctx context.Context,
 	callback IProximityUpdateCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAttentionService, MethodIAttentionServiceOnStartProximityUpdates)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAttentionService+"."+MethodIAttentionServiceOnStartProximityUpdates, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/attention/IProximityUpdateCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAttentionService+"."+MethodIAttentionServiceOnStartProximityUpdates, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAttentionService+"."+MethodIAttentionServiceOnStartProximityUpdates, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAttentionService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAttentionService, MethodIAttentionServiceOnStartProximityUpdates)
-	_compiledDescs := []string{
-		"Landroid/service/attention/IProximityUpdateCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAttentionService+"."+MethodIAttentionServiceOnStartProximityUpdates, _di, _err)
 				}
 			case 0:
@@ -205,13 +199,7 @@ func (p *AttentionServiceProxy) OnStartProximityUpdates(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAttentionService, MethodIAttentionServiceOnStartProximityUpdates)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAttentionService, MethodIAttentionServiceOnStartProximityUpdates, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -226,6 +214,14 @@ func (p *AttentionServiceProxy) OnStartProximityUpdates(
 func (p *AttentionServiceProxy) OnStopProximityUpdates(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAttentionService, MethodIAttentionServiceOnStopProximityUpdates)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAttentionService+"."+MethodIAttentionServiceOnStopProximityUpdates, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAttentionService+"."+MethodIAttentionServiceOnStopProximityUpdates, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -233,13 +229,18 @@ func (p *AttentionServiceProxy) OnStopProximityUpdates(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAttentionService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAttentionService, MethodIAttentionServiceOnStopProximityUpdates)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAttentionService, MethodIAttentionServiceOnStopProximityUpdates, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAttentionService+"."+MethodIAttentionServiceOnStopProximityUpdates, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -259,9 +260,37 @@ type AttentionServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*AttentionServiceStub)(nil)
+var _ binder.MethodResolver = (*AttentionServiceStub)(nil)
 
 func (s *AttentionServiceStub) Descriptor() string {
 	return DescriptorIAttentionService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*AttentionServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIAttentionService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIAttentionService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIAttentionServiceCheckAttention:
+		return binder.MethodMetadata{Code: TransactionIAttentionServiceCheckAttention, Signature: []string{"Landroid/service/attention/IAttentionCallback;"}}, nil
+	case MethodIAttentionServiceCancelAttentionCheck:
+		return binder.MethodMetadata{Code: TransactionIAttentionServiceCancelAttentionCheck, Signature: []string{"Landroid/service/attention/IAttentionCallback;"}}, nil
+	case MethodIAttentionServiceOnStartProximityUpdates:
+		return binder.MethodMetadata{Code: TransactionIAttentionServiceOnStartProximityUpdates, Signature: []string{"Landroid/service/attention/IProximityUpdateCallback;"}}, nil
+	case MethodIAttentionServiceOnStopProximityUpdates:
+		return binder.MethodMetadata{Code: TransactionIAttentionServiceOnStopProximityUpdates, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *AttentionServiceStub) OnTransaction(

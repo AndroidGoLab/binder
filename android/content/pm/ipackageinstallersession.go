@@ -145,6 +145,14 @@ func (p *PackageInstallerSessionProxy) SetClientProgress(
 	ctx context.Context,
 	progress float32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionSetClientProgress)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionSetClientProgress, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"F"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionSetClientProgress, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -152,19 +160,13 @@ func (p *PackageInstallerSessionProxy) SetClientProgress(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionSetClientProgress)
-	_compiledDescs := []string{
-		"F",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteFloat32(progress)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionSetClientProgress, _di, _err)
 				}
 			case 0:
@@ -172,13 +174,7 @@ func (p *PackageInstallerSessionProxy) SetClientProgress(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionSetClientProgress)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionSetClientProgress, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -205,6 +201,14 @@ func (p *PackageInstallerSessionProxy) AddClientProgress(
 	ctx context.Context,
 	progress float32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionAddClientProgress)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionAddClientProgress, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"F"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionAddClientProgress, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -212,19 +216,13 @@ func (p *PackageInstallerSessionProxy) AddClientProgress(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionAddClientProgress)
-	_compiledDescs := []string{
-		"F",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteFloat32(progress)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionAddClientProgress, _di, _err)
 				}
 			case 0:
@@ -232,13 +230,7 @@ func (p *PackageInstallerSessionProxy) AddClientProgress(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionAddClientProgress)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionAddClientProgress, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -264,6 +256,14 @@ func (p *PackageInstallerSessionProxy) AddClientProgress(
 func (p *PackageInstallerSessionProxy) GetNames(
 	ctx context.Context,
 ) (_result []string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetNames)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetNames, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetNames, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -271,13 +271,18 @@ func (p *PackageInstallerSessionProxy) GetNames(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetNames)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetNames, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetNames, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -324,6 +329,14 @@ func (p *PackageInstallerSessionProxy) OpenWrite(
 	offsetBytes int64,
 	lengthBytes int64,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionOpenWrite)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenWrite, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "J", "J"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenWrite, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -331,23 +344,15 @@ func (p *PackageInstallerSessionProxy) OpenWrite(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionOpenWrite)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"J",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(name)
 		_data.WriteInt64(offsetBytes)
 		_data.WriteInt64(lengthBytes)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenWrite, _di, _err)
 				}
 			case 0:
@@ -359,13 +364,7 @@ func (p *PackageInstallerSessionProxy) OpenWrite(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionOpenWrite)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionOpenWrite, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -397,6 +396,14 @@ func (p *PackageInstallerSessionProxy) OpenRead(
 	ctx context.Context,
 	name string,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionOpenRead)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenRead, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenRead, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -404,19 +411,13 @@ func (p *PackageInstallerSessionProxy) OpenRead(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionOpenRead)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(name)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenRead, _di, _err)
 				}
 			case 0:
@@ -424,13 +425,7 @@ func (p *PackageInstallerSessionProxy) OpenRead(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionOpenRead)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionOpenRead, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -465,6 +460,14 @@ func (p *PackageInstallerSessionProxy) Write(
 	lengthBytes int64,
 	fd int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionWrite)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionWrite, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "J", "J", "Landroid/os/ParcelFileDescriptor;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionWrite, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -472,25 +475,16 @@ func (p *PackageInstallerSessionProxy) Write(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionWrite)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"J",
-		"J",
-		"Landroid/os/ParcelFileDescriptor;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(name)
 		_data.WriteInt64(offsetBytes)
 		_data.WriteInt64(lengthBytes)
 		_data.WriteParcelFileDescriptor(fd)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionWrite, _di, _err)
 				}
 			case 0:
@@ -504,13 +498,7 @@ func (p *PackageInstallerSessionProxy) Write(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionWrite)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionWrite, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -537,6 +525,14 @@ func (p *PackageInstallerSessionProxy) StageViaHardLink(
 	ctx context.Context,
 	target string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionStageViaHardLink)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionStageViaHardLink, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionStageViaHardLink, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -544,19 +540,13 @@ func (p *PackageInstallerSessionProxy) StageViaHardLink(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionStageViaHardLink)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(target)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionStageViaHardLink, _di, _err)
 				}
 			case 0:
@@ -564,13 +554,7 @@ func (p *PackageInstallerSessionProxy) StageViaHardLink(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionStageViaHardLink)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionStageViaHardLink, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -599,6 +583,14 @@ func (p *PackageInstallerSessionProxy) SetChecksums(
 	checksums []Checksum,
 	signature []byte,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionSetChecksums)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionSetChecksums, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "[Landroid/content/pm/Checksum;", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionSetChecksums, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -606,14 +598,7 @@ func (p *PackageInstallerSessionProxy) SetChecksums(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionSetChecksums)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"[Landroid/content/pm/Checksum;",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(name)
 		if checksums == nil {
 			_data.WriteInt32(-1)
@@ -628,11 +613,10 @@ func (p *PackageInstallerSessionProxy) SetChecksums(
 		}
 		_data.WriteByteArray(signature)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionSetChecksums, _di, _err)
 				}
 			case 0:
@@ -654,13 +638,7 @@ func (p *PackageInstallerSessionProxy) SetChecksums(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionSetChecksums)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionSetChecksums, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -691,28 +669,27 @@ func (p *PackageInstallerSessionProxy) RequestChecksums(
 	trustedInstallers []any,
 	onChecksumsReadyListener IOnChecksumsReadyListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRequestChecksums)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionRequestChecksums, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "I", "Ljava/util/List;", "Landroid/content/pm/IOnChecksumsReadyListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionRequestChecksums, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionRequestChecksums, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRequestChecksums)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"I",
-		"Ljava/util/List;",
-		"Landroid/content/pm/IOnChecksumsReadyListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(name)
 		_data.WriteInt32(optional)
 		_data.WriteInt32(required)
@@ -725,11 +702,10 @@ func (p *PackageInstallerSessionProxy) RequestChecksums(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionRequestChecksums, _di, _err)
 				}
 			case 0:
@@ -751,13 +727,7 @@ func (p *PackageInstallerSessionProxy) RequestChecksums(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRequestChecksums)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRequestChecksums, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -792,6 +762,14 @@ func (p *PackageInstallerSessionProxy) RemoveSplit(
 	ctx context.Context,
 	splitName string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRemoveSplit)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionRemoveSplit, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionRemoveSplit, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -799,19 +777,13 @@ func (p *PackageInstallerSessionProxy) RemoveSplit(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRemoveSplit)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(splitName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionRemoveSplit, _di, _err)
 				}
 			case 0:
@@ -819,13 +791,7 @@ func (p *PackageInstallerSessionProxy) RemoveSplit(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRemoveSplit)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRemoveSplit, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -851,6 +817,14 @@ func (p *PackageInstallerSessionProxy) RemoveSplit(
 func (p *PackageInstallerSessionProxy) Close(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionClose)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionClose, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionClose, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -858,13 +832,18 @@ func (p *PackageInstallerSessionProxy) Close(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionClose)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionClose, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionClose, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -892,36 +871,37 @@ func (p *PackageInstallerSessionProxy) Commit(
 	statusReceiver content.IntentSender,
 	forTransferred bool,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionCommit)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionCommit, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/IntentSender;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionCommit, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionCommit, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionCommit)
-	_compiledDescs := []string{
-		"Landroid/content/IntentSender;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := statusReceiver.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(forTransferred)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionCommit, _di, _err)
 				}
 			case 0:
@@ -934,13 +914,7 @@ func (p *PackageInstallerSessionProxy) Commit(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionCommit)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionCommit, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -975,6 +949,14 @@ func (p *PackageInstallerSessionProxy) Transfer(
 	ctx context.Context,
 	packageName string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionTransfer)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionTransfer, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionTransfer, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -982,19 +964,13 @@ func (p *PackageInstallerSessionProxy) Transfer(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionTransfer)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionTransfer, _di, _err)
 				}
 			case 0:
@@ -1002,13 +978,7 @@ func (p *PackageInstallerSessionProxy) Transfer(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionTransfer)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionTransfer, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1034,6 +1004,14 @@ func (p *PackageInstallerSessionProxy) Transfer(
 func (p *PackageInstallerSessionProxy) Abandon(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionAbandon)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionAbandon, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionAbandon, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1041,13 +1019,18 @@ func (p *PackageInstallerSessionProxy) Abandon(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionAbandon)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionAbandon, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionAbandon, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1073,6 +1056,14 @@ func (p *PackageInstallerSessionProxy) Abandon(
 func (p *PackageInstallerSessionProxy) Seal(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionSeal)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionSeal, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionSeal, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1080,13 +1071,18 @@ func (p *PackageInstallerSessionProxy) Seal(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionSeal)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionSeal, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionSeal, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1112,6 +1108,14 @@ func (p *PackageInstallerSessionProxy) Seal(
 func (p *PackageInstallerSessionProxy) FetchPackageNames(
 	ctx context.Context,
 ) (_result []string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionFetchPackageNames)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionFetchPackageNames, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionFetchPackageNames, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1119,13 +1123,18 @@ func (p *PackageInstallerSessionProxy) FetchPackageNames(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionFetchPackageNames)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionFetchPackageNames, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionFetchPackageNames, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1169,6 +1178,14 @@ func (p *PackageInstallerSessionProxy) FetchPackageNames(
 func (p *PackageInstallerSessionProxy) GetDataLoaderParams(
 	ctx context.Context,
 ) (_result DataLoaderParamsParcel, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetDataLoaderParams)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetDataLoaderParams, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetDataLoaderParams, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1176,13 +1193,18 @@ func (p *PackageInstallerSessionProxy) GetDataLoaderParams(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetDataLoaderParams)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetDataLoaderParams, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetDataLoaderParams, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1223,6 +1245,14 @@ func (p *PackageInstallerSessionProxy) AddFile(
 	metadata []byte,
 	signature []byte,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionAddFile)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionAddFile, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "J", "[B", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionAddFile, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1230,27 +1260,17 @@ func (p *PackageInstallerSessionProxy) AddFile(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionAddFile)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-		"J",
-		"[B",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(location)
 		_data.WriteString16(name)
 		_data.WriteInt64(lengthBytes)
 		_data.WriteByteArray(metadata)
 		_data.WriteByteArray(signature)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionAddFile, _di, _err)
 				}
 			case 0:
@@ -1266,13 +1286,7 @@ func (p *PackageInstallerSessionProxy) AddFile(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionAddFile)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionAddFile, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1300,6 +1314,14 @@ func (p *PackageInstallerSessionProxy) RemoveFile(
 	location int32,
 	name string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRemoveFile)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionRemoveFile, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionRemoveFile, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1307,21 +1329,14 @@ func (p *PackageInstallerSessionProxy) RemoveFile(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRemoveFile)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(location)
 		_data.WriteString16(name)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionRemoveFile, _di, _err)
 				}
 			case 0:
@@ -1331,13 +1346,7 @@ func (p *PackageInstallerSessionProxy) RemoveFile(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRemoveFile)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRemoveFile, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1363,6 +1372,14 @@ func (p *PackageInstallerSessionProxy) RemoveFile(
 func (p *PackageInstallerSessionProxy) IsMultiPackage(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionIsMultiPackage)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionIsMultiPackage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionIsMultiPackage, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1370,13 +1387,18 @@ func (p *PackageInstallerSessionProxy) IsMultiPackage(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionIsMultiPackage)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionIsMultiPackage, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionIsMultiPackage, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1407,6 +1429,14 @@ func (p *PackageInstallerSessionProxy) IsMultiPackage(
 func (p *PackageInstallerSessionProxy) GetChildSessionIds(
 	ctx context.Context,
 ) (_result []int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetChildSessionIds)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetChildSessionIds, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetChildSessionIds, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1414,13 +1444,18 @@ func (p *PackageInstallerSessionProxy) GetChildSessionIds(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetChildSessionIds)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetChildSessionIds, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetChildSessionIds, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1465,6 +1500,14 @@ func (p *PackageInstallerSessionProxy) AddChildSessionId(
 	ctx context.Context,
 	sessionId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionAddChildSessionId)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionAddChildSessionId, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionAddChildSessionId, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1472,19 +1515,13 @@ func (p *PackageInstallerSessionProxy) AddChildSessionId(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionAddChildSessionId)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(sessionId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionAddChildSessionId, _di, _err)
 				}
 			case 0:
@@ -1492,13 +1529,7 @@ func (p *PackageInstallerSessionProxy) AddChildSessionId(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionAddChildSessionId)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionAddChildSessionId, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1525,6 +1556,14 @@ func (p *PackageInstallerSessionProxy) RemoveChildSessionId(
 	ctx context.Context,
 	sessionId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRemoveChildSessionId)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionRemoveChildSessionId, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionRemoveChildSessionId, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1532,19 +1571,13 @@ func (p *PackageInstallerSessionProxy) RemoveChildSessionId(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRemoveChildSessionId)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(sessionId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionRemoveChildSessionId, _di, _err)
 				}
 			case 0:
@@ -1552,13 +1585,7 @@ func (p *PackageInstallerSessionProxy) RemoveChildSessionId(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRemoveChildSessionId)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRemoveChildSessionId, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1584,6 +1611,14 @@ func (p *PackageInstallerSessionProxy) RemoveChildSessionId(
 func (p *PackageInstallerSessionProxy) GetParentSessionId(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetParentSessionId)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetParentSessionId, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetParentSessionId, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1591,13 +1626,18 @@ func (p *PackageInstallerSessionProxy) GetParentSessionId(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetParentSessionId)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetParentSessionId, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetParentSessionId, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1628,6 +1668,14 @@ func (p *PackageInstallerSessionProxy) GetParentSessionId(
 func (p *PackageInstallerSessionProxy) IsStaged(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionIsStaged)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionIsStaged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionIsStaged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1635,13 +1683,18 @@ func (p *PackageInstallerSessionProxy) IsStaged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionIsStaged)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionIsStaged, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionIsStaged, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1672,6 +1725,14 @@ func (p *PackageInstallerSessionProxy) IsStaged(
 func (p *PackageInstallerSessionProxy) GetInstallFlags(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetInstallFlags)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetInstallFlags, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetInstallFlags, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1679,13 +1740,18 @@ func (p *PackageInstallerSessionProxy) GetInstallFlags(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetInstallFlags)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetInstallFlags, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetInstallFlags, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1718,25 +1784,27 @@ func (p *PackageInstallerSessionProxy) RequestUserPreapproval(
 	details PackageInstallerPreapprovalDetails,
 	statusReceiver content.IntentSender,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRequestUserPreapproval)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionRequestUserPreapproval, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/pm/PackageInstaller$PreapprovalDetails;", "Landroid/content/IntentSender;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionRequestUserPreapproval, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionRequestUserPreapproval, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRequestUserPreapproval)
-	_compiledDescs := []string{
-		"Landroid/content/pm/PackageInstaller$PreapprovalDetails;",
-		"Landroid/content/IntentSender;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := details.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -1746,11 +1814,10 @@ func (p *PackageInstallerSessionProxy) RequestUserPreapproval(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionRequestUserPreapproval, _di, _err)
 				}
 			case 0:
@@ -1766,13 +1833,7 @@ func (p *PackageInstallerSessionProxy) RequestUserPreapproval(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRequestUserPreapproval)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRequestUserPreapproval, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1806,6 +1867,14 @@ func (p *PackageInstallerSessionProxy) RequestUserPreapproval(
 func (p *PackageInstallerSessionProxy) IsApplicationEnabledSettingPersistent(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionIsApplicationEnabledSettingPersistent)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionIsApplicationEnabledSettingPersistent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionIsApplicationEnabledSettingPersistent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1813,13 +1882,18 @@ func (p *PackageInstallerSessionProxy) IsApplicationEnabledSettingPersistent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionIsApplicationEnabledSettingPersistent)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionIsApplicationEnabledSettingPersistent, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionIsApplicationEnabledSettingPersistent, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1850,6 +1924,14 @@ func (p *PackageInstallerSessionProxy) IsApplicationEnabledSettingPersistent(
 func (p *PackageInstallerSessionProxy) IsRequestUpdateOwnership(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionIsRequestUpdateOwnership)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionIsRequestUpdateOwnership, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionIsRequestUpdateOwnership, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1857,13 +1939,18 @@ func (p *PackageInstallerSessionProxy) IsRequestUpdateOwnership(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionIsRequestUpdateOwnership)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionIsRequestUpdateOwnership, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionIsRequestUpdateOwnership, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1894,6 +1981,14 @@ func (p *PackageInstallerSessionProxy) IsRequestUpdateOwnership(
 func (p *PackageInstallerSessionProxy) GetAppMetadataFd(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetAppMetadataFd)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetAppMetadataFd, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetAppMetadataFd, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1901,13 +1996,18 @@ func (p *PackageInstallerSessionProxy) GetAppMetadataFd(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetAppMetadataFd)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetAppMetadataFd, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetAppMetadataFd, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1938,6 +2038,14 @@ func (p *PackageInstallerSessionProxy) GetAppMetadataFd(
 func (p *PackageInstallerSessionProxy) OpenWriteAppMetadata(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionOpenWriteAppMetadata)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenWriteAppMetadata, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenWriteAppMetadata, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1945,13 +2053,18 @@ func (p *PackageInstallerSessionProxy) OpenWriteAppMetadata(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionOpenWriteAppMetadata)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionOpenWriteAppMetadata, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionOpenWriteAppMetadata, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1982,6 +2095,14 @@ func (p *PackageInstallerSessionProxy) OpenWriteAppMetadata(
 func (p *PackageInstallerSessionProxy) RemoveAppMetadata(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRemoveAppMetadata)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionRemoveAppMetadata, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionRemoveAppMetadata, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1989,13 +2110,18 @@ func (p *PackageInstallerSessionProxy) RemoveAppMetadata(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRemoveAppMetadata)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRemoveAppMetadata, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionRemoveAppMetadata, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2022,6 +2148,14 @@ func (p *PackageInstallerSessionProxy) SetPreVerifiedDomains(
 	ctx context.Context,
 	preVerifiedDomains domain.DomainSet,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionSetPreVerifiedDomains)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionSetPreVerifiedDomains, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/pm/verify/domain/DomainSet;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionSetPreVerifiedDomains, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2029,22 +2163,16 @@ func (p *PackageInstallerSessionProxy) SetPreVerifiedDomains(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionSetPreVerifiedDomains)
-	_compiledDescs := []string{
-		"Landroid/content/pm/verify/domain/DomainSet;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := preVerifiedDomains.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionSetPreVerifiedDomains, _di, _err)
 				}
 			case 0:
@@ -2055,13 +2183,7 @@ func (p *PackageInstallerSessionProxy) SetPreVerifiedDomains(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionSetPreVerifiedDomains)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionSetPreVerifiedDomains, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2087,6 +2209,14 @@ func (p *PackageInstallerSessionProxy) SetPreVerifiedDomains(
 func (p *PackageInstallerSessionProxy) GetPreVerifiedDomains(
 	ctx context.Context,
 ) (_result domain.DomainSet, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetPreVerifiedDomains)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetPreVerifiedDomains, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetPreVerifiedDomains, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2094,13 +2224,18 @@ func (p *PackageInstallerSessionProxy) GetPreVerifiedDomains(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetPreVerifiedDomains)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionGetPreVerifiedDomains, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerSession+"."+MethodIPackageInstallerSessionGetPreVerifiedDomains, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2141,9 +2276,97 @@ type PackageInstallerSessionStub struct {
 }
 
 var _ binder.TransactionReceiver = (*PackageInstallerSessionStub)(nil)
+var _ binder.MethodResolver = (*PackageInstallerSessionStub)(nil)
 
 func (s *PackageInstallerSessionStub) Descriptor() string {
 	return DescriptorIPackageInstallerSession
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*PackageInstallerSessionStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIPackageInstallerSession {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIPackageInstallerSession, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIPackageInstallerSessionSetClientProgress:
+		return binder.MethodMetadata{Code: TransactionIPackageInstallerSessionSetClientProgress, Signature: []string{"F"}}, nil
+	case MethodIPackageInstallerSessionAddClientProgress:
+		return binder.MethodMetadata{Code: TransactionIPackageInstallerSessionAddClientProgress, Signature: []string{"F"}}, nil
+	case MethodIPackageInstallerSessionGetNames:
+		return binder.MethodMetadata{Code: TransactionIPackageInstallerSessionGetNames, Signature: []string{}}, nil
+	case MethodIPackageInstallerSessionOpenWrite:
+		return binder.MethodMetadata{Code: TransactionIPackageInstallerSessionOpenWrite, Signature: []string{"Ljava/lang/String;", "J", "J"}}, nil
+	case MethodIPackageInstallerSessionOpenRead:
+		return binder.MethodMetadata{Code: TransactionIPackageInstallerSessionOpenRead, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIPackageInstallerSessionWrite:
+		return binder.MethodMetadata{Code: TransactionIPackageInstallerSessionWrite, Signature: []string{"Ljava/lang/String;", "J", "J", "Landroid/os/ParcelFileDescriptor;"}}, nil
+	case MethodIPackageInstallerSessionStageViaHardLink:
+		return binder.MethodMetadata{Code: TransactionIPackageInstallerSessionStageViaHardLink, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIPackageInstallerSessionSetChecksums:
+		return binder.MethodMetadata{Code: TransactionIPackageInstallerSessionSetChecksums, Signature: []string{"Ljava/lang/String;", "[Landroid/content/pm/Checksum;", "[B"}}, nil
+	case MethodIPackageInstallerSessionRequestChecksums:
+		return binder.MethodMetadata{Code: TransactionIPackageInstallerSessionRequestChecksums, Signature: []string{"Ljava/lang/String;", "I", "I", "Ljava/util/List;", "Landroid/content/pm/IOnChecksumsReadyListener;"}}, nil
+	case MethodIPackageInstallerSessionRemoveSplit:
+		return binder.MethodMetadata{Code: TransactionIPackageInstallerSessionRemoveSplit, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIPackageInstallerSessionClose:
+		return binder.MethodMetadata{Code: TransactionIPackageInstallerSessionClose, Signature: []string{}}, nil
+	case MethodIPackageInstallerSessionCommit:
+		return binder.MethodMetadata{Code: TransactionIPackageInstallerSessionCommit, Signature: []string{"Landroid/content/IntentSender;", "Z"}}, nil
+	case MethodIPackageInstallerSessionTransfer:
+		return binder.MethodMetadata{Code: TransactionIPackageInstallerSessionTransfer, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIPackageInstallerSessionAbandon:
+		return binder.MethodMetadata{Code: TransactionIPackageInstallerSessionAbandon, Signature: []string{}}, nil
+	case MethodIPackageInstallerSessionSeal:
+		return binder.MethodMetadata{Code: TransactionIPackageInstallerSessionSeal, Signature: []string{}}, nil
+	case MethodIPackageInstallerSessionFetchPackageNames:
+		return binder.MethodMetadata{Code: TransactionIPackageInstallerSessionFetchPackageNames, Signature: []string{}}, nil
+	case MethodIPackageInstallerSessionGetDataLoaderParams:
+		return binder.MethodMetadata{Code: TransactionIPackageInstallerSessionGetDataLoaderParams, Signature: []string{}}, nil
+	case MethodIPackageInstallerSessionAddFile:
+		return binder.MethodMetadata{Code: TransactionIPackageInstallerSessionAddFile, Signature: []string{"I", "Ljava/lang/String;", "J", "[B", "[B"}}, nil
+	case MethodIPackageInstallerSessionRemoveFile:
+		return binder.MethodMetadata{Code: TransactionIPackageInstallerSessionRemoveFile, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodIPackageInstallerSessionIsMultiPackage:
+		return binder.MethodMetadata{Code: TransactionIPackageInstallerSessionIsMultiPackage, Signature: []string{}}, nil
+	case MethodIPackageInstallerSessionGetChildSessionIds:
+		return binder.MethodMetadata{Code: TransactionIPackageInstallerSessionGetChildSessionIds, Signature: []string{}}, nil
+	case MethodIPackageInstallerSessionAddChildSessionId:
+		return binder.MethodMetadata{Code: TransactionIPackageInstallerSessionAddChildSessionId, Signature: []string{"I"}}, nil
+	case MethodIPackageInstallerSessionRemoveChildSessionId:
+		return binder.MethodMetadata{Code: TransactionIPackageInstallerSessionRemoveChildSessionId, Signature: []string{"I"}}, nil
+	case MethodIPackageInstallerSessionGetParentSessionId:
+		return binder.MethodMetadata{Code: TransactionIPackageInstallerSessionGetParentSessionId, Signature: []string{}}, nil
+	case MethodIPackageInstallerSessionIsStaged:
+		return binder.MethodMetadata{Code: TransactionIPackageInstallerSessionIsStaged, Signature: []string{}}, nil
+	case MethodIPackageInstallerSessionGetInstallFlags:
+		return binder.MethodMetadata{Code: TransactionIPackageInstallerSessionGetInstallFlags, Signature: []string{}}, nil
+	case MethodIPackageInstallerSessionRequestUserPreapproval:
+		return binder.MethodMetadata{Code: TransactionIPackageInstallerSessionRequestUserPreapproval, Signature: []string{"Landroid/content/pm/PackageInstaller$PreapprovalDetails;", "Landroid/content/IntentSender;"}}, nil
+	case MethodIPackageInstallerSessionIsApplicationEnabledSettingPersistent:
+		return binder.MethodMetadata{Code: TransactionIPackageInstallerSessionIsApplicationEnabledSettingPersistent, Signature: []string{}}, nil
+	case MethodIPackageInstallerSessionIsRequestUpdateOwnership:
+		return binder.MethodMetadata{Code: TransactionIPackageInstallerSessionIsRequestUpdateOwnership, Signature: []string{}}, nil
+	case MethodIPackageInstallerSessionGetAppMetadataFd:
+		return binder.MethodMetadata{Code: TransactionIPackageInstallerSessionGetAppMetadataFd, Signature: []string{}}, nil
+	case MethodIPackageInstallerSessionOpenWriteAppMetadata:
+		return binder.MethodMetadata{Code: TransactionIPackageInstallerSessionOpenWriteAppMetadata, Signature: []string{}}, nil
+	case MethodIPackageInstallerSessionRemoveAppMetadata:
+		return binder.MethodMetadata{Code: TransactionIPackageInstallerSessionRemoveAppMetadata, Signature: []string{}}, nil
+	case MethodIPackageInstallerSessionSetPreVerifiedDomains:
+		return binder.MethodMetadata{Code: TransactionIPackageInstallerSessionSetPreVerifiedDomains, Signature: []string{"Landroid/content/pm/verify/domain/DomainSet;"}}, nil
+	case MethodIPackageInstallerSessionGetPreVerifiedDomains:
+		return binder.MethodMetadata{Code: TransactionIPackageInstallerSessionGetPreVerifiedDomains, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *PackageInstallerSessionStub) OnTransaction(

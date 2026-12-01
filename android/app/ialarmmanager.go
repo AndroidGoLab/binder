@@ -81,6 +81,15 @@ func (p *AlarmManagerProxy) Set(
 	workSource os.WorkSource,
 	alarmClock AlarmManagerAlarmClockInfo,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAlarmManager, MethodIAlarmManagerSet)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerSet, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "J", "J", "J", "I", "Landroid/app/PendingIntent;", "Landroid/app/IAlarmListener;", "Ljava/lang/String;", "Landroid/os/WorkSource;", "Landroid/app/AlarmManager$AlarmClockInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerSet, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -88,28 +97,12 @@ func (p *AlarmManagerProxy) Set(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAlarmManager+"."+MethodIAlarmManagerSet, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAlarmManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAlarmManager, MethodIAlarmManagerSet)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"J",
-		"J",
-		"J",
-		"I",
-		"Landroid/app/PendingIntent;",
-		"Landroid/app/IAlarmListener;",
-		"Ljava/lang/String;",
-		"Landroid/os/WorkSource;",
-		"Landroid/app/AlarmManager$AlarmClockInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(type_)
 		_data.WriteInt64(triggerAtTime)
@@ -133,11 +126,10 @@ func (p *AlarmManagerProxy) Set(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerSet, _di, _err)
 				}
 			case 0:
@@ -176,13 +168,7 @@ func (p *AlarmManagerProxy) Set(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAlarmManager, MethodIAlarmManagerSet)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAlarmManager, MethodIAlarmManagerSet, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -217,6 +203,14 @@ func (p *AlarmManagerProxy) SetTime(
 	ctx context.Context,
 	millis int64,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAlarmManager, MethodIAlarmManagerSetTime)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerSetTime, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerSetTime, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -224,19 +218,13 @@ func (p *AlarmManagerProxy) SetTime(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAlarmManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAlarmManager, MethodIAlarmManagerSetTime)
-	_compiledDescs := []string{
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(millis)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerSetTime, _di, _err)
 				}
 			case 0:
@@ -244,13 +232,7 @@ func (p *AlarmManagerProxy) SetTime(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAlarmManager, MethodIAlarmManagerSetTime)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAlarmManager, MethodIAlarmManagerSetTime, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -282,6 +264,14 @@ func (p *AlarmManagerProxy) SetTimeZone(
 	ctx context.Context,
 	zone string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAlarmManager, MethodIAlarmManagerSetTimeZone)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerSetTimeZone, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerSetTimeZone, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -289,19 +279,13 @@ func (p *AlarmManagerProxy) SetTimeZone(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAlarmManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAlarmManager, MethodIAlarmManagerSetTimeZone)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(zone)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerSetTimeZone, _di, _err)
 				}
 			case 0:
@@ -309,13 +293,7 @@ func (p *AlarmManagerProxy) SetTimeZone(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAlarmManager, MethodIAlarmManagerSetTimeZone)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAlarmManager, MethodIAlarmManagerSetTimeZone, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -343,25 +321,27 @@ func (p *AlarmManagerProxy) Remove(
 	operation PendingIntent,
 	listener IAlarmListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAlarmManager, MethodIAlarmManagerRemove)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerRemove, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/PendingIntent;", "Landroid/app/IAlarmListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerRemove, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAlarmManager+"."+MethodIAlarmManagerRemove, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAlarmManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAlarmManager, MethodIAlarmManagerRemove)
-	_compiledDescs := []string{
-		"Landroid/app/PendingIntent;",
-		"Landroid/app/IAlarmListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := operation.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -370,11 +350,10 @@ func (p *AlarmManagerProxy) Remove(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerRemove, _di, _err)
 				}
 			case 0:
@@ -389,13 +368,7 @@ func (p *AlarmManagerProxy) Remove(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAlarmManager, MethodIAlarmManagerRemove)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAlarmManager, MethodIAlarmManagerRemove, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -430,6 +403,14 @@ func (p *AlarmManagerProxy) RemoveAll(
 	ctx context.Context,
 	packageName string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAlarmManager, MethodIAlarmManagerRemoveAll)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerRemoveAll, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerRemoveAll, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -437,19 +418,13 @@ func (p *AlarmManagerProxy) RemoveAll(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAlarmManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAlarmManager, MethodIAlarmManagerRemoveAll)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerRemoveAll, _di, _err)
 				}
 			case 0:
@@ -457,13 +432,7 @@ func (p *AlarmManagerProxy) RemoveAll(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAlarmManager, MethodIAlarmManagerRemoveAll)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAlarmManager, MethodIAlarmManagerRemoveAll, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -489,6 +458,14 @@ func (p *AlarmManagerProxy) RemoveAll(
 func (p *AlarmManagerProxy) GetNextWakeFromIdleTime(
 	ctx context.Context,
 ) (_result int64, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAlarmManager, MethodIAlarmManagerGetNextWakeFromIdleTime)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerGetNextWakeFromIdleTime, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerGetNextWakeFromIdleTime, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -496,13 +473,18 @@ func (p *AlarmManagerProxy) GetNextWakeFromIdleTime(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAlarmManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAlarmManager, MethodIAlarmManagerGetNextWakeFromIdleTime)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAlarmManager, MethodIAlarmManagerGetNextWakeFromIdleTime, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerGetNextWakeFromIdleTime, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -533,6 +515,14 @@ func (p *AlarmManagerProxy) GetNextWakeFromIdleTime(
 func (p *AlarmManagerProxy) GetNextAlarmClock(
 	ctx context.Context,
 ) (_result AlarmManagerAlarmClockInfo, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAlarmManager, MethodIAlarmManagerGetNextAlarmClock)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerGetNextAlarmClock, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerGetNextAlarmClock, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -541,19 +531,13 @@ func (p *AlarmManagerProxy) GetNextAlarmClock(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAlarmManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAlarmManager, MethodIAlarmManagerGetNextAlarmClock)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerGetNextAlarmClock, _di, _err)
 				}
 			case 0:
@@ -561,13 +545,7 @@ func (p *AlarmManagerProxy) GetNextAlarmClock(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAlarmManager, MethodIAlarmManagerGetNextAlarmClock)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAlarmManager, MethodIAlarmManagerGetNextAlarmClock, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -604,6 +582,14 @@ func (p *AlarmManagerProxy) CanScheduleExactAlarms(
 	ctx context.Context,
 	packageName string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAlarmManager, MethodIAlarmManagerCanScheduleExactAlarms)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerCanScheduleExactAlarms, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerCanScheduleExactAlarms, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -611,19 +597,13 @@ func (p *AlarmManagerProxy) CanScheduleExactAlarms(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAlarmManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAlarmManager, MethodIAlarmManagerCanScheduleExactAlarms)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerCanScheduleExactAlarms, _di, _err)
 				}
 			case 0:
@@ -631,13 +611,7 @@ func (p *AlarmManagerProxy) CanScheduleExactAlarms(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAlarmManager, MethodIAlarmManagerCanScheduleExactAlarms)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAlarmManager, MethodIAlarmManagerCanScheduleExactAlarms, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -669,6 +643,14 @@ func (p *AlarmManagerProxy) HasScheduleExactAlarm(
 	ctx context.Context,
 	packageName string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAlarmManager, MethodIAlarmManagerHasScheduleExactAlarm)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerHasScheduleExactAlarm, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerHasScheduleExactAlarm, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -677,21 +659,14 @@ func (p *AlarmManagerProxy) HasScheduleExactAlarm(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAlarmManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAlarmManager, MethodIAlarmManagerHasScheduleExactAlarm)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerHasScheduleExactAlarm, _di, _err)
 				}
 			case 0:
@@ -701,13 +676,7 @@ func (p *AlarmManagerProxy) HasScheduleExactAlarm(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAlarmManager, MethodIAlarmManagerHasScheduleExactAlarm)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAlarmManager, MethodIAlarmManagerHasScheduleExactAlarm, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -738,6 +707,14 @@ func (p *AlarmManagerProxy) HasScheduleExactAlarm(
 func (p *AlarmManagerProxy) GetConfigVersion(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAlarmManager, MethodIAlarmManagerGetConfigVersion)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerGetConfigVersion, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerGetConfigVersion, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -745,13 +722,18 @@ func (p *AlarmManagerProxy) GetConfigVersion(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAlarmManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAlarmManager, MethodIAlarmManagerGetConfigVersion)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAlarmManager, MethodIAlarmManagerGetConfigVersion, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAlarmManager+"."+MethodIAlarmManagerGetConfigVersion, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -787,9 +769,49 @@ type AlarmManagerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*AlarmManagerStub)(nil)
+var _ binder.MethodResolver = (*AlarmManagerStub)(nil)
 
 func (s *AlarmManagerStub) Descriptor() string {
 	return DescriptorIAlarmManager
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*AlarmManagerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIAlarmManager {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIAlarmManager, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIAlarmManagerSet:
+		return binder.MethodMetadata{Code: TransactionIAlarmManagerSet, Signature: []string{"Ljava/lang/String;", "I", "J", "J", "J", "I", "Landroid/app/PendingIntent;", "Landroid/app/IAlarmListener;", "Ljava/lang/String;", "Landroid/os/WorkSource;", "Landroid/app/AlarmManager$AlarmClockInfo;"}}, nil
+	case MethodIAlarmManagerSetTime:
+		return binder.MethodMetadata{Code: TransactionIAlarmManagerSetTime, Signature: []string{"J"}}, nil
+	case MethodIAlarmManagerSetTimeZone:
+		return binder.MethodMetadata{Code: TransactionIAlarmManagerSetTimeZone, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIAlarmManagerRemove:
+		return binder.MethodMetadata{Code: TransactionIAlarmManagerRemove, Signature: []string{"Landroid/app/PendingIntent;", "Landroid/app/IAlarmListener;"}}, nil
+	case MethodIAlarmManagerRemoveAll:
+		return binder.MethodMetadata{Code: TransactionIAlarmManagerRemoveAll, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIAlarmManagerGetNextWakeFromIdleTime:
+		return binder.MethodMetadata{Code: TransactionIAlarmManagerGetNextWakeFromIdleTime, Signature: []string{}}, nil
+	case MethodIAlarmManagerGetNextAlarmClock:
+		return binder.MethodMetadata{Code: TransactionIAlarmManagerGetNextAlarmClock, Signature: []string{"I"}}, nil
+	case MethodIAlarmManagerCanScheduleExactAlarms:
+		return binder.MethodMetadata{Code: TransactionIAlarmManagerCanScheduleExactAlarms, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIAlarmManagerHasScheduleExactAlarm:
+		return binder.MethodMetadata{Code: TransactionIAlarmManagerHasScheduleExactAlarm, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIAlarmManagerGetConfigVersion:
+		return binder.MethodMetadata{Code: TransactionIAlarmManagerGetConfigVersion, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *AlarmManagerStub) OnTransaction(

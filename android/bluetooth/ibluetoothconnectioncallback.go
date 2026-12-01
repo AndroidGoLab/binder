@@ -47,6 +47,14 @@ func (p *BluetoothConnectionCallbackProxy) OnDeviceConnected(
 	ctx context.Context,
 	device BluetoothDevice,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothConnectionCallback, MethodIBluetoothConnectionCallbackOnDeviceConnected)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBluetoothConnectionCallback+"."+MethodIBluetoothConnectionCallbackOnDeviceConnected, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBluetoothConnectionCallback+"."+MethodIBluetoothConnectionCallbackOnDeviceConnected, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -54,22 +62,16 @@ func (p *BluetoothConnectionCallbackProxy) OnDeviceConnected(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothConnectionCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothConnectionCallback, MethodIBluetoothConnectionCallbackOnDeviceConnected)
-	_compiledDescs := []string{
-		"Landroid/bluetooth/BluetoothDevice;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothConnectionCallback+"."+MethodIBluetoothConnectionCallbackOnDeviceConnected, _di, _err)
 				}
 			case 0:
@@ -80,13 +82,7 @@ func (p *BluetoothConnectionCallbackProxy) OnDeviceConnected(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothConnectionCallback, MethodIBluetoothConnectionCallbackOnDeviceConnected)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothConnectionCallback, MethodIBluetoothConnectionCallbackOnDeviceConnected, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -103,6 +99,14 @@ func (p *BluetoothConnectionCallbackProxy) OnDeviceDisconnected(
 	device BluetoothDevice,
 	hciReason int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothConnectionCallback, MethodIBluetoothConnectionCallbackOnDeviceDisconnected)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBluetoothConnectionCallback+"."+MethodIBluetoothConnectionCallbackOnDeviceDisconnected, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBluetoothConnectionCallback+"."+MethodIBluetoothConnectionCallbackOnDeviceDisconnected, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -110,24 +114,17 @@ func (p *BluetoothConnectionCallbackProxy) OnDeviceDisconnected(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothConnectionCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothConnectionCallback, MethodIBluetoothConnectionCallbackOnDeviceDisconnected)
-	_compiledDescs := []string{
-		"Landroid/bluetooth/BluetoothDevice;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(hciReason)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothConnectionCallback+"."+MethodIBluetoothConnectionCallbackOnDeviceDisconnected, _di, _err)
 				}
 			case 0:
@@ -140,13 +137,7 @@ func (p *BluetoothConnectionCallbackProxy) OnDeviceDisconnected(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothConnectionCallback, MethodIBluetoothConnectionCallbackOnDeviceDisconnected)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothConnectionCallback, MethodIBluetoothConnectionCallbackOnDeviceDisconnected, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -166,9 +157,33 @@ type BluetoothConnectionCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*BluetoothConnectionCallbackStub)(nil)
+var _ binder.MethodResolver = (*BluetoothConnectionCallbackStub)(nil)
 
 func (s *BluetoothConnectionCallbackStub) Descriptor() string {
 	return DescriptorIBluetoothConnectionCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*BluetoothConnectionCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIBluetoothConnectionCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIBluetoothConnectionCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIBluetoothConnectionCallbackOnDeviceConnected:
+		return binder.MethodMetadata{Code: TransactionIBluetoothConnectionCallbackOnDeviceConnected, Signature: []string{"Landroid/bluetooth/BluetoothDevice;"}}, nil
+	case MethodIBluetoothConnectionCallbackOnDeviceDisconnected:
+		return binder.MethodMetadata{Code: TransactionIBluetoothConnectionCallbackOnDeviceDisconnected, Signature: []string{"Landroid/bluetooth/BluetoothDevice;", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *BluetoothConnectionCallbackStub) OnTransaction(

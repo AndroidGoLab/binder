@@ -47,6 +47,14 @@ var _ IBackAnimationRunner = (*BackAnimationRunnerProxy)(nil)
 func (p *BackAnimationRunnerProxy) OnAnimationCancelled(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBackAnimationRunner, MethodIBackAnimationRunnerOnAnimationCancelled)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBackAnimationRunner+"."+MethodIBackAnimationRunnerOnAnimationCancelled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBackAnimationRunner+"."+MethodIBackAnimationRunnerOnAnimationCancelled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -54,13 +62,18 @@ func (p *BackAnimationRunnerProxy) OnAnimationCancelled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBackAnimationRunner)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackAnimationRunner, MethodIBackAnimationRunnerOnAnimationCancelled)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackAnimationRunner, MethodIBackAnimationRunnerOnAnimationCancelled, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBackAnimationRunner+"."+MethodIBackAnimationRunnerOnAnimationCancelled, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -79,27 +92,27 @@ func (p *BackAnimationRunnerProxy) OnAnimationStart(
 	nonApps []types.RemoteAnimationTarget,
 	finishedCallback IBackAnimationFinishedCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBackAnimationRunner, MethodIBackAnimationRunnerOnAnimationStart)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBackAnimationRunner+"."+MethodIBackAnimationRunnerOnAnimationStart, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[Landroid/view/RemoteAnimationTarget;", "[Landroid/view/RemoteAnimationTarget;", "[Landroid/view/RemoteAnimationTarget;", "Landroid/window/IBackAnimationFinishedCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBackAnimationRunner+"."+MethodIBackAnimationRunnerOnAnimationStart, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackAnimationRunner+"."+MethodIBackAnimationRunnerOnAnimationStart, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBackAnimationRunner)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackAnimationRunner, MethodIBackAnimationRunnerOnAnimationStart)
-	_compiledDescs := []string{
-		"[Landroid/view/RemoteAnimationTarget;",
-		"[Landroid/view/RemoteAnimationTarget;",
-		"[Landroid/view/RemoteAnimationTarget;",
-		"Landroid/window/IBackAnimationFinishedCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if apps == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -137,11 +150,10 @@ func (p *BackAnimationRunnerProxy) OnAnimationStart(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBackAnimationRunner+"."+MethodIBackAnimationRunnerOnAnimationStart, _di, _err)
 				}
 			case 0:
@@ -187,13 +199,7 @@ func (p *BackAnimationRunnerProxy) OnAnimationStart(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackAnimationRunner, MethodIBackAnimationRunnerOnAnimationStart)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackAnimationRunner, MethodIBackAnimationRunnerOnAnimationStart, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -213,9 +219,33 @@ type BackAnimationRunnerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*BackAnimationRunnerStub)(nil)
+var _ binder.MethodResolver = (*BackAnimationRunnerStub)(nil)
 
 func (s *BackAnimationRunnerStub) Descriptor() string {
 	return DescriptorIBackAnimationRunner
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*BackAnimationRunnerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIBackAnimationRunner {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIBackAnimationRunner, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIBackAnimationRunnerOnAnimationCancelled:
+		return binder.MethodMetadata{Code: TransactionIBackAnimationRunnerOnAnimationCancelled, Signature: []string{}}, nil
+	case MethodIBackAnimationRunnerOnAnimationStart:
+		return binder.MethodMetadata{Code: TransactionIBackAnimationRunnerOnAnimationStart, Signature: []string{"[Landroid/view/RemoteAnimationTarget;", "[Landroid/view/RemoteAnimationTarget;", "[Landroid/view/RemoteAnimationTarget;", "Landroid/window/IBackAnimationFinishedCallback;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *BackAnimationRunnerStub) OnTransaction(

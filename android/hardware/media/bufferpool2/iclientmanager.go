@@ -47,33 +47,35 @@ func (p *ClientManagerProxy) RegisterSender(
 	ctx context.Context,
 	bufferPool IAccessor,
 ) (_result IClientManagerRegistration, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIClientManager, MethodIClientManagerRegisterSender, binder.MethodMetadata{Code: TransactionIClientManagerRegisterSender, Signature: []string{"Landroid/hardware/media/bufferpool2/IAccessor;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIClientManager+"."+MethodIClientManagerRegisterSender, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/media/bufferpool2/IAccessor;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIClientManager+"."+MethodIClientManagerRegisterSender, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClientManager+"."+MethodIClientManagerRegisterSender, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIClientManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIClientManager, MethodIClientManagerRegisterSender)
-	_compiledDescs := []string{
-		"Landroid/hardware/media/bufferpool2/IAccessor;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(bufferPool), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIClientManager+"."+MethodIClientManagerRegisterSender, _di, _err)
 				}
 			case 0:
@@ -83,13 +85,7 @@ func (p *ClientManagerProxy) RegisterSender(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIClientManager, MethodIClientManagerRegisterSender, TransactionIClientManagerRegisterSender)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIClientManager, MethodIClientManagerRegisterSender, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -134,33 +130,35 @@ func (p *ClientManagerProxy) RegisterPassiveSender(
 	ctx context.Context,
 	bufferPool IAccessor,
 ) (_result IClientManagerRegistration, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIClientManager, MethodIClientManagerRegisterPassiveSender, binder.MethodMetadata{Code: TransactionIClientManagerRegisterPassiveSender, Signature: []string{"Landroid/hardware/media/bufferpool2/IAccessor;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIClientManager+"."+MethodIClientManagerRegisterPassiveSender, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/media/bufferpool2/IAccessor;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIClientManager+"."+MethodIClientManagerRegisterPassiveSender, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClientManager+"."+MethodIClientManagerRegisterPassiveSender, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIClientManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIClientManager, MethodIClientManagerRegisterPassiveSender)
-	_compiledDescs := []string{
-		"Landroid/hardware/media/bufferpool2/IAccessor;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(bufferPool), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIClientManager+"."+MethodIClientManagerRegisterPassiveSender, _di, _err)
 				}
 			case 0:
@@ -170,13 +168,7 @@ func (p *ClientManagerProxy) RegisterPassiveSender(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIClientManager, MethodIClientManagerRegisterPassiveSender, TransactionIClientManagerRegisterPassiveSender)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIClientManager, MethodIClientManagerRegisterPassiveSender, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -225,9 +217,33 @@ type ClientManagerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ClientManagerStub)(nil)
+var _ binder.MethodResolver = (*ClientManagerStub)(nil)
 
 func (s *ClientManagerStub) Descriptor() string {
 	return DescriptorIClientManager
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ClientManagerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIClientManager {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIClientManager, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIClientManagerRegisterSender:
+		return binder.MethodMetadata{Code: TransactionIClientManagerRegisterSender, Signature: []string{"Landroid/hardware/media/bufferpool2/IAccessor;"}}, nil
+	case MethodIClientManagerRegisterPassiveSender:
+		return binder.MethodMetadata{Code: TransactionIClientManagerRegisterPassiveSender, Signature: []string{"Landroid/hardware/media/bufferpool2/IAccessor;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ClientManagerStub) OnTransaction(

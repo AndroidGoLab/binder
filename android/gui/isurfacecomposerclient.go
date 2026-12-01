@@ -80,27 +80,27 @@ func (p *SurfaceComposerClientProxy) CreateSurface(
 	parent binder.IBinder,
 	metadata LayerMetadata,
 ) (_result CreateSurfaceResult, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISurfaceComposerClient, MethodISurfaceComposerClientCreateSurface)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientCreateSurface, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Landroid/os/IBinder;", "Landroid/gui/LayerMetadata;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientCreateSurface, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientCreateSurface, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISurfaceComposerClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISurfaceComposerClient, MethodISurfaceComposerClientCreateSurface)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"Landroid/os/IBinder;",
-		"Landroid/gui/LayerMetadata;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(name)
 		_data.WriteInt32(flags)
 		if _err := binder.WriteBinderToParcel(ctx, _data, parent, p.Remote.Transport()); _err != nil {
@@ -111,11 +111,10 @@ func (p *SurfaceComposerClientProxy) CreateSurface(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientCreateSurface, _di, _err)
 				}
 			case 0:
@@ -134,13 +133,7 @@ func (p *SurfaceComposerClientProxy) CreateSurface(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposerClient, MethodISurfaceComposerClientCreateSurface)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposerClient, MethodISurfaceComposerClientCreateSurface, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -185,33 +178,35 @@ func (p *SurfaceComposerClientProxy) ClearLayerFrameStats(
 	ctx context.Context,
 	handle binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISurfaceComposerClient, MethodISurfaceComposerClientClearLayerFrameStats)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientClearLayerFrameStats, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientClearLayerFrameStats, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientClearLayerFrameStats, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISurfaceComposerClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISurfaceComposerClient, MethodISurfaceComposerClientClearLayerFrameStats)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, handle, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientClearLayerFrameStats, _di, _err)
 				}
 			case 0:
@@ -221,13 +216,7 @@ func (p *SurfaceComposerClientProxy) ClearLayerFrameStats(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposerClient, MethodISurfaceComposerClientClearLayerFrameStats)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposerClient, MethodISurfaceComposerClientClearLayerFrameStats, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -262,33 +251,35 @@ func (p *SurfaceComposerClientProxy) GetLayerFrameStats(
 	ctx context.Context,
 	handle binder.IBinder,
 ) (_result FrameStats, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISurfaceComposerClient, MethodISurfaceComposerClientGetLayerFrameStats)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientGetLayerFrameStats, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientGetLayerFrameStats, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientGetLayerFrameStats, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISurfaceComposerClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISurfaceComposerClient, MethodISurfaceComposerClientGetLayerFrameStats)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, handle, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientGetLayerFrameStats, _di, _err)
 				}
 			case 0:
@@ -298,13 +289,7 @@ func (p *SurfaceComposerClientProxy) GetLayerFrameStats(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposerClient, MethodISurfaceComposerClientGetLayerFrameStats)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposerClient, MethodISurfaceComposerClientGetLayerFrameStats, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -349,33 +334,35 @@ func (p *SurfaceComposerClientProxy) MirrorSurface(
 	ctx context.Context,
 	mirrorFromHandle binder.IBinder,
 ) (_result CreateSurfaceResult, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISurfaceComposerClient, MethodISurfaceComposerClientMirrorSurface)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientMirrorSurface, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientMirrorSurface, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientMirrorSurface, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISurfaceComposerClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISurfaceComposerClient, MethodISurfaceComposerClientMirrorSurface)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, mirrorFromHandle, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientMirrorSurface, _di, _err)
 				}
 			case 0:
@@ -385,13 +372,7 @@ func (p *SurfaceComposerClientProxy) MirrorSurface(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposerClient, MethodISurfaceComposerClientMirrorSurface)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposerClient, MethodISurfaceComposerClientMirrorSurface, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -436,31 +417,33 @@ func (p *SurfaceComposerClientProxy) MirrorDisplay(
 	ctx context.Context,
 	displayId int64,
 ) (_result CreateSurfaceResult, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISurfaceComposerClient, MethodISurfaceComposerClientMirrorDisplay)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientMirrorDisplay, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientMirrorDisplay, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientMirrorDisplay, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISurfaceComposerClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISurfaceComposerClient, MethodISurfaceComposerClientMirrorDisplay)
-	_compiledDescs := []string{
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(displayId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientMirrorDisplay, _di, _err)
 				}
 			case 0:
@@ -468,13 +451,7 @@ func (p *SurfaceComposerClientProxy) MirrorDisplay(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposerClient, MethodISurfaceComposerClientMirrorDisplay)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposerClient, MethodISurfaceComposerClientMirrorDisplay, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -518,6 +495,14 @@ func (p *SurfaceComposerClientProxy) MirrorDisplay(
 func (p *SurfaceComposerClientProxy) GetSchedulingPolicy(
 	ctx context.Context,
 ) (_result SchedulingPolicy, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISurfaceComposerClient, MethodISurfaceComposerClientGetSchedulingPolicy)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientGetSchedulingPolicy, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientGetSchedulingPolicy, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -525,13 +510,18 @@ func (p *SurfaceComposerClientProxy) GetSchedulingPolicy(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISurfaceComposerClient)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceComposerClient, MethodISurfaceComposerClientGetSchedulingPolicy)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceComposerClient, MethodISurfaceComposerClientGetSchedulingPolicy, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceComposerClient+"."+MethodISurfaceComposerClientGetSchedulingPolicy, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -572,9 +562,41 @@ type SurfaceComposerClientStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SurfaceComposerClientStub)(nil)
+var _ binder.MethodResolver = (*SurfaceComposerClientStub)(nil)
 
 func (s *SurfaceComposerClientStub) Descriptor() string {
 	return DescriptorISurfaceComposerClient
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SurfaceComposerClientStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISurfaceComposerClient {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISurfaceComposerClient, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISurfaceComposerClientCreateSurface:
+		return binder.MethodMetadata{Code: TransactionISurfaceComposerClientCreateSurface, Signature: []string{"Ljava/lang/String;", "I", "Landroid/os/IBinder;", "Landroid/gui/LayerMetadata;"}}, nil
+	case MethodISurfaceComposerClientClearLayerFrameStats:
+		return binder.MethodMetadata{Code: TransactionISurfaceComposerClientClearLayerFrameStats, Signature: []string{"Landroid/os/IBinder;"}}, nil
+	case MethodISurfaceComposerClientGetLayerFrameStats:
+		return binder.MethodMetadata{Code: TransactionISurfaceComposerClientGetLayerFrameStats, Signature: []string{"Landroid/os/IBinder;"}}, nil
+	case MethodISurfaceComposerClientMirrorSurface:
+		return binder.MethodMetadata{Code: TransactionISurfaceComposerClientMirrorSurface, Signature: []string{"Landroid/os/IBinder;"}}, nil
+	case MethodISurfaceComposerClientMirrorDisplay:
+		return binder.MethodMetadata{Code: TransactionISurfaceComposerClientMirrorDisplay, Signature: []string{"J"}}, nil
+	case MethodISurfaceComposerClientGetSchedulingPolicy:
+		return binder.MethodMetadata{Code: TransactionISurfaceComposerClientGetSchedulingPolicy, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SurfaceComposerClientStub) OnTransaction(

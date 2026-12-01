@@ -44,6 +44,14 @@ func (p *StatsProxy) ReportVendorAtom(
 	ctx context.Context,
 	vendorAtom VendorAtom,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIStats, MethodIStatsReportVendorAtom, binder.MethodMetadata{Code: TransactionIStatsReportVendorAtom, Signature: []string{"Landroid/frameworks/stats/VendorAtom;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIStats+"."+MethodIStatsReportVendorAtom, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/frameworks/stats/VendorAtom;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIStats+"."+MethodIStatsReportVendorAtom, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -51,22 +59,16 @@ func (p *StatsProxy) ReportVendorAtom(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStats, MethodIStatsReportVendorAtom)
-	_compiledDescs := []string{
-		"Landroid/frameworks/stats/VendorAtom;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := vendorAtom.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStats+"."+MethodIStatsReportVendorAtom, _di, _err)
 				}
 			case 0:
@@ -77,13 +79,7 @@ func (p *StatsProxy) ReportVendorAtom(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStats, MethodIStatsReportVendorAtom, TransactionIStatsReportVendorAtom)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStats, MethodIStatsReportVendorAtom, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -103,9 +99,31 @@ type StatsStub struct {
 }
 
 var _ binder.TransactionReceiver = (*StatsStub)(nil)
+var _ binder.MethodResolver = (*StatsStub)(nil)
 
 func (s *StatsStub) Descriptor() string {
 	return DescriptorIStats
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*StatsStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIStats {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIStats, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIStatsReportVendorAtom:
+		return binder.MethodMetadata{Code: TransactionIStatsReportVendorAtom, Signature: []string{"Landroid/frameworks/stats/VendorAtom;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *StatsStub) OnTransaction(

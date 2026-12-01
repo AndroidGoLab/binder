@@ -47,33 +47,35 @@ func (p *GnssNavigationMessageInterfaceProxy) SetCallback(
 	ctx context.Context,
 	callback IGnssNavigationMessageCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIGnssNavigationMessageInterface, MethodIGnssNavigationMessageInterfaceSetCallback, binder.MethodMetadata{Code: TransactionIGnssNavigationMessageInterfaceSetCallback, Signature: []string{"Landroid/hardware/gnss/IGnssNavigationMessageCallback;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGnssNavigationMessageInterface+"."+MethodIGnssNavigationMessageInterfaceSetCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/gnss/IGnssNavigationMessageCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGnssNavigationMessageInterface+"."+MethodIGnssNavigationMessageInterfaceSetCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssNavigationMessageInterface+"."+MethodIGnssNavigationMessageInterfaceSetCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIGnssNavigationMessageInterface)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssNavigationMessageInterface, MethodIGnssNavigationMessageInterfaceSetCallback)
-	_compiledDescs := []string{
-		"Landroid/hardware/gnss/IGnssNavigationMessageCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnssNavigationMessageInterface+"."+MethodIGnssNavigationMessageInterfaceSetCallback, _di, _err)
 				}
 			case 0:
@@ -83,13 +85,7 @@ func (p *GnssNavigationMessageInterfaceProxy) SetCallback(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssNavigationMessageInterface, MethodIGnssNavigationMessageInterfaceSetCallback, TransactionIGnssNavigationMessageInterfaceSetCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssNavigationMessageInterface, MethodIGnssNavigationMessageInterfaceSetCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -123,6 +119,14 @@ func (p *GnssNavigationMessageInterfaceProxy) SetCallback(
 func (p *GnssNavigationMessageInterfaceProxy) Close(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIGnssNavigationMessageInterface, MethodIGnssNavigationMessageInterfaceClose, binder.MethodMetadata{Code: TransactionIGnssNavigationMessageInterfaceClose, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGnssNavigationMessageInterface+"."+MethodIGnssNavigationMessageInterfaceClose, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGnssNavigationMessageInterface+"."+MethodIGnssNavigationMessageInterfaceClose, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -130,13 +134,18 @@ func (p *GnssNavigationMessageInterfaceProxy) Close(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGnssNavigationMessageInterface)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssNavigationMessageInterface, MethodIGnssNavigationMessageInterfaceClose, TransactionIGnssNavigationMessageInterfaceClose)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssNavigationMessageInterface, MethodIGnssNavigationMessageInterfaceClose, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnssNavigationMessageInterface+"."+MethodIGnssNavigationMessageInterfaceClose, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -167,9 +176,33 @@ type GnssNavigationMessageInterfaceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*GnssNavigationMessageInterfaceStub)(nil)
+var _ binder.MethodResolver = (*GnssNavigationMessageInterfaceStub)(nil)
 
 func (s *GnssNavigationMessageInterfaceStub) Descriptor() string {
 	return DescriptorIGnssNavigationMessageInterface
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*GnssNavigationMessageInterfaceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIGnssNavigationMessageInterface {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIGnssNavigationMessageInterface, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIGnssNavigationMessageInterfaceSetCallback:
+		return binder.MethodMetadata{Code: TransactionIGnssNavigationMessageInterfaceSetCallback, Signature: []string{"Landroid/hardware/gnss/IGnssNavigationMessageCallback;"}}, nil
+	case MethodIGnssNavigationMessageInterfaceClose:
+		return binder.MethodMetadata{Code: TransactionIGnssNavigationMessageInterfaceClose, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *GnssNavigationMessageInterfaceStub) OnTransaction(

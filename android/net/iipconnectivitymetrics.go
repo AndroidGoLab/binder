@@ -56,6 +56,14 @@ func (p *IpConnectivityMetricsProxy) LogEvent(
 	ctx context.Context,
 	event ConnectivityMetricsEvent,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsLogEvent)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsLogEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/ConnectivityMetricsEvent;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsLogEvent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -63,22 +71,16 @@ func (p *IpConnectivityMetricsProxy) LogEvent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIpConnectivityMetrics)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsLogEvent)
-	_compiledDescs := []string{
-		"Landroid/net/ConnectivityMetricsEvent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsLogEvent, _di, _err)
 				}
 			case 0:
@@ -89,13 +91,7 @@ func (p *IpConnectivityMetricsProxy) LogEvent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsLogEvent)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsLogEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -127,6 +123,14 @@ func (p *IpConnectivityMetricsProxy) LogDefaultNetworkValidity(
 	ctx context.Context,
 	valid bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsLogDefaultNetworkValidity)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsLogDefaultNetworkValidity, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsLogDefaultNetworkValidity, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -134,19 +138,13 @@ func (p *IpConnectivityMetricsProxy) LogDefaultNetworkValidity(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIpConnectivityMetrics)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsLogDefaultNetworkValidity)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(valid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsLogDefaultNetworkValidity, _di, _err)
 				}
 			case 0:
@@ -154,13 +152,7 @@ func (p *IpConnectivityMetricsProxy) LogDefaultNetworkValidity(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsLogDefaultNetworkValidity)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsLogDefaultNetworkValidity, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -207,6 +199,14 @@ func (p *IpConnectivityMetricsProxy) LogDefaultNetworkEvent(
 	if previousNc != nil {
 		return fmt.Errorf("android.net.NetworkCapabilities previousNc: %w", parcel.ErrIncompleteCodec)
 	}
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsLogDefaultNetworkEvent)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsLogDefaultNetworkEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/Network;", "I", "Z", "Landroid/net/LinkProperties;", "Landroid/net/NetworkCapabilities;", "Landroid/net/Network;", "I", "Landroid/net/LinkProperties;", "Landroid/net/NetworkCapabilities;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsLogDefaultNetworkEvent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -214,20 +214,7 @@ func (p *IpConnectivityMetricsProxy) LogDefaultNetworkEvent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIpConnectivityMetrics)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsLogDefaultNetworkEvent)
-	_compiledDescs := []string{
-		"Landroid/net/Network;",
-		"I",
-		"Z",
-		"Landroid/net/LinkProperties;",
-		"Landroid/net/NetworkCapabilities;",
-		"Landroid/net/Network;",
-		"I",
-		"Landroid/net/LinkProperties;",
-		"Landroid/net/NetworkCapabilities;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := defaultNetwork.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -244,11 +231,10 @@ func (p *IpConnectivityMetricsProxy) LogDefaultNetworkEvent(
 		_data.WriteInt32(0)
 		_data.WriteInt32(0)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsLogDefaultNetworkEvent, _di, _err)
 				}
 			case 0:
@@ -278,13 +264,7 @@ func (p *IpConnectivityMetricsProxy) LogDefaultNetworkEvent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsLogDefaultNetworkEvent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsLogDefaultNetworkEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -312,35 +292,36 @@ func (p *IpConnectivityMetricsProxy) AddNetdEventCallback(
 	callerType int32,
 	callback INetdEventCallback,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsAddNetdEventCallback)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsAddNetdEventCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/net/INetdEventCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsAddNetdEventCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsAddNetdEventCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIIpConnectivityMetrics)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsAddNetdEventCallback)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/net/INetdEventCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(callerType)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsAddNetdEventCallback, _di, _err)
 				}
 			case 0:
@@ -352,13 +333,7 @@ func (p *IpConnectivityMetricsProxy) AddNetdEventCallback(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsAddNetdEventCallback)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsAddNetdEventCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -398,6 +373,14 @@ func (p *IpConnectivityMetricsProxy) RemoveNetdEventCallback(
 	ctx context.Context,
 	callerType int32,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsRemoveNetdEventCallback)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsRemoveNetdEventCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsRemoveNetdEventCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -405,19 +388,13 @@ func (p *IpConnectivityMetricsProxy) RemoveNetdEventCallback(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIpConnectivityMetrics)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsRemoveNetdEventCallback)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(callerType)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIpConnectivityMetrics+"."+MethodIIpConnectivityMetricsRemoveNetdEventCallback, _di, _err)
 				}
 			case 0:
@@ -425,13 +402,7 @@ func (p *IpConnectivityMetricsProxy) RemoveNetdEventCallback(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsRemoveNetdEventCallback)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsRemoveNetdEventCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -467,9 +438,39 @@ type IpConnectivityMetricsStub struct {
 }
 
 var _ binder.TransactionReceiver = (*IpConnectivityMetricsStub)(nil)
+var _ binder.MethodResolver = (*IpConnectivityMetricsStub)(nil)
 
 func (s *IpConnectivityMetricsStub) Descriptor() string {
 	return DescriptorIIpConnectivityMetrics
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*IpConnectivityMetricsStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIIpConnectivityMetrics {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIIpConnectivityMetrics, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIIpConnectivityMetricsLogEvent:
+		return binder.MethodMetadata{Code: TransactionIIpConnectivityMetricsLogEvent, Signature: []string{"Landroid/net/ConnectivityMetricsEvent;"}}, nil
+	case MethodIIpConnectivityMetricsLogDefaultNetworkValidity:
+		return binder.MethodMetadata{Code: TransactionIIpConnectivityMetricsLogDefaultNetworkValidity, Signature: []string{"Z"}}, nil
+	case MethodIIpConnectivityMetricsLogDefaultNetworkEvent:
+		return binder.MethodMetadata{Code: TransactionIIpConnectivityMetricsLogDefaultNetworkEvent, Signature: []string{"Landroid/net/Network;", "I", "Z", "Landroid/net/LinkProperties;", "Landroid/net/NetworkCapabilities;", "Landroid/net/Network;", "I", "Landroid/net/LinkProperties;", "Landroid/net/NetworkCapabilities;"}}, nil
+	case MethodIIpConnectivityMetricsAddNetdEventCallback:
+		return binder.MethodMetadata{Code: TransactionIIpConnectivityMetricsAddNetdEventCallback, Signature: []string{"I", "Landroid/net/INetdEventCallback;"}}, nil
+	case MethodIIpConnectivityMetricsRemoveNetdEventCallback:
+		return binder.MethodMetadata{Code: TransactionIIpConnectivityMetricsRemoveNetdEventCallback, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *IpConnectivityMetricsStub) OnTransaction(

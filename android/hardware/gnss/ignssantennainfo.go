@@ -47,33 +47,35 @@ func (p *GnssAntennaInfoProxy) SetCallback(
 	ctx context.Context,
 	callback IGnssAntennaInfoCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIGnssAntennaInfo, MethodIGnssAntennaInfoSetCallback, binder.MethodMetadata{Code: TransactionIGnssAntennaInfoSetCallback, Signature: []string{"Landroid/hardware/gnss/IGnssAntennaInfoCallback;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGnssAntennaInfo+"."+MethodIGnssAntennaInfoSetCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/gnss/IGnssAntennaInfoCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGnssAntennaInfo+"."+MethodIGnssAntennaInfoSetCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGnssAntennaInfo+"."+MethodIGnssAntennaInfoSetCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIGnssAntennaInfo)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssAntennaInfo, MethodIGnssAntennaInfoSetCallback)
-	_compiledDescs := []string{
-		"Landroid/hardware/gnss/IGnssAntennaInfoCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnssAntennaInfo+"."+MethodIGnssAntennaInfoSetCallback, _di, _err)
 				}
 			case 0:
@@ -83,13 +85,7 @@ func (p *GnssAntennaInfoProxy) SetCallback(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssAntennaInfo, MethodIGnssAntennaInfoSetCallback, TransactionIGnssAntennaInfoSetCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssAntennaInfo, MethodIGnssAntennaInfoSetCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -123,6 +119,14 @@ func (p *GnssAntennaInfoProxy) SetCallback(
 func (p *GnssAntennaInfoProxy) Close(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIGnssAntennaInfo, MethodIGnssAntennaInfoClose, binder.MethodMetadata{Code: TransactionIGnssAntennaInfoClose, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGnssAntennaInfo+"."+MethodIGnssAntennaInfoClose, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGnssAntennaInfo+"."+MethodIGnssAntennaInfoClose, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -130,13 +134,18 @@ func (p *GnssAntennaInfoProxy) Close(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGnssAntennaInfo)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssAntennaInfo, MethodIGnssAntennaInfoClose, TransactionIGnssAntennaInfoClose)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssAntennaInfo, MethodIGnssAntennaInfoClose, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnssAntennaInfo+"."+MethodIGnssAntennaInfoClose, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -167,9 +176,33 @@ type GnssAntennaInfoStub struct {
 }
 
 var _ binder.TransactionReceiver = (*GnssAntennaInfoStub)(nil)
+var _ binder.MethodResolver = (*GnssAntennaInfoStub)(nil)
 
 func (s *GnssAntennaInfoStub) Descriptor() string {
 	return DescriptorIGnssAntennaInfo
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*GnssAntennaInfoStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIGnssAntennaInfo {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIGnssAntennaInfo, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIGnssAntennaInfoSetCallback:
+		return binder.MethodMetadata{Code: TransactionIGnssAntennaInfoSetCallback, Signature: []string{"Landroid/hardware/gnss/IGnssAntennaInfoCallback;"}}, nil
+	case MethodIGnssAntennaInfoClose:
+		return binder.MethodMetadata{Code: TransactionIGnssAntennaInfoClose, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *GnssAntennaInfoStub) OnTransaction(

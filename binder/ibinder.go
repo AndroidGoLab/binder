@@ -8,6 +8,7 @@ import (
 
 // IBinder is the high-level interface to a remote Binder object.
 type IBinder interface {
+	MethodResolver
 	Transact(
 		ctx context.Context,
 		code TransactionCode,
@@ -21,7 +22,7 @@ type IBinder interface {
 	// device version or unknown method); an error wrapping
 	// ErrUnknownDescriptor means the device has no table for the
 	// descriptor at all. Only stable interfaces may then fall back to
-	// compiled codes (ResolveCodeOrCompiled).
+	// compiled codes (ResolveMethodOrCompiled).
 	ResolveCode(
 		ctx context.Context,
 		descriptor string,

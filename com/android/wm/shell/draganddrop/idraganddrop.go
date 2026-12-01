@@ -43,6 +43,14 @@ var _ IDragAndDrop = (*DragAndDropProxy)(nil)
 func (p *DragAndDropProxy) IsReadyToHandleDrag(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDragAndDrop, MethodIDragAndDropIsReadyToHandleDrag)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDragAndDrop+"."+MethodIDragAndDropIsReadyToHandleDrag, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDragAndDrop+"."+MethodIDragAndDropIsReadyToHandleDrag, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -50,13 +58,18 @@ func (p *DragAndDropProxy) IsReadyToHandleDrag(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDragAndDrop)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDragAndDrop, MethodIDragAndDropIsReadyToHandleDrag)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDragAndDrop, MethodIDragAndDropIsReadyToHandleDrag, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDragAndDrop+"."+MethodIDragAndDropIsReadyToHandleDrag, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -92,9 +105,31 @@ type DragAndDropStub struct {
 }
 
 var _ binder.TransactionReceiver = (*DragAndDropStub)(nil)
+var _ binder.MethodResolver = (*DragAndDropStub)(nil)
 
 func (s *DragAndDropStub) Descriptor() string {
 	return DescriptorIDragAndDrop
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*DragAndDropStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIDragAndDrop {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIDragAndDrop, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIDragAndDropIsReadyToHandleDrag:
+		return binder.MethodMetadata{Code: TransactionIDragAndDropIsReadyToHandleDrag, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *DragAndDropStub) OnTransaction(

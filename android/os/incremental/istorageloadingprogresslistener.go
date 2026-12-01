@@ -45,6 +45,14 @@ func (p *StorageLoadingProgressListenerProxy) OnStorageLoadingProgressChanged(
 	storageId int32,
 	progress float32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIStorageLoadingProgressListener, MethodIStorageLoadingProgressListenerOnStorageLoadingProgressChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIStorageLoadingProgressListener+"."+MethodIStorageLoadingProgressListenerOnStorageLoadingProgressChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "F"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIStorageLoadingProgressListener+"."+MethodIStorageLoadingProgressListenerOnStorageLoadingProgressChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -52,21 +60,14 @@ func (p *StorageLoadingProgressListenerProxy) OnStorageLoadingProgressChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIStorageLoadingProgressListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStorageLoadingProgressListener, MethodIStorageLoadingProgressListenerOnStorageLoadingProgressChanged)
-	_compiledDescs := []string{
-		"I",
-		"F",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(storageId)
 		_data.WriteFloat32(progress)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStorageLoadingProgressListener+"."+MethodIStorageLoadingProgressListenerOnStorageLoadingProgressChanged, _di, _err)
 				}
 			case 0:
@@ -76,13 +77,7 @@ func (p *StorageLoadingProgressListenerProxy) OnStorageLoadingProgressChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageLoadingProgressListener, MethodIStorageLoadingProgressListenerOnStorageLoadingProgressChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageLoadingProgressListener, MethodIStorageLoadingProgressListenerOnStorageLoadingProgressChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -102,9 +97,31 @@ type StorageLoadingProgressListenerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*StorageLoadingProgressListenerStub)(nil)
+var _ binder.MethodResolver = (*StorageLoadingProgressListenerStub)(nil)
 
 func (s *StorageLoadingProgressListenerStub) Descriptor() string {
 	return DescriptorIStorageLoadingProgressListener
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*StorageLoadingProgressListenerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIStorageLoadingProgressListener {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIStorageLoadingProgressListener, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIStorageLoadingProgressListenerOnStorageLoadingProgressChanged:
+		return binder.MethodMetadata{Code: TransactionIStorageLoadingProgressListenerOnStorageLoadingProgressChanged, Signature: []string{"I", "F"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *StorageLoadingProgressListenerStub) OnTransaction(

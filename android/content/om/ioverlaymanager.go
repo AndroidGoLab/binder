@@ -85,6 +85,14 @@ var _ IOverlayManager = (*OverlayManagerProxy)(nil)
 func (p *OverlayManagerProxy) GetAllOverlays(
 	ctx context.Context,
 ) (_result map[string][]OverlayInfo, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOverlayManager, MethodIOverlayManagerGetAllOverlays)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetAllOverlays, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetAllOverlays, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -93,19 +101,13 @@ func (p *OverlayManagerProxy) GetAllOverlays(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOverlayManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOverlayManager, MethodIOverlayManagerGetAllOverlays)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetAllOverlays, _di, _err)
 				}
 			case 0:
@@ -113,13 +115,7 @@ func (p *OverlayManagerProxy) GetAllOverlays(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverlayManager, MethodIOverlayManagerGetAllOverlays)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOverlayManager, MethodIOverlayManagerGetAllOverlays, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -181,6 +177,14 @@ func (p *OverlayManagerProxy) GetOverlayInfosForTarget(
 	ctx context.Context,
 	targetPackageName string,
 ) (_result []OverlayInfo, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOverlayManager, MethodIOverlayManagerGetOverlayInfosForTarget)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfosForTarget, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfosForTarget, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -189,21 +193,14 @@ func (p *OverlayManagerProxy) GetOverlayInfosForTarget(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOverlayManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOverlayManager, MethodIOverlayManagerGetOverlayInfosForTarget)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(targetPackageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfosForTarget, _di, _err)
 				}
 			case 0:
@@ -213,13 +210,7 @@ func (p *OverlayManagerProxy) GetOverlayInfosForTarget(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverlayManager, MethodIOverlayManagerGetOverlayInfosForTarget)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOverlayManager, MethodIOverlayManagerGetOverlayInfosForTarget, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -269,6 +260,14 @@ func (p *OverlayManagerProxy) GetOverlayInfo(
 	ctx context.Context,
 	packageName string,
 ) (_result OverlayInfo, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOverlayManager, MethodIOverlayManagerGetOverlayInfo)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfo, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfo, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -277,21 +276,14 @@ func (p *OverlayManagerProxy) GetOverlayInfo(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOverlayManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOverlayManager, MethodIOverlayManagerGetOverlayInfo)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfo, _di, _err)
 				}
 			case 0:
@@ -301,13 +293,7 @@ func (p *OverlayManagerProxy) GetOverlayInfo(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverlayManager, MethodIOverlayManagerGetOverlayInfo)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOverlayManager, MethodIOverlayManagerGetOverlayInfo, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -344,6 +330,14 @@ func (p *OverlayManagerProxy) GetOverlayInfoByIdentifier(
 	ctx context.Context,
 	packageName OverlayIdentifier,
 ) (_result OverlayInfo, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOverlayManager, MethodIOverlayManagerGetOverlayInfoByIdentifier)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfoByIdentifier, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/om/OverlayIdentifier;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfoByIdentifier, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -352,24 +346,17 @@ func (p *OverlayManagerProxy) GetOverlayInfoByIdentifier(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOverlayManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOverlayManager, MethodIOverlayManagerGetOverlayInfoByIdentifier)
-	_compiledDescs := []string{
-		"Landroid/content/om/OverlayIdentifier;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := packageName.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetOverlayInfoByIdentifier, _di, _err)
 				}
 			case 0:
@@ -382,13 +369,7 @@ func (p *OverlayManagerProxy) GetOverlayInfoByIdentifier(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverlayManager, MethodIOverlayManagerGetOverlayInfoByIdentifier)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOverlayManager, MethodIOverlayManagerGetOverlayInfoByIdentifier, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -426,6 +407,14 @@ func (p *OverlayManagerProxy) SetEnabled(
 	packageName string,
 	enable bool,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOverlayManager, MethodIOverlayManagerSetEnabled)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerSetEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Z", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerSetEnabled, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -434,23 +423,15 @@ func (p *OverlayManagerProxy) SetEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOverlayManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOverlayManager, MethodIOverlayManagerSetEnabled)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Z",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteBool(enable)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerSetEnabled, _di, _err)
 				}
 			case 0:
@@ -462,13 +443,7 @@ func (p *OverlayManagerProxy) SetEnabled(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverlayManager, MethodIOverlayManagerSetEnabled)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOverlayManager, MethodIOverlayManagerSetEnabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -501,6 +476,14 @@ func (p *OverlayManagerProxy) SetEnabledExclusive(
 	packageName string,
 	enable bool,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOverlayManager, MethodIOverlayManagerSetEnabledExclusive)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerSetEnabledExclusive, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Z", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerSetEnabledExclusive, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -509,23 +492,15 @@ func (p *OverlayManagerProxy) SetEnabledExclusive(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOverlayManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOverlayManager, MethodIOverlayManagerSetEnabledExclusive)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Z",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteBool(enable)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerSetEnabledExclusive, _di, _err)
 				}
 			case 0:
@@ -537,13 +512,7 @@ func (p *OverlayManagerProxy) SetEnabledExclusive(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverlayManager, MethodIOverlayManagerSetEnabledExclusive)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOverlayManager, MethodIOverlayManagerSetEnabledExclusive, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -575,6 +544,14 @@ func (p *OverlayManagerProxy) SetEnabledExclusiveInCategory(
 	ctx context.Context,
 	packageName string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOverlayManager, MethodIOverlayManagerSetEnabledExclusiveInCategory)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerSetEnabledExclusiveInCategory, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerSetEnabledExclusiveInCategory, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -583,21 +560,14 @@ func (p *OverlayManagerProxy) SetEnabledExclusiveInCategory(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOverlayManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOverlayManager, MethodIOverlayManagerSetEnabledExclusiveInCategory)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerSetEnabledExclusiveInCategory, _di, _err)
 				}
 			case 0:
@@ -607,13 +577,7 @@ func (p *OverlayManagerProxy) SetEnabledExclusiveInCategory(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverlayManager, MethodIOverlayManagerSetEnabledExclusiveInCategory)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOverlayManager, MethodIOverlayManagerSetEnabledExclusiveInCategory, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -646,6 +610,14 @@ func (p *OverlayManagerProxy) SetPriority(
 	packageName string,
 	newParentPackageName string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOverlayManager, MethodIOverlayManagerSetPriority)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerSetPriority, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerSetPriority, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -654,23 +626,15 @@ func (p *OverlayManagerProxy) SetPriority(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOverlayManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOverlayManager, MethodIOverlayManagerSetPriority)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteString16(newParentPackageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerSetPriority, _di, _err)
 				}
 			case 0:
@@ -682,13 +646,7 @@ func (p *OverlayManagerProxy) SetPriority(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverlayManager, MethodIOverlayManagerSetPriority)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOverlayManager, MethodIOverlayManagerSetPriority, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -720,6 +678,14 @@ func (p *OverlayManagerProxy) SetHighestPriority(
 	ctx context.Context,
 	packageName string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOverlayManager, MethodIOverlayManagerSetHighestPriority)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerSetHighestPriority, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerSetHighestPriority, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -728,21 +694,14 @@ func (p *OverlayManagerProxy) SetHighestPriority(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOverlayManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOverlayManager, MethodIOverlayManagerSetHighestPriority)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerSetHighestPriority, _di, _err)
 				}
 			case 0:
@@ -752,13 +711,7 @@ func (p *OverlayManagerProxy) SetHighestPriority(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverlayManager, MethodIOverlayManagerSetHighestPriority)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOverlayManager, MethodIOverlayManagerSetHighestPriority, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -790,6 +743,14 @@ func (p *OverlayManagerProxy) SetLowestPriority(
 	ctx context.Context,
 	packageName string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOverlayManager, MethodIOverlayManagerSetLowestPriority)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerSetLowestPriority, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerSetLowestPriority, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -798,21 +759,14 @@ func (p *OverlayManagerProxy) SetLowestPriority(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOverlayManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOverlayManager, MethodIOverlayManagerSetLowestPriority)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerSetLowestPriority, _di, _err)
 				}
 			case 0:
@@ -822,13 +776,7 @@ func (p *OverlayManagerProxy) SetLowestPriority(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverlayManager, MethodIOverlayManagerSetLowestPriority)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOverlayManager, MethodIOverlayManagerSetLowestPriority, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -859,6 +807,14 @@ func (p *OverlayManagerProxy) SetLowestPriority(
 func (p *OverlayManagerProxy) GetDefaultOverlayPackages(
 	ctx context.Context,
 ) (_result []string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOverlayManager, MethodIOverlayManagerGetDefaultOverlayPackages)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetDefaultOverlayPackages, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetDefaultOverlayPackages, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -866,13 +822,18 @@ func (p *OverlayManagerProxy) GetDefaultOverlayPackages(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOverlayManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverlayManager, MethodIOverlayManagerGetDefaultOverlayPackages)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOverlayManager, MethodIOverlayManagerGetDefaultOverlayPackages, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetDefaultOverlayPackages, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -917,6 +878,14 @@ func (p *OverlayManagerProxy) InvalidateCachesForOverlay(
 	ctx context.Context,
 	packageName string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOverlayManager, MethodIOverlayManagerInvalidateCachesForOverlay)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerInvalidateCachesForOverlay, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerInvalidateCachesForOverlay, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -925,21 +894,14 @@ func (p *OverlayManagerProxy) InvalidateCachesForOverlay(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOverlayManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOverlayManager, MethodIOverlayManagerInvalidateCachesForOverlay)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerInvalidateCachesForOverlay, _di, _err)
 				}
 			case 0:
@@ -949,13 +911,7 @@ func (p *OverlayManagerProxy) InvalidateCachesForOverlay(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverlayManager, MethodIOverlayManagerInvalidateCachesForOverlay)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOverlayManager, MethodIOverlayManagerInvalidateCachesForOverlay, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -982,6 +938,14 @@ func (p *OverlayManagerProxy) Commit(
 	ctx context.Context,
 	transaction OverlayManagerTransaction,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOverlayManager, MethodIOverlayManagerCommit)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerCommit, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/om/OverlayManagerTransaction;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerCommit, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -989,22 +953,16 @@ func (p *OverlayManagerProxy) Commit(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOverlayManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOverlayManager, MethodIOverlayManagerCommit)
-	_compiledDescs := []string{
-		"Landroid/content/om/OverlayManagerTransaction;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := transaction.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerCommit, _di, _err)
 				}
 			case 0:
@@ -1015,13 +973,7 @@ func (p *OverlayManagerProxy) Commit(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverlayManager, MethodIOverlayManagerCommit)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOverlayManager, MethodIOverlayManagerCommit, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1047,6 +999,14 @@ func (p *OverlayManagerProxy) Commit(
 func (p *OverlayManagerProxy) GetPartitionOrder(
 	ctx context.Context,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOverlayManager, MethodIOverlayManagerGetPartitionOrder)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetPartitionOrder, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetPartitionOrder, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1054,13 +1014,18 @@ func (p *OverlayManagerProxy) GetPartitionOrder(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOverlayManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverlayManager, MethodIOverlayManagerGetPartitionOrder)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOverlayManager, MethodIOverlayManagerGetPartitionOrder, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerGetPartitionOrder, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1091,6 +1056,14 @@ func (p *OverlayManagerProxy) GetPartitionOrder(
 func (p *OverlayManagerProxy) IsDefaultPartitionOrder(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOverlayManager, MethodIOverlayManagerIsDefaultPartitionOrder)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerIsDefaultPartitionOrder, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerIsDefaultPartitionOrder, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1098,13 +1071,18 @@ func (p *OverlayManagerProxy) IsDefaultPartitionOrder(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOverlayManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverlayManager, MethodIOverlayManagerIsDefaultPartitionOrder)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOverlayManager, MethodIOverlayManagerIsDefaultPartitionOrder, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOverlayManager+"."+MethodIOverlayManagerIsDefaultPartitionOrder, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1140,9 +1118,59 @@ type OverlayManagerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*OverlayManagerStub)(nil)
+var _ binder.MethodResolver = (*OverlayManagerStub)(nil)
 
 func (s *OverlayManagerStub) Descriptor() string {
 	return DescriptorIOverlayManager
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*OverlayManagerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIOverlayManager {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIOverlayManager, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIOverlayManagerGetAllOverlays:
+		return binder.MethodMetadata{Code: TransactionIOverlayManagerGetAllOverlays, Signature: []string{"I"}}, nil
+	case MethodIOverlayManagerGetOverlayInfosForTarget:
+		return binder.MethodMetadata{Code: TransactionIOverlayManagerGetOverlayInfosForTarget, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIOverlayManagerGetOverlayInfo:
+		return binder.MethodMetadata{Code: TransactionIOverlayManagerGetOverlayInfo, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIOverlayManagerGetOverlayInfoByIdentifier:
+		return binder.MethodMetadata{Code: TransactionIOverlayManagerGetOverlayInfoByIdentifier, Signature: []string{"Landroid/content/om/OverlayIdentifier;", "I"}}, nil
+	case MethodIOverlayManagerSetEnabled:
+		return binder.MethodMetadata{Code: TransactionIOverlayManagerSetEnabled, Signature: []string{"Ljava/lang/String;", "Z", "I"}}, nil
+	case MethodIOverlayManagerSetEnabledExclusive:
+		return binder.MethodMetadata{Code: TransactionIOverlayManagerSetEnabledExclusive, Signature: []string{"Ljava/lang/String;", "Z", "I"}}, nil
+	case MethodIOverlayManagerSetEnabledExclusiveInCategory:
+		return binder.MethodMetadata{Code: TransactionIOverlayManagerSetEnabledExclusiveInCategory, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIOverlayManagerSetPriority:
+		return binder.MethodMetadata{Code: TransactionIOverlayManagerSetPriority, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "I"}}, nil
+	case MethodIOverlayManagerSetHighestPriority:
+		return binder.MethodMetadata{Code: TransactionIOverlayManagerSetHighestPriority, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIOverlayManagerSetLowestPriority:
+		return binder.MethodMetadata{Code: TransactionIOverlayManagerSetLowestPriority, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIOverlayManagerGetDefaultOverlayPackages:
+		return binder.MethodMetadata{Code: TransactionIOverlayManagerGetDefaultOverlayPackages, Signature: []string{}}, nil
+	case MethodIOverlayManagerInvalidateCachesForOverlay:
+		return binder.MethodMetadata{Code: TransactionIOverlayManagerInvalidateCachesForOverlay, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIOverlayManagerCommit:
+		return binder.MethodMetadata{Code: TransactionIOverlayManagerCommit, Signature: []string{"Landroid/content/om/OverlayManagerTransaction;"}}, nil
+	case MethodIOverlayManagerGetPartitionOrder:
+		return binder.MethodMetadata{Code: TransactionIOverlayManagerGetPartitionOrder, Signature: []string{}}, nil
+	case MethodIOverlayManagerIsDefaultPartitionOrder:
+		return binder.MethodMetadata{Code: TransactionIOverlayManagerIsDefaultPartitionOrder, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *OverlayManagerStub) OnTransaction(

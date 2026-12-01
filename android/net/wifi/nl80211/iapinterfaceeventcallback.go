@@ -62,6 +62,14 @@ func (p *ApInterfaceEventCallbackProxy) OnConnectedClientsChanged(
 	if client != nil {
 		return fmt.Errorf("android.net.wifi.nl80211.NativeWifiClient client: %w", parcel.ErrIncompleteCodec)
 	}
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIApInterfaceEventCallback, MethodIApInterfaceEventCallbackOnConnectedClientsChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIApInterfaceEventCallback+"."+MethodIApInterfaceEventCallbackOnConnectedClientsChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/wifi/nl80211/NativeWifiClient;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIApInterfaceEventCallback+"."+MethodIApInterfaceEventCallbackOnConnectedClientsChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -69,21 +77,14 @@ func (p *ApInterfaceEventCallbackProxy) OnConnectedClientsChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIApInterfaceEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIApInterfaceEventCallback, MethodIApInterfaceEventCallbackOnConnectedClientsChanged)
-	_compiledDescs := []string{
-		"Landroid/net/wifi/nl80211/NativeWifiClient;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(0)
 		_data.WriteBool(isConnected)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApInterfaceEventCallback+"."+MethodIApInterfaceEventCallbackOnConnectedClientsChanged, _di, _err)
 				}
 			case 0:
@@ -93,13 +94,7 @@ func (p *ApInterfaceEventCallbackProxy) OnConnectedClientsChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApInterfaceEventCallback, MethodIApInterfaceEventCallbackOnConnectedClientsChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApInterfaceEventCallback, MethodIApInterfaceEventCallbackOnConnectedClientsChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -116,6 +111,14 @@ func (p *ApInterfaceEventCallbackProxy) OnSoftApChannelSwitched(
 	frequency int32,
 	bandwidth int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIApInterfaceEventCallback, MethodIApInterfaceEventCallbackOnSoftApChannelSwitched)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIApInterfaceEventCallback+"."+MethodIApInterfaceEventCallbackOnSoftApChannelSwitched, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIApInterfaceEventCallback+"."+MethodIApInterfaceEventCallbackOnSoftApChannelSwitched, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -123,21 +126,14 @@ func (p *ApInterfaceEventCallbackProxy) OnSoftApChannelSwitched(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIApInterfaceEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIApInterfaceEventCallback, MethodIApInterfaceEventCallbackOnSoftApChannelSwitched)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(frequency)
 		_data.WriteInt32(bandwidth)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApInterfaceEventCallback+"."+MethodIApInterfaceEventCallbackOnSoftApChannelSwitched, _di, _err)
 				}
 			case 0:
@@ -147,13 +143,7 @@ func (p *ApInterfaceEventCallbackProxy) OnSoftApChannelSwitched(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApInterfaceEventCallback, MethodIApInterfaceEventCallbackOnSoftApChannelSwitched)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApInterfaceEventCallback, MethodIApInterfaceEventCallbackOnSoftApChannelSwitched, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -173,9 +163,33 @@ type ApInterfaceEventCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ApInterfaceEventCallbackStub)(nil)
+var _ binder.MethodResolver = (*ApInterfaceEventCallbackStub)(nil)
 
 func (s *ApInterfaceEventCallbackStub) Descriptor() string {
 	return DescriptorIApInterfaceEventCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ApInterfaceEventCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIApInterfaceEventCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIApInterfaceEventCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIApInterfaceEventCallbackOnConnectedClientsChanged:
+		return binder.MethodMetadata{Code: TransactionIApInterfaceEventCallbackOnConnectedClientsChanged, Signature: []string{"Landroid/net/wifi/nl80211/NativeWifiClient;", "Z"}}, nil
+	case MethodIApInterfaceEventCallbackOnSoftApChannelSwitched:
+		return binder.MethodMetadata{Code: TransactionIApInterfaceEventCallbackOnSoftApChannelSwitched, Signature: []string{"I", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ApInterfaceEventCallbackStub) OnTransaction(

@@ -43,6 +43,14 @@ var _ IAcknowledgeEvent = (*AcknowledgeEventProxy)(nil)
 func (p *AcknowledgeEventProxy) EventReceived(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAcknowledgeEvent, MethodIAcknowledgeEventEventReceived)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAcknowledgeEvent+"."+MethodIAcknowledgeEventEventReceived, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAcknowledgeEvent+"."+MethodIAcknowledgeEventEventReceived, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -50,13 +58,18 @@ func (p *AcknowledgeEventProxy) EventReceived(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAcknowledgeEvent)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAcknowledgeEvent, MethodIAcknowledgeEventEventReceived)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAcknowledgeEvent, MethodIAcknowledgeEventEventReceived, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAcknowledgeEvent+"."+MethodIAcknowledgeEventEventReceived, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -76,9 +89,31 @@ type AcknowledgeEventStub struct {
 }
 
 var _ binder.TransactionReceiver = (*AcknowledgeEventStub)(nil)
+var _ binder.MethodResolver = (*AcknowledgeEventStub)(nil)
 
 func (s *AcknowledgeEventStub) Descriptor() string {
 	return DescriptorIAcknowledgeEvent
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*AcknowledgeEventStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIAcknowledgeEvent {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIAcknowledgeEvent, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIAcknowledgeEventEventReceived:
+		return binder.MethodMetadata{Code: TransactionIAcknowledgeEventEventReceived, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *AcknowledgeEventStub) OnTransaction(

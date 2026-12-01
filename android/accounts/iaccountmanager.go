@@ -181,6 +181,14 @@ func (p *AccountManagerProxy) GetPassword(
 	ctx context.Context,
 	account Account,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountManager, MethodIAccountManagerGetPassword)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetPassword, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/Account;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetPassword, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -188,22 +196,16 @@ func (p *AccountManagerProxy) GetPassword(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerGetPassword)
-	_compiledDescs := []string{
-		"Landroid/accounts/Account;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetPassword, _di, _err)
 				}
 			case 0:
@@ -214,13 +216,7 @@ func (p *AccountManagerProxy) GetPassword(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerGetPassword)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerGetPassword, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -253,6 +249,14 @@ func (p *AccountManagerProxy) GetUserData(
 	account Account,
 	key string,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountManager, MethodIAccountManagerGetUserData)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetUserData, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/Account;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetUserData, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -260,24 +264,17 @@ func (p *AccountManagerProxy) GetUserData(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerGetUserData)
-	_compiledDescs := []string{
-		"Landroid/accounts/Account;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(key)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetUserData, _di, _err)
 				}
 			case 0:
@@ -290,13 +287,7 @@ func (p *AccountManagerProxy) GetUserData(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerGetUserData)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerGetUserData, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -327,6 +318,14 @@ func (p *AccountManagerProxy) GetUserData(
 func (p *AccountManagerProxy) GetAuthenticatorTypes(
 	ctx context.Context,
 ) (_result []AuthenticatorDescription, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountManager, MethodIAccountManagerGetAuthenticatorTypes)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetAuthenticatorTypes, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetAuthenticatorTypes, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -335,19 +334,13 @@ func (p *AccountManagerProxy) GetAuthenticatorTypes(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerGetAuthenticatorTypes)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetAuthenticatorTypes, _di, _err)
 				}
 			case 0:
@@ -355,13 +348,7 @@ func (p *AccountManagerProxy) GetAuthenticatorTypes(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerGetAuthenticatorTypes)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerGetAuthenticatorTypes, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -412,6 +399,14 @@ func (p *AccountManagerProxy) GetAccountsForPackage(
 	packageName string,
 	uid int32,
 ) (_result []Account, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountManager, MethodIAccountManagerGetAccountsForPackage)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountsForPackage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountsForPackage, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -420,23 +415,15 @@ func (p *AccountManagerProxy) GetAccountsForPackage(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerGetAccountsForPackage)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(uid)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountsForPackage, _di, _err)
 				}
 			case 0:
@@ -448,13 +435,7 @@ func (p *AccountManagerProxy) GetAccountsForPackage(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerGetAccountsForPackage)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerGetAccountsForPackage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -505,6 +486,14 @@ func (p *AccountManagerProxy) GetAccountsByTypeForPackage(
 	type_ string,
 	packageName string,
 ) (_result []Account, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountManager, MethodIAccountManagerGetAccountsByTypeForPackage)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountsByTypeForPackage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountsByTypeForPackage, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -513,23 +502,15 @@ func (p *AccountManagerProxy) GetAccountsByTypeForPackage(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerGetAccountsByTypeForPackage)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(type_)
 		_data.WriteString16(packageName)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountsByTypeForPackage, _di, _err)
 				}
 			case 0:
@@ -541,13 +522,7 @@ func (p *AccountManagerProxy) GetAccountsByTypeForPackage(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerGetAccountsByTypeForPackage)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerGetAccountsByTypeForPackage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -597,6 +572,14 @@ func (p *AccountManagerProxy) GetAccountsAsUser(
 	ctx context.Context,
 	accountType string,
 ) (_result []Account, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountManager, MethodIAccountManagerGetAccountsAsUser)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountsAsUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountsAsUser, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -605,23 +588,15 @@ func (p *AccountManagerProxy) GetAccountsAsUser(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerGetAccountsAsUser)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(accountType)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountsAsUser, _di, _err)
 				}
 			case 0:
@@ -633,13 +608,7 @@ func (p *AccountManagerProxy) GetAccountsAsUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerGetAccountsAsUser)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerGetAccountsAsUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -691,6 +660,15 @@ func (p *AccountManagerProxy) HasFeatures(
 	account Account,
 	features []string,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountManager, MethodIAccountManagerHasFeatures)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerHasFeatures, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/IAccountManagerResponse;", "Landroid/accounts/Account;", "[Ljava/lang/String;", "I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerHasFeatures, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -698,22 +676,12 @@ func (p *AccountManagerProxy) HasFeatures(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerHasFeatures, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerHasFeatures)
-	_compiledDescs := []string{
-		"Landroid/accounts/IAccountManagerResponse;",
-		"Landroid/accounts/Account;",
-		"[Ljava/lang/String;",
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -732,11 +700,10 @@ func (p *AccountManagerProxy) HasFeatures(
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountManager+"."+MethodIAccountManagerHasFeatures, _di, _err)
 				}
 			case 0:
@@ -764,13 +731,7 @@ func (p *AccountManagerProxy) HasFeatures(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerHasFeatures)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerHasFeatures, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -807,6 +768,15 @@ func (p *AccountManagerProxy) GetAccountByTypeAndFeatures(
 	accountType string,
 	features []string,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountManager, MethodIAccountManagerGetAccountByTypeAndFeatures)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountByTypeAndFeatures, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/IAccountManagerResponse;", "Ljava/lang/String;", "[Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountByTypeAndFeatures, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -814,21 +784,12 @@ func (p *AccountManagerProxy) GetAccountByTypeAndFeatures(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountByTypeAndFeatures, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerGetAccountByTypeAndFeatures)
-	_compiledDescs := []string{
-		"Landroid/accounts/IAccountManagerResponse;",
-		"Ljava/lang/String;",
-		"[Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -843,11 +804,10 @@ func (p *AccountManagerProxy) GetAccountByTypeAndFeatures(
 		}
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountByTypeAndFeatures, _di, _err)
 				}
 			case 0:
@@ -870,13 +830,7 @@ func (p *AccountManagerProxy) GetAccountByTypeAndFeatures(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerGetAccountByTypeAndFeatures)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerGetAccountByTypeAndFeatures, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -913,6 +867,15 @@ func (p *AccountManagerProxy) GetAccountsByFeatures(
 	accountType string,
 	features []string,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountManager, MethodIAccountManagerGetAccountsByFeatures)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountsByFeatures, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/IAccountManagerResponse;", "Ljava/lang/String;", "[Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountsByFeatures, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -920,21 +883,12 @@ func (p *AccountManagerProxy) GetAccountsByFeatures(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountsByFeatures, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerGetAccountsByFeatures)
-	_compiledDescs := []string{
-		"Landroid/accounts/IAccountManagerResponse;",
-		"Ljava/lang/String;",
-		"[Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -949,11 +903,10 @@ func (p *AccountManagerProxy) GetAccountsByFeatures(
 		}
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountsByFeatures, _di, _err)
 				}
 			case 0:
@@ -976,13 +929,7 @@ func (p *AccountManagerProxy) GetAccountsByFeatures(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerGetAccountsByFeatures)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerGetAccountsByFeatures, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1019,6 +966,15 @@ func (p *AccountManagerProxy) AddAccountExplicitly(
 	password string,
 	extras os.Bundle,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountManager, MethodIAccountManagerAddAccountExplicitly)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerAddAccountExplicitly, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/Account;", "Ljava/lang/String;", "Landroid/os/Bundle;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerAddAccountExplicitly, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1026,21 +982,12 @@ func (p *AccountManagerProxy) AddAccountExplicitly(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerAddAccountExplicitly, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerAddAccountExplicitly)
-	_compiledDescs := []string{
-		"Landroid/accounts/Account;",
-		"Ljava/lang/String;",
-		"Landroid/os/Bundle;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -1052,11 +999,10 @@ func (p *AccountManagerProxy) AddAccountExplicitly(
 		}
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountManager+"."+MethodIAccountManagerAddAccountExplicitly, _di, _err)
 				}
 			case 0:
@@ -1076,13 +1022,7 @@ func (p *AccountManagerProxy) AddAccountExplicitly(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerAddAccountExplicitly)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerAddAccountExplicitly, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1124,6 +1064,15 @@ func (p *AccountManagerProxy) RemoveAccountAsUser(
 	account Account,
 	expectActivityLaunch bool,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountManager, MethodIAccountManagerRemoveAccountAsUser)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerRemoveAccountAsUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/IAccountManagerResponse;", "Landroid/accounts/Account;", "Z", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerRemoveAccountAsUser, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1131,21 +1080,12 @@ func (p *AccountManagerProxy) RemoveAccountAsUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerRemoveAccountAsUser, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerRemoveAccountAsUser)
-	_compiledDescs := []string{
-		"Landroid/accounts/IAccountManagerResponse;",
-		"Landroid/accounts/Account;",
-		"Z",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -1156,11 +1096,10 @@ func (p *AccountManagerProxy) RemoveAccountAsUser(
 		_data.WriteBool(expectActivityLaunch)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountManager+"."+MethodIAccountManagerRemoveAccountAsUser, _di, _err)
 				}
 			case 0:
@@ -1179,13 +1118,7 @@ func (p *AccountManagerProxy) RemoveAccountAsUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerRemoveAccountAsUser)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerRemoveAccountAsUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1220,6 +1153,14 @@ func (p *AccountManagerProxy) RemoveAccountExplicitly(
 	ctx context.Context,
 	account Account,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountManager, MethodIAccountManagerRemoveAccountExplicitly)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerRemoveAccountExplicitly, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/Account;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerRemoveAccountExplicitly, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1227,22 +1168,16 @@ func (p *AccountManagerProxy) RemoveAccountExplicitly(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerRemoveAccountExplicitly)
-	_compiledDescs := []string{
-		"Landroid/accounts/Account;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountManager+"."+MethodIAccountManagerRemoveAccountExplicitly, _di, _err)
 				}
 			case 0:
@@ -1253,13 +1188,7 @@ func (p *AccountManagerProxy) RemoveAccountExplicitly(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerRemoveAccountExplicitly)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerRemoveAccountExplicitly, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1294,27 +1223,27 @@ func (p *AccountManagerProxy) CopyAccountToUser(
 	userFrom int32,
 	userTo int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountManager, MethodIAccountManagerCopyAccountToUser)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerCopyAccountToUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/IAccountManagerResponse;", "Landroid/accounts/Account;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerCopyAccountToUser, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerCopyAccountToUser, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerCopyAccountToUser)
-	_compiledDescs := []string{
-		"Landroid/accounts/IAccountManagerResponse;",
-		"Landroid/accounts/Account;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -1325,11 +1254,10 @@ func (p *AccountManagerProxy) CopyAccountToUser(
 		_data.WriteInt32(userFrom)
 		_data.WriteInt32(userTo)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountManager+"."+MethodIAccountManagerCopyAccountToUser, _di, _err)
 				}
 			case 0:
@@ -1348,13 +1276,7 @@ func (p *AccountManagerProxy) CopyAccountToUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerCopyAccountToUser)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerCopyAccountToUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1390,6 +1312,14 @@ func (p *AccountManagerProxy) InvalidateAuthToken(
 	accountType string,
 	authToken string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountManager, MethodIAccountManagerInvalidateAuthToken)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerInvalidateAuthToken, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerInvalidateAuthToken, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1397,21 +1327,14 @@ func (p *AccountManagerProxy) InvalidateAuthToken(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerInvalidateAuthToken)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(accountType)
 		_data.WriteString16(authToken)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountManager+"."+MethodIAccountManagerInvalidateAuthToken, _di, _err)
 				}
 			case 0:
@@ -1421,13 +1344,7 @@ func (p *AccountManagerProxy) InvalidateAuthToken(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerInvalidateAuthToken)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerInvalidateAuthToken, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1455,6 +1372,14 @@ func (p *AccountManagerProxy) PeekAuthToken(
 	account Account,
 	authTokenType string,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountManager, MethodIAccountManagerPeekAuthToken)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerPeekAuthToken, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/Account;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerPeekAuthToken, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1462,24 +1387,17 @@ func (p *AccountManagerProxy) PeekAuthToken(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerPeekAuthToken)
-	_compiledDescs := []string{
-		"Landroid/accounts/Account;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(authTokenType)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountManager+"."+MethodIAccountManagerPeekAuthToken, _di, _err)
 				}
 			case 0:
@@ -1492,13 +1410,7 @@ func (p *AccountManagerProxy) PeekAuthToken(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerPeekAuthToken)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerPeekAuthToken, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1532,6 +1444,14 @@ func (p *AccountManagerProxy) SetAuthToken(
 	authTokenType string,
 	authToken string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountManager, MethodIAccountManagerSetAuthToken)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerSetAuthToken, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/Account;", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerSetAuthToken, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1539,14 +1459,7 @@ func (p *AccountManagerProxy) SetAuthToken(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerSetAuthToken)
-	_compiledDescs := []string{
-		"Landroid/accounts/Account;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -1554,11 +1467,10 @@ func (p *AccountManagerProxy) SetAuthToken(
 		_data.WriteString16(authTokenType)
 		_data.WriteString16(authToken)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountManager+"."+MethodIAccountManagerSetAuthToken, _di, _err)
 				}
 			case 0:
@@ -1573,13 +1485,7 @@ func (p *AccountManagerProxy) SetAuthToken(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerSetAuthToken)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerSetAuthToken, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1607,6 +1513,14 @@ func (p *AccountManagerProxy) SetPassword(
 	account Account,
 	password string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountManager, MethodIAccountManagerSetPassword)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerSetPassword, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/Account;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerSetPassword, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1614,24 +1528,17 @@ func (p *AccountManagerProxy) SetPassword(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerSetPassword)
-	_compiledDescs := []string{
-		"Landroid/accounts/Account;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(password)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountManager+"."+MethodIAccountManagerSetPassword, _di, _err)
 				}
 			case 0:
@@ -1644,13 +1551,7 @@ func (p *AccountManagerProxy) SetPassword(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerSetPassword)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerSetPassword, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1677,6 +1578,14 @@ func (p *AccountManagerProxy) ClearPassword(
 	ctx context.Context,
 	account Account,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountManager, MethodIAccountManagerClearPassword)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerClearPassword, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/Account;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerClearPassword, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1684,22 +1593,16 @@ func (p *AccountManagerProxy) ClearPassword(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerClearPassword)
-	_compiledDescs := []string{
-		"Landroid/accounts/Account;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountManager+"."+MethodIAccountManagerClearPassword, _di, _err)
 				}
 			case 0:
@@ -1710,13 +1613,7 @@ func (p *AccountManagerProxy) ClearPassword(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerClearPassword)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerClearPassword, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1745,6 +1642,14 @@ func (p *AccountManagerProxy) SetUserData(
 	key string,
 	value string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountManager, MethodIAccountManagerSetUserData)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerSetUserData, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/Account;", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerSetUserData, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1752,14 +1657,7 @@ func (p *AccountManagerProxy) SetUserData(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerSetUserData)
-	_compiledDescs := []string{
-		"Landroid/accounts/Account;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -1767,11 +1665,10 @@ func (p *AccountManagerProxy) SetUserData(
 		_data.WriteString16(key)
 		_data.WriteString16(value)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountManager+"."+MethodIAccountManagerSetUserData, _di, _err)
 				}
 			case 0:
@@ -1786,13 +1683,7 @@ func (p *AccountManagerProxy) SetUserData(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerSetUserData)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerSetUserData, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1822,6 +1713,14 @@ func (p *AccountManagerProxy) UpdateAppPermission(
 	uid int32,
 	value bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountManager, MethodIAccountManagerUpdateAppPermission)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerUpdateAppPermission, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/Account;", "Ljava/lang/String;", "I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerUpdateAppPermission, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1829,15 +1728,7 @@ func (p *AccountManagerProxy) UpdateAppPermission(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerUpdateAppPermission)
-	_compiledDescs := []string{
-		"Landroid/accounts/Account;",
-		"Ljava/lang/String;",
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -1846,11 +1737,10 @@ func (p *AccountManagerProxy) UpdateAppPermission(
 		_data.WriteInt32(uid)
 		_data.WriteBool(value)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountManager+"."+MethodIAccountManagerUpdateAppPermission, _di, _err)
 				}
 			case 0:
@@ -1867,13 +1757,7 @@ func (p *AccountManagerProxy) UpdateAppPermission(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerUpdateAppPermission)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerUpdateAppPermission, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1905,29 +1789,27 @@ func (p *AccountManagerProxy) GetAuthToken(
 	expectActivityLaunch bool,
 	options os.Bundle,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountManager, MethodIAccountManagerGetAuthToken)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetAuthToken, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/IAccountManagerResponse;", "Landroid/accounts/Account;", "Ljava/lang/String;", "Z", "Z", "Landroid/os/Bundle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetAuthToken, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerGetAuthToken, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerGetAuthToken)
-	_compiledDescs := []string{
-		"Landroid/accounts/IAccountManagerResponse;",
-		"Landroid/accounts/Account;",
-		"Ljava/lang/String;",
-		"Z",
-		"Z",
-		"Landroid/os/Bundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -1943,11 +1825,10 @@ func (p *AccountManagerProxy) GetAuthToken(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetAuthToken, _di, _err)
 				}
 			case 0:
@@ -1973,13 +1854,7 @@ func (p *AccountManagerProxy) GetAuthToken(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerGetAuthToken)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerGetAuthToken, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2019,29 +1894,27 @@ func (p *AccountManagerProxy) AddAccount(
 	expectActivityLaunch bool,
 	options os.Bundle,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountManager, MethodIAccountManagerAddAccount)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerAddAccount, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/IAccountManagerResponse;", "Ljava/lang/String;", "Ljava/lang/String;", "[Ljava/lang/String;", "Z", "Landroid/os/Bundle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerAddAccount, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerAddAccount, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerAddAccount)
-	_compiledDescs := []string{
-		"Landroid/accounts/IAccountManagerResponse;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"[Ljava/lang/String;",
-		"Z",
-		"Landroid/os/Bundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -2061,11 +1934,10 @@ func (p *AccountManagerProxy) AddAccount(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountManager+"."+MethodIAccountManagerAddAccount, _di, _err)
 				}
 			case 0:
@@ -2095,13 +1967,7 @@ func (p *AccountManagerProxy) AddAccount(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerAddAccount)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerAddAccount, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2141,6 +2007,15 @@ func (p *AccountManagerProxy) AddAccountAsUser(
 	expectActivityLaunch bool,
 	options os.Bundle,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountManager, MethodIAccountManagerAddAccountAsUser)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerAddAccountAsUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/IAccountManagerResponse;", "Ljava/lang/String;", "Ljava/lang/String;", "[Ljava/lang/String;", "Z", "Landroid/os/Bundle;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerAddAccountAsUser, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2148,24 +2023,12 @@ func (p *AccountManagerProxy) AddAccountAsUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerAddAccountAsUser, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerAddAccountAsUser)
-	_compiledDescs := []string{
-		"Landroid/accounts/IAccountManagerResponse;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"[Ljava/lang/String;",
-		"Z",
-		"Landroid/os/Bundle;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -2186,11 +2049,10 @@ func (p *AccountManagerProxy) AddAccountAsUser(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountManager+"."+MethodIAccountManagerAddAccountAsUser, _di, _err)
 				}
 			case 0:
@@ -2222,13 +2084,7 @@ func (p *AccountManagerProxy) AddAccountAsUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerAddAccountAsUser)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerAddAccountAsUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2267,28 +2123,27 @@ func (p *AccountManagerProxy) UpdateCredentials(
 	expectActivityLaunch bool,
 	options os.Bundle,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountManager, MethodIAccountManagerUpdateCredentials)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerUpdateCredentials, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/IAccountManagerResponse;", "Landroid/accounts/Account;", "Ljava/lang/String;", "Z", "Landroid/os/Bundle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerUpdateCredentials, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerUpdateCredentials, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerUpdateCredentials)
-	_compiledDescs := []string{
-		"Landroid/accounts/IAccountManagerResponse;",
-		"Landroid/accounts/Account;",
-		"Ljava/lang/String;",
-		"Z",
-		"Landroid/os/Bundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -2303,11 +2158,10 @@ func (p *AccountManagerProxy) UpdateCredentials(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountManager+"."+MethodIAccountManagerUpdateCredentials, _di, _err)
 				}
 			case 0:
@@ -2331,13 +2185,7 @@ func (p *AccountManagerProxy) UpdateCredentials(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerUpdateCredentials)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerUpdateCredentials, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2374,37 +2222,37 @@ func (p *AccountManagerProxy) EditProperties(
 	accountType string,
 	expectActivityLaunch bool,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountManager, MethodIAccountManagerEditProperties)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerEditProperties, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/IAccountManagerResponse;", "Ljava/lang/String;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerEditProperties, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerEditProperties, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerEditProperties)
-	_compiledDescs := []string{
-		"Landroid/accounts/IAccountManagerResponse;",
-		"Ljava/lang/String;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteString16(accountType)
 		_data.WriteBool(expectActivityLaunch)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountManager+"."+MethodIAccountManagerEditProperties, _di, _err)
 				}
 			case 0:
@@ -2418,13 +2266,7 @@ func (p *AccountManagerProxy) EditProperties(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerEditProperties)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerEditProperties, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2462,6 +2304,15 @@ func (p *AccountManagerProxy) ConfirmCredentialsAsUser(
 	options os.Bundle,
 	expectActivityLaunch bool,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountManager, MethodIAccountManagerConfirmCredentialsAsUser)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerConfirmCredentialsAsUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/IAccountManagerResponse;", "Landroid/accounts/Account;", "Landroid/os/Bundle;", "Z", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerConfirmCredentialsAsUser, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2469,22 +2320,12 @@ func (p *AccountManagerProxy) ConfirmCredentialsAsUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerConfirmCredentialsAsUser, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerConfirmCredentialsAsUser)
-	_compiledDescs := []string{
-		"Landroid/accounts/IAccountManagerResponse;",
-		"Landroid/accounts/Account;",
-		"Landroid/os/Bundle;",
-		"Z",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -2499,11 +2340,10 @@ func (p *AccountManagerProxy) ConfirmCredentialsAsUser(
 		_data.WriteBool(expectActivityLaunch)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountManager+"."+MethodIAccountManagerConfirmCredentialsAsUser, _di, _err)
 				}
 			case 0:
@@ -2527,13 +2367,7 @@ func (p *AccountManagerProxy) ConfirmCredentialsAsUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerConfirmCredentialsAsUser)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerConfirmCredentialsAsUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2568,6 +2402,14 @@ func (p *AccountManagerProxy) AccountAuthenticated(
 	ctx context.Context,
 	account Account,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountManager, MethodIAccountManagerAccountAuthenticated)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerAccountAuthenticated, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/Account;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerAccountAuthenticated, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2575,22 +2417,16 @@ func (p *AccountManagerProxy) AccountAuthenticated(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerAccountAuthenticated)
-	_compiledDescs := []string{
-		"Landroid/accounts/Account;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountManager+"."+MethodIAccountManagerAccountAuthenticated, _di, _err)
 				}
 			case 0:
@@ -2601,13 +2437,7 @@ func (p *AccountManagerProxy) AccountAuthenticated(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerAccountAuthenticated)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerAccountAuthenticated, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2641,37 +2471,37 @@ func (p *AccountManagerProxy) GetAuthTokenLabel(
 	accountType string,
 	authTokenType string,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountManager, MethodIAccountManagerGetAuthTokenLabel)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetAuthTokenLabel, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/IAccountManagerResponse;", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetAuthTokenLabel, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerGetAuthTokenLabel, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerGetAuthTokenLabel)
-	_compiledDescs := []string{
-		"Landroid/accounts/IAccountManagerResponse;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteString16(accountType)
 		_data.WriteString16(authTokenType)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetAuthTokenLabel, _di, _err)
 				}
 			case 0:
@@ -2685,13 +2515,7 @@ func (p *AccountManagerProxy) GetAuthTokenLabel(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerGetAuthTokenLabel)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerGetAuthTokenLabel, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2726,6 +2550,14 @@ func (p *AccountManagerProxy) AddSharedAccountsFromParentUser(
 	ctx context.Context,
 	parentUserId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountManager, MethodIAccountManagerAddSharedAccountsFromParentUser)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerAddSharedAccountsFromParentUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerAddSharedAccountsFromParentUser, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2734,23 +2566,15 @@ func (p *AccountManagerProxy) AddSharedAccountsFromParentUser(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerAddSharedAccountsFromParentUser)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(parentUserId)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountManager+"."+MethodIAccountManagerAddSharedAccountsFromParentUser, _di, _err)
 				}
 			case 0:
@@ -2762,13 +2586,7 @@ func (p *AccountManagerProxy) AddSharedAccountsFromParentUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerAddSharedAccountsFromParentUser)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerAddSharedAccountsFromParentUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2797,26 +2615,27 @@ func (p *AccountManagerProxy) RenameAccount(
 	accountToRename Account,
 	newName string,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountManager, MethodIAccountManagerRenameAccount)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerRenameAccount, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/IAccountManagerResponse;", "Landroid/accounts/Account;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerRenameAccount, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerRenameAccount, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerRenameAccount)
-	_compiledDescs := []string{
-		"Landroid/accounts/IAccountManagerResponse;",
-		"Landroid/accounts/Account;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -2826,11 +2645,10 @@ func (p *AccountManagerProxy) RenameAccount(
 		}
 		_data.WriteString16(newName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountManager+"."+MethodIAccountManagerRenameAccount, _di, _err)
 				}
 			case 0:
@@ -2847,13 +2665,7 @@ func (p *AccountManagerProxy) RenameAccount(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerRenameAccount)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerRenameAccount, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2888,6 +2700,14 @@ func (p *AccountManagerProxy) GetPreviousName(
 	ctx context.Context,
 	account Account,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountManager, MethodIAccountManagerGetPreviousName)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetPreviousName, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/Account;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetPreviousName, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2895,22 +2715,16 @@ func (p *AccountManagerProxy) GetPreviousName(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerGetPreviousName)
-	_compiledDescs := []string{
-		"Landroid/accounts/Account;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetPreviousName, _di, _err)
 				}
 			case 0:
@@ -2921,13 +2735,7 @@ func (p *AccountManagerProxy) GetPreviousName(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerGetPreviousName)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerGetPreviousName, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2964,29 +2772,27 @@ func (p *AccountManagerProxy) StartAddAccountSession(
 	expectActivityLaunch bool,
 	options os.Bundle,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountManager, MethodIAccountManagerStartAddAccountSession)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerStartAddAccountSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/IAccountManagerResponse;", "Ljava/lang/String;", "Ljava/lang/String;", "[Ljava/lang/String;", "Z", "Landroid/os/Bundle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerStartAddAccountSession, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerStartAddAccountSession, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerStartAddAccountSession)
-	_compiledDescs := []string{
-		"Landroid/accounts/IAccountManagerResponse;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"[Ljava/lang/String;",
-		"Z",
-		"Landroid/os/Bundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -3006,11 +2812,10 @@ func (p *AccountManagerProxy) StartAddAccountSession(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountManager+"."+MethodIAccountManagerStartAddAccountSession, _di, _err)
 				}
 			case 0:
@@ -3040,13 +2845,7 @@ func (p *AccountManagerProxy) StartAddAccountSession(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerStartAddAccountSession)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerStartAddAccountSession, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3085,28 +2884,27 @@ func (p *AccountManagerProxy) StartUpdateCredentialsSession(
 	expectActivityLaunch bool,
 	options os.Bundle,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountManager, MethodIAccountManagerStartUpdateCredentialsSession)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerStartUpdateCredentialsSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/IAccountManagerResponse;", "Landroid/accounts/Account;", "Ljava/lang/String;", "Z", "Landroid/os/Bundle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerStartUpdateCredentialsSession, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerStartUpdateCredentialsSession, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerStartUpdateCredentialsSession)
-	_compiledDescs := []string{
-		"Landroid/accounts/IAccountManagerResponse;",
-		"Landroid/accounts/Account;",
-		"Ljava/lang/String;",
-		"Z",
-		"Landroid/os/Bundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -3121,11 +2919,10 @@ func (p *AccountManagerProxy) StartUpdateCredentialsSession(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountManager+"."+MethodIAccountManagerStartUpdateCredentialsSession, _di, _err)
 				}
 			case 0:
@@ -3149,13 +2946,7 @@ func (p *AccountManagerProxy) StartUpdateCredentialsSession(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerStartUpdateCredentialsSession)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerStartUpdateCredentialsSession, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3193,6 +2984,15 @@ func (p *AccountManagerProxy) FinishSessionAsUser(
 	expectActivityLaunch bool,
 	appInfo os.Bundle,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountManager, MethodIAccountManagerFinishSessionAsUser)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerFinishSessionAsUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/IAccountManagerResponse;", "Landroid/os/Bundle;", "Z", "Landroid/os/Bundle;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerFinishSessionAsUser, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3200,22 +3000,12 @@ func (p *AccountManagerProxy) FinishSessionAsUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerFinishSessionAsUser, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerFinishSessionAsUser)
-	_compiledDescs := []string{
-		"Landroid/accounts/IAccountManagerResponse;",
-		"Landroid/os/Bundle;",
-		"Z",
-		"Landroid/os/Bundle;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -3230,11 +3020,10 @@ func (p *AccountManagerProxy) FinishSessionAsUser(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountManager+"."+MethodIAccountManagerFinishSessionAsUser, _di, _err)
 				}
 			case 0:
@@ -3258,13 +3047,7 @@ func (p *AccountManagerProxy) FinishSessionAsUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerFinishSessionAsUser)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerFinishSessionAsUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3299,6 +3082,14 @@ func (p *AccountManagerProxy) SomeUserHasAccount(
 	ctx context.Context,
 	account Account,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountManager, MethodIAccountManagerSomeUserHasAccount)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerSomeUserHasAccount, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/Account;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerSomeUserHasAccount, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3306,22 +3097,16 @@ func (p *AccountManagerProxy) SomeUserHasAccount(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerSomeUserHasAccount)
-	_compiledDescs := []string{
-		"Landroid/accounts/Account;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountManager+"."+MethodIAccountManagerSomeUserHasAccount, _di, _err)
 				}
 			case 0:
@@ -3332,13 +3117,7 @@ func (p *AccountManagerProxy) SomeUserHasAccount(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerSomeUserHasAccount)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerSomeUserHasAccount, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3372,26 +3151,27 @@ func (p *AccountManagerProxy) IsCredentialsUpdateSuggested(
 	account Account,
 	statusToken string,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountManager, MethodIAccountManagerIsCredentialsUpdateSuggested)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerIsCredentialsUpdateSuggested, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/IAccountManagerResponse;", "Landroid/accounts/Account;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerIsCredentialsUpdateSuggested, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerIsCredentialsUpdateSuggested, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerIsCredentialsUpdateSuggested)
-	_compiledDescs := []string{
-		"Landroid/accounts/IAccountManagerResponse;",
-		"Landroid/accounts/Account;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -3401,11 +3181,10 @@ func (p *AccountManagerProxy) IsCredentialsUpdateSuggested(
 		}
 		_data.WriteString16(statusToken)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountManager+"."+MethodIAccountManagerIsCredentialsUpdateSuggested, _di, _err)
 				}
 			case 0:
@@ -3422,13 +3201,7 @@ func (p *AccountManagerProxy) IsCredentialsUpdateSuggested(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerIsCredentialsUpdateSuggested)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerIsCredentialsUpdateSuggested, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3463,6 +3236,14 @@ func (p *AccountManagerProxy) GetPackagesAndVisibilityForAccount(
 	ctx context.Context,
 	account Account,
 ) (_result map[any]any, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountManager, MethodIAccountManagerGetPackagesAndVisibilityForAccount)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetPackagesAndVisibilityForAccount, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/Account;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetPackagesAndVisibilityForAccount, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3470,22 +3251,16 @@ func (p *AccountManagerProxy) GetPackagesAndVisibilityForAccount(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerGetPackagesAndVisibilityForAccount)
-	_compiledDescs := []string{
-		"Landroid/accounts/Account;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetPackagesAndVisibilityForAccount, _di, _err)
 				}
 			case 0:
@@ -3496,13 +3271,7 @@ func (p *AccountManagerProxy) GetPackagesAndVisibilityForAccount(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerGetPackagesAndVisibilityForAccount)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerGetPackagesAndVisibilityForAccount, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3553,6 +3322,15 @@ func (p *AccountManagerProxy) AddAccountExplicitlyWithVisibility(
 	extras os.Bundle,
 	visibility map[any]any,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountManager, MethodIAccountManagerAddAccountExplicitlyWithVisibility)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerAddAccountExplicitlyWithVisibility, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/Account;", "Ljava/lang/String;", "Landroid/os/Bundle;", "Ljava/util/Map;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerAddAccountExplicitlyWithVisibility, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3560,22 +3338,12 @@ func (p *AccountManagerProxy) AddAccountExplicitlyWithVisibility(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerAddAccountExplicitlyWithVisibility, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerAddAccountExplicitlyWithVisibility)
-	_compiledDescs := []string{
-		"Landroid/accounts/Account;",
-		"Ljava/lang/String;",
-		"Landroid/os/Bundle;",
-		"Ljava/util/Map;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -3596,11 +3364,10 @@ func (p *AccountManagerProxy) AddAccountExplicitlyWithVisibility(
 		}
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountManager+"."+MethodIAccountManagerAddAccountExplicitlyWithVisibility, _di, _err)
 				}
 			case 0:
@@ -3630,13 +3397,7 @@ func (p *AccountManagerProxy) AddAccountExplicitlyWithVisibility(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerAddAccountExplicitlyWithVisibility)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerAddAccountExplicitlyWithVisibility, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3678,6 +3439,14 @@ func (p *AccountManagerProxy) SetAccountVisibility(
 	packageName string,
 	newVisibility int32,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountManager, MethodIAccountManagerSetAccountVisibility)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerSetAccountVisibility, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/Account;", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerSetAccountVisibility, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3685,14 +3454,7 @@ func (p *AccountManagerProxy) SetAccountVisibility(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerSetAccountVisibility)
-	_compiledDescs := []string{
-		"Landroid/accounts/Account;",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := a.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -3700,11 +3462,10 @@ func (p *AccountManagerProxy) SetAccountVisibility(
 		_data.WriteString16(packageName)
 		_data.WriteInt32(newVisibility)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountManager+"."+MethodIAccountManagerSetAccountVisibility, _di, _err)
 				}
 			case 0:
@@ -3719,13 +3480,7 @@ func (p *AccountManagerProxy) SetAccountVisibility(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerSetAccountVisibility)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerSetAccountVisibility, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3758,6 +3513,14 @@ func (p *AccountManagerProxy) GetAccountVisibility(
 	a Account,
 	packageName string,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountManager, MethodIAccountManagerGetAccountVisibility)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountVisibility, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/Account;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountVisibility, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3765,24 +3528,17 @@ func (p *AccountManagerProxy) GetAccountVisibility(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerGetAccountVisibility)
-	_compiledDescs := []string{
-		"Landroid/accounts/Account;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := a.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountVisibility, _di, _err)
 				}
 			case 0:
@@ -3795,13 +3551,7 @@ func (p *AccountManagerProxy) GetAccountVisibility(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerGetAccountVisibility)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerGetAccountVisibility, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3834,6 +3584,14 @@ func (p *AccountManagerProxy) GetAccountsAndVisibilityForPackage(
 	packageName string,
 	accountType string,
 ) (_result map[any]any, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountManager, MethodIAccountManagerGetAccountsAndVisibilityForPackage)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountsAndVisibilityForPackage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountsAndVisibilityForPackage, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3841,21 +3599,14 @@ func (p *AccountManagerProxy) GetAccountsAndVisibilityForPackage(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerGetAccountsAndVisibilityForPackage)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteString16(accountType)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountManager+"."+MethodIAccountManagerGetAccountsAndVisibilityForPackage, _di, _err)
 				}
 			case 0:
@@ -3865,13 +3616,7 @@ func (p *AccountManagerProxy) GetAccountsAndVisibilityForPackage(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerGetAccountsAndVisibilityForPackage)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerGetAccountsAndVisibilityForPackage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3919,6 +3664,14 @@ func (p *AccountManagerProxy) RegisterAccountListener(
 	ctx context.Context,
 	accountTypes []string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountManager, MethodIAccountManagerRegisterAccountListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerRegisterAccountListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerRegisterAccountListener, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3927,13 +3680,7 @@ func (p *AccountManagerProxy) RegisterAccountListener(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerRegisterAccountListener)
-	_compiledDescs := []string{
-		"[Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if accountTypes == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -3944,11 +3691,10 @@ func (p *AccountManagerProxy) RegisterAccountListener(
 		}
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountManager+"."+MethodIAccountManagerRegisterAccountListener, _di, _err)
 				}
 			case 0:
@@ -3965,13 +3711,7 @@ func (p *AccountManagerProxy) RegisterAccountListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerRegisterAccountListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerRegisterAccountListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3998,6 +3738,14 @@ func (p *AccountManagerProxy) UnregisterAccountListener(
 	ctx context.Context,
 	accountTypes []string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountManager, MethodIAccountManagerUnregisterAccountListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerUnregisterAccountListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerUnregisterAccountListener, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -4006,13 +3754,7 @@ func (p *AccountManagerProxy) UnregisterAccountListener(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerUnregisterAccountListener)
-	_compiledDescs := []string{
-		"[Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if accountTypes == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -4023,11 +3765,10 @@ func (p *AccountManagerProxy) UnregisterAccountListener(
 		}
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountManager+"."+MethodIAccountManagerUnregisterAccountListener, _di, _err)
 				}
 			case 0:
@@ -4044,13 +3785,7 @@ func (p *AccountManagerProxy) UnregisterAccountListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerUnregisterAccountListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerUnregisterAccountListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4079,6 +3814,14 @@ func (p *AccountManagerProxy) HasAccountAccess(
 	packageName string,
 	userHandle os.UserHandle,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountManager, MethodIAccountManagerHasAccountAccess)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerHasAccountAccess, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/Account;", "Ljava/lang/String;", "Landroid/os/UserHandle;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerHasAccountAccess, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4086,14 +3829,7 @@ func (p *AccountManagerProxy) HasAccountAccess(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerHasAccountAccess)
-	_compiledDescs := []string{
-		"Landroid/accounts/Account;",
-		"Ljava/lang/String;",
-		"Landroid/os/UserHandle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -4104,11 +3840,10 @@ func (p *AccountManagerProxy) HasAccountAccess(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountManager+"."+MethodIAccountManagerHasAccountAccess, _di, _err)
 				}
 			case 0:
@@ -4126,13 +3861,7 @@ func (p *AccountManagerProxy) HasAccountAccess(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerHasAccountAccess)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerHasAccountAccess, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4166,26 +3895,27 @@ func (p *AccountManagerProxy) CreateRequestAccountAccessIntentSenderAsUser(
 	packageName string,
 	userHandle os.UserHandle,
 ) (_result types.IntentSender, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountManager, MethodIAccountManagerCreateRequestAccountAccessIntentSenderAsUser)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerCreateRequestAccountAccessIntentSenderAsUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/Account;", "Ljava/lang/String;", "Landroid/os/UserHandle;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerCreateRequestAccountAccessIntentSenderAsUser, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountManager+"."+MethodIAccountManagerCreateRequestAccountAccessIntentSenderAsUser, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerCreateRequestAccountAccessIntentSenderAsUser)
-	_compiledDescs := []string{
-		"Landroid/accounts/Account;",
-		"Ljava/lang/String;",
-		"Landroid/os/UserHandle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -4196,11 +3926,10 @@ func (p *AccountManagerProxy) CreateRequestAccountAccessIntentSenderAsUser(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountManager+"."+MethodIAccountManagerCreateRequestAccountAccessIntentSenderAsUser, _di, _err)
 				}
 			case 0:
@@ -4218,13 +3947,7 @@ func (p *AccountManagerProxy) CreateRequestAccountAccessIntentSenderAsUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerCreateRequestAccountAccessIntentSenderAsUser)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerCreateRequestAccountAccessIntentSenderAsUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4269,6 +3992,14 @@ func (p *AccountManagerProxy) OnAccountAccessed(
 	ctx context.Context,
 	token string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountManager, MethodIAccountManagerOnAccountAccessed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerOnAccountAccessed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccountManager+"."+MethodIAccountManagerOnAccountAccessed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4276,19 +4007,13 @@ func (p *AccountManagerProxy) OnAccountAccessed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerOnAccountAccessed)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(token)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountManager+"."+MethodIAccountManagerOnAccountAccessed, _di, _err)
 				}
 			case 0:
@@ -4296,13 +4021,7 @@ func (p *AccountManagerProxy) OnAccountAccessed(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountManager, MethodIAccountManagerOnAccountAccessed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountManager, MethodIAccountManagerOnAccountAccessed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4333,9 +4052,121 @@ type AccountManagerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*AccountManagerStub)(nil)
+var _ binder.MethodResolver = (*AccountManagerStub)(nil)
 
 func (s *AccountManagerStub) Descriptor() string {
 	return DescriptorIAccountManager
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*AccountManagerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIAccountManager {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIAccountManager, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIAccountManagerGetPassword:
+		return binder.MethodMetadata{Code: TransactionIAccountManagerGetPassword, Signature: []string{"Landroid/accounts/Account;"}}, nil
+	case MethodIAccountManagerGetUserData:
+		return binder.MethodMetadata{Code: TransactionIAccountManagerGetUserData, Signature: []string{"Landroid/accounts/Account;", "Ljava/lang/String;"}}, nil
+	case MethodIAccountManagerGetAuthenticatorTypes:
+		return binder.MethodMetadata{Code: TransactionIAccountManagerGetAuthenticatorTypes, Signature: []string{"I"}}, nil
+	case MethodIAccountManagerGetAccountsForPackage:
+		return binder.MethodMetadata{Code: TransactionIAccountManagerGetAccountsForPackage, Signature: []string{"Ljava/lang/String;", "I", "Ljava/lang/String;"}}, nil
+	case MethodIAccountManagerGetAccountsByTypeForPackage:
+		return binder.MethodMetadata{Code: TransactionIAccountManagerGetAccountsByTypeForPackage, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIAccountManagerGetAccountsAsUser:
+		return binder.MethodMetadata{Code: TransactionIAccountManagerGetAccountsAsUser, Signature: []string{"Ljava/lang/String;", "I", "Ljava/lang/String;"}}, nil
+	case MethodIAccountManagerHasFeatures:
+		return binder.MethodMetadata{Code: TransactionIAccountManagerHasFeatures, Signature: []string{"Landroid/accounts/IAccountManagerResponse;", "Landroid/accounts/Account;", "[Ljava/lang/String;", "I", "Ljava/lang/String;"}}, nil
+	case MethodIAccountManagerGetAccountByTypeAndFeatures:
+		return binder.MethodMetadata{Code: TransactionIAccountManagerGetAccountByTypeAndFeatures, Signature: []string{"Landroid/accounts/IAccountManagerResponse;", "Ljava/lang/String;", "[Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIAccountManagerGetAccountsByFeatures:
+		return binder.MethodMetadata{Code: TransactionIAccountManagerGetAccountsByFeatures, Signature: []string{"Landroid/accounts/IAccountManagerResponse;", "Ljava/lang/String;", "[Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIAccountManagerAddAccountExplicitly:
+		return binder.MethodMetadata{Code: TransactionIAccountManagerAddAccountExplicitly, Signature: []string{"Landroid/accounts/Account;", "Ljava/lang/String;", "Landroid/os/Bundle;", "Ljava/lang/String;"}}, nil
+	case MethodIAccountManagerRemoveAccountAsUser:
+		return binder.MethodMetadata{Code: TransactionIAccountManagerRemoveAccountAsUser, Signature: []string{"Landroid/accounts/IAccountManagerResponse;", "Landroid/accounts/Account;", "Z", "I"}}, nil
+	case MethodIAccountManagerRemoveAccountExplicitly:
+		return binder.MethodMetadata{Code: TransactionIAccountManagerRemoveAccountExplicitly, Signature: []string{"Landroid/accounts/Account;"}}, nil
+	case MethodIAccountManagerCopyAccountToUser:
+		return binder.MethodMetadata{Code: TransactionIAccountManagerCopyAccountToUser, Signature: []string{"Landroid/accounts/IAccountManagerResponse;", "Landroid/accounts/Account;", "I", "I"}}, nil
+	case MethodIAccountManagerInvalidateAuthToken:
+		return binder.MethodMetadata{Code: TransactionIAccountManagerInvalidateAuthToken, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIAccountManagerPeekAuthToken:
+		return binder.MethodMetadata{Code: TransactionIAccountManagerPeekAuthToken, Signature: []string{"Landroid/accounts/Account;", "Ljava/lang/String;"}}, nil
+	case MethodIAccountManagerSetAuthToken:
+		return binder.MethodMetadata{Code: TransactionIAccountManagerSetAuthToken, Signature: []string{"Landroid/accounts/Account;", "Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIAccountManagerSetPassword:
+		return binder.MethodMetadata{Code: TransactionIAccountManagerSetPassword, Signature: []string{"Landroid/accounts/Account;", "Ljava/lang/String;"}}, nil
+	case MethodIAccountManagerClearPassword:
+		return binder.MethodMetadata{Code: TransactionIAccountManagerClearPassword, Signature: []string{"Landroid/accounts/Account;"}}, nil
+	case MethodIAccountManagerSetUserData:
+		return binder.MethodMetadata{Code: TransactionIAccountManagerSetUserData, Signature: []string{"Landroid/accounts/Account;", "Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIAccountManagerUpdateAppPermission:
+		return binder.MethodMetadata{Code: TransactionIAccountManagerUpdateAppPermission, Signature: []string{"Landroid/accounts/Account;", "Ljava/lang/String;", "I", "Z"}}, nil
+	case MethodIAccountManagerGetAuthToken:
+		return binder.MethodMetadata{Code: TransactionIAccountManagerGetAuthToken, Signature: []string{"Landroid/accounts/IAccountManagerResponse;", "Landroid/accounts/Account;", "Ljava/lang/String;", "Z", "Z", "Landroid/os/Bundle;"}}, nil
+	case MethodIAccountManagerAddAccount:
+		return binder.MethodMetadata{Code: TransactionIAccountManagerAddAccount, Signature: []string{"Landroid/accounts/IAccountManagerResponse;", "Ljava/lang/String;", "Ljava/lang/String;", "[Ljava/lang/String;", "Z", "Landroid/os/Bundle;"}}, nil
+	case MethodIAccountManagerAddAccountAsUser:
+		return binder.MethodMetadata{Code: TransactionIAccountManagerAddAccountAsUser, Signature: []string{"Landroid/accounts/IAccountManagerResponse;", "Ljava/lang/String;", "Ljava/lang/String;", "[Ljava/lang/String;", "Z", "Landroid/os/Bundle;", "I"}}, nil
+	case MethodIAccountManagerUpdateCredentials:
+		return binder.MethodMetadata{Code: TransactionIAccountManagerUpdateCredentials, Signature: []string{"Landroid/accounts/IAccountManagerResponse;", "Landroid/accounts/Account;", "Ljava/lang/String;", "Z", "Landroid/os/Bundle;"}}, nil
+	case MethodIAccountManagerEditProperties:
+		return binder.MethodMetadata{Code: TransactionIAccountManagerEditProperties, Signature: []string{"Landroid/accounts/IAccountManagerResponse;", "Ljava/lang/String;", "Z"}}, nil
+	case MethodIAccountManagerConfirmCredentialsAsUser:
+		return binder.MethodMetadata{Code: TransactionIAccountManagerConfirmCredentialsAsUser, Signature: []string{"Landroid/accounts/IAccountManagerResponse;", "Landroid/accounts/Account;", "Landroid/os/Bundle;", "Z", "I"}}, nil
+	case MethodIAccountManagerAccountAuthenticated:
+		return binder.MethodMetadata{Code: TransactionIAccountManagerAccountAuthenticated, Signature: []string{"Landroid/accounts/Account;"}}, nil
+	case MethodIAccountManagerGetAuthTokenLabel:
+		return binder.MethodMetadata{Code: TransactionIAccountManagerGetAuthTokenLabel, Signature: []string{"Landroid/accounts/IAccountManagerResponse;", "Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIAccountManagerAddSharedAccountsFromParentUser:
+		return binder.MethodMetadata{Code: TransactionIAccountManagerAddSharedAccountsFromParentUser, Signature: []string{"I", "I", "Ljava/lang/String;"}}, nil
+	case MethodIAccountManagerRenameAccount:
+		return binder.MethodMetadata{Code: TransactionIAccountManagerRenameAccount, Signature: []string{"Landroid/accounts/IAccountManagerResponse;", "Landroid/accounts/Account;", "Ljava/lang/String;"}}, nil
+	case MethodIAccountManagerGetPreviousName:
+		return binder.MethodMetadata{Code: TransactionIAccountManagerGetPreviousName, Signature: []string{"Landroid/accounts/Account;"}}, nil
+	case MethodIAccountManagerStartAddAccountSession:
+		return binder.MethodMetadata{Code: TransactionIAccountManagerStartAddAccountSession, Signature: []string{"Landroid/accounts/IAccountManagerResponse;", "Ljava/lang/String;", "Ljava/lang/String;", "[Ljava/lang/String;", "Z", "Landroid/os/Bundle;"}}, nil
+	case MethodIAccountManagerStartUpdateCredentialsSession:
+		return binder.MethodMetadata{Code: TransactionIAccountManagerStartUpdateCredentialsSession, Signature: []string{"Landroid/accounts/IAccountManagerResponse;", "Landroid/accounts/Account;", "Ljava/lang/String;", "Z", "Landroid/os/Bundle;"}}, nil
+	case MethodIAccountManagerFinishSessionAsUser:
+		return binder.MethodMetadata{Code: TransactionIAccountManagerFinishSessionAsUser, Signature: []string{"Landroid/accounts/IAccountManagerResponse;", "Landroid/os/Bundle;", "Z", "Landroid/os/Bundle;", "I"}}, nil
+	case MethodIAccountManagerSomeUserHasAccount:
+		return binder.MethodMetadata{Code: TransactionIAccountManagerSomeUserHasAccount, Signature: []string{"Landroid/accounts/Account;"}}, nil
+	case MethodIAccountManagerIsCredentialsUpdateSuggested:
+		return binder.MethodMetadata{Code: TransactionIAccountManagerIsCredentialsUpdateSuggested, Signature: []string{"Landroid/accounts/IAccountManagerResponse;", "Landroid/accounts/Account;", "Ljava/lang/String;"}}, nil
+	case MethodIAccountManagerGetPackagesAndVisibilityForAccount:
+		return binder.MethodMetadata{Code: TransactionIAccountManagerGetPackagesAndVisibilityForAccount, Signature: []string{"Landroid/accounts/Account;"}}, nil
+	case MethodIAccountManagerAddAccountExplicitlyWithVisibility:
+		return binder.MethodMetadata{Code: TransactionIAccountManagerAddAccountExplicitlyWithVisibility, Signature: []string{"Landroid/accounts/Account;", "Ljava/lang/String;", "Landroid/os/Bundle;", "Ljava/util/Map;", "Ljava/lang/String;"}}, nil
+	case MethodIAccountManagerSetAccountVisibility:
+		return binder.MethodMetadata{Code: TransactionIAccountManagerSetAccountVisibility, Signature: []string{"Landroid/accounts/Account;", "Ljava/lang/String;", "I"}}, nil
+	case MethodIAccountManagerGetAccountVisibility:
+		return binder.MethodMetadata{Code: TransactionIAccountManagerGetAccountVisibility, Signature: []string{"Landroid/accounts/Account;", "Ljava/lang/String;"}}, nil
+	case MethodIAccountManagerGetAccountsAndVisibilityForPackage:
+		return binder.MethodMetadata{Code: TransactionIAccountManagerGetAccountsAndVisibilityForPackage, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIAccountManagerRegisterAccountListener:
+		return binder.MethodMetadata{Code: TransactionIAccountManagerRegisterAccountListener, Signature: []string{"[Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIAccountManagerUnregisterAccountListener:
+		return binder.MethodMetadata{Code: TransactionIAccountManagerUnregisterAccountListener, Signature: []string{"[Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIAccountManagerHasAccountAccess:
+		return binder.MethodMetadata{Code: TransactionIAccountManagerHasAccountAccess, Signature: []string{"Landroid/accounts/Account;", "Ljava/lang/String;", "Landroid/os/UserHandle;"}}, nil
+	case MethodIAccountManagerCreateRequestAccountAccessIntentSenderAsUser:
+		return binder.MethodMetadata{Code: TransactionIAccountManagerCreateRequestAccountAccessIntentSenderAsUser, Signature: []string{"Landroid/accounts/Account;", "Ljava/lang/String;", "Landroid/os/UserHandle;"}}, nil
+	case MethodIAccountManagerOnAccountAccessed:
+		return binder.MethodMetadata{Code: TransactionIAccountManagerOnAccountAccessed, Signature: []string{"Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *AccountManagerStub) OnTransaction(

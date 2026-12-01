@@ -56,6 +56,14 @@ func (p *DockedStackListenerProxy) OnDividerVisibilityChanged(
 	ctx context.Context,
 	visible bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDockedStackListener, MethodIDockedStackListenerOnDividerVisibilityChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnDividerVisibilityChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnDividerVisibilityChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -63,19 +71,13 @@ func (p *DockedStackListenerProxy) OnDividerVisibilityChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDockedStackListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDockedStackListener, MethodIDockedStackListenerOnDividerVisibilityChanged)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(visible)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnDividerVisibilityChanged, _di, _err)
 				}
 			case 0:
@@ -83,13 +85,7 @@ func (p *DockedStackListenerProxy) OnDividerVisibilityChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDockedStackListener, MethodIDockedStackListenerOnDividerVisibilityChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDockedStackListener, MethodIDockedStackListenerOnDividerVisibilityChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -105,6 +101,14 @@ func (p *DockedStackListenerProxy) OnDockedStackExistsChanged(
 	ctx context.Context,
 	exists bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDockedStackListener, MethodIDockedStackListenerOnDockedStackExistsChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnDockedStackExistsChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnDockedStackExistsChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -112,19 +116,13 @@ func (p *DockedStackListenerProxy) OnDockedStackExistsChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDockedStackListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDockedStackListener, MethodIDockedStackListenerOnDockedStackExistsChanged)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(exists)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnDockedStackExistsChanged, _di, _err)
 				}
 			case 0:
@@ -132,13 +130,7 @@ func (p *DockedStackListenerProxy) OnDockedStackExistsChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDockedStackListener, MethodIDockedStackListenerOnDockedStackExistsChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDockedStackListener, MethodIDockedStackListenerOnDockedStackExistsChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -156,6 +148,14 @@ func (p *DockedStackListenerProxy) OnDockedStackMinimizedChanged(
 	animDuration int64,
 	isHomeStackResizable bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDockedStackListener, MethodIDockedStackListenerOnDockedStackMinimizedChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnDockedStackMinimizedChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "J", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnDockedStackMinimizedChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -163,23 +163,15 @@ func (p *DockedStackListenerProxy) OnDockedStackMinimizedChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDockedStackListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDockedStackListener, MethodIDockedStackListenerOnDockedStackMinimizedChanged)
-	_compiledDescs := []string{
-		"Z",
-		"J",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(minimized)
 		_data.WriteInt64(animDuration)
 		_data.WriteBool(isHomeStackResizable)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnDockedStackMinimizedChanged, _di, _err)
 				}
 			case 0:
@@ -191,13 +183,7 @@ func (p *DockedStackListenerProxy) OnDockedStackMinimizedChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDockedStackListener, MethodIDockedStackListenerOnDockedStackMinimizedChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDockedStackListener, MethodIDockedStackListenerOnDockedStackMinimizedChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -214,6 +200,14 @@ func (p *DockedStackListenerProxy) OnAdjustedForImeChanged(
 	adjustedForIme bool,
 	animDuration int64,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDockedStackListener, MethodIDockedStackListenerOnAdjustedForImeChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnAdjustedForImeChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnAdjustedForImeChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -221,21 +215,14 @@ func (p *DockedStackListenerProxy) OnAdjustedForImeChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDockedStackListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDockedStackListener, MethodIDockedStackListenerOnAdjustedForImeChanged)
-	_compiledDescs := []string{
-		"Z",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(adjustedForIme)
 		_data.WriteInt64(animDuration)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnAdjustedForImeChanged, _di, _err)
 				}
 			case 0:
@@ -245,13 +232,7 @@ func (p *DockedStackListenerProxy) OnAdjustedForImeChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDockedStackListener, MethodIDockedStackListenerOnAdjustedForImeChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDockedStackListener, MethodIDockedStackListenerOnAdjustedForImeChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -267,6 +248,14 @@ func (p *DockedStackListenerProxy) OnDockSideChanged(
 	ctx context.Context,
 	newDockSide int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDockedStackListener, MethodIDockedStackListenerOnDockSideChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnDockSideChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnDockSideChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -274,19 +263,13 @@ func (p *DockedStackListenerProxy) OnDockSideChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDockedStackListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDockedStackListener, MethodIDockedStackListenerOnDockSideChanged)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(newDockSide)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDockedStackListener+"."+MethodIDockedStackListenerOnDockSideChanged, _di, _err)
 				}
 			case 0:
@@ -294,13 +277,7 @@ func (p *DockedStackListenerProxy) OnDockSideChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDockedStackListener, MethodIDockedStackListenerOnDockSideChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDockedStackListener, MethodIDockedStackListenerOnDockSideChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -320,9 +297,39 @@ type DockedStackListenerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*DockedStackListenerStub)(nil)
+var _ binder.MethodResolver = (*DockedStackListenerStub)(nil)
 
 func (s *DockedStackListenerStub) Descriptor() string {
 	return DescriptorIDockedStackListener
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*DockedStackListenerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIDockedStackListener {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIDockedStackListener, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIDockedStackListenerOnDividerVisibilityChanged:
+		return binder.MethodMetadata{Code: TransactionIDockedStackListenerOnDividerVisibilityChanged, Signature: []string{"Z"}}, nil
+	case MethodIDockedStackListenerOnDockedStackExistsChanged:
+		return binder.MethodMetadata{Code: TransactionIDockedStackListenerOnDockedStackExistsChanged, Signature: []string{"Z"}}, nil
+	case MethodIDockedStackListenerOnDockedStackMinimizedChanged:
+		return binder.MethodMetadata{Code: TransactionIDockedStackListenerOnDockedStackMinimizedChanged, Signature: []string{"Z", "J", "Z"}}, nil
+	case MethodIDockedStackListenerOnAdjustedForImeChanged:
+		return binder.MethodMetadata{Code: TransactionIDockedStackListenerOnAdjustedForImeChanged, Signature: []string{"Z", "J"}}, nil
+	case MethodIDockedStackListenerOnDockSideChanged:
+		return binder.MethodMetadata{Code: TransactionIDockedStackListenerOnDockSideChanged, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *DockedStackListenerStub) OnTransaction(

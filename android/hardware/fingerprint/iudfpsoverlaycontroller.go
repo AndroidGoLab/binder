@@ -62,27 +62,27 @@ func (p *UdfpsOverlayControllerProxy) ShowUdfpsOverlay(
 	reason int32,
 	callback IUdfpsOverlayControllerCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerShowUdfpsOverlay)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerShowUdfpsOverlay, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "I", "I", "Landroid/hardware/fingerprint/IUdfpsOverlayControllerCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerShowUdfpsOverlay, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerShowUdfpsOverlay, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUdfpsOverlayController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerShowUdfpsOverlay)
-	_compiledDescs := []string{
-		"J",
-		"I",
-		"I",
-		"Landroid/hardware/fingerprint/IUdfpsOverlayControllerCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(requestId)
 		_data.WriteInt32(sensorId)
 		_data.WriteInt32(reason)
@@ -90,11 +90,10 @@ func (p *UdfpsOverlayControllerProxy) ShowUdfpsOverlay(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerShowUdfpsOverlay, _di, _err)
 				}
 			case 0:
@@ -110,13 +109,7 @@ func (p *UdfpsOverlayControllerProxy) ShowUdfpsOverlay(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerShowUdfpsOverlay)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerShowUdfpsOverlay, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -132,6 +125,14 @@ func (p *UdfpsOverlayControllerProxy) HideUdfpsOverlay(
 	ctx context.Context,
 	sensorId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerHideUdfpsOverlay)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerHideUdfpsOverlay, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerHideUdfpsOverlay, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -139,19 +140,13 @@ func (p *UdfpsOverlayControllerProxy) HideUdfpsOverlay(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUdfpsOverlayController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerHideUdfpsOverlay)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(sensorId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerHideUdfpsOverlay, _di, _err)
 				}
 			case 0:
@@ -159,13 +154,7 @@ func (p *UdfpsOverlayControllerProxy) HideUdfpsOverlay(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerHideUdfpsOverlay)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerHideUdfpsOverlay, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -182,6 +171,14 @@ func (p *UdfpsOverlayControllerProxy) OnAcquired(
 	sensorId int32,
 	acquiredInfo int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerOnAcquired)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerOnAcquired, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerOnAcquired, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -189,21 +186,14 @@ func (p *UdfpsOverlayControllerProxy) OnAcquired(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUdfpsOverlayController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerOnAcquired)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(sensorId)
 		_data.WriteInt32(acquiredInfo)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerOnAcquired, _di, _err)
 				}
 			case 0:
@@ -213,13 +203,7 @@ func (p *UdfpsOverlayControllerProxy) OnAcquired(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerOnAcquired)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerOnAcquired, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -236,6 +220,14 @@ func (p *UdfpsOverlayControllerProxy) OnEnrollmentProgress(
 	sensorId int32,
 	remaining int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerOnEnrollmentProgress)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerOnEnrollmentProgress, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerOnEnrollmentProgress, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -243,21 +235,14 @@ func (p *UdfpsOverlayControllerProxy) OnEnrollmentProgress(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUdfpsOverlayController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerOnEnrollmentProgress)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(sensorId)
 		_data.WriteInt32(remaining)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerOnEnrollmentProgress, _di, _err)
 				}
 			case 0:
@@ -267,13 +252,7 @@ func (p *UdfpsOverlayControllerProxy) OnEnrollmentProgress(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerOnEnrollmentProgress)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerOnEnrollmentProgress, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -289,6 +268,14 @@ func (p *UdfpsOverlayControllerProxy) OnEnrollmentHelp(
 	ctx context.Context,
 	sensorId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerOnEnrollmentHelp)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerOnEnrollmentHelp, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerOnEnrollmentHelp, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -296,19 +283,13 @@ func (p *UdfpsOverlayControllerProxy) OnEnrollmentHelp(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUdfpsOverlayController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerOnEnrollmentHelp)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(sensorId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerOnEnrollmentHelp, _di, _err)
 				}
 			case 0:
@@ -316,13 +297,7 @@ func (p *UdfpsOverlayControllerProxy) OnEnrollmentHelp(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerOnEnrollmentHelp)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerOnEnrollmentHelp, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -339,6 +314,14 @@ func (p *UdfpsOverlayControllerProxy) SetDebugMessage(
 	sensorId int32,
 	message string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerSetDebugMessage)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerSetDebugMessage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerSetDebugMessage, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -346,21 +329,14 @@ func (p *UdfpsOverlayControllerProxy) SetDebugMessage(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUdfpsOverlayController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerSetDebugMessage)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(sensorId)
 		_data.WriteString16(message)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUdfpsOverlayController+"."+MethodIUdfpsOverlayControllerSetDebugMessage, _di, _err)
 				}
 			case 0:
@@ -370,13 +346,7 @@ func (p *UdfpsOverlayControllerProxy) SetDebugMessage(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerSetDebugMessage)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUdfpsOverlayController, MethodIUdfpsOverlayControllerSetDebugMessage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -396,9 +366,41 @@ type UdfpsOverlayControllerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*UdfpsOverlayControllerStub)(nil)
+var _ binder.MethodResolver = (*UdfpsOverlayControllerStub)(nil)
 
 func (s *UdfpsOverlayControllerStub) Descriptor() string {
 	return DescriptorIUdfpsOverlayController
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*UdfpsOverlayControllerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIUdfpsOverlayController {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIUdfpsOverlayController, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIUdfpsOverlayControllerShowUdfpsOverlay:
+		return binder.MethodMetadata{Code: TransactionIUdfpsOverlayControllerShowUdfpsOverlay, Signature: []string{"J", "I", "I", "Landroid/hardware/fingerprint/IUdfpsOverlayControllerCallback;"}}, nil
+	case MethodIUdfpsOverlayControllerHideUdfpsOverlay:
+		return binder.MethodMetadata{Code: TransactionIUdfpsOverlayControllerHideUdfpsOverlay, Signature: []string{"I"}}, nil
+	case MethodIUdfpsOverlayControllerOnAcquired:
+		return binder.MethodMetadata{Code: TransactionIUdfpsOverlayControllerOnAcquired, Signature: []string{"I", "I"}}, nil
+	case MethodIUdfpsOverlayControllerOnEnrollmentProgress:
+		return binder.MethodMetadata{Code: TransactionIUdfpsOverlayControllerOnEnrollmentProgress, Signature: []string{"I", "I"}}, nil
+	case MethodIUdfpsOverlayControllerOnEnrollmentHelp:
+		return binder.MethodMetadata{Code: TransactionIUdfpsOverlayControllerOnEnrollmentHelp, Signature: []string{"I"}}, nil
+	case MethodIUdfpsOverlayControllerSetDebugMessage:
+		return binder.MethodMetadata{Code: TransactionIUdfpsOverlayControllerSetDebugMessage, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *UdfpsOverlayControllerStub) OnTransaction(

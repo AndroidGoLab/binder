@@ -46,6 +46,14 @@ var _ ISyncContext = (*SyncContextProxy)(nil)
 func (p *SyncContextProxy) SendHeartbeat(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISyncContext, MethodISyncContextSendHeartbeat)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISyncContext+"."+MethodISyncContextSendHeartbeat, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISyncContext+"."+MethodISyncContextSendHeartbeat, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -53,13 +61,18 @@ func (p *SyncContextProxy) SendHeartbeat(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISyncContext)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISyncContext, MethodISyncContextSendHeartbeat)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISyncContext, MethodISyncContextSendHeartbeat, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISyncContext+"."+MethodISyncContextSendHeartbeat, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -86,6 +99,14 @@ func (p *SyncContextProxy) OnFinished(
 	ctx context.Context,
 	result SyncResult,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISyncContext, MethodISyncContextOnFinished)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISyncContext+"."+MethodISyncContextOnFinished, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/SyncResult;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISyncContext+"."+MethodISyncContextOnFinished, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -93,22 +114,16 @@ func (p *SyncContextProxy) OnFinished(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISyncContext)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISyncContext, MethodISyncContextOnFinished)
-	_compiledDescs := []string{
-		"Landroid/content/SyncResult;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := result.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISyncContext+"."+MethodISyncContextOnFinished, _di, _err)
 				}
 			case 0:
@@ -119,13 +134,7 @@ func (p *SyncContextProxy) OnFinished(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISyncContext, MethodISyncContextOnFinished)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISyncContext, MethodISyncContextOnFinished, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -156,9 +165,33 @@ type SyncContextStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SyncContextStub)(nil)
+var _ binder.MethodResolver = (*SyncContextStub)(nil)
 
 func (s *SyncContextStub) Descriptor() string {
 	return DescriptorISyncContext
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SyncContextStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISyncContext {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISyncContext, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISyncContextSendHeartbeat:
+		return binder.MethodMetadata{Code: TransactionISyncContextSendHeartbeat, Signature: []string{}}, nil
+	case MethodISyncContextOnFinished:
+		return binder.MethodMetadata{Code: TransactionISyncContextOnFinished, Signature: []string{"Landroid/content/SyncResult;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SyncContextStub) OnTransaction(

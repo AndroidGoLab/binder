@@ -66,6 +66,14 @@ func (p *RoutingCoordinatorProxy) AddRoute(
 	if route != nil {
 		return fmt.Errorf("android.net.RouteInfo route: %w", parcel.ErrIncompleteCodec)
 	}
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorAddRoute)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorAddRoute, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/net/RouteInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorAddRoute, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -73,21 +81,14 @@ func (p *RoutingCoordinatorProxy) AddRoute(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRoutingCoordinator)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorAddRoute)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/net/RouteInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(netId)
 		_data.WriteInt32(0)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorAddRoute, _di, _err)
 				}
 			case 0:
@@ -97,13 +98,7 @@ func (p *RoutingCoordinatorProxy) AddRoute(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorAddRoute)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorAddRoute, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -134,6 +129,14 @@ func (p *RoutingCoordinatorProxy) RemoveRoute(
 	if route != nil {
 		return fmt.Errorf("android.net.RouteInfo route: %w", parcel.ErrIncompleteCodec)
 	}
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorRemoveRoute)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorRemoveRoute, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/net/RouteInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorRemoveRoute, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -141,21 +144,14 @@ func (p *RoutingCoordinatorProxy) RemoveRoute(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRoutingCoordinator)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorRemoveRoute)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/net/RouteInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(netId)
 		_data.WriteInt32(0)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorRemoveRoute, _di, _err)
 				}
 			case 0:
@@ -165,13 +161,7 @@ func (p *RoutingCoordinatorProxy) RemoveRoute(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorRemoveRoute)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorRemoveRoute, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -202,6 +192,14 @@ func (p *RoutingCoordinatorProxy) UpdateRoute(
 	if route != nil {
 		return fmt.Errorf("android.net.RouteInfo route: %w", parcel.ErrIncompleteCodec)
 	}
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorUpdateRoute)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorUpdateRoute, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/net/RouteInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorUpdateRoute, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -209,21 +207,14 @@ func (p *RoutingCoordinatorProxy) UpdateRoute(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRoutingCoordinator)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorUpdateRoute)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/net/RouteInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(netId)
 		_data.WriteInt32(0)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorUpdateRoute, _di, _err)
 				}
 			case 0:
@@ -233,13 +224,7 @@ func (p *RoutingCoordinatorProxy) UpdateRoute(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorUpdateRoute)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorUpdateRoute, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -267,6 +252,14 @@ func (p *RoutingCoordinatorProxy) AddInterfaceToNetwork(
 	netId int32,
 	iface string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorAddInterfaceToNetwork)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorAddInterfaceToNetwork, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorAddInterfaceToNetwork, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -274,21 +267,14 @@ func (p *RoutingCoordinatorProxy) AddInterfaceToNetwork(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRoutingCoordinator)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorAddInterfaceToNetwork)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(netId)
 		_data.WriteString16(iface)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorAddInterfaceToNetwork, _di, _err)
 				}
 			case 0:
@@ -298,13 +284,7 @@ func (p *RoutingCoordinatorProxy) AddInterfaceToNetwork(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorAddInterfaceToNetwork)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorAddInterfaceToNetwork, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -332,6 +312,14 @@ func (p *RoutingCoordinatorProxy) RemoveInterfaceFromNetwork(
 	netId int32,
 	iface string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorRemoveInterfaceFromNetwork)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorRemoveInterfaceFromNetwork, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorRemoveInterfaceFromNetwork, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -339,21 +327,14 @@ func (p *RoutingCoordinatorProxy) RemoveInterfaceFromNetwork(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRoutingCoordinator)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorRemoveInterfaceFromNetwork)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(netId)
 		_data.WriteString16(iface)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorRemoveInterfaceFromNetwork, _di, _err)
 				}
 			case 0:
@@ -363,13 +344,7 @@ func (p *RoutingCoordinatorProxy) RemoveInterfaceFromNetwork(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorRemoveInterfaceFromNetwork)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorRemoveInterfaceFromNetwork, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -397,6 +372,14 @@ func (p *RoutingCoordinatorProxy) AddInterfaceForward(
 	fromIface string,
 	toIface string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorAddInterfaceForward)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorAddInterfaceForward, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorAddInterfaceForward, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -404,21 +387,14 @@ func (p *RoutingCoordinatorProxy) AddInterfaceForward(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRoutingCoordinator)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorAddInterfaceForward)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(fromIface)
 		_data.WriteString16(toIface)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorAddInterfaceForward, _di, _err)
 				}
 			case 0:
@@ -428,13 +404,7 @@ func (p *RoutingCoordinatorProxy) AddInterfaceForward(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorAddInterfaceForward)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorAddInterfaceForward, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -462,6 +432,14 @@ func (p *RoutingCoordinatorProxy) RemoveInterfaceForward(
 	fromIface string,
 	toIface string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorRemoveInterfaceForward)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorRemoveInterfaceForward, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorRemoveInterfaceForward, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -469,21 +447,14 @@ func (p *RoutingCoordinatorProxy) RemoveInterfaceForward(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRoutingCoordinator)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorRemoveInterfaceForward)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(fromIface)
 		_data.WriteString16(toIface)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRoutingCoordinator+"."+MethodIRoutingCoordinatorRemoveInterfaceForward, _di, _err)
 				}
 			case 0:
@@ -493,13 +464,7 @@ func (p *RoutingCoordinatorProxy) RemoveInterfaceForward(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorRemoveInterfaceForward)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRoutingCoordinator, MethodIRoutingCoordinatorRemoveInterfaceForward, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -530,9 +495,43 @@ type RoutingCoordinatorStub struct {
 }
 
 var _ binder.TransactionReceiver = (*RoutingCoordinatorStub)(nil)
+var _ binder.MethodResolver = (*RoutingCoordinatorStub)(nil)
 
 func (s *RoutingCoordinatorStub) Descriptor() string {
 	return DescriptorIRoutingCoordinator
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*RoutingCoordinatorStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIRoutingCoordinator {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIRoutingCoordinator, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIRoutingCoordinatorAddRoute:
+		return binder.MethodMetadata{Code: TransactionIRoutingCoordinatorAddRoute, Signature: []string{"I", "Landroid/net/RouteInfo;"}}, nil
+	case MethodIRoutingCoordinatorRemoveRoute:
+		return binder.MethodMetadata{Code: TransactionIRoutingCoordinatorRemoveRoute, Signature: []string{"I", "Landroid/net/RouteInfo;"}}, nil
+	case MethodIRoutingCoordinatorUpdateRoute:
+		return binder.MethodMetadata{Code: TransactionIRoutingCoordinatorUpdateRoute, Signature: []string{"I", "Landroid/net/RouteInfo;"}}, nil
+	case MethodIRoutingCoordinatorAddInterfaceToNetwork:
+		return binder.MethodMetadata{Code: TransactionIRoutingCoordinatorAddInterfaceToNetwork, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodIRoutingCoordinatorRemoveInterfaceFromNetwork:
+		return binder.MethodMetadata{Code: TransactionIRoutingCoordinatorRemoveInterfaceFromNetwork, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodIRoutingCoordinatorAddInterfaceForward:
+		return binder.MethodMetadata{Code: TransactionIRoutingCoordinatorAddInterfaceForward, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIRoutingCoordinatorRemoveInterfaceForward:
+		return binder.MethodMetadata{Code: TransactionIRoutingCoordinatorRemoveInterfaceForward, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *RoutingCoordinatorStub) OnTransaction(

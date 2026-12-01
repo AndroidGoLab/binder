@@ -74,28 +74,27 @@ func (p *RingtonePlayerProxy) Play(
 	volume float32,
 	looping bool,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerPlay)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerPlay, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/net/Uri;", "Landroid/media/AudioAttributes;", "F", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerPlay, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerPlay, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRingtonePlayer)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerPlay)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"Landroid/net/Uri;",
-		"Landroid/media/AudioAttributes;",
-		"F",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -110,11 +109,10 @@ func (p *RingtonePlayerProxy) Play(
 		_data.WriteFloat32(volume)
 		_data.WriteBool(looping)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerPlay, _di, _err)
 				}
 			case 0:
@@ -138,13 +136,7 @@ func (p *RingtonePlayerProxy) Play(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerPlay)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRingtonePlayer, MethodIRingtonePlayerPlay, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -165,29 +157,27 @@ func (p *RingtonePlayerProxy) PlayWithVolumeShaping(
 	looping bool,
 	volumeShaperConfig *VolumeShaperConfiguration,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerPlayWithVolumeShaping)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerPlayWithVolumeShaping, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/net/Uri;", "Landroid/media/AudioAttributes;", "F", "Z", "Landroid/media/VolumeShaper$Configuration;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerPlayWithVolumeShaping, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerPlayWithVolumeShaping, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRingtonePlayer)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerPlayWithVolumeShaping)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"Landroid/net/Uri;",
-		"Landroid/media/AudioAttributes;",
-		"F",
-		"Z",
-		"Landroid/media/VolumeShaper$Configuration;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -210,11 +200,10 @@ func (p *RingtonePlayerProxy) PlayWithVolumeShaping(
 			_data.WriteInt32(0)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerPlayWithVolumeShaping, _di, _err)
 				}
 			case 0:
@@ -247,13 +236,7 @@ func (p *RingtonePlayerProxy) PlayWithVolumeShaping(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerPlayWithVolumeShaping)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRingtonePlayer, MethodIRingtonePlayerPlayWithVolumeShaping, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -269,33 +252,35 @@ func (p *RingtonePlayerProxy) Stop(
 	ctx context.Context,
 	token binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerStop)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerStop, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerStop, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerStop, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRingtonePlayer)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerStop)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerStop, _di, _err)
 				}
 			case 0:
@@ -305,13 +290,7 @@ func (p *RingtonePlayerProxy) Stop(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerStop)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRingtonePlayer, MethodIRingtonePlayerStop, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -327,33 +306,35 @@ func (p *RingtonePlayerProxy) IsPlaying(
 	ctx context.Context,
 	token binder.IBinder,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerIsPlaying)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerIsPlaying, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerIsPlaying, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerIsPlaying, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRingtonePlayer)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerIsPlaying)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerIsPlaying, _di, _err)
 				}
 			case 0:
@@ -363,13 +344,7 @@ func (p *RingtonePlayerProxy) IsPlaying(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerIsPlaying)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRingtonePlayer, MethodIRingtonePlayerIsPlaying, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -412,27 +387,27 @@ func (p *RingtonePlayerProxy) SetPlaybackProperties(
 	looping bool,
 	hapticGeneratorEnabled bool,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerSetPlaybackProperties)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerSetPlaybackProperties, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "F", "Z", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerSetPlaybackProperties, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerSetPlaybackProperties, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRingtonePlayer)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerSetPlaybackProperties)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"F",
-		"Z",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -440,11 +415,10 @@ func (p *RingtonePlayerProxy) SetPlaybackProperties(
 		_data.WriteBool(looping)
 		_data.WriteBool(hapticGeneratorEnabled)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerSetPlaybackProperties, _di, _err)
 				}
 			case 0:
@@ -460,13 +434,7 @@ func (p *RingtonePlayerProxy) SetPlaybackProperties(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerSetPlaybackProperties)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRingtonePlayer, MethodIRingtonePlayerSetPlaybackProperties, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -486,28 +454,27 @@ func (p *RingtonePlayerProxy) PlayAsync(
 	aa AudioAttributes,
 	volume float32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerPlayAsync)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerPlayAsync, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/Uri;", "Landroid/os/UserHandle;", "Z", "Landroid/media/AudioAttributes;", "F"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerPlayAsync, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerPlayAsync, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRingtonePlayer)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerPlayAsync)
-	_compiledDescs := []string{
-		"Landroid/net/Uri;",
-		"Landroid/os/UserHandle;",
-		"Z",
-		"Landroid/media/AudioAttributes;",
-		"F",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -523,11 +490,10 @@ func (p *RingtonePlayerProxy) PlayAsync(
 		}
 		_data.WriteFloat32(volume)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerPlayAsync, _di, _err)
 				}
 			case 0:
@@ -552,13 +518,7 @@ func (p *RingtonePlayerProxy) PlayAsync(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerPlayAsync)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRingtonePlayer, MethodIRingtonePlayerPlayAsync, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -573,6 +533,14 @@ func (p *RingtonePlayerProxy) PlayAsync(
 func (p *RingtonePlayerProxy) StopAsync(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerStopAsync)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerStopAsync, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerStopAsync, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -580,13 +548,18 @@ func (p *RingtonePlayerProxy) StopAsync(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRingtonePlayer)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerStopAsync)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRingtonePlayer, MethodIRingtonePlayerStopAsync, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerStopAsync, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -602,34 +575,36 @@ func (p *RingtonePlayerProxy) GetTitle(
 	ctx context.Context,
 	uri net.Uri,
 ) (_result string, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerGetTitle)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerGetTitle, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/Uri;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerGetTitle, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerGetTitle, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRingtonePlayer)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerGetTitle)
-	_compiledDescs := []string{
-		"Landroid/net/Uri;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerGetTitle, _di, _err)
 				}
 			case 0:
@@ -640,13 +615,7 @@ func (p *RingtonePlayerProxy) GetTitle(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerGetTitle)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRingtonePlayer, MethodIRingtonePlayerGetTitle, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -686,34 +655,36 @@ func (p *RingtonePlayerProxy) OpenRingtone(
 	ctx context.Context,
 	uri net.Uri,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerOpenRingtone)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerOpenRingtone, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/Uri;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerOpenRingtone, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerOpenRingtone, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRingtonePlayer)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerOpenRingtone)
-	_compiledDescs := []string{
-		"Landroid/net/Uri;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRingtonePlayer+"."+MethodIRingtonePlayerOpenRingtone, _di, _err)
 				}
 			case 0:
@@ -724,13 +695,7 @@ func (p *RingtonePlayerProxy) OpenRingtone(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRingtonePlayer, MethodIRingtonePlayerOpenRingtone)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRingtonePlayer, MethodIRingtonePlayerOpenRingtone, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -774,9 +739,47 @@ type RingtonePlayerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*RingtonePlayerStub)(nil)
+var _ binder.MethodResolver = (*RingtonePlayerStub)(nil)
 
 func (s *RingtonePlayerStub) Descriptor() string {
 	return DescriptorIRingtonePlayer
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*RingtonePlayerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIRingtonePlayer {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIRingtonePlayer, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIRingtonePlayerPlay:
+		return binder.MethodMetadata{Code: TransactionIRingtonePlayerPlay, Signature: []string{"Landroid/os/IBinder;", "Landroid/net/Uri;", "Landroid/media/AudioAttributes;", "F", "Z"}}, nil
+	case MethodIRingtonePlayerPlayWithVolumeShaping:
+		return binder.MethodMetadata{Code: TransactionIRingtonePlayerPlayWithVolumeShaping, Signature: []string{"Landroid/os/IBinder;", "Landroid/net/Uri;", "Landroid/media/AudioAttributes;", "F", "Z", "Landroid/media/VolumeShaper$Configuration;"}}, nil
+	case MethodIRingtonePlayerStop:
+		return binder.MethodMetadata{Code: TransactionIRingtonePlayerStop, Signature: []string{"Landroid/os/IBinder;"}}, nil
+	case MethodIRingtonePlayerIsPlaying:
+		return binder.MethodMetadata{Code: TransactionIRingtonePlayerIsPlaying, Signature: []string{"Landroid/os/IBinder;"}}, nil
+	case MethodIRingtonePlayerSetPlaybackProperties:
+		return binder.MethodMetadata{Code: TransactionIRingtonePlayerSetPlaybackProperties, Signature: []string{"Landroid/os/IBinder;", "F", "Z", "Z"}}, nil
+	case MethodIRingtonePlayerPlayAsync:
+		return binder.MethodMetadata{Code: TransactionIRingtonePlayerPlayAsync, Signature: []string{"Landroid/net/Uri;", "Landroid/os/UserHandle;", "Z", "Landroid/media/AudioAttributes;", "F"}}, nil
+	case MethodIRingtonePlayerStopAsync:
+		return binder.MethodMetadata{Code: TransactionIRingtonePlayerStopAsync, Signature: []string{}}, nil
+	case MethodIRingtonePlayerGetTitle:
+		return binder.MethodMetadata{Code: TransactionIRingtonePlayerGetTitle, Signature: []string{"Landroid/net/Uri;"}}, nil
+	case MethodIRingtonePlayerOpenRingtone:
+		return binder.MethodMetadata{Code: TransactionIRingtonePlayerOpenRingtone, Signature: []string{"Landroid/net/Uri;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *RingtonePlayerStub) OnTransaction(

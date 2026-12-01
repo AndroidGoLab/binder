@@ -74,6 +74,15 @@ func (p *TranslationManagerProxy) OnTranslationCapabilitiesRequest(
 	destFormat int32,
 	receiver os.ResultReceiver,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITranslationManager, MethodITranslationManagerOnTranslationCapabilitiesRequest)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITranslationManager+"."+MethodITranslationManagerOnTranslationCapabilitiesRequest, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Landroid/os/ResultReceiver;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITranslationManager+"."+MethodITranslationManagerOnTranslationCapabilitiesRequest, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -81,21 +90,12 @@ func (p *TranslationManagerProxy) OnTranslationCapabilitiesRequest(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranslationManager+"."+MethodITranslationManagerOnTranslationCapabilitiesRequest, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITranslationManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITranslationManager, MethodITranslationManagerOnTranslationCapabilitiesRequest)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"Landroid/os/ResultReceiver;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(sourceFormat)
 		_data.WriteInt32(destFormat)
 		_data.WriteInt32(1)
@@ -104,11 +104,10 @@ func (p *TranslationManagerProxy) OnTranslationCapabilitiesRequest(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITranslationManager+"."+MethodITranslationManagerOnTranslationCapabilitiesRequest, _di, _err)
 				}
 			case 0:
@@ -125,13 +124,7 @@ func (p *TranslationManagerProxy) OnTranslationCapabilitiesRequest(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranslationManager, MethodITranslationManagerOnTranslationCapabilitiesRequest)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranslationManager, MethodITranslationManagerOnTranslationCapabilitiesRequest, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -147,6 +140,15 @@ func (p *TranslationManagerProxy) RegisterTranslationCapabilityCallback(
 	ctx context.Context,
 	callback os.IRemoteCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITranslationManager, MethodITranslationManagerRegisterTranslationCapabilityCallback)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITranslationManager+"."+MethodITranslationManagerRegisterTranslationCapabilityCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IRemoteCallback;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITranslationManager+"."+MethodITranslationManagerRegisterTranslationCapabilityCallback, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -154,29 +156,21 @@ func (p *TranslationManagerProxy) RegisterTranslationCapabilityCallback(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranslationManager+"."+MethodITranslationManagerRegisterTranslationCapabilityCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITranslationManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITranslationManager, MethodITranslationManagerRegisterTranslationCapabilityCallback)
-	_compiledDescs := []string{
-		"Landroid/os/IRemoteCallback;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITranslationManager+"."+MethodITranslationManagerRegisterTranslationCapabilityCallback, _di, _err)
 				}
 			case 0:
@@ -188,13 +182,7 @@ func (p *TranslationManagerProxy) RegisterTranslationCapabilityCallback(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranslationManager, MethodITranslationManagerRegisterTranslationCapabilityCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranslationManager, MethodITranslationManagerRegisterTranslationCapabilityCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -210,6 +198,15 @@ func (p *TranslationManagerProxy) UnregisterTranslationCapabilityCallback(
 	ctx context.Context,
 	callback os.IRemoteCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITranslationManager, MethodITranslationManagerUnregisterTranslationCapabilityCallback)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITranslationManager+"."+MethodITranslationManagerUnregisterTranslationCapabilityCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IRemoteCallback;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITranslationManager+"."+MethodITranslationManagerUnregisterTranslationCapabilityCallback, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -217,29 +214,21 @@ func (p *TranslationManagerProxy) UnregisterTranslationCapabilityCallback(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranslationManager+"."+MethodITranslationManagerUnregisterTranslationCapabilityCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITranslationManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITranslationManager, MethodITranslationManagerUnregisterTranslationCapabilityCallback)
-	_compiledDescs := []string{
-		"Landroid/os/IRemoteCallback;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITranslationManager+"."+MethodITranslationManagerUnregisterTranslationCapabilityCallback, _di, _err)
 				}
 			case 0:
@@ -251,13 +240,7 @@ func (p *TranslationManagerProxy) UnregisterTranslationCapabilityCallback(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranslationManager, MethodITranslationManagerUnregisterTranslationCapabilityCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranslationManager, MethodITranslationManagerUnregisterTranslationCapabilityCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -275,6 +258,15 @@ func (p *TranslationManagerProxy) OnSessionCreated(
 	sessionId int32,
 	receiver internalOs.IResultReceiver,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITranslationManager, MethodITranslationManagerOnSessionCreated)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITranslationManager+"."+MethodITranslationManagerOnSessionCreated, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/translation/TranslationContext;", "I", "Lcom/android/internal/os/IResultReceiver;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITranslationManager+"."+MethodITranslationManagerOnSessionCreated, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -282,21 +274,12 @@ func (p *TranslationManagerProxy) OnSessionCreated(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranslationManager+"."+MethodITranslationManagerOnSessionCreated, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITranslationManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITranslationManager, MethodITranslationManagerOnSessionCreated)
-	_compiledDescs := []string{
-		"Landroid/view/translation/TranslationContext;",
-		"I",
-		"Lcom/android/internal/os/IResultReceiver;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := translationContext.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -307,11 +290,10 @@ func (p *TranslationManagerProxy) OnSessionCreated(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITranslationManager+"."+MethodITranslationManagerOnSessionCreated, _di, _err)
 				}
 			case 0:
@@ -330,13 +312,7 @@ func (p *TranslationManagerProxy) OnSessionCreated(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranslationManager, MethodITranslationManagerOnSessionCreated)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranslationManager, MethodITranslationManagerOnSessionCreated, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -358,6 +334,15 @@ func (p *TranslationManagerProxy) UpdateUiTranslationState(
 	taskId int32,
 	uiTranslationSpec UiTranslationSpec,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITranslationManager, MethodITranslationManagerUpdateUiTranslationState)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITranslationManager+"."+MethodITranslationManagerUpdateUiTranslationState, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/view/translation/TranslationSpec;", "Landroid/view/translation/TranslationSpec;", "Ljava/util/List;", "Landroid/os/IBinder;", "I", "Landroid/view/translation/UiTranslationSpec;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITranslationManager+"."+MethodITranslationManagerUpdateUiTranslationState, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -365,25 +350,12 @@ func (p *TranslationManagerProxy) UpdateUiTranslationState(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranslationManager+"."+MethodITranslationManagerUpdateUiTranslationState, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITranslationManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITranslationManager, MethodITranslationManagerUpdateUiTranslationState)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/view/translation/TranslationSpec;",
-		"Landroid/view/translation/TranslationSpec;",
-		"Ljava/util/List;",
-		"Landroid/os/IBinder;",
-		"I",
-		"Landroid/view/translation/UiTranslationSpec;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(state)
 		_data.WriteInt32(1)
 		if _err := sourceSpec.MarshalParcel(ctx, _data); _err != nil {
@@ -414,11 +386,10 @@ func (p *TranslationManagerProxy) UpdateUiTranslationState(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITranslationManager+"."+MethodITranslationManagerUpdateUiTranslationState, _di, _err)
 				}
 			case 0:
@@ -461,13 +432,7 @@ func (p *TranslationManagerProxy) UpdateUiTranslationState(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranslationManager, MethodITranslationManagerUpdateUiTranslationState)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranslationManager, MethodITranslationManagerUpdateUiTranslationState, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -483,6 +448,15 @@ func (p *TranslationManagerProxy) RegisterUiTranslationStateCallback(
 	ctx context.Context,
 	callback os.IRemoteCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITranslationManager, MethodITranslationManagerRegisterUiTranslationStateCallback)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITranslationManager+"."+MethodITranslationManagerRegisterUiTranslationStateCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IRemoteCallback;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITranslationManager+"."+MethodITranslationManagerRegisterUiTranslationStateCallback, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -490,29 +464,21 @@ func (p *TranslationManagerProxy) RegisterUiTranslationStateCallback(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranslationManager+"."+MethodITranslationManagerRegisterUiTranslationStateCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITranslationManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITranslationManager, MethodITranslationManagerRegisterUiTranslationStateCallback)
-	_compiledDescs := []string{
-		"Landroid/os/IRemoteCallback;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITranslationManager+"."+MethodITranslationManagerRegisterUiTranslationStateCallback, _di, _err)
 				}
 			case 0:
@@ -524,13 +490,7 @@ func (p *TranslationManagerProxy) RegisterUiTranslationStateCallback(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranslationManager, MethodITranslationManagerRegisterUiTranslationStateCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranslationManager, MethodITranslationManagerRegisterUiTranslationStateCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -546,6 +506,15 @@ func (p *TranslationManagerProxy) UnregisterUiTranslationStateCallback(
 	ctx context.Context,
 	callback os.IRemoteCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITranslationManager, MethodITranslationManagerUnregisterUiTranslationStateCallback)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITranslationManager+"."+MethodITranslationManagerUnregisterUiTranslationStateCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IRemoteCallback;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITranslationManager+"."+MethodITranslationManagerUnregisterUiTranslationStateCallback, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -553,29 +522,21 @@ func (p *TranslationManagerProxy) UnregisterUiTranslationStateCallback(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranslationManager+"."+MethodITranslationManagerUnregisterUiTranslationStateCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITranslationManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITranslationManager, MethodITranslationManagerUnregisterUiTranslationStateCallback)
-	_compiledDescs := []string{
-		"Landroid/os/IRemoteCallback;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITranslationManager+"."+MethodITranslationManagerUnregisterUiTranslationStateCallback, _di, _err)
 				}
 			case 0:
@@ -587,13 +548,7 @@ func (p *TranslationManagerProxy) UnregisterUiTranslationStateCallback(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranslationManager, MethodITranslationManagerUnregisterUiTranslationStateCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranslationManager, MethodITranslationManagerUnregisterUiTranslationStateCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -609,6 +564,15 @@ func (p *TranslationManagerProxy) GetServiceSettingsActivity(
 	ctx context.Context,
 	result internalOs.IResultReceiver,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITranslationManager, MethodITranslationManagerGetServiceSettingsActivity)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITranslationManager+"."+MethodITranslationManagerGetServiceSettingsActivity, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/os/IResultReceiver;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITranslationManager+"."+MethodITranslationManagerGetServiceSettingsActivity, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -616,29 +580,21 @@ func (p *TranslationManagerProxy) GetServiceSettingsActivity(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranslationManager+"."+MethodITranslationManagerGetServiceSettingsActivity, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITranslationManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITranslationManager, MethodITranslationManagerGetServiceSettingsActivity)
-	_compiledDescs := []string{
-		"Lcom/android/internal/os/IResultReceiver;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(result), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITranslationManager+"."+MethodITranslationManagerGetServiceSettingsActivity, _di, _err)
 				}
 			case 0:
@@ -650,13 +606,7 @@ func (p *TranslationManagerProxy) GetServiceSettingsActivity(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranslationManager, MethodITranslationManagerGetServiceSettingsActivity)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranslationManager, MethodITranslationManagerGetServiceSettingsActivity, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -674,6 +624,15 @@ func (p *TranslationManagerProxy) OnTranslationFinished(
 	token binder.IBinder,
 	componentName content.ComponentName,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITranslationManager, MethodITranslationManagerOnTranslationFinished)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITranslationManager+"."+MethodITranslationManagerOnTranslationFinished, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "Landroid/os/IBinder;", "Landroid/content/ComponentName;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITranslationManager+"."+MethodITranslationManagerOnTranslationFinished, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -681,21 +640,12 @@ func (p *TranslationManagerProxy) OnTranslationFinished(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITranslationManager+"."+MethodITranslationManagerOnTranslationFinished, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITranslationManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITranslationManager, MethodITranslationManagerOnTranslationFinished)
-	_compiledDescs := []string{
-		"Z",
-		"Landroid/os/IBinder;",
-		"Landroid/content/ComponentName;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(activityDestroyed)
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
@@ -706,11 +656,10 @@ func (p *TranslationManagerProxy) OnTranslationFinished(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITranslationManager+"."+MethodITranslationManagerOnTranslationFinished, _di, _err)
 				}
 			case 0:
@@ -729,13 +678,7 @@ func (p *TranslationManagerProxy) OnTranslationFinished(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranslationManager, MethodITranslationManagerOnTranslationFinished)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranslationManager, MethodITranslationManagerOnTranslationFinished, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -755,9 +698,47 @@ type TranslationManagerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*TranslationManagerStub)(nil)
+var _ binder.MethodResolver = (*TranslationManagerStub)(nil)
 
 func (s *TranslationManagerStub) Descriptor() string {
 	return DescriptorITranslationManager
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*TranslationManagerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorITranslationManager {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorITranslationManager, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodITranslationManagerOnTranslationCapabilitiesRequest:
+		return binder.MethodMetadata{Code: TransactionITranslationManagerOnTranslationCapabilitiesRequest, Signature: []string{"I", "I", "Landroid/os/ResultReceiver;", "I"}}, nil
+	case MethodITranslationManagerRegisterTranslationCapabilityCallback:
+		return binder.MethodMetadata{Code: TransactionITranslationManagerRegisterTranslationCapabilityCallback, Signature: []string{"Landroid/os/IRemoteCallback;", "I"}}, nil
+	case MethodITranslationManagerUnregisterTranslationCapabilityCallback:
+		return binder.MethodMetadata{Code: TransactionITranslationManagerUnregisterTranslationCapabilityCallback, Signature: []string{"Landroid/os/IRemoteCallback;", "I"}}, nil
+	case MethodITranslationManagerOnSessionCreated:
+		return binder.MethodMetadata{Code: TransactionITranslationManagerOnSessionCreated, Signature: []string{"Landroid/view/translation/TranslationContext;", "I", "Lcom/android/internal/os/IResultReceiver;", "I"}}, nil
+	case MethodITranslationManagerUpdateUiTranslationState:
+		return binder.MethodMetadata{Code: TransactionITranslationManagerUpdateUiTranslationState, Signature: []string{"I", "Landroid/view/translation/TranslationSpec;", "Landroid/view/translation/TranslationSpec;", "Ljava/util/List;", "Landroid/os/IBinder;", "I", "Landroid/view/translation/UiTranslationSpec;", "I"}}, nil
+	case MethodITranslationManagerRegisterUiTranslationStateCallback:
+		return binder.MethodMetadata{Code: TransactionITranslationManagerRegisterUiTranslationStateCallback, Signature: []string{"Landroid/os/IRemoteCallback;", "I"}}, nil
+	case MethodITranslationManagerUnregisterUiTranslationStateCallback:
+		return binder.MethodMetadata{Code: TransactionITranslationManagerUnregisterUiTranslationStateCallback, Signature: []string{"Landroid/os/IRemoteCallback;", "I"}}, nil
+	case MethodITranslationManagerGetServiceSettingsActivity:
+		return binder.MethodMetadata{Code: TransactionITranslationManagerGetServiceSettingsActivity, Signature: []string{"Lcom/android/internal/os/IResultReceiver;", "I"}}, nil
+	case MethodITranslationManagerOnTranslationFinished:
+		return binder.MethodMetadata{Code: TransactionITranslationManagerOnTranslationFinished, Signature: []string{"Z", "Landroid/os/IBinder;", "Landroid/content/ComponentName;", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *TranslationManagerStub) OnTransaction(

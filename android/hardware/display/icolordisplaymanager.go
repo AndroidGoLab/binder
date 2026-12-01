@@ -115,6 +115,14 @@ var _ IColorDisplayManager = (*ColorDisplayManagerProxy)(nil)
 func (p *ColorDisplayManagerProxy) IsDeviceColorManaged(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerIsDeviceColorManaged)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsDeviceColorManaged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsDeviceColorManaged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -122,13 +130,18 @@ func (p *ColorDisplayManagerProxy) IsDeviceColorManaged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerIsDeviceColorManaged)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerIsDeviceColorManaged, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsDeviceColorManaged, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -160,6 +173,14 @@ func (p *ColorDisplayManagerProxy) SetSaturationLevel(
 	ctx context.Context,
 	saturationLevel int32,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetSaturationLevel)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetSaturationLevel, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetSaturationLevel, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -167,19 +188,13 @@ func (p *ColorDisplayManagerProxy) SetSaturationLevel(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetSaturationLevel)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(saturationLevel)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetSaturationLevel, _di, _err)
 				}
 			case 0:
@@ -187,13 +202,7 @@ func (p *ColorDisplayManagerProxy) SetSaturationLevel(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetSaturationLevel)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetSaturationLevel, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -226,6 +235,14 @@ func (p *ColorDisplayManagerProxy) SetAppSaturationLevel(
 	packageName string,
 	saturationLevel int32,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetAppSaturationLevel)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetAppSaturationLevel, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetAppSaturationLevel, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -233,21 +250,14 @@ func (p *ColorDisplayManagerProxy) SetAppSaturationLevel(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetAppSaturationLevel)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(saturationLevel)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetAppSaturationLevel, _di, _err)
 				}
 			case 0:
@@ -257,13 +267,7 @@ func (p *ColorDisplayManagerProxy) SetAppSaturationLevel(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetAppSaturationLevel)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetAppSaturationLevel, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -294,6 +298,14 @@ func (p *ColorDisplayManagerProxy) SetAppSaturationLevel(
 func (p *ColorDisplayManagerProxy) IsSaturationActivated(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerIsSaturationActivated)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsSaturationActivated, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsSaturationActivated, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -301,13 +313,18 @@ func (p *ColorDisplayManagerProxy) IsSaturationActivated(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerIsSaturationActivated)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerIsSaturationActivated, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsSaturationActivated, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -338,6 +355,14 @@ func (p *ColorDisplayManagerProxy) IsSaturationActivated(
 func (p *ColorDisplayManagerProxy) GetTransformCapabilities(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetTransformCapabilities)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetTransformCapabilities, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetTransformCapabilities, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -345,13 +370,18 @@ func (p *ColorDisplayManagerProxy) GetTransformCapabilities(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetTransformCapabilities)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetTransformCapabilities, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetTransformCapabilities, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -382,6 +412,14 @@ func (p *ColorDisplayManagerProxy) GetTransformCapabilities(
 func (p *ColorDisplayManagerProxy) IsNightDisplayActivated(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerIsNightDisplayActivated)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsNightDisplayActivated, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsNightDisplayActivated, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -389,13 +427,18 @@ func (p *ColorDisplayManagerProxy) IsNightDisplayActivated(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerIsNightDisplayActivated)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerIsNightDisplayActivated, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsNightDisplayActivated, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -427,6 +470,14 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayActivated(
 	ctx context.Context,
 	activated bool,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayActivated)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayActivated, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayActivated, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -434,19 +485,13 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayActivated(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayActivated)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(activated)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayActivated, _di, _err)
 				}
 			case 0:
@@ -454,13 +499,7 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayActivated(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayActivated)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayActivated, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -491,6 +530,14 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayActivated(
 func (p *ColorDisplayManagerProxy) GetNightDisplayColorTemperature(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetNightDisplayColorTemperature)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayColorTemperature, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayColorTemperature, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -498,13 +545,18 @@ func (p *ColorDisplayManagerProxy) GetNightDisplayColorTemperature(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetNightDisplayColorTemperature)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetNightDisplayColorTemperature, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayColorTemperature, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -536,6 +588,14 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayColorTemperature(
 	ctx context.Context,
 	temperature int32,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayColorTemperature)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayColorTemperature, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayColorTemperature, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -543,19 +603,13 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayColorTemperature(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayColorTemperature)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(temperature)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayColorTemperature, _di, _err)
 				}
 			case 0:
@@ -563,13 +617,7 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayColorTemperature(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayColorTemperature)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayColorTemperature, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -600,6 +648,14 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayColorTemperature(
 func (p *ColorDisplayManagerProxy) GetNightDisplayAutoMode(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetNightDisplayAutoMode)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayAutoMode, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayAutoMode, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -607,13 +663,18 @@ func (p *ColorDisplayManagerProxy) GetNightDisplayAutoMode(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetNightDisplayAutoMode)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetNightDisplayAutoMode, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayAutoMode, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -644,6 +705,14 @@ func (p *ColorDisplayManagerProxy) GetNightDisplayAutoMode(
 func (p *ColorDisplayManagerProxy) GetNightDisplayAutoModeRaw(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetNightDisplayAutoModeRaw)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayAutoModeRaw, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayAutoModeRaw, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -651,13 +720,18 @@ func (p *ColorDisplayManagerProxy) GetNightDisplayAutoModeRaw(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetNightDisplayAutoModeRaw)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetNightDisplayAutoModeRaw, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayAutoModeRaw, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -689,6 +763,14 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayAutoMode(
 	ctx context.Context,
 	autoMode int32,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayAutoMode)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayAutoMode, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayAutoMode, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -696,19 +778,13 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayAutoMode(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayAutoMode)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(autoMode)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayAutoMode, _di, _err)
 				}
 			case 0:
@@ -716,13 +792,7 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayAutoMode(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayAutoMode)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayAutoMode, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -753,6 +823,14 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayAutoMode(
 func (p *ColorDisplayManagerProxy) GetNightDisplayCustomStartTime(
 	ctx context.Context,
 ) (_result Time, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetNightDisplayCustomStartTime)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayCustomStartTime, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayCustomStartTime, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -760,13 +838,18 @@ func (p *ColorDisplayManagerProxy) GetNightDisplayCustomStartTime(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetNightDisplayCustomStartTime)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetNightDisplayCustomStartTime, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayCustomStartTime, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -803,6 +886,14 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayCustomStartTime(
 	ctx context.Context,
 	time Time,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayCustomStartTime)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayCustomStartTime, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/display/Time;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayCustomStartTime, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -810,22 +901,16 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayCustomStartTime(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayCustomStartTime)
-	_compiledDescs := []string{
-		"Landroid/hardware/display/Time;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := time.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayCustomStartTime, _di, _err)
 				}
 			case 0:
@@ -836,13 +921,7 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayCustomStartTime(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayCustomStartTime)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayCustomStartTime, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -873,6 +952,14 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayCustomStartTime(
 func (p *ColorDisplayManagerProxy) GetNightDisplayCustomEndTime(
 	ctx context.Context,
 ) (_result Time, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetNightDisplayCustomEndTime)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayCustomEndTime, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayCustomEndTime, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -880,13 +967,18 @@ func (p *ColorDisplayManagerProxy) GetNightDisplayCustomEndTime(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetNightDisplayCustomEndTime)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetNightDisplayCustomEndTime, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetNightDisplayCustomEndTime, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -923,6 +1015,14 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayCustomEndTime(
 	ctx context.Context,
 	time Time,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayCustomEndTime)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayCustomEndTime, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/display/Time;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayCustomEndTime, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -930,22 +1030,16 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayCustomEndTime(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayCustomEndTime)
-	_compiledDescs := []string{
-		"Landroid/hardware/display/Time;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := time.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetNightDisplayCustomEndTime, _di, _err)
 				}
 			case 0:
@@ -956,13 +1050,7 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayCustomEndTime(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayCustomEndTime)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetNightDisplayCustomEndTime, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -993,6 +1081,14 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayCustomEndTime(
 func (p *ColorDisplayManagerProxy) GetColorMode(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetColorMode)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetColorMode, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetColorMode, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1000,13 +1096,18 @@ func (p *ColorDisplayManagerProxy) GetColorMode(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetColorMode)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetColorMode, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetColorMode, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1038,6 +1139,14 @@ func (p *ColorDisplayManagerProxy) SetColorMode(
 	ctx context.Context,
 	colorMode int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetColorMode)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetColorMode, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetColorMode, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1045,19 +1154,13 @@ func (p *ColorDisplayManagerProxy) SetColorMode(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetColorMode)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(colorMode)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetColorMode, _di, _err)
 				}
 			case 0:
@@ -1065,13 +1168,7 @@ func (p *ColorDisplayManagerProxy) SetColorMode(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetColorMode)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetColorMode, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1097,6 +1194,14 @@ func (p *ColorDisplayManagerProxy) SetColorMode(
 func (p *ColorDisplayManagerProxy) IsDisplayWhiteBalanceEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerIsDisplayWhiteBalanceEnabled)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsDisplayWhiteBalanceEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsDisplayWhiteBalanceEnabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1104,13 +1209,18 @@ func (p *ColorDisplayManagerProxy) IsDisplayWhiteBalanceEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerIsDisplayWhiteBalanceEnabled)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerIsDisplayWhiteBalanceEnabled, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsDisplayWhiteBalanceEnabled, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1142,6 +1252,14 @@ func (p *ColorDisplayManagerProxy) SetDisplayWhiteBalanceEnabled(
 	ctx context.Context,
 	enabled bool,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetDisplayWhiteBalanceEnabled)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetDisplayWhiteBalanceEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetDisplayWhiteBalanceEnabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1149,19 +1267,13 @@ func (p *ColorDisplayManagerProxy) SetDisplayWhiteBalanceEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetDisplayWhiteBalanceEnabled)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetDisplayWhiteBalanceEnabled, _di, _err)
 				}
 			case 0:
@@ -1169,13 +1281,7 @@ func (p *ColorDisplayManagerProxy) SetDisplayWhiteBalanceEnabled(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetDisplayWhiteBalanceEnabled)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetDisplayWhiteBalanceEnabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1206,6 +1312,14 @@ func (p *ColorDisplayManagerProxy) SetDisplayWhiteBalanceEnabled(
 func (p *ColorDisplayManagerProxy) IsReduceBrightColorsActivated(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerIsReduceBrightColorsActivated)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsReduceBrightColorsActivated, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsReduceBrightColorsActivated, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1213,13 +1327,18 @@ func (p *ColorDisplayManagerProxy) IsReduceBrightColorsActivated(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerIsReduceBrightColorsActivated)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerIsReduceBrightColorsActivated, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerIsReduceBrightColorsActivated, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1251,6 +1370,14 @@ func (p *ColorDisplayManagerProxy) SetReduceBrightColorsActivated(
 	ctx context.Context,
 	activated bool,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetReduceBrightColorsActivated)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetReduceBrightColorsActivated, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetReduceBrightColorsActivated, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1258,19 +1385,13 @@ func (p *ColorDisplayManagerProxy) SetReduceBrightColorsActivated(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetReduceBrightColorsActivated)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(activated)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetReduceBrightColorsActivated, _di, _err)
 				}
 			case 0:
@@ -1278,13 +1399,7 @@ func (p *ColorDisplayManagerProxy) SetReduceBrightColorsActivated(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetReduceBrightColorsActivated)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetReduceBrightColorsActivated, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1315,6 +1430,14 @@ func (p *ColorDisplayManagerProxy) SetReduceBrightColorsActivated(
 func (p *ColorDisplayManagerProxy) GetReduceBrightColorsStrength(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetReduceBrightColorsStrength)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetReduceBrightColorsStrength, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetReduceBrightColorsStrength, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1322,13 +1445,18 @@ func (p *ColorDisplayManagerProxy) GetReduceBrightColorsStrength(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetReduceBrightColorsStrength)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetReduceBrightColorsStrength, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetReduceBrightColorsStrength, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1360,6 +1488,14 @@ func (p *ColorDisplayManagerProxy) SetReduceBrightColorsStrength(
 	ctx context.Context,
 	strength int32,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetReduceBrightColorsStrength)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetReduceBrightColorsStrength, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetReduceBrightColorsStrength, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1367,19 +1503,13 @@ func (p *ColorDisplayManagerProxy) SetReduceBrightColorsStrength(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetReduceBrightColorsStrength)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(strength)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerSetReduceBrightColorsStrength, _di, _err)
 				}
 			case 0:
@@ -1387,13 +1517,7 @@ func (p *ColorDisplayManagerProxy) SetReduceBrightColorsStrength(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetReduceBrightColorsStrength)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerSetReduceBrightColorsStrength, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1424,6 +1548,14 @@ func (p *ColorDisplayManagerProxy) SetReduceBrightColorsStrength(
 func (p *ColorDisplayManagerProxy) GetReduceBrightColorsOffsetFactor(
 	ctx context.Context,
 ) (_result float32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetReduceBrightColorsOffsetFactor)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetReduceBrightColorsOffsetFactor, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetReduceBrightColorsOffsetFactor, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1431,13 +1563,18 @@ func (p *ColorDisplayManagerProxy) GetReduceBrightColorsOffsetFactor(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIColorDisplayManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetReduceBrightColorsOffsetFactor)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIColorDisplayManager, MethodIColorDisplayManagerGetReduceBrightColorsOffsetFactor, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIColorDisplayManager+"."+MethodIColorDisplayManagerGetReduceBrightColorsOffsetFactor, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1473,9 +1610,79 @@ type ColorDisplayManagerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ColorDisplayManagerStub)(nil)
+var _ binder.MethodResolver = (*ColorDisplayManagerStub)(nil)
 
 func (s *ColorDisplayManagerStub) Descriptor() string {
 	return DescriptorIColorDisplayManager
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ColorDisplayManagerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIColorDisplayManager {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIColorDisplayManager, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIColorDisplayManagerIsDeviceColorManaged:
+		return binder.MethodMetadata{Code: TransactionIColorDisplayManagerIsDeviceColorManaged, Signature: []string{}}, nil
+	case MethodIColorDisplayManagerSetSaturationLevel:
+		return binder.MethodMetadata{Code: TransactionIColorDisplayManagerSetSaturationLevel, Signature: []string{"I"}}, nil
+	case MethodIColorDisplayManagerSetAppSaturationLevel:
+		return binder.MethodMetadata{Code: TransactionIColorDisplayManagerSetAppSaturationLevel, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIColorDisplayManagerIsSaturationActivated:
+		return binder.MethodMetadata{Code: TransactionIColorDisplayManagerIsSaturationActivated, Signature: []string{}}, nil
+	case MethodIColorDisplayManagerGetTransformCapabilities:
+		return binder.MethodMetadata{Code: TransactionIColorDisplayManagerGetTransformCapabilities, Signature: []string{}}, nil
+	case MethodIColorDisplayManagerIsNightDisplayActivated:
+		return binder.MethodMetadata{Code: TransactionIColorDisplayManagerIsNightDisplayActivated, Signature: []string{}}, nil
+	case MethodIColorDisplayManagerSetNightDisplayActivated:
+		return binder.MethodMetadata{Code: TransactionIColorDisplayManagerSetNightDisplayActivated, Signature: []string{"Z"}}, nil
+	case MethodIColorDisplayManagerGetNightDisplayColorTemperature:
+		return binder.MethodMetadata{Code: TransactionIColorDisplayManagerGetNightDisplayColorTemperature, Signature: []string{}}, nil
+	case MethodIColorDisplayManagerSetNightDisplayColorTemperature:
+		return binder.MethodMetadata{Code: TransactionIColorDisplayManagerSetNightDisplayColorTemperature, Signature: []string{"I"}}, nil
+	case MethodIColorDisplayManagerGetNightDisplayAutoMode:
+		return binder.MethodMetadata{Code: TransactionIColorDisplayManagerGetNightDisplayAutoMode, Signature: []string{}}, nil
+	case MethodIColorDisplayManagerGetNightDisplayAutoModeRaw:
+		return binder.MethodMetadata{Code: TransactionIColorDisplayManagerGetNightDisplayAutoModeRaw, Signature: []string{}}, nil
+	case MethodIColorDisplayManagerSetNightDisplayAutoMode:
+		return binder.MethodMetadata{Code: TransactionIColorDisplayManagerSetNightDisplayAutoMode, Signature: []string{"I"}}, nil
+	case MethodIColorDisplayManagerGetNightDisplayCustomStartTime:
+		return binder.MethodMetadata{Code: TransactionIColorDisplayManagerGetNightDisplayCustomStartTime, Signature: []string{}}, nil
+	case MethodIColorDisplayManagerSetNightDisplayCustomStartTime:
+		return binder.MethodMetadata{Code: TransactionIColorDisplayManagerSetNightDisplayCustomStartTime, Signature: []string{"Landroid/hardware/display/Time;"}}, nil
+	case MethodIColorDisplayManagerGetNightDisplayCustomEndTime:
+		return binder.MethodMetadata{Code: TransactionIColorDisplayManagerGetNightDisplayCustomEndTime, Signature: []string{}}, nil
+	case MethodIColorDisplayManagerSetNightDisplayCustomEndTime:
+		return binder.MethodMetadata{Code: TransactionIColorDisplayManagerSetNightDisplayCustomEndTime, Signature: []string{"Landroid/hardware/display/Time;"}}, nil
+	case MethodIColorDisplayManagerGetColorMode:
+		return binder.MethodMetadata{Code: TransactionIColorDisplayManagerGetColorMode, Signature: []string{}}, nil
+	case MethodIColorDisplayManagerSetColorMode:
+		return binder.MethodMetadata{Code: TransactionIColorDisplayManagerSetColorMode, Signature: []string{"I"}}, nil
+	case MethodIColorDisplayManagerIsDisplayWhiteBalanceEnabled:
+		return binder.MethodMetadata{Code: TransactionIColorDisplayManagerIsDisplayWhiteBalanceEnabled, Signature: []string{}}, nil
+	case MethodIColorDisplayManagerSetDisplayWhiteBalanceEnabled:
+		return binder.MethodMetadata{Code: TransactionIColorDisplayManagerSetDisplayWhiteBalanceEnabled, Signature: []string{"Z"}}, nil
+	case MethodIColorDisplayManagerIsReduceBrightColorsActivated:
+		return binder.MethodMetadata{Code: TransactionIColorDisplayManagerIsReduceBrightColorsActivated, Signature: []string{}}, nil
+	case MethodIColorDisplayManagerSetReduceBrightColorsActivated:
+		return binder.MethodMetadata{Code: TransactionIColorDisplayManagerSetReduceBrightColorsActivated, Signature: []string{"Z"}}, nil
+	case MethodIColorDisplayManagerGetReduceBrightColorsStrength:
+		return binder.MethodMetadata{Code: TransactionIColorDisplayManagerGetReduceBrightColorsStrength, Signature: []string{}}, nil
+	case MethodIColorDisplayManagerSetReduceBrightColorsStrength:
+		return binder.MethodMetadata{Code: TransactionIColorDisplayManagerSetReduceBrightColorsStrength, Signature: []string{"I"}}, nil
+	case MethodIColorDisplayManagerGetReduceBrightColorsOffsetFactor:
+		return binder.MethodMetadata{Code: TransactionIColorDisplayManagerGetReduceBrightColorsOffsetFactor, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ColorDisplayManagerStub) OnTransaction(

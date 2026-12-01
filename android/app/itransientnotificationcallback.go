@@ -46,6 +46,14 @@ var _ ITransientNotificationCallback = (*TransientNotificationCallbackProxy)(nil
 func (p *TransientNotificationCallbackProxy) OnToastShown(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITransientNotificationCallback, MethodITransientNotificationCallbackOnToastShown)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITransientNotificationCallback+"."+MethodITransientNotificationCallbackOnToastShown, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITransientNotificationCallback+"."+MethodITransientNotificationCallbackOnToastShown, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -53,13 +61,18 @@ func (p *TransientNotificationCallbackProxy) OnToastShown(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITransientNotificationCallback)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITransientNotificationCallback, MethodITransientNotificationCallbackOnToastShown)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITransientNotificationCallback, MethodITransientNotificationCallbackOnToastShown, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITransientNotificationCallback+"."+MethodITransientNotificationCallbackOnToastShown, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -74,6 +87,14 @@ func (p *TransientNotificationCallbackProxy) OnToastShown(
 func (p *TransientNotificationCallbackProxy) OnToastHidden(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITransientNotificationCallback, MethodITransientNotificationCallbackOnToastHidden)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITransientNotificationCallback+"."+MethodITransientNotificationCallbackOnToastHidden, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITransientNotificationCallback+"."+MethodITransientNotificationCallbackOnToastHidden, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -81,13 +102,18 @@ func (p *TransientNotificationCallbackProxy) OnToastHidden(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITransientNotificationCallback)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITransientNotificationCallback, MethodITransientNotificationCallbackOnToastHidden)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITransientNotificationCallback, MethodITransientNotificationCallbackOnToastHidden, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITransientNotificationCallback+"."+MethodITransientNotificationCallbackOnToastHidden, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -107,9 +133,33 @@ type TransientNotificationCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*TransientNotificationCallbackStub)(nil)
+var _ binder.MethodResolver = (*TransientNotificationCallbackStub)(nil)
 
 func (s *TransientNotificationCallbackStub) Descriptor() string {
 	return DescriptorITransientNotificationCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*TransientNotificationCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorITransientNotificationCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorITransientNotificationCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodITransientNotificationCallbackOnToastShown:
+		return binder.MethodMetadata{Code: TransactionITransientNotificationCallbackOnToastShown, Signature: []string{}}, nil
+	case MethodITransientNotificationCallbackOnToastHidden:
+		return binder.MethodMetadata{Code: TransactionITransientNotificationCallbackOnToastHidden, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *TransientNotificationCallbackStub) OnTransaction(

@@ -45,6 +45,14 @@ func (p *SelectionsCallbackProxy) OnContentSelectionsAvailable(
 	statusCode int32,
 	selections []ContentSelection,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISelectionsCallback, MethodISelectionsCallbackOnContentSelectionsAvailable)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISelectionsCallback+"."+MethodISelectionsCallbackOnContentSelectionsAvailable, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISelectionsCallback+"."+MethodISelectionsCallbackOnContentSelectionsAvailable, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -52,13 +60,7 @@ func (p *SelectionsCallbackProxy) OnContentSelectionsAvailable(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISelectionsCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISelectionsCallback, MethodISelectionsCallbackOnContentSelectionsAvailable)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(statusCode)
 		if selections == nil {
 			_data.WriteInt32(-1)
@@ -72,11 +74,10 @@ func (p *SelectionsCallbackProxy) OnContentSelectionsAvailable(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISelectionsCallback+"."+MethodISelectionsCallbackOnContentSelectionsAvailable, _di, _err)
 				}
 			case 0:
@@ -96,13 +97,7 @@ func (p *SelectionsCallbackProxy) OnContentSelectionsAvailable(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISelectionsCallback, MethodISelectionsCallbackOnContentSelectionsAvailable)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISelectionsCallback, MethodISelectionsCallbackOnContentSelectionsAvailable, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -122,9 +117,31 @@ type SelectionsCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SelectionsCallbackStub)(nil)
+var _ binder.MethodResolver = (*SelectionsCallbackStub)(nil)
 
 func (s *SelectionsCallbackStub) Descriptor() string {
 	return DescriptorISelectionsCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SelectionsCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISelectionsCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISelectionsCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISelectionsCallbackOnContentSelectionsAvailable:
+		return binder.MethodMetadata{Code: TransactionISelectionsCallbackOnContentSelectionsAvailable, Signature: []string{"I", "Ljava/util/List;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SelectionsCallbackStub) OnTransaction(

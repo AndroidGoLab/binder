@@ -44,6 +44,14 @@ func (p *HdmiCecCallbackProxy) OnCecMessage(
 	ctx context.Context,
 	message CecMessage,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIHdmiCecCallback, MethodIHdmiCecCallbackOnCecMessage, binder.MethodMetadata{Code: TransactionIHdmiCecCallbackOnCecMessage, Signature: []string{"Landroid/hardware/tv/hdmi/cec/CecMessage;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIHdmiCecCallback+"."+MethodIHdmiCecCallbackOnCecMessage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/tv/hdmi/cec/CecMessage;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIHdmiCecCallback+"."+MethodIHdmiCecCallbackOnCecMessage, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -51,22 +59,16 @@ func (p *HdmiCecCallbackProxy) OnCecMessage(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHdmiCecCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHdmiCecCallback, MethodIHdmiCecCallbackOnCecMessage)
-	_compiledDescs := []string{
-		"Landroid/hardware/tv/hdmi/cec/CecMessage;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := message.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHdmiCecCallback+"."+MethodIHdmiCecCallbackOnCecMessage, _di, _err)
 				}
 			case 0:
@@ -77,13 +79,7 @@ func (p *HdmiCecCallbackProxy) OnCecMessage(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHdmiCecCallback, MethodIHdmiCecCallbackOnCecMessage, TransactionIHdmiCecCallbackOnCecMessage)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiCecCallback, MethodIHdmiCecCallbackOnCecMessage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -103,9 +99,31 @@ type HdmiCecCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*HdmiCecCallbackStub)(nil)
+var _ binder.MethodResolver = (*HdmiCecCallbackStub)(nil)
 
 func (s *HdmiCecCallbackStub) Descriptor() string {
 	return DescriptorIHdmiCecCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*HdmiCecCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIHdmiCecCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIHdmiCecCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIHdmiCecCallbackOnCecMessage:
+		return binder.MethodMetadata{Code: TransactionIHdmiCecCallbackOnCecMessage, Signature: []string{"Landroid/hardware/tv/hdmi/cec/CecMessage;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *HdmiCecCallbackStub) OnTransaction(

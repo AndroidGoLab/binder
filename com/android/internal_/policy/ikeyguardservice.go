@@ -119,6 +119,14 @@ func (p *KeyguardServiceProxy) SetOccluded(
 	isOccluded bool,
 	animate bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceSetOccluded)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceSetOccluded, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceSetOccluded, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -126,21 +134,14 @@ func (p *KeyguardServiceProxy) SetOccluded(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyguardService, MethodIKeyguardServiceSetOccluded)
-	_compiledDescs := []string{
-		"Z",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(isOccluded)
 		_data.WriteBool(animate)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceSetOccluded, _di, _err)
 				}
 			case 0:
@@ -150,13 +151,7 @@ func (p *KeyguardServiceProxy) SetOccluded(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceSetOccluded)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceSetOccluded, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -172,33 +167,35 @@ func (p *KeyguardServiceProxy) AddStateMonitorCallback(
 	ctx context.Context,
 	callback IKeyguardStateCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceAddStateMonitorCallback)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceAddStateMonitorCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/policy/IKeyguardStateCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceAddStateMonitorCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceAddStateMonitorCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyguardService, MethodIKeyguardServiceAddStateMonitorCallback)
-	_compiledDescs := []string{
-		"Lcom/android/internal/policy/IKeyguardStateCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceAddStateMonitorCallback, _di, _err)
 				}
 			case 0:
@@ -208,13 +205,7 @@ func (p *KeyguardServiceProxy) AddStateMonitorCallback(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceAddStateMonitorCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceAddStateMonitorCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -230,33 +221,35 @@ func (p *KeyguardServiceProxy) VerifyUnlock(
 	ctx context.Context,
 	callback IKeyguardExitCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceVerifyUnlock)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceVerifyUnlock, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/policy/IKeyguardExitCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceVerifyUnlock, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceVerifyUnlock, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyguardService, MethodIKeyguardServiceVerifyUnlock)
-	_compiledDescs := []string{
-		"Lcom/android/internal/policy/IKeyguardExitCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceVerifyUnlock, _di, _err)
 				}
 			case 0:
@@ -266,13 +259,7 @@ func (p *KeyguardServiceProxy) VerifyUnlock(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceVerifyUnlock)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceVerifyUnlock, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -289,35 +276,36 @@ func (p *KeyguardServiceProxy) Dismiss(
 	callback IKeyguardDismissCallback,
 	message string,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceDismiss)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceDismiss, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/policy/IKeyguardDismissCallback;", "Ljava/lang/CharSequence;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceDismiss, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceDismiss, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyguardService, MethodIKeyguardServiceDismiss)
-	_compiledDescs := []string{
-		"Lcom/android/internal/policy/IKeyguardDismissCallback;",
-		"Ljava/lang/CharSequence;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteString16(message)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceDismiss, _di, _err)
 				}
 			case 0:
@@ -329,13 +317,7 @@ func (p *KeyguardServiceProxy) Dismiss(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceDismiss)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceDismiss, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -350,6 +332,14 @@ func (p *KeyguardServiceProxy) Dismiss(
 func (p *KeyguardServiceProxy) OnDreamingStarted(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnDreamingStarted)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnDreamingStarted, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnDreamingStarted, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -357,13 +347,18 @@ func (p *KeyguardServiceProxy) OnDreamingStarted(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnDreamingStarted)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceOnDreamingStarted, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnDreamingStarted, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -378,6 +373,14 @@ func (p *KeyguardServiceProxy) OnDreamingStarted(
 func (p *KeyguardServiceProxy) OnDreamingStopped(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnDreamingStopped)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnDreamingStopped, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnDreamingStopped, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -385,13 +388,18 @@ func (p *KeyguardServiceProxy) OnDreamingStopped(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnDreamingStopped)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceOnDreamingStopped, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnDreamingStopped, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -407,6 +415,14 @@ func (p *KeyguardServiceProxy) OnStartedGoingToSleep(
 	ctx context.Context,
 	pmSleepReason int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnStartedGoingToSleep)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnStartedGoingToSleep, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnStartedGoingToSleep, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -414,19 +430,13 @@ func (p *KeyguardServiceProxy) OnStartedGoingToSleep(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnStartedGoingToSleep)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(pmSleepReason)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnStartedGoingToSleep, _di, _err)
 				}
 			case 0:
@@ -434,13 +444,7 @@ func (p *KeyguardServiceProxy) OnStartedGoingToSleep(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnStartedGoingToSleep)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceOnStartedGoingToSleep, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -457,6 +461,14 @@ func (p *KeyguardServiceProxy) OnFinishedGoingToSleep(
 	pmSleepReason int32,
 	cameraGestureTriggered bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnFinishedGoingToSleep)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnFinishedGoingToSleep, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnFinishedGoingToSleep, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -464,21 +476,14 @@ func (p *KeyguardServiceProxy) OnFinishedGoingToSleep(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnFinishedGoingToSleep)
-	_compiledDescs := []string{
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(pmSleepReason)
 		_data.WriteBool(cameraGestureTriggered)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnFinishedGoingToSleep, _di, _err)
 				}
 			case 0:
@@ -488,13 +493,7 @@ func (p *KeyguardServiceProxy) OnFinishedGoingToSleep(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnFinishedGoingToSleep)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceOnFinishedGoingToSleep, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -511,6 +510,14 @@ func (p *KeyguardServiceProxy) OnStartedWakingUp(
 	pmWakeReason int32,
 	cameraGestureTriggered bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnStartedWakingUp)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnStartedWakingUp, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnStartedWakingUp, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -518,21 +525,14 @@ func (p *KeyguardServiceProxy) OnStartedWakingUp(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnStartedWakingUp)
-	_compiledDescs := []string{
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(pmWakeReason)
 		_data.WriteBool(cameraGestureTriggered)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnStartedWakingUp, _di, _err)
 				}
 			case 0:
@@ -542,13 +542,7 @@ func (p *KeyguardServiceProxy) OnStartedWakingUp(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnStartedWakingUp)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceOnStartedWakingUp, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -563,6 +557,14 @@ func (p *KeyguardServiceProxy) OnStartedWakingUp(
 func (p *KeyguardServiceProxy) OnFinishedWakingUp(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnFinishedWakingUp)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnFinishedWakingUp, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnFinishedWakingUp, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -570,13 +572,18 @@ func (p *KeyguardServiceProxy) OnFinishedWakingUp(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnFinishedWakingUp)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceOnFinishedWakingUp, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnFinishedWakingUp, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -592,33 +599,35 @@ func (p *KeyguardServiceProxy) OnScreenTurningOn(
 	ctx context.Context,
 	callback IKeyguardDrawnCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnScreenTurningOn)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnScreenTurningOn, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/policy/IKeyguardDrawnCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnScreenTurningOn, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnScreenTurningOn, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnScreenTurningOn)
-	_compiledDescs := []string{
-		"Lcom/android/internal/policy/IKeyguardDrawnCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnScreenTurningOn, _di, _err)
 				}
 			case 0:
@@ -628,13 +637,7 @@ func (p *KeyguardServiceProxy) OnScreenTurningOn(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnScreenTurningOn)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceOnScreenTurningOn, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -649,6 +652,14 @@ func (p *KeyguardServiceProxy) OnScreenTurningOn(
 func (p *KeyguardServiceProxy) OnScreenTurnedOn(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnScreenTurnedOn)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnScreenTurnedOn, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnScreenTurnedOn, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -656,13 +667,18 @@ func (p *KeyguardServiceProxy) OnScreenTurnedOn(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnScreenTurnedOn)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceOnScreenTurnedOn, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnScreenTurnedOn, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -677,6 +693,14 @@ func (p *KeyguardServiceProxy) OnScreenTurnedOn(
 func (p *KeyguardServiceProxy) OnScreenTurningOff(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnScreenTurningOff)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnScreenTurningOff, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnScreenTurningOff, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -684,13 +708,18 @@ func (p *KeyguardServiceProxy) OnScreenTurningOff(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnScreenTurningOff)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceOnScreenTurningOff, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnScreenTurningOff, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -705,6 +734,14 @@ func (p *KeyguardServiceProxy) OnScreenTurningOff(
 func (p *KeyguardServiceProxy) OnScreenTurnedOff(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnScreenTurnedOff)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnScreenTurnedOff, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnScreenTurnedOff, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -712,13 +749,18 @@ func (p *KeyguardServiceProxy) OnScreenTurnedOff(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnScreenTurnedOff)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceOnScreenTurnedOff, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnScreenTurnedOff, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -734,6 +776,14 @@ func (p *KeyguardServiceProxy) SetKeyguardEnabled(
 	ctx context.Context,
 	enabled bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceSetKeyguardEnabled)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceSetKeyguardEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceSetKeyguardEnabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -741,19 +791,13 @@ func (p *KeyguardServiceProxy) SetKeyguardEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyguardService, MethodIKeyguardServiceSetKeyguardEnabled)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceSetKeyguardEnabled, _di, _err)
 				}
 			case 0:
@@ -761,13 +805,7 @@ func (p *KeyguardServiceProxy) SetKeyguardEnabled(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceSetKeyguardEnabled)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceSetKeyguardEnabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -782,6 +820,14 @@ func (p *KeyguardServiceProxy) SetKeyguardEnabled(
 func (p *KeyguardServiceProxy) OnSystemReady(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnSystemReady)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnSystemReady, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnSystemReady, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -789,13 +835,18 @@ func (p *KeyguardServiceProxy) OnSystemReady(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnSystemReady)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceOnSystemReady, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnSystemReady, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -811,34 +862,36 @@ func (p *KeyguardServiceProxy) DoKeyguardTimeout(
 	ctx context.Context,
 	options types.Bundle,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceDoKeyguardTimeout)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceDoKeyguardTimeout, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/Bundle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceDoKeyguardTimeout, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceDoKeyguardTimeout, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyguardService, MethodIKeyguardServiceDoKeyguardTimeout)
-	_compiledDescs := []string{
-		"Landroid/os/Bundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := options.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceDoKeyguardTimeout, _di, _err)
 				}
 			case 0:
@@ -849,13 +902,7 @@ func (p *KeyguardServiceProxy) DoKeyguardTimeout(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceDoKeyguardTimeout)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceDoKeyguardTimeout, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -871,6 +918,14 @@ func (p *KeyguardServiceProxy) SetSwitchingUser(
 	ctx context.Context,
 	switching bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceSetSwitchingUser)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceSetSwitchingUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceSetSwitchingUser, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -878,19 +933,13 @@ func (p *KeyguardServiceProxy) SetSwitchingUser(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyguardService, MethodIKeyguardServiceSetSwitchingUser)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(switching)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceSetSwitchingUser, _di, _err)
 				}
 			case 0:
@@ -898,13 +947,7 @@ func (p *KeyguardServiceProxy) SetSwitchingUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceSetSwitchingUser)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceSetSwitchingUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -919,6 +962,14 @@ func (p *KeyguardServiceProxy) SetSwitchingUser(
 func (p *KeyguardServiceProxy) SetCurrentUser(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceSetCurrentUser)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceSetCurrentUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceSetCurrentUser, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -927,19 +978,13 @@ func (p *KeyguardServiceProxy) SetCurrentUser(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyguardService, MethodIKeyguardServiceSetCurrentUser)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceSetCurrentUser, _di, _err)
 				}
 			case 0:
@@ -947,13 +992,7 @@ func (p *KeyguardServiceProxy) SetCurrentUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceSetCurrentUser)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceSetCurrentUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -968,6 +1007,14 @@ func (p *KeyguardServiceProxy) SetCurrentUser(
 func (p *KeyguardServiceProxy) OnBootCompleted(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnBootCompleted)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnBootCompleted, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnBootCompleted, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -975,13 +1022,18 @@ func (p *KeyguardServiceProxy) OnBootCompleted(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnBootCompleted)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceOnBootCompleted, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnBootCompleted, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -998,6 +1050,14 @@ func (p *KeyguardServiceProxy) StartKeyguardExitAnimation(
 	startTime int64,
 	fadeoutDuration int64,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceStartKeyguardExitAnimation)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceStartKeyguardExitAnimation, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceStartKeyguardExitAnimation, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1005,21 +1065,14 @@ func (p *KeyguardServiceProxy) StartKeyguardExitAnimation(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyguardService, MethodIKeyguardServiceStartKeyguardExitAnimation)
-	_compiledDescs := []string{
-		"J",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(startTime)
 		_data.WriteInt64(fadeoutDuration)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceStartKeyguardExitAnimation, _di, _err)
 				}
 			case 0:
@@ -1029,13 +1082,7 @@ func (p *KeyguardServiceProxy) StartKeyguardExitAnimation(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceStartKeyguardExitAnimation)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceStartKeyguardExitAnimation, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1050,6 +1097,14 @@ func (p *KeyguardServiceProxy) StartKeyguardExitAnimation(
 func (p *KeyguardServiceProxy) OnShortPowerPressedGoHome(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnShortPowerPressedGoHome)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnShortPowerPressedGoHome, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnShortPowerPressedGoHome, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1057,13 +1112,18 @@ func (p *KeyguardServiceProxy) OnShortPowerPressedGoHome(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnShortPowerPressedGoHome)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceOnShortPowerPressedGoHome, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnShortPowerPressedGoHome, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1079,34 +1139,36 @@ func (p *KeyguardServiceProxy) DismissKeyguardToLaunch(
 	ctx context.Context,
 	intentToLaunch contentTypes.Intent,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceDismissKeyguardToLaunch)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceDismissKeyguardToLaunch, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/Intent;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceDismissKeyguardToLaunch, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyguardService+"."+MethodIKeyguardServiceDismissKeyguardToLaunch, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyguardService, MethodIKeyguardServiceDismissKeyguardToLaunch)
-	_compiledDescs := []string{
-		"Landroid/content/Intent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := intentToLaunch.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceDismissKeyguardToLaunch, _di, _err)
 				}
 			case 0:
@@ -1117,13 +1179,7 @@ func (p *KeyguardServiceProxy) DismissKeyguardToLaunch(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceDismissKeyguardToLaunch)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceDismissKeyguardToLaunch, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1139,6 +1195,14 @@ func (p *KeyguardServiceProxy) OnSystemKeyPressed(
 	ctx context.Context,
 	keycode int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnSystemKeyPressed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnSystemKeyPressed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnSystemKeyPressed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1146,19 +1210,13 @@ func (p *KeyguardServiceProxy) OnSystemKeyPressed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnSystemKeyPressed)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(keycode)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceOnSystemKeyPressed, _di, _err)
 				}
 			case 0:
@@ -1166,13 +1224,7 @@ func (p *KeyguardServiceProxy) OnSystemKeyPressed(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnSystemKeyPressed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceOnSystemKeyPressed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1187,6 +1239,14 @@ func (p *KeyguardServiceProxy) OnSystemKeyPressed(
 func (p *KeyguardServiceProxy) ShowDismissibleKeyguard(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceShowDismissibleKeyguard)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceShowDismissibleKeyguard, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceShowDismissibleKeyguard, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1194,13 +1254,18 @@ func (p *KeyguardServiceProxy) ShowDismissibleKeyguard(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardService, MethodIKeyguardServiceShowDismissibleKeyguard)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardService, MethodIKeyguardServiceShowDismissibleKeyguard, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyguardService+"."+MethodIKeyguardServiceShowDismissibleKeyguard, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1220,9 +1285,79 @@ type KeyguardServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*KeyguardServiceStub)(nil)
+var _ binder.MethodResolver = (*KeyguardServiceStub)(nil)
 
 func (s *KeyguardServiceStub) Descriptor() string {
 	return DescriptorIKeyguardService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*KeyguardServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIKeyguardService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIKeyguardService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIKeyguardServiceSetOccluded:
+		return binder.MethodMetadata{Code: TransactionIKeyguardServiceSetOccluded, Signature: []string{"Z", "Z"}}, nil
+	case MethodIKeyguardServiceAddStateMonitorCallback:
+		return binder.MethodMetadata{Code: TransactionIKeyguardServiceAddStateMonitorCallback, Signature: []string{"Lcom/android/internal/policy/IKeyguardStateCallback;"}}, nil
+	case MethodIKeyguardServiceVerifyUnlock:
+		return binder.MethodMetadata{Code: TransactionIKeyguardServiceVerifyUnlock, Signature: []string{"Lcom/android/internal/policy/IKeyguardExitCallback;"}}, nil
+	case MethodIKeyguardServiceDismiss:
+		return binder.MethodMetadata{Code: TransactionIKeyguardServiceDismiss, Signature: []string{"Lcom/android/internal/policy/IKeyguardDismissCallback;", "Ljava/lang/CharSequence;"}}, nil
+	case MethodIKeyguardServiceOnDreamingStarted:
+		return binder.MethodMetadata{Code: TransactionIKeyguardServiceOnDreamingStarted, Signature: []string{}}, nil
+	case MethodIKeyguardServiceOnDreamingStopped:
+		return binder.MethodMetadata{Code: TransactionIKeyguardServiceOnDreamingStopped, Signature: []string{}}, nil
+	case MethodIKeyguardServiceOnStartedGoingToSleep:
+		return binder.MethodMetadata{Code: TransactionIKeyguardServiceOnStartedGoingToSleep, Signature: []string{"I"}}, nil
+	case MethodIKeyguardServiceOnFinishedGoingToSleep:
+		return binder.MethodMetadata{Code: TransactionIKeyguardServiceOnFinishedGoingToSleep, Signature: []string{"I", "Z"}}, nil
+	case MethodIKeyguardServiceOnStartedWakingUp:
+		return binder.MethodMetadata{Code: TransactionIKeyguardServiceOnStartedWakingUp, Signature: []string{"I", "Z"}}, nil
+	case MethodIKeyguardServiceOnFinishedWakingUp:
+		return binder.MethodMetadata{Code: TransactionIKeyguardServiceOnFinishedWakingUp, Signature: []string{}}, nil
+	case MethodIKeyguardServiceOnScreenTurningOn:
+		return binder.MethodMetadata{Code: TransactionIKeyguardServiceOnScreenTurningOn, Signature: []string{"Lcom/android/internal/policy/IKeyguardDrawnCallback;"}}, nil
+	case MethodIKeyguardServiceOnScreenTurnedOn:
+		return binder.MethodMetadata{Code: TransactionIKeyguardServiceOnScreenTurnedOn, Signature: []string{}}, nil
+	case MethodIKeyguardServiceOnScreenTurningOff:
+		return binder.MethodMetadata{Code: TransactionIKeyguardServiceOnScreenTurningOff, Signature: []string{}}, nil
+	case MethodIKeyguardServiceOnScreenTurnedOff:
+		return binder.MethodMetadata{Code: TransactionIKeyguardServiceOnScreenTurnedOff, Signature: []string{}}, nil
+	case MethodIKeyguardServiceSetKeyguardEnabled:
+		return binder.MethodMetadata{Code: TransactionIKeyguardServiceSetKeyguardEnabled, Signature: []string{"Z"}}, nil
+	case MethodIKeyguardServiceOnSystemReady:
+		return binder.MethodMetadata{Code: TransactionIKeyguardServiceOnSystemReady, Signature: []string{}}, nil
+	case MethodIKeyguardServiceDoKeyguardTimeout:
+		return binder.MethodMetadata{Code: TransactionIKeyguardServiceDoKeyguardTimeout, Signature: []string{"Landroid/os/Bundle;"}}, nil
+	case MethodIKeyguardServiceSetSwitchingUser:
+		return binder.MethodMetadata{Code: TransactionIKeyguardServiceSetSwitchingUser, Signature: []string{"Z"}}, nil
+	case MethodIKeyguardServiceSetCurrentUser:
+		return binder.MethodMetadata{Code: TransactionIKeyguardServiceSetCurrentUser, Signature: []string{"I"}}, nil
+	case MethodIKeyguardServiceOnBootCompleted:
+		return binder.MethodMetadata{Code: TransactionIKeyguardServiceOnBootCompleted, Signature: []string{}}, nil
+	case MethodIKeyguardServiceStartKeyguardExitAnimation:
+		return binder.MethodMetadata{Code: TransactionIKeyguardServiceStartKeyguardExitAnimation, Signature: []string{"J", "J"}}, nil
+	case MethodIKeyguardServiceOnShortPowerPressedGoHome:
+		return binder.MethodMetadata{Code: TransactionIKeyguardServiceOnShortPowerPressedGoHome, Signature: []string{}}, nil
+	case MethodIKeyguardServiceDismissKeyguardToLaunch:
+		return binder.MethodMetadata{Code: TransactionIKeyguardServiceDismissKeyguardToLaunch, Signature: []string{"Landroid/content/Intent;"}}, nil
+	case MethodIKeyguardServiceOnSystemKeyPressed:
+		return binder.MethodMetadata{Code: TransactionIKeyguardServiceOnSystemKeyPressed, Signature: []string{"I"}}, nil
+	case MethodIKeyguardServiceShowDismissibleKeyguard:
+		return binder.MethodMetadata{Code: TransactionIKeyguardServiceShowDismissibleKeyguard, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *KeyguardServiceStub) OnTransaction(

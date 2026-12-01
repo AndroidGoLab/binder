@@ -44,6 +44,14 @@ func (p *CarTelemetryCallbackProxy) OnChange(
 	ctx context.Context,
 	ids []int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICarTelemetryCallback, MethodICarTelemetryCallbackOnChange, binder.MethodMetadata{Code: TransactionICarTelemetryCallbackOnChange, Signature: []string{"[I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICarTelemetryCallback+"."+MethodICarTelemetryCallbackOnChange, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICarTelemetryCallback+"."+MethodICarTelemetryCallbackOnChange, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -51,12 +59,7 @@ func (p *CarTelemetryCallbackProxy) OnChange(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICarTelemetryCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarTelemetryCallback, MethodICarTelemetryCallbackOnChange)
-	_compiledDescs := []string{
-		"[I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		{
 			_data.WriteInt32(int32(len(ids)))
 			for _, _item := range ids {
@@ -64,11 +67,10 @@ func (p *CarTelemetryCallbackProxy) OnChange(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICarTelemetryCallback+"."+MethodICarTelemetryCallbackOnChange, _di, _err)
 				}
 			case 0:
@@ -81,13 +83,7 @@ func (p *CarTelemetryCallbackProxy) OnChange(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICarTelemetryCallback, MethodICarTelemetryCallbackOnChange, TransactionICarTelemetryCallbackOnChange)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarTelemetryCallback, MethodICarTelemetryCallbackOnChange, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -118,9 +114,31 @@ type CarTelemetryCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*CarTelemetryCallbackStub)(nil)
+var _ binder.MethodResolver = (*CarTelemetryCallbackStub)(nil)
 
 func (s *CarTelemetryCallbackStub) Descriptor() string {
 	return DescriptorICarTelemetryCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*CarTelemetryCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorICarTelemetryCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorICarTelemetryCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodICarTelemetryCallbackOnChange:
+		return binder.MethodMetadata{Code: TransactionICarTelemetryCallbackOnChange, Signature: []string{"[I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *CarTelemetryCallbackStub) OnTransaction(

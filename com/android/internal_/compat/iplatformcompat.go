@@ -109,6 +109,14 @@ func (p *PlatformCompatProxy) ReportChange(
 	changeId int64,
 	appInfo pm.ApplicationInfo,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatReportChange)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatReportChange, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "Landroid/content/pm/ApplicationInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatReportChange, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -116,24 +124,17 @@ func (p *PlatformCompatProxy) ReportChange(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlatformCompat, MethodIPlatformCompatReportChange)
-	_compiledDescs := []string{
-		"J",
-		"Landroid/content/pm/ApplicationInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(changeId)
 		_data.WriteInt32(1)
 		if _err := appInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatReportChange, _di, _err)
 				}
 			case 0:
@@ -146,13 +147,7 @@ func (p *PlatformCompatProxy) ReportChange(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatReportChange)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatReportChange, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -180,6 +175,14 @@ func (p *PlatformCompatProxy) ReportChangeByPackageName(
 	changeId int64,
 	packageName string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatReportChangeByPackageName)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatReportChangeByPackageName, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatReportChangeByPackageName, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -188,23 +191,15 @@ func (p *PlatformCompatProxy) ReportChangeByPackageName(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlatformCompat, MethodIPlatformCompatReportChangeByPackageName)
-	_compiledDescs := []string{
-		"J",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(changeId)
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatReportChangeByPackageName, _di, _err)
 				}
 			case 0:
@@ -216,13 +211,7 @@ func (p *PlatformCompatProxy) ReportChangeByPackageName(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatReportChangeByPackageName)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatReportChangeByPackageName, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -250,6 +239,14 @@ func (p *PlatformCompatProxy) ReportChangeByUid(
 	changeId int64,
 	uid int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatReportChangeByUid)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatReportChangeByUid, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatReportChangeByUid, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -257,21 +254,14 @@ func (p *PlatformCompatProxy) ReportChangeByUid(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlatformCompat, MethodIPlatformCompatReportChangeByUid)
-	_compiledDescs := []string{
-		"J",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(changeId)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatReportChangeByUid, _di, _err)
 				}
 			case 0:
@@ -281,13 +271,7 @@ func (p *PlatformCompatProxy) ReportChangeByUid(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatReportChangeByUid)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatReportChangeByUid, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -315,6 +299,14 @@ func (p *PlatformCompatProxy) IsChangeEnabled(
 	changeId int64,
 	appInfo pm.ApplicationInfo,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatIsChangeEnabled)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatIsChangeEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "Landroid/content/pm/ApplicationInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatIsChangeEnabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -322,24 +314,17 @@ func (p *PlatformCompatProxy) IsChangeEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlatformCompat, MethodIPlatformCompatIsChangeEnabled)
-	_compiledDescs := []string{
-		"J",
-		"Landroid/content/pm/ApplicationInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(changeId)
 		_data.WriteInt32(1)
 		if _err := appInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatIsChangeEnabled, _di, _err)
 				}
 			case 0:
@@ -352,13 +337,7 @@ func (p *PlatformCompatProxy) IsChangeEnabled(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatIsChangeEnabled)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatIsChangeEnabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -391,6 +370,14 @@ func (p *PlatformCompatProxy) IsChangeEnabledByPackageName(
 	changeId int64,
 	packageName string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatIsChangeEnabledByPackageName)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatIsChangeEnabledByPackageName, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatIsChangeEnabledByPackageName, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -399,23 +386,15 @@ func (p *PlatformCompatProxy) IsChangeEnabledByPackageName(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlatformCompat, MethodIPlatformCompatIsChangeEnabledByPackageName)
-	_compiledDescs := []string{
-		"J",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(changeId)
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatIsChangeEnabledByPackageName, _di, _err)
 				}
 			case 0:
@@ -427,13 +406,7 @@ func (p *PlatformCompatProxy) IsChangeEnabledByPackageName(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatIsChangeEnabledByPackageName)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatIsChangeEnabledByPackageName, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -466,6 +439,14 @@ func (p *PlatformCompatProxy) IsChangeEnabledByUid(
 	changeId int64,
 	uid int32,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatIsChangeEnabledByUid)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatIsChangeEnabledByUid, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatIsChangeEnabledByUid, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -473,21 +454,14 @@ func (p *PlatformCompatProxy) IsChangeEnabledByUid(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlatformCompat, MethodIPlatformCompatIsChangeEnabledByUid)
-	_compiledDescs := []string{
-		"J",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(changeId)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatIsChangeEnabledByUid, _di, _err)
 				}
 			case 0:
@@ -497,13 +471,7 @@ func (p *PlatformCompatProxy) IsChangeEnabledByUid(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatIsChangeEnabledByUid)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatIsChangeEnabledByUid, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -536,6 +504,14 @@ func (p *PlatformCompatProxy) SetOverrides(
 	overrides CompatibilityChangeConfig,
 	packageName string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatSetOverrides)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatSetOverrides, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/compat/CompatibilityChangeConfig;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatSetOverrides, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -543,24 +519,17 @@ func (p *PlatformCompatProxy) SetOverrides(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlatformCompat, MethodIPlatformCompatSetOverrides)
-	_compiledDescs := []string{
-		"Lcom/android/internal/compat/CompatibilityChangeConfig;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := overrides.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatSetOverrides, _di, _err)
 				}
 			case 0:
@@ -573,13 +542,7 @@ func (p *PlatformCompatProxy) SetOverrides(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatSetOverrides)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatSetOverrides, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -606,6 +569,14 @@ func (p *PlatformCompatProxy) PutAllOverridesOnReleaseBuilds(
 	ctx context.Context,
 	overridesByPackage CompatibilityOverridesByPackageConfig,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatPutAllOverridesOnReleaseBuilds)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatPutAllOverridesOnReleaseBuilds, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/compat/CompatibilityOverridesByPackageConfig;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatPutAllOverridesOnReleaseBuilds, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -613,22 +584,16 @@ func (p *PlatformCompatProxy) PutAllOverridesOnReleaseBuilds(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlatformCompat, MethodIPlatformCompatPutAllOverridesOnReleaseBuilds)
-	_compiledDescs := []string{
-		"Lcom/android/internal/compat/CompatibilityOverridesByPackageConfig;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := overridesByPackage.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatPutAllOverridesOnReleaseBuilds, _di, _err)
 				}
 			case 0:
@@ -639,13 +604,7 @@ func (p *PlatformCompatProxy) PutAllOverridesOnReleaseBuilds(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatPutAllOverridesOnReleaseBuilds)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatPutAllOverridesOnReleaseBuilds, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -673,6 +632,14 @@ func (p *PlatformCompatProxy) PutOverridesOnReleaseBuilds(
 	overrides CompatibilityOverrideConfig,
 	packageName string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatPutOverridesOnReleaseBuilds)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatPutOverridesOnReleaseBuilds, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/compat/CompatibilityOverrideConfig;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatPutOverridesOnReleaseBuilds, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -680,24 +647,17 @@ func (p *PlatformCompatProxy) PutOverridesOnReleaseBuilds(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlatformCompat, MethodIPlatformCompatPutOverridesOnReleaseBuilds)
-	_compiledDescs := []string{
-		"Lcom/android/internal/compat/CompatibilityOverrideConfig;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := overrides.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatPutOverridesOnReleaseBuilds, _di, _err)
 				}
 			case 0:
@@ -710,13 +670,7 @@ func (p *PlatformCompatProxy) PutOverridesOnReleaseBuilds(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatPutOverridesOnReleaseBuilds)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatPutOverridesOnReleaseBuilds, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -744,6 +698,14 @@ func (p *PlatformCompatProxy) SetOverridesForTest(
 	overrides CompatibilityChangeConfig,
 	packageName string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatSetOverridesForTest)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatSetOverridesForTest, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/compat/CompatibilityChangeConfig;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatSetOverridesForTest, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -751,24 +713,17 @@ func (p *PlatformCompatProxy) SetOverridesForTest(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlatformCompat, MethodIPlatformCompatSetOverridesForTest)
-	_compiledDescs := []string{
-		"Lcom/android/internal/compat/CompatibilityChangeConfig;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := overrides.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatSetOverridesForTest, _di, _err)
 				}
 			case 0:
@@ -781,13 +736,7 @@ func (p *PlatformCompatProxy) SetOverridesForTest(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatSetOverridesForTest)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatSetOverridesForTest, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -815,6 +764,14 @@ func (p *PlatformCompatProxy) ClearOverride(
 	changeId int64,
 	packageName string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatClearOverride)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatClearOverride, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatClearOverride, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -822,21 +779,14 @@ func (p *PlatformCompatProxy) ClearOverride(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlatformCompat, MethodIPlatformCompatClearOverride)
-	_compiledDescs := []string{
-		"J",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(changeId)
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatClearOverride, _di, _err)
 				}
 			case 0:
@@ -846,13 +796,7 @@ func (p *PlatformCompatProxy) ClearOverride(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatClearOverride)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatClearOverride, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -885,6 +829,14 @@ func (p *PlatformCompatProxy) ClearOverrideForTest(
 	changeId int64,
 	packageName string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatClearOverrideForTest)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatClearOverrideForTest, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatClearOverrideForTest, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -892,21 +844,14 @@ func (p *PlatformCompatProxy) ClearOverrideForTest(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlatformCompat, MethodIPlatformCompatClearOverrideForTest)
-	_compiledDescs := []string{
-		"J",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(changeId)
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatClearOverrideForTest, _di, _err)
 				}
 			case 0:
@@ -916,13 +861,7 @@ func (p *PlatformCompatProxy) ClearOverrideForTest(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatClearOverrideForTest)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatClearOverrideForTest, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -954,6 +893,14 @@ func (p *PlatformCompatProxy) RemoveAllOverridesOnReleaseBuilds(
 	ctx context.Context,
 	overridesToRemoveByPackage CompatibilityOverridesToRemoveByPackageConfig,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatRemoveAllOverridesOnReleaseBuilds)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatRemoveAllOverridesOnReleaseBuilds, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/compat/CompatibilityOverridesToRemoveByPackageConfig;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatRemoveAllOverridesOnReleaseBuilds, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -961,22 +908,16 @@ func (p *PlatformCompatProxy) RemoveAllOverridesOnReleaseBuilds(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlatformCompat, MethodIPlatformCompatRemoveAllOverridesOnReleaseBuilds)
-	_compiledDescs := []string{
-		"Lcom/android/internal/compat/CompatibilityOverridesToRemoveByPackageConfig;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := overridesToRemoveByPackage.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatRemoveAllOverridesOnReleaseBuilds, _di, _err)
 				}
 			case 0:
@@ -987,13 +928,7 @@ func (p *PlatformCompatProxy) RemoveAllOverridesOnReleaseBuilds(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatRemoveAllOverridesOnReleaseBuilds)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatRemoveAllOverridesOnReleaseBuilds, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1021,6 +956,14 @@ func (p *PlatformCompatProxy) RemoveOverridesOnReleaseBuilds(
 	overridesToRemove CompatibilityOverridesToRemoveConfig,
 	packageName string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatRemoveOverridesOnReleaseBuilds)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatRemoveOverridesOnReleaseBuilds, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/compat/CompatibilityOverridesToRemoveConfig;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatRemoveOverridesOnReleaseBuilds, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1028,24 +971,17 @@ func (p *PlatformCompatProxy) RemoveOverridesOnReleaseBuilds(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlatformCompat, MethodIPlatformCompatRemoveOverridesOnReleaseBuilds)
-	_compiledDescs := []string{
-		"Lcom/android/internal/compat/CompatibilityOverridesToRemoveConfig;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := overridesToRemove.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatRemoveOverridesOnReleaseBuilds, _di, _err)
 				}
 			case 0:
@@ -1058,13 +994,7 @@ func (p *PlatformCompatProxy) RemoveOverridesOnReleaseBuilds(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatRemoveOverridesOnReleaseBuilds)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatRemoveOverridesOnReleaseBuilds, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1092,6 +1022,14 @@ func (p *PlatformCompatProxy) EnableTargetSdkChanges(
 	packageName string,
 	targetSdkVersion int32,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatEnableTargetSdkChanges)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatEnableTargetSdkChanges, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatEnableTargetSdkChanges, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1099,21 +1037,14 @@ func (p *PlatformCompatProxy) EnableTargetSdkChanges(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlatformCompat, MethodIPlatformCompatEnableTargetSdkChanges)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(targetSdkVersion)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatEnableTargetSdkChanges, _di, _err)
 				}
 			case 0:
@@ -1123,13 +1054,7 @@ func (p *PlatformCompatProxy) EnableTargetSdkChanges(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatEnableTargetSdkChanges)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatEnableTargetSdkChanges, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1162,6 +1087,14 @@ func (p *PlatformCompatProxy) DisableTargetSdkChanges(
 	packageName string,
 	targetSdkVersion int32,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatDisableTargetSdkChanges)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatDisableTargetSdkChanges, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatDisableTargetSdkChanges, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1169,21 +1102,14 @@ func (p *PlatformCompatProxy) DisableTargetSdkChanges(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlatformCompat, MethodIPlatformCompatDisableTargetSdkChanges)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(targetSdkVersion)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatDisableTargetSdkChanges, _di, _err)
 				}
 			case 0:
@@ -1193,13 +1119,7 @@ func (p *PlatformCompatProxy) DisableTargetSdkChanges(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatDisableTargetSdkChanges)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatDisableTargetSdkChanges, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1231,6 +1151,14 @@ func (p *PlatformCompatProxy) ClearOverrides(
 	ctx context.Context,
 	packageName string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatClearOverrides)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatClearOverrides, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatClearOverrides, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1238,19 +1166,13 @@ func (p *PlatformCompatProxy) ClearOverrides(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlatformCompat, MethodIPlatformCompatClearOverrides)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatClearOverrides, _di, _err)
 				}
 			case 0:
@@ -1258,13 +1180,7 @@ func (p *PlatformCompatProxy) ClearOverrides(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatClearOverrides)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatClearOverrides, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1291,6 +1207,14 @@ func (p *PlatformCompatProxy) ClearOverridesForTest(
 	ctx context.Context,
 	packageName string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatClearOverridesForTest)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatClearOverridesForTest, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatClearOverridesForTest, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1298,19 +1222,13 @@ func (p *PlatformCompatProxy) ClearOverridesForTest(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlatformCompat, MethodIPlatformCompatClearOverridesForTest)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatClearOverridesForTest, _di, _err)
 				}
 			case 0:
@@ -1318,13 +1236,7 @@ func (p *PlatformCompatProxy) ClearOverridesForTest(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatClearOverridesForTest)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatClearOverridesForTest, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1351,6 +1263,14 @@ func (p *PlatformCompatProxy) GetAppConfig(
 	ctx context.Context,
 	appInfo pm.ApplicationInfo,
 ) (_result CompatibilityChangeConfig, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatGetAppConfig)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatGetAppConfig, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/pm/ApplicationInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatGetAppConfig, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1358,22 +1278,16 @@ func (p *PlatformCompatProxy) GetAppConfig(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlatformCompat, MethodIPlatformCompatGetAppConfig)
-	_compiledDescs := []string{
-		"Landroid/content/pm/ApplicationInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := appInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatGetAppConfig, _di, _err)
 				}
 			case 0:
@@ -1384,13 +1298,7 @@ func (p *PlatformCompatProxy) GetAppConfig(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatGetAppConfig)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatGetAppConfig, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1426,6 +1334,14 @@ func (p *PlatformCompatProxy) GetAppConfig(
 func (p *PlatformCompatProxy) ListAllChanges(
 	ctx context.Context,
 ) (_result []CompatibilityChangeInfo, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatListAllChanges)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatListAllChanges, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatListAllChanges, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1433,13 +1349,18 @@ func (p *PlatformCompatProxy) ListAllChanges(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatListAllChanges)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatListAllChanges, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatListAllChanges, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1488,6 +1409,14 @@ func (p *PlatformCompatProxy) ListAllChanges(
 func (p *PlatformCompatProxy) ListUIChanges(
 	ctx context.Context,
 ) (_result []CompatibilityChangeInfo, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatListUIChanges)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatListUIChanges, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatListUIChanges, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1495,13 +1424,18 @@ func (p *PlatformCompatProxy) ListUIChanges(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatListUIChanges)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatListUIChanges, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatListUIChanges, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1550,25 +1484,38 @@ func (p *PlatformCompatProxy) ListUIChanges(
 func (p *PlatformCompatProxy) GetOverrideValidator(
 	ctx context.Context,
 ) (_result IOverrideValidator, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatGetOverrideValidator)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatGetOverrideValidator, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatGetOverrideValidator, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPlatformCompat+"."+MethodIPlatformCompatGetOverrideValidator, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPlatformCompat)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompat, MethodIPlatformCompatGetOverrideValidator)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompat, MethodIPlatformCompatGetOverrideValidator, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlatformCompat+"."+MethodIPlatformCompatGetOverrideValidator, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1615,9 +1562,73 @@ type PlatformCompatStub struct {
 }
 
 var _ binder.TransactionReceiver = (*PlatformCompatStub)(nil)
+var _ binder.MethodResolver = (*PlatformCompatStub)(nil)
 
 func (s *PlatformCompatStub) Descriptor() string {
 	return DescriptorIPlatformCompat
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*PlatformCompatStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIPlatformCompat {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIPlatformCompat, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIPlatformCompatReportChange:
+		return binder.MethodMetadata{Code: TransactionIPlatformCompatReportChange, Signature: []string{"J", "Landroid/content/pm/ApplicationInfo;"}}, nil
+	case MethodIPlatformCompatReportChangeByPackageName:
+		return binder.MethodMetadata{Code: TransactionIPlatformCompatReportChangeByPackageName, Signature: []string{"J", "Ljava/lang/String;", "I"}}, nil
+	case MethodIPlatformCompatReportChangeByUid:
+		return binder.MethodMetadata{Code: TransactionIPlatformCompatReportChangeByUid, Signature: []string{"J", "I"}}, nil
+	case MethodIPlatformCompatIsChangeEnabled:
+		return binder.MethodMetadata{Code: TransactionIPlatformCompatIsChangeEnabled, Signature: []string{"J", "Landroid/content/pm/ApplicationInfo;"}}, nil
+	case MethodIPlatformCompatIsChangeEnabledByPackageName:
+		return binder.MethodMetadata{Code: TransactionIPlatformCompatIsChangeEnabledByPackageName, Signature: []string{"J", "Ljava/lang/String;", "I"}}, nil
+	case MethodIPlatformCompatIsChangeEnabledByUid:
+		return binder.MethodMetadata{Code: TransactionIPlatformCompatIsChangeEnabledByUid, Signature: []string{"J", "I"}}, nil
+	case MethodIPlatformCompatSetOverrides:
+		return binder.MethodMetadata{Code: TransactionIPlatformCompatSetOverrides, Signature: []string{"Lcom/android/internal/compat/CompatibilityChangeConfig;", "Ljava/lang/String;"}}, nil
+	case MethodIPlatformCompatPutAllOverridesOnReleaseBuilds:
+		return binder.MethodMetadata{Code: TransactionIPlatformCompatPutAllOverridesOnReleaseBuilds, Signature: []string{"Lcom/android/internal/compat/CompatibilityOverridesByPackageConfig;"}}, nil
+	case MethodIPlatformCompatPutOverridesOnReleaseBuilds:
+		return binder.MethodMetadata{Code: TransactionIPlatformCompatPutOverridesOnReleaseBuilds, Signature: []string{"Lcom/android/internal/compat/CompatibilityOverrideConfig;", "Ljava/lang/String;"}}, nil
+	case MethodIPlatformCompatSetOverridesForTest:
+		return binder.MethodMetadata{Code: TransactionIPlatformCompatSetOverridesForTest, Signature: []string{"Lcom/android/internal/compat/CompatibilityChangeConfig;", "Ljava/lang/String;"}}, nil
+	case MethodIPlatformCompatClearOverride:
+		return binder.MethodMetadata{Code: TransactionIPlatformCompatClearOverride, Signature: []string{"J", "Ljava/lang/String;"}}, nil
+	case MethodIPlatformCompatClearOverrideForTest:
+		return binder.MethodMetadata{Code: TransactionIPlatformCompatClearOverrideForTest, Signature: []string{"J", "Ljava/lang/String;"}}, nil
+	case MethodIPlatformCompatRemoveAllOverridesOnReleaseBuilds:
+		return binder.MethodMetadata{Code: TransactionIPlatformCompatRemoveAllOverridesOnReleaseBuilds, Signature: []string{"Lcom/android/internal/compat/CompatibilityOverridesToRemoveByPackageConfig;"}}, nil
+	case MethodIPlatformCompatRemoveOverridesOnReleaseBuilds:
+		return binder.MethodMetadata{Code: TransactionIPlatformCompatRemoveOverridesOnReleaseBuilds, Signature: []string{"Lcom/android/internal/compat/CompatibilityOverridesToRemoveConfig;", "Ljava/lang/String;"}}, nil
+	case MethodIPlatformCompatEnableTargetSdkChanges:
+		return binder.MethodMetadata{Code: TransactionIPlatformCompatEnableTargetSdkChanges, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIPlatformCompatDisableTargetSdkChanges:
+		return binder.MethodMetadata{Code: TransactionIPlatformCompatDisableTargetSdkChanges, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIPlatformCompatClearOverrides:
+		return binder.MethodMetadata{Code: TransactionIPlatformCompatClearOverrides, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIPlatformCompatClearOverridesForTest:
+		return binder.MethodMetadata{Code: TransactionIPlatformCompatClearOverridesForTest, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIPlatformCompatGetAppConfig:
+		return binder.MethodMetadata{Code: TransactionIPlatformCompatGetAppConfig, Signature: []string{"Landroid/content/pm/ApplicationInfo;"}}, nil
+	case MethodIPlatformCompatListAllChanges:
+		return binder.MethodMetadata{Code: TransactionIPlatformCompatListAllChanges, Signature: []string{}}, nil
+	case MethodIPlatformCompatListUIChanges:
+		return binder.MethodMetadata{Code: TransactionIPlatformCompatListUIChanges, Signature: []string{}}, nil
+	case MethodIPlatformCompatGetOverrideValidator:
+		return binder.MethodMetadata{Code: TransactionIPlatformCompatGetOverrideValidator, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *PlatformCompatStub) OnTransaction(

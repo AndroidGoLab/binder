@@ -44,6 +44,14 @@ func (p *GnssAntennaInfoListenerProxy) OnGnssAntennaInfoChanged(
 	ctx context.Context,
 	antennaInfos []GnssAntennaInfo,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGnssAntennaInfoListener, MethodIGnssAntennaInfoListenerOnGnssAntennaInfoChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGnssAntennaInfoListener+"."+MethodIGnssAntennaInfoListenerOnGnssAntennaInfoChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGnssAntennaInfoListener+"."+MethodIGnssAntennaInfoListenerOnGnssAntennaInfoChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -51,12 +59,7 @@ func (p *GnssAntennaInfoListenerProxy) OnGnssAntennaInfoChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGnssAntennaInfoListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssAntennaInfoListener, MethodIGnssAntennaInfoListenerOnGnssAntennaInfoChanged)
-	_compiledDescs := []string{
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if antennaInfos == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -69,11 +72,10 @@ func (p *GnssAntennaInfoListenerProxy) OnGnssAntennaInfoChanged(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnssAntennaInfoListener+"."+MethodIGnssAntennaInfoListenerOnGnssAntennaInfoChanged, _di, _err)
 				}
 			case 0:
@@ -91,13 +93,7 @@ func (p *GnssAntennaInfoListenerProxy) OnGnssAntennaInfoChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGnssAntennaInfoListener, MethodIGnssAntennaInfoListenerOnGnssAntennaInfoChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssAntennaInfoListener, MethodIGnssAntennaInfoListenerOnGnssAntennaInfoChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -117,9 +113,31 @@ type GnssAntennaInfoListenerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*GnssAntennaInfoListenerStub)(nil)
+var _ binder.MethodResolver = (*GnssAntennaInfoListenerStub)(nil)
 
 func (s *GnssAntennaInfoListenerStub) Descriptor() string {
 	return DescriptorIGnssAntennaInfoListener
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*GnssAntennaInfoListenerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIGnssAntennaInfoListener {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIGnssAntennaInfoListener, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIGnssAntennaInfoListenerOnGnssAntennaInfoChanged:
+		return binder.MethodMetadata{Code: TransactionIGnssAntennaInfoListenerOnGnssAntennaInfoChanged, Signature: []string{"Ljava/util/List;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *GnssAntennaInfoListenerStub) OnTransaction(

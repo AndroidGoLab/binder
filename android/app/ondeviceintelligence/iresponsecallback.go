@@ -48,6 +48,14 @@ func (p *ResponseCallbackProxy) OnSuccess(
 	ctx context.Context,
 	result Content,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIResponseCallback, MethodIResponseCallbackOnSuccess)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIResponseCallback+"."+MethodIResponseCallbackOnSuccess, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/ondeviceintelligence/Content;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIResponseCallback+"."+MethodIResponseCallbackOnSuccess, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -55,22 +63,16 @@ func (p *ResponseCallbackProxy) OnSuccess(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIResponseCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIResponseCallback, MethodIResponseCallbackOnSuccess)
-	_compiledDescs := []string{
-		"Landroid/app/ondeviceintelligence/Content;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := result.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIResponseCallback+"."+MethodIResponseCallbackOnSuccess, _di, _err)
 				}
 			case 0:
@@ -81,13 +83,7 @@ func (p *ResponseCallbackProxy) OnSuccess(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIResponseCallback, MethodIResponseCallbackOnSuccess)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIResponseCallback, MethodIResponseCallbackOnSuccess, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -116,6 +112,14 @@ func (p *ResponseCallbackProxy) OnFailure(
 	errorMessage string,
 	errorParams os.PersistableBundle,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIResponseCallback, MethodIResponseCallbackOnFailure)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIResponseCallback+"."+MethodIResponseCallbackOnFailure, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Landroid/os/PersistableBundle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIResponseCallback+"."+MethodIResponseCallbackOnFailure, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -123,14 +127,7 @@ func (p *ResponseCallbackProxy) OnFailure(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIResponseCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIResponseCallback, MethodIResponseCallbackOnFailure)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-		"Landroid/os/PersistableBundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(errorCode)
 		_data.WriteString16(errorMessage)
 		_data.WriteInt32(1)
@@ -138,11 +135,10 @@ func (p *ResponseCallbackProxy) OnFailure(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIResponseCallback+"."+MethodIResponseCallbackOnFailure, _di, _err)
 				}
 			case 0:
@@ -157,13 +153,7 @@ func (p *ResponseCallbackProxy) OnFailure(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIResponseCallback, MethodIResponseCallbackOnFailure)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIResponseCallback, MethodIResponseCallbackOnFailure, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -194,9 +184,33 @@ type ResponseCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ResponseCallbackStub)(nil)
+var _ binder.MethodResolver = (*ResponseCallbackStub)(nil)
 
 func (s *ResponseCallbackStub) Descriptor() string {
 	return DescriptorIResponseCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ResponseCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIResponseCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIResponseCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIResponseCallbackOnSuccess:
+		return binder.MethodMetadata{Code: TransactionIResponseCallbackOnSuccess, Signature: []string{"Landroid/app/ondeviceintelligence/Content;"}}, nil
+	case MethodIResponseCallbackOnFailure:
+		return binder.MethodMetadata{Code: TransactionIResponseCallbackOnFailure, Signature: []string{"I", "Ljava/lang/String;", "Landroid/os/PersistableBundle;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ResponseCallbackStub) OnTransaction(

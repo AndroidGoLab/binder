@@ -70,6 +70,14 @@ func (p *OnAppsChangedListenerProxy) OnPackageRemoved(
 	user os.UserHandle,
 	packageName string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackageRemoved)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackageRemoved, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/UserHandle;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackageRemoved, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -77,24 +85,17 @@ func (p *OnAppsChangedListenerProxy) OnPackageRemoved(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOnAppsChangedListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackageRemoved)
-	_compiledDescs := []string{
-		"Landroid/os/UserHandle;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackageRemoved, _di, _err)
 				}
 			case 0:
@@ -107,13 +108,7 @@ func (p *OnAppsChangedListenerProxy) OnPackageRemoved(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackageRemoved)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackageRemoved, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -130,6 +125,14 @@ func (p *OnAppsChangedListenerProxy) OnPackageAdded(
 	user os.UserHandle,
 	packageName string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackageAdded)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackageAdded, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/UserHandle;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackageAdded, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -137,24 +140,17 @@ func (p *OnAppsChangedListenerProxy) OnPackageAdded(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOnAppsChangedListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackageAdded)
-	_compiledDescs := []string{
-		"Landroid/os/UserHandle;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackageAdded, _di, _err)
 				}
 			case 0:
@@ -167,13 +163,7 @@ func (p *OnAppsChangedListenerProxy) OnPackageAdded(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackageAdded)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackageAdded, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -190,6 +180,14 @@ func (p *OnAppsChangedListenerProxy) OnPackageChanged(
 	user os.UserHandle,
 	packageName string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackageChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackageChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/UserHandle;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackageChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -197,24 +195,17 @@ func (p *OnAppsChangedListenerProxy) OnPackageChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOnAppsChangedListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackageChanged)
-	_compiledDescs := []string{
-		"Landroid/os/UserHandle;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackageChanged, _di, _err)
 				}
 			case 0:
@@ -227,13 +218,7 @@ func (p *OnAppsChangedListenerProxy) OnPackageChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackageChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackageChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -251,6 +236,14 @@ func (p *OnAppsChangedListenerProxy) OnPackagesAvailable(
 	packageNames []string,
 	replacing bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackagesAvailable)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackagesAvailable, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/UserHandle;", "[Ljava/lang/String;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackagesAvailable, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -258,14 +251,7 @@ func (p *OnAppsChangedListenerProxy) OnPackagesAvailable(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOnAppsChangedListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackagesAvailable)
-	_compiledDescs := []string{
-		"Landroid/os/UserHandle;",
-		"[Ljava/lang/String;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -280,11 +266,10 @@ func (p *OnAppsChangedListenerProxy) OnPackagesAvailable(
 		}
 		_data.WriteBool(replacing)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackagesAvailable, _di, _err)
 				}
 			case 0:
@@ -306,13 +291,7 @@ func (p *OnAppsChangedListenerProxy) OnPackagesAvailable(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackagesAvailable)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackagesAvailable, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -330,6 +309,14 @@ func (p *OnAppsChangedListenerProxy) OnPackagesUnavailable(
 	packageNames []string,
 	replacing bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackagesUnavailable)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackagesUnavailable, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/UserHandle;", "[Ljava/lang/String;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackagesUnavailable, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -337,14 +324,7 @@ func (p *OnAppsChangedListenerProxy) OnPackagesUnavailable(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOnAppsChangedListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackagesUnavailable)
-	_compiledDescs := []string{
-		"Landroid/os/UserHandle;",
-		"[Ljava/lang/String;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -359,11 +339,10 @@ func (p *OnAppsChangedListenerProxy) OnPackagesUnavailable(
 		}
 		_data.WriteBool(replacing)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackagesUnavailable, _di, _err)
 				}
 			case 0:
@@ -385,13 +364,7 @@ func (p *OnAppsChangedListenerProxy) OnPackagesUnavailable(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackagesUnavailable)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackagesUnavailable, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -409,26 +382,27 @@ func (p *OnAppsChangedListenerProxy) OnPackagesSuspended(
 	packageNames []string,
 	launcherExtras os.Bundle,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackagesSuspended)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackagesSuspended, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/UserHandle;", "[Ljava/lang/String;", "Landroid/os/Bundle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackagesSuspended, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackagesSuspended, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIOnAppsChangedListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackagesSuspended)
-	_compiledDescs := []string{
-		"Landroid/os/UserHandle;",
-		"[Ljava/lang/String;",
-		"Landroid/os/Bundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -446,11 +420,10 @@ func (p *OnAppsChangedListenerProxy) OnPackagesSuspended(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackagesSuspended, _di, _err)
 				}
 			case 0:
@@ -475,13 +448,7 @@ func (p *OnAppsChangedListenerProxy) OnPackagesSuspended(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackagesSuspended)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackagesSuspended, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -498,6 +465,14 @@ func (p *OnAppsChangedListenerProxy) OnPackagesUnsuspended(
 	user os.UserHandle,
 	packageNames []string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackagesUnsuspended)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackagesUnsuspended, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/UserHandle;", "[Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackagesUnsuspended, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -505,13 +480,7 @@ func (p *OnAppsChangedListenerProxy) OnPackagesUnsuspended(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOnAppsChangedListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackagesUnsuspended)
-	_compiledDescs := []string{
-		"Landroid/os/UserHandle;",
-		"[Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -525,11 +494,10 @@ func (p *OnAppsChangedListenerProxy) OnPackagesUnsuspended(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackagesUnsuspended, _di, _err)
 				}
 			case 0:
@@ -549,13 +517,7 @@ func (p *OnAppsChangedListenerProxy) OnPackagesUnsuspended(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackagesUnsuspended)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackagesUnsuspended, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -573,6 +535,14 @@ func (p *OnAppsChangedListenerProxy) OnShortcutChanged(
 	packageName string,
 	shortcuts ParceledListSlice,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnShortcutChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnShortcutChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/UserHandle;", "Ljava/lang/String;", "Landroid/content/pm/ParceledListSlice;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnShortcutChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -580,14 +550,7 @@ func (p *OnAppsChangedListenerProxy) OnShortcutChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOnAppsChangedListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnShortcutChanged)
-	_compiledDescs := []string{
-		"Landroid/os/UserHandle;",
-		"Ljava/lang/String;",
-		"Landroid/content/pm/ParceledListSlice;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -598,11 +561,10 @@ func (p *OnAppsChangedListenerProxy) OnShortcutChanged(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnShortcutChanged, _di, _err)
 				}
 			case 0:
@@ -620,13 +582,7 @@ func (p *OnAppsChangedListenerProxy) OnShortcutChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnShortcutChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnShortcutChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -644,6 +600,14 @@ func (p *OnAppsChangedListenerProxy) OnPackageLoadingProgressChanged(
 	packageName string,
 	progress float32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackageLoadingProgressChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackageLoadingProgressChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/UserHandle;", "Ljava/lang/String;", "F"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackageLoadingProgressChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -651,14 +615,7 @@ func (p *OnAppsChangedListenerProxy) OnPackageLoadingProgressChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOnAppsChangedListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackageLoadingProgressChanged)
-	_compiledDescs := []string{
-		"Landroid/os/UserHandle;",
-		"Ljava/lang/String;",
-		"F",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -666,11 +623,10 @@ func (p *OnAppsChangedListenerProxy) OnPackageLoadingProgressChanged(
 		_data.WriteString16(packageName)
 		_data.WriteFloat32(progress)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOnAppsChangedListener+"."+MethodIOnAppsChangedListenerOnPackageLoadingProgressChanged, _di, _err)
 				}
 			case 0:
@@ -685,13 +641,7 @@ func (p *OnAppsChangedListenerProxy) OnPackageLoadingProgressChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackageLoadingProgressChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnAppsChangedListener, MethodIOnAppsChangedListenerOnPackageLoadingProgressChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -711,9 +661,47 @@ type OnAppsChangedListenerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*OnAppsChangedListenerStub)(nil)
+var _ binder.MethodResolver = (*OnAppsChangedListenerStub)(nil)
 
 func (s *OnAppsChangedListenerStub) Descriptor() string {
 	return DescriptorIOnAppsChangedListener
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*OnAppsChangedListenerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIOnAppsChangedListener {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIOnAppsChangedListener, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIOnAppsChangedListenerOnPackageRemoved:
+		return binder.MethodMetadata{Code: TransactionIOnAppsChangedListenerOnPackageRemoved, Signature: []string{"Landroid/os/UserHandle;", "Ljava/lang/String;"}}, nil
+	case MethodIOnAppsChangedListenerOnPackageAdded:
+		return binder.MethodMetadata{Code: TransactionIOnAppsChangedListenerOnPackageAdded, Signature: []string{"Landroid/os/UserHandle;", "Ljava/lang/String;"}}, nil
+	case MethodIOnAppsChangedListenerOnPackageChanged:
+		return binder.MethodMetadata{Code: TransactionIOnAppsChangedListenerOnPackageChanged, Signature: []string{"Landroid/os/UserHandle;", "Ljava/lang/String;"}}, nil
+	case MethodIOnAppsChangedListenerOnPackagesAvailable:
+		return binder.MethodMetadata{Code: TransactionIOnAppsChangedListenerOnPackagesAvailable, Signature: []string{"Landroid/os/UserHandle;", "[Ljava/lang/String;", "Z"}}, nil
+	case MethodIOnAppsChangedListenerOnPackagesUnavailable:
+		return binder.MethodMetadata{Code: TransactionIOnAppsChangedListenerOnPackagesUnavailable, Signature: []string{"Landroid/os/UserHandle;", "[Ljava/lang/String;", "Z"}}, nil
+	case MethodIOnAppsChangedListenerOnPackagesSuspended:
+		return binder.MethodMetadata{Code: TransactionIOnAppsChangedListenerOnPackagesSuspended, Signature: []string{"Landroid/os/UserHandle;", "[Ljava/lang/String;", "Landroid/os/Bundle;"}}, nil
+	case MethodIOnAppsChangedListenerOnPackagesUnsuspended:
+		return binder.MethodMetadata{Code: TransactionIOnAppsChangedListenerOnPackagesUnsuspended, Signature: []string{"Landroid/os/UserHandle;", "[Ljava/lang/String;"}}, nil
+	case MethodIOnAppsChangedListenerOnShortcutChanged:
+		return binder.MethodMetadata{Code: TransactionIOnAppsChangedListenerOnShortcutChanged, Signature: []string{"Landroid/os/UserHandle;", "Ljava/lang/String;", "Landroid/content/pm/ParceledListSlice;"}}, nil
+	case MethodIOnAppsChangedListenerOnPackageLoadingProgressChanged:
+		return binder.MethodMetadata{Code: TransactionIOnAppsChangedListenerOnPackageLoadingProgressChanged, Signature: []string{"Landroid/os/UserHandle;", "Ljava/lang/String;", "F"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *OnAppsChangedListenerStub) OnTransaction(

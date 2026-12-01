@@ -85,27 +85,27 @@ func (p *CallEventCallbackProxy) OnAddCallControl(
 	callControl ICallControl,
 	exception androidTelecom.CallException,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICallEventCallback, MethodICallEventCallbackOnAddCallControl)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICallEventCallback+"."+MethodICallEventCallbackOnAddCallControl, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Lcom/android/internal/telecom/ICallControl;", "Landroid/telecom/CallException;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICallEventCallback+"."+MethodICallEventCallbackOnAddCallControl, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallEventCallback+"."+MethodICallEventCallbackOnAddCallControl, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorICallEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICallEventCallback, MethodICallEventCallbackOnAddCallControl)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"Lcom/android/internal/telecom/ICallControl;",
-		"Landroid/telecom/CallException;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(callId)
 		_data.WriteInt32(resultCode)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callControl), p.Remote.Transport()); _err != nil {
@@ -116,11 +116,10 @@ func (p *CallEventCallbackProxy) OnAddCallControl(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICallEventCallback+"."+MethodICallEventCallbackOnAddCallControl, _di, _err)
 				}
 			case 0:
@@ -139,13 +138,7 @@ func (p *CallEventCallbackProxy) OnAddCallControl(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallEventCallback, MethodICallEventCallbackOnAddCallControl)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallEventCallback, MethodICallEventCallbackOnAddCallControl, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -162,36 +155,37 @@ func (p *CallEventCallbackProxy) OnSetActive(
 	callId string,
 	callback os.ResultReceiver,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICallEventCallback, MethodICallEventCallbackOnSetActive)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICallEventCallback+"."+MethodICallEventCallbackOnSetActive, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/os/ResultReceiver;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICallEventCallback+"."+MethodICallEventCallbackOnSetActive, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallEventCallback+"."+MethodICallEventCallbackOnSetActive, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorICallEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICallEventCallback, MethodICallEventCallbackOnSetActive)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/os/ResultReceiver;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
 		if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICallEventCallback+"."+MethodICallEventCallbackOnSetActive, _di, _err)
 				}
 			case 0:
@@ -204,13 +198,7 @@ func (p *CallEventCallbackProxy) OnSetActive(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallEventCallback, MethodICallEventCallbackOnSetActive)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallEventCallback, MethodICallEventCallbackOnSetActive, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -227,36 +215,37 @@ func (p *CallEventCallbackProxy) OnSetInactive(
 	callId string,
 	callback os.ResultReceiver,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICallEventCallback, MethodICallEventCallbackOnSetInactive)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICallEventCallback+"."+MethodICallEventCallbackOnSetInactive, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/os/ResultReceiver;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICallEventCallback+"."+MethodICallEventCallbackOnSetInactive, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallEventCallback+"."+MethodICallEventCallbackOnSetInactive, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorICallEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICallEventCallback, MethodICallEventCallbackOnSetInactive)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/os/ResultReceiver;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
 		if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICallEventCallback+"."+MethodICallEventCallbackOnSetInactive, _di, _err)
 				}
 			case 0:
@@ -269,13 +258,7 @@ func (p *CallEventCallbackProxy) OnSetInactive(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallEventCallback, MethodICallEventCallbackOnSetInactive)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallEventCallback, MethodICallEventCallbackOnSetInactive, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -293,26 +276,27 @@ func (p *CallEventCallbackProxy) OnAnswer(
 	videoState int32,
 	callback os.ResultReceiver,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICallEventCallback, MethodICallEventCallbackOnAnswer)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICallEventCallback+"."+MethodICallEventCallbackOnAnswer, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Landroid/os/ResultReceiver;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICallEventCallback+"."+MethodICallEventCallbackOnAnswer, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallEventCallback+"."+MethodICallEventCallbackOnAnswer, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorICallEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICallEventCallback, MethodICallEventCallbackOnAnswer)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"Landroid/os/ResultReceiver;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(callId)
 		_data.WriteInt32(videoState)
 		_data.WriteInt32(1)
@@ -320,11 +304,10 @@ func (p *CallEventCallbackProxy) OnAnswer(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICallEventCallback+"."+MethodICallEventCallbackOnAnswer, _di, _err)
 				}
 			case 0:
@@ -339,13 +322,7 @@ func (p *CallEventCallbackProxy) OnAnswer(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallEventCallback, MethodICallEventCallbackOnAnswer)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallEventCallback, MethodICallEventCallbackOnAnswer, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -363,26 +340,27 @@ func (p *CallEventCallbackProxy) OnDisconnect(
 	cause androidTelecom.DisconnectCause,
 	callback os.ResultReceiver,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICallEventCallback, MethodICallEventCallbackOnDisconnect)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICallEventCallback+"."+MethodICallEventCallbackOnDisconnect, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/telecom/DisconnectCause;", "Landroid/os/ResultReceiver;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICallEventCallback+"."+MethodICallEventCallbackOnDisconnect, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallEventCallback+"."+MethodICallEventCallbackOnDisconnect, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorICallEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICallEventCallback, MethodICallEventCallbackOnDisconnect)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/telecom/DisconnectCause;",
-		"Landroid/os/ResultReceiver;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
 		if _err := cause.MarshalParcel(ctx, _data); _err != nil {
@@ -393,11 +371,10 @@ func (p *CallEventCallbackProxy) OnDisconnect(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICallEventCallback+"."+MethodICallEventCallbackOnDisconnect, _di, _err)
 				}
 			case 0:
@@ -415,13 +392,7 @@ func (p *CallEventCallbackProxy) OnDisconnect(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallEventCallback, MethodICallEventCallbackOnDisconnect)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallEventCallback, MethodICallEventCallbackOnDisconnect, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -438,36 +409,37 @@ func (p *CallEventCallbackProxy) OnCallStreamingStarted(
 	callId string,
 	callback os.ResultReceiver,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICallEventCallback, MethodICallEventCallbackOnCallStreamingStarted)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICallEventCallback+"."+MethodICallEventCallbackOnCallStreamingStarted, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/os/ResultReceiver;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICallEventCallback+"."+MethodICallEventCallbackOnCallStreamingStarted, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallEventCallback+"."+MethodICallEventCallbackOnCallStreamingStarted, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorICallEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICallEventCallback, MethodICallEventCallbackOnCallStreamingStarted)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/os/ResultReceiver;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
 		if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICallEventCallback+"."+MethodICallEventCallbackOnCallStreamingStarted, _di, _err)
 				}
 			case 0:
@@ -480,13 +452,7 @@ func (p *CallEventCallbackProxy) OnCallStreamingStarted(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallEventCallback, MethodICallEventCallbackOnCallStreamingStarted)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallEventCallback, MethodICallEventCallbackOnCallStreamingStarted, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -503,6 +469,14 @@ func (p *CallEventCallbackProxy) OnCallStreamingFailed(
 	callId string,
 	reason int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICallEventCallback, MethodICallEventCallbackOnCallStreamingFailed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICallEventCallback+"."+MethodICallEventCallbackOnCallStreamingFailed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICallEventCallback+"."+MethodICallEventCallbackOnCallStreamingFailed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -510,21 +484,14 @@ func (p *CallEventCallbackProxy) OnCallStreamingFailed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICallEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICallEventCallback, MethodICallEventCallbackOnCallStreamingFailed)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(callId)
 		_data.WriteInt32(reason)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICallEventCallback+"."+MethodICallEventCallbackOnCallStreamingFailed, _di, _err)
 				}
 			case 0:
@@ -534,13 +501,7 @@ func (p *CallEventCallbackProxy) OnCallStreamingFailed(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallEventCallback, MethodICallEventCallbackOnCallStreamingFailed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallEventCallback, MethodICallEventCallbackOnCallStreamingFailed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -557,6 +518,14 @@ func (p *CallEventCallbackProxy) OnCallEndpointChanged(
 	callId string,
 	endpoint androidTelecom.CallEndpoint,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICallEventCallback, MethodICallEventCallbackOnCallEndpointChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICallEventCallback+"."+MethodICallEventCallbackOnCallEndpointChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/telecom/CallEndpoint;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICallEventCallback+"."+MethodICallEventCallbackOnCallEndpointChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -564,24 +533,17 @@ func (p *CallEventCallbackProxy) OnCallEndpointChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICallEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICallEventCallback, MethodICallEventCallbackOnCallEndpointChanged)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/telecom/CallEndpoint;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
 		if _err := endpoint.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICallEventCallback+"."+MethodICallEventCallbackOnCallEndpointChanged, _di, _err)
 				}
 			case 0:
@@ -594,13 +556,7 @@ func (p *CallEventCallbackProxy) OnCallEndpointChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallEventCallback, MethodICallEventCallbackOnCallEndpointChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallEventCallback, MethodICallEventCallbackOnCallEndpointChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -617,6 +573,14 @@ func (p *CallEventCallbackProxy) OnAvailableCallEndpointsChanged(
 	callId string,
 	endpoint []androidTelecom.CallEndpoint,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICallEventCallback, MethodICallEventCallbackOnAvailableCallEndpointsChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICallEventCallback+"."+MethodICallEventCallbackOnAvailableCallEndpointsChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICallEventCallback+"."+MethodICallEventCallbackOnAvailableCallEndpointsChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -624,13 +588,7 @@ func (p *CallEventCallbackProxy) OnAvailableCallEndpointsChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICallEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICallEventCallback, MethodICallEventCallbackOnAvailableCallEndpointsChanged)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(callId)
 		if endpoint == nil {
 			_data.WriteInt32(-1)
@@ -644,11 +602,10 @@ func (p *CallEventCallbackProxy) OnAvailableCallEndpointsChanged(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICallEventCallback+"."+MethodICallEventCallbackOnAvailableCallEndpointsChanged, _di, _err)
 				}
 			case 0:
@@ -668,13 +625,7 @@ func (p *CallEventCallbackProxy) OnAvailableCallEndpointsChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallEventCallback, MethodICallEventCallbackOnAvailableCallEndpointsChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallEventCallback, MethodICallEventCallbackOnAvailableCallEndpointsChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -691,6 +642,14 @@ func (p *CallEventCallbackProxy) OnMuteStateChanged(
 	callId string,
 	isMuted bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICallEventCallback, MethodICallEventCallbackOnMuteStateChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICallEventCallback+"."+MethodICallEventCallbackOnMuteStateChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICallEventCallback+"."+MethodICallEventCallbackOnMuteStateChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -698,21 +657,14 @@ func (p *CallEventCallbackProxy) OnMuteStateChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICallEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICallEventCallback, MethodICallEventCallbackOnMuteStateChanged)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(callId)
 		_data.WriteBool(isMuted)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICallEventCallback+"."+MethodICallEventCallbackOnMuteStateChanged, _di, _err)
 				}
 			case 0:
@@ -722,13 +674,7 @@ func (p *CallEventCallbackProxy) OnMuteStateChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallEventCallback, MethodICallEventCallbackOnMuteStateChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallEventCallback, MethodICallEventCallbackOnMuteStateChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -745,6 +691,14 @@ func (p *CallEventCallbackProxy) OnVideoStateChanged(
 	callId string,
 	videoState int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICallEventCallback, MethodICallEventCallbackOnVideoStateChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICallEventCallback+"."+MethodICallEventCallbackOnVideoStateChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICallEventCallback+"."+MethodICallEventCallbackOnVideoStateChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -752,21 +706,14 @@ func (p *CallEventCallbackProxy) OnVideoStateChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICallEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICallEventCallback, MethodICallEventCallbackOnVideoStateChanged)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(callId)
 		_data.WriteInt32(videoState)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICallEventCallback+"."+MethodICallEventCallbackOnVideoStateChanged, _di, _err)
 				}
 			case 0:
@@ -776,13 +723,7 @@ func (p *CallEventCallbackProxy) OnVideoStateChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallEventCallback, MethodICallEventCallbackOnVideoStateChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallEventCallback, MethodICallEventCallbackOnVideoStateChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -800,26 +741,27 @@ func (p *CallEventCallbackProxy) OnEvent(
 	event string,
 	extras os.Bundle,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICallEventCallback, MethodICallEventCallbackOnEvent)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICallEventCallback+"."+MethodICallEventCallbackOnEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Landroid/os/Bundle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICallEventCallback+"."+MethodICallEventCallbackOnEvent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICallEventCallback+"."+MethodICallEventCallbackOnEvent, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorICallEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICallEventCallback, MethodICallEventCallbackOnEvent)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Landroid/os/Bundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(callId)
 		_data.WriteString16(event)
 		_data.WriteInt32(1)
@@ -827,11 +769,10 @@ func (p *CallEventCallbackProxy) OnEvent(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICallEventCallback+"."+MethodICallEventCallbackOnEvent, _di, _err)
 				}
 			case 0:
@@ -846,13 +787,7 @@ func (p *CallEventCallbackProxy) OnEvent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallEventCallback, MethodICallEventCallbackOnEvent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallEventCallback, MethodICallEventCallbackOnEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -868,6 +803,14 @@ func (p *CallEventCallbackProxy) RemoveCallFromTransactionalServiceWrapper(
 	ctx context.Context,
 	callId string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICallEventCallback, MethodICallEventCallbackRemoveCallFromTransactionalServiceWrapper)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICallEventCallback+"."+MethodICallEventCallbackRemoveCallFromTransactionalServiceWrapper, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICallEventCallback+"."+MethodICallEventCallbackRemoveCallFromTransactionalServiceWrapper, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -875,19 +818,13 @@ func (p *CallEventCallbackProxy) RemoveCallFromTransactionalServiceWrapper(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICallEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICallEventCallback, MethodICallEventCallbackRemoveCallFromTransactionalServiceWrapper)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(callId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICallEventCallback+"."+MethodICallEventCallbackRemoveCallFromTransactionalServiceWrapper, _di, _err)
 				}
 			case 0:
@@ -895,13 +832,7 @@ func (p *CallEventCallbackProxy) RemoveCallFromTransactionalServiceWrapper(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallEventCallback, MethodICallEventCallbackRemoveCallFromTransactionalServiceWrapper)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallEventCallback, MethodICallEventCallbackRemoveCallFromTransactionalServiceWrapper, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -921,9 +852,55 @@ type CallEventCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*CallEventCallbackStub)(nil)
+var _ binder.MethodResolver = (*CallEventCallbackStub)(nil)
 
 func (s *CallEventCallbackStub) Descriptor() string {
 	return DescriptorICallEventCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*CallEventCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorICallEventCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorICallEventCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodICallEventCallbackOnAddCallControl:
+		return binder.MethodMetadata{Code: TransactionICallEventCallbackOnAddCallControl, Signature: []string{"Ljava/lang/String;", "I", "Lcom/android/internal/telecom/ICallControl;", "Landroid/telecom/CallException;"}}, nil
+	case MethodICallEventCallbackOnSetActive:
+		return binder.MethodMetadata{Code: TransactionICallEventCallbackOnSetActive, Signature: []string{"Ljava/lang/String;", "Landroid/os/ResultReceiver;"}}, nil
+	case MethodICallEventCallbackOnSetInactive:
+		return binder.MethodMetadata{Code: TransactionICallEventCallbackOnSetInactive, Signature: []string{"Ljava/lang/String;", "Landroid/os/ResultReceiver;"}}, nil
+	case MethodICallEventCallbackOnAnswer:
+		return binder.MethodMetadata{Code: TransactionICallEventCallbackOnAnswer, Signature: []string{"Ljava/lang/String;", "I", "Landroid/os/ResultReceiver;"}}, nil
+	case MethodICallEventCallbackOnDisconnect:
+		return binder.MethodMetadata{Code: TransactionICallEventCallbackOnDisconnect, Signature: []string{"Ljava/lang/String;", "Landroid/telecom/DisconnectCause;", "Landroid/os/ResultReceiver;"}}, nil
+	case MethodICallEventCallbackOnCallStreamingStarted:
+		return binder.MethodMetadata{Code: TransactionICallEventCallbackOnCallStreamingStarted, Signature: []string{"Ljava/lang/String;", "Landroid/os/ResultReceiver;"}}, nil
+	case MethodICallEventCallbackOnCallStreamingFailed:
+		return binder.MethodMetadata{Code: TransactionICallEventCallbackOnCallStreamingFailed, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodICallEventCallbackOnCallEndpointChanged:
+		return binder.MethodMetadata{Code: TransactionICallEventCallbackOnCallEndpointChanged, Signature: []string{"Ljava/lang/String;", "Landroid/telecom/CallEndpoint;"}}, nil
+	case MethodICallEventCallbackOnAvailableCallEndpointsChanged:
+		return binder.MethodMetadata{Code: TransactionICallEventCallbackOnAvailableCallEndpointsChanged, Signature: []string{"Ljava/lang/String;", "Ljava/util/List;"}}, nil
+	case MethodICallEventCallbackOnMuteStateChanged:
+		return binder.MethodMetadata{Code: TransactionICallEventCallbackOnMuteStateChanged, Signature: []string{"Ljava/lang/String;", "Z"}}, nil
+	case MethodICallEventCallbackOnVideoStateChanged:
+		return binder.MethodMetadata{Code: TransactionICallEventCallbackOnVideoStateChanged, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodICallEventCallbackOnEvent:
+		return binder.MethodMetadata{Code: TransactionICallEventCallbackOnEvent, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "Landroid/os/Bundle;"}}, nil
+	case MethodICallEventCallbackRemoveCallFromTransactionalServiceWrapper:
+		return binder.MethodMetadata{Code: TransactionICallEventCallbackRemoveCallFromTransactionalServiceWrapper, Signature: []string{"Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *CallEventCallbackStub) OnTransaction(

@@ -88,28 +88,27 @@ func (p *AccountAuthenticatorProxy) AddAccount(
 	requiredFeatures []string,
 	options os.Bundle,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorAddAccount)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorAddAccount, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/IAccountAuthenticatorResponse;", "Ljava/lang/String;", "Ljava/lang/String;", "[Ljava/lang/String;", "Landroid/os/Bundle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorAddAccount, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorAddAccount, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAccountAuthenticator)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorAddAccount)
-	_compiledDescs := []string{
-		"Landroid/accounts/IAccountAuthenticatorResponse;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"[Ljava/lang/String;",
-		"Landroid/os/Bundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -128,11 +127,10 @@ func (p *AccountAuthenticatorProxy) AddAccount(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorAddAccount, _di, _err)
 				}
 			case 0:
@@ -160,13 +158,7 @@ func (p *AccountAuthenticatorProxy) AddAccount(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorAddAccount)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorAddAccount, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -184,26 +176,27 @@ func (p *AccountAuthenticatorProxy) ConfirmCredentials(
 	account Account,
 	options os.Bundle,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorConfirmCredentials)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorConfirmCredentials, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/IAccountAuthenticatorResponse;", "Landroid/accounts/Account;", "Landroid/os/Bundle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorConfirmCredentials, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorConfirmCredentials, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAccountAuthenticator)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorConfirmCredentials)
-	_compiledDescs := []string{
-		"Landroid/accounts/IAccountAuthenticatorResponse;",
-		"Landroid/accounts/Account;",
-		"Landroid/os/Bundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -216,11 +209,10 @@ func (p *AccountAuthenticatorProxy) ConfirmCredentials(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorConfirmCredentials, _di, _err)
 				}
 			case 0:
@@ -240,13 +232,7 @@ func (p *AccountAuthenticatorProxy) ConfirmCredentials(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorConfirmCredentials)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorConfirmCredentials, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -265,27 +251,27 @@ func (p *AccountAuthenticatorProxy) GetAuthToken(
 	authTokenType string,
 	options os.Bundle,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorGetAuthToken)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorGetAuthToken, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/IAccountAuthenticatorResponse;", "Landroid/accounts/Account;", "Ljava/lang/String;", "Landroid/os/Bundle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorGetAuthToken, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorGetAuthToken, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAccountAuthenticator)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorGetAuthToken)
-	_compiledDescs := []string{
-		"Landroid/accounts/IAccountAuthenticatorResponse;",
-		"Landroid/accounts/Account;",
-		"Ljava/lang/String;",
-		"Landroid/os/Bundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -299,11 +285,10 @@ func (p *AccountAuthenticatorProxy) GetAuthToken(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorGetAuthToken, _di, _err)
 				}
 			case 0:
@@ -325,13 +310,7 @@ func (p *AccountAuthenticatorProxy) GetAuthToken(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorGetAuthToken)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorGetAuthToken, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -348,35 +327,36 @@ func (p *AccountAuthenticatorProxy) GetAuthTokenLabel(
 	response IAccountAuthenticatorResponse,
 	authTokenType string,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorGetAuthTokenLabel)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorGetAuthTokenLabel, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/IAccountAuthenticatorResponse;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorGetAuthTokenLabel, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorGetAuthTokenLabel, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAccountAuthenticator)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorGetAuthTokenLabel)
-	_compiledDescs := []string{
-		"Landroid/accounts/IAccountAuthenticatorResponse;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteString16(authTokenType)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorGetAuthTokenLabel, _di, _err)
 				}
 			case 0:
@@ -388,13 +368,7 @@ func (p *AccountAuthenticatorProxy) GetAuthTokenLabel(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorGetAuthTokenLabel)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorGetAuthTokenLabel, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -413,27 +387,27 @@ func (p *AccountAuthenticatorProxy) UpdateCredentials(
 	authTokenType string,
 	options os.Bundle,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorUpdateCredentials)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorUpdateCredentials, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/IAccountAuthenticatorResponse;", "Landroid/accounts/Account;", "Ljava/lang/String;", "Landroid/os/Bundle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorUpdateCredentials, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorUpdateCredentials, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAccountAuthenticator)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorUpdateCredentials)
-	_compiledDescs := []string{
-		"Landroid/accounts/IAccountAuthenticatorResponse;",
-		"Landroid/accounts/Account;",
-		"Ljava/lang/String;",
-		"Landroid/os/Bundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -447,11 +421,10 @@ func (p *AccountAuthenticatorProxy) UpdateCredentials(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorUpdateCredentials, _di, _err)
 				}
 			case 0:
@@ -473,13 +446,7 @@ func (p *AccountAuthenticatorProxy) UpdateCredentials(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorUpdateCredentials)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorUpdateCredentials, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -496,35 +463,36 @@ func (p *AccountAuthenticatorProxy) EditProperties(
 	response IAccountAuthenticatorResponse,
 	accountType string,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorEditProperties)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorEditProperties, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/IAccountAuthenticatorResponse;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorEditProperties, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorEditProperties, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAccountAuthenticator)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorEditProperties)
-	_compiledDescs := []string{
-		"Landroid/accounts/IAccountAuthenticatorResponse;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteString16(accountType)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorEditProperties, _di, _err)
 				}
 			case 0:
@@ -536,13 +504,7 @@ func (p *AccountAuthenticatorProxy) EditProperties(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorEditProperties)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorEditProperties, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -560,26 +522,27 @@ func (p *AccountAuthenticatorProxy) HasFeatures(
 	account Account,
 	features []string,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorHasFeatures)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorHasFeatures, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/IAccountAuthenticatorResponse;", "Landroid/accounts/Account;", "[Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorHasFeatures, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorHasFeatures, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAccountAuthenticator)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorHasFeatures)
-	_compiledDescs := []string{
-		"Landroid/accounts/IAccountAuthenticatorResponse;",
-		"Landroid/accounts/Account;",
-		"[Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -596,11 +559,10 @@ func (p *AccountAuthenticatorProxy) HasFeatures(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorHasFeatures, _di, _err)
 				}
 			case 0:
@@ -624,13 +586,7 @@ func (p *AccountAuthenticatorProxy) HasFeatures(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorHasFeatures)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorHasFeatures, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -647,25 +603,27 @@ func (p *AccountAuthenticatorProxy) GetAccountRemovalAllowed(
 	response IAccountAuthenticatorResponse,
 	account Account,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorGetAccountRemovalAllowed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorGetAccountRemovalAllowed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/IAccountAuthenticatorResponse;", "Landroid/accounts/Account;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorGetAccountRemovalAllowed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorGetAccountRemovalAllowed, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAccountAuthenticator)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorGetAccountRemovalAllowed)
-	_compiledDescs := []string{
-		"Landroid/accounts/IAccountAuthenticatorResponse;",
-		"Landroid/accounts/Account;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -674,11 +632,10 @@ func (p *AccountAuthenticatorProxy) GetAccountRemovalAllowed(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorGetAccountRemovalAllowed, _di, _err)
 				}
 			case 0:
@@ -693,13 +650,7 @@ func (p *AccountAuthenticatorProxy) GetAccountRemovalAllowed(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorGetAccountRemovalAllowed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorGetAccountRemovalAllowed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -716,25 +667,27 @@ func (p *AccountAuthenticatorProxy) GetAccountCredentialsForCloning(
 	response IAccountAuthenticatorResponse,
 	account Account,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorGetAccountCredentialsForCloning)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorGetAccountCredentialsForCloning, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/IAccountAuthenticatorResponse;", "Landroid/accounts/Account;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorGetAccountCredentialsForCloning, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorGetAccountCredentialsForCloning, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAccountAuthenticator)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorGetAccountCredentialsForCloning)
-	_compiledDescs := []string{
-		"Landroid/accounts/IAccountAuthenticatorResponse;",
-		"Landroid/accounts/Account;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -743,11 +696,10 @@ func (p *AccountAuthenticatorProxy) GetAccountCredentialsForCloning(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorGetAccountCredentialsForCloning, _di, _err)
 				}
 			case 0:
@@ -762,13 +714,7 @@ func (p *AccountAuthenticatorProxy) GetAccountCredentialsForCloning(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorGetAccountCredentialsForCloning)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorGetAccountCredentialsForCloning, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -786,26 +732,27 @@ func (p *AccountAuthenticatorProxy) AddAccountFromCredentials(
 	account Account,
 	accountCredentials os.Bundle,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorAddAccountFromCredentials)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorAddAccountFromCredentials, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/IAccountAuthenticatorResponse;", "Landroid/accounts/Account;", "Landroid/os/Bundle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorAddAccountFromCredentials, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorAddAccountFromCredentials, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAccountAuthenticator)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorAddAccountFromCredentials)
-	_compiledDescs := []string{
-		"Landroid/accounts/IAccountAuthenticatorResponse;",
-		"Landroid/accounts/Account;",
-		"Landroid/os/Bundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -818,11 +765,10 @@ func (p *AccountAuthenticatorProxy) AddAccountFromCredentials(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorAddAccountFromCredentials, _di, _err)
 				}
 			case 0:
@@ -842,13 +788,7 @@ func (p *AccountAuthenticatorProxy) AddAccountFromCredentials(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorAddAccountFromCredentials)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorAddAccountFromCredentials, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -868,28 +808,27 @@ func (p *AccountAuthenticatorProxy) StartAddAccountSession(
 	requiredFeatures []string,
 	options os.Bundle,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorStartAddAccountSession)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorStartAddAccountSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/IAccountAuthenticatorResponse;", "Ljava/lang/String;", "Ljava/lang/String;", "[Ljava/lang/String;", "Landroid/os/Bundle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorStartAddAccountSession, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorStartAddAccountSession, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAccountAuthenticator)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorStartAddAccountSession)
-	_compiledDescs := []string{
-		"Landroid/accounts/IAccountAuthenticatorResponse;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"[Ljava/lang/String;",
-		"Landroid/os/Bundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -908,11 +847,10 @@ func (p *AccountAuthenticatorProxy) StartAddAccountSession(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorStartAddAccountSession, _di, _err)
 				}
 			case 0:
@@ -940,13 +878,7 @@ func (p *AccountAuthenticatorProxy) StartAddAccountSession(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorStartAddAccountSession)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorStartAddAccountSession, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -965,27 +897,27 @@ func (p *AccountAuthenticatorProxy) StartUpdateCredentialsSession(
 	authTokenType string,
 	options os.Bundle,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorStartUpdateCredentialsSession)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorStartUpdateCredentialsSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/IAccountAuthenticatorResponse;", "Landroid/accounts/Account;", "Ljava/lang/String;", "Landroid/os/Bundle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorStartUpdateCredentialsSession, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorStartUpdateCredentialsSession, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAccountAuthenticator)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorStartUpdateCredentialsSession)
-	_compiledDescs := []string{
-		"Landroid/accounts/IAccountAuthenticatorResponse;",
-		"Landroid/accounts/Account;",
-		"Ljava/lang/String;",
-		"Landroid/os/Bundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -999,11 +931,10 @@ func (p *AccountAuthenticatorProxy) StartUpdateCredentialsSession(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorStartUpdateCredentialsSession, _di, _err)
 				}
 			case 0:
@@ -1025,13 +956,7 @@ func (p *AccountAuthenticatorProxy) StartUpdateCredentialsSession(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorStartUpdateCredentialsSession)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorStartUpdateCredentialsSession, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1049,26 +974,27 @@ func (p *AccountAuthenticatorProxy) FinishSession(
 	accountType string,
 	sessionBundle os.Bundle,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorFinishSession)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorFinishSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/IAccountAuthenticatorResponse;", "Ljava/lang/String;", "Landroid/os/Bundle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorFinishSession, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorFinishSession, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAccountAuthenticator)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorFinishSession)
-	_compiledDescs := []string{
-		"Landroid/accounts/IAccountAuthenticatorResponse;",
-		"Ljava/lang/String;",
-		"Landroid/os/Bundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -1078,11 +1004,10 @@ func (p *AccountAuthenticatorProxy) FinishSession(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorFinishSession, _di, _err)
 				}
 			case 0:
@@ -1099,13 +1024,7 @@ func (p *AccountAuthenticatorProxy) FinishSession(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorFinishSession)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorFinishSession, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1123,26 +1042,27 @@ func (p *AccountAuthenticatorProxy) IsCredentialsUpdateSuggested(
 	account Account,
 	statusToken string,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorIsCredentialsUpdateSuggested)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorIsCredentialsUpdateSuggested, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/IAccountAuthenticatorResponse;", "Landroid/accounts/Account;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorIsCredentialsUpdateSuggested, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorIsCredentialsUpdateSuggested, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAccountAuthenticator)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorIsCredentialsUpdateSuggested)
-	_compiledDescs := []string{
-		"Landroid/accounts/IAccountAuthenticatorResponse;",
-		"Landroid/accounts/Account;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -1152,11 +1072,10 @@ func (p *AccountAuthenticatorProxy) IsCredentialsUpdateSuggested(
 		}
 		_data.WriteString16(statusToken)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountAuthenticator+"."+MethodIAccountAuthenticatorIsCredentialsUpdateSuggested, _di, _err)
 				}
 			case 0:
@@ -1173,13 +1092,7 @@ func (p *AccountAuthenticatorProxy) IsCredentialsUpdateSuggested(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorIsCredentialsUpdateSuggested)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorIsCredentialsUpdateSuggested, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1199,9 +1112,57 @@ type AccountAuthenticatorStub struct {
 }
 
 var _ binder.TransactionReceiver = (*AccountAuthenticatorStub)(nil)
+var _ binder.MethodResolver = (*AccountAuthenticatorStub)(nil)
 
 func (s *AccountAuthenticatorStub) Descriptor() string {
 	return DescriptorIAccountAuthenticator
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*AccountAuthenticatorStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIAccountAuthenticator {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIAccountAuthenticator, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIAccountAuthenticatorAddAccount:
+		return binder.MethodMetadata{Code: TransactionIAccountAuthenticatorAddAccount, Signature: []string{"Landroid/accounts/IAccountAuthenticatorResponse;", "Ljava/lang/String;", "Ljava/lang/String;", "[Ljava/lang/String;", "Landroid/os/Bundle;"}}, nil
+	case MethodIAccountAuthenticatorConfirmCredentials:
+		return binder.MethodMetadata{Code: TransactionIAccountAuthenticatorConfirmCredentials, Signature: []string{"Landroid/accounts/IAccountAuthenticatorResponse;", "Landroid/accounts/Account;", "Landroid/os/Bundle;"}}, nil
+	case MethodIAccountAuthenticatorGetAuthToken:
+		return binder.MethodMetadata{Code: TransactionIAccountAuthenticatorGetAuthToken, Signature: []string{"Landroid/accounts/IAccountAuthenticatorResponse;", "Landroid/accounts/Account;", "Ljava/lang/String;", "Landroid/os/Bundle;"}}, nil
+	case MethodIAccountAuthenticatorGetAuthTokenLabel:
+		return binder.MethodMetadata{Code: TransactionIAccountAuthenticatorGetAuthTokenLabel, Signature: []string{"Landroid/accounts/IAccountAuthenticatorResponse;", "Ljava/lang/String;"}}, nil
+	case MethodIAccountAuthenticatorUpdateCredentials:
+		return binder.MethodMetadata{Code: TransactionIAccountAuthenticatorUpdateCredentials, Signature: []string{"Landroid/accounts/IAccountAuthenticatorResponse;", "Landroid/accounts/Account;", "Ljava/lang/String;", "Landroid/os/Bundle;"}}, nil
+	case MethodIAccountAuthenticatorEditProperties:
+		return binder.MethodMetadata{Code: TransactionIAccountAuthenticatorEditProperties, Signature: []string{"Landroid/accounts/IAccountAuthenticatorResponse;", "Ljava/lang/String;"}}, nil
+	case MethodIAccountAuthenticatorHasFeatures:
+		return binder.MethodMetadata{Code: TransactionIAccountAuthenticatorHasFeatures, Signature: []string{"Landroid/accounts/IAccountAuthenticatorResponse;", "Landroid/accounts/Account;", "[Ljava/lang/String;"}}, nil
+	case MethodIAccountAuthenticatorGetAccountRemovalAllowed:
+		return binder.MethodMetadata{Code: TransactionIAccountAuthenticatorGetAccountRemovalAllowed, Signature: []string{"Landroid/accounts/IAccountAuthenticatorResponse;", "Landroid/accounts/Account;"}}, nil
+	case MethodIAccountAuthenticatorGetAccountCredentialsForCloning:
+		return binder.MethodMetadata{Code: TransactionIAccountAuthenticatorGetAccountCredentialsForCloning, Signature: []string{"Landroid/accounts/IAccountAuthenticatorResponse;", "Landroid/accounts/Account;"}}, nil
+	case MethodIAccountAuthenticatorAddAccountFromCredentials:
+		return binder.MethodMetadata{Code: TransactionIAccountAuthenticatorAddAccountFromCredentials, Signature: []string{"Landroid/accounts/IAccountAuthenticatorResponse;", "Landroid/accounts/Account;", "Landroid/os/Bundle;"}}, nil
+	case MethodIAccountAuthenticatorStartAddAccountSession:
+		return binder.MethodMetadata{Code: TransactionIAccountAuthenticatorStartAddAccountSession, Signature: []string{"Landroid/accounts/IAccountAuthenticatorResponse;", "Ljava/lang/String;", "Ljava/lang/String;", "[Ljava/lang/String;", "Landroid/os/Bundle;"}}, nil
+	case MethodIAccountAuthenticatorStartUpdateCredentialsSession:
+		return binder.MethodMetadata{Code: TransactionIAccountAuthenticatorStartUpdateCredentialsSession, Signature: []string{"Landroid/accounts/IAccountAuthenticatorResponse;", "Landroid/accounts/Account;", "Ljava/lang/String;", "Landroid/os/Bundle;"}}, nil
+	case MethodIAccountAuthenticatorFinishSession:
+		return binder.MethodMetadata{Code: TransactionIAccountAuthenticatorFinishSession, Signature: []string{"Landroid/accounts/IAccountAuthenticatorResponse;", "Ljava/lang/String;", "Landroid/os/Bundle;"}}, nil
+	case MethodIAccountAuthenticatorIsCredentialsUpdateSuggested:
+		return binder.MethodMetadata{Code: TransactionIAccountAuthenticatorIsCredentialsUpdateSuggested, Signature: []string{"Landroid/accounts/IAccountAuthenticatorResponse;", "Landroid/accounts/Account;", "Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *AccountAuthenticatorStub) OnTransaction(

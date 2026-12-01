@@ -48,6 +48,14 @@ func (p *LightsProxy) SetLightState(
 	id int32,
 	state HwLightState,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorILights, MethodILightsSetLightState, binder.MethodMetadata{Code: TransactionILightsSetLightState, Signature: []string{"I", "Landroid/hardware/light/HwLightState;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILights+"."+MethodILightsSetLightState, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/hardware/light/HwLightState;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILights+"."+MethodILightsSetLightState, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -55,24 +63,17 @@ func (p *LightsProxy) SetLightState(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILights)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILights, MethodILightsSetLightState)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/hardware/light/HwLightState;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(id)
 		_data.WriteInt32(1)
 		if _err := state.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILights+"."+MethodILightsSetLightState, _di, _err)
 				}
 			case 0:
@@ -85,13 +86,7 @@ func (p *LightsProxy) SetLightState(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorILights, MethodILightsSetLightState, TransactionILightsSetLightState)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILights, MethodILightsSetLightState, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -117,6 +112,14 @@ func (p *LightsProxy) SetLightState(
 func (p *LightsProxy) GetLights(
 	ctx context.Context,
 ) (_result []HwLight, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorILights, MethodILightsGetLights, binder.MethodMetadata{Code: TransactionILightsGetLights, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILights+"."+MethodILightsGetLights, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILights+"."+MethodILightsGetLights, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -124,13 +127,18 @@ func (p *LightsProxy) GetLights(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILights)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorILights, MethodILightsGetLights, TransactionILightsGetLights)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILights, MethodILightsGetLights, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILights+"."+MethodILightsGetLights, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -184,9 +192,33 @@ type LightsStub struct {
 }
 
 var _ binder.TransactionReceiver = (*LightsStub)(nil)
+var _ binder.MethodResolver = (*LightsStub)(nil)
 
 func (s *LightsStub) Descriptor() string {
 	return DescriptorILights
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*LightsStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorILights {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorILights, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodILightsSetLightState:
+		return binder.MethodMetadata{Code: TransactionILightsSetLightState, Signature: []string{"I", "Landroid/hardware/light/HwLightState;"}}, nil
+	case MethodILightsGetLights:
+		return binder.MethodMetadata{Code: TransactionILightsGetLights, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *LightsStub) OnTransaction(

@@ -45,34 +45,36 @@ func (p *RequestCallbackProxy) OnResult(
 	ctx context.Context,
 	result os.Bundle,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRequestCallback, MethodIRequestCallbackOnResult)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRequestCallback+"."+MethodIRequestCallbackOnResult, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/Bundle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRequestCallback+"."+MethodIRequestCallbackOnResult, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRequestCallback+"."+MethodIRequestCallbackOnResult, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRequestCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRequestCallback, MethodIRequestCallbackOnResult)
-	_compiledDescs := []string{
-		"Landroid/os/Bundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := result.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRequestCallback+"."+MethodIRequestCallbackOnResult, _di, _err)
 				}
 			case 0:
@@ -83,13 +85,7 @@ func (p *RequestCallbackProxy) OnResult(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRequestCallback, MethodIRequestCallbackOnResult)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRequestCallback, MethodIRequestCallbackOnResult, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -109,9 +105,31 @@ type RequestCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*RequestCallbackStub)(nil)
+var _ binder.MethodResolver = (*RequestCallbackStub)(nil)
 
 func (s *RequestCallbackStub) Descriptor() string {
 	return DescriptorIRequestCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*RequestCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIRequestCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIRequestCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIRequestCallbackOnResult:
+		return binder.MethodMetadata{Code: TransactionIRequestCallbackOnResult, Signature: []string{"Landroid/os/Bundle;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *RequestCallbackStub) OnTransaction(

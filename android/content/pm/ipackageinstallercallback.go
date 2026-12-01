@@ -56,6 +56,14 @@ func (p *PackageInstallerCallbackProxy) OnSessionCreated(
 	ctx context.Context,
 	sessionId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstallerCallback, MethodIPackageInstallerCallbackOnSessionCreated)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerCallback+"."+MethodIPackageInstallerCallbackOnSessionCreated, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPackageInstallerCallback+"."+MethodIPackageInstallerCallbackOnSessionCreated, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -63,19 +71,13 @@ func (p *PackageInstallerCallbackProxy) OnSessionCreated(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageInstallerCallback, MethodIPackageInstallerCallbackOnSessionCreated)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(sessionId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerCallback+"."+MethodIPackageInstallerCallbackOnSessionCreated, _di, _err)
 				}
 			case 0:
@@ -83,13 +85,7 @@ func (p *PackageInstallerCallbackProxy) OnSessionCreated(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerCallback, MethodIPackageInstallerCallbackOnSessionCreated)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerCallback, MethodIPackageInstallerCallbackOnSessionCreated, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -105,6 +101,14 @@ func (p *PackageInstallerCallbackProxy) OnSessionBadgingChanged(
 	ctx context.Context,
 	sessionId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstallerCallback, MethodIPackageInstallerCallbackOnSessionBadgingChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerCallback+"."+MethodIPackageInstallerCallbackOnSessionBadgingChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPackageInstallerCallback+"."+MethodIPackageInstallerCallbackOnSessionBadgingChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -112,19 +116,13 @@ func (p *PackageInstallerCallbackProxy) OnSessionBadgingChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageInstallerCallback, MethodIPackageInstallerCallbackOnSessionBadgingChanged)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(sessionId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerCallback+"."+MethodIPackageInstallerCallbackOnSessionBadgingChanged, _di, _err)
 				}
 			case 0:
@@ -132,13 +130,7 @@ func (p *PackageInstallerCallbackProxy) OnSessionBadgingChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerCallback, MethodIPackageInstallerCallbackOnSessionBadgingChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerCallback, MethodIPackageInstallerCallbackOnSessionBadgingChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -155,6 +147,14 @@ func (p *PackageInstallerCallbackProxy) OnSessionActiveChanged(
 	sessionId int32,
 	active bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstallerCallback, MethodIPackageInstallerCallbackOnSessionActiveChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerCallback+"."+MethodIPackageInstallerCallbackOnSessionActiveChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPackageInstallerCallback+"."+MethodIPackageInstallerCallbackOnSessionActiveChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -162,21 +162,14 @@ func (p *PackageInstallerCallbackProxy) OnSessionActiveChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageInstallerCallback, MethodIPackageInstallerCallbackOnSessionActiveChanged)
-	_compiledDescs := []string{
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(sessionId)
 		_data.WriteBool(active)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerCallback+"."+MethodIPackageInstallerCallbackOnSessionActiveChanged, _di, _err)
 				}
 			case 0:
@@ -186,13 +179,7 @@ func (p *PackageInstallerCallbackProxy) OnSessionActiveChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerCallback, MethodIPackageInstallerCallbackOnSessionActiveChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerCallback, MethodIPackageInstallerCallbackOnSessionActiveChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -209,6 +196,14 @@ func (p *PackageInstallerCallbackProxy) OnSessionProgressChanged(
 	sessionId int32,
 	progress float32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstallerCallback, MethodIPackageInstallerCallbackOnSessionProgressChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerCallback+"."+MethodIPackageInstallerCallbackOnSessionProgressChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "F"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPackageInstallerCallback+"."+MethodIPackageInstallerCallbackOnSessionProgressChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -216,21 +211,14 @@ func (p *PackageInstallerCallbackProxy) OnSessionProgressChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageInstallerCallback, MethodIPackageInstallerCallbackOnSessionProgressChanged)
-	_compiledDescs := []string{
-		"I",
-		"F",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(sessionId)
 		_data.WriteFloat32(progress)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerCallback+"."+MethodIPackageInstallerCallbackOnSessionProgressChanged, _di, _err)
 				}
 			case 0:
@@ -240,13 +228,7 @@ func (p *PackageInstallerCallbackProxy) OnSessionProgressChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerCallback, MethodIPackageInstallerCallbackOnSessionProgressChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerCallback, MethodIPackageInstallerCallbackOnSessionProgressChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -263,6 +245,14 @@ func (p *PackageInstallerCallbackProxy) OnSessionFinished(
 	sessionId int32,
 	success bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstallerCallback, MethodIPackageInstallerCallbackOnSessionFinished)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallerCallback+"."+MethodIPackageInstallerCallbackOnSessionFinished, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPackageInstallerCallback+"."+MethodIPackageInstallerCallbackOnSessionFinished, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -270,21 +260,14 @@ func (p *PackageInstallerCallbackProxy) OnSessionFinished(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageInstallerCallback, MethodIPackageInstallerCallbackOnSessionFinished)
-	_compiledDescs := []string{
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(sessionId)
 		_data.WriteBool(success)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallerCallback+"."+MethodIPackageInstallerCallbackOnSessionFinished, _di, _err)
 				}
 			case 0:
@@ -294,13 +277,7 @@ func (p *PackageInstallerCallbackProxy) OnSessionFinished(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallerCallback, MethodIPackageInstallerCallbackOnSessionFinished)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallerCallback, MethodIPackageInstallerCallbackOnSessionFinished, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -320,9 +297,39 @@ type PackageInstallerCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*PackageInstallerCallbackStub)(nil)
+var _ binder.MethodResolver = (*PackageInstallerCallbackStub)(nil)
 
 func (s *PackageInstallerCallbackStub) Descriptor() string {
 	return DescriptorIPackageInstallerCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*PackageInstallerCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIPackageInstallerCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIPackageInstallerCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIPackageInstallerCallbackOnSessionCreated:
+		return binder.MethodMetadata{Code: TransactionIPackageInstallerCallbackOnSessionCreated, Signature: []string{"I"}}, nil
+	case MethodIPackageInstallerCallbackOnSessionBadgingChanged:
+		return binder.MethodMetadata{Code: TransactionIPackageInstallerCallbackOnSessionBadgingChanged, Signature: []string{"I"}}, nil
+	case MethodIPackageInstallerCallbackOnSessionActiveChanged:
+		return binder.MethodMetadata{Code: TransactionIPackageInstallerCallbackOnSessionActiveChanged, Signature: []string{"I", "Z"}}, nil
+	case MethodIPackageInstallerCallbackOnSessionProgressChanged:
+		return binder.MethodMetadata{Code: TransactionIPackageInstallerCallbackOnSessionProgressChanged, Signature: []string{"I", "F"}}, nil
+	case MethodIPackageInstallerCallbackOnSessionFinished:
+		return binder.MethodMetadata{Code: TransactionIPackageInstallerCallbackOnSessionFinished, Signature: []string{"I", "Z"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *PackageInstallerCallbackStub) OnTransaction(

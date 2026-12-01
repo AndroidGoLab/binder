@@ -48,6 +48,14 @@ func (p *MemtrackProxy) GetMemory(
 	pid int32,
 	type_ MemtrackType,
 ) (_result []MemtrackRecord, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIMemtrack, MethodIMemtrackGetMemory, binder.MethodMetadata{Code: TransactionIMemtrackGetMemory, Signature: []string{"I", "I"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMemtrack+"."+MethodIMemtrackGetMemory, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMemtrack+"."+MethodIMemtrackGetMemory, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -55,21 +63,14 @@ func (p *MemtrackProxy) GetMemory(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMemtrack)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMemtrack, MethodIMemtrackGetMemory)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(pid)
 		_data.WriteInt32(int32(type_))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMemtrack+"."+MethodIMemtrackGetMemory, _di, _err)
 				}
 			case 0:
@@ -79,13 +80,7 @@ func (p *MemtrackProxy) GetMemory(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIMemtrack, MethodIMemtrackGetMemory, TransactionIMemtrackGetMemory)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMemtrack, MethodIMemtrackGetMemory, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -134,6 +129,14 @@ func (p *MemtrackProxy) GetMemory(
 func (p *MemtrackProxy) GetGpuDeviceInfo(
 	ctx context.Context,
 ) (_result []DeviceInfo, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIMemtrack, MethodIMemtrackGetGpuDeviceInfo, binder.MethodMetadata{Code: TransactionIMemtrackGetGpuDeviceInfo, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMemtrack+"."+MethodIMemtrackGetGpuDeviceInfo, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMemtrack+"."+MethodIMemtrackGetGpuDeviceInfo, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -141,13 +144,18 @@ func (p *MemtrackProxy) GetGpuDeviceInfo(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMemtrack)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIMemtrack, MethodIMemtrackGetGpuDeviceInfo, TransactionIMemtrackGetGpuDeviceInfo)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMemtrack, MethodIMemtrackGetGpuDeviceInfo, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMemtrack+"."+MethodIMemtrackGetGpuDeviceInfo, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -201,9 +209,33 @@ type MemtrackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*MemtrackStub)(nil)
+var _ binder.MethodResolver = (*MemtrackStub)(nil)
 
 func (s *MemtrackStub) Descriptor() string {
 	return DescriptorIMemtrack
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*MemtrackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIMemtrack {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIMemtrack, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIMemtrackGetMemory:
+		return binder.MethodMetadata{Code: TransactionIMemtrackGetMemory, Signature: []string{"I", "I"}}, nil
+	case MethodIMemtrackGetGpuDeviceInfo:
+		return binder.MethodMetadata{Code: TransactionIMemtrackGetGpuDeviceInfo, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *MemtrackStub) OnTransaction(

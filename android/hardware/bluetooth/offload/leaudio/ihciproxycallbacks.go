@@ -51,6 +51,14 @@ func (p *HciProxyCallbacksProxy) StartStream(
 	handle int32,
 	configuration StreamConfiguration,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIHciProxyCallbacks, MethodIHciProxyCallbacksStartStream)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIHciProxyCallbacks+"."+MethodIHciProxyCallbacksStartStream, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/hardware/bluetooth/offload/leaudio/StreamConfiguration;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIHciProxyCallbacks+"."+MethodIHciProxyCallbacksStartStream, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -58,24 +66,17 @@ func (p *HciProxyCallbacksProxy) StartStream(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHciProxyCallbacks)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHciProxyCallbacks, MethodIHciProxyCallbacksStartStream)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/hardware/bluetooth/offload/leaudio/StreamConfiguration;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(handle)
 		_data.WriteInt32(1)
 		if _err := configuration.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHciProxyCallbacks+"."+MethodIHciProxyCallbacksStartStream, _di, _err)
 				}
 			case 0:
@@ -88,13 +89,7 @@ func (p *HciProxyCallbacksProxy) StartStream(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHciProxyCallbacks, MethodIHciProxyCallbacksStartStream)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHciProxyCallbacks, MethodIHciProxyCallbacksStartStream, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -110,6 +105,14 @@ func (p *HciProxyCallbacksProxy) StopStream(
 	ctx context.Context,
 	handle int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIHciProxyCallbacks, MethodIHciProxyCallbacksStopStream)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIHciProxyCallbacks+"."+MethodIHciProxyCallbacksStopStream, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIHciProxyCallbacks+"."+MethodIHciProxyCallbacksStopStream, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -117,19 +120,13 @@ func (p *HciProxyCallbacksProxy) StopStream(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHciProxyCallbacks)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHciProxyCallbacks, MethodIHciProxyCallbacksStopStream)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(handle)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHciProxyCallbacks+"."+MethodIHciProxyCallbacksStopStream, _di, _err)
 				}
 			case 0:
@@ -137,13 +134,7 @@ func (p *HciProxyCallbacksProxy) StopStream(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHciProxyCallbacks, MethodIHciProxyCallbacksStopStream)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHciProxyCallbacks, MethodIHciProxyCallbacksStopStream, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -162,6 +153,14 @@ func (p *HciProxyCallbacksProxy) LinkFeedback(
 	anchor_point_delay int32,
 	sdu_input_status int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIHciProxyCallbacks, MethodIHciProxyCallbacksLinkFeedback)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIHciProxyCallbacks+"."+MethodIHciProxyCallbacksLinkFeedback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIHciProxyCallbacks+"."+MethodIHciProxyCallbacksLinkFeedback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -169,25 +168,16 @@ func (p *HciProxyCallbacksProxy) LinkFeedback(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHciProxyCallbacks)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHciProxyCallbacks, MethodIHciProxyCallbacksLinkFeedback)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(handle)
 		_data.WriteInt32(sequence_number)
 		_data.WriteInt32(anchor_point_delay)
 		_data.WriteInt32(sdu_input_status)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHciProxyCallbacks+"."+MethodIHciProxyCallbacksLinkFeedback, _di, _err)
 				}
 			case 0:
@@ -201,13 +191,7 @@ func (p *HciProxyCallbacksProxy) LinkFeedback(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHciProxyCallbacks, MethodIHciProxyCallbacksLinkFeedback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHciProxyCallbacks, MethodIHciProxyCallbacksLinkFeedback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -227,9 +211,35 @@ type HciProxyCallbacksStub struct {
 }
 
 var _ binder.TransactionReceiver = (*HciProxyCallbacksStub)(nil)
+var _ binder.MethodResolver = (*HciProxyCallbacksStub)(nil)
 
 func (s *HciProxyCallbacksStub) Descriptor() string {
 	return DescriptorIHciProxyCallbacks
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*HciProxyCallbacksStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIHciProxyCallbacks {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIHciProxyCallbacks, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIHciProxyCallbacksStartStream:
+		return binder.MethodMetadata{Code: TransactionIHciProxyCallbacksStartStream, Signature: []string{"I", "Landroid/hardware/bluetooth/offload/leaudio/StreamConfiguration;"}}, nil
+	case MethodIHciProxyCallbacksStopStream:
+		return binder.MethodMetadata{Code: TransactionIHciProxyCallbacksStopStream, Signature: []string{"I"}}, nil
+	case MethodIHciProxyCallbacksLinkFeedback:
+		return binder.MethodMetadata{Code: TransactionIHciProxyCallbacksLinkFeedback, Signature: []string{"I", "I", "I", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *HciProxyCallbacksStub) OnTransaction(

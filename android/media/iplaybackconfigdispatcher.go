@@ -45,6 +45,14 @@ func (p *PlaybackConfigDispatcherProxy) DispatchPlaybackConfigChange(
 	configs []AudioPlaybackConfiguration,
 	flush bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPlaybackConfigDispatcher, MethodIPlaybackConfigDispatcherDispatchPlaybackConfigChange)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPlaybackConfigDispatcher+"."+MethodIPlaybackConfigDispatcherDispatchPlaybackConfigChange, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPlaybackConfigDispatcher+"."+MethodIPlaybackConfigDispatcherDispatchPlaybackConfigChange, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -52,13 +60,7 @@ func (p *PlaybackConfigDispatcherProxy) DispatchPlaybackConfigChange(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPlaybackConfigDispatcher)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlaybackConfigDispatcher, MethodIPlaybackConfigDispatcherDispatchPlaybackConfigChange)
-	_compiledDescs := []string{
-		"Ljava/util/List;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if configs == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -72,11 +74,10 @@ func (p *PlaybackConfigDispatcherProxy) DispatchPlaybackConfigChange(
 		}
 		_data.WriteBool(flush)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlaybackConfigDispatcher+"."+MethodIPlaybackConfigDispatcherDispatchPlaybackConfigChange, _di, _err)
 				}
 			case 0:
@@ -96,13 +97,7 @@ func (p *PlaybackConfigDispatcherProxy) DispatchPlaybackConfigChange(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlaybackConfigDispatcher, MethodIPlaybackConfigDispatcherDispatchPlaybackConfigChange)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlaybackConfigDispatcher, MethodIPlaybackConfigDispatcherDispatchPlaybackConfigChange, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -122,9 +117,31 @@ type PlaybackConfigDispatcherStub struct {
 }
 
 var _ binder.TransactionReceiver = (*PlaybackConfigDispatcherStub)(nil)
+var _ binder.MethodResolver = (*PlaybackConfigDispatcherStub)(nil)
 
 func (s *PlaybackConfigDispatcherStub) Descriptor() string {
 	return DescriptorIPlaybackConfigDispatcher
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*PlaybackConfigDispatcherStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIPlaybackConfigDispatcher {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIPlaybackConfigDispatcher, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIPlaybackConfigDispatcherDispatchPlaybackConfigChange:
+		return binder.MethodMetadata{Code: TransactionIPlaybackConfigDispatcherDispatchPlaybackConfigChange, Signature: []string{"Ljava/util/List;", "Z"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *PlaybackConfigDispatcherStub) OnTransaction(

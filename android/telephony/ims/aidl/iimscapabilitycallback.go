@@ -52,6 +52,14 @@ func (p *ImsCapabilityCallbackProxy) OnQueryCapabilityConfiguration(
 	radioTech int32,
 	enabled bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsCapabilityCallback, MethodIImsCapabilityCallbackOnQueryCapabilityConfiguration)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsCapabilityCallback+"."+MethodIImsCapabilityCallbackOnQueryCapabilityConfiguration, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsCapabilityCallback+"."+MethodIImsCapabilityCallbackOnQueryCapabilityConfiguration, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -59,23 +67,15 @@ func (p *ImsCapabilityCallbackProxy) OnQueryCapabilityConfiguration(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsCapabilityCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsCapabilityCallback, MethodIImsCapabilityCallbackOnQueryCapabilityConfiguration)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(capability)
 		_data.WriteInt32(radioTech)
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsCapabilityCallback+"."+MethodIImsCapabilityCallbackOnQueryCapabilityConfiguration, _di, _err)
 				}
 			case 0:
@@ -87,13 +87,7 @@ func (p *ImsCapabilityCallbackProxy) OnQueryCapabilityConfiguration(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCapabilityCallback, MethodIImsCapabilityCallbackOnQueryCapabilityConfiguration)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCapabilityCallback, MethodIImsCapabilityCallbackOnQueryCapabilityConfiguration, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -111,6 +105,14 @@ func (p *ImsCapabilityCallbackProxy) OnChangeCapabilityConfigurationError(
 	radioTech int32,
 	reason int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsCapabilityCallback, MethodIImsCapabilityCallbackOnChangeCapabilityConfigurationError)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsCapabilityCallback+"."+MethodIImsCapabilityCallbackOnChangeCapabilityConfigurationError, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsCapabilityCallback+"."+MethodIImsCapabilityCallbackOnChangeCapabilityConfigurationError, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -118,23 +120,15 @@ func (p *ImsCapabilityCallbackProxy) OnChangeCapabilityConfigurationError(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsCapabilityCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsCapabilityCallback, MethodIImsCapabilityCallbackOnChangeCapabilityConfigurationError)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(capability)
 		_data.WriteInt32(radioTech)
 		_data.WriteInt32(reason)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsCapabilityCallback+"."+MethodIImsCapabilityCallbackOnChangeCapabilityConfigurationError, _di, _err)
 				}
 			case 0:
@@ -146,13 +140,7 @@ func (p *ImsCapabilityCallbackProxy) OnChangeCapabilityConfigurationError(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCapabilityCallback, MethodIImsCapabilityCallbackOnChangeCapabilityConfigurationError)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCapabilityCallback, MethodIImsCapabilityCallbackOnChangeCapabilityConfigurationError, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -168,6 +156,14 @@ func (p *ImsCapabilityCallbackProxy) OnCapabilitiesStatusChanged(
 	ctx context.Context,
 	config int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsCapabilityCallback, MethodIImsCapabilityCallbackOnCapabilitiesStatusChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsCapabilityCallback+"."+MethodIImsCapabilityCallbackOnCapabilitiesStatusChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsCapabilityCallback+"."+MethodIImsCapabilityCallbackOnCapabilitiesStatusChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -175,19 +171,13 @@ func (p *ImsCapabilityCallbackProxy) OnCapabilitiesStatusChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsCapabilityCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsCapabilityCallback, MethodIImsCapabilityCallbackOnCapabilitiesStatusChanged)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(config)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsCapabilityCallback+"."+MethodIImsCapabilityCallbackOnCapabilitiesStatusChanged, _di, _err)
 				}
 			case 0:
@@ -195,13 +185,7 @@ func (p *ImsCapabilityCallbackProxy) OnCapabilitiesStatusChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsCapabilityCallback, MethodIImsCapabilityCallbackOnCapabilitiesStatusChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsCapabilityCallback, MethodIImsCapabilityCallbackOnCapabilitiesStatusChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -221,9 +205,35 @@ type ImsCapabilityCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ImsCapabilityCallbackStub)(nil)
+var _ binder.MethodResolver = (*ImsCapabilityCallbackStub)(nil)
 
 func (s *ImsCapabilityCallbackStub) Descriptor() string {
 	return DescriptorIImsCapabilityCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ImsCapabilityCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIImsCapabilityCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIImsCapabilityCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIImsCapabilityCallbackOnQueryCapabilityConfiguration:
+		return binder.MethodMetadata{Code: TransactionIImsCapabilityCallbackOnQueryCapabilityConfiguration, Signature: []string{"I", "I", "Z"}}, nil
+	case MethodIImsCapabilityCallbackOnChangeCapabilityConfigurationError:
+		return binder.MethodMetadata{Code: TransactionIImsCapabilityCallbackOnChangeCapabilityConfigurationError, Signature: []string{"I", "I", "I"}}, nil
+	case MethodIImsCapabilityCallbackOnCapabilitiesStatusChanged:
+		return binder.MethodMetadata{Code: TransactionIImsCapabilityCallbackOnCapabilitiesStatusChanged, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ImsCapabilityCallbackStub) OnTransaction(

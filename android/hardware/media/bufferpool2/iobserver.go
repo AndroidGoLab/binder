@@ -45,6 +45,14 @@ func (p *ObserverProxy) OnMessage(
 	connectionId int64,
 	msgId int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIObserver, MethodIObserverOnMessage, binder.MethodMetadata{Code: TransactionIObserverOnMessage, Signature: []string{"J", "I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIObserver+"."+MethodIObserverOnMessage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIObserver+"."+MethodIObserverOnMessage, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -52,21 +60,14 @@ func (p *ObserverProxy) OnMessage(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIObserver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIObserver, MethodIObserverOnMessage)
-	_compiledDescs := []string{
-		"J",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(connectionId)
 		_data.WriteInt32(msgId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIObserver+"."+MethodIObserverOnMessage, _di, _err)
 				}
 			case 0:
@@ -76,13 +77,7 @@ func (p *ObserverProxy) OnMessage(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIObserver, MethodIObserverOnMessage, TransactionIObserverOnMessage)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIObserver, MethodIObserverOnMessage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -102,9 +97,31 @@ type ObserverStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ObserverStub)(nil)
+var _ binder.MethodResolver = (*ObserverStub)(nil)
 
 func (s *ObserverStub) Descriptor() string {
 	return DescriptorIObserver
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ObserverStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIObserver {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIObserver, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIObserverOnMessage:
+		return binder.MethodMetadata{Code: TransactionIObserverOnMessage, Signature: []string{"J", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ObserverStub) OnTransaction(

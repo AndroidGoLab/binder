@@ -44,6 +44,14 @@ func (p *CommunicationDeviceDispatcherProxy) DispatchCommunicationDeviceChanged(
 	ctx context.Context,
 	portId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICommunicationDeviceDispatcher, MethodICommunicationDeviceDispatcherDispatchCommunicationDeviceChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICommunicationDeviceDispatcher+"."+MethodICommunicationDeviceDispatcherDispatchCommunicationDeviceChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICommunicationDeviceDispatcher+"."+MethodICommunicationDeviceDispatcherDispatchCommunicationDeviceChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -51,19 +59,13 @@ func (p *CommunicationDeviceDispatcherProxy) DispatchCommunicationDeviceChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICommunicationDeviceDispatcher)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICommunicationDeviceDispatcher, MethodICommunicationDeviceDispatcherDispatchCommunicationDeviceChanged)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(portId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICommunicationDeviceDispatcher+"."+MethodICommunicationDeviceDispatcherDispatchCommunicationDeviceChanged, _di, _err)
 				}
 			case 0:
@@ -71,13 +73,7 @@ func (p *CommunicationDeviceDispatcherProxy) DispatchCommunicationDeviceChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICommunicationDeviceDispatcher, MethodICommunicationDeviceDispatcherDispatchCommunicationDeviceChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICommunicationDeviceDispatcher, MethodICommunicationDeviceDispatcherDispatchCommunicationDeviceChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -97,9 +93,31 @@ type CommunicationDeviceDispatcherStub struct {
 }
 
 var _ binder.TransactionReceiver = (*CommunicationDeviceDispatcherStub)(nil)
+var _ binder.MethodResolver = (*CommunicationDeviceDispatcherStub)(nil)
 
 func (s *CommunicationDeviceDispatcherStub) Descriptor() string {
 	return DescriptorICommunicationDeviceDispatcher
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*CommunicationDeviceDispatcherStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorICommunicationDeviceDispatcher {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorICommunicationDeviceDispatcher, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodICommunicationDeviceDispatcherDispatchCommunicationDeviceChanged:
+		return binder.MethodMetadata{Code: TransactionICommunicationDeviceDispatcherDispatchCommunicationDeviceChanged, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *CommunicationDeviceDispatcherStub) OnTransaction(

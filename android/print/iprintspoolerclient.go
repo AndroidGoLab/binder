@@ -54,6 +54,14 @@ func (p *PrintSpoolerClientProxy) OnPrintJobQueued(
 	ctx context.Context,
 	printJob PrintJobInfo,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPrintSpoolerClient, MethodIPrintSpoolerClientOnPrintJobQueued)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPrintSpoolerClient+"."+MethodIPrintSpoolerClientOnPrintJobQueued, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/print/PrintJobInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPrintSpoolerClient+"."+MethodIPrintSpoolerClientOnPrintJobQueued, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -61,22 +69,16 @@ func (p *PrintSpoolerClientProxy) OnPrintJobQueued(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPrintSpoolerClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintSpoolerClient, MethodIPrintSpoolerClientOnPrintJobQueued)
-	_compiledDescs := []string{
-		"Landroid/print/PrintJobInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := printJob.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintSpoolerClient+"."+MethodIPrintSpoolerClientOnPrintJobQueued, _di, _err)
 				}
 			case 0:
@@ -87,13 +89,7 @@ func (p *PrintSpoolerClientProxy) OnPrintJobQueued(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintSpoolerClient, MethodIPrintSpoolerClientOnPrintJobQueued)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintSpoolerClient, MethodIPrintSpoolerClientOnPrintJobQueued, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -109,6 +105,14 @@ func (p *PrintSpoolerClientProxy) OnAllPrintJobsForServiceHandled(
 	ctx context.Context,
 	printService content.ComponentName,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPrintSpoolerClient, MethodIPrintSpoolerClientOnAllPrintJobsForServiceHandled)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPrintSpoolerClient+"."+MethodIPrintSpoolerClientOnAllPrintJobsForServiceHandled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPrintSpoolerClient+"."+MethodIPrintSpoolerClientOnAllPrintJobsForServiceHandled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -116,22 +120,16 @@ func (p *PrintSpoolerClientProxy) OnAllPrintJobsForServiceHandled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPrintSpoolerClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintSpoolerClient, MethodIPrintSpoolerClientOnAllPrintJobsForServiceHandled)
-	_compiledDescs := []string{
-		"Landroid/content/ComponentName;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := printService.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintSpoolerClient+"."+MethodIPrintSpoolerClientOnAllPrintJobsForServiceHandled, _di, _err)
 				}
 			case 0:
@@ -142,13 +140,7 @@ func (p *PrintSpoolerClientProxy) OnAllPrintJobsForServiceHandled(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintSpoolerClient, MethodIPrintSpoolerClientOnAllPrintJobsForServiceHandled)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintSpoolerClient, MethodIPrintSpoolerClientOnAllPrintJobsForServiceHandled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -163,6 +155,14 @@ func (p *PrintSpoolerClientProxy) OnAllPrintJobsForServiceHandled(
 func (p *PrintSpoolerClientProxy) OnAllPrintJobsHandled(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPrintSpoolerClient, MethodIPrintSpoolerClientOnAllPrintJobsHandled)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPrintSpoolerClient+"."+MethodIPrintSpoolerClientOnAllPrintJobsHandled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPrintSpoolerClient+"."+MethodIPrintSpoolerClientOnAllPrintJobsHandled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -170,13 +170,18 @@ func (p *PrintSpoolerClientProxy) OnAllPrintJobsHandled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPrintSpoolerClient)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintSpoolerClient, MethodIPrintSpoolerClientOnAllPrintJobsHandled)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintSpoolerClient, MethodIPrintSpoolerClientOnAllPrintJobsHandled, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintSpoolerClient+"."+MethodIPrintSpoolerClientOnAllPrintJobsHandled, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -192,6 +197,14 @@ func (p *PrintSpoolerClientProxy) OnPrintJobStateChanged(
 	ctx context.Context,
 	printJob PrintJobInfo,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPrintSpoolerClient, MethodIPrintSpoolerClientOnPrintJobStateChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPrintSpoolerClient+"."+MethodIPrintSpoolerClientOnPrintJobStateChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/print/PrintJobInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPrintSpoolerClient+"."+MethodIPrintSpoolerClientOnPrintJobStateChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -199,22 +212,16 @@ func (p *PrintSpoolerClientProxy) OnPrintJobStateChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPrintSpoolerClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintSpoolerClient, MethodIPrintSpoolerClientOnPrintJobStateChanged)
-	_compiledDescs := []string{
-		"Landroid/print/PrintJobInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := printJob.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPrintSpoolerClient+"."+MethodIPrintSpoolerClientOnPrintJobStateChanged, _di, _err)
 				}
 			case 0:
@@ -225,13 +232,7 @@ func (p *PrintSpoolerClientProxy) OnPrintJobStateChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPrintSpoolerClient, MethodIPrintSpoolerClientOnPrintJobStateChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPrintSpoolerClient, MethodIPrintSpoolerClientOnPrintJobStateChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -251,9 +252,37 @@ type PrintSpoolerClientStub struct {
 }
 
 var _ binder.TransactionReceiver = (*PrintSpoolerClientStub)(nil)
+var _ binder.MethodResolver = (*PrintSpoolerClientStub)(nil)
 
 func (s *PrintSpoolerClientStub) Descriptor() string {
 	return DescriptorIPrintSpoolerClient
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*PrintSpoolerClientStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIPrintSpoolerClient {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIPrintSpoolerClient, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIPrintSpoolerClientOnPrintJobQueued:
+		return binder.MethodMetadata{Code: TransactionIPrintSpoolerClientOnPrintJobQueued, Signature: []string{"Landroid/print/PrintJobInfo;"}}, nil
+	case MethodIPrintSpoolerClientOnAllPrintJobsForServiceHandled:
+		return binder.MethodMetadata{Code: TransactionIPrintSpoolerClientOnAllPrintJobsForServiceHandled, Signature: []string{"Landroid/content/ComponentName;"}}, nil
+	case MethodIPrintSpoolerClientOnAllPrintJobsHandled:
+		return binder.MethodMetadata{Code: TransactionIPrintSpoolerClientOnAllPrintJobsHandled, Signature: []string{}}, nil
+	case MethodIPrintSpoolerClientOnPrintJobStateChanged:
+		return binder.MethodMetadata{Code: TransactionIPrintSpoolerClientOnPrintJobStateChanged, Signature: []string{"Landroid/print/PrintJobInfo;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *PrintSpoolerClientStub) OnTransaction(

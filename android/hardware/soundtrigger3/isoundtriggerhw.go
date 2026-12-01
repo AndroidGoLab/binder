@@ -74,6 +74,14 @@ var _ ISoundTriggerHw = (*SoundTriggerHwProxy)(nil)
 func (p *SoundTriggerHwProxy) GetProperties(
 	ctx context.Context,
 ) (_result soundtrigger.Properties, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISoundTriggerHw, MethodISoundTriggerHwGetProperties, binder.MethodMetadata{Code: TransactionISoundTriggerHwGetProperties, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwGetProperties, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwGetProperties, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -81,13 +89,18 @@ func (p *SoundTriggerHwProxy) GetProperties(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISoundTriggerHw)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISoundTriggerHw, MethodISoundTriggerHwGetProperties, TransactionISoundTriggerHwGetProperties)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerHw, MethodISoundTriggerHwGetProperties, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwGetProperties, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -124,33 +137,35 @@ func (p *SoundTriggerHwProxy) RegisterGlobalCallback(
 	ctx context.Context,
 	callback ISoundTriggerHwGlobalCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISoundTriggerHw, MethodISoundTriggerHwRegisterGlobalCallback, binder.MethodMetadata{Code: TransactionISoundTriggerHwRegisterGlobalCallback, Signature: []string{"Landroid/hardware/soundtrigger3/ISoundTriggerHwGlobalCallback;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwRegisterGlobalCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/soundtrigger3/ISoundTriggerHwGlobalCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwRegisterGlobalCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwRegisterGlobalCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISoundTriggerHw)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerHw, MethodISoundTriggerHwRegisterGlobalCallback)
-	_compiledDescs := []string{
-		"Landroid/hardware/soundtrigger3/ISoundTriggerHwGlobalCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwRegisterGlobalCallback, _di, _err)
 				}
 			case 0:
@@ -160,13 +175,7 @@ func (p *SoundTriggerHwProxy) RegisterGlobalCallback(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISoundTriggerHw, MethodISoundTriggerHwRegisterGlobalCallback, TransactionISoundTriggerHwRegisterGlobalCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerHw, MethodISoundTriggerHwRegisterGlobalCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -202,25 +211,27 @@ func (p *SoundTriggerHwProxy) LoadSoundModel(
 	soundModel soundtrigger.SoundModel,
 	callback ISoundTriggerHwCallback,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISoundTriggerHw, MethodISoundTriggerHwLoadSoundModel, binder.MethodMetadata{Code: TransactionISoundTriggerHwLoadSoundModel, Signature: []string{"Landroid/media/soundtrigger/SoundModel;", "Landroid/hardware/soundtrigger3/ISoundTriggerHwCallback;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwLoadSoundModel, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/soundtrigger/SoundModel;", "Landroid/hardware/soundtrigger3/ISoundTriggerHwCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwLoadSoundModel, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwLoadSoundModel, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISoundTriggerHw)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerHw, MethodISoundTriggerHwLoadSoundModel)
-	_compiledDescs := []string{
-		"Landroid/media/soundtrigger/SoundModel;",
-		"Landroid/hardware/soundtrigger3/ISoundTriggerHwCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := soundModel.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -229,11 +240,10 @@ func (p *SoundTriggerHwProxy) LoadSoundModel(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwLoadSoundModel, _di, _err)
 				}
 			case 0:
@@ -248,13 +258,7 @@ func (p *SoundTriggerHwProxy) LoadSoundModel(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISoundTriggerHw, MethodISoundTriggerHwLoadSoundModel, TransactionISoundTriggerHwLoadSoundModel)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerHw, MethodISoundTriggerHwLoadSoundModel, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -295,25 +299,27 @@ func (p *SoundTriggerHwProxy) LoadPhraseSoundModel(
 	soundModel soundtrigger.PhraseSoundModel,
 	callback ISoundTriggerHwCallback,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISoundTriggerHw, MethodISoundTriggerHwLoadPhraseSoundModel, binder.MethodMetadata{Code: TransactionISoundTriggerHwLoadPhraseSoundModel, Signature: []string{"Landroid/media/soundtrigger/PhraseSoundModel;", "Landroid/hardware/soundtrigger3/ISoundTriggerHwCallback;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwLoadPhraseSoundModel, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/soundtrigger/PhraseSoundModel;", "Landroid/hardware/soundtrigger3/ISoundTriggerHwCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwLoadPhraseSoundModel, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwLoadPhraseSoundModel, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISoundTriggerHw)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerHw, MethodISoundTriggerHwLoadPhraseSoundModel)
-	_compiledDescs := []string{
-		"Landroid/media/soundtrigger/PhraseSoundModel;",
-		"Landroid/hardware/soundtrigger3/ISoundTriggerHwCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := soundModel.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -322,11 +328,10 @@ func (p *SoundTriggerHwProxy) LoadPhraseSoundModel(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwLoadPhraseSoundModel, _di, _err)
 				}
 			case 0:
@@ -341,13 +346,7 @@ func (p *SoundTriggerHwProxy) LoadPhraseSoundModel(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISoundTriggerHw, MethodISoundTriggerHwLoadPhraseSoundModel, TransactionISoundTriggerHwLoadPhraseSoundModel)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerHw, MethodISoundTriggerHwLoadPhraseSoundModel, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -387,6 +386,14 @@ func (p *SoundTriggerHwProxy) UnloadSoundModel(
 	ctx context.Context,
 	modelHandle int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISoundTriggerHw, MethodISoundTriggerHwUnloadSoundModel, binder.MethodMetadata{Code: TransactionISoundTriggerHwUnloadSoundModel, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwUnloadSoundModel, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwUnloadSoundModel, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -394,19 +401,13 @@ func (p *SoundTriggerHwProxy) UnloadSoundModel(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISoundTriggerHw)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerHw, MethodISoundTriggerHwUnloadSoundModel)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(modelHandle)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwUnloadSoundModel, _di, _err)
 				}
 			case 0:
@@ -414,13 +415,7 @@ func (p *SoundTriggerHwProxy) UnloadSoundModel(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISoundTriggerHw, MethodISoundTriggerHwUnloadSoundModel, TransactionISoundTriggerHwUnloadSoundModel)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerHw, MethodISoundTriggerHwUnloadSoundModel, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -450,6 +445,14 @@ func (p *SoundTriggerHwProxy) StartRecognition(
 	ioHandle int32,
 	config soundtrigger.RecognitionConfig,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISoundTriggerHw, MethodISoundTriggerHwStartRecognition, binder.MethodMetadata{Code: TransactionISoundTriggerHwStartRecognition, Signature: []string{"I", "I", "I", "Landroid/media/soundtrigger/RecognitionConfig;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwStartRecognition, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "I", "Landroid/media/soundtrigger/RecognitionConfig;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwStartRecognition, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -457,15 +460,7 @@ func (p *SoundTriggerHwProxy) StartRecognition(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISoundTriggerHw)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerHw, MethodISoundTriggerHwStartRecognition)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"I",
-		"Landroid/media/soundtrigger/RecognitionConfig;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(modelHandle)
 		_data.WriteInt32(deviceHandle)
 		_data.WriteInt32(ioHandle)
@@ -474,11 +469,10 @@ func (p *SoundTriggerHwProxy) StartRecognition(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwStartRecognition, _di, _err)
 				}
 			case 0:
@@ -495,13 +489,7 @@ func (p *SoundTriggerHwProxy) StartRecognition(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISoundTriggerHw, MethodISoundTriggerHwStartRecognition, TransactionISoundTriggerHwStartRecognition)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerHw, MethodISoundTriggerHwStartRecognition, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -528,6 +516,14 @@ func (p *SoundTriggerHwProxy) StopRecognition(
 	ctx context.Context,
 	modelHandle int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISoundTriggerHw, MethodISoundTriggerHwStopRecognition, binder.MethodMetadata{Code: TransactionISoundTriggerHwStopRecognition, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwStopRecognition, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwStopRecognition, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -535,19 +531,13 @@ func (p *SoundTriggerHwProxy) StopRecognition(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISoundTriggerHw)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerHw, MethodISoundTriggerHwStopRecognition)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(modelHandle)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwStopRecognition, _di, _err)
 				}
 			case 0:
@@ -555,13 +545,7 @@ func (p *SoundTriggerHwProxy) StopRecognition(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISoundTriggerHw, MethodISoundTriggerHwStopRecognition, TransactionISoundTriggerHwStopRecognition)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerHw, MethodISoundTriggerHwStopRecognition, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -588,6 +572,14 @@ func (p *SoundTriggerHwProxy) ForceRecognitionEvent(
 	ctx context.Context,
 	modelHandle int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISoundTriggerHw, MethodISoundTriggerHwForceRecognitionEvent, binder.MethodMetadata{Code: TransactionISoundTriggerHwForceRecognitionEvent, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwForceRecognitionEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwForceRecognitionEvent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -595,19 +587,13 @@ func (p *SoundTriggerHwProxy) ForceRecognitionEvent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISoundTriggerHw)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerHw, MethodISoundTriggerHwForceRecognitionEvent)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(modelHandle)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwForceRecognitionEvent, _di, _err)
 				}
 			case 0:
@@ -615,13 +601,7 @@ func (p *SoundTriggerHwProxy) ForceRecognitionEvent(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISoundTriggerHw, MethodISoundTriggerHwForceRecognitionEvent, TransactionISoundTriggerHwForceRecognitionEvent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerHw, MethodISoundTriggerHwForceRecognitionEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -649,6 +629,14 @@ func (p *SoundTriggerHwProxy) QueryParameter(
 	modelHandle int32,
 	modelParam soundtrigger.ModelParameter,
 ) (_result soundtrigger.ModelParameterRange, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISoundTriggerHw, MethodISoundTriggerHwQueryParameter, binder.MethodMetadata{Code: TransactionISoundTriggerHwQueryParameter, Signature: []string{"I", "I"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwQueryParameter, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwQueryParameter, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -656,21 +644,14 @@ func (p *SoundTriggerHwProxy) QueryParameter(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISoundTriggerHw)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerHw, MethodISoundTriggerHwQueryParameter)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(modelHandle)
 		_data.WriteInt32(int32(modelParam))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwQueryParameter, _di, _err)
 				}
 			case 0:
@@ -680,13 +661,7 @@ func (p *SoundTriggerHwProxy) QueryParameter(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISoundTriggerHw, MethodISoundTriggerHwQueryParameter, TransactionISoundTriggerHwQueryParameter)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerHw, MethodISoundTriggerHwQueryParameter, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -724,6 +699,14 @@ func (p *SoundTriggerHwProxy) GetParameter(
 	modelHandle int32,
 	modelParam soundtrigger.ModelParameter,
 ) (_result int32, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISoundTriggerHw, MethodISoundTriggerHwGetParameter, binder.MethodMetadata{Code: TransactionISoundTriggerHwGetParameter, Signature: []string{"I", "I"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwGetParameter, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwGetParameter, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -731,21 +714,14 @@ func (p *SoundTriggerHwProxy) GetParameter(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISoundTriggerHw)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerHw, MethodISoundTriggerHwGetParameter)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(modelHandle)
 		_data.WriteInt32(int32(modelParam))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwGetParameter, _di, _err)
 				}
 			case 0:
@@ -755,13 +731,7 @@ func (p *SoundTriggerHwProxy) GetParameter(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISoundTriggerHw, MethodISoundTriggerHwGetParameter, TransactionISoundTriggerHwGetParameter)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerHw, MethodISoundTriggerHwGetParameter, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -795,6 +765,14 @@ func (p *SoundTriggerHwProxy) SetParameter(
 	modelParam soundtrigger.ModelParameter,
 	value int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISoundTriggerHw, MethodISoundTriggerHwSetParameter, binder.MethodMetadata{Code: TransactionISoundTriggerHwSetParameter, Signature: []string{"I", "I", "I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwSetParameter, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwSetParameter, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -802,23 +780,15 @@ func (p *SoundTriggerHwProxy) SetParameter(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISoundTriggerHw)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerHw, MethodISoundTriggerHwSetParameter)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(modelHandle)
 		_data.WriteInt32(int32(modelParam))
 		_data.WriteInt32(value)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundTriggerHw+"."+MethodISoundTriggerHwSetParameter, _di, _err)
 				}
 			case 0:
@@ -830,13 +800,7 @@ func (p *SoundTriggerHwProxy) SetParameter(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISoundTriggerHw, MethodISoundTriggerHwSetParameter, TransactionISoundTriggerHwSetParameter)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerHw, MethodISoundTriggerHwSetParameter, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -867,9 +831,51 @@ type SoundTriggerHwStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SoundTriggerHwStub)(nil)
+var _ binder.MethodResolver = (*SoundTriggerHwStub)(nil)
 
 func (s *SoundTriggerHwStub) Descriptor() string {
 	return DescriptorISoundTriggerHw
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SoundTriggerHwStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISoundTriggerHw {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISoundTriggerHw, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISoundTriggerHwGetProperties:
+		return binder.MethodMetadata{Code: TransactionISoundTriggerHwGetProperties, Signature: []string{}}, nil
+	case MethodISoundTriggerHwRegisterGlobalCallback:
+		return binder.MethodMetadata{Code: TransactionISoundTriggerHwRegisterGlobalCallback, Signature: []string{"Landroid/hardware/soundtrigger3/ISoundTriggerHwGlobalCallback;"}}, nil
+	case MethodISoundTriggerHwLoadSoundModel:
+		return binder.MethodMetadata{Code: TransactionISoundTriggerHwLoadSoundModel, Signature: []string{"Landroid/media/soundtrigger/SoundModel;", "Landroid/hardware/soundtrigger3/ISoundTriggerHwCallback;"}}, nil
+	case MethodISoundTriggerHwLoadPhraseSoundModel:
+		return binder.MethodMetadata{Code: TransactionISoundTriggerHwLoadPhraseSoundModel, Signature: []string{"Landroid/media/soundtrigger/PhraseSoundModel;", "Landroid/hardware/soundtrigger3/ISoundTriggerHwCallback;"}}, nil
+	case MethodISoundTriggerHwUnloadSoundModel:
+		return binder.MethodMetadata{Code: TransactionISoundTriggerHwUnloadSoundModel, Signature: []string{"I"}}, nil
+	case MethodISoundTriggerHwStartRecognition:
+		return binder.MethodMetadata{Code: TransactionISoundTriggerHwStartRecognition, Signature: []string{"I", "I", "I", "Landroid/media/soundtrigger/RecognitionConfig;"}}, nil
+	case MethodISoundTriggerHwStopRecognition:
+		return binder.MethodMetadata{Code: TransactionISoundTriggerHwStopRecognition, Signature: []string{"I"}}, nil
+	case MethodISoundTriggerHwForceRecognitionEvent:
+		return binder.MethodMetadata{Code: TransactionISoundTriggerHwForceRecognitionEvent, Signature: []string{"I"}}, nil
+	case MethodISoundTriggerHwQueryParameter:
+		return binder.MethodMetadata{Code: TransactionISoundTriggerHwQueryParameter, Signature: []string{"I", "I"}}, nil
+	case MethodISoundTriggerHwGetParameter:
+		return binder.MethodMetadata{Code: TransactionISoundTriggerHwGetParameter, Signature: []string{"I", "I"}}, nil
+	case MethodISoundTriggerHwSetParameter:
+		return binder.MethodMetadata{Code: TransactionISoundTriggerHwSetParameter, Signature: []string{"I", "I", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SoundTriggerHwStub) OnTransaction(

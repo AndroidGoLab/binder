@@ -96,6 +96,14 @@ func (p *WallpaperEngineProxy) SetDesiredSize(
 	width int32,
 	height int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWallpaperEngine, MethodIWallpaperEngineSetDesiredSize)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineSetDesiredSize, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineSetDesiredSize, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -103,21 +111,14 @@ func (p *WallpaperEngineProxy) SetDesiredSize(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWallpaperEngine)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWallpaperEngine, MethodIWallpaperEngineSetDesiredSize)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(width)
 		_data.WriteInt32(height)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineSetDesiredSize, _di, _err)
 				}
 			case 0:
@@ -127,13 +128,7 @@ func (p *WallpaperEngineProxy) SetDesiredSize(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperEngine, MethodIWallpaperEngineSetDesiredSize)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperEngine, MethodIWallpaperEngineSetDesiredSize, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -149,6 +144,14 @@ func (p *WallpaperEngineProxy) SetDisplayPadding(
 	ctx context.Context,
 	padding graphics.Rect,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWallpaperEngine, MethodIWallpaperEngineSetDisplayPadding)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineSetDisplayPadding, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/graphics/Rect;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineSetDisplayPadding, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -156,22 +159,16 @@ func (p *WallpaperEngineProxy) SetDisplayPadding(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWallpaperEngine)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWallpaperEngine, MethodIWallpaperEngineSetDisplayPadding)
-	_compiledDescs := []string{
-		"Landroid/graphics/Rect;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := padding.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineSetDisplayPadding, _di, _err)
 				}
 			case 0:
@@ -182,13 +179,7 @@ func (p *WallpaperEngineProxy) SetDisplayPadding(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperEngine, MethodIWallpaperEngineSetDisplayPadding)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperEngine, MethodIWallpaperEngineSetDisplayPadding, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -204,6 +195,14 @@ func (p *WallpaperEngineProxy) SetVisibility(
 	ctx context.Context,
 	visible bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWallpaperEngine, MethodIWallpaperEngineSetVisibility)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineSetVisibility, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineSetVisibility, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -211,19 +210,13 @@ func (p *WallpaperEngineProxy) SetVisibility(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWallpaperEngine)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWallpaperEngine, MethodIWallpaperEngineSetVisibility)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(visible)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineSetVisibility, _di, _err)
 				}
 			case 0:
@@ -231,13 +224,7 @@ func (p *WallpaperEngineProxy) SetVisibility(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperEngine, MethodIWallpaperEngineSetVisibility)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperEngine, MethodIWallpaperEngineSetVisibility, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -252,6 +239,14 @@ func (p *WallpaperEngineProxy) SetVisibility(
 func (p *WallpaperEngineProxy) OnScreenTurningOn(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWallpaperEngine, MethodIWallpaperEngineOnScreenTurningOn)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineOnScreenTurningOn, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineOnScreenTurningOn, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -259,13 +254,18 @@ func (p *WallpaperEngineProxy) OnScreenTurningOn(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWallpaperEngine)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperEngine, MethodIWallpaperEngineOnScreenTurningOn)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperEngine, MethodIWallpaperEngineOnScreenTurningOn, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineOnScreenTurningOn, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -280,6 +280,14 @@ func (p *WallpaperEngineProxy) OnScreenTurningOn(
 func (p *WallpaperEngineProxy) OnScreenTurnedOn(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWallpaperEngine, MethodIWallpaperEngineOnScreenTurnedOn)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineOnScreenTurnedOn, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineOnScreenTurnedOn, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -287,13 +295,18 @@ func (p *WallpaperEngineProxy) OnScreenTurnedOn(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWallpaperEngine)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperEngine, MethodIWallpaperEngineOnScreenTurnedOn)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperEngine, MethodIWallpaperEngineOnScreenTurnedOn, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineOnScreenTurnedOn, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -310,6 +323,14 @@ func (p *WallpaperEngineProxy) SetInAmbientMode(
 	inAmbientDisplay bool,
 	animationDuration int64,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWallpaperEngine, MethodIWallpaperEngineSetInAmbientMode)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineSetInAmbientMode, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineSetInAmbientMode, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -317,21 +338,14 @@ func (p *WallpaperEngineProxy) SetInAmbientMode(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWallpaperEngine)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWallpaperEngine, MethodIWallpaperEngineSetInAmbientMode)
-	_compiledDescs := []string{
-		"Z",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(inAmbientDisplay)
 		_data.WriteInt64(animationDuration)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineSetInAmbientMode, _di, _err)
 				}
 			case 0:
@@ -341,13 +355,7 @@ func (p *WallpaperEngineProxy) SetInAmbientMode(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperEngine, MethodIWallpaperEngineSetInAmbientMode)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperEngine, MethodIWallpaperEngineSetInAmbientMode, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -363,6 +371,14 @@ func (p *WallpaperEngineProxy) DispatchPointer(
 	ctx context.Context,
 	event view.MotionEvent,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWallpaperEngine, MethodIWallpaperEngineDispatchPointer)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineDispatchPointer, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/MotionEvent;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineDispatchPointer, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -370,22 +386,16 @@ func (p *WallpaperEngineProxy) DispatchPointer(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWallpaperEngine)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWallpaperEngine, MethodIWallpaperEngineDispatchPointer)
-	_compiledDescs := []string{
-		"Landroid/view/MotionEvent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineDispatchPointer, _di, _err)
 				}
 			case 0:
@@ -396,13 +406,7 @@ func (p *WallpaperEngineProxy) DispatchPointer(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperEngine, MethodIWallpaperEngineDispatchPointer)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperEngine, MethodIWallpaperEngineDispatchPointer, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -422,28 +426,27 @@ func (p *WallpaperEngineProxy) DispatchWallpaperCommand(
 	z int32,
 	extras os.Bundle,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWallpaperEngine, MethodIWallpaperEngineDispatchWallpaperCommand)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineDispatchWallpaperCommand, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "I", "I", "Landroid/os/Bundle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineDispatchWallpaperCommand, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineDispatchWallpaperCommand, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIWallpaperEngine)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWallpaperEngine, MethodIWallpaperEngineDispatchWallpaperCommand)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"I",
-		"I",
-		"Landroid/os/Bundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(action)
 		_data.WriteInt32(x)
 		_data.WriteInt32(y)
@@ -453,11 +456,10 @@ func (p *WallpaperEngineProxy) DispatchWallpaperCommand(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineDispatchWallpaperCommand, _di, _err)
 				}
 			case 0:
@@ -476,13 +478,7 @@ func (p *WallpaperEngineProxy) DispatchWallpaperCommand(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperEngine, MethodIWallpaperEngineDispatchWallpaperCommand)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperEngine, MethodIWallpaperEngineDispatchWallpaperCommand, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -497,6 +493,14 @@ func (p *WallpaperEngineProxy) DispatchWallpaperCommand(
 func (p *WallpaperEngineProxy) RequestWallpaperColors(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWallpaperEngine, MethodIWallpaperEngineRequestWallpaperColors)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineRequestWallpaperColors, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineRequestWallpaperColors, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -504,13 +508,18 @@ func (p *WallpaperEngineProxy) RequestWallpaperColors(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWallpaperEngine)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperEngine, MethodIWallpaperEngineRequestWallpaperColors)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperEngine, MethodIWallpaperEngineRequestWallpaperColors, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineRequestWallpaperColors, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -525,6 +534,14 @@ func (p *WallpaperEngineProxy) RequestWallpaperColors(
 func (p *WallpaperEngineProxy) Destroy(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWallpaperEngine, MethodIWallpaperEngineDestroy)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineDestroy, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineDestroy, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -532,13 +549,18 @@ func (p *WallpaperEngineProxy) Destroy(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWallpaperEngine)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperEngine, MethodIWallpaperEngineDestroy)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperEngine, MethodIWallpaperEngineDestroy, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineDestroy, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -554,6 +576,14 @@ func (p *WallpaperEngineProxy) SetZoomOut(
 	ctx context.Context,
 	scale float32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWallpaperEngine, MethodIWallpaperEngineSetZoomOut)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineSetZoomOut, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"F"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineSetZoomOut, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -561,19 +591,13 @@ func (p *WallpaperEngineProxy) SetZoomOut(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWallpaperEngine)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWallpaperEngine, MethodIWallpaperEngineSetZoomOut)
-	_compiledDescs := []string{
-		"F",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteFloat32(scale)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineSetZoomOut, _di, _err)
 				}
 			case 0:
@@ -581,13 +605,7 @@ func (p *WallpaperEngineProxy) SetZoomOut(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperEngine, MethodIWallpaperEngineSetZoomOut)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperEngine, MethodIWallpaperEngineSetZoomOut, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -603,6 +621,14 @@ func (p *WallpaperEngineProxy) ResizePreview(
 	ctx context.Context,
 	positionInWindow graphics.Rect,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWallpaperEngine, MethodIWallpaperEngineResizePreview)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineResizePreview, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/graphics/Rect;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineResizePreview, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -610,22 +636,16 @@ func (p *WallpaperEngineProxy) ResizePreview(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWallpaperEngine)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWallpaperEngine, MethodIWallpaperEngineResizePreview)
-	_compiledDescs := []string{
-		"Landroid/graphics/Rect;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := positionInWindow.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineResizePreview, _di, _err)
 				}
 			case 0:
@@ -636,13 +656,7 @@ func (p *WallpaperEngineProxy) ResizePreview(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperEngine, MethodIWallpaperEngineResizePreview)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperEngine, MethodIWallpaperEngineResizePreview, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -658,6 +672,14 @@ func (p *WallpaperEngineProxy) RemoveLocalColorsAreas(
 	ctx context.Context,
 	regions []graphics.RectF,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWallpaperEngine, MethodIWallpaperEngineRemoveLocalColorsAreas)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineRemoveLocalColorsAreas, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineRemoveLocalColorsAreas, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -665,12 +687,7 @@ func (p *WallpaperEngineProxy) RemoveLocalColorsAreas(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWallpaperEngine)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWallpaperEngine, MethodIWallpaperEngineRemoveLocalColorsAreas)
-	_compiledDescs := []string{
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if regions == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -683,11 +700,10 @@ func (p *WallpaperEngineProxy) RemoveLocalColorsAreas(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineRemoveLocalColorsAreas, _di, _err)
 				}
 			case 0:
@@ -705,13 +721,7 @@ func (p *WallpaperEngineProxy) RemoveLocalColorsAreas(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperEngine, MethodIWallpaperEngineRemoveLocalColorsAreas)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperEngine, MethodIWallpaperEngineRemoveLocalColorsAreas, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -727,6 +737,14 @@ func (p *WallpaperEngineProxy) AddLocalColorsAreas(
 	ctx context.Context,
 	regions []graphics.RectF,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWallpaperEngine, MethodIWallpaperEngineAddLocalColorsAreas)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineAddLocalColorsAreas, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineAddLocalColorsAreas, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -734,12 +752,7 @@ func (p *WallpaperEngineProxy) AddLocalColorsAreas(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWallpaperEngine)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWallpaperEngine, MethodIWallpaperEngineAddLocalColorsAreas)
-	_compiledDescs := []string{
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if regions == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -752,11 +765,10 @@ func (p *WallpaperEngineProxy) AddLocalColorsAreas(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineAddLocalColorsAreas, _di, _err)
 				}
 			case 0:
@@ -774,13 +786,7 @@ func (p *WallpaperEngineProxy) AddLocalColorsAreas(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperEngine, MethodIWallpaperEngineAddLocalColorsAreas)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperEngine, MethodIWallpaperEngineAddLocalColorsAreas, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -795,6 +801,14 @@ func (p *WallpaperEngineProxy) AddLocalColorsAreas(
 func (p *WallpaperEngineProxy) MirrorSurfaceControl(
 	ctx context.Context,
 ) (_result view.SurfaceControl, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWallpaperEngine, MethodIWallpaperEngineMirrorSurfaceControl)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineMirrorSurfaceControl, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineMirrorSurfaceControl, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -802,13 +816,18 @@ func (p *WallpaperEngineProxy) MirrorSurfaceControl(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWallpaperEngine)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperEngine, MethodIWallpaperEngineMirrorSurfaceControl)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperEngine, MethodIWallpaperEngineMirrorSurfaceControl, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineMirrorSurfaceControl, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -845,6 +864,14 @@ func (p *WallpaperEngineProxy) ApplyDimming(
 	ctx context.Context,
 	dimAmount float32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWallpaperEngine, MethodIWallpaperEngineApplyDimming)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineApplyDimming, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"F"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineApplyDimming, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -852,19 +879,13 @@ func (p *WallpaperEngineProxy) ApplyDimming(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWallpaperEngine)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWallpaperEngine, MethodIWallpaperEngineApplyDimming)
-	_compiledDescs := []string{
-		"F",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteFloat32(dimAmount)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineApplyDimming, _di, _err)
 				}
 			case 0:
@@ -872,13 +893,7 @@ func (p *WallpaperEngineProxy) ApplyDimming(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperEngine, MethodIWallpaperEngineApplyDimming)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperEngine, MethodIWallpaperEngineApplyDimming, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -894,6 +909,14 @@ func (p *WallpaperEngineProxy) SetWallpaperFlags(
 	ctx context.Context,
 	which int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWallpaperEngine, MethodIWallpaperEngineSetWallpaperFlags)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineSetWallpaperFlags, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineSetWallpaperFlags, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -901,19 +924,13 @@ func (p *WallpaperEngineProxy) SetWallpaperFlags(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWallpaperEngine)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWallpaperEngine, MethodIWallpaperEngineSetWallpaperFlags)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(which)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWallpaperEngine+"."+MethodIWallpaperEngineSetWallpaperFlags, _di, _err)
 				}
 			case 0:
@@ -921,13 +938,7 @@ func (p *WallpaperEngineProxy) SetWallpaperFlags(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWallpaperEngine, MethodIWallpaperEngineSetWallpaperFlags)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWallpaperEngine, MethodIWallpaperEngineSetWallpaperFlags, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -947,9 +958,63 @@ type WallpaperEngineStub struct {
 }
 
 var _ binder.TransactionReceiver = (*WallpaperEngineStub)(nil)
+var _ binder.MethodResolver = (*WallpaperEngineStub)(nil)
 
 func (s *WallpaperEngineStub) Descriptor() string {
 	return DescriptorIWallpaperEngine
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*WallpaperEngineStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIWallpaperEngine {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIWallpaperEngine, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIWallpaperEngineSetDesiredSize:
+		return binder.MethodMetadata{Code: TransactionIWallpaperEngineSetDesiredSize, Signature: []string{"I", "I"}}, nil
+	case MethodIWallpaperEngineSetDisplayPadding:
+		return binder.MethodMetadata{Code: TransactionIWallpaperEngineSetDisplayPadding, Signature: []string{"Landroid/graphics/Rect;"}}, nil
+	case MethodIWallpaperEngineSetVisibility:
+		return binder.MethodMetadata{Code: TransactionIWallpaperEngineSetVisibility, Signature: []string{"Z"}}, nil
+	case MethodIWallpaperEngineOnScreenTurningOn:
+		return binder.MethodMetadata{Code: TransactionIWallpaperEngineOnScreenTurningOn, Signature: []string{}}, nil
+	case MethodIWallpaperEngineOnScreenTurnedOn:
+		return binder.MethodMetadata{Code: TransactionIWallpaperEngineOnScreenTurnedOn, Signature: []string{}}, nil
+	case MethodIWallpaperEngineSetInAmbientMode:
+		return binder.MethodMetadata{Code: TransactionIWallpaperEngineSetInAmbientMode, Signature: []string{"Z", "J"}}, nil
+	case MethodIWallpaperEngineDispatchPointer:
+		return binder.MethodMetadata{Code: TransactionIWallpaperEngineDispatchPointer, Signature: []string{"Landroid/view/MotionEvent;"}}, nil
+	case MethodIWallpaperEngineDispatchWallpaperCommand:
+		return binder.MethodMetadata{Code: TransactionIWallpaperEngineDispatchWallpaperCommand, Signature: []string{"Ljava/lang/String;", "I", "I", "I", "Landroid/os/Bundle;"}}, nil
+	case MethodIWallpaperEngineRequestWallpaperColors:
+		return binder.MethodMetadata{Code: TransactionIWallpaperEngineRequestWallpaperColors, Signature: []string{}}, nil
+	case MethodIWallpaperEngineDestroy:
+		return binder.MethodMetadata{Code: TransactionIWallpaperEngineDestroy, Signature: []string{}}, nil
+	case MethodIWallpaperEngineSetZoomOut:
+		return binder.MethodMetadata{Code: TransactionIWallpaperEngineSetZoomOut, Signature: []string{"F"}}, nil
+	case MethodIWallpaperEngineResizePreview:
+		return binder.MethodMetadata{Code: TransactionIWallpaperEngineResizePreview, Signature: []string{"Landroid/graphics/Rect;"}}, nil
+	case MethodIWallpaperEngineRemoveLocalColorsAreas:
+		return binder.MethodMetadata{Code: TransactionIWallpaperEngineRemoveLocalColorsAreas, Signature: []string{"Ljava/util/List;"}}, nil
+	case MethodIWallpaperEngineAddLocalColorsAreas:
+		return binder.MethodMetadata{Code: TransactionIWallpaperEngineAddLocalColorsAreas, Signature: []string{"Ljava/util/List;"}}, nil
+	case MethodIWallpaperEngineMirrorSurfaceControl:
+		return binder.MethodMetadata{Code: TransactionIWallpaperEngineMirrorSurfaceControl, Signature: []string{}}, nil
+	case MethodIWallpaperEngineApplyDimming:
+		return binder.MethodMetadata{Code: TransactionIWallpaperEngineApplyDimming, Signature: []string{"F"}}, nil
+	case MethodIWallpaperEngineSetWallpaperFlags:
+		return binder.MethodMetadata{Code: TransactionIWallpaperEngineSetWallpaperFlags, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *WallpaperEngineStub) OnTransaction(

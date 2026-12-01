@@ -71,6 +71,14 @@ func (p *IncidentManagerProxy) ReportIncident(
 	ctx context.Context,
 	args IncidentReportArgs,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIncidentManager, MethodIIncidentManagerReportIncident)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIIncidentManager+"."+MethodIIncidentManagerReportIncident, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IncidentReportArgs;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIIncidentManager+"."+MethodIIncidentManagerReportIncident, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -78,22 +86,16 @@ func (p *IncidentManagerProxy) ReportIncident(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIncidentManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncidentManager, MethodIIncidentManagerReportIncident)
-	_compiledDescs := []string{
-		"Landroid/os/IncidentReportArgs;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := args.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncidentManager+"."+MethodIIncidentManagerReportIncident, _di, _err)
 				}
 			case 0:
@@ -104,13 +106,7 @@ func (p *IncidentManagerProxy) ReportIncident(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentManager, MethodIIncidentManagerReportIncident)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentManager, MethodIIncidentManagerReportIncident, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -128,26 +124,27 @@ func (p *IncidentManagerProxy) ReportIncidentToStream(
 	listener IIncidentReportStatusListener,
 	stream int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIncidentManager, MethodIIncidentManagerReportIncidentToStream)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIIncidentManager+"."+MethodIIncidentManagerReportIncidentToStream, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IncidentReportArgs;", "Landroid/os/IIncidentReportStatusListener;", "Ljava/io/FileDescriptor;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIIncidentManager+"."+MethodIIncidentManagerReportIncidentToStream, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentManager+"."+MethodIIncidentManagerReportIncidentToStream, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIIncidentManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncidentManager, MethodIIncidentManagerReportIncidentToStream)
-	_compiledDescs := []string{
-		"Landroid/os/IncidentReportArgs;",
-		"Landroid/os/IIncidentReportStatusListener;",
-		"Ljava/io/FileDescriptor;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := args.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -157,11 +154,10 @@ func (p *IncidentManagerProxy) ReportIncidentToStream(
 		}
 		_data.WriteFileDescriptor(stream)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncidentManager+"."+MethodIIncidentManagerReportIncidentToStream, _di, _err)
 				}
 			case 0:
@@ -178,13 +174,7 @@ func (p *IncidentManagerProxy) ReportIncidentToStream(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentManager, MethodIIncidentManagerReportIncidentToStream)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentManager, MethodIIncidentManagerReportIncidentToStream, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -201,35 +191,36 @@ func (p *IncidentManagerProxy) ReportIncidentToDumpstate(
 	stream int32,
 	listener IIncidentReportStatusListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIncidentManager, MethodIIncidentManagerReportIncidentToDumpstate)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIIncidentManager+"."+MethodIIncidentManagerReportIncidentToDumpstate, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/io/FileDescriptor;", "Landroid/os/IIncidentReportStatusListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIIncidentManager+"."+MethodIIncidentManagerReportIncidentToDumpstate, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentManager+"."+MethodIIncidentManagerReportIncidentToDumpstate, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIIncidentManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncidentManager, MethodIIncidentManagerReportIncidentToDumpstate)
-	_compiledDescs := []string{
-		"Ljava/io/FileDescriptor;",
-		"Landroid/os/IIncidentReportStatusListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteFileDescriptor(stream)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncidentManager+"."+MethodIIncidentManagerReportIncidentToDumpstate, _di, _err)
 				}
 			case 0:
@@ -241,13 +232,7 @@ func (p *IncidentManagerProxy) ReportIncidentToDumpstate(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentManager, MethodIIncidentManagerReportIncidentToDumpstate)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentManager, MethodIIncidentManagerReportIncidentToDumpstate, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -265,37 +250,37 @@ func (p *IncidentManagerProxy) RegisterSection(
 	name string,
 	callback IIncidentDumpCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIncidentManager, MethodIIncidentManagerRegisterSection)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIIncidentManager+"."+MethodIIncidentManagerRegisterSection, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Landroid/os/IIncidentDumpCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIIncidentManager+"."+MethodIIncidentManagerRegisterSection, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIncidentManager+"."+MethodIIncidentManagerRegisterSection, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIIncidentManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncidentManager, MethodIIncidentManagerRegisterSection)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-		"Landroid/os/IIncidentDumpCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(id)
 		_data.WriteString16(name)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncidentManager+"."+MethodIIncidentManagerRegisterSection, _di, _err)
 				}
 			case 0:
@@ -309,13 +294,7 @@ func (p *IncidentManagerProxy) RegisterSection(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentManager, MethodIIncidentManagerRegisterSection)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentManager, MethodIIncidentManagerRegisterSection, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -331,6 +310,14 @@ func (p *IncidentManagerProxy) UnregisterSection(
 	ctx context.Context,
 	id int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIncidentManager, MethodIIncidentManagerUnregisterSection)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIIncidentManager+"."+MethodIIncidentManagerUnregisterSection, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIIncidentManager+"."+MethodIIncidentManagerUnregisterSection, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -338,19 +325,13 @@ func (p *IncidentManagerProxy) UnregisterSection(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIncidentManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncidentManager, MethodIIncidentManagerUnregisterSection)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(id)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncidentManager+"."+MethodIIncidentManagerUnregisterSection, _di, _err)
 				}
 			case 0:
@@ -358,13 +339,7 @@ func (p *IncidentManagerProxy) UnregisterSection(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentManager, MethodIIncidentManagerUnregisterSection)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentManager, MethodIIncidentManagerUnregisterSection, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -379,6 +354,14 @@ func (p *IncidentManagerProxy) UnregisterSection(
 func (p *IncidentManagerProxy) SystemRunning(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIncidentManager, MethodIIncidentManagerSystemRunning)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIIncidentManager+"."+MethodIIncidentManagerSystemRunning, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIIncidentManager+"."+MethodIIncidentManagerSystemRunning, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -386,13 +369,18 @@ func (p *IncidentManagerProxy) SystemRunning(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIncidentManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentManager, MethodIIncidentManagerSystemRunning)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentManager, MethodIIncidentManagerSystemRunning, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncidentManager+"."+MethodIIncidentManagerSystemRunning, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -409,6 +397,14 @@ func (p *IncidentManagerProxy) GetIncidentReportList(
 	pkg string,
 	cls string,
 ) (_result []string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIncidentManager, MethodIIncidentManagerGetIncidentReportList)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIncidentManager+"."+MethodIIncidentManagerGetIncidentReportList, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIIncidentManager+"."+MethodIIncidentManagerGetIncidentReportList, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -416,21 +412,14 @@ func (p *IncidentManagerProxy) GetIncidentReportList(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIncidentManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncidentManager, MethodIIncidentManagerGetIncidentReportList)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(pkg)
 		_data.WriteString16(cls)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncidentManager+"."+MethodIIncidentManagerGetIncidentReportList, _di, _err)
 				}
 			case 0:
@@ -440,13 +429,7 @@ func (p *IncidentManagerProxy) GetIncidentReportList(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentManager, MethodIIncidentManagerGetIncidentReportList)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentManager, MethodIIncidentManagerGetIncidentReportList, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -493,6 +476,14 @@ func (p *IncidentManagerProxy) GetIncidentReport(
 	cls string,
 	id string,
 ) (_result IncidentManagerIncidentReport, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIncidentManager, MethodIIncidentManagerGetIncidentReport)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIncidentManager+"."+MethodIIncidentManagerGetIncidentReport, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIIncidentManager+"."+MethodIIncidentManagerGetIncidentReport, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -500,23 +491,15 @@ func (p *IncidentManagerProxy) GetIncidentReport(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIncidentManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncidentManager, MethodIIncidentManagerGetIncidentReport)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(pkg)
 		_data.WriteString16(cls)
 		_data.WriteString16(id)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncidentManager+"."+MethodIIncidentManagerGetIncidentReport, _di, _err)
 				}
 			case 0:
@@ -528,13 +511,7 @@ func (p *IncidentManagerProxy) GetIncidentReport(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentManager, MethodIIncidentManagerGetIncidentReport)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentManager, MethodIIncidentManagerGetIncidentReport, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -573,6 +550,14 @@ func (p *IncidentManagerProxy) DeleteIncidentReports(
 	cls string,
 	id string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIncidentManager, MethodIIncidentManagerDeleteIncidentReports)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIIncidentManager+"."+MethodIIncidentManagerDeleteIncidentReports, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIIncidentManager+"."+MethodIIncidentManagerDeleteIncidentReports, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -580,23 +565,15 @@ func (p *IncidentManagerProxy) DeleteIncidentReports(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIncidentManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncidentManager, MethodIIncidentManagerDeleteIncidentReports)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(pkg)
 		_data.WriteString16(cls)
 		_data.WriteString16(id)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncidentManager+"."+MethodIIncidentManagerDeleteIncidentReports, _di, _err)
 				}
 			case 0:
@@ -608,13 +585,7 @@ func (p *IncidentManagerProxy) DeleteIncidentReports(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentManager, MethodIIncidentManagerDeleteIncidentReports)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentManager, MethodIIncidentManagerDeleteIncidentReports, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -641,6 +612,14 @@ func (p *IncidentManagerProxy) DeleteAllIncidentReports(
 	ctx context.Context,
 	pkg string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIncidentManager, MethodIIncidentManagerDeleteAllIncidentReports)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIIncidentManager+"."+MethodIIncidentManagerDeleteAllIncidentReports, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIIncidentManager+"."+MethodIIncidentManagerDeleteAllIncidentReports, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -648,19 +627,13 @@ func (p *IncidentManagerProxy) DeleteAllIncidentReports(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIncidentManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncidentManager, MethodIIncidentManagerDeleteAllIncidentReports)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(pkg)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncidentManager+"."+MethodIIncidentManagerDeleteAllIncidentReports, _di, _err)
 				}
 			case 0:
@@ -668,13 +641,7 @@ func (p *IncidentManagerProxy) DeleteAllIncidentReports(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentManager, MethodIIncidentManagerDeleteAllIncidentReports)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentManager, MethodIIncidentManagerDeleteAllIncidentReports, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -705,9 +672,49 @@ type IncidentManagerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*IncidentManagerStub)(nil)
+var _ binder.MethodResolver = (*IncidentManagerStub)(nil)
 
 func (s *IncidentManagerStub) Descriptor() string {
 	return DescriptorIIncidentManager
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*IncidentManagerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIIncidentManager {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIIncidentManager, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIIncidentManagerReportIncident:
+		return binder.MethodMetadata{Code: TransactionIIncidentManagerReportIncident, Signature: []string{"Landroid/os/IncidentReportArgs;"}}, nil
+	case MethodIIncidentManagerReportIncidentToStream:
+		return binder.MethodMetadata{Code: TransactionIIncidentManagerReportIncidentToStream, Signature: []string{"Landroid/os/IncidentReportArgs;", "Landroid/os/IIncidentReportStatusListener;", "Ljava/io/FileDescriptor;"}}, nil
+	case MethodIIncidentManagerReportIncidentToDumpstate:
+		return binder.MethodMetadata{Code: TransactionIIncidentManagerReportIncidentToDumpstate, Signature: []string{"Ljava/io/FileDescriptor;", "Landroid/os/IIncidentReportStatusListener;"}}, nil
+	case MethodIIncidentManagerRegisterSection:
+		return binder.MethodMetadata{Code: TransactionIIncidentManagerRegisterSection, Signature: []string{"I", "Ljava/lang/String;", "Landroid/os/IIncidentDumpCallback;"}}, nil
+	case MethodIIncidentManagerUnregisterSection:
+		return binder.MethodMetadata{Code: TransactionIIncidentManagerUnregisterSection, Signature: []string{"I"}}, nil
+	case MethodIIncidentManagerSystemRunning:
+		return binder.MethodMetadata{Code: TransactionIIncidentManagerSystemRunning, Signature: []string{}}, nil
+	case MethodIIncidentManagerGetIncidentReportList:
+		return binder.MethodMetadata{Code: TransactionIIncidentManagerGetIncidentReportList, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIIncidentManagerGetIncidentReport:
+		return binder.MethodMetadata{Code: TransactionIIncidentManagerGetIncidentReport, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIIncidentManagerDeleteIncidentReports:
+		return binder.MethodMetadata{Code: TransactionIIncidentManagerDeleteIncidentReports, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIIncidentManagerDeleteAllIncidentReports:
+		return binder.MethodMetadata{Code: TransactionIIncidentManagerDeleteAllIncidentReports, Signature: []string{"Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *IncidentManagerStub) OnTransaction(

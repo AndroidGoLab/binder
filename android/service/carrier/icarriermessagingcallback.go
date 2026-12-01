@@ -56,6 +56,14 @@ func (p *CarrierMessagingCallbackProxy) OnFilterComplete(
 	ctx context.Context,
 	result int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnFilterComplete)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnFilterComplete, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnFilterComplete, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -63,19 +71,13 @@ func (p *CarrierMessagingCallbackProxy) OnFilterComplete(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICarrierMessagingCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnFilterComplete)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(result)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnFilterComplete, _di, _err)
 				}
 			case 0:
@@ -83,13 +85,7 @@ func (p *CarrierMessagingCallbackProxy) OnFilterComplete(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnFilterComplete)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnFilterComplete, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -106,6 +102,14 @@ func (p *CarrierMessagingCallbackProxy) OnSendSmsComplete(
 	result int32,
 	messageRef int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnSendSmsComplete)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnSendSmsComplete, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnSendSmsComplete, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -113,21 +117,14 @@ func (p *CarrierMessagingCallbackProxy) OnSendSmsComplete(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICarrierMessagingCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnSendSmsComplete)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(result)
 		_data.WriteInt32(messageRef)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnSendSmsComplete, _di, _err)
 				}
 			case 0:
@@ -137,13 +134,7 @@ func (p *CarrierMessagingCallbackProxy) OnSendSmsComplete(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnSendSmsComplete)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnSendSmsComplete, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -160,6 +151,14 @@ func (p *CarrierMessagingCallbackProxy) OnSendMultipartSmsComplete(
 	result int32,
 	messageRefs []int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnSendMultipartSmsComplete)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnSendMultipartSmsComplete, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "[I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnSendMultipartSmsComplete, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -167,13 +166,7 @@ func (p *CarrierMessagingCallbackProxy) OnSendMultipartSmsComplete(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICarrierMessagingCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnSendMultipartSmsComplete)
-	_compiledDescs := []string{
-		"I",
-		"[I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(result)
 		if messageRefs == nil {
 			_data.WriteInt32(-1)
@@ -184,11 +177,10 @@ func (p *CarrierMessagingCallbackProxy) OnSendMultipartSmsComplete(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnSendMultipartSmsComplete, _di, _err)
 				}
 			case 0:
@@ -205,13 +197,7 @@ func (p *CarrierMessagingCallbackProxy) OnSendMultipartSmsComplete(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnSendMultipartSmsComplete)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnSendMultipartSmsComplete, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -228,6 +214,14 @@ func (p *CarrierMessagingCallbackProxy) OnSendMmsComplete(
 	result int32,
 	sendConfPdu []byte,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnSendMmsComplete)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnSendMmsComplete, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnSendMmsComplete, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -235,21 +229,14 @@ func (p *CarrierMessagingCallbackProxy) OnSendMmsComplete(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICarrierMessagingCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnSendMmsComplete)
-	_compiledDescs := []string{
-		"I",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(result)
 		_data.WriteByteArray(sendConfPdu)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnSendMmsComplete, _di, _err)
 				}
 			case 0:
@@ -259,13 +246,7 @@ func (p *CarrierMessagingCallbackProxy) OnSendMmsComplete(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnSendMmsComplete)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnSendMmsComplete, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -281,6 +262,14 @@ func (p *CarrierMessagingCallbackProxy) OnDownloadMmsComplete(
 	ctx context.Context,
 	result int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnDownloadMmsComplete)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnDownloadMmsComplete, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnDownloadMmsComplete, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -288,19 +277,13 @@ func (p *CarrierMessagingCallbackProxy) OnDownloadMmsComplete(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICarrierMessagingCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnDownloadMmsComplete)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(result)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICarrierMessagingCallback+"."+MethodICarrierMessagingCallbackOnDownloadMmsComplete, _di, _err)
 				}
 			case 0:
@@ -308,13 +291,7 @@ func (p *CarrierMessagingCallbackProxy) OnDownloadMmsComplete(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnDownloadMmsComplete)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierMessagingCallback, MethodICarrierMessagingCallbackOnDownloadMmsComplete, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -334,9 +311,39 @@ type CarrierMessagingCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*CarrierMessagingCallbackStub)(nil)
+var _ binder.MethodResolver = (*CarrierMessagingCallbackStub)(nil)
 
 func (s *CarrierMessagingCallbackStub) Descriptor() string {
 	return DescriptorICarrierMessagingCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*CarrierMessagingCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorICarrierMessagingCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorICarrierMessagingCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodICarrierMessagingCallbackOnFilterComplete:
+		return binder.MethodMetadata{Code: TransactionICarrierMessagingCallbackOnFilterComplete, Signature: []string{"I"}}, nil
+	case MethodICarrierMessagingCallbackOnSendSmsComplete:
+		return binder.MethodMetadata{Code: TransactionICarrierMessagingCallbackOnSendSmsComplete, Signature: []string{"I", "I"}}, nil
+	case MethodICarrierMessagingCallbackOnSendMultipartSmsComplete:
+		return binder.MethodMetadata{Code: TransactionICarrierMessagingCallbackOnSendMultipartSmsComplete, Signature: []string{"I", "[I"}}, nil
+	case MethodICarrierMessagingCallbackOnSendMmsComplete:
+		return binder.MethodMetadata{Code: TransactionICarrierMessagingCallbackOnSendMmsComplete, Signature: []string{"I", "[B"}}, nil
+	case MethodICarrierMessagingCallbackOnDownloadMmsComplete:
+		return binder.MethodMetadata{Code: TransactionICarrierMessagingCallbackOnDownloadMmsComplete, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *CarrierMessagingCallbackStub) OnTransaction(

@@ -44,6 +44,14 @@ func (p *GarbageCollectCallbackProxy) OnFinish(
 	ctx context.Context,
 	result Result,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIGarbageCollectCallback, MethodIGarbageCollectCallbackOnFinish, binder.MethodMetadata{Code: TransactionIGarbageCollectCallbackOnFinish, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGarbageCollectCallback+"."+MethodIGarbageCollectCallbackOnFinish, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGarbageCollectCallback+"."+MethodIGarbageCollectCallbackOnFinish, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -51,19 +59,13 @@ func (p *GarbageCollectCallbackProxy) OnFinish(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGarbageCollectCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGarbageCollectCallback, MethodIGarbageCollectCallbackOnFinish)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(result))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGarbageCollectCallback+"."+MethodIGarbageCollectCallbackOnFinish, _di, _err)
 				}
 			case 0:
@@ -71,13 +73,7 @@ func (p *GarbageCollectCallbackProxy) OnFinish(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGarbageCollectCallback, MethodIGarbageCollectCallbackOnFinish, TransactionIGarbageCollectCallbackOnFinish)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGarbageCollectCallback, MethodIGarbageCollectCallbackOnFinish, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -97,9 +93,31 @@ type GarbageCollectCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*GarbageCollectCallbackStub)(nil)
+var _ binder.MethodResolver = (*GarbageCollectCallbackStub)(nil)
 
 func (s *GarbageCollectCallbackStub) Descriptor() string {
 	return DescriptorIGarbageCollectCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*GarbageCollectCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIGarbageCollectCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIGarbageCollectCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIGarbageCollectCallbackOnFinish:
+		return binder.MethodMetadata{Code: TransactionIGarbageCollectCallbackOnFinish, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *GarbageCollectCallbackStub) OnTransaction(

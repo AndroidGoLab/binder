@@ -44,6 +44,14 @@ func (p *IncidentDumpCallbackProxy) OnDumpSection(
 	ctx context.Context,
 	fd int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIncidentDumpCallback, MethodIIncidentDumpCallbackOnDumpSection)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIIncidentDumpCallback+"."+MethodIIncidentDumpCallbackOnDumpSection, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/ParcelFileDescriptor;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIIncidentDumpCallback+"."+MethodIIncidentDumpCallbackOnDumpSection, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -51,19 +59,13 @@ func (p *IncidentDumpCallbackProxy) OnDumpSection(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIncidentDumpCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncidentDumpCallback, MethodIIncidentDumpCallbackOnDumpSection)
-	_compiledDescs := []string{
-		"Landroid/os/ParcelFileDescriptor;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteParcelFileDescriptor(fd)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncidentDumpCallback+"."+MethodIIncidentDumpCallbackOnDumpSection, _di, _err)
 				}
 			case 0:
@@ -71,13 +73,7 @@ func (p *IncidentDumpCallbackProxy) OnDumpSection(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentDumpCallback, MethodIIncidentDumpCallbackOnDumpSection)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentDumpCallback, MethodIIncidentDumpCallbackOnDumpSection, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -97,9 +93,31 @@ type IncidentDumpCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*IncidentDumpCallbackStub)(nil)
+var _ binder.MethodResolver = (*IncidentDumpCallbackStub)(nil)
 
 func (s *IncidentDumpCallbackStub) Descriptor() string {
 	return DescriptorIIncidentDumpCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*IncidentDumpCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIIncidentDumpCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIIncidentDumpCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIIncidentDumpCallbackOnDumpSection:
+		return binder.MethodMetadata{Code: TransactionIIncidentDumpCallbackOnDumpSection, Signature: []string{"Landroid/os/ParcelFileDescriptor;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *IncidentDumpCallbackStub) OnTransaction(

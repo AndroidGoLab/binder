@@ -61,6 +61,14 @@ func (p *ImsRegistrationCallbackProxy) OnRegistered(
 	ctx context.Context,
 	attr ims.ImsRegistrationAttributes,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnRegistered)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsRegistrationCallback+"."+MethodIImsRegistrationCallbackOnRegistered, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/ims/ImsRegistrationAttributes;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsRegistrationCallback+"."+MethodIImsRegistrationCallbackOnRegistered, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -68,22 +76,16 @@ func (p *ImsRegistrationCallbackProxy) OnRegistered(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsRegistrationCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnRegistered)
-	_compiledDescs := []string{
-		"Landroid/telephony/ims/ImsRegistrationAttributes;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := attr.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsRegistrationCallback+"."+MethodIImsRegistrationCallbackOnRegistered, _di, _err)
 				}
 			case 0:
@@ -94,13 +96,7 @@ func (p *ImsRegistrationCallbackProxy) OnRegistered(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnRegistered)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnRegistered, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -116,6 +112,14 @@ func (p *ImsRegistrationCallbackProxy) OnRegistering(
 	ctx context.Context,
 	attr ims.ImsRegistrationAttributes,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnRegistering)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsRegistrationCallback+"."+MethodIImsRegistrationCallbackOnRegistering, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/ims/ImsRegistrationAttributes;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsRegistrationCallback+"."+MethodIImsRegistrationCallbackOnRegistering, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -123,22 +127,16 @@ func (p *ImsRegistrationCallbackProxy) OnRegistering(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsRegistrationCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnRegistering)
-	_compiledDescs := []string{
-		"Landroid/telephony/ims/ImsRegistrationAttributes;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := attr.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsRegistrationCallback+"."+MethodIImsRegistrationCallbackOnRegistering, _di, _err)
 				}
 			case 0:
@@ -149,13 +147,7 @@ func (p *ImsRegistrationCallbackProxy) OnRegistering(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnRegistering)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnRegistering, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -173,6 +165,14 @@ func (p *ImsRegistrationCallbackProxy) OnDeregistered(
 	suggestedAction int32,
 	imsRadioTech int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnDeregistered)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsRegistrationCallback+"."+MethodIImsRegistrationCallbackOnDeregistered, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/ims/ImsReasonInfo;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsRegistrationCallback+"."+MethodIImsRegistrationCallbackOnDeregistered, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -180,14 +180,7 @@ func (p *ImsRegistrationCallbackProxy) OnDeregistered(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsRegistrationCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnDeregistered)
-	_compiledDescs := []string{
-		"Landroid/telephony/ims/ImsReasonInfo;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -195,11 +188,10 @@ func (p *ImsRegistrationCallbackProxy) OnDeregistered(
 		_data.WriteInt32(suggestedAction)
 		_data.WriteInt32(imsRadioTech)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsRegistrationCallback+"."+MethodIImsRegistrationCallbackOnDeregistered, _di, _err)
 				}
 			case 0:
@@ -214,13 +206,7 @@ func (p *ImsRegistrationCallbackProxy) OnDeregistered(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnDeregistered)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnDeregistered, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -239,6 +225,14 @@ func (p *ImsRegistrationCallbackProxy) OnDeregisteredWithDetails(
 	imsRadioTech int32,
 	detail ims.SipDetails,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnDeregisteredWithDetails)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsRegistrationCallback+"."+MethodIImsRegistrationCallbackOnDeregisteredWithDetails, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/ims/ImsReasonInfo;", "I", "I", "Landroid/telephony/ims/SipDetails;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsRegistrationCallback+"."+MethodIImsRegistrationCallbackOnDeregisteredWithDetails, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -246,15 +240,7 @@ func (p *ImsRegistrationCallbackProxy) OnDeregisteredWithDetails(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsRegistrationCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnDeregisteredWithDetails)
-	_compiledDescs := []string{
-		"Landroid/telephony/ims/ImsReasonInfo;",
-		"I",
-		"I",
-		"Landroid/telephony/ims/SipDetails;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -266,11 +252,10 @@ func (p *ImsRegistrationCallbackProxy) OnDeregisteredWithDetails(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsRegistrationCallback+"."+MethodIImsRegistrationCallbackOnDeregisteredWithDetails, _di, _err)
 				}
 			case 0:
@@ -290,13 +275,7 @@ func (p *ImsRegistrationCallbackProxy) OnDeregisteredWithDetails(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnDeregisteredWithDetails)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnDeregisteredWithDetails, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -313,6 +292,14 @@ func (p *ImsRegistrationCallbackProxy) OnTechnologyChangeFailed(
 	imsRadioTech int32,
 	info ims.ImsReasonInfo,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnTechnologyChangeFailed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsRegistrationCallback+"."+MethodIImsRegistrationCallbackOnTechnologyChangeFailed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/telephony/ims/ImsReasonInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsRegistrationCallback+"."+MethodIImsRegistrationCallbackOnTechnologyChangeFailed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -320,24 +307,17 @@ func (p *ImsRegistrationCallbackProxy) OnTechnologyChangeFailed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsRegistrationCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnTechnologyChangeFailed)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/telephony/ims/ImsReasonInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(imsRadioTech)
 		_data.WriteInt32(1)
 		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsRegistrationCallback+"."+MethodIImsRegistrationCallbackOnTechnologyChangeFailed, _di, _err)
 				}
 			case 0:
@@ -350,13 +330,7 @@ func (p *ImsRegistrationCallbackProxy) OnTechnologyChangeFailed(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnTechnologyChangeFailed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnTechnologyChangeFailed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -372,24 +346,27 @@ func (p *ImsRegistrationCallbackProxy) OnSubscriberAssociatedUriChanged(
 	ctx context.Context,
 	uris []types.Uri,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnSubscriberAssociatedUriChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsRegistrationCallback+"."+MethodIImsRegistrationCallbackOnSubscriberAssociatedUriChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[Landroid/net/Uri;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsRegistrationCallback+"."+MethodIImsRegistrationCallbackOnSubscriberAssociatedUriChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRegistrationCallback+"."+MethodIImsRegistrationCallbackOnSubscriberAssociatedUriChanged, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIImsRegistrationCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnSubscriberAssociatedUriChanged)
-	_compiledDescs := []string{
-		"[Landroid/net/Uri;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if uris == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -402,11 +379,10 @@ func (p *ImsRegistrationCallbackProxy) OnSubscriberAssociatedUriChanged(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsRegistrationCallback+"."+MethodIImsRegistrationCallbackOnSubscriberAssociatedUriChanged, _di, _err)
 				}
 			case 0:
@@ -424,13 +400,7 @@ func (p *ImsRegistrationCallbackProxy) OnSubscriberAssociatedUriChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnSubscriberAssociatedUriChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRegistrationCallback, MethodIImsRegistrationCallbackOnSubscriberAssociatedUriChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -450,9 +420,41 @@ type ImsRegistrationCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ImsRegistrationCallbackStub)(nil)
+var _ binder.MethodResolver = (*ImsRegistrationCallbackStub)(nil)
 
 func (s *ImsRegistrationCallbackStub) Descriptor() string {
 	return DescriptorIImsRegistrationCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ImsRegistrationCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIImsRegistrationCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIImsRegistrationCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIImsRegistrationCallbackOnRegistered:
+		return binder.MethodMetadata{Code: TransactionIImsRegistrationCallbackOnRegistered, Signature: []string{"Landroid/telephony/ims/ImsRegistrationAttributes;"}}, nil
+	case MethodIImsRegistrationCallbackOnRegistering:
+		return binder.MethodMetadata{Code: TransactionIImsRegistrationCallbackOnRegistering, Signature: []string{"Landroid/telephony/ims/ImsRegistrationAttributes;"}}, nil
+	case MethodIImsRegistrationCallbackOnDeregistered:
+		return binder.MethodMetadata{Code: TransactionIImsRegistrationCallbackOnDeregistered, Signature: []string{"Landroid/telephony/ims/ImsReasonInfo;", "I", "I"}}, nil
+	case MethodIImsRegistrationCallbackOnDeregisteredWithDetails:
+		return binder.MethodMetadata{Code: TransactionIImsRegistrationCallbackOnDeregisteredWithDetails, Signature: []string{"Landroid/telephony/ims/ImsReasonInfo;", "I", "I", "Landroid/telephony/ims/SipDetails;"}}, nil
+	case MethodIImsRegistrationCallbackOnTechnologyChangeFailed:
+		return binder.MethodMetadata{Code: TransactionIImsRegistrationCallbackOnTechnologyChangeFailed, Signature: []string{"I", "Landroid/telephony/ims/ImsReasonInfo;"}}, nil
+	case MethodIImsRegistrationCallbackOnSubscriberAssociatedUriChanged:
+		return binder.MethodMetadata{Code: TransactionIImsRegistrationCallbackOnSubscriberAssociatedUriChanged, Signature: []string{"[Landroid/net/Uri;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ImsRegistrationCallbackStub) OnTransaction(

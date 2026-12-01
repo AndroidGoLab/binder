@@ -55,6 +55,14 @@ func (p *SendMgmtFrameEventProxy) OnAck(
 	ctx context.Context,
 	elapsedTimeMs int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISendMgmtFrameEvent, MethodISendMgmtFrameEventOnAck)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISendMgmtFrameEvent+"."+MethodISendMgmtFrameEventOnAck, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISendMgmtFrameEvent+"."+MethodISendMgmtFrameEventOnAck, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -62,19 +70,13 @@ func (p *SendMgmtFrameEventProxy) OnAck(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISendMgmtFrameEvent)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISendMgmtFrameEvent, MethodISendMgmtFrameEventOnAck)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(elapsedTimeMs)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISendMgmtFrameEvent+"."+MethodISendMgmtFrameEventOnAck, _di, _err)
 				}
 			case 0:
@@ -82,13 +84,7 @@ func (p *SendMgmtFrameEventProxy) OnAck(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISendMgmtFrameEvent, MethodISendMgmtFrameEventOnAck)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISendMgmtFrameEvent, MethodISendMgmtFrameEventOnAck, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -104,6 +100,14 @@ func (p *SendMgmtFrameEventProxy) OnFailure(
 	ctx context.Context,
 	reason int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISendMgmtFrameEvent, MethodISendMgmtFrameEventOnFailure)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISendMgmtFrameEvent+"."+MethodISendMgmtFrameEventOnFailure, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISendMgmtFrameEvent+"."+MethodISendMgmtFrameEventOnFailure, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -111,19 +115,13 @@ func (p *SendMgmtFrameEventProxy) OnFailure(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISendMgmtFrameEvent)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISendMgmtFrameEvent, MethodISendMgmtFrameEventOnFailure)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(reason)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISendMgmtFrameEvent+"."+MethodISendMgmtFrameEventOnFailure, _di, _err)
 				}
 			case 0:
@@ -131,13 +129,7 @@ func (p *SendMgmtFrameEventProxy) OnFailure(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISendMgmtFrameEvent, MethodISendMgmtFrameEventOnFailure)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISendMgmtFrameEvent, MethodISendMgmtFrameEventOnFailure, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -157,9 +149,33 @@ type SendMgmtFrameEventStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SendMgmtFrameEventStub)(nil)
+var _ binder.MethodResolver = (*SendMgmtFrameEventStub)(nil)
 
 func (s *SendMgmtFrameEventStub) Descriptor() string {
 	return DescriptorISendMgmtFrameEvent
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SendMgmtFrameEventStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISendMgmtFrameEvent {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISendMgmtFrameEvent, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISendMgmtFrameEventOnAck:
+		return binder.MethodMetadata{Code: TransactionISendMgmtFrameEventOnAck, Signature: []string{"I"}}, nil
+	case MethodISendMgmtFrameEventOnFailure:
+		return binder.MethodMetadata{Code: TransactionISendMgmtFrameEventOnFailure, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SendMgmtFrameEventStub) OnTransaction(

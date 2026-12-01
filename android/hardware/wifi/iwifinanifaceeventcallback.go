@@ -155,6 +155,14 @@ func (p *WifiNanIfaceEventCallbackProxy) EventClusterEvent(
 	ctx context.Context,
 	event NanClusterEventInd,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventClusterEvent, binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackEventClusterEvent, Signature: []string{"Landroid/hardware/wifi/NanClusterEventInd;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackEventClusterEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/wifi/NanClusterEventInd;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackEventClusterEvent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -162,22 +170,16 @@ func (p *WifiNanIfaceEventCallbackProxy) EventClusterEvent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiNanIfaceEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventClusterEvent)
-	_compiledDescs := []string{
-		"Landroid/hardware/wifi/NanClusterEventInd;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackEventClusterEvent, _di, _err)
 				}
 			case 0:
@@ -188,13 +190,7 @@ func (p *WifiNanIfaceEventCallbackProxy) EventClusterEvent(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventClusterEvent, TransactionIWifiNanIfaceEventCallbackEventClusterEvent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventClusterEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -210,6 +206,14 @@ func (p *WifiNanIfaceEventCallbackProxy) EventDataPathConfirm(
 	ctx context.Context,
 	event NanDataPathConfirmInd,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventDataPathConfirm, binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackEventDataPathConfirm, Signature: []string{"Landroid/hardware/wifi/NanDataPathConfirmInd;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackEventDataPathConfirm, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/wifi/NanDataPathConfirmInd;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackEventDataPathConfirm, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -217,22 +221,16 @@ func (p *WifiNanIfaceEventCallbackProxy) EventDataPathConfirm(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiNanIfaceEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventDataPathConfirm)
-	_compiledDescs := []string{
-		"Landroid/hardware/wifi/NanDataPathConfirmInd;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackEventDataPathConfirm, _di, _err)
 				}
 			case 0:
@@ -243,13 +241,7 @@ func (p *WifiNanIfaceEventCallbackProxy) EventDataPathConfirm(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventDataPathConfirm, TransactionIWifiNanIfaceEventCallbackEventDataPathConfirm)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventDataPathConfirm, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -265,6 +257,14 @@ func (p *WifiNanIfaceEventCallbackProxy) EventDataPathRequest(
 	ctx context.Context,
 	event NanDataPathRequestInd,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventDataPathRequest, binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackEventDataPathRequest, Signature: []string{"Landroid/hardware/wifi/NanDataPathRequestInd;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackEventDataPathRequest, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/wifi/NanDataPathRequestInd;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackEventDataPathRequest, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -272,22 +272,16 @@ func (p *WifiNanIfaceEventCallbackProxy) EventDataPathRequest(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiNanIfaceEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventDataPathRequest)
-	_compiledDescs := []string{
-		"Landroid/hardware/wifi/NanDataPathRequestInd;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackEventDataPathRequest, _di, _err)
 				}
 			case 0:
@@ -298,13 +292,7 @@ func (p *WifiNanIfaceEventCallbackProxy) EventDataPathRequest(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventDataPathRequest, TransactionIWifiNanIfaceEventCallbackEventDataPathRequest)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventDataPathRequest, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -320,6 +308,14 @@ func (p *WifiNanIfaceEventCallbackProxy) EventDataPathScheduleUpdate(
 	ctx context.Context,
 	event NanDataPathScheduleUpdateInd,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventDataPathScheduleUpdate, binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackEventDataPathScheduleUpdate, Signature: []string{"Landroid/hardware/wifi/NanDataPathScheduleUpdateInd;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackEventDataPathScheduleUpdate, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/wifi/NanDataPathScheduleUpdateInd;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackEventDataPathScheduleUpdate, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -327,22 +323,16 @@ func (p *WifiNanIfaceEventCallbackProxy) EventDataPathScheduleUpdate(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiNanIfaceEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventDataPathScheduleUpdate)
-	_compiledDescs := []string{
-		"Landroid/hardware/wifi/NanDataPathScheduleUpdateInd;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackEventDataPathScheduleUpdate, _di, _err)
 				}
 			case 0:
@@ -353,13 +343,7 @@ func (p *WifiNanIfaceEventCallbackProxy) EventDataPathScheduleUpdate(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventDataPathScheduleUpdate, TransactionIWifiNanIfaceEventCallbackEventDataPathScheduleUpdate)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventDataPathScheduleUpdate, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -375,6 +359,14 @@ func (p *WifiNanIfaceEventCallbackProxy) EventDataPathTerminated(
 	ctx context.Context,
 	ndpInstanceId int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventDataPathTerminated, binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackEventDataPathTerminated, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackEventDataPathTerminated, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackEventDataPathTerminated, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -382,19 +374,13 @@ func (p *WifiNanIfaceEventCallbackProxy) EventDataPathTerminated(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiNanIfaceEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventDataPathTerminated)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(ndpInstanceId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackEventDataPathTerminated, _di, _err)
 				}
 			case 0:
@@ -402,13 +388,7 @@ func (p *WifiNanIfaceEventCallbackProxy) EventDataPathTerminated(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventDataPathTerminated, TransactionIWifiNanIfaceEventCallbackEventDataPathTerminated)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventDataPathTerminated, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -424,6 +404,14 @@ func (p *WifiNanIfaceEventCallbackProxy) EventDisabled(
 	ctx context.Context,
 	status NanStatus,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventDisabled, binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackEventDisabled, Signature: []string{"Landroid/hardware/wifi/NanStatus;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackEventDisabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/wifi/NanStatus;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackEventDisabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -431,22 +419,16 @@ func (p *WifiNanIfaceEventCallbackProxy) EventDisabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiNanIfaceEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventDisabled)
-	_compiledDescs := []string{
-		"Landroid/hardware/wifi/NanStatus;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := status.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackEventDisabled, _di, _err)
 				}
 			case 0:
@@ -457,13 +439,7 @@ func (p *WifiNanIfaceEventCallbackProxy) EventDisabled(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventDisabled, TransactionIWifiNanIfaceEventCallbackEventDisabled)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventDisabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -479,6 +455,14 @@ func (p *WifiNanIfaceEventCallbackProxy) EventFollowupReceived(
 	ctx context.Context,
 	event NanFollowupReceivedInd,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventFollowupReceived, binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackEventFollowupReceived, Signature: []string{"Landroid/hardware/wifi/NanFollowupReceivedInd;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackEventFollowupReceived, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/wifi/NanFollowupReceivedInd;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackEventFollowupReceived, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -486,22 +470,16 @@ func (p *WifiNanIfaceEventCallbackProxy) EventFollowupReceived(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiNanIfaceEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventFollowupReceived)
-	_compiledDescs := []string{
-		"Landroid/hardware/wifi/NanFollowupReceivedInd;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackEventFollowupReceived, _di, _err)
 				}
 			case 0:
@@ -512,13 +490,7 @@ func (p *WifiNanIfaceEventCallbackProxy) EventFollowupReceived(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventFollowupReceived, TransactionIWifiNanIfaceEventCallbackEventFollowupReceived)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventFollowupReceived, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -534,6 +506,14 @@ func (p *WifiNanIfaceEventCallbackProxy) EventMatch(
 	ctx context.Context,
 	event NanMatchInd,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventMatch, binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackEventMatch, Signature: []string{"Landroid/hardware/wifi/NanMatchInd;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackEventMatch, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/wifi/NanMatchInd;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackEventMatch, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -541,22 +521,16 @@ func (p *WifiNanIfaceEventCallbackProxy) EventMatch(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiNanIfaceEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventMatch)
-	_compiledDescs := []string{
-		"Landroid/hardware/wifi/NanMatchInd;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackEventMatch, _di, _err)
 				}
 			case 0:
@@ -567,13 +541,7 @@ func (p *WifiNanIfaceEventCallbackProxy) EventMatch(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventMatch, TransactionIWifiNanIfaceEventCallbackEventMatch)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventMatch, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -590,6 +558,14 @@ func (p *WifiNanIfaceEventCallbackProxy) EventMatchExpired(
 	discoverySessionId byte,
 	peerId int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventMatchExpired, binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackEventMatchExpired, Signature: []string{"B", "I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackEventMatchExpired, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"B", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackEventMatchExpired, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -597,21 +573,14 @@ func (p *WifiNanIfaceEventCallbackProxy) EventMatchExpired(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiNanIfaceEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventMatchExpired)
-	_compiledDescs := []string{
-		"B",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WritePaddedByte(discoverySessionId)
 		_data.WriteInt32(peerId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackEventMatchExpired, _di, _err)
 				}
 			case 0:
@@ -621,13 +590,7 @@ func (p *WifiNanIfaceEventCallbackProxy) EventMatchExpired(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventMatchExpired, TransactionIWifiNanIfaceEventCallbackEventMatchExpired)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventMatchExpired, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -644,6 +607,14 @@ func (p *WifiNanIfaceEventCallbackProxy) EventPublishTerminated(
 	sessionId byte,
 	status NanStatus,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventPublishTerminated, binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackEventPublishTerminated, Signature: []string{"B", "Landroid/hardware/wifi/NanStatus;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackEventPublishTerminated, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"B", "Landroid/hardware/wifi/NanStatus;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackEventPublishTerminated, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -651,24 +622,17 @@ func (p *WifiNanIfaceEventCallbackProxy) EventPublishTerminated(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiNanIfaceEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventPublishTerminated)
-	_compiledDescs := []string{
-		"B",
-		"Landroid/hardware/wifi/NanStatus;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WritePaddedByte(sessionId)
 		_data.WriteInt32(1)
 		if _err := status.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackEventPublishTerminated, _di, _err)
 				}
 			case 0:
@@ -681,13 +645,7 @@ func (p *WifiNanIfaceEventCallbackProxy) EventPublishTerminated(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventPublishTerminated, TransactionIWifiNanIfaceEventCallbackEventPublishTerminated)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventPublishTerminated, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -704,6 +662,14 @@ func (p *WifiNanIfaceEventCallbackProxy) EventSubscribeTerminated(
 	sessionId byte,
 	status NanStatus,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventSubscribeTerminated, binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackEventSubscribeTerminated, Signature: []string{"B", "Landroid/hardware/wifi/NanStatus;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackEventSubscribeTerminated, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"B", "Landroid/hardware/wifi/NanStatus;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackEventSubscribeTerminated, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -711,24 +677,17 @@ func (p *WifiNanIfaceEventCallbackProxy) EventSubscribeTerminated(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiNanIfaceEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventSubscribeTerminated)
-	_compiledDescs := []string{
-		"B",
-		"Landroid/hardware/wifi/NanStatus;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WritePaddedByte(sessionId)
 		_data.WriteInt32(1)
 		if _err := status.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackEventSubscribeTerminated, _di, _err)
 				}
 			case 0:
@@ -741,13 +700,7 @@ func (p *WifiNanIfaceEventCallbackProxy) EventSubscribeTerminated(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventSubscribeTerminated, TransactionIWifiNanIfaceEventCallbackEventSubscribeTerminated)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventSubscribeTerminated, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -764,6 +717,14 @@ func (p *WifiNanIfaceEventCallbackProxy) EventTransmitFollowup(
 	id uint16,
 	status NanStatus,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventTransmitFollowup, binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackEventTransmitFollowup, Signature: []string{"C", "Landroid/hardware/wifi/NanStatus;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackEventTransmitFollowup, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"C", "Landroid/hardware/wifi/NanStatus;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackEventTransmitFollowup, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -771,24 +732,17 @@ func (p *WifiNanIfaceEventCallbackProxy) EventTransmitFollowup(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiNanIfaceEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventTransmitFollowup)
-	_compiledDescs := []string{
-		"C",
-		"Landroid/hardware/wifi/NanStatus;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(id))
 		_data.WriteInt32(1)
 		if _err := status.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackEventTransmitFollowup, _di, _err)
 				}
 			case 0:
@@ -801,13 +755,7 @@ func (p *WifiNanIfaceEventCallbackProxy) EventTransmitFollowup(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventTransmitFollowup, TransactionIWifiNanIfaceEventCallbackEventTransmitFollowup)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventTransmitFollowup, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -823,6 +771,14 @@ func (p *WifiNanIfaceEventCallbackProxy) EventSuspensionModeChanged(
 	ctx context.Context,
 	event NanSuspensionModeChangeInd,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventSuspensionModeChanged, binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackEventSuspensionModeChanged, Signature: []string{"Landroid/hardware/wifi/NanSuspensionModeChangeInd;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackEventSuspensionModeChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/wifi/NanSuspensionModeChangeInd;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackEventSuspensionModeChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -830,22 +786,16 @@ func (p *WifiNanIfaceEventCallbackProxy) EventSuspensionModeChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiNanIfaceEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventSuspensionModeChanged)
-	_compiledDescs := []string{
-		"Landroid/hardware/wifi/NanSuspensionModeChangeInd;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackEventSuspensionModeChanged, _di, _err)
 				}
 			case 0:
@@ -856,13 +806,7 @@ func (p *WifiNanIfaceEventCallbackProxy) EventSuspensionModeChanged(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventSuspensionModeChanged, TransactionIWifiNanIfaceEventCallbackEventSuspensionModeChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventSuspensionModeChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -880,6 +824,14 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyCapabilitiesResponse(
 	status NanStatus,
 	capabilities NanCapabilities,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyCapabilitiesResponse, binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackNotifyCapabilitiesResponse, Signature: []string{"C", "Landroid/hardware/wifi/NanStatus;", "Landroid/hardware/wifi/NanCapabilities;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyCapabilitiesResponse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"C", "Landroid/hardware/wifi/NanStatus;", "Landroid/hardware/wifi/NanCapabilities;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyCapabilitiesResponse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -887,14 +839,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyCapabilitiesResponse(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiNanIfaceEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyCapabilitiesResponse)
-	_compiledDescs := []string{
-		"C",
-		"Landroid/hardware/wifi/NanStatus;",
-		"Landroid/hardware/wifi/NanCapabilities;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(id))
 		_data.WriteInt32(1)
 		if _err := status.MarshalParcel(ctx, _data); _err != nil {
@@ -905,11 +850,10 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyCapabilitiesResponse(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyCapabilitiesResponse, _di, _err)
 				}
 			case 0:
@@ -927,13 +871,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyCapabilitiesResponse(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyCapabilitiesResponse, TransactionIWifiNanIfaceEventCallbackNotifyCapabilitiesResponse)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyCapabilitiesResponse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -950,6 +888,14 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyConfigResponse(
 	id uint16,
 	status NanStatus,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyConfigResponse, binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackNotifyConfigResponse, Signature: []string{"C", "Landroid/hardware/wifi/NanStatus;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyConfigResponse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"C", "Landroid/hardware/wifi/NanStatus;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyConfigResponse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -957,24 +903,17 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyConfigResponse(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiNanIfaceEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyConfigResponse)
-	_compiledDescs := []string{
-		"C",
-		"Landroid/hardware/wifi/NanStatus;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(id))
 		_data.WriteInt32(1)
 		if _err := status.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyConfigResponse, _di, _err)
 				}
 			case 0:
@@ -987,13 +926,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyConfigResponse(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyConfigResponse, TransactionIWifiNanIfaceEventCallbackNotifyConfigResponse)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyConfigResponse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1010,6 +943,14 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyCreateDataInterfaceResponse(
 	id uint16,
 	status NanStatus,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyCreateDataInterfaceResponse, binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackNotifyCreateDataInterfaceResponse, Signature: []string{"C", "Landroid/hardware/wifi/NanStatus;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyCreateDataInterfaceResponse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"C", "Landroid/hardware/wifi/NanStatus;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyCreateDataInterfaceResponse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1017,24 +958,17 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyCreateDataInterfaceResponse(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiNanIfaceEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyCreateDataInterfaceResponse)
-	_compiledDescs := []string{
-		"C",
-		"Landroid/hardware/wifi/NanStatus;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(id))
 		_data.WriteInt32(1)
 		if _err := status.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyCreateDataInterfaceResponse, _di, _err)
 				}
 			case 0:
@@ -1047,13 +981,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyCreateDataInterfaceResponse(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyCreateDataInterfaceResponse, TransactionIWifiNanIfaceEventCallbackNotifyCreateDataInterfaceResponse)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyCreateDataInterfaceResponse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1070,6 +998,14 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyDeleteDataInterfaceResponse(
 	id uint16,
 	status NanStatus,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyDeleteDataInterfaceResponse, binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackNotifyDeleteDataInterfaceResponse, Signature: []string{"C", "Landroid/hardware/wifi/NanStatus;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyDeleteDataInterfaceResponse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"C", "Landroid/hardware/wifi/NanStatus;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyDeleteDataInterfaceResponse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1077,24 +1013,17 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyDeleteDataInterfaceResponse(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiNanIfaceEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyDeleteDataInterfaceResponse)
-	_compiledDescs := []string{
-		"C",
-		"Landroid/hardware/wifi/NanStatus;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(id))
 		_data.WriteInt32(1)
 		if _err := status.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyDeleteDataInterfaceResponse, _di, _err)
 				}
 			case 0:
@@ -1107,13 +1036,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyDeleteDataInterfaceResponse(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyDeleteDataInterfaceResponse, TransactionIWifiNanIfaceEventCallbackNotifyDeleteDataInterfaceResponse)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyDeleteDataInterfaceResponse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1130,6 +1053,14 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyDisableResponse(
 	id uint16,
 	status NanStatus,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyDisableResponse, binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackNotifyDisableResponse, Signature: []string{"C", "Landroid/hardware/wifi/NanStatus;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyDisableResponse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"C", "Landroid/hardware/wifi/NanStatus;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyDisableResponse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1137,24 +1068,17 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyDisableResponse(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiNanIfaceEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyDisableResponse)
-	_compiledDescs := []string{
-		"C",
-		"Landroid/hardware/wifi/NanStatus;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(id))
 		_data.WriteInt32(1)
 		if _err := status.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyDisableResponse, _di, _err)
 				}
 			case 0:
@@ -1167,13 +1091,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyDisableResponse(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyDisableResponse, TransactionIWifiNanIfaceEventCallbackNotifyDisableResponse)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyDisableResponse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1190,6 +1108,14 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyEnableResponse(
 	id uint16,
 	status NanStatus,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyEnableResponse, binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackNotifyEnableResponse, Signature: []string{"C", "Landroid/hardware/wifi/NanStatus;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyEnableResponse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"C", "Landroid/hardware/wifi/NanStatus;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyEnableResponse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1197,24 +1123,17 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyEnableResponse(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiNanIfaceEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyEnableResponse)
-	_compiledDescs := []string{
-		"C",
-		"Landroid/hardware/wifi/NanStatus;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(id))
 		_data.WriteInt32(1)
 		if _err := status.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyEnableResponse, _di, _err)
 				}
 			case 0:
@@ -1227,13 +1146,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyEnableResponse(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyEnableResponse, TransactionIWifiNanIfaceEventCallbackNotifyEnableResponse)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyEnableResponse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1251,6 +1164,14 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyInitiateDataPathResponse(
 	status NanStatus,
 	ndpInstanceId int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyInitiateDataPathResponse, binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackNotifyInitiateDataPathResponse, Signature: []string{"C", "Landroid/hardware/wifi/NanStatus;", "I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyInitiateDataPathResponse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"C", "Landroid/hardware/wifi/NanStatus;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyInitiateDataPathResponse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1258,14 +1179,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyInitiateDataPathResponse(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiNanIfaceEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyInitiateDataPathResponse)
-	_compiledDescs := []string{
-		"C",
-		"Landroid/hardware/wifi/NanStatus;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(id))
 		_data.WriteInt32(1)
 		if _err := status.MarshalParcel(ctx, _data); _err != nil {
@@ -1273,11 +1187,10 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyInitiateDataPathResponse(
 		}
 		_data.WriteInt32(ndpInstanceId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyInitiateDataPathResponse, _di, _err)
 				}
 			case 0:
@@ -1292,13 +1205,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyInitiateDataPathResponse(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyInitiateDataPathResponse, TransactionIWifiNanIfaceEventCallbackNotifyInitiateDataPathResponse)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyInitiateDataPathResponse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1315,6 +1222,14 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyRespondToDataPathIndicationRespon
 	id uint16,
 	status NanStatus,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyRespondToDataPathIndicationResponse, binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackNotifyRespondToDataPathIndicationResponse, Signature: []string{"C", "Landroid/hardware/wifi/NanStatus;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyRespondToDataPathIndicationResponse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"C", "Landroid/hardware/wifi/NanStatus;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyRespondToDataPathIndicationResponse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1322,24 +1237,17 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyRespondToDataPathIndicationRespon
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiNanIfaceEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyRespondToDataPathIndicationResponse)
-	_compiledDescs := []string{
-		"C",
-		"Landroid/hardware/wifi/NanStatus;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(id))
 		_data.WriteInt32(1)
 		if _err := status.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyRespondToDataPathIndicationResponse, _di, _err)
 				}
 			case 0:
@@ -1352,13 +1260,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyRespondToDataPathIndicationRespon
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyRespondToDataPathIndicationResponse, TransactionIWifiNanIfaceEventCallbackNotifyRespondToDataPathIndicationResponse)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyRespondToDataPathIndicationResponse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1376,6 +1278,14 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyStartPublishResponse(
 	status NanStatus,
 	sessionId byte,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyStartPublishResponse, binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackNotifyStartPublishResponse, Signature: []string{"C", "Landroid/hardware/wifi/NanStatus;", "B"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyStartPublishResponse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"C", "Landroid/hardware/wifi/NanStatus;", "B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyStartPublishResponse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1383,14 +1293,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyStartPublishResponse(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiNanIfaceEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyStartPublishResponse)
-	_compiledDescs := []string{
-		"C",
-		"Landroid/hardware/wifi/NanStatus;",
-		"B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(id))
 		_data.WriteInt32(1)
 		if _err := status.MarshalParcel(ctx, _data); _err != nil {
@@ -1398,11 +1301,10 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyStartPublishResponse(
 		}
 		_data.WritePaddedByte(sessionId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyStartPublishResponse, _di, _err)
 				}
 			case 0:
@@ -1417,13 +1319,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyStartPublishResponse(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyStartPublishResponse, TransactionIWifiNanIfaceEventCallbackNotifyStartPublishResponse)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyStartPublishResponse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1441,6 +1337,14 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyStartSubscribeResponse(
 	status NanStatus,
 	sessionId byte,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyStartSubscribeResponse, binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackNotifyStartSubscribeResponse, Signature: []string{"C", "Landroid/hardware/wifi/NanStatus;", "B"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyStartSubscribeResponse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"C", "Landroid/hardware/wifi/NanStatus;", "B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyStartSubscribeResponse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1448,14 +1352,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyStartSubscribeResponse(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiNanIfaceEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyStartSubscribeResponse)
-	_compiledDescs := []string{
-		"C",
-		"Landroid/hardware/wifi/NanStatus;",
-		"B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(id))
 		_data.WriteInt32(1)
 		if _err := status.MarshalParcel(ctx, _data); _err != nil {
@@ -1463,11 +1360,10 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyStartSubscribeResponse(
 		}
 		_data.WritePaddedByte(sessionId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyStartSubscribeResponse, _di, _err)
 				}
 			case 0:
@@ -1482,13 +1378,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyStartSubscribeResponse(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyStartSubscribeResponse, TransactionIWifiNanIfaceEventCallbackNotifyStartSubscribeResponse)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyStartSubscribeResponse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1505,6 +1395,14 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyStopPublishResponse(
 	id uint16,
 	status NanStatus,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyStopPublishResponse, binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackNotifyStopPublishResponse, Signature: []string{"C", "Landroid/hardware/wifi/NanStatus;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyStopPublishResponse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"C", "Landroid/hardware/wifi/NanStatus;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyStopPublishResponse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1512,24 +1410,17 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyStopPublishResponse(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiNanIfaceEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyStopPublishResponse)
-	_compiledDescs := []string{
-		"C",
-		"Landroid/hardware/wifi/NanStatus;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(id))
 		_data.WriteInt32(1)
 		if _err := status.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyStopPublishResponse, _di, _err)
 				}
 			case 0:
@@ -1542,13 +1433,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyStopPublishResponse(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyStopPublishResponse, TransactionIWifiNanIfaceEventCallbackNotifyStopPublishResponse)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyStopPublishResponse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1565,6 +1450,14 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyStopSubscribeResponse(
 	id uint16,
 	status NanStatus,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyStopSubscribeResponse, binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackNotifyStopSubscribeResponse, Signature: []string{"C", "Landroid/hardware/wifi/NanStatus;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyStopSubscribeResponse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"C", "Landroid/hardware/wifi/NanStatus;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyStopSubscribeResponse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1572,24 +1465,17 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyStopSubscribeResponse(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiNanIfaceEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyStopSubscribeResponse)
-	_compiledDescs := []string{
-		"C",
-		"Landroid/hardware/wifi/NanStatus;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(id))
 		_data.WriteInt32(1)
 		if _err := status.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyStopSubscribeResponse, _di, _err)
 				}
 			case 0:
@@ -1602,13 +1488,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyStopSubscribeResponse(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyStopSubscribeResponse, TransactionIWifiNanIfaceEventCallbackNotifyStopSubscribeResponse)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyStopSubscribeResponse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1625,6 +1505,14 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyTerminateDataPathResponse(
 	id uint16,
 	status NanStatus,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyTerminateDataPathResponse, binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackNotifyTerminateDataPathResponse, Signature: []string{"C", "Landroid/hardware/wifi/NanStatus;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyTerminateDataPathResponse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"C", "Landroid/hardware/wifi/NanStatus;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyTerminateDataPathResponse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1632,24 +1520,17 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyTerminateDataPathResponse(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiNanIfaceEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyTerminateDataPathResponse)
-	_compiledDescs := []string{
-		"C",
-		"Landroid/hardware/wifi/NanStatus;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(id))
 		_data.WriteInt32(1)
 		if _err := status.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyTerminateDataPathResponse, _di, _err)
 				}
 			case 0:
@@ -1662,13 +1543,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyTerminateDataPathResponse(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyTerminateDataPathResponse, TransactionIWifiNanIfaceEventCallbackNotifyTerminateDataPathResponse)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyTerminateDataPathResponse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1685,6 +1560,14 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifySuspendResponse(
 	id uint16,
 	status NanStatus,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifySuspendResponse, binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackNotifySuspendResponse, Signature: []string{"C", "Landroid/hardware/wifi/NanStatus;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifySuspendResponse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"C", "Landroid/hardware/wifi/NanStatus;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifySuspendResponse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1692,24 +1575,17 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifySuspendResponse(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiNanIfaceEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifySuspendResponse)
-	_compiledDescs := []string{
-		"C",
-		"Landroid/hardware/wifi/NanStatus;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(id))
 		_data.WriteInt32(1)
 		if _err := status.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifySuspendResponse, _di, _err)
 				}
 			case 0:
@@ -1722,13 +1598,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifySuspendResponse(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifySuspendResponse, TransactionIWifiNanIfaceEventCallbackNotifySuspendResponse)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifySuspendResponse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1745,6 +1615,14 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyResumeResponse(
 	id uint16,
 	status NanStatus,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyResumeResponse, binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackNotifyResumeResponse, Signature: []string{"C", "Landroid/hardware/wifi/NanStatus;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyResumeResponse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"C", "Landroid/hardware/wifi/NanStatus;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyResumeResponse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1752,24 +1630,17 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyResumeResponse(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiNanIfaceEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyResumeResponse)
-	_compiledDescs := []string{
-		"C",
-		"Landroid/hardware/wifi/NanStatus;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(id))
 		_data.WriteInt32(1)
 		if _err := status.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyResumeResponse, _di, _err)
 				}
 			case 0:
@@ -1782,13 +1653,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyResumeResponse(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyResumeResponse, TransactionIWifiNanIfaceEventCallbackNotifyResumeResponse)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyResumeResponse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1805,6 +1670,14 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyTransmitFollowupResponse(
 	id uint16,
 	status NanStatus,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyTransmitFollowupResponse, binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackNotifyTransmitFollowupResponse, Signature: []string{"C", "Landroid/hardware/wifi/NanStatus;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyTransmitFollowupResponse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"C", "Landroid/hardware/wifi/NanStatus;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyTransmitFollowupResponse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1812,24 +1685,17 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyTransmitFollowupResponse(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiNanIfaceEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyTransmitFollowupResponse)
-	_compiledDescs := []string{
-		"C",
-		"Landroid/hardware/wifi/NanStatus;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(id))
 		_data.WriteInt32(1)
 		if _err := status.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyTransmitFollowupResponse, _di, _err)
 				}
 			case 0:
@@ -1842,13 +1708,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyTransmitFollowupResponse(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyTransmitFollowupResponse, TransactionIWifiNanIfaceEventCallbackNotifyTransmitFollowupResponse)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyTransmitFollowupResponse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1864,6 +1724,14 @@ func (p *WifiNanIfaceEventCallbackProxy) EventPairingRequest(
 	ctx context.Context,
 	event NanPairingRequestInd,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventPairingRequest, binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackEventPairingRequest, Signature: []string{"Landroid/hardware/wifi/NanPairingRequestInd;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackEventPairingRequest, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/wifi/NanPairingRequestInd;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackEventPairingRequest, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1871,22 +1739,16 @@ func (p *WifiNanIfaceEventCallbackProxy) EventPairingRequest(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiNanIfaceEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventPairingRequest)
-	_compiledDescs := []string{
-		"Landroid/hardware/wifi/NanPairingRequestInd;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackEventPairingRequest, _di, _err)
 				}
 			case 0:
@@ -1897,13 +1759,7 @@ func (p *WifiNanIfaceEventCallbackProxy) EventPairingRequest(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventPairingRequest, TransactionIWifiNanIfaceEventCallbackEventPairingRequest)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventPairingRequest, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1919,6 +1775,14 @@ func (p *WifiNanIfaceEventCallbackProxy) EventPairingConfirm(
 	ctx context.Context,
 	event NanPairingConfirmInd,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventPairingConfirm, binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackEventPairingConfirm, Signature: []string{"Landroid/hardware/wifi/NanPairingConfirmInd;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackEventPairingConfirm, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/wifi/NanPairingConfirmInd;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackEventPairingConfirm, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1926,22 +1790,16 @@ func (p *WifiNanIfaceEventCallbackProxy) EventPairingConfirm(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiNanIfaceEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventPairingConfirm)
-	_compiledDescs := []string{
-		"Landroid/hardware/wifi/NanPairingConfirmInd;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackEventPairingConfirm, _di, _err)
 				}
 			case 0:
@@ -1952,13 +1810,7 @@ func (p *WifiNanIfaceEventCallbackProxy) EventPairingConfirm(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventPairingConfirm, TransactionIWifiNanIfaceEventCallbackEventPairingConfirm)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventPairingConfirm, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1976,6 +1828,14 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyInitiatePairingResponse(
 	status NanStatus,
 	pairingInstanceId int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyInitiatePairingResponse, binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackNotifyInitiatePairingResponse, Signature: []string{"C", "Landroid/hardware/wifi/NanStatus;", "I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyInitiatePairingResponse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"C", "Landroid/hardware/wifi/NanStatus;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyInitiatePairingResponse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1983,14 +1843,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyInitiatePairingResponse(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiNanIfaceEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyInitiatePairingResponse)
-	_compiledDescs := []string{
-		"C",
-		"Landroid/hardware/wifi/NanStatus;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(id))
 		_data.WriteInt32(1)
 		if _err := status.MarshalParcel(ctx, _data); _err != nil {
@@ -1998,11 +1851,10 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyInitiatePairingResponse(
 		}
 		_data.WriteInt32(pairingInstanceId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyInitiatePairingResponse, _di, _err)
 				}
 			case 0:
@@ -2017,13 +1869,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyInitiatePairingResponse(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyInitiatePairingResponse, TransactionIWifiNanIfaceEventCallbackNotifyInitiatePairingResponse)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyInitiatePairingResponse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2040,6 +1886,14 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyRespondToPairingIndicationRespons
 	id uint16,
 	status NanStatus,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyRespondToPairingIndicationResponse, binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackNotifyRespondToPairingIndicationResponse, Signature: []string{"C", "Landroid/hardware/wifi/NanStatus;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyRespondToPairingIndicationResponse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"C", "Landroid/hardware/wifi/NanStatus;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyRespondToPairingIndicationResponse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2047,24 +1901,17 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyRespondToPairingIndicationRespons
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiNanIfaceEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyRespondToPairingIndicationResponse)
-	_compiledDescs := []string{
-		"C",
-		"Landroid/hardware/wifi/NanStatus;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(id))
 		_data.WriteInt32(1)
 		if _err := status.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyRespondToPairingIndicationResponse, _di, _err)
 				}
 			case 0:
@@ -2077,13 +1924,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyRespondToPairingIndicationRespons
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyRespondToPairingIndicationResponse, TransactionIWifiNanIfaceEventCallbackNotifyRespondToPairingIndicationResponse)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyRespondToPairingIndicationResponse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2099,6 +1940,14 @@ func (p *WifiNanIfaceEventCallbackProxy) EventBootstrappingRequest(
 	ctx context.Context,
 	event NanBootstrappingRequestInd,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventBootstrappingRequest, binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackEventBootstrappingRequest, Signature: []string{"Landroid/hardware/wifi/NanBootstrappingRequestInd;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackEventBootstrappingRequest, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/wifi/NanBootstrappingRequestInd;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackEventBootstrappingRequest, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2106,22 +1955,16 @@ func (p *WifiNanIfaceEventCallbackProxy) EventBootstrappingRequest(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiNanIfaceEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventBootstrappingRequest)
-	_compiledDescs := []string{
-		"Landroid/hardware/wifi/NanBootstrappingRequestInd;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackEventBootstrappingRequest, _di, _err)
 				}
 			case 0:
@@ -2132,13 +1975,7 @@ func (p *WifiNanIfaceEventCallbackProxy) EventBootstrappingRequest(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventBootstrappingRequest, TransactionIWifiNanIfaceEventCallbackEventBootstrappingRequest)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventBootstrappingRequest, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2154,6 +1991,14 @@ func (p *WifiNanIfaceEventCallbackProxy) EventBootstrappingConfirm(
 	ctx context.Context,
 	event NanBootstrappingConfirmInd,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventBootstrappingConfirm, binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackEventBootstrappingConfirm, Signature: []string{"Landroid/hardware/wifi/NanBootstrappingConfirmInd;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackEventBootstrappingConfirm, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/wifi/NanBootstrappingConfirmInd;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackEventBootstrappingConfirm, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2161,22 +2006,16 @@ func (p *WifiNanIfaceEventCallbackProxy) EventBootstrappingConfirm(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiNanIfaceEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventBootstrappingConfirm)
-	_compiledDescs := []string{
-		"Landroid/hardware/wifi/NanBootstrappingConfirmInd;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackEventBootstrappingConfirm, _di, _err)
 				}
 			case 0:
@@ -2187,13 +2026,7 @@ func (p *WifiNanIfaceEventCallbackProxy) EventBootstrappingConfirm(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventBootstrappingConfirm, TransactionIWifiNanIfaceEventCallbackEventBootstrappingConfirm)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackEventBootstrappingConfirm, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2211,6 +2044,14 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyInitiateBootstrappingResponse(
 	status NanStatus,
 	bootstrappingInstanceId int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyInitiateBootstrappingResponse, binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackNotifyInitiateBootstrappingResponse, Signature: []string{"C", "Landroid/hardware/wifi/NanStatus;", "I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyInitiateBootstrappingResponse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"C", "Landroid/hardware/wifi/NanStatus;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyInitiateBootstrappingResponse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2218,14 +2059,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyInitiateBootstrappingResponse(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiNanIfaceEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyInitiateBootstrappingResponse)
-	_compiledDescs := []string{
-		"C",
-		"Landroid/hardware/wifi/NanStatus;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(id))
 		_data.WriteInt32(1)
 		if _err := status.MarshalParcel(ctx, _data); _err != nil {
@@ -2233,11 +2067,10 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyInitiateBootstrappingResponse(
 		}
 		_data.WriteInt32(bootstrappingInstanceId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyInitiateBootstrappingResponse, _di, _err)
 				}
 			case 0:
@@ -2252,13 +2085,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyInitiateBootstrappingResponse(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyInitiateBootstrappingResponse, TransactionIWifiNanIfaceEventCallbackNotifyInitiateBootstrappingResponse)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyInitiateBootstrappingResponse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2275,6 +2102,14 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyRespondToBootstrappingIndicationR
 	id uint16,
 	status NanStatus,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyRespondToBootstrappingIndicationResponse, binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackNotifyRespondToBootstrappingIndicationResponse, Signature: []string{"C", "Landroid/hardware/wifi/NanStatus;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyRespondToBootstrappingIndicationResponse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"C", "Landroid/hardware/wifi/NanStatus;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyRespondToBootstrappingIndicationResponse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2282,24 +2117,17 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyRespondToBootstrappingIndicationR
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiNanIfaceEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyRespondToBootstrappingIndicationResponse)
-	_compiledDescs := []string{
-		"C",
-		"Landroid/hardware/wifi/NanStatus;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(id))
 		_data.WriteInt32(1)
 		if _err := status.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyRespondToBootstrappingIndicationResponse, _di, _err)
 				}
 			case 0:
@@ -2312,13 +2140,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyRespondToBootstrappingIndicationR
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyRespondToBootstrappingIndicationResponse, TransactionIWifiNanIfaceEventCallbackNotifyRespondToBootstrappingIndicationResponse)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyRespondToBootstrappingIndicationResponse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2335,6 +2157,14 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyTerminatePairingResponse(
 	id uint16,
 	status NanStatus,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyTerminatePairingResponse, binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackNotifyTerminatePairingResponse, Signature: []string{"C", "Landroid/hardware/wifi/NanStatus;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyTerminatePairingResponse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"C", "Landroid/hardware/wifi/NanStatus;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyTerminatePairingResponse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2342,24 +2172,17 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyTerminatePairingResponse(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiNanIfaceEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyTerminatePairingResponse)
-	_compiledDescs := []string{
-		"C",
-		"Landroid/hardware/wifi/NanStatus;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(id))
 		_data.WriteInt32(1)
 		if _err := status.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiNanIfaceEventCallback+"."+MethodIWifiNanIfaceEventCallbackNotifyTerminatePairingResponse, _di, _err)
 				}
 			case 0:
@@ -2372,13 +2195,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyTerminatePairingResponse(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyTerminatePairingResponse, TransactionIWifiNanIfaceEventCallbackNotifyTerminatePairingResponse)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiNanIfaceEventCallback, MethodIWifiNanIfaceEventCallbackNotifyTerminatePairingResponse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2398,9 +2215,105 @@ type WifiNanIfaceEventCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*WifiNanIfaceEventCallbackStub)(nil)
+var _ binder.MethodResolver = (*WifiNanIfaceEventCallbackStub)(nil)
 
 func (s *WifiNanIfaceEventCallbackStub) Descriptor() string {
 	return DescriptorIWifiNanIfaceEventCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*WifiNanIfaceEventCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIWifiNanIfaceEventCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIWifiNanIfaceEventCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIWifiNanIfaceEventCallbackEventClusterEvent:
+		return binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackEventClusterEvent, Signature: []string{"Landroid/hardware/wifi/NanClusterEventInd;"}}, nil
+	case MethodIWifiNanIfaceEventCallbackEventDataPathConfirm:
+		return binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackEventDataPathConfirm, Signature: []string{"Landroid/hardware/wifi/NanDataPathConfirmInd;"}}, nil
+	case MethodIWifiNanIfaceEventCallbackEventDataPathRequest:
+		return binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackEventDataPathRequest, Signature: []string{"Landroid/hardware/wifi/NanDataPathRequestInd;"}}, nil
+	case MethodIWifiNanIfaceEventCallbackEventDataPathScheduleUpdate:
+		return binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackEventDataPathScheduleUpdate, Signature: []string{"Landroid/hardware/wifi/NanDataPathScheduleUpdateInd;"}}, nil
+	case MethodIWifiNanIfaceEventCallbackEventDataPathTerminated:
+		return binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackEventDataPathTerminated, Signature: []string{"I"}}, nil
+	case MethodIWifiNanIfaceEventCallbackEventDisabled:
+		return binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackEventDisabled, Signature: []string{"Landroid/hardware/wifi/NanStatus;"}}, nil
+	case MethodIWifiNanIfaceEventCallbackEventFollowupReceived:
+		return binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackEventFollowupReceived, Signature: []string{"Landroid/hardware/wifi/NanFollowupReceivedInd;"}}, nil
+	case MethodIWifiNanIfaceEventCallbackEventMatch:
+		return binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackEventMatch, Signature: []string{"Landroid/hardware/wifi/NanMatchInd;"}}, nil
+	case MethodIWifiNanIfaceEventCallbackEventMatchExpired:
+		return binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackEventMatchExpired, Signature: []string{"B", "I"}}, nil
+	case MethodIWifiNanIfaceEventCallbackEventPublishTerminated:
+		return binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackEventPublishTerminated, Signature: []string{"B", "Landroid/hardware/wifi/NanStatus;"}}, nil
+	case MethodIWifiNanIfaceEventCallbackEventSubscribeTerminated:
+		return binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackEventSubscribeTerminated, Signature: []string{"B", "Landroid/hardware/wifi/NanStatus;"}}, nil
+	case MethodIWifiNanIfaceEventCallbackEventTransmitFollowup:
+		return binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackEventTransmitFollowup, Signature: []string{"C", "Landroid/hardware/wifi/NanStatus;"}}, nil
+	case MethodIWifiNanIfaceEventCallbackEventSuspensionModeChanged:
+		return binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackEventSuspensionModeChanged, Signature: []string{"Landroid/hardware/wifi/NanSuspensionModeChangeInd;"}}, nil
+	case MethodIWifiNanIfaceEventCallbackNotifyCapabilitiesResponse:
+		return binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackNotifyCapabilitiesResponse, Signature: []string{"C", "Landroid/hardware/wifi/NanStatus;", "Landroid/hardware/wifi/NanCapabilities;"}}, nil
+	case MethodIWifiNanIfaceEventCallbackNotifyConfigResponse:
+		return binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackNotifyConfigResponse, Signature: []string{"C", "Landroid/hardware/wifi/NanStatus;"}}, nil
+	case MethodIWifiNanIfaceEventCallbackNotifyCreateDataInterfaceResponse:
+		return binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackNotifyCreateDataInterfaceResponse, Signature: []string{"C", "Landroid/hardware/wifi/NanStatus;"}}, nil
+	case MethodIWifiNanIfaceEventCallbackNotifyDeleteDataInterfaceResponse:
+		return binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackNotifyDeleteDataInterfaceResponse, Signature: []string{"C", "Landroid/hardware/wifi/NanStatus;"}}, nil
+	case MethodIWifiNanIfaceEventCallbackNotifyDisableResponse:
+		return binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackNotifyDisableResponse, Signature: []string{"C", "Landroid/hardware/wifi/NanStatus;"}}, nil
+	case MethodIWifiNanIfaceEventCallbackNotifyEnableResponse:
+		return binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackNotifyEnableResponse, Signature: []string{"C", "Landroid/hardware/wifi/NanStatus;"}}, nil
+	case MethodIWifiNanIfaceEventCallbackNotifyInitiateDataPathResponse:
+		return binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackNotifyInitiateDataPathResponse, Signature: []string{"C", "Landroid/hardware/wifi/NanStatus;", "I"}}, nil
+	case MethodIWifiNanIfaceEventCallbackNotifyRespondToDataPathIndicationResponse:
+		return binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackNotifyRespondToDataPathIndicationResponse, Signature: []string{"C", "Landroid/hardware/wifi/NanStatus;"}}, nil
+	case MethodIWifiNanIfaceEventCallbackNotifyStartPublishResponse:
+		return binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackNotifyStartPublishResponse, Signature: []string{"C", "Landroid/hardware/wifi/NanStatus;", "B"}}, nil
+	case MethodIWifiNanIfaceEventCallbackNotifyStartSubscribeResponse:
+		return binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackNotifyStartSubscribeResponse, Signature: []string{"C", "Landroid/hardware/wifi/NanStatus;", "B"}}, nil
+	case MethodIWifiNanIfaceEventCallbackNotifyStopPublishResponse:
+		return binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackNotifyStopPublishResponse, Signature: []string{"C", "Landroid/hardware/wifi/NanStatus;"}}, nil
+	case MethodIWifiNanIfaceEventCallbackNotifyStopSubscribeResponse:
+		return binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackNotifyStopSubscribeResponse, Signature: []string{"C", "Landroid/hardware/wifi/NanStatus;"}}, nil
+	case MethodIWifiNanIfaceEventCallbackNotifyTerminateDataPathResponse:
+		return binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackNotifyTerminateDataPathResponse, Signature: []string{"C", "Landroid/hardware/wifi/NanStatus;"}}, nil
+	case MethodIWifiNanIfaceEventCallbackNotifySuspendResponse:
+		return binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackNotifySuspendResponse, Signature: []string{"C", "Landroid/hardware/wifi/NanStatus;"}}, nil
+	case MethodIWifiNanIfaceEventCallbackNotifyResumeResponse:
+		return binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackNotifyResumeResponse, Signature: []string{"C", "Landroid/hardware/wifi/NanStatus;"}}, nil
+	case MethodIWifiNanIfaceEventCallbackNotifyTransmitFollowupResponse:
+		return binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackNotifyTransmitFollowupResponse, Signature: []string{"C", "Landroid/hardware/wifi/NanStatus;"}}, nil
+	case MethodIWifiNanIfaceEventCallbackEventPairingRequest:
+		return binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackEventPairingRequest, Signature: []string{"Landroid/hardware/wifi/NanPairingRequestInd;"}}, nil
+	case MethodIWifiNanIfaceEventCallbackEventPairingConfirm:
+		return binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackEventPairingConfirm, Signature: []string{"Landroid/hardware/wifi/NanPairingConfirmInd;"}}, nil
+	case MethodIWifiNanIfaceEventCallbackNotifyInitiatePairingResponse:
+		return binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackNotifyInitiatePairingResponse, Signature: []string{"C", "Landroid/hardware/wifi/NanStatus;", "I"}}, nil
+	case MethodIWifiNanIfaceEventCallbackNotifyRespondToPairingIndicationResponse:
+		return binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackNotifyRespondToPairingIndicationResponse, Signature: []string{"C", "Landroid/hardware/wifi/NanStatus;"}}, nil
+	case MethodIWifiNanIfaceEventCallbackEventBootstrappingRequest:
+		return binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackEventBootstrappingRequest, Signature: []string{"Landroid/hardware/wifi/NanBootstrappingRequestInd;"}}, nil
+	case MethodIWifiNanIfaceEventCallbackEventBootstrappingConfirm:
+		return binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackEventBootstrappingConfirm, Signature: []string{"Landroid/hardware/wifi/NanBootstrappingConfirmInd;"}}, nil
+	case MethodIWifiNanIfaceEventCallbackNotifyInitiateBootstrappingResponse:
+		return binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackNotifyInitiateBootstrappingResponse, Signature: []string{"C", "Landroid/hardware/wifi/NanStatus;", "I"}}, nil
+	case MethodIWifiNanIfaceEventCallbackNotifyRespondToBootstrappingIndicationResponse:
+		return binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackNotifyRespondToBootstrappingIndicationResponse, Signature: []string{"C", "Landroid/hardware/wifi/NanStatus;"}}, nil
+	case MethodIWifiNanIfaceEventCallbackNotifyTerminatePairingResponse:
+		return binder.MethodMetadata{Code: TransactionIWifiNanIfaceEventCallbackNotifyTerminatePairingResponse, Signature: []string{"C", "Landroid/hardware/wifi/NanStatus;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *WifiNanIfaceEventCallbackStub) OnTransaction(

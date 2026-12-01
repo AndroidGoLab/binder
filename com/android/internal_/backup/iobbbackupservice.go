@@ -51,27 +51,27 @@ func (p *ObbBackupServiceProxy) BackupObbs(
 	token int32,
 	callbackBinder appBackup.IBackupManager,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIObbBackupService, MethodIObbBackupServiceBackupObbs)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIObbBackupService+"."+MethodIObbBackupServiceBackupObbs, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/os/ParcelFileDescriptor;", "I", "Landroid/app/backup/IBackupManager;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIObbBackupService+"."+MethodIObbBackupServiceBackupObbs, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIObbBackupService+"."+MethodIObbBackupServiceBackupObbs, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIObbBackupService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIObbBackupService, MethodIObbBackupServiceBackupObbs)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/os/ParcelFileDescriptor;",
-		"I",
-		"Landroid/app/backup/IBackupManager;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteParcelFileDescriptor(data)
 		_data.WriteInt32(token)
@@ -79,11 +79,10 @@ func (p *ObbBackupServiceProxy) BackupObbs(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIObbBackupService+"."+MethodIObbBackupServiceBackupObbs, _di, _err)
 				}
 			case 0:
@@ -99,13 +98,7 @@ func (p *ObbBackupServiceProxy) BackupObbs(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIObbBackupService, MethodIObbBackupServiceBackupObbs)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIObbBackupService, MethodIObbBackupServiceBackupObbs, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -129,32 +122,27 @@ func (p *ObbBackupServiceProxy) RestoreObbFile(
 	token int32,
 	callbackBinder appBackup.IBackupManager,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIObbBackupService, MethodIObbBackupServiceRestoreObbFile)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIObbBackupService+"."+MethodIObbBackupServiceRestoreObbFile, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/os/ParcelFileDescriptor;", "J", "I", "Ljava/lang/String;", "J", "J", "I", "Landroid/app/backup/IBackupManager;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIObbBackupService+"."+MethodIObbBackupServiceRestoreObbFile, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIObbBackupService+"."+MethodIObbBackupServiceRestoreObbFile, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIObbBackupService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIObbBackupService, MethodIObbBackupServiceRestoreObbFile)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/os/ParcelFileDescriptor;",
-		"J",
-		"I",
-		"Ljava/lang/String;",
-		"J",
-		"J",
-		"I",
-		"Landroid/app/backup/IBackupManager;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(pkgName)
 		_data.WriteParcelFileDescriptor(data)
 		_data.WriteInt64(fileSize)
@@ -167,11 +155,10 @@ func (p *ObbBackupServiceProxy) RestoreObbFile(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIObbBackupService+"."+MethodIObbBackupServiceRestoreObbFile, _di, _err)
 				}
 			case 0:
@@ -197,13 +184,7 @@ func (p *ObbBackupServiceProxy) RestoreObbFile(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIObbBackupService, MethodIObbBackupServiceRestoreObbFile)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIObbBackupService, MethodIObbBackupServiceRestoreObbFile, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -223,9 +204,33 @@ type ObbBackupServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ObbBackupServiceStub)(nil)
+var _ binder.MethodResolver = (*ObbBackupServiceStub)(nil)
 
 func (s *ObbBackupServiceStub) Descriptor() string {
 	return DescriptorIObbBackupService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ObbBackupServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIObbBackupService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIObbBackupService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIObbBackupServiceBackupObbs:
+		return binder.MethodMetadata{Code: TransactionIObbBackupServiceBackupObbs, Signature: []string{"Ljava/lang/String;", "Landroid/os/ParcelFileDescriptor;", "I", "Landroid/app/backup/IBackupManager;"}}, nil
+	case MethodIObbBackupServiceRestoreObbFile:
+		return binder.MethodMetadata{Code: TransactionIObbBackupServiceRestoreObbFile, Signature: []string{"Ljava/lang/String;", "Landroid/os/ParcelFileDescriptor;", "J", "I", "Ljava/lang/String;", "J", "J", "I", "Landroid/app/backup/IBackupManager;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ObbBackupServiceStub) OnTransaction(

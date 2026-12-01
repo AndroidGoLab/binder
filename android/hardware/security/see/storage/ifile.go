@@ -57,6 +57,14 @@ func (p *FileProxy) Read(
 	size int64,
 	offset int64,
 ) (_result []byte, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFile, MethodIFileRead)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIFile+"."+MethodIFileRead, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "J"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIFile+"."+MethodIFileRead, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -64,21 +72,14 @@ func (p *FileProxy) Read(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFile)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFile, MethodIFileRead)
-	_compiledDescs := []string{
-		"J",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(size)
 		_data.WriteInt64(offset)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFile+"."+MethodIFileRead, _di, _err)
 				}
 			case 0:
@@ -88,13 +89,7 @@ func (p *FileProxy) Read(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFile, MethodIFileRead)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFile, MethodIFileRead, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -127,6 +122,14 @@ func (p *FileProxy) Write(
 	offset int64,
 	buffer []byte,
 ) (_result int64, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFile, MethodIFileWrite)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIFile+"."+MethodIFileWrite, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIFile+"."+MethodIFileWrite, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -134,13 +137,7 @@ func (p *FileProxy) Write(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFile)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFile, MethodIFileWrite)
-	_compiledDescs := []string{
-		"J",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(offset)
 		if buffer == nil {
 			_data.WriteInt32(0)
@@ -148,11 +145,10 @@ func (p *FileProxy) Write(
 			_data.WriteByteArray(buffer)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFile+"."+MethodIFileWrite, _di, _err)
 				}
 			case 0:
@@ -166,13 +162,7 @@ func (p *FileProxy) Write(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFile, MethodIFileWrite)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFile, MethodIFileWrite, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -203,6 +193,14 @@ func (p *FileProxy) Write(
 func (p *FileProxy) GetSize(
 	ctx context.Context,
 ) (_result int64, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFile, MethodIFileGetSize)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIFile+"."+MethodIFileGetSize, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIFile+"."+MethodIFileGetSize, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -210,13 +208,18 @@ func (p *FileProxy) GetSize(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFile)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFile, MethodIFileGetSize)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFile, MethodIFileGetSize, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFile+"."+MethodIFileGetSize, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -248,6 +251,14 @@ func (p *FileProxy) SetSize(
 	ctx context.Context,
 	newSize int64,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFile, MethodIFileSetSize)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFile+"."+MethodIFileSetSize, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFile+"."+MethodIFileSetSize, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -255,19 +266,13 @@ func (p *FileProxy) SetSize(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFile)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFile, MethodIFileSetSize)
-	_compiledDescs := []string{
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(newSize)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFile+"."+MethodIFileSetSize, _di, _err)
 				}
 			case 0:
@@ -275,13 +280,7 @@ func (p *FileProxy) SetSize(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFile, MethodIFileSetSize)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFile, MethodIFileSetSize, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -309,6 +308,14 @@ func (p *FileProxy) Rename(
 	destPath string,
 	destCreateMode CreationMode,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFile, MethodIFileRename)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFile+"."+MethodIFileRename, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFile+"."+MethodIFileRename, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -316,21 +323,14 @@ func (p *FileProxy) Rename(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFile)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFile, MethodIFileRename)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(destPath)
 		_data.WriteInt32(int32(destCreateMode))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFile+"."+MethodIFileRename, _di, _err)
 				}
 			case 0:
@@ -340,13 +340,7 @@ func (p *FileProxy) Rename(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFile, MethodIFileRename)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFile, MethodIFileRename, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -377,9 +371,39 @@ type FileStub struct {
 }
 
 var _ binder.TransactionReceiver = (*FileStub)(nil)
+var _ binder.MethodResolver = (*FileStub)(nil)
 
 func (s *FileStub) Descriptor() string {
 	return DescriptorIFile
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*FileStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIFile {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIFile, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIFileRead:
+		return binder.MethodMetadata{Code: TransactionIFileRead, Signature: []string{"J", "J"}}, nil
+	case MethodIFileWrite:
+		return binder.MethodMetadata{Code: TransactionIFileWrite, Signature: []string{"J", "[B"}}, nil
+	case MethodIFileGetSize:
+		return binder.MethodMetadata{Code: TransactionIFileGetSize, Signature: []string{}}, nil
+	case MethodIFileSetSize:
+		return binder.MethodMetadata{Code: TransactionIFileSetSize, Signature: []string{"J"}}, nil
+	case MethodIFileRename:
+		return binder.MethodMetadata{Code: TransactionIFileRename, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *FileStub) OnTransaction(

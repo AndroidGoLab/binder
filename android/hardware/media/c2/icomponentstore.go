@@ -67,6 +67,14 @@ func (p *ComponentStoreProxy) CopyBuffer(
 	src Buffer,
 	dst Buffer,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIComponentStore, MethodIComponentStoreCopyBuffer, binder.MethodMetadata{Code: TransactionIComponentStoreCopyBuffer, Signature: []string{"Landroid/hardware/media/c2/Buffer;", "Landroid/hardware/media/c2/Buffer;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIComponentStore+"."+MethodIComponentStoreCopyBuffer, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/media/c2/Buffer;", "Landroid/hardware/media/c2/Buffer;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIComponentStore+"."+MethodIComponentStoreCopyBuffer, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -74,13 +82,7 @@ func (p *ComponentStoreProxy) CopyBuffer(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIComponentStore)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIComponentStore, MethodIComponentStoreCopyBuffer)
-	_compiledDescs := []string{
-		"Landroid/hardware/media/c2/Buffer;",
-		"Landroid/hardware/media/c2/Buffer;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := src.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -90,11 +92,10 @@ func (p *ComponentStoreProxy) CopyBuffer(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIComponentStore+"."+MethodIComponentStoreCopyBuffer, _di, _err)
 				}
 			case 0:
@@ -110,13 +111,7 @@ func (p *ComponentStoreProxy) CopyBuffer(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComponentStore, MethodIComponentStoreCopyBuffer, TransactionIComponentStoreCopyBuffer)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComponentStore, MethodIComponentStoreCopyBuffer, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -145,26 +140,27 @@ func (p *ComponentStoreProxy) CreateComponent(
 	listener IComponentListener,
 	pool bufferpool2.IClientManager,
 ) (_result IComponent, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIComponentStore, MethodIComponentStoreCreateComponent, binder.MethodMetadata{Code: TransactionIComponentStoreCreateComponent, Signature: []string{"Ljava/lang/String;", "Landroid/hardware/media/c2/IComponentListener;", "Landroid/hardware/media/bufferpool2/IClientManager;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIComponentStore+"."+MethodIComponentStoreCreateComponent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/hardware/media/c2/IComponentListener;", "Landroid/hardware/media/bufferpool2/IClientManager;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIComponentStore+"."+MethodIComponentStoreCreateComponent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentStore+"."+MethodIComponentStoreCreateComponent, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIComponentStore)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIComponentStore, MethodIComponentStoreCreateComponent)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/hardware/media/c2/IComponentListener;",
-		"Landroid/hardware/media/bufferpool2/IClientManager;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(name)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _result, _err
@@ -173,11 +169,10 @@ func (p *ComponentStoreProxy) CreateComponent(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComponentStore+"."+MethodIComponentStoreCreateComponent, _di, _err)
 				}
 			case 0:
@@ -193,13 +188,7 @@ func (p *ComponentStoreProxy) CreateComponent(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComponentStore, MethodIComponentStoreCreateComponent, TransactionIComponentStoreCreateComponent)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComponentStore, MethodIComponentStoreCreateComponent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -242,31 +231,33 @@ func (p *ComponentStoreProxy) CreateInterface(
 	ctx context.Context,
 	name string,
 ) (_result IComponentInterface, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIComponentStore, MethodIComponentStoreCreateInterface, binder.MethodMetadata{Code: TransactionIComponentStoreCreateInterface, Signature: []string{"Ljava/lang/String;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIComponentStore+"."+MethodIComponentStoreCreateInterface, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIComponentStore+"."+MethodIComponentStoreCreateInterface, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentStore+"."+MethodIComponentStoreCreateInterface, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIComponentStore)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIComponentStore, MethodIComponentStoreCreateInterface)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(name)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComponentStore+"."+MethodIComponentStoreCreateInterface, _di, _err)
 				}
 			case 0:
@@ -274,13 +265,7 @@ func (p *ComponentStoreProxy) CreateInterface(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComponentStore, MethodIComponentStoreCreateInterface, TransactionIComponentStoreCreateInterface)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComponentStore, MethodIComponentStoreCreateInterface, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -322,25 +307,38 @@ func (p *ComponentStoreProxy) CreateInterface(
 func (p *ComponentStoreProxy) GetConfigurable(
 	ctx context.Context,
 ) (_result IConfigurable, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIComponentStore, MethodIComponentStoreGetConfigurable, binder.MethodMetadata{Code: TransactionIComponentStoreGetConfigurable, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIComponentStore+"."+MethodIComponentStoreGetConfigurable, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIComponentStore+"."+MethodIComponentStoreGetConfigurable, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentStore+"."+MethodIComponentStoreGetConfigurable, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIComponentStore)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComponentStore, MethodIComponentStoreGetConfigurable, TransactionIComponentStoreGetConfigurable)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComponentStore, MethodIComponentStoreGetConfigurable, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComponentStore+"."+MethodIComponentStoreGetConfigurable, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -382,25 +380,38 @@ func (p *ComponentStoreProxy) GetConfigurable(
 func (p *ComponentStoreProxy) GetPoolClientManager(
 	ctx context.Context,
 ) (_result bufferpool2.IClientManager, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIComponentStore, MethodIComponentStoreGetPoolClientManager, binder.MethodMetadata{Code: TransactionIComponentStoreGetPoolClientManager, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIComponentStore+"."+MethodIComponentStoreGetPoolClientManager, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIComponentStore+"."+MethodIComponentStoreGetPoolClientManager, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentStore+"."+MethodIComponentStoreGetPoolClientManager, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIComponentStore)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComponentStore, MethodIComponentStoreGetPoolClientManager, TransactionIComponentStoreGetPoolClientManager)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComponentStore, MethodIComponentStoreGetPoolClientManager, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComponentStore+"."+MethodIComponentStoreGetPoolClientManager, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -443,6 +454,14 @@ func (p *ComponentStoreProxy) GetStructDescriptors(
 	ctx context.Context,
 	indices []int32,
 ) (_result []StructDescriptor, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIComponentStore, MethodIComponentStoreGetStructDescriptors, binder.MethodMetadata{Code: TransactionIComponentStoreGetStructDescriptors, Signature: []string{"[I"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIComponentStore+"."+MethodIComponentStoreGetStructDescriptors, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIComponentStore+"."+MethodIComponentStoreGetStructDescriptors, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -450,12 +469,7 @@ func (p *ComponentStoreProxy) GetStructDescriptors(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIComponentStore)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIComponentStore, MethodIComponentStoreGetStructDescriptors)
-	_compiledDescs := []string{
-		"[I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		{
 			_data.WriteInt32(int32(len(indices)))
 			for _, _item := range indices {
@@ -463,11 +477,10 @@ func (p *ComponentStoreProxy) GetStructDescriptors(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComponentStore+"."+MethodIComponentStoreGetStructDescriptors, _di, _err)
 				}
 			case 0:
@@ -480,13 +493,7 @@ func (p *ComponentStoreProxy) GetStructDescriptors(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComponentStore, MethodIComponentStoreGetStructDescriptors, TransactionIComponentStoreGetStructDescriptors)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComponentStore, MethodIComponentStoreGetStructDescriptors, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -535,6 +542,14 @@ func (p *ComponentStoreProxy) GetStructDescriptors(
 func (p *ComponentStoreProxy) ListComponents(
 	ctx context.Context,
 ) (_result []IComponentStoreComponentTraits, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIComponentStore, MethodIComponentStoreListComponents, binder.MethodMetadata{Code: TransactionIComponentStoreListComponents, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIComponentStore+"."+MethodIComponentStoreListComponents, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIComponentStore+"."+MethodIComponentStoreListComponents, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -542,13 +557,18 @@ func (p *ComponentStoreProxy) ListComponents(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIComponentStore)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComponentStore, MethodIComponentStoreListComponents, TransactionIComponentStoreListComponents)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComponentStore, MethodIComponentStoreListComponents, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComponentStore+"."+MethodIComponentStoreListComponents, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -597,25 +617,38 @@ func (p *ComponentStoreProxy) ListComponents(
 func (p *ComponentStoreProxy) CreateInputSurface(
 	ctx context.Context,
 ) (_result IInputSurface, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIComponentStore, MethodIComponentStoreCreateInputSurface, binder.MethodMetadata{Code: TransactionIComponentStoreCreateInputSurface, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIComponentStore+"."+MethodIComponentStoreCreateInputSurface, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIComponentStore+"."+MethodIComponentStoreCreateInputSurface, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIComponentStore+"."+MethodIComponentStoreCreateInputSurface, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIComponentStore)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComponentStore, MethodIComponentStoreCreateInputSurface, TransactionIComponentStoreCreateInputSurface)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIComponentStore, MethodIComponentStoreCreateInputSurface, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIComponentStore+"."+MethodIComponentStoreCreateInputSurface, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -662,9 +695,45 @@ type ComponentStoreStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ComponentStoreStub)(nil)
+var _ binder.MethodResolver = (*ComponentStoreStub)(nil)
 
 func (s *ComponentStoreStub) Descriptor() string {
 	return DescriptorIComponentStore
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ComponentStoreStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIComponentStore {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIComponentStore, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIComponentStoreCopyBuffer:
+		return binder.MethodMetadata{Code: TransactionIComponentStoreCopyBuffer, Signature: []string{"Landroid/hardware/media/c2/Buffer;", "Landroid/hardware/media/c2/Buffer;"}}, nil
+	case MethodIComponentStoreCreateComponent:
+		return binder.MethodMetadata{Code: TransactionIComponentStoreCreateComponent, Signature: []string{"Ljava/lang/String;", "Landroid/hardware/media/c2/IComponentListener;", "Landroid/hardware/media/bufferpool2/IClientManager;"}}, nil
+	case MethodIComponentStoreCreateInterface:
+		return binder.MethodMetadata{Code: TransactionIComponentStoreCreateInterface, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIComponentStoreGetConfigurable:
+		return binder.MethodMetadata{Code: TransactionIComponentStoreGetConfigurable, Signature: []string{}}, nil
+	case MethodIComponentStoreGetPoolClientManager:
+		return binder.MethodMetadata{Code: TransactionIComponentStoreGetPoolClientManager, Signature: []string{}}, nil
+	case MethodIComponentStoreGetStructDescriptors:
+		return binder.MethodMetadata{Code: TransactionIComponentStoreGetStructDescriptors, Signature: []string{"[I"}}, nil
+	case MethodIComponentStoreListComponents:
+		return binder.MethodMetadata{Code: TransactionIComponentStoreListComponents, Signature: []string{}}, nil
+	case MethodIComponentStoreCreateInputSurface:
+		return binder.MethodMetadata{Code: TransactionIComponentStoreCreateInputSurface, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ComponentStoreStub) OnTransaction(

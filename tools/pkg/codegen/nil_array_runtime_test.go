@@ -60,6 +60,9 @@ func (*opsTransport) ResolveCode(context.Context, string, string) (binder.Transa
 }
 
 func (*opsTransport) ResolveMethodSignature(context.Context, string, string) []string { return nil }
+func (*opsTransport) ResolveMethod(context.Context, binder.Descriptor, binder.MethodName) (binder.MethodMetadata, error) {
+	return binder.MethodMetadata{Code: binder.FirstCallTransaction}, nil
+}
 
 func (t *opsTransport) Transact(_ context.Context, _ uint32, _ binder.TransactionCode, _ binder.TransactionFlags, data *parcel.Parcel) (*parcel.Parcel, error) {
 	t.request = append([]byte(nil), data.Data()...)

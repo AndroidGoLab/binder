@@ -55,6 +55,14 @@ func (p *InterceptorProxy) CreateSocket(
 	clientNlPid int32,
 	clientName string,
 ) (_result InterceptedSocket, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIInterceptor, MethodIInterceptorCreateSocket, binder.MethodMetadata{Code: TransactionIInterceptorCreateSocket, Signature: []string{"I", "I", "Ljava/lang/String;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInterceptor+"."+MethodIInterceptorCreateSocket, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIInterceptor+"."+MethodIInterceptorCreateSocket, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -62,23 +70,15 @@ func (p *InterceptorProxy) CreateSocket(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInterceptor)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInterceptor, MethodIInterceptorCreateSocket)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(nlFamily)
 		_data.WriteInt32(clientNlPid)
 		_data.WriteString16(clientName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInterceptor+"."+MethodIInterceptorCreateSocket, _di, _err)
 				}
 			case 0:
@@ -90,13 +90,7 @@ func (p *InterceptorProxy) CreateSocket(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIInterceptor, MethodIInterceptorCreateSocket, TransactionIInterceptorCreateSocket)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInterceptor, MethodIInterceptorCreateSocket, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -133,6 +127,14 @@ func (p *InterceptorProxy) CloseSocket(
 	ctx context.Context,
 	handle InterceptedSocket,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIInterceptor, MethodIInterceptorCloseSocket, binder.MethodMetadata{Code: TransactionIInterceptorCloseSocket, Signature: []string{"Landroid/hardware/net/nlinterceptor/InterceptedSocket;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInterceptor+"."+MethodIInterceptorCloseSocket, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/net/nlinterceptor/InterceptedSocket;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInterceptor+"."+MethodIInterceptorCloseSocket, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -140,22 +142,16 @@ func (p *InterceptorProxy) CloseSocket(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInterceptor)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInterceptor, MethodIInterceptorCloseSocket)
-	_compiledDescs := []string{
-		"Landroid/hardware/net/nlinterceptor/InterceptedSocket;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := handle.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInterceptor+"."+MethodIInterceptorCloseSocket, _di, _err)
 				}
 			case 0:
@@ -166,13 +162,7 @@ func (p *InterceptorProxy) CloseSocket(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIInterceptor, MethodIInterceptorCloseSocket, TransactionIInterceptorCloseSocket)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInterceptor, MethodIInterceptorCloseSocket, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -200,6 +190,14 @@ func (p *InterceptorProxy) SubscribeGroup(
 	handle InterceptedSocket,
 	nlGroup int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIInterceptor, MethodIInterceptorSubscribeGroup, binder.MethodMetadata{Code: TransactionIInterceptorSubscribeGroup, Signature: []string{"Landroid/hardware/net/nlinterceptor/InterceptedSocket;", "I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInterceptor+"."+MethodIInterceptorSubscribeGroup, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/net/nlinterceptor/InterceptedSocket;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInterceptor+"."+MethodIInterceptorSubscribeGroup, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -207,24 +205,17 @@ func (p *InterceptorProxy) SubscribeGroup(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInterceptor)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInterceptor, MethodIInterceptorSubscribeGroup)
-	_compiledDescs := []string{
-		"Landroid/hardware/net/nlinterceptor/InterceptedSocket;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := handle.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(nlGroup)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInterceptor+"."+MethodIInterceptorSubscribeGroup, _di, _err)
 				}
 			case 0:
@@ -237,13 +228,7 @@ func (p *InterceptorProxy) SubscribeGroup(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIInterceptor, MethodIInterceptorSubscribeGroup, TransactionIInterceptorSubscribeGroup)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInterceptor, MethodIInterceptorSubscribeGroup, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -271,6 +256,14 @@ func (p *InterceptorProxy) UnsubscribeGroup(
 	handle InterceptedSocket,
 	nlGroup int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIInterceptor, MethodIInterceptorUnsubscribeGroup, binder.MethodMetadata{Code: TransactionIInterceptorUnsubscribeGroup, Signature: []string{"Landroid/hardware/net/nlinterceptor/InterceptedSocket;", "I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInterceptor+"."+MethodIInterceptorUnsubscribeGroup, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/net/nlinterceptor/InterceptedSocket;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInterceptor+"."+MethodIInterceptorUnsubscribeGroup, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -278,24 +271,17 @@ func (p *InterceptorProxy) UnsubscribeGroup(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInterceptor)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInterceptor, MethodIInterceptorUnsubscribeGroup)
-	_compiledDescs := []string{
-		"Landroid/hardware/net/nlinterceptor/InterceptedSocket;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := handle.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(nlGroup)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInterceptor+"."+MethodIInterceptorUnsubscribeGroup, _di, _err)
 				}
 			case 0:
@@ -308,13 +294,7 @@ func (p *InterceptorProxy) UnsubscribeGroup(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIInterceptor, MethodIInterceptorUnsubscribeGroup, TransactionIInterceptorUnsubscribeGroup)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInterceptor, MethodIInterceptorUnsubscribeGroup, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -345,9 +325,37 @@ type InterceptorStub struct {
 }
 
 var _ binder.TransactionReceiver = (*InterceptorStub)(nil)
+var _ binder.MethodResolver = (*InterceptorStub)(nil)
 
 func (s *InterceptorStub) Descriptor() string {
 	return DescriptorIInterceptor
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*InterceptorStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIInterceptor {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIInterceptor, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIInterceptorCreateSocket:
+		return binder.MethodMetadata{Code: TransactionIInterceptorCreateSocket, Signature: []string{"I", "I", "Ljava/lang/String;"}}, nil
+	case MethodIInterceptorCloseSocket:
+		return binder.MethodMetadata{Code: TransactionIInterceptorCloseSocket, Signature: []string{"Landroid/hardware/net/nlinterceptor/InterceptedSocket;"}}, nil
+	case MethodIInterceptorSubscribeGroup:
+		return binder.MethodMetadata{Code: TransactionIInterceptorSubscribeGroup, Signature: []string{"Landroid/hardware/net/nlinterceptor/InterceptedSocket;", "I"}}, nil
+	case MethodIInterceptorUnsubscribeGroup:
+		return binder.MethodMetadata{Code: TransactionIInterceptorUnsubscribeGroup, Signature: []string{"Landroid/hardware/net/nlinterceptor/InterceptedSocket;", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *InterceptorStub) OnTransaction(

@@ -65,6 +65,14 @@ func (p *DesktopModeProxy) ShowDesktopApps(
 	displayId int32,
 	remoteTransition window.RemoteTransition,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDesktopMode, MethodIDesktopModeShowDesktopApps)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDesktopMode+"."+MethodIDesktopModeShowDesktopApps, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/window/RemoteTransition;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDesktopMode+"."+MethodIDesktopModeShowDesktopApps, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -72,24 +80,17 @@ func (p *DesktopModeProxy) ShowDesktopApps(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDesktopMode)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDesktopMode, MethodIDesktopModeShowDesktopApps)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/window/RemoteTransition;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(displayId)
 		_data.WriteInt32(1)
 		if _err := remoteTransition.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDesktopMode+"."+MethodIDesktopModeShowDesktopApps, _di, _err)
 				}
 			case 0:
@@ -102,13 +103,7 @@ func (p *DesktopModeProxy) ShowDesktopApps(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDesktopMode, MethodIDesktopModeShowDesktopApps)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDesktopMode, MethodIDesktopModeShowDesktopApps, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -135,6 +130,14 @@ func (p *DesktopModeProxy) StashDesktopApps(
 	ctx context.Context,
 	displayId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDesktopMode, MethodIDesktopModeStashDesktopApps)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDesktopMode+"."+MethodIDesktopModeStashDesktopApps, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDesktopMode+"."+MethodIDesktopModeStashDesktopApps, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -142,19 +145,13 @@ func (p *DesktopModeProxy) StashDesktopApps(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDesktopMode)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDesktopMode, MethodIDesktopModeStashDesktopApps)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(displayId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDesktopMode+"."+MethodIDesktopModeStashDesktopApps, _di, _err)
 				}
 			case 0:
@@ -162,13 +159,7 @@ func (p *DesktopModeProxy) StashDesktopApps(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDesktopMode, MethodIDesktopModeStashDesktopApps)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDesktopMode, MethodIDesktopModeStashDesktopApps, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -195,6 +186,14 @@ func (p *DesktopModeProxy) HideStashedDesktopApps(
 	ctx context.Context,
 	displayId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDesktopMode, MethodIDesktopModeHideStashedDesktopApps)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDesktopMode+"."+MethodIDesktopModeHideStashedDesktopApps, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDesktopMode+"."+MethodIDesktopModeHideStashedDesktopApps, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -202,19 +201,13 @@ func (p *DesktopModeProxy) HideStashedDesktopApps(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDesktopMode)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDesktopMode, MethodIDesktopModeHideStashedDesktopApps)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(displayId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDesktopMode+"."+MethodIDesktopModeHideStashedDesktopApps, _di, _err)
 				}
 			case 0:
@@ -222,13 +215,7 @@ func (p *DesktopModeProxy) HideStashedDesktopApps(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDesktopMode, MethodIDesktopModeHideStashedDesktopApps)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDesktopMode, MethodIDesktopModeHideStashedDesktopApps, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -255,6 +242,14 @@ func (p *DesktopModeProxy) ShowDesktopApp(
 	ctx context.Context,
 	taskId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDesktopMode, MethodIDesktopModeShowDesktopApp)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDesktopMode+"."+MethodIDesktopModeShowDesktopApp, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDesktopMode+"."+MethodIDesktopModeShowDesktopApp, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -262,19 +257,13 @@ func (p *DesktopModeProxy) ShowDesktopApp(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDesktopMode)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDesktopMode, MethodIDesktopModeShowDesktopApp)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(taskId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDesktopMode+"."+MethodIDesktopModeShowDesktopApp, _di, _err)
 				}
 			case 0:
@@ -282,13 +271,7 @@ func (p *DesktopModeProxy) ShowDesktopApp(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDesktopMode, MethodIDesktopModeShowDesktopApp)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDesktopMode, MethodIDesktopModeShowDesktopApp, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -304,6 +287,14 @@ func (p *DesktopModeProxy) GetVisibleTaskCount(
 	ctx context.Context,
 	displayId int32,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDesktopMode, MethodIDesktopModeGetVisibleTaskCount)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDesktopMode+"."+MethodIDesktopModeGetVisibleTaskCount, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDesktopMode+"."+MethodIDesktopModeGetVisibleTaskCount, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -311,19 +302,13 @@ func (p *DesktopModeProxy) GetVisibleTaskCount(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDesktopMode)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDesktopMode, MethodIDesktopModeGetVisibleTaskCount)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(displayId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDesktopMode+"."+MethodIDesktopModeGetVisibleTaskCount, _di, _err)
 				}
 			case 0:
@@ -331,13 +316,7 @@ func (p *DesktopModeProxy) GetVisibleTaskCount(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDesktopMode, MethodIDesktopModeGetVisibleTaskCount)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDesktopMode, MethodIDesktopModeGetVisibleTaskCount, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -369,6 +348,14 @@ func (p *DesktopModeProxy) OnDesktopSplitSelectAnimComplete(
 	ctx context.Context,
 	taskInfo app.ActivityManagerRunningTaskInfo,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDesktopMode, MethodIDesktopModeOnDesktopSplitSelectAnimComplete)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDesktopMode+"."+MethodIDesktopModeOnDesktopSplitSelectAnimComplete, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/ActivityManager$RunningTaskInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDesktopMode+"."+MethodIDesktopModeOnDesktopSplitSelectAnimComplete, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -376,22 +363,16 @@ func (p *DesktopModeProxy) OnDesktopSplitSelectAnimComplete(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDesktopMode)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDesktopMode, MethodIDesktopModeOnDesktopSplitSelectAnimComplete)
-	_compiledDescs := []string{
-		"Landroid/app/ActivityManager$RunningTaskInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := taskInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDesktopMode+"."+MethodIDesktopModeOnDesktopSplitSelectAnimComplete, _di, _err)
 				}
 			case 0:
@@ -402,13 +383,7 @@ func (p *DesktopModeProxy) OnDesktopSplitSelectAnimComplete(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDesktopMode, MethodIDesktopModeOnDesktopSplitSelectAnimComplete)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDesktopMode, MethodIDesktopModeOnDesktopSplitSelectAnimComplete, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -424,33 +399,35 @@ func (p *DesktopModeProxy) SetTaskListener(
 	ctx context.Context,
 	listener IDesktopTaskListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDesktopMode, MethodIDesktopModeSetTaskListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDesktopMode+"."+MethodIDesktopModeSetTaskListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/wm/shell/desktopmode/IDesktopTaskListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDesktopMode+"."+MethodIDesktopModeSetTaskListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDesktopMode+"."+MethodIDesktopModeSetTaskListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIDesktopMode)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDesktopMode, MethodIDesktopModeSetTaskListener)
-	_compiledDescs := []string{
-		"Lcom/android/wm/shell/desktopmode/IDesktopTaskListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDesktopMode+"."+MethodIDesktopModeSetTaskListener, _di, _err)
 				}
 			case 0:
@@ -460,13 +437,7 @@ func (p *DesktopModeProxy) SetTaskListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDesktopMode, MethodIDesktopModeSetTaskListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDesktopMode, MethodIDesktopModeSetTaskListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -486,9 +457,43 @@ type DesktopModeStub struct {
 }
 
 var _ binder.TransactionReceiver = (*DesktopModeStub)(nil)
+var _ binder.MethodResolver = (*DesktopModeStub)(nil)
 
 func (s *DesktopModeStub) Descriptor() string {
 	return DescriptorIDesktopMode
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*DesktopModeStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIDesktopMode {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIDesktopMode, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIDesktopModeShowDesktopApps:
+		return binder.MethodMetadata{Code: TransactionIDesktopModeShowDesktopApps, Signature: []string{"I", "Landroid/window/RemoteTransition;"}}, nil
+	case MethodIDesktopModeStashDesktopApps:
+		return binder.MethodMetadata{Code: TransactionIDesktopModeStashDesktopApps, Signature: []string{"I"}}, nil
+	case MethodIDesktopModeHideStashedDesktopApps:
+		return binder.MethodMetadata{Code: TransactionIDesktopModeHideStashedDesktopApps, Signature: []string{"I"}}, nil
+	case MethodIDesktopModeShowDesktopApp:
+		return binder.MethodMetadata{Code: TransactionIDesktopModeShowDesktopApp, Signature: []string{"I"}}, nil
+	case MethodIDesktopModeGetVisibleTaskCount:
+		return binder.MethodMetadata{Code: TransactionIDesktopModeGetVisibleTaskCount, Signature: []string{"I"}}, nil
+	case MethodIDesktopModeOnDesktopSplitSelectAnimComplete:
+		return binder.MethodMetadata{Code: TransactionIDesktopModeOnDesktopSplitSelectAnimComplete, Signature: []string{"Landroid/app/ActivityManager$RunningTaskInfo;"}}, nil
+	case MethodIDesktopModeSetTaskListener:
+		return binder.MethodMetadata{Code: TransactionIDesktopModeSetTaskListener, Signature: []string{"Lcom/android/wm/shell/desktopmode/IDesktopTaskListener;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *DesktopModeStub) OnTransaction(

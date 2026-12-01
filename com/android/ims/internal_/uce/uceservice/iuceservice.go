@@ -86,33 +86,35 @@ func (p *UceServiceProxy) StartService(
 	ctx context.Context,
 	uceListener IUceListener,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUceService, MethodIUceServiceStartService)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUceService+"."+MethodIUceServiceStartService, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/ims/internal/uce/uceservice/IUceListener;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceStartService, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUceService+"."+MethodIUceServiceStartService, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUceService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUceService, MethodIUceServiceStartService)
-	_compiledDescs := []string{
-		"Lcom/android/ims/internal/uce/uceservice/IUceListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(uceListener), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUceService+"."+MethodIUceServiceStartService, _di, _err)
 				}
 			case 0:
@@ -122,13 +124,7 @@ func (p *UceServiceProxy) StartService(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUceService, MethodIUceServiceStartService)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUceService, MethodIUceServiceStartService, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -167,6 +163,14 @@ func (p *UceServiceProxy) StartService(
 func (p *UceServiceProxy) StopService(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUceService, MethodIUceServiceStopService)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUceService+"."+MethodIUceServiceStopService, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceStopService, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -174,13 +178,18 @@ func (p *UceServiceProxy) StopService(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUceService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUceService, MethodIUceServiceStopService)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUceService, MethodIUceServiceStopService, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUceService+"."+MethodIUceServiceStopService, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -211,6 +220,14 @@ func (p *UceServiceProxy) StopService(
 func (p *UceServiceProxy) IsServiceStarted(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUceService, MethodIUceServiceIsServiceStarted)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUceService+"."+MethodIUceServiceIsServiceStarted, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceIsServiceStarted, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -218,13 +235,18 @@ func (p *UceServiceProxy) IsServiceStarted(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUceService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUceService, MethodIUceServiceIsServiceStarted)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUceService, MethodIUceServiceIsServiceStarted, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUceService+"."+MethodIUceServiceIsServiceStarted, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -258,25 +280,27 @@ func (p *UceServiceProxy) CreateOptionsService(
 	optionsServiceListenerHdl common.UceLong,
 ) (_result int32, _outOptionsServiceListenerHdl common.UceLong, _err error) {
 	_outOptionsServiceListenerHdl = optionsServiceListenerHdl
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUceService, MethodIUceServiceCreateOptionsService)
+	if _err != nil {
+		return _result, _outOptionsServiceListenerHdl, fmt.Errorf("resolving %s: %w", DescriptorIUceService+"."+MethodIUceServiceCreateOptionsService, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/ims/internal/uce/options/IOptionsListener;", "Lcom/android/ims/internal/uce/common/UceLong;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, _outOptionsServiceListenerHdl, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceCreateOptionsService, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUceService+"."+MethodIUceServiceCreateOptionsService, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUceService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUceService, MethodIUceServiceCreateOptionsService)
-	_compiledDescs := []string{
-		"Lcom/android/ims/internal/uce/options/IOptionsListener;",
-		"Lcom/android/ims/internal/uce/common/UceLong;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(optionsListener), p.Remote.Transport()); _err != nil {
 			return _result, _outOptionsServiceListenerHdl, _err
 		}
@@ -285,11 +309,10 @@ func (p *UceServiceProxy) CreateOptionsService(
 			return _result, _outOptionsServiceListenerHdl, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, _outOptionsServiceListenerHdl, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUceService+"."+MethodIUceServiceCreateOptionsService, _di, _err)
 				}
 			case 0:
@@ -304,13 +327,7 @@ func (p *UceServiceProxy) CreateOptionsService(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUceService, MethodIUceServiceCreateOptionsService)
-	if _err != nil {
-		return _result, _outOptionsServiceListenerHdl, fmt.Errorf("resolving %s.%s: %w", DescriptorIUceService, MethodIUceServiceCreateOptionsService, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -383,26 +400,27 @@ func (p *UceServiceProxy) CreateOptionsServiceForSubscription(
 	iccId string,
 ) (_result int32, _outOptionsServiceListenerHdl common.UceLong, _err error) {
 	_outOptionsServiceListenerHdl = optionsServiceListenerHdl
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUceService, MethodIUceServiceCreateOptionsServiceForSubscription)
+	if _err != nil {
+		return _result, _outOptionsServiceListenerHdl, fmt.Errorf("resolving %s: %w", DescriptorIUceService+"."+MethodIUceServiceCreateOptionsServiceForSubscription, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/ims/internal/uce/options/IOptionsListener;", "Lcom/android/ims/internal/uce/common/UceLong;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, _outOptionsServiceListenerHdl, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceCreateOptionsServiceForSubscription, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUceService+"."+MethodIUceServiceCreateOptionsServiceForSubscription, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUceService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUceService, MethodIUceServiceCreateOptionsServiceForSubscription)
-	_compiledDescs := []string{
-		"Lcom/android/ims/internal/uce/options/IOptionsListener;",
-		"Lcom/android/ims/internal/uce/common/UceLong;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(optionsListener), p.Remote.Transport()); _err != nil {
 			return _result, _outOptionsServiceListenerHdl, _err
 		}
@@ -412,11 +430,10 @@ func (p *UceServiceProxy) CreateOptionsServiceForSubscription(
 		}
 		_data.WriteString16(iccId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, _outOptionsServiceListenerHdl, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUceService+"."+MethodIUceServiceCreateOptionsServiceForSubscription, _di, _err)
 				}
 			case 0:
@@ -433,13 +450,7 @@ func (p *UceServiceProxy) CreateOptionsServiceForSubscription(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUceService, MethodIUceServiceCreateOptionsServiceForSubscription)
-	if _err != nil {
-		return _result, _outOptionsServiceListenerHdl, fmt.Errorf("resolving %s.%s: %w", DescriptorIUceService, MethodIUceServiceCreateOptionsServiceForSubscription, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -509,6 +520,14 @@ func (p *UceServiceProxy) DestroyOptionsService(
 	ctx context.Context,
 	optionsServiceHandle int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUceService, MethodIUceServiceDestroyOptionsService)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUceService+"."+MethodIUceServiceDestroyOptionsService, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceDestroyOptionsService, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -516,19 +535,13 @@ func (p *UceServiceProxy) DestroyOptionsService(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUceService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUceService, MethodIUceServiceDestroyOptionsService)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(optionsServiceHandle)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUceService+"."+MethodIUceServiceDestroyOptionsService, _di, _err)
 				}
 			case 0:
@@ -536,13 +549,7 @@ func (p *UceServiceProxy) DestroyOptionsService(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUceService, MethodIUceServiceDestroyOptionsService)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUceService, MethodIUceServiceDestroyOptionsService, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -571,25 +578,27 @@ func (p *UceServiceProxy) CreatePresenceService(
 	presenceServiceListenerHdl common.UceLong,
 ) (_result int32, _outPresenceServiceListenerHdl common.UceLong, _err error) {
 	_outPresenceServiceListenerHdl = presenceServiceListenerHdl
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUceService, MethodIUceServiceCreatePresenceService)
+	if _err != nil {
+		return _result, _outPresenceServiceListenerHdl, fmt.Errorf("resolving %s: %w", DescriptorIUceService+"."+MethodIUceServiceCreatePresenceService, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/ims/internal/uce/presence/IPresenceListener;", "Lcom/android/ims/internal/uce/common/UceLong;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, _outPresenceServiceListenerHdl, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceCreatePresenceService, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUceService+"."+MethodIUceServiceCreatePresenceService, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUceService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUceService, MethodIUceServiceCreatePresenceService)
-	_compiledDescs := []string{
-		"Lcom/android/ims/internal/uce/presence/IPresenceListener;",
-		"Lcom/android/ims/internal/uce/common/UceLong;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(presenceServiceListener), p.Remote.Transport()); _err != nil {
 			return _result, _outPresenceServiceListenerHdl, _err
 		}
@@ -598,11 +607,10 @@ func (p *UceServiceProxy) CreatePresenceService(
 			return _result, _outPresenceServiceListenerHdl, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, _outPresenceServiceListenerHdl, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUceService+"."+MethodIUceServiceCreatePresenceService, _di, _err)
 				}
 			case 0:
@@ -617,13 +625,7 @@ func (p *UceServiceProxy) CreatePresenceService(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUceService, MethodIUceServiceCreatePresenceService)
-	if _err != nil {
-		return _result, _outPresenceServiceListenerHdl, fmt.Errorf("resolving %s.%s: %w", DescriptorIUceService, MethodIUceServiceCreatePresenceService, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -696,26 +698,27 @@ func (p *UceServiceProxy) CreatePresenceServiceForSubscription(
 	iccId string,
 ) (_result int32, _outPresenceServiceListenerHdl common.UceLong, _err error) {
 	_outPresenceServiceListenerHdl = presenceServiceListenerHdl
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUceService, MethodIUceServiceCreatePresenceServiceForSubscription)
+	if _err != nil {
+		return _result, _outPresenceServiceListenerHdl, fmt.Errorf("resolving %s: %w", DescriptorIUceService+"."+MethodIUceServiceCreatePresenceServiceForSubscription, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/ims/internal/uce/presence/IPresenceListener;", "Lcom/android/ims/internal/uce/common/UceLong;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, _outPresenceServiceListenerHdl, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceCreatePresenceServiceForSubscription, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUceService+"."+MethodIUceServiceCreatePresenceServiceForSubscription, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUceService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUceService, MethodIUceServiceCreatePresenceServiceForSubscription)
-	_compiledDescs := []string{
-		"Lcom/android/ims/internal/uce/presence/IPresenceListener;",
-		"Lcom/android/ims/internal/uce/common/UceLong;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(presenceServiceListener), p.Remote.Transport()); _err != nil {
 			return _result, _outPresenceServiceListenerHdl, _err
 		}
@@ -725,11 +728,10 @@ func (p *UceServiceProxy) CreatePresenceServiceForSubscription(
 		}
 		_data.WriteString16(iccId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, _outPresenceServiceListenerHdl, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUceService+"."+MethodIUceServiceCreatePresenceServiceForSubscription, _di, _err)
 				}
 			case 0:
@@ -746,13 +748,7 @@ func (p *UceServiceProxy) CreatePresenceServiceForSubscription(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUceService, MethodIUceServiceCreatePresenceServiceForSubscription)
-	if _err != nil {
-		return _result, _outPresenceServiceListenerHdl, fmt.Errorf("resolving %s.%s: %w", DescriptorIUceService, MethodIUceServiceCreatePresenceServiceForSubscription, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -822,6 +818,14 @@ func (p *UceServiceProxy) DestroyPresenceService(
 	ctx context.Context,
 	presenceServiceHdl int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUceService, MethodIUceServiceDestroyPresenceService)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUceService+"."+MethodIUceServiceDestroyPresenceService, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceDestroyPresenceService, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -829,19 +833,13 @@ func (p *UceServiceProxy) DestroyPresenceService(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUceService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUceService, MethodIUceServiceDestroyPresenceService)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(presenceServiceHdl)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUceService+"."+MethodIUceServiceDestroyPresenceService, _di, _err)
 				}
 			case 0:
@@ -849,13 +847,7 @@ func (p *UceServiceProxy) DestroyPresenceService(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUceService, MethodIUceServiceDestroyPresenceService)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUceService, MethodIUceServiceDestroyPresenceService, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -881,6 +873,14 @@ func (p *UceServiceProxy) DestroyPresenceService(
 func (p *UceServiceProxy) GetServiceStatus(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUceService, MethodIUceServiceGetServiceStatus)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUceService+"."+MethodIUceServiceGetServiceStatus, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceGetServiceStatus, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -888,13 +888,18 @@ func (p *UceServiceProxy) GetServiceStatus(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUceService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUceService, MethodIUceServiceGetServiceStatus)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUceService, MethodIUceServiceGetServiceStatus, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUceService+"."+MethodIUceServiceGetServiceStatus, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -925,25 +930,38 @@ func (p *UceServiceProxy) GetServiceStatus(
 func (p *UceServiceProxy) GetPresenceService(
 	ctx context.Context,
 ) (_result presence.IPresenceService, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUceService, MethodIUceServiceGetPresenceService)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUceService+"."+MethodIUceServiceGetPresenceService, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceGetPresenceService, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUceService+"."+MethodIUceServiceGetPresenceService, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUceService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUceService, MethodIUceServiceGetPresenceService)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUceService, MethodIUceServiceGetPresenceService, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUceService+"."+MethodIUceServiceGetPresenceService, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -986,31 +1004,33 @@ func (p *UceServiceProxy) GetPresenceServiceForSubscription(
 	ctx context.Context,
 	iccId string,
 ) (_result presence.IPresenceService, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUceService, MethodIUceServiceGetPresenceServiceForSubscription)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUceService+"."+MethodIUceServiceGetPresenceServiceForSubscription, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceGetPresenceServiceForSubscription, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUceService+"."+MethodIUceServiceGetPresenceServiceForSubscription, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUceService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUceService, MethodIUceServiceGetPresenceServiceForSubscription)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(iccId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUceService+"."+MethodIUceServiceGetPresenceServiceForSubscription, _di, _err)
 				}
 			case 0:
@@ -1018,13 +1038,7 @@ func (p *UceServiceProxy) GetPresenceServiceForSubscription(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUceService, MethodIUceServiceGetPresenceServiceForSubscription)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUceService, MethodIUceServiceGetPresenceServiceForSubscription, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1066,25 +1080,38 @@ func (p *UceServiceProxy) GetPresenceServiceForSubscription(
 func (p *UceServiceProxy) GetOptionsService(
 	ctx context.Context,
 ) (_result options.IOptionsService, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUceService, MethodIUceServiceGetOptionsService)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUceService+"."+MethodIUceServiceGetOptionsService, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceGetOptionsService, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUceService+"."+MethodIUceServiceGetOptionsService, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUceService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUceService, MethodIUceServiceGetOptionsService)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUceService, MethodIUceServiceGetOptionsService, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUceService+"."+MethodIUceServiceGetOptionsService, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1127,31 +1154,33 @@ func (p *UceServiceProxy) GetOptionsServiceForSubscription(
 	ctx context.Context,
 	iccId string,
 ) (_result options.IOptionsService, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUceService, MethodIUceServiceGetOptionsServiceForSubscription)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUceService+"."+MethodIUceServiceGetOptionsServiceForSubscription, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUceService+"."+MethodIUceServiceGetOptionsServiceForSubscription, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUceService+"."+MethodIUceServiceGetOptionsServiceForSubscription, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUceService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUceService, MethodIUceServiceGetOptionsServiceForSubscription)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(iccId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUceService+"."+MethodIUceServiceGetOptionsServiceForSubscription, _di, _err)
 				}
 			case 0:
@@ -1159,13 +1188,7 @@ func (p *UceServiceProxy) GetOptionsServiceForSubscription(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUceService, MethodIUceServiceGetOptionsServiceForSubscription)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUceService, MethodIUceServiceGetOptionsServiceForSubscription, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1212,9 +1235,57 @@ type UceServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*UceServiceStub)(nil)
+var _ binder.MethodResolver = (*UceServiceStub)(nil)
 
 func (s *UceServiceStub) Descriptor() string {
 	return DescriptorIUceService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*UceServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIUceService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIUceService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIUceServiceStartService:
+		return binder.MethodMetadata{Code: TransactionIUceServiceStartService, Signature: []string{"Lcom/android/ims/internal/uce/uceservice/IUceListener;"}}, nil
+	case MethodIUceServiceStopService:
+		return binder.MethodMetadata{Code: TransactionIUceServiceStopService, Signature: []string{}}, nil
+	case MethodIUceServiceIsServiceStarted:
+		return binder.MethodMetadata{Code: TransactionIUceServiceIsServiceStarted, Signature: []string{}}, nil
+	case MethodIUceServiceCreateOptionsService:
+		return binder.MethodMetadata{Code: TransactionIUceServiceCreateOptionsService, Signature: []string{"Lcom/android/ims/internal/uce/options/IOptionsListener;", "Lcom/android/ims/internal/uce/common/UceLong;"}}, nil
+	case MethodIUceServiceCreateOptionsServiceForSubscription:
+		return binder.MethodMetadata{Code: TransactionIUceServiceCreateOptionsServiceForSubscription, Signature: []string{"Lcom/android/ims/internal/uce/options/IOptionsListener;", "Lcom/android/ims/internal/uce/common/UceLong;", "Ljava/lang/String;"}}, nil
+	case MethodIUceServiceDestroyOptionsService:
+		return binder.MethodMetadata{Code: TransactionIUceServiceDestroyOptionsService, Signature: []string{"I"}}, nil
+	case MethodIUceServiceCreatePresenceService:
+		return binder.MethodMetadata{Code: TransactionIUceServiceCreatePresenceService, Signature: []string{"Lcom/android/ims/internal/uce/presence/IPresenceListener;", "Lcom/android/ims/internal/uce/common/UceLong;"}}, nil
+	case MethodIUceServiceCreatePresenceServiceForSubscription:
+		return binder.MethodMetadata{Code: TransactionIUceServiceCreatePresenceServiceForSubscription, Signature: []string{"Lcom/android/ims/internal/uce/presence/IPresenceListener;", "Lcom/android/ims/internal/uce/common/UceLong;", "Ljava/lang/String;"}}, nil
+	case MethodIUceServiceDestroyPresenceService:
+		return binder.MethodMetadata{Code: TransactionIUceServiceDestroyPresenceService, Signature: []string{"I"}}, nil
+	case MethodIUceServiceGetServiceStatus:
+		return binder.MethodMetadata{Code: TransactionIUceServiceGetServiceStatus, Signature: []string{}}, nil
+	case MethodIUceServiceGetPresenceService:
+		return binder.MethodMetadata{Code: TransactionIUceServiceGetPresenceService, Signature: []string{}}, nil
+	case MethodIUceServiceGetPresenceServiceForSubscription:
+		return binder.MethodMetadata{Code: TransactionIUceServiceGetPresenceServiceForSubscription, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIUceServiceGetOptionsService:
+		return binder.MethodMetadata{Code: TransactionIUceServiceGetOptionsService, Signature: []string{}}, nil
+	case MethodIUceServiceGetOptionsServiceForSubscription:
+		return binder.MethodMetadata{Code: TransactionIUceServiceGetOptionsServiceForSubscription, Signature: []string{"Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *UceServiceStub) OnTransaction(

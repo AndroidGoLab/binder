@@ -53,6 +53,14 @@ func (p *OnBackInvokedCallbackProxy) OnBackStarted(
 	ctx context.Context,
 	backMotionEvent BackMotionEvent,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOnBackInvokedCallback, MethodIOnBackInvokedCallbackOnBackStarted)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOnBackInvokedCallback+"."+MethodIOnBackInvokedCallbackOnBackStarted, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/window/BackMotionEvent;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOnBackInvokedCallback+"."+MethodIOnBackInvokedCallbackOnBackStarted, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -60,22 +68,16 @@ func (p *OnBackInvokedCallbackProxy) OnBackStarted(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOnBackInvokedCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnBackInvokedCallback, MethodIOnBackInvokedCallbackOnBackStarted)
-	_compiledDescs := []string{
-		"Landroid/window/BackMotionEvent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := backMotionEvent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOnBackInvokedCallback+"."+MethodIOnBackInvokedCallbackOnBackStarted, _di, _err)
 				}
 			case 0:
@@ -86,13 +88,7 @@ func (p *OnBackInvokedCallbackProxy) OnBackStarted(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnBackInvokedCallback, MethodIOnBackInvokedCallbackOnBackStarted)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnBackInvokedCallback, MethodIOnBackInvokedCallbackOnBackStarted, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -108,6 +104,14 @@ func (p *OnBackInvokedCallbackProxy) OnBackProgressed(
 	ctx context.Context,
 	backMotionEvent BackMotionEvent,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOnBackInvokedCallback, MethodIOnBackInvokedCallbackOnBackProgressed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOnBackInvokedCallback+"."+MethodIOnBackInvokedCallbackOnBackProgressed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/window/BackMotionEvent;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOnBackInvokedCallback+"."+MethodIOnBackInvokedCallbackOnBackProgressed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -115,22 +119,16 @@ func (p *OnBackInvokedCallbackProxy) OnBackProgressed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOnBackInvokedCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnBackInvokedCallback, MethodIOnBackInvokedCallbackOnBackProgressed)
-	_compiledDescs := []string{
-		"Landroid/window/BackMotionEvent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := backMotionEvent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOnBackInvokedCallback+"."+MethodIOnBackInvokedCallbackOnBackProgressed, _di, _err)
 				}
 			case 0:
@@ -141,13 +139,7 @@ func (p *OnBackInvokedCallbackProxy) OnBackProgressed(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnBackInvokedCallback, MethodIOnBackInvokedCallbackOnBackProgressed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnBackInvokedCallback, MethodIOnBackInvokedCallbackOnBackProgressed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -162,6 +154,14 @@ func (p *OnBackInvokedCallbackProxy) OnBackProgressed(
 func (p *OnBackInvokedCallbackProxy) OnBackCancelled(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOnBackInvokedCallback, MethodIOnBackInvokedCallbackOnBackCancelled)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOnBackInvokedCallback+"."+MethodIOnBackInvokedCallbackOnBackCancelled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOnBackInvokedCallback+"."+MethodIOnBackInvokedCallbackOnBackCancelled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -169,13 +169,18 @@ func (p *OnBackInvokedCallbackProxy) OnBackCancelled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOnBackInvokedCallback)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnBackInvokedCallback, MethodIOnBackInvokedCallbackOnBackCancelled)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnBackInvokedCallback, MethodIOnBackInvokedCallbackOnBackCancelled, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOnBackInvokedCallback+"."+MethodIOnBackInvokedCallbackOnBackCancelled, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -190,6 +195,14 @@ func (p *OnBackInvokedCallbackProxy) OnBackCancelled(
 func (p *OnBackInvokedCallbackProxy) OnBackInvoked(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOnBackInvokedCallback, MethodIOnBackInvokedCallbackOnBackInvoked)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOnBackInvokedCallback+"."+MethodIOnBackInvokedCallbackOnBackInvoked, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOnBackInvokedCallback+"."+MethodIOnBackInvokedCallbackOnBackInvoked, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -197,13 +210,18 @@ func (p *OnBackInvokedCallbackProxy) OnBackInvoked(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOnBackInvokedCallback)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnBackInvokedCallback, MethodIOnBackInvokedCallbackOnBackInvoked)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnBackInvokedCallback, MethodIOnBackInvokedCallbackOnBackInvoked, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOnBackInvokedCallback+"."+MethodIOnBackInvokedCallbackOnBackInvoked, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -223,9 +241,37 @@ type OnBackInvokedCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*OnBackInvokedCallbackStub)(nil)
+var _ binder.MethodResolver = (*OnBackInvokedCallbackStub)(nil)
 
 func (s *OnBackInvokedCallbackStub) Descriptor() string {
 	return DescriptorIOnBackInvokedCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*OnBackInvokedCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIOnBackInvokedCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIOnBackInvokedCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIOnBackInvokedCallbackOnBackStarted:
+		return binder.MethodMetadata{Code: TransactionIOnBackInvokedCallbackOnBackStarted, Signature: []string{"Landroid/window/BackMotionEvent;"}}, nil
+	case MethodIOnBackInvokedCallbackOnBackProgressed:
+		return binder.MethodMetadata{Code: TransactionIOnBackInvokedCallbackOnBackProgressed, Signature: []string{"Landroid/window/BackMotionEvent;"}}, nil
+	case MethodIOnBackInvokedCallbackOnBackCancelled:
+		return binder.MethodMetadata{Code: TransactionIOnBackInvokedCallbackOnBackCancelled, Signature: []string{}}, nil
+	case MethodIOnBackInvokedCallbackOnBackInvoked:
+		return binder.MethodMetadata{Code: TransactionIOnBackInvokedCallbackOnBackInvoked, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *OnBackInvokedCallbackStub) OnTransaction(

@@ -59,26 +59,27 @@ func (p *RecognitionServiceProxy) StartListening(
 	listener IRecognitionListener,
 	attributionSource content.AttributionSource,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRecognitionService, MethodIRecognitionServiceStartListening)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRecognitionService+"."+MethodIRecognitionServiceStartListening, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/Intent;", "Landroid/speech/IRecognitionListener;", "Landroid/content/AttributionSource;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRecognitionService+"."+MethodIRecognitionServiceStartListening, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionService+"."+MethodIRecognitionServiceStartListening, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRecognitionService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecognitionService, MethodIRecognitionServiceStartListening)
-	_compiledDescs := []string{
-		"Landroid/content/Intent;",
-		"Landroid/speech/IRecognitionListener;",
-		"Landroid/content/AttributionSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := recognizerIntent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -91,11 +92,10 @@ func (p *RecognitionServiceProxy) StartListening(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecognitionService+"."+MethodIRecognitionServiceStartListening, _di, _err)
 				}
 			case 0:
@@ -115,13 +115,7 @@ func (p *RecognitionServiceProxy) StartListening(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionService, MethodIRecognitionServiceStartListening)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionService, MethodIRecognitionServiceStartListening, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -137,33 +131,35 @@ func (p *RecognitionServiceProxy) StopListening(
 	ctx context.Context,
 	listener IRecognitionListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRecognitionService, MethodIRecognitionServiceStopListening)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRecognitionService+"."+MethodIRecognitionServiceStopListening, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/speech/IRecognitionListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRecognitionService+"."+MethodIRecognitionServiceStopListening, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionService+"."+MethodIRecognitionServiceStopListening, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRecognitionService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecognitionService, MethodIRecognitionServiceStopListening)
-	_compiledDescs := []string{
-		"Landroid/speech/IRecognitionListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecognitionService+"."+MethodIRecognitionServiceStopListening, _di, _err)
 				}
 			case 0:
@@ -173,13 +169,7 @@ func (p *RecognitionServiceProxy) StopListening(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionService, MethodIRecognitionServiceStopListening)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionService, MethodIRecognitionServiceStopListening, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -196,35 +186,36 @@ func (p *RecognitionServiceProxy) Cancel(
 	listener IRecognitionListener,
 	isShutdown bool,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRecognitionService, MethodIRecognitionServiceCancel)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRecognitionService+"."+MethodIRecognitionServiceCancel, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/speech/IRecognitionListener;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRecognitionService+"."+MethodIRecognitionServiceCancel, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionService+"."+MethodIRecognitionServiceCancel, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRecognitionService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecognitionService, MethodIRecognitionServiceCancel)
-	_compiledDescs := []string{
-		"Landroid/speech/IRecognitionListener;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteBool(isShutdown)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecognitionService+"."+MethodIRecognitionServiceCancel, _di, _err)
 				}
 			case 0:
@@ -236,13 +227,7 @@ func (p *RecognitionServiceProxy) Cancel(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionService, MethodIRecognitionServiceCancel)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionService, MethodIRecognitionServiceCancel, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -260,26 +245,27 @@ func (p *RecognitionServiceProxy) CheckRecognitionSupport(
 	attributionSource content.AttributionSource,
 	listener IRecognitionSupportCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRecognitionService, MethodIRecognitionServiceCheckRecognitionSupport)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRecognitionService+"."+MethodIRecognitionServiceCheckRecognitionSupport, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/Intent;", "Landroid/content/AttributionSource;", "Landroid/speech/IRecognitionSupportCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRecognitionService+"."+MethodIRecognitionServiceCheckRecognitionSupport, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionService+"."+MethodIRecognitionServiceCheckRecognitionSupport, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRecognitionService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecognitionService, MethodIRecognitionServiceCheckRecognitionSupport)
-	_compiledDescs := []string{
-		"Landroid/content/Intent;",
-		"Landroid/content/AttributionSource;",
-		"Landroid/speech/IRecognitionSupportCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := recognizerIntent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -292,11 +278,10 @@ func (p *RecognitionServiceProxy) CheckRecognitionSupport(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecognitionService+"."+MethodIRecognitionServiceCheckRecognitionSupport, _di, _err)
 				}
 			case 0:
@@ -316,13 +301,7 @@ func (p *RecognitionServiceProxy) CheckRecognitionSupport(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionService, MethodIRecognitionServiceCheckRecognitionSupport)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionService, MethodIRecognitionServiceCheckRecognitionSupport, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -340,26 +319,27 @@ func (p *RecognitionServiceProxy) TriggerModelDownload(
 	attributionSource content.AttributionSource,
 	listener IModelDownloadListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRecognitionService, MethodIRecognitionServiceTriggerModelDownload)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRecognitionService+"."+MethodIRecognitionServiceTriggerModelDownload, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/Intent;", "Landroid/content/AttributionSource;", "Landroid/speech/IModelDownloadListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRecognitionService+"."+MethodIRecognitionServiceTriggerModelDownload, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecognitionService+"."+MethodIRecognitionServiceTriggerModelDownload, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRecognitionService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecognitionService, MethodIRecognitionServiceTriggerModelDownload)
-	_compiledDescs := []string{
-		"Landroid/content/Intent;",
-		"Landroid/content/AttributionSource;",
-		"Landroid/speech/IModelDownloadListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := recognizerIntent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -372,11 +352,10 @@ func (p *RecognitionServiceProxy) TriggerModelDownload(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecognitionService+"."+MethodIRecognitionServiceTriggerModelDownload, _di, _err)
 				}
 			case 0:
@@ -396,13 +375,7 @@ func (p *RecognitionServiceProxy) TriggerModelDownload(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionService, MethodIRecognitionServiceTriggerModelDownload)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionService, MethodIRecognitionServiceTriggerModelDownload, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -422,9 +395,39 @@ type RecognitionServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*RecognitionServiceStub)(nil)
+var _ binder.MethodResolver = (*RecognitionServiceStub)(nil)
 
 func (s *RecognitionServiceStub) Descriptor() string {
 	return DescriptorIRecognitionService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*RecognitionServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIRecognitionService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIRecognitionService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIRecognitionServiceStartListening:
+		return binder.MethodMetadata{Code: TransactionIRecognitionServiceStartListening, Signature: []string{"Landroid/content/Intent;", "Landroid/speech/IRecognitionListener;", "Landroid/content/AttributionSource;"}}, nil
+	case MethodIRecognitionServiceStopListening:
+		return binder.MethodMetadata{Code: TransactionIRecognitionServiceStopListening, Signature: []string{"Landroid/speech/IRecognitionListener;"}}, nil
+	case MethodIRecognitionServiceCancel:
+		return binder.MethodMetadata{Code: TransactionIRecognitionServiceCancel, Signature: []string{"Landroid/speech/IRecognitionListener;", "Z"}}, nil
+	case MethodIRecognitionServiceCheckRecognitionSupport:
+		return binder.MethodMetadata{Code: TransactionIRecognitionServiceCheckRecognitionSupport, Signature: []string{"Landroid/content/Intent;", "Landroid/content/AttributionSource;", "Landroid/speech/IRecognitionSupportCallback;"}}, nil
+	case MethodIRecognitionServiceTriggerModelDownload:
+		return binder.MethodMetadata{Code: TransactionIRecognitionServiceTriggerModelDownload, Signature: []string{"Landroid/content/Intent;", "Landroid/content/AttributionSource;", "Landroid/speech/IModelDownloadListener;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *RecognitionServiceStub) OnTransaction(

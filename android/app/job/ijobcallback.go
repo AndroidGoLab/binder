@@ -74,6 +74,14 @@ func (p *JobCallbackProxy) AcknowledgeGetTransferredDownloadBytesMessage(
 	workId int32,
 	transferredBytes int64,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIJobCallback, MethodIJobCallbackAcknowledgeGetTransferredDownloadBytesMessage)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIJobCallback+"."+MethodIJobCallbackAcknowledgeGetTransferredDownloadBytesMessage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIJobCallback+"."+MethodIJobCallbackAcknowledgeGetTransferredDownloadBytesMessage, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -81,23 +89,15 @@ func (p *JobCallbackProxy) AcknowledgeGetTransferredDownloadBytesMessage(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIJobCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobCallback, MethodIJobCallbackAcknowledgeGetTransferredDownloadBytesMessage)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(jobId)
 		_data.WriteInt32(workId)
 		_data.WriteInt64(transferredBytes)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIJobCallback+"."+MethodIJobCallbackAcknowledgeGetTransferredDownloadBytesMessage, _di, _err)
 				}
 			case 0:
@@ -109,13 +109,7 @@ func (p *JobCallbackProxy) AcknowledgeGetTransferredDownloadBytesMessage(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobCallback, MethodIJobCallbackAcknowledgeGetTransferredDownloadBytesMessage)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIJobCallback, MethodIJobCallbackAcknowledgeGetTransferredDownloadBytesMessage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -144,6 +138,14 @@ func (p *JobCallbackProxy) AcknowledgeGetTransferredUploadBytesMessage(
 	workId int32,
 	transferredBytes int64,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIJobCallback, MethodIJobCallbackAcknowledgeGetTransferredUploadBytesMessage)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIJobCallback+"."+MethodIJobCallbackAcknowledgeGetTransferredUploadBytesMessage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIJobCallback+"."+MethodIJobCallbackAcknowledgeGetTransferredUploadBytesMessage, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -151,23 +153,15 @@ func (p *JobCallbackProxy) AcknowledgeGetTransferredUploadBytesMessage(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIJobCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobCallback, MethodIJobCallbackAcknowledgeGetTransferredUploadBytesMessage)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(jobId)
 		_data.WriteInt32(workId)
 		_data.WriteInt64(transferredBytes)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIJobCallback+"."+MethodIJobCallbackAcknowledgeGetTransferredUploadBytesMessage, _di, _err)
 				}
 			case 0:
@@ -179,13 +173,7 @@ func (p *JobCallbackProxy) AcknowledgeGetTransferredUploadBytesMessage(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobCallback, MethodIJobCallbackAcknowledgeGetTransferredUploadBytesMessage)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIJobCallback, MethodIJobCallbackAcknowledgeGetTransferredUploadBytesMessage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -213,6 +201,14 @@ func (p *JobCallbackProxy) AcknowledgeStartMessage(
 	jobId int32,
 	ongoing bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIJobCallback, MethodIJobCallbackAcknowledgeStartMessage)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIJobCallback+"."+MethodIJobCallbackAcknowledgeStartMessage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIJobCallback+"."+MethodIJobCallbackAcknowledgeStartMessage, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -220,21 +216,14 @@ func (p *JobCallbackProxy) AcknowledgeStartMessage(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIJobCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobCallback, MethodIJobCallbackAcknowledgeStartMessage)
-	_compiledDescs := []string{
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(jobId)
 		_data.WriteBool(ongoing)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIJobCallback+"."+MethodIJobCallbackAcknowledgeStartMessage, _di, _err)
 				}
 			case 0:
@@ -244,13 +233,7 @@ func (p *JobCallbackProxy) AcknowledgeStartMessage(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobCallback, MethodIJobCallbackAcknowledgeStartMessage)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIJobCallback, MethodIJobCallbackAcknowledgeStartMessage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -278,6 +261,14 @@ func (p *JobCallbackProxy) AcknowledgeStopMessage(
 	jobId int32,
 	reschedule bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIJobCallback, MethodIJobCallbackAcknowledgeStopMessage)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIJobCallback+"."+MethodIJobCallbackAcknowledgeStopMessage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIJobCallback+"."+MethodIJobCallbackAcknowledgeStopMessage, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -285,21 +276,14 @@ func (p *JobCallbackProxy) AcknowledgeStopMessage(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIJobCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobCallback, MethodIJobCallbackAcknowledgeStopMessage)
-	_compiledDescs := []string{
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(jobId)
 		_data.WriteBool(reschedule)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIJobCallback+"."+MethodIJobCallbackAcknowledgeStopMessage, _di, _err)
 				}
 			case 0:
@@ -309,13 +293,7 @@ func (p *JobCallbackProxy) AcknowledgeStopMessage(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobCallback, MethodIJobCallbackAcknowledgeStopMessage)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIJobCallback, MethodIJobCallbackAcknowledgeStopMessage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -342,31 +320,33 @@ func (p *JobCallbackProxy) DequeueWork(
 	ctx context.Context,
 	jobId int32,
 ) (_result JobWorkItem, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIJobCallback, MethodIJobCallbackDequeueWork)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIJobCallback+"."+MethodIJobCallbackDequeueWork, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIJobCallback+"."+MethodIJobCallbackDequeueWork, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobCallback+"."+MethodIJobCallbackDequeueWork, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIJobCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobCallback, MethodIJobCallbackDequeueWork)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(jobId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIJobCallback+"."+MethodIJobCallbackDequeueWork, _di, _err)
 				}
 			case 0:
@@ -374,13 +354,7 @@ func (p *JobCallbackProxy) DequeueWork(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobCallback, MethodIJobCallbackDequeueWork)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIJobCallback, MethodIJobCallbackDequeueWork, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -426,6 +400,14 @@ func (p *JobCallbackProxy) CompleteWork(
 	jobId int32,
 	workId int32,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIJobCallback, MethodIJobCallbackCompleteWork)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIJobCallback+"."+MethodIJobCallbackCompleteWork, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIJobCallback+"."+MethodIJobCallbackCompleteWork, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -433,21 +415,14 @@ func (p *JobCallbackProxy) CompleteWork(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIJobCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobCallback, MethodIJobCallbackCompleteWork)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(jobId)
 		_data.WriteInt32(workId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIJobCallback+"."+MethodIJobCallbackCompleteWork, _di, _err)
 				}
 			case 0:
@@ -457,13 +432,7 @@ func (p *JobCallbackProxy) CompleteWork(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobCallback, MethodIJobCallbackCompleteWork)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIJobCallback, MethodIJobCallbackCompleteWork, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -496,6 +465,14 @@ func (p *JobCallbackProxy) JobFinished(
 	jobId int32,
 	reschedule bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIJobCallback, MethodIJobCallbackJobFinished)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIJobCallback+"."+MethodIJobCallbackJobFinished, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIJobCallback+"."+MethodIJobCallbackJobFinished, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -503,21 +480,14 @@ func (p *JobCallbackProxy) JobFinished(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIJobCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobCallback, MethodIJobCallbackJobFinished)
-	_compiledDescs := []string{
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(jobId)
 		_data.WriteBool(reschedule)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIJobCallback+"."+MethodIJobCallbackJobFinished, _di, _err)
 				}
 			case 0:
@@ -527,13 +497,7 @@ func (p *JobCallbackProxy) JobFinished(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobCallback, MethodIJobCallbackJobFinished)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIJobCallback, MethodIJobCallbackJobFinished, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -563,27 +527,27 @@ func (p *JobCallbackProxy) UpdateEstimatedNetworkBytes(
 	downloadBytes int64,
 	uploadBytes int64,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIJobCallback, MethodIJobCallbackUpdateEstimatedNetworkBytes)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIJobCallback+"."+MethodIJobCallbackUpdateEstimatedNetworkBytes, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/app/job/JobWorkItem;", "J", "J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIJobCallback+"."+MethodIJobCallbackUpdateEstimatedNetworkBytes, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobCallback+"."+MethodIJobCallbackUpdateEstimatedNetworkBytes, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIJobCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobCallback, MethodIJobCallbackUpdateEstimatedNetworkBytes)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/app/job/JobWorkItem;",
-		"J",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(jobId)
 		_data.WriteInt32(1)
 		if _err := item.MarshalParcel(ctx, _data); _err != nil {
@@ -592,11 +556,10 @@ func (p *JobCallbackProxy) UpdateEstimatedNetworkBytes(
 		_data.WriteInt64(downloadBytes)
 		_data.WriteInt64(uploadBytes)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIJobCallback+"."+MethodIJobCallbackUpdateEstimatedNetworkBytes, _di, _err)
 				}
 			case 0:
@@ -613,13 +576,7 @@ func (p *JobCallbackProxy) UpdateEstimatedNetworkBytes(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobCallback, MethodIJobCallbackUpdateEstimatedNetworkBytes)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIJobCallback, MethodIJobCallbackUpdateEstimatedNetworkBytes, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -657,27 +614,27 @@ func (p *JobCallbackProxy) UpdateTransferredNetworkBytes(
 	transferredDownloadBytes int64,
 	transferredUploadBytes int64,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIJobCallback, MethodIJobCallbackUpdateTransferredNetworkBytes)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIJobCallback+"."+MethodIJobCallbackUpdateTransferredNetworkBytes, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/app/job/JobWorkItem;", "J", "J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIJobCallback+"."+MethodIJobCallbackUpdateTransferredNetworkBytes, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobCallback+"."+MethodIJobCallbackUpdateTransferredNetworkBytes, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIJobCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobCallback, MethodIJobCallbackUpdateTransferredNetworkBytes)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/app/job/JobWorkItem;",
-		"J",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(jobId)
 		_data.WriteInt32(1)
 		if _err := item.MarshalParcel(ctx, _data); _err != nil {
@@ -686,11 +643,10 @@ func (p *JobCallbackProxy) UpdateTransferredNetworkBytes(
 		_data.WriteInt64(transferredDownloadBytes)
 		_data.WriteInt64(transferredUploadBytes)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIJobCallback+"."+MethodIJobCallbackUpdateTransferredNetworkBytes, _di, _err)
 				}
 			case 0:
@@ -707,13 +663,7 @@ func (p *JobCallbackProxy) UpdateTransferredNetworkBytes(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobCallback, MethodIJobCallbackUpdateTransferredNetworkBytes)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIJobCallback, MethodIJobCallbackUpdateTransferredNetworkBytes, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -751,27 +701,27 @@ func (p *JobCallbackProxy) SetNotification(
 	notification app.Notification,
 	jobEndNotificationPolicy int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIJobCallback, MethodIJobCallbackSetNotification)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIJobCallback+"."+MethodIJobCallbackSetNotification, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Landroid/app/Notification;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIJobCallback+"."+MethodIJobCallbackSetNotification, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobCallback+"."+MethodIJobCallbackSetNotification, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIJobCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobCallback, MethodIJobCallbackSetNotification)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"Landroid/app/Notification;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(jobId)
 		_data.WriteInt32(notificationId)
 		_data.WriteInt32(1)
@@ -780,11 +730,10 @@ func (p *JobCallbackProxy) SetNotification(
 		}
 		_data.WriteInt32(jobEndNotificationPolicy)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIJobCallback+"."+MethodIJobCallbackSetNotification, _di, _err)
 				}
 			case 0:
@@ -801,13 +750,7 @@ func (p *JobCallbackProxy) SetNotification(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobCallback, MethodIJobCallbackSetNotification)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIJobCallback, MethodIJobCallbackSetNotification, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -846,9 +789,49 @@ type JobCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*JobCallbackStub)(nil)
+var _ binder.MethodResolver = (*JobCallbackStub)(nil)
 
 func (s *JobCallbackStub) Descriptor() string {
 	return DescriptorIJobCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*JobCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIJobCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIJobCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIJobCallbackAcknowledgeGetTransferredDownloadBytesMessage:
+		return binder.MethodMetadata{Code: TransactionIJobCallbackAcknowledgeGetTransferredDownloadBytesMessage, Signature: []string{"I", "I", "J"}}, nil
+	case MethodIJobCallbackAcknowledgeGetTransferredUploadBytesMessage:
+		return binder.MethodMetadata{Code: TransactionIJobCallbackAcknowledgeGetTransferredUploadBytesMessage, Signature: []string{"I", "I", "J"}}, nil
+	case MethodIJobCallbackAcknowledgeStartMessage:
+		return binder.MethodMetadata{Code: TransactionIJobCallbackAcknowledgeStartMessage, Signature: []string{"I", "Z"}}, nil
+	case MethodIJobCallbackAcknowledgeStopMessage:
+		return binder.MethodMetadata{Code: TransactionIJobCallbackAcknowledgeStopMessage, Signature: []string{"I", "Z"}}, nil
+	case MethodIJobCallbackDequeueWork:
+		return binder.MethodMetadata{Code: TransactionIJobCallbackDequeueWork, Signature: []string{"I"}}, nil
+	case MethodIJobCallbackCompleteWork:
+		return binder.MethodMetadata{Code: TransactionIJobCallbackCompleteWork, Signature: []string{"I", "I"}}, nil
+	case MethodIJobCallbackJobFinished:
+		return binder.MethodMetadata{Code: TransactionIJobCallbackJobFinished, Signature: []string{"I", "Z"}}, nil
+	case MethodIJobCallbackUpdateEstimatedNetworkBytes:
+		return binder.MethodMetadata{Code: TransactionIJobCallbackUpdateEstimatedNetworkBytes, Signature: []string{"I", "Landroid/app/job/JobWorkItem;", "J", "J"}}, nil
+	case MethodIJobCallbackUpdateTransferredNetworkBytes:
+		return binder.MethodMetadata{Code: TransactionIJobCallbackUpdateTransferredNetworkBytes, Signature: []string{"I", "Landroid/app/job/JobWorkItem;", "J", "J"}}, nil
+	case MethodIJobCallbackSetNotification:
+		return binder.MethodMetadata{Code: TransactionIJobCallbackSetNotification, Signature: []string{"I", "I", "Landroid/app/Notification;", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *JobCallbackStub) OnTransaction(

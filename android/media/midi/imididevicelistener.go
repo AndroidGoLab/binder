@@ -50,6 +50,14 @@ func (p *MidiDeviceListenerProxy) OnDeviceAdded(
 	ctx context.Context,
 	device MidiDeviceInfo,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMidiDeviceListener, MethodIMidiDeviceListenerOnDeviceAdded)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMidiDeviceListener+"."+MethodIMidiDeviceListenerOnDeviceAdded, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/midi/MidiDeviceInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMidiDeviceListener+"."+MethodIMidiDeviceListenerOnDeviceAdded, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -57,22 +65,16 @@ func (p *MidiDeviceListenerProxy) OnDeviceAdded(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMidiDeviceListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMidiDeviceListener, MethodIMidiDeviceListenerOnDeviceAdded)
-	_compiledDescs := []string{
-		"Landroid/media/midi/MidiDeviceInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMidiDeviceListener+"."+MethodIMidiDeviceListenerOnDeviceAdded, _di, _err)
 				}
 			case 0:
@@ -83,13 +85,7 @@ func (p *MidiDeviceListenerProxy) OnDeviceAdded(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMidiDeviceListener, MethodIMidiDeviceListenerOnDeviceAdded)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMidiDeviceListener, MethodIMidiDeviceListenerOnDeviceAdded, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -105,6 +101,14 @@ func (p *MidiDeviceListenerProxy) OnDeviceRemoved(
 	ctx context.Context,
 	device MidiDeviceInfo,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMidiDeviceListener, MethodIMidiDeviceListenerOnDeviceRemoved)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMidiDeviceListener+"."+MethodIMidiDeviceListenerOnDeviceRemoved, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/midi/MidiDeviceInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMidiDeviceListener+"."+MethodIMidiDeviceListenerOnDeviceRemoved, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -112,22 +116,16 @@ func (p *MidiDeviceListenerProxy) OnDeviceRemoved(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMidiDeviceListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMidiDeviceListener, MethodIMidiDeviceListenerOnDeviceRemoved)
-	_compiledDescs := []string{
-		"Landroid/media/midi/MidiDeviceInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMidiDeviceListener+"."+MethodIMidiDeviceListenerOnDeviceRemoved, _di, _err)
 				}
 			case 0:
@@ -138,13 +136,7 @@ func (p *MidiDeviceListenerProxy) OnDeviceRemoved(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMidiDeviceListener, MethodIMidiDeviceListenerOnDeviceRemoved)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMidiDeviceListener, MethodIMidiDeviceListenerOnDeviceRemoved, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -160,6 +152,14 @@ func (p *MidiDeviceListenerProxy) OnDeviceStatusChanged(
 	ctx context.Context,
 	status MidiDeviceStatus,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMidiDeviceListener, MethodIMidiDeviceListenerOnDeviceStatusChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMidiDeviceListener+"."+MethodIMidiDeviceListenerOnDeviceStatusChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/midi/MidiDeviceStatus;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMidiDeviceListener+"."+MethodIMidiDeviceListenerOnDeviceStatusChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -167,22 +167,16 @@ func (p *MidiDeviceListenerProxy) OnDeviceStatusChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMidiDeviceListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMidiDeviceListener, MethodIMidiDeviceListenerOnDeviceStatusChanged)
-	_compiledDescs := []string{
-		"Landroid/media/midi/MidiDeviceStatus;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := status.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMidiDeviceListener+"."+MethodIMidiDeviceListenerOnDeviceStatusChanged, _di, _err)
 				}
 			case 0:
@@ -193,13 +187,7 @@ func (p *MidiDeviceListenerProxy) OnDeviceStatusChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMidiDeviceListener, MethodIMidiDeviceListenerOnDeviceStatusChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMidiDeviceListener, MethodIMidiDeviceListenerOnDeviceStatusChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -219,9 +207,35 @@ type MidiDeviceListenerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*MidiDeviceListenerStub)(nil)
+var _ binder.MethodResolver = (*MidiDeviceListenerStub)(nil)
 
 func (s *MidiDeviceListenerStub) Descriptor() string {
 	return DescriptorIMidiDeviceListener
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*MidiDeviceListenerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIMidiDeviceListener {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIMidiDeviceListener, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIMidiDeviceListenerOnDeviceAdded:
+		return binder.MethodMetadata{Code: TransactionIMidiDeviceListenerOnDeviceAdded, Signature: []string{"Landroid/media/midi/MidiDeviceInfo;"}}, nil
+	case MethodIMidiDeviceListenerOnDeviceRemoved:
+		return binder.MethodMetadata{Code: TransactionIMidiDeviceListenerOnDeviceRemoved, Signature: []string{"Landroid/media/midi/MidiDeviceInfo;"}}, nil
+	case MethodIMidiDeviceListenerOnDeviceStatusChanged:
+		return binder.MethodMetadata{Code: TransactionIMidiDeviceListenerOnDeviceStatusChanged, Signature: []string{"Landroid/media/midi/MidiDeviceStatus;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *MidiDeviceListenerStub) OnTransaction(

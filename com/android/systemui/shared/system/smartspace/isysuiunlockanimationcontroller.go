@@ -48,35 +48,36 @@ func (p *SysuiUnlockAnimationControllerProxy) SetLauncherUnlockController(
 	activityClass string,
 	callback ILauncherUnlockAnimationController,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISysuiUnlockAnimationController, MethodISysuiUnlockAnimationControllerSetLauncherUnlockController)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISysuiUnlockAnimationController+"."+MethodISysuiUnlockAnimationControllerSetLauncherUnlockController, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Lcom/android/systemui/shared/system/smartspace/ILauncherUnlockAnimationController;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISysuiUnlockAnimationController+"."+MethodISysuiUnlockAnimationControllerSetLauncherUnlockController, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISysuiUnlockAnimationController+"."+MethodISysuiUnlockAnimationControllerSetLauncherUnlockController, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISysuiUnlockAnimationController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISysuiUnlockAnimationController, MethodISysuiUnlockAnimationControllerSetLauncherUnlockController)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Lcom/android/systemui/shared/system/smartspace/ILauncherUnlockAnimationController;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(activityClass)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISysuiUnlockAnimationController+"."+MethodISysuiUnlockAnimationControllerSetLauncherUnlockController, _di, _err)
 				}
 			case 0:
@@ -88,13 +89,7 @@ func (p *SysuiUnlockAnimationControllerProxy) SetLauncherUnlockController(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISysuiUnlockAnimationController, MethodISysuiUnlockAnimationControllerSetLauncherUnlockController)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISysuiUnlockAnimationController, MethodISysuiUnlockAnimationControllerSetLauncherUnlockController, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -110,6 +105,14 @@ func (p *SysuiUnlockAnimationControllerProxy) OnLauncherSmartspaceStateUpdated(
 	ctx context.Context,
 	state SmartspaceState,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISysuiUnlockAnimationController, MethodISysuiUnlockAnimationControllerOnLauncherSmartspaceStateUpdated)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISysuiUnlockAnimationController+"."+MethodISysuiUnlockAnimationControllerOnLauncherSmartspaceStateUpdated, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/systemui/shared/system/smartspace/SmartspaceState;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISysuiUnlockAnimationController+"."+MethodISysuiUnlockAnimationControllerOnLauncherSmartspaceStateUpdated, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -117,22 +120,16 @@ func (p *SysuiUnlockAnimationControllerProxy) OnLauncherSmartspaceStateUpdated(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISysuiUnlockAnimationController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISysuiUnlockAnimationController, MethodISysuiUnlockAnimationControllerOnLauncherSmartspaceStateUpdated)
-	_compiledDescs := []string{
-		"Lcom/android/systemui/shared/system/smartspace/SmartspaceState;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := state.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISysuiUnlockAnimationController+"."+MethodISysuiUnlockAnimationControllerOnLauncherSmartspaceStateUpdated, _di, _err)
 				}
 			case 0:
@@ -143,13 +140,7 @@ func (p *SysuiUnlockAnimationControllerProxy) OnLauncherSmartspaceStateUpdated(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISysuiUnlockAnimationController, MethodISysuiUnlockAnimationControllerOnLauncherSmartspaceStateUpdated)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISysuiUnlockAnimationController, MethodISysuiUnlockAnimationControllerOnLauncherSmartspaceStateUpdated, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -169,9 +160,33 @@ type SysuiUnlockAnimationControllerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SysuiUnlockAnimationControllerStub)(nil)
+var _ binder.MethodResolver = (*SysuiUnlockAnimationControllerStub)(nil)
 
 func (s *SysuiUnlockAnimationControllerStub) Descriptor() string {
 	return DescriptorISysuiUnlockAnimationController
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SysuiUnlockAnimationControllerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISysuiUnlockAnimationController {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISysuiUnlockAnimationController, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISysuiUnlockAnimationControllerSetLauncherUnlockController:
+		return binder.MethodMetadata{Code: TransactionISysuiUnlockAnimationControllerSetLauncherUnlockController, Signature: []string{"Ljava/lang/String;", "Lcom/android/systemui/shared/system/smartspace/ILauncherUnlockAnimationController;"}}, nil
+	case MethodISysuiUnlockAnimationControllerOnLauncherSmartspaceStateUpdated:
+		return binder.MethodMetadata{Code: TransactionISysuiUnlockAnimationControllerOnLauncherSmartspaceStateUpdated, Signature: []string{"Lcom/android/systemui/shared/system/smartspace/SmartspaceState;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SysuiUnlockAnimationControllerStub) OnTransaction(

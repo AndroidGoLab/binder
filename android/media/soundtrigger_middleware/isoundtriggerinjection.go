@@ -79,33 +79,35 @@ func (p *SoundTriggerInjectionProxy) RegisterGlobalEventInjection(
 	ctx context.Context,
 	globalInjection IInjectGlobalEvent,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionRegisterGlobalEventInjection)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionRegisterGlobalEventInjection, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/soundtrigger_middleware/IInjectGlobalEvent;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionRegisterGlobalEventInjection, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionRegisterGlobalEventInjection, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISoundTriggerInjection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionRegisterGlobalEventInjection)
-	_compiledDescs := []string{
-		"Landroid/media/soundtrigger_middleware/IInjectGlobalEvent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(globalInjection), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionRegisterGlobalEventInjection, _di, _err)
 				}
 			case 0:
@@ -115,13 +117,7 @@ func (p *SoundTriggerInjectionProxy) RegisterGlobalEventInjection(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionRegisterGlobalEventInjection)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionRegisterGlobalEventInjection, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -137,33 +133,35 @@ func (p *SoundTriggerInjectionProxy) OnRestarted(
 	ctx context.Context,
 	globalSession IInjectGlobalEvent,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnRestarted)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnRestarted, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/soundtrigger_middleware/IInjectGlobalEvent;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnRestarted, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnRestarted, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISoundTriggerInjection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnRestarted)
-	_compiledDescs := []string{
-		"Landroid/media/soundtrigger_middleware/IInjectGlobalEvent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(globalSession), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnRestarted, _di, _err)
 				}
 			case 0:
@@ -173,13 +171,7 @@ func (p *SoundTriggerInjectionProxy) OnRestarted(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnRestarted)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnRestarted, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -195,33 +187,35 @@ func (p *SoundTriggerInjectionProxy) OnFrameworkDetached(
 	ctx context.Context,
 	globalSession IInjectGlobalEvent,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnFrameworkDetached)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnFrameworkDetached, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/soundtrigger_middleware/IInjectGlobalEvent;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnFrameworkDetached, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnFrameworkDetached, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISoundTriggerInjection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnFrameworkDetached)
-	_compiledDescs := []string{
-		"Landroid/media/soundtrigger_middleware/IInjectGlobalEvent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(globalSession), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnFrameworkDetached, _di, _err)
 				}
 			case 0:
@@ -231,13 +225,7 @@ func (p *SoundTriggerInjectionProxy) OnFrameworkDetached(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnFrameworkDetached)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnFrameworkDetached, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -254,25 +242,27 @@ func (p *SoundTriggerInjectionProxy) OnClientAttached(
 	token binder.IBinder,
 	globalSession IInjectGlobalEvent,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnClientAttached)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnClientAttached, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/media/soundtrigger_middleware/IInjectGlobalEvent;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnClientAttached, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnClientAttached, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISoundTriggerInjection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnClientAttached)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"Landroid/media/soundtrigger_middleware/IInjectGlobalEvent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -280,11 +270,10 @@ func (p *SoundTriggerInjectionProxy) OnClientAttached(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnClientAttached, _di, _err)
 				}
 			case 0:
@@ -298,13 +287,7 @@ func (p *SoundTriggerInjectionProxy) OnClientAttached(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnClientAttached)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnClientAttached, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -320,33 +303,35 @@ func (p *SoundTriggerInjectionProxy) OnClientDetached(
 	ctx context.Context,
 	token binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnClientDetached)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnClientDetached, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnClientDetached, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnClientDetached, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISoundTriggerInjection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnClientDetached)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnClientDetached, _di, _err)
 				}
 			case 0:
@@ -356,13 +341,7 @@ func (p *SoundTriggerInjectionProxy) OnClientDetached(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnClientDetached)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnClientDetached, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -381,27 +360,27 @@ func (p *SoundTriggerInjectionProxy) OnSoundModelLoaded(
 	modelInjection IInjectModelEvent,
 	globalSession IInjectGlobalEvent,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnSoundModelLoaded)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnSoundModelLoaded, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/soundtrigger/SoundModel;", "[Landroid/media/soundtrigger/Phrase;", "Landroid/media/soundtrigger_middleware/IInjectModelEvent;", "Landroid/media/soundtrigger_middleware/IInjectGlobalEvent;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnSoundModelLoaded, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnSoundModelLoaded, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISoundTriggerInjection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnSoundModelLoaded)
-	_compiledDescs := []string{
-		"Landroid/media/soundtrigger/SoundModel;",
-		"[Landroid/media/soundtrigger/Phrase;",
-		"Landroid/media/soundtrigger_middleware/IInjectModelEvent;",
-		"Landroid/media/soundtrigger_middleware/IInjectGlobalEvent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := model.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -424,11 +403,10 @@ func (p *SoundTriggerInjectionProxy) OnSoundModelLoaded(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnSoundModelLoaded, _di, _err)
 				}
 			case 0:
@@ -459,13 +437,7 @@ func (p *SoundTriggerInjectionProxy) OnSoundModelLoaded(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnSoundModelLoaded)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnSoundModelLoaded, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -483,37 +455,37 @@ func (p *SoundTriggerInjectionProxy) OnParamSet(
 	value int32,
 	modelSession IInjectModelEvent,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnParamSet)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnParamSet, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Landroid/media/soundtrigger_middleware/IInjectModelEvent;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnParamSet, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnParamSet, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISoundTriggerInjection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnParamSet)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"Landroid/media/soundtrigger_middleware/IInjectModelEvent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(modelParam)
 		_data.WriteInt32(value)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(modelSession), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnParamSet, _di, _err)
 				}
 			case 0:
@@ -527,13 +499,7 @@ func (p *SoundTriggerInjectionProxy) OnParamSet(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnParamSet)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnParamSet, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -552,27 +518,27 @@ func (p *SoundTriggerInjectionProxy) OnRecognitionStarted(
 	recognitionInjection IInjectRecognitionEvent,
 	modelSession IInjectModelEvent,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnRecognitionStarted)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnRecognitionStarted, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/media/soundtrigger/RecognitionConfig;", "Landroid/media/soundtrigger_middleware/IInjectRecognitionEvent;", "Landroid/media/soundtrigger_middleware/IInjectModelEvent;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnRecognitionStarted, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnRecognitionStarted, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISoundTriggerInjection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnRecognitionStarted)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/media/soundtrigger/RecognitionConfig;",
-		"Landroid/media/soundtrigger_middleware/IInjectRecognitionEvent;",
-		"Landroid/media/soundtrigger_middleware/IInjectModelEvent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(audioSessionToken)
 		_data.WriteInt32(1)
 		if _err := config.MarshalParcel(ctx, _data); _err != nil {
@@ -585,11 +551,10 @@ func (p *SoundTriggerInjectionProxy) OnRecognitionStarted(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnRecognitionStarted, _di, _err)
 				}
 			case 0:
@@ -610,13 +575,7 @@ func (p *SoundTriggerInjectionProxy) OnRecognitionStarted(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnRecognitionStarted)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnRecognitionStarted, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -632,33 +591,35 @@ func (p *SoundTriggerInjectionProxy) OnRecognitionStopped(
 	ctx context.Context,
 	recognitionSession IInjectRecognitionEvent,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnRecognitionStopped)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnRecognitionStopped, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/soundtrigger_middleware/IInjectRecognitionEvent;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnRecognitionStopped, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnRecognitionStopped, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISoundTriggerInjection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnRecognitionStopped)
-	_compiledDescs := []string{
-		"Landroid/media/soundtrigger_middleware/IInjectRecognitionEvent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(recognitionSession), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnRecognitionStopped, _di, _err)
 				}
 			case 0:
@@ -668,13 +629,7 @@ func (p *SoundTriggerInjectionProxy) OnRecognitionStopped(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnRecognitionStopped)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnRecognitionStopped, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -690,33 +645,35 @@ func (p *SoundTriggerInjectionProxy) OnSoundModelUnloaded(
 	ctx context.Context,
 	modelSession IInjectModelEvent,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnSoundModelUnloaded)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnSoundModelUnloaded, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/soundtrigger_middleware/IInjectModelEvent;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnSoundModelUnloaded, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnSoundModelUnloaded, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISoundTriggerInjection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnSoundModelUnloaded)
-	_compiledDescs := []string{
-		"Landroid/media/soundtrigger_middleware/IInjectModelEvent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(modelSession), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnSoundModelUnloaded, _di, _err)
 				}
 			case 0:
@@ -726,13 +683,7 @@ func (p *SoundTriggerInjectionProxy) OnSoundModelUnloaded(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnSoundModelUnloaded)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnSoundModelUnloaded, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -747,6 +698,14 @@ func (p *SoundTriggerInjectionProxy) OnSoundModelUnloaded(
 func (p *SoundTriggerInjectionProxy) OnPreempted(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnPreempted)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnPreempted, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnPreempted, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -754,13 +713,18 @@ func (p *SoundTriggerInjectionProxy) OnPreempted(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISoundTriggerInjection)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnPreempted)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnPreempted, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundTriggerInjection+"."+MethodISoundTriggerInjectionOnPreempted, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -780,9 +744,51 @@ type SoundTriggerInjectionStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SoundTriggerInjectionStub)(nil)
+var _ binder.MethodResolver = (*SoundTriggerInjectionStub)(nil)
 
 func (s *SoundTriggerInjectionStub) Descriptor() string {
 	return DescriptorISoundTriggerInjection
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SoundTriggerInjectionStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISoundTriggerInjection {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISoundTriggerInjection, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISoundTriggerInjectionRegisterGlobalEventInjection:
+		return binder.MethodMetadata{Code: TransactionISoundTriggerInjectionRegisterGlobalEventInjection, Signature: []string{"Landroid/media/soundtrigger_middleware/IInjectGlobalEvent;"}}, nil
+	case MethodISoundTriggerInjectionOnRestarted:
+		return binder.MethodMetadata{Code: TransactionISoundTriggerInjectionOnRestarted, Signature: []string{"Landroid/media/soundtrigger_middleware/IInjectGlobalEvent;"}}, nil
+	case MethodISoundTriggerInjectionOnFrameworkDetached:
+		return binder.MethodMetadata{Code: TransactionISoundTriggerInjectionOnFrameworkDetached, Signature: []string{"Landroid/media/soundtrigger_middleware/IInjectGlobalEvent;"}}, nil
+	case MethodISoundTriggerInjectionOnClientAttached:
+		return binder.MethodMetadata{Code: TransactionISoundTriggerInjectionOnClientAttached, Signature: []string{"Landroid/os/IBinder;", "Landroid/media/soundtrigger_middleware/IInjectGlobalEvent;"}}, nil
+	case MethodISoundTriggerInjectionOnClientDetached:
+		return binder.MethodMetadata{Code: TransactionISoundTriggerInjectionOnClientDetached, Signature: []string{"Landroid/os/IBinder;"}}, nil
+	case MethodISoundTriggerInjectionOnSoundModelLoaded:
+		return binder.MethodMetadata{Code: TransactionISoundTriggerInjectionOnSoundModelLoaded, Signature: []string{"Landroid/media/soundtrigger/SoundModel;", "[Landroid/media/soundtrigger/Phrase;", "Landroid/media/soundtrigger_middleware/IInjectModelEvent;", "Landroid/media/soundtrigger_middleware/IInjectGlobalEvent;"}}, nil
+	case MethodISoundTriggerInjectionOnParamSet:
+		return binder.MethodMetadata{Code: TransactionISoundTriggerInjectionOnParamSet, Signature: []string{"I", "I", "Landroid/media/soundtrigger_middleware/IInjectModelEvent;"}}, nil
+	case MethodISoundTriggerInjectionOnRecognitionStarted:
+		return binder.MethodMetadata{Code: TransactionISoundTriggerInjectionOnRecognitionStarted, Signature: []string{"I", "Landroid/media/soundtrigger/RecognitionConfig;", "Landroid/media/soundtrigger_middleware/IInjectRecognitionEvent;", "Landroid/media/soundtrigger_middleware/IInjectModelEvent;"}}, nil
+	case MethodISoundTriggerInjectionOnRecognitionStopped:
+		return binder.MethodMetadata{Code: TransactionISoundTriggerInjectionOnRecognitionStopped, Signature: []string{"Landroid/media/soundtrigger_middleware/IInjectRecognitionEvent;"}}, nil
+	case MethodISoundTriggerInjectionOnSoundModelUnloaded:
+		return binder.MethodMetadata{Code: TransactionISoundTriggerInjectionOnSoundModelUnloaded, Signature: []string{"Landroid/media/soundtrigger_middleware/IInjectModelEvent;"}}, nil
+	case MethodISoundTriggerInjectionOnPreempted:
+		return binder.MethodMetadata{Code: TransactionISoundTriggerInjectionOnPreempted, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SoundTriggerInjectionStub) OnTransaction(

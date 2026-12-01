@@ -52,6 +52,14 @@ var _ IInputFilter = (*InputFilterProxy)(nil)
 func (p *InputFilterProxy) IsEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputFilter, MethodIInputFilterIsEnabled)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputFilter+"."+MethodIInputFilterIsEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIInputFilter+"."+MethodIInputFilterIsEnabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -59,13 +67,18 @@ func (p *InputFilterProxy) IsEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputFilter)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputFilter, MethodIInputFilterIsEnabled)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputFilter, MethodIInputFilterIsEnabled, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputFilter+"."+MethodIInputFilterIsEnabled, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -97,6 +110,14 @@ func (p *InputFilterProxy) NotifyKey(
 	ctx context.Context,
 	event KeyEvent,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputFilter, MethodIInputFilterNotifyKey)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInputFilter+"."+MethodIInputFilterNotifyKey, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/server/inputflinger/KeyEvent;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInputFilter+"."+MethodIInputFilterNotifyKey, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -104,22 +125,16 @@ func (p *InputFilterProxy) NotifyKey(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputFilter)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputFilter, MethodIInputFilterNotifyKey)
-	_compiledDescs := []string{
-		"Lcom/android/server/inputflinger/KeyEvent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputFilter+"."+MethodIInputFilterNotifyKey, _di, _err)
 				}
 			case 0:
@@ -130,13 +145,7 @@ func (p *InputFilterProxy) NotifyKey(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputFilter, MethodIInputFilterNotifyKey)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputFilter, MethodIInputFilterNotifyKey, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -163,6 +172,14 @@ func (p *InputFilterProxy) NotifyInputDevicesChanged(
 	ctx context.Context,
 	deviceInfos []DeviceInfo,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputFilter, MethodIInputFilterNotifyInputDevicesChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInputFilter+"."+MethodIInputFilterNotifyInputDevicesChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[Lcom/android/server/inputflinger/DeviceInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInputFilter+"."+MethodIInputFilterNotifyInputDevicesChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -170,12 +187,7 @@ func (p *InputFilterProxy) NotifyInputDevicesChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputFilter)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputFilter, MethodIInputFilterNotifyInputDevicesChanged)
-	_compiledDescs := []string{
-		"[Lcom/android/server/inputflinger/DeviceInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		{
 			_data.WriteInt32(int32(len(deviceInfos)))
 			for _, _item := range deviceInfos {
@@ -186,11 +198,10 @@ func (p *InputFilterProxy) NotifyInputDevicesChanged(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputFilter+"."+MethodIInputFilterNotifyInputDevicesChanged, _di, _err)
 				}
 			case 0:
@@ -206,13 +217,7 @@ func (p *InputFilterProxy) NotifyInputDevicesChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputFilter, MethodIInputFilterNotifyInputDevicesChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputFilter, MethodIInputFilterNotifyInputDevicesChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -239,6 +244,14 @@ func (p *InputFilterProxy) NotifyConfigurationChanged(
 	ctx context.Context,
 	config InputFilterConfiguration,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputFilter, MethodIInputFilterNotifyConfigurationChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInputFilter+"."+MethodIInputFilterNotifyConfigurationChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/server/inputflinger/InputFilterConfiguration;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInputFilter+"."+MethodIInputFilterNotifyConfigurationChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -246,22 +259,16 @@ func (p *InputFilterProxy) NotifyConfigurationChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputFilter)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputFilter, MethodIInputFilterNotifyConfigurationChanged)
-	_compiledDescs := []string{
-		"Lcom/android/server/inputflinger/InputFilterConfiguration;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := config.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputFilter+"."+MethodIInputFilterNotifyConfigurationChanged, _di, _err)
 				}
 			case 0:
@@ -272,13 +279,7 @@ func (p *InputFilterProxy) NotifyConfigurationChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputFilter, MethodIInputFilterNotifyConfigurationChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputFilter, MethodIInputFilterNotifyConfigurationChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -309,9 +310,37 @@ type InputFilterStub struct {
 }
 
 var _ binder.TransactionReceiver = (*InputFilterStub)(nil)
+var _ binder.MethodResolver = (*InputFilterStub)(nil)
 
 func (s *InputFilterStub) Descriptor() string {
 	return DescriptorIInputFilter
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*InputFilterStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIInputFilter {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIInputFilter, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIInputFilterIsEnabled:
+		return binder.MethodMetadata{Code: TransactionIInputFilterIsEnabled, Signature: []string{}}, nil
+	case MethodIInputFilterNotifyKey:
+		return binder.MethodMetadata{Code: TransactionIInputFilterNotifyKey, Signature: []string{"Lcom/android/server/inputflinger/KeyEvent;"}}, nil
+	case MethodIInputFilterNotifyInputDevicesChanged:
+		return binder.MethodMetadata{Code: TransactionIInputFilterNotifyInputDevicesChanged, Signature: []string{"[Lcom/android/server/inputflinger/DeviceInfo;"}}, nil
+	case MethodIInputFilterNotifyConfigurationChanged:
+		return binder.MethodMetadata{Code: TransactionIInputFilterNotifyConfigurationChanged, Signature: []string{"Lcom/android/server/inputflinger/InputFilterConfiguration;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *InputFilterStub) OnTransaction(

@@ -65,6 +65,14 @@ var _ IOccupantAwareness = (*OccupantAwarenessProxy)(nil)
 func (p *OccupantAwarenessProxy) StartDetection(
 	ctx context.Context,
 ) (_result OccupantAwarenessStatus, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIOccupantAwareness, MethodIOccupantAwarenessStartDetection, binder.MethodMetadata{Code: TransactionIOccupantAwarenessStartDetection, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessStartDetection, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessStartDetection, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -72,13 +80,18 @@ func (p *OccupantAwarenessProxy) StartDetection(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOccupantAwareness)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIOccupantAwareness, MethodIOccupantAwarenessStartDetection, TransactionIOccupantAwarenessStartDetection)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOccupantAwareness, MethodIOccupantAwarenessStartDetection, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessStartDetection, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -110,6 +123,14 @@ func (p *OccupantAwarenessProxy) StartDetection(
 func (p *OccupantAwarenessProxy) StopDetection(
 	ctx context.Context,
 ) (_result OccupantAwarenessStatus, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIOccupantAwareness, MethodIOccupantAwarenessStopDetection, binder.MethodMetadata{Code: TransactionIOccupantAwarenessStopDetection, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessStopDetection, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessStopDetection, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -117,13 +138,18 @@ func (p *OccupantAwarenessProxy) StopDetection(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOccupantAwareness)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIOccupantAwareness, MethodIOccupantAwarenessStopDetection, TransactionIOccupantAwarenessStopDetection)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOccupantAwareness, MethodIOccupantAwarenessStopDetection, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessStopDetection, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -156,6 +182,14 @@ func (p *OccupantAwarenessProxy) GetCapabilityForRole(
 	ctx context.Context,
 	occupantRole Role,
 ) (_result int32, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIOccupantAwareness, MethodIOccupantAwarenessGetCapabilityForRole, binder.MethodMetadata{Code: TransactionIOccupantAwarenessGetCapabilityForRole, Signature: []string{"I"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessGetCapabilityForRole, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessGetCapabilityForRole, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -163,19 +197,13 @@ func (p *OccupantAwarenessProxy) GetCapabilityForRole(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOccupantAwareness)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOccupantAwareness, MethodIOccupantAwarenessGetCapabilityForRole)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(occupantRole))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessGetCapabilityForRole, _di, _err)
 				}
 			case 0:
@@ -183,13 +211,7 @@ func (p *OccupantAwarenessProxy) GetCapabilityForRole(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIOccupantAwareness, MethodIOccupantAwarenessGetCapabilityForRole, TransactionIOccupantAwarenessGetCapabilityForRole)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOccupantAwareness, MethodIOccupantAwarenessGetCapabilityForRole, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -222,6 +244,14 @@ func (p *OccupantAwarenessProxy) GetState(
 	occupantRole Role,
 	detectionCapability int32,
 ) (_result OccupantAwarenessStatus, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIOccupantAwareness, MethodIOccupantAwarenessGetState, binder.MethodMetadata{Code: TransactionIOccupantAwarenessGetState, Signature: []string{"I", "I"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessGetState, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessGetState, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -229,21 +259,14 @@ func (p *OccupantAwarenessProxy) GetState(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOccupantAwareness)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOccupantAwareness, MethodIOccupantAwarenessGetState)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(occupantRole))
 		_data.WriteInt32(detectionCapability)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessGetState, _di, _err)
 				}
 			case 0:
@@ -253,13 +276,7 @@ func (p *OccupantAwarenessProxy) GetState(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIOccupantAwareness, MethodIOccupantAwarenessGetState, TransactionIOccupantAwarenessGetState)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOccupantAwareness, MethodIOccupantAwarenessGetState, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -292,33 +309,35 @@ func (p *OccupantAwarenessProxy) SetCallback(
 	ctx context.Context,
 	callback IOccupantAwarenessClientCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIOccupantAwareness, MethodIOccupantAwarenessSetCallback, binder.MethodMetadata{Code: TransactionIOccupantAwarenessSetCallback, Signature: []string{"Landroid/hardware/automotive/occupant_awareness/IOccupantAwarenessClientCallback;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessSetCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/automotive/occupant_awareness/IOccupantAwarenessClientCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessSetCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessSetCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIOccupantAwareness)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOccupantAwareness, MethodIOccupantAwarenessSetCallback)
-	_compiledDescs := []string{
-		"Landroid/hardware/automotive/occupant_awareness/IOccupantAwarenessClientCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessSetCallback, _di, _err)
 				}
 			case 0:
@@ -328,13 +347,7 @@ func (p *OccupantAwarenessProxy) SetCallback(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIOccupantAwareness, MethodIOccupantAwarenessSetCallback, TransactionIOccupantAwarenessSetCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOccupantAwareness, MethodIOccupantAwarenessSetCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -368,6 +381,14 @@ func (p *OccupantAwarenessProxy) SetCallback(
 func (p *OccupantAwarenessProxy) GetLatestDetection(
 	ctx context.Context,
 ) (_outDetections OccupantDetections, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIOccupantAwareness, MethodIOccupantAwarenessGetLatestDetection, binder.MethodMetadata{Code: TransactionIOccupantAwarenessGetLatestDetection, Signature: []string{"Landroid/hardware/automotive/occupant_awareness/OccupantDetections;"}})
+	if _err != nil {
+		return _outDetections, fmt.Errorf("resolving %s: %w", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessGetLatestDetection, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/automotive/occupant_awareness/OccupantDetections;"}, _method.Signature, false)
+	if _err != nil {
+		return _outDetections, fmt.Errorf("%s: %w", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessGetLatestDetection, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -375,31 +396,19 @@ func (p *OccupantAwarenessProxy) GetLatestDetection(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOccupantAwareness)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOccupantAwareness, MethodIOccupantAwarenessGetLatestDetection)
-	_compiledDescs := []string{
-		"Landroid/hardware/automotive/occupant_awareness/OccupantDetections;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _outDetections, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOccupantAwareness+"."+MethodIOccupantAwarenessGetLatestDetection, _di, _err)
 				}
 			case 0:
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIOccupantAwareness, MethodIOccupantAwarenessGetLatestDetection, TransactionIOccupantAwarenessGetLatestDetection)
-	if _err != nil {
-		return _outDetections, fmt.Errorf("resolving %s.%s: %w", DescriptorIOccupantAwareness, MethodIOccupantAwarenessGetLatestDetection, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -460,9 +469,41 @@ type OccupantAwarenessStub struct {
 }
 
 var _ binder.TransactionReceiver = (*OccupantAwarenessStub)(nil)
+var _ binder.MethodResolver = (*OccupantAwarenessStub)(nil)
 
 func (s *OccupantAwarenessStub) Descriptor() string {
 	return DescriptorIOccupantAwareness
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*OccupantAwarenessStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIOccupantAwareness {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIOccupantAwareness, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIOccupantAwarenessStartDetection:
+		return binder.MethodMetadata{Code: TransactionIOccupantAwarenessStartDetection, Signature: []string{}}, nil
+	case MethodIOccupantAwarenessStopDetection:
+		return binder.MethodMetadata{Code: TransactionIOccupantAwarenessStopDetection, Signature: []string{}}, nil
+	case MethodIOccupantAwarenessGetCapabilityForRole:
+		return binder.MethodMetadata{Code: TransactionIOccupantAwarenessGetCapabilityForRole, Signature: []string{"I"}}, nil
+	case MethodIOccupantAwarenessGetState:
+		return binder.MethodMetadata{Code: TransactionIOccupantAwarenessGetState, Signature: []string{"I", "I"}}, nil
+	case MethodIOccupantAwarenessSetCallback:
+		return binder.MethodMetadata{Code: TransactionIOccupantAwarenessSetCallback, Signature: []string{"Landroid/hardware/automotive/occupant_awareness/IOccupantAwarenessClientCallback;"}}, nil
+	case MethodIOccupantAwarenessGetLatestDetection:
+		return binder.MethodMetadata{Code: TransactionIOccupantAwarenessGetLatestDetection, Signature: []string{"Landroid/hardware/automotive/occupant_awareness/OccupantDetections;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *OccupantAwarenessStub) OnTransaction(

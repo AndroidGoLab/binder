@@ -122,33 +122,35 @@ func (p *UiModeManagerProxy) AddCallback(
 	ctx context.Context,
 	callback IUiModeManagerCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUiModeManager, MethodIUiModeManagerAddCallback)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerAddCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/IUiModeManagerCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerAddCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerAddCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiModeManager, MethodIUiModeManagerAddCallback)
-	_compiledDescs := []string{
-		"Landroid/app/IUiModeManagerCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerAddCallback, _di, _err)
 				}
 			case 0:
@@ -158,13 +160,7 @@ func (p *UiModeManagerProxy) AddCallback(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerAddCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerAddCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -200,6 +196,14 @@ func (p *UiModeManagerProxy) EnableCarMode(
 	flags int32,
 	priority int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUiModeManager, MethodIUiModeManagerEnableCarMode)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerEnableCarMode, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerEnableCarMode, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -208,23 +212,15 @@ func (p *UiModeManagerProxy) EnableCarMode(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiModeManager, MethodIUiModeManagerEnableCarMode)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(flags)
 		_data.WriteInt32(priority)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerEnableCarMode, _di, _err)
 				}
 			case 0:
@@ -236,13 +232,7 @@ func (p *UiModeManagerProxy) EnableCarMode(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerEnableCarMode)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerEnableCarMode, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -269,6 +259,14 @@ func (p *UiModeManagerProxy) DisableCarMode(
 	ctx context.Context,
 	flags int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUiModeManager, MethodIUiModeManagerDisableCarMode)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerDisableCarMode, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerDisableCarMode, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -276,19 +274,13 @@ func (p *UiModeManagerProxy) DisableCarMode(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiModeManager, MethodIUiModeManagerDisableCarMode)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(flags)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerDisableCarMode, _di, _err)
 				}
 			case 0:
@@ -296,13 +288,7 @@ func (p *UiModeManagerProxy) DisableCarMode(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerDisableCarMode)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerDisableCarMode, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -329,6 +315,14 @@ func (p *UiModeManagerProxy) DisableCarModeByCallingPackage(
 	ctx context.Context,
 	flags int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUiModeManager, MethodIUiModeManagerDisableCarModeByCallingPackage)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerDisableCarModeByCallingPackage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerDisableCarModeByCallingPackage, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -337,21 +331,14 @@ func (p *UiModeManagerProxy) DisableCarModeByCallingPackage(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiModeManager, MethodIUiModeManagerDisableCarModeByCallingPackage)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(flags)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerDisableCarModeByCallingPackage, _di, _err)
 				}
 			case 0:
@@ -361,13 +348,7 @@ func (p *UiModeManagerProxy) DisableCarModeByCallingPackage(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerDisableCarModeByCallingPackage)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerDisableCarModeByCallingPackage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -393,6 +374,14 @@ func (p *UiModeManagerProxy) DisableCarModeByCallingPackage(
 func (p *UiModeManagerProxy) GetCurrentModeType(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUiModeManager, MethodIUiModeManagerGetCurrentModeType)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerGetCurrentModeType, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerGetCurrentModeType, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -400,13 +389,18 @@ func (p *UiModeManagerProxy) GetCurrentModeType(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerGetCurrentModeType)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerGetCurrentModeType, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerGetCurrentModeType, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -438,6 +432,14 @@ func (p *UiModeManagerProxy) SetNightMode(
 	ctx context.Context,
 	mode int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUiModeManager, MethodIUiModeManagerSetNightMode)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerSetNightMode, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerSetNightMode, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -445,19 +447,13 @@ func (p *UiModeManagerProxy) SetNightMode(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiModeManager, MethodIUiModeManagerSetNightMode)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(mode)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerSetNightMode, _di, _err)
 				}
 			case 0:
@@ -465,13 +461,7 @@ func (p *UiModeManagerProxy) SetNightMode(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerSetNightMode)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerSetNightMode, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -497,6 +487,14 @@ func (p *UiModeManagerProxy) SetNightMode(
 func (p *UiModeManagerProxy) GetNightMode(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUiModeManager, MethodIUiModeManagerGetNightMode)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerGetNightMode, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerGetNightMode, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -504,13 +502,18 @@ func (p *UiModeManagerProxy) GetNightMode(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerGetNightMode)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerGetNightMode, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerGetNightMode, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -542,6 +545,14 @@ func (p *UiModeManagerProxy) SetNightModeCustomType(
 	ctx context.Context,
 	nightModeCustomType int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUiModeManager, MethodIUiModeManagerSetNightModeCustomType)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerSetNightModeCustomType, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerSetNightModeCustomType, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -549,19 +560,13 @@ func (p *UiModeManagerProxy) SetNightModeCustomType(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiModeManager, MethodIUiModeManagerSetNightModeCustomType)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(nightModeCustomType)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerSetNightModeCustomType, _di, _err)
 				}
 			case 0:
@@ -569,13 +574,7 @@ func (p *UiModeManagerProxy) SetNightModeCustomType(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerSetNightModeCustomType)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerSetNightModeCustomType, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -601,6 +600,14 @@ func (p *UiModeManagerProxy) SetNightModeCustomType(
 func (p *UiModeManagerProxy) GetNightModeCustomType(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUiModeManager, MethodIUiModeManagerGetNightModeCustomType)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerGetNightModeCustomType, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerGetNightModeCustomType, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -608,13 +615,18 @@ func (p *UiModeManagerProxy) GetNightModeCustomType(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerGetNightModeCustomType)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerGetNightModeCustomType, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerGetNightModeCustomType, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -646,6 +658,14 @@ func (p *UiModeManagerProxy) SetAttentionModeThemeOverlay(
 	ctx context.Context,
 	attentionModeThemeOverlayType int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUiModeManager, MethodIUiModeManagerSetAttentionModeThemeOverlay)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerSetAttentionModeThemeOverlay, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerSetAttentionModeThemeOverlay, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -653,19 +673,13 @@ func (p *UiModeManagerProxy) SetAttentionModeThemeOverlay(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiModeManager, MethodIUiModeManagerSetAttentionModeThemeOverlay)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(attentionModeThemeOverlayType)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerSetAttentionModeThemeOverlay, _di, _err)
 				}
 			case 0:
@@ -673,13 +687,7 @@ func (p *UiModeManagerProxy) SetAttentionModeThemeOverlay(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerSetAttentionModeThemeOverlay)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerSetAttentionModeThemeOverlay, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -705,6 +713,14 @@ func (p *UiModeManagerProxy) SetAttentionModeThemeOverlay(
 func (p *UiModeManagerProxy) GetAttentionModeThemeOverlay(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUiModeManager, MethodIUiModeManagerGetAttentionModeThemeOverlay)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerGetAttentionModeThemeOverlay, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerGetAttentionModeThemeOverlay, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -712,13 +728,18 @@ func (p *UiModeManagerProxy) GetAttentionModeThemeOverlay(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerGetAttentionModeThemeOverlay)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerGetAttentionModeThemeOverlay, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerGetAttentionModeThemeOverlay, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -750,6 +771,14 @@ func (p *UiModeManagerProxy) SetApplicationNightMode(
 	ctx context.Context,
 	mode int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUiModeManager, MethodIUiModeManagerSetApplicationNightMode)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerSetApplicationNightMode, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerSetApplicationNightMode, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -757,19 +786,13 @@ func (p *UiModeManagerProxy) SetApplicationNightMode(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiModeManager, MethodIUiModeManagerSetApplicationNightMode)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(mode)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerSetApplicationNightMode, _di, _err)
 				}
 			case 0:
@@ -777,13 +800,7 @@ func (p *UiModeManagerProxy) SetApplicationNightMode(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerSetApplicationNightMode)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerSetApplicationNightMode, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -809,6 +826,14 @@ func (p *UiModeManagerProxy) SetApplicationNightMode(
 func (p *UiModeManagerProxy) IsUiModeLocked(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUiModeManager, MethodIUiModeManagerIsUiModeLocked)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerIsUiModeLocked, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerIsUiModeLocked, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -816,13 +841,18 @@ func (p *UiModeManagerProxy) IsUiModeLocked(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerIsUiModeLocked)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerIsUiModeLocked, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerIsUiModeLocked, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -853,6 +883,14 @@ func (p *UiModeManagerProxy) IsUiModeLocked(
 func (p *UiModeManagerProxy) IsNightModeLocked(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUiModeManager, MethodIUiModeManagerIsNightModeLocked)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerIsNightModeLocked, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerIsNightModeLocked, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -860,13 +898,18 @@ func (p *UiModeManagerProxy) IsNightModeLocked(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerIsNightModeLocked)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerIsNightModeLocked, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerIsNightModeLocked, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -899,6 +942,14 @@ func (p *UiModeManagerProxy) SetNightModeActivatedForCustomMode(
 	nightModeCustom int32,
 	active bool,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUiModeManager, MethodIUiModeManagerSetNightModeActivatedForCustomMode)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerSetNightModeActivatedForCustomMode, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerSetNightModeActivatedForCustomMode, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -906,21 +957,14 @@ func (p *UiModeManagerProxy) SetNightModeActivatedForCustomMode(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiModeManager, MethodIUiModeManagerSetNightModeActivatedForCustomMode)
-	_compiledDescs := []string{
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(nightModeCustom)
 		_data.WriteBool(active)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerSetNightModeActivatedForCustomMode, _di, _err)
 				}
 			case 0:
@@ -930,13 +974,7 @@ func (p *UiModeManagerProxy) SetNightModeActivatedForCustomMode(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerSetNightModeActivatedForCustomMode)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerSetNightModeActivatedForCustomMode, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -968,6 +1006,14 @@ func (p *UiModeManagerProxy) SetNightModeActivated(
 	ctx context.Context,
 	active bool,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUiModeManager, MethodIUiModeManagerSetNightModeActivated)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerSetNightModeActivated, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerSetNightModeActivated, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -975,19 +1021,13 @@ func (p *UiModeManagerProxy) SetNightModeActivated(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiModeManager, MethodIUiModeManagerSetNightModeActivated)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(active)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerSetNightModeActivated, _di, _err)
 				}
 			case 0:
@@ -995,13 +1035,7 @@ func (p *UiModeManagerProxy) SetNightModeActivated(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerSetNightModeActivated)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerSetNightModeActivated, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1032,6 +1066,14 @@ func (p *UiModeManagerProxy) SetNightModeActivated(
 func (p *UiModeManagerProxy) GetCustomNightModeStart(
 	ctx context.Context,
 ) (_result int64, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUiModeManager, MethodIUiModeManagerGetCustomNightModeStart)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerGetCustomNightModeStart, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerGetCustomNightModeStart, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1039,13 +1081,18 @@ func (p *UiModeManagerProxy) GetCustomNightModeStart(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerGetCustomNightModeStart)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerGetCustomNightModeStart, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerGetCustomNightModeStart, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1077,6 +1124,14 @@ func (p *UiModeManagerProxy) SetCustomNightModeStart(
 	ctx context.Context,
 	time int64,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUiModeManager, MethodIUiModeManagerSetCustomNightModeStart)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerSetCustomNightModeStart, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerSetCustomNightModeStart, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1084,19 +1139,13 @@ func (p *UiModeManagerProxy) SetCustomNightModeStart(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiModeManager, MethodIUiModeManagerSetCustomNightModeStart)
-	_compiledDescs := []string{
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(time)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerSetCustomNightModeStart, _di, _err)
 				}
 			case 0:
@@ -1104,13 +1153,7 @@ func (p *UiModeManagerProxy) SetCustomNightModeStart(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerSetCustomNightModeStart)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerSetCustomNightModeStart, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1136,6 +1179,14 @@ func (p *UiModeManagerProxy) SetCustomNightModeStart(
 func (p *UiModeManagerProxy) GetCustomNightModeEnd(
 	ctx context.Context,
 ) (_result int64, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUiModeManager, MethodIUiModeManagerGetCustomNightModeEnd)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerGetCustomNightModeEnd, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerGetCustomNightModeEnd, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1143,13 +1194,18 @@ func (p *UiModeManagerProxy) GetCustomNightModeEnd(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerGetCustomNightModeEnd)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerGetCustomNightModeEnd, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerGetCustomNightModeEnd, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1181,6 +1237,14 @@ func (p *UiModeManagerProxy) SetCustomNightModeEnd(
 	ctx context.Context,
 	time int64,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUiModeManager, MethodIUiModeManagerSetCustomNightModeEnd)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerSetCustomNightModeEnd, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerSetCustomNightModeEnd, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1188,19 +1252,13 @@ func (p *UiModeManagerProxy) SetCustomNightModeEnd(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiModeManager, MethodIUiModeManagerSetCustomNightModeEnd)
-	_compiledDescs := []string{
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(time)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerSetCustomNightModeEnd, _di, _err)
 				}
 			case 0:
@@ -1208,13 +1266,7 @@ func (p *UiModeManagerProxy) SetCustomNightModeEnd(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerSetCustomNightModeEnd)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerSetCustomNightModeEnd, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1242,6 +1294,15 @@ func (p *UiModeManagerProxy) RequestProjection(
 	binder_ binder.IBinder,
 	projectionType int32,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUiModeManager, MethodIUiModeManagerRequestProjection)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerRequestProjection, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerRequestProjection, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1249,31 +1310,22 @@ func (p *UiModeManagerProxy) RequestProjection(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerRequestProjection, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiModeManager, MethodIUiModeManagerRequestProjection)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder_, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(projectionType)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerRequestProjection, _di, _err)
 				}
 			case 0:
@@ -1287,13 +1339,7 @@ func (p *UiModeManagerProxy) RequestProjection(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerRequestProjection)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerRequestProjection, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1333,6 +1379,14 @@ func (p *UiModeManagerProxy) ReleaseProjection(
 	ctx context.Context,
 	projectionType int32,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUiModeManager, MethodIUiModeManagerReleaseProjection)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerReleaseProjection, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerReleaseProjection, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1341,21 +1395,14 @@ func (p *UiModeManagerProxy) ReleaseProjection(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiModeManager, MethodIUiModeManagerReleaseProjection)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(projectionType)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerReleaseProjection, _di, _err)
 				}
 			case 0:
@@ -1365,13 +1412,7 @@ func (p *UiModeManagerProxy) ReleaseProjection(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerReleaseProjection)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerReleaseProjection, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1404,35 +1445,36 @@ func (p *UiModeManagerProxy) AddOnProjectionStateChangedListener(
 	listener IOnProjectionStateChangedListener,
 	projectionType int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUiModeManager, MethodIUiModeManagerAddOnProjectionStateChangedListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerAddOnProjectionStateChangedListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/IOnProjectionStateChangedListener;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerAddOnProjectionStateChangedListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerAddOnProjectionStateChangedListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiModeManager, MethodIUiModeManagerAddOnProjectionStateChangedListener)
-	_compiledDescs := []string{
-		"Landroid/app/IOnProjectionStateChangedListener;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(projectionType)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerAddOnProjectionStateChangedListener, _di, _err)
 				}
 			case 0:
@@ -1444,13 +1486,7 @@ func (p *UiModeManagerProxy) AddOnProjectionStateChangedListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerAddOnProjectionStateChangedListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerAddOnProjectionStateChangedListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1485,33 +1521,35 @@ func (p *UiModeManagerProxy) RemoveOnProjectionStateChangedListener(
 	ctx context.Context,
 	listener IOnProjectionStateChangedListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUiModeManager, MethodIUiModeManagerRemoveOnProjectionStateChangedListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerRemoveOnProjectionStateChangedListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/IOnProjectionStateChangedListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerRemoveOnProjectionStateChangedListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiModeManager+"."+MethodIUiModeManagerRemoveOnProjectionStateChangedListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiModeManager, MethodIUiModeManagerRemoveOnProjectionStateChangedListener)
-	_compiledDescs := []string{
-		"Landroid/app/IOnProjectionStateChangedListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerRemoveOnProjectionStateChangedListener, _di, _err)
 				}
 			case 0:
@@ -1521,13 +1559,7 @@ func (p *UiModeManagerProxy) RemoveOnProjectionStateChangedListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerRemoveOnProjectionStateChangedListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerRemoveOnProjectionStateChangedListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1562,6 +1594,14 @@ func (p *UiModeManagerProxy) GetProjectingPackages(
 	ctx context.Context,
 	projectionType int32,
 ) (_result []string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUiModeManager, MethodIUiModeManagerGetProjectingPackages)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerGetProjectingPackages, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerGetProjectingPackages, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1569,19 +1609,13 @@ func (p *UiModeManagerProxy) GetProjectingPackages(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiModeManager, MethodIUiModeManagerGetProjectingPackages)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(projectionType)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerGetProjectingPackages, _di, _err)
 				}
 			case 0:
@@ -1589,13 +1623,7 @@ func (p *UiModeManagerProxy) GetProjectingPackages(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerGetProjectingPackages)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerGetProjectingPackages, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1639,6 +1667,14 @@ func (p *UiModeManagerProxy) GetProjectingPackages(
 func (p *UiModeManagerProxy) GetActiveProjectionTypes(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUiModeManager, MethodIUiModeManagerGetActiveProjectionTypes)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerGetActiveProjectionTypes, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerGetActiveProjectionTypes, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1646,13 +1682,18 @@ func (p *UiModeManagerProxy) GetActiveProjectionTypes(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerGetActiveProjectionTypes)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerGetActiveProjectionTypes, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerGetActiveProjectionTypes, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1683,6 +1724,14 @@ func (p *UiModeManagerProxy) GetActiveProjectionTypes(
 func (p *UiModeManagerProxy) GetContrast(
 	ctx context.Context,
 ) (_result float32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUiModeManager, MethodIUiModeManagerGetContrast)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerGetContrast, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerGetContrast, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1690,13 +1739,18 @@ func (p *UiModeManagerProxy) GetContrast(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiModeManager, MethodIUiModeManagerGetContrast)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiModeManager, MethodIUiModeManagerGetContrast, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiModeManager+"."+MethodIUiModeManagerGetContrast, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1732,9 +1786,83 @@ type UiModeManagerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*UiModeManagerStub)(nil)
+var _ binder.MethodResolver = (*UiModeManagerStub)(nil)
 
 func (s *UiModeManagerStub) Descriptor() string {
 	return DescriptorIUiModeManager
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*UiModeManagerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIUiModeManager {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIUiModeManager, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIUiModeManagerAddCallback:
+		return binder.MethodMetadata{Code: TransactionIUiModeManagerAddCallback, Signature: []string{"Landroid/app/IUiModeManagerCallback;"}}, nil
+	case MethodIUiModeManagerEnableCarMode:
+		return binder.MethodMetadata{Code: TransactionIUiModeManagerEnableCarMode, Signature: []string{"I", "I", "Ljava/lang/String;"}}, nil
+	case MethodIUiModeManagerDisableCarMode:
+		return binder.MethodMetadata{Code: TransactionIUiModeManagerDisableCarMode, Signature: []string{"I"}}, nil
+	case MethodIUiModeManagerDisableCarModeByCallingPackage:
+		return binder.MethodMetadata{Code: TransactionIUiModeManagerDisableCarModeByCallingPackage, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodIUiModeManagerGetCurrentModeType:
+		return binder.MethodMetadata{Code: TransactionIUiModeManagerGetCurrentModeType, Signature: []string{}}, nil
+	case MethodIUiModeManagerSetNightMode:
+		return binder.MethodMetadata{Code: TransactionIUiModeManagerSetNightMode, Signature: []string{"I"}}, nil
+	case MethodIUiModeManagerGetNightMode:
+		return binder.MethodMetadata{Code: TransactionIUiModeManagerGetNightMode, Signature: []string{}}, nil
+	case MethodIUiModeManagerSetNightModeCustomType:
+		return binder.MethodMetadata{Code: TransactionIUiModeManagerSetNightModeCustomType, Signature: []string{"I"}}, nil
+	case MethodIUiModeManagerGetNightModeCustomType:
+		return binder.MethodMetadata{Code: TransactionIUiModeManagerGetNightModeCustomType, Signature: []string{}}, nil
+	case MethodIUiModeManagerSetAttentionModeThemeOverlay:
+		return binder.MethodMetadata{Code: TransactionIUiModeManagerSetAttentionModeThemeOverlay, Signature: []string{"I"}}, nil
+	case MethodIUiModeManagerGetAttentionModeThemeOverlay:
+		return binder.MethodMetadata{Code: TransactionIUiModeManagerGetAttentionModeThemeOverlay, Signature: []string{}}, nil
+	case MethodIUiModeManagerSetApplicationNightMode:
+		return binder.MethodMetadata{Code: TransactionIUiModeManagerSetApplicationNightMode, Signature: []string{"I"}}, nil
+	case MethodIUiModeManagerIsUiModeLocked:
+		return binder.MethodMetadata{Code: TransactionIUiModeManagerIsUiModeLocked, Signature: []string{}}, nil
+	case MethodIUiModeManagerIsNightModeLocked:
+		return binder.MethodMetadata{Code: TransactionIUiModeManagerIsNightModeLocked, Signature: []string{}}, nil
+	case MethodIUiModeManagerSetNightModeActivatedForCustomMode:
+		return binder.MethodMetadata{Code: TransactionIUiModeManagerSetNightModeActivatedForCustomMode, Signature: []string{"I", "Z"}}, nil
+	case MethodIUiModeManagerSetNightModeActivated:
+		return binder.MethodMetadata{Code: TransactionIUiModeManagerSetNightModeActivated, Signature: []string{"Z"}}, nil
+	case MethodIUiModeManagerGetCustomNightModeStart:
+		return binder.MethodMetadata{Code: TransactionIUiModeManagerGetCustomNightModeStart, Signature: []string{}}, nil
+	case MethodIUiModeManagerSetCustomNightModeStart:
+		return binder.MethodMetadata{Code: TransactionIUiModeManagerSetCustomNightModeStart, Signature: []string{"J"}}, nil
+	case MethodIUiModeManagerGetCustomNightModeEnd:
+		return binder.MethodMetadata{Code: TransactionIUiModeManagerGetCustomNightModeEnd, Signature: []string{}}, nil
+	case MethodIUiModeManagerSetCustomNightModeEnd:
+		return binder.MethodMetadata{Code: TransactionIUiModeManagerSetCustomNightModeEnd, Signature: []string{"J"}}, nil
+	case MethodIUiModeManagerRequestProjection:
+		return binder.MethodMetadata{Code: TransactionIUiModeManagerRequestProjection, Signature: []string{"Landroid/os/IBinder;", "I", "Ljava/lang/String;"}}, nil
+	case MethodIUiModeManagerReleaseProjection:
+		return binder.MethodMetadata{Code: TransactionIUiModeManagerReleaseProjection, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodIUiModeManagerAddOnProjectionStateChangedListener:
+		return binder.MethodMetadata{Code: TransactionIUiModeManagerAddOnProjectionStateChangedListener, Signature: []string{"Landroid/app/IOnProjectionStateChangedListener;", "I"}}, nil
+	case MethodIUiModeManagerRemoveOnProjectionStateChangedListener:
+		return binder.MethodMetadata{Code: TransactionIUiModeManagerRemoveOnProjectionStateChangedListener, Signature: []string{"Landroid/app/IOnProjectionStateChangedListener;"}}, nil
+	case MethodIUiModeManagerGetProjectingPackages:
+		return binder.MethodMetadata{Code: TransactionIUiModeManagerGetProjectingPackages, Signature: []string{"I"}}, nil
+	case MethodIUiModeManagerGetActiveProjectionTypes:
+		return binder.MethodMetadata{Code: TransactionIUiModeManagerGetActiveProjectionTypes, Signature: []string{}}, nil
+	case MethodIUiModeManagerGetContrast:
+		return binder.MethodMetadata{Code: TransactionIUiModeManagerGetContrast, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *UiModeManagerStub) OnTransaction(

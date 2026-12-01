@@ -60,6 +60,14 @@ func (p *UidObserverProxy) OnUidGone(
 	uid int32,
 	disabled bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUidObserver, MethodIUidObserverOnUidGone)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUidObserver+"."+MethodIUidObserverOnUidGone, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUidObserver+"."+MethodIUidObserverOnUidGone, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -67,21 +75,14 @@ func (p *UidObserverProxy) OnUidGone(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUidObserver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUidObserver, MethodIUidObserverOnUidGone)
-	_compiledDescs := []string{
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(uid)
 		_data.WriteBool(disabled)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUidObserver+"."+MethodIUidObserverOnUidGone, _di, _err)
 				}
 			case 0:
@@ -91,13 +92,7 @@ func (p *UidObserverProxy) OnUidGone(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUidObserver, MethodIUidObserverOnUidGone)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUidObserver, MethodIUidObserverOnUidGone, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -113,6 +108,14 @@ func (p *UidObserverProxy) OnUidActive(
 	ctx context.Context,
 	uid int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUidObserver, MethodIUidObserverOnUidActive)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUidObserver+"."+MethodIUidObserverOnUidActive, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUidObserver+"."+MethodIUidObserverOnUidActive, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -120,19 +123,13 @@ func (p *UidObserverProxy) OnUidActive(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUidObserver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUidObserver, MethodIUidObserverOnUidActive)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUidObserver+"."+MethodIUidObserverOnUidActive, _di, _err)
 				}
 			case 0:
@@ -140,13 +137,7 @@ func (p *UidObserverProxy) OnUidActive(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUidObserver, MethodIUidObserverOnUidActive)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUidObserver, MethodIUidObserverOnUidActive, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -163,6 +154,14 @@ func (p *UidObserverProxy) OnUidIdle(
 	uid int32,
 	disabled bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUidObserver, MethodIUidObserverOnUidIdle)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUidObserver+"."+MethodIUidObserverOnUidIdle, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUidObserver+"."+MethodIUidObserverOnUidIdle, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -170,21 +169,14 @@ func (p *UidObserverProxy) OnUidIdle(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUidObserver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUidObserver, MethodIUidObserverOnUidIdle)
-	_compiledDescs := []string{
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(uid)
 		_data.WriteBool(disabled)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUidObserver+"."+MethodIUidObserverOnUidIdle, _di, _err)
 				}
 			case 0:
@@ -194,13 +186,7 @@ func (p *UidObserverProxy) OnUidIdle(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUidObserver, MethodIUidObserverOnUidIdle)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUidObserver, MethodIUidObserverOnUidIdle, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -219,6 +205,14 @@ func (p *UidObserverProxy) OnUidStateChanged(
 	procStateSeq int64,
 	capability int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUidObserver, MethodIUidObserverOnUidStateChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUidObserver+"."+MethodIUidObserverOnUidStateChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "J", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUidObserver+"."+MethodIUidObserverOnUidStateChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -226,25 +220,16 @@ func (p *UidObserverProxy) OnUidStateChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUidObserver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUidObserver, MethodIUidObserverOnUidStateChanged)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"J",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(uid)
 		_data.WriteInt32(procState)
 		_data.WriteInt64(procStateSeq)
 		_data.WriteInt32(capability)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUidObserver+"."+MethodIUidObserverOnUidStateChanged, _di, _err)
 				}
 			case 0:
@@ -258,13 +243,7 @@ func (p *UidObserverProxy) OnUidStateChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUidObserver, MethodIUidObserverOnUidStateChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUidObserver, MethodIUidObserverOnUidStateChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -281,6 +260,14 @@ func (p *UidObserverProxy) OnUidProcAdjChanged(
 	uid int32,
 	adj int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUidObserver, MethodIUidObserverOnUidProcAdjChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUidObserver+"."+MethodIUidObserverOnUidProcAdjChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUidObserver+"."+MethodIUidObserverOnUidProcAdjChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -288,21 +275,14 @@ func (p *UidObserverProxy) OnUidProcAdjChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUidObserver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUidObserver, MethodIUidObserverOnUidProcAdjChanged)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(uid)
 		_data.WriteInt32(adj)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUidObserver+"."+MethodIUidObserverOnUidProcAdjChanged, _di, _err)
 				}
 			case 0:
@@ -312,13 +292,7 @@ func (p *UidObserverProxy) OnUidProcAdjChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUidObserver, MethodIUidObserverOnUidProcAdjChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUidObserver, MethodIUidObserverOnUidProcAdjChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -335,6 +309,14 @@ func (p *UidObserverProxy) OnUidCachedChanged(
 	uid int32,
 	cached bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUidObserver, MethodIUidObserverOnUidCachedChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUidObserver+"."+MethodIUidObserverOnUidCachedChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUidObserver+"."+MethodIUidObserverOnUidCachedChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -342,21 +324,14 @@ func (p *UidObserverProxy) OnUidCachedChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUidObserver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUidObserver, MethodIUidObserverOnUidCachedChanged)
-	_compiledDescs := []string{
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(uid)
 		_data.WriteBool(cached)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUidObserver+"."+MethodIUidObserverOnUidCachedChanged, _di, _err)
 				}
 			case 0:
@@ -366,13 +341,7 @@ func (p *UidObserverProxy) OnUidCachedChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUidObserver, MethodIUidObserverOnUidCachedChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUidObserver, MethodIUidObserverOnUidCachedChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -392,9 +361,41 @@ type UidObserverStub struct {
 }
 
 var _ binder.TransactionReceiver = (*UidObserverStub)(nil)
+var _ binder.MethodResolver = (*UidObserverStub)(nil)
 
 func (s *UidObserverStub) Descriptor() string {
 	return DescriptorIUidObserver
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*UidObserverStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIUidObserver {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIUidObserver, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIUidObserverOnUidGone:
+		return binder.MethodMetadata{Code: TransactionIUidObserverOnUidGone, Signature: []string{"I", "Z"}}, nil
+	case MethodIUidObserverOnUidActive:
+		return binder.MethodMetadata{Code: TransactionIUidObserverOnUidActive, Signature: []string{"I"}}, nil
+	case MethodIUidObserverOnUidIdle:
+		return binder.MethodMetadata{Code: TransactionIUidObserverOnUidIdle, Signature: []string{"I", "Z"}}, nil
+	case MethodIUidObserverOnUidStateChanged:
+		return binder.MethodMetadata{Code: TransactionIUidObserverOnUidStateChanged, Signature: []string{"I", "I", "J", "I"}}, nil
+	case MethodIUidObserverOnUidProcAdjChanged:
+		return binder.MethodMetadata{Code: TransactionIUidObserverOnUidProcAdjChanged, Signature: []string{"I", "I"}}, nil
+	case MethodIUidObserverOnUidCachedChanged:
+		return binder.MethodMetadata{Code: TransactionIUidObserverOnUidCachedChanged, Signature: []string{"I", "Z"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *UidObserverStub) OnTransaction(

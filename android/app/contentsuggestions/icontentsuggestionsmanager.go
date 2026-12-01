@@ -72,6 +72,15 @@ func (p *ContentSuggestionsManagerProxy) ProvideContextImage(
 	taskId int32,
 	imageContextRequestExtras os.Bundle,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerProvideContextImage)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerProvideContextImage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Landroid/os/Bundle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerProvideContextImage, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -79,20 +88,12 @@ func (p *ContentSuggestionsManagerProxy) ProvideContextImage(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerProvideContextImage, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIContentSuggestionsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerProvideContextImage)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"Landroid/os/Bundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(taskId)
 		_data.WriteInt32(1)
@@ -100,11 +101,10 @@ func (p *ContentSuggestionsManagerProxy) ProvideContextImage(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerProvideContextImage, _di, _err)
 				}
 			case 0:
@@ -119,13 +119,7 @@ func (p *ContentSuggestionsManagerProxy) ProvideContextImage(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerProvideContextImage)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerProvideContextImage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -142,6 +136,15 @@ func (p *ContentSuggestionsManagerProxy) ProvideContextBitmap(
 	bitmap graphics.Bitmap,
 	imageContextRequestExtras os.Bundle,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerProvideContextBitmap)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerProvideContextBitmap, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/graphics/Bitmap;", "Landroid/os/Bundle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerProvideContextBitmap, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -149,20 +152,12 @@ func (p *ContentSuggestionsManagerProxy) ProvideContextBitmap(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerProvideContextBitmap, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIContentSuggestionsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerProvideContextBitmap)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/graphics/Bitmap;",
-		"Landroid/os/Bundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
 		if _err := bitmap.MarshalParcel(ctx, _data); _err != nil {
@@ -173,11 +168,10 @@ func (p *ContentSuggestionsManagerProxy) ProvideContextBitmap(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerProvideContextBitmap, _di, _err)
 				}
 			case 0:
@@ -195,13 +189,7 @@ func (p *ContentSuggestionsManagerProxy) ProvideContextBitmap(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerProvideContextBitmap)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerProvideContextBitmap, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -218,6 +206,15 @@ func (p *ContentSuggestionsManagerProxy) SuggestContentSelections(
 	request SelectionsRequest,
 	callback ISelectionsCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerSuggestContentSelections)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerSuggestContentSelections, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/app/contentsuggestions/SelectionsRequest;", "Landroid/app/contentsuggestions/ISelectionsCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerSuggestContentSelections, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -225,20 +222,12 @@ func (p *ContentSuggestionsManagerProxy) SuggestContentSelections(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerSuggestContentSelections, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIContentSuggestionsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerSuggestContentSelections)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/app/contentsuggestions/SelectionsRequest;",
-		"Landroid/app/contentsuggestions/ISelectionsCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
@@ -248,11 +237,10 @@ func (p *ContentSuggestionsManagerProxy) SuggestContentSelections(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerSuggestContentSelections, _di, _err)
 				}
 			case 0:
@@ -269,13 +257,7 @@ func (p *ContentSuggestionsManagerProxy) SuggestContentSelections(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerSuggestContentSelections)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerSuggestContentSelections, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -292,6 +274,15 @@ func (p *ContentSuggestionsManagerProxy) ClassifyContentSelections(
 	request ClassificationsRequest,
 	callback IClassificationsCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerClassifyContentSelections)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerClassifyContentSelections, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/app/contentsuggestions/ClassificationsRequest;", "Landroid/app/contentsuggestions/IClassificationsCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerClassifyContentSelections, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -299,20 +290,12 @@ func (p *ContentSuggestionsManagerProxy) ClassifyContentSelections(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerClassifyContentSelections, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIContentSuggestionsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerClassifyContentSelections)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/app/contentsuggestions/ClassificationsRequest;",
-		"Landroid/app/contentsuggestions/IClassificationsCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
@@ -322,11 +305,10 @@ func (p *ContentSuggestionsManagerProxy) ClassifyContentSelections(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerClassifyContentSelections, _di, _err)
 				}
 			case 0:
@@ -343,13 +325,7 @@ func (p *ContentSuggestionsManagerProxy) ClassifyContentSelections(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerClassifyContentSelections)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerClassifyContentSelections, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -366,6 +342,15 @@ func (p *ContentSuggestionsManagerProxy) NotifyInteraction(
 	requestId string,
 	interaction os.Bundle,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerNotifyInteraction)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerNotifyInteraction, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Landroid/os/Bundle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerNotifyInteraction, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -373,20 +358,12 @@ func (p *ContentSuggestionsManagerProxy) NotifyInteraction(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerNotifyInteraction, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIContentSuggestionsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerNotifyInteraction)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-		"Landroid/os/Bundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(requestId)
 		_data.WriteInt32(1)
@@ -394,11 +371,10 @@ func (p *ContentSuggestionsManagerProxy) NotifyInteraction(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerNotifyInteraction, _di, _err)
 				}
 			case 0:
@@ -413,13 +389,7 @@ func (p *ContentSuggestionsManagerProxy) NotifyInteraction(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerNotifyInteraction)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerNotifyInteraction, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -435,6 +405,15 @@ func (p *ContentSuggestionsManagerProxy) IsEnabled(
 	ctx context.Context,
 	receiver internalOs.IResultReceiver,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerIsEnabled)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerIsEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Lcom/android/internal/os/IResultReceiver;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerIsEnabled, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -442,29 +421,21 @@ func (p *ContentSuggestionsManagerProxy) IsEnabled(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerIsEnabled, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIContentSuggestionsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerIsEnabled)
-	_compiledDescs := []string{
-		"I",
-		"Lcom/android/internal/os/IResultReceiver;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(receiver), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerIsEnabled, _di, _err)
 				}
 			case 0:
@@ -476,13 +447,7 @@ func (p *ContentSuggestionsManagerProxy) IsEnabled(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerIsEnabled)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerIsEnabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -497,6 +462,14 @@ func (p *ContentSuggestionsManagerProxy) IsEnabled(
 func (p *ContentSuggestionsManagerProxy) ResetTemporaryService(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerResetTemporaryService)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerResetTemporaryService, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerResetTemporaryService, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -505,19 +478,13 @@ func (p *ContentSuggestionsManagerProxy) ResetTemporaryService(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContentSuggestionsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerResetTemporaryService)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerResetTemporaryService, _di, _err)
 				}
 			case 0:
@@ -525,13 +492,7 @@ func (p *ContentSuggestionsManagerProxy) ResetTemporaryService(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerResetTemporaryService)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerResetTemporaryService, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -548,6 +509,14 @@ func (p *ContentSuggestionsManagerProxy) SetTemporaryService(
 	serviceName string,
 	duration int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerSetTemporaryService)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerSetTemporaryService, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerSetTemporaryService, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -556,23 +525,15 @@ func (p *ContentSuggestionsManagerProxy) SetTemporaryService(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContentSuggestionsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerSetTemporaryService)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(serviceName)
 		_data.WriteInt32(duration)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerSetTemporaryService, _di, _err)
 				}
 			case 0:
@@ -584,13 +545,7 @@ func (p *ContentSuggestionsManagerProxy) SetTemporaryService(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerSetTemporaryService)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerSetTemporaryService, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -606,6 +561,14 @@ func (p *ContentSuggestionsManagerProxy) SetDefaultServiceEnabled(
 	ctx context.Context,
 	enabled bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerSetDefaultServiceEnabled)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerSetDefaultServiceEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerSetDefaultServiceEnabled, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -614,21 +577,14 @@ func (p *ContentSuggestionsManagerProxy) SetDefaultServiceEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContentSuggestionsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerSetDefaultServiceEnabled)
-	_compiledDescs := []string{
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentSuggestionsManager+"."+MethodIContentSuggestionsManagerSetDefaultServiceEnabled, _di, _err)
 				}
 			case 0:
@@ -638,13 +594,7 @@ func (p *ContentSuggestionsManagerProxy) SetDefaultServiceEnabled(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerSetDefaultServiceEnabled)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerSetDefaultServiceEnabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -664,9 +614,47 @@ type ContentSuggestionsManagerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ContentSuggestionsManagerStub)(nil)
+var _ binder.MethodResolver = (*ContentSuggestionsManagerStub)(nil)
 
 func (s *ContentSuggestionsManagerStub) Descriptor() string {
 	return DescriptorIContentSuggestionsManager
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ContentSuggestionsManagerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIContentSuggestionsManager {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIContentSuggestionsManager, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIContentSuggestionsManagerProvideContextImage:
+		return binder.MethodMetadata{Code: TransactionIContentSuggestionsManagerProvideContextImage, Signature: []string{"I", "I", "Landroid/os/Bundle;"}}, nil
+	case MethodIContentSuggestionsManagerProvideContextBitmap:
+		return binder.MethodMetadata{Code: TransactionIContentSuggestionsManagerProvideContextBitmap, Signature: []string{"I", "Landroid/graphics/Bitmap;", "Landroid/os/Bundle;"}}, nil
+	case MethodIContentSuggestionsManagerSuggestContentSelections:
+		return binder.MethodMetadata{Code: TransactionIContentSuggestionsManagerSuggestContentSelections, Signature: []string{"I", "Landroid/app/contentsuggestions/SelectionsRequest;", "Landroid/app/contentsuggestions/ISelectionsCallback;"}}, nil
+	case MethodIContentSuggestionsManagerClassifyContentSelections:
+		return binder.MethodMetadata{Code: TransactionIContentSuggestionsManagerClassifyContentSelections, Signature: []string{"I", "Landroid/app/contentsuggestions/ClassificationsRequest;", "Landroid/app/contentsuggestions/IClassificationsCallback;"}}, nil
+	case MethodIContentSuggestionsManagerNotifyInteraction:
+		return binder.MethodMetadata{Code: TransactionIContentSuggestionsManagerNotifyInteraction, Signature: []string{"I", "Ljava/lang/String;", "Landroid/os/Bundle;"}}, nil
+	case MethodIContentSuggestionsManagerIsEnabled:
+		return binder.MethodMetadata{Code: TransactionIContentSuggestionsManagerIsEnabled, Signature: []string{"I", "Lcom/android/internal/os/IResultReceiver;"}}, nil
+	case MethodIContentSuggestionsManagerResetTemporaryService:
+		return binder.MethodMetadata{Code: TransactionIContentSuggestionsManagerResetTemporaryService, Signature: []string{"I"}}, nil
+	case MethodIContentSuggestionsManagerSetTemporaryService:
+		return binder.MethodMetadata{Code: TransactionIContentSuggestionsManagerSetTemporaryService, Signature: []string{"I", "Ljava/lang/String;", "I"}}, nil
+	case MethodIContentSuggestionsManagerSetDefaultServiceEnabled:
+		return binder.MethodMetadata{Code: TransactionIContentSuggestionsManagerSetDefaultServiceEnabled, Signature: []string{"I", "Z"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ContentSuggestionsManagerStub) OnTransaction(

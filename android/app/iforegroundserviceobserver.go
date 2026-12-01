@@ -46,6 +46,15 @@ func (p *ForegroundServiceObserverProxy) OnForegroundStateChanged(
 	packageName string,
 	isForeground bool,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIForegroundServiceObserver, MethodIForegroundServiceObserverOnForegroundStateChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIForegroundServiceObserver+"."+MethodIForegroundServiceObserverOnForegroundStateChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Ljava/lang/String;", "I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIForegroundServiceObserver+"."+MethodIForegroundServiceObserverOnForegroundStateChanged, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -53,21 +62,12 @@ func (p *ForegroundServiceObserverProxy) OnForegroundStateChanged(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIForegroundServiceObserver+"."+MethodIForegroundServiceObserverOnForegroundStateChanged, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIForegroundServiceObserver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIForegroundServiceObserver, MethodIForegroundServiceObserverOnForegroundStateChanged)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"Ljava/lang/String;",
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, serviceToken, p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -75,11 +75,10 @@ func (p *ForegroundServiceObserverProxy) OnForegroundStateChanged(
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(isForeground)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIForegroundServiceObserver+"."+MethodIForegroundServiceObserverOnForegroundStateChanged, _di, _err)
 				}
 			case 0:
@@ -95,13 +94,7 @@ func (p *ForegroundServiceObserverProxy) OnForegroundStateChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIForegroundServiceObserver, MethodIForegroundServiceObserverOnForegroundStateChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIForegroundServiceObserver, MethodIForegroundServiceObserverOnForegroundStateChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -121,9 +114,31 @@ type ForegroundServiceObserverStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ForegroundServiceObserverStub)(nil)
+var _ binder.MethodResolver = (*ForegroundServiceObserverStub)(nil)
 
 func (s *ForegroundServiceObserverStub) Descriptor() string {
 	return DescriptorIForegroundServiceObserver
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ForegroundServiceObserverStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIForegroundServiceObserver {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIForegroundServiceObserver, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIForegroundServiceObserverOnForegroundStateChanged:
+		return binder.MethodMetadata{Code: TransactionIForegroundServiceObserverOnForegroundStateChanged, Signature: []string{"Landroid/os/IBinder;", "Ljava/lang/String;", "I", "Z"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ForegroundServiceObserverStub) OnTransaction(

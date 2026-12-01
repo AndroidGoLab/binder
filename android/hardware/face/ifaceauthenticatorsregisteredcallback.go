@@ -44,6 +44,14 @@ func (p *FaceAuthenticatorsRegisteredCallbackProxy) OnAllAuthenticatorsRegistere
 	ctx context.Context,
 	sensors []FaceSensorPropertiesInternal,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFaceAuthenticatorsRegisteredCallback, MethodIFaceAuthenticatorsRegisteredCallbackOnAllAuthenticatorsRegistered)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFaceAuthenticatorsRegisteredCallback+"."+MethodIFaceAuthenticatorsRegisteredCallbackOnAllAuthenticatorsRegistered, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFaceAuthenticatorsRegisteredCallback+"."+MethodIFaceAuthenticatorsRegisteredCallbackOnAllAuthenticatorsRegistered, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -51,12 +59,7 @@ func (p *FaceAuthenticatorsRegisteredCallbackProxy) OnAllAuthenticatorsRegistere
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFaceAuthenticatorsRegisteredCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceAuthenticatorsRegisteredCallback, MethodIFaceAuthenticatorsRegisteredCallbackOnAllAuthenticatorsRegistered)
-	_compiledDescs := []string{
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if sensors == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -69,11 +72,10 @@ func (p *FaceAuthenticatorsRegisteredCallbackProxy) OnAllAuthenticatorsRegistere
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceAuthenticatorsRegisteredCallback+"."+MethodIFaceAuthenticatorsRegisteredCallbackOnAllAuthenticatorsRegistered, _di, _err)
 				}
 			case 0:
@@ -91,13 +93,7 @@ func (p *FaceAuthenticatorsRegisteredCallbackProxy) OnAllAuthenticatorsRegistere
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceAuthenticatorsRegisteredCallback, MethodIFaceAuthenticatorsRegisteredCallbackOnAllAuthenticatorsRegistered)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceAuthenticatorsRegisteredCallback, MethodIFaceAuthenticatorsRegisteredCallbackOnAllAuthenticatorsRegistered, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -117,9 +113,31 @@ type FaceAuthenticatorsRegisteredCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*FaceAuthenticatorsRegisteredCallbackStub)(nil)
+var _ binder.MethodResolver = (*FaceAuthenticatorsRegisteredCallbackStub)(nil)
 
 func (s *FaceAuthenticatorsRegisteredCallbackStub) Descriptor() string {
 	return DescriptorIFaceAuthenticatorsRegisteredCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*FaceAuthenticatorsRegisteredCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIFaceAuthenticatorsRegisteredCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIFaceAuthenticatorsRegisteredCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIFaceAuthenticatorsRegisteredCallbackOnAllAuthenticatorsRegistered:
+		return binder.MethodMetadata{Code: TransactionIFaceAuthenticatorsRegisteredCallbackOnAllAuthenticatorsRegistered, Signature: []string{"Ljava/util/List;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *FaceAuthenticatorsRegisteredCallbackStub) OnTransaction(

@@ -82,6 +82,14 @@ func (p *MediaMetricsManagerProxy) ReportPlaybackMetrics(
 	sessionId string,
 	metrics PlaybackMetrics,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReportPlaybackMetrics)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerReportPlaybackMetrics, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/media/metrics/PlaybackMetrics;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerReportPlaybackMetrics, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -90,14 +98,7 @@ func (p *MediaMetricsManagerProxy) ReportPlaybackMetrics(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaMetricsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReportPlaybackMetrics)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/media/metrics/PlaybackMetrics;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(sessionId)
 		_data.WriteInt32(1)
 		if _err := metrics.MarshalParcel(ctx, _data); _err != nil {
@@ -105,11 +106,10 @@ func (p *MediaMetricsManagerProxy) ReportPlaybackMetrics(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerReportPlaybackMetrics, _di, _err)
 				}
 			case 0:
@@ -124,13 +124,7 @@ func (p *MediaMetricsManagerProxy) ReportPlaybackMetrics(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReportPlaybackMetrics)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReportPlaybackMetrics, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -156,6 +150,14 @@ func (p *MediaMetricsManagerProxy) ReportPlaybackMetrics(
 func (p *MediaMetricsManagerProxy) GetPlaybackSessionId(
 	ctx context.Context,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerGetPlaybackSessionId)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerGetPlaybackSessionId, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerGetPlaybackSessionId, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -164,19 +166,13 @@ func (p *MediaMetricsManagerProxy) GetPlaybackSessionId(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaMetricsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerGetPlaybackSessionId)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerGetPlaybackSessionId, _di, _err)
 				}
 			case 0:
@@ -184,13 +180,7 @@ func (p *MediaMetricsManagerProxy) GetPlaybackSessionId(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerGetPlaybackSessionId)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerGetPlaybackSessionId, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -221,6 +211,14 @@ func (p *MediaMetricsManagerProxy) GetPlaybackSessionId(
 func (p *MediaMetricsManagerProxy) GetRecordingSessionId(
 	ctx context.Context,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerGetRecordingSessionId)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerGetRecordingSessionId, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerGetRecordingSessionId, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -229,19 +227,13 @@ func (p *MediaMetricsManagerProxy) GetRecordingSessionId(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaMetricsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerGetRecordingSessionId)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerGetRecordingSessionId, _di, _err)
 				}
 			case 0:
@@ -249,13 +241,7 @@ func (p *MediaMetricsManagerProxy) GetRecordingSessionId(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerGetRecordingSessionId)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerGetRecordingSessionId, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -288,6 +274,14 @@ func (p *MediaMetricsManagerProxy) ReportNetworkEvent(
 	sessionId string,
 	event NetworkEvent,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReportNetworkEvent)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerReportNetworkEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/media/metrics/NetworkEvent;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerReportNetworkEvent, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -296,14 +290,7 @@ func (p *MediaMetricsManagerProxy) ReportNetworkEvent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaMetricsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReportNetworkEvent)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/media/metrics/NetworkEvent;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(sessionId)
 		_data.WriteInt32(1)
 		if _err := event.MarshalParcel(ctx, _data); _err != nil {
@@ -311,11 +298,10 @@ func (p *MediaMetricsManagerProxy) ReportNetworkEvent(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerReportNetworkEvent, _di, _err)
 				}
 			case 0:
@@ -330,13 +316,7 @@ func (p *MediaMetricsManagerProxy) ReportNetworkEvent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReportNetworkEvent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReportNetworkEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -364,6 +344,14 @@ func (p *MediaMetricsManagerProxy) ReportPlaybackErrorEvent(
 	sessionId string,
 	event PlaybackErrorEvent,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReportPlaybackErrorEvent)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerReportPlaybackErrorEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/media/metrics/PlaybackErrorEvent;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerReportPlaybackErrorEvent, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -372,14 +360,7 @@ func (p *MediaMetricsManagerProxy) ReportPlaybackErrorEvent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaMetricsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReportPlaybackErrorEvent)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/media/metrics/PlaybackErrorEvent;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(sessionId)
 		_data.WriteInt32(1)
 		if _err := event.MarshalParcel(ctx, _data); _err != nil {
@@ -387,11 +368,10 @@ func (p *MediaMetricsManagerProxy) ReportPlaybackErrorEvent(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerReportPlaybackErrorEvent, _di, _err)
 				}
 			case 0:
@@ -406,13 +386,7 @@ func (p *MediaMetricsManagerProxy) ReportPlaybackErrorEvent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReportPlaybackErrorEvent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReportPlaybackErrorEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -440,6 +414,14 @@ func (p *MediaMetricsManagerProxy) ReportPlaybackStateEvent(
 	sessionId string,
 	event PlaybackStateEvent,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReportPlaybackStateEvent)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerReportPlaybackStateEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/media/metrics/PlaybackStateEvent;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerReportPlaybackStateEvent, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -448,14 +430,7 @@ func (p *MediaMetricsManagerProxy) ReportPlaybackStateEvent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaMetricsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReportPlaybackStateEvent)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/media/metrics/PlaybackStateEvent;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(sessionId)
 		_data.WriteInt32(1)
 		if _err := event.MarshalParcel(ctx, _data); _err != nil {
@@ -463,11 +438,10 @@ func (p *MediaMetricsManagerProxy) ReportPlaybackStateEvent(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerReportPlaybackStateEvent, _di, _err)
 				}
 			case 0:
@@ -482,13 +456,7 @@ func (p *MediaMetricsManagerProxy) ReportPlaybackStateEvent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReportPlaybackStateEvent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReportPlaybackStateEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -516,6 +484,14 @@ func (p *MediaMetricsManagerProxy) ReportTrackChangeEvent(
 	sessionId string,
 	event TrackChangeEvent,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReportTrackChangeEvent)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerReportTrackChangeEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/media/metrics/TrackChangeEvent;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerReportTrackChangeEvent, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -524,14 +500,7 @@ func (p *MediaMetricsManagerProxy) ReportTrackChangeEvent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaMetricsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReportTrackChangeEvent)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/media/metrics/TrackChangeEvent;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(sessionId)
 		_data.WriteInt32(1)
 		if _err := event.MarshalParcel(ctx, _data); _err != nil {
@@ -539,11 +508,10 @@ func (p *MediaMetricsManagerProxy) ReportTrackChangeEvent(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerReportTrackChangeEvent, _di, _err)
 				}
 			case 0:
@@ -558,13 +526,7 @@ func (p *MediaMetricsManagerProxy) ReportTrackChangeEvent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReportTrackChangeEvent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReportTrackChangeEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -592,6 +554,14 @@ func (p *MediaMetricsManagerProxy) ReportEditingEndedEvent(
 	sessionId string,
 	event EditingEndedEvent,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReportEditingEndedEvent)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerReportEditingEndedEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/media/metrics/EditingEndedEvent;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerReportEditingEndedEvent, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -600,14 +570,7 @@ func (p *MediaMetricsManagerProxy) ReportEditingEndedEvent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaMetricsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReportEditingEndedEvent)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/media/metrics/EditingEndedEvent;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(sessionId)
 		_data.WriteInt32(1)
 		if _err := event.MarshalParcel(ctx, _data); _err != nil {
@@ -615,11 +578,10 @@ func (p *MediaMetricsManagerProxy) ReportEditingEndedEvent(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerReportEditingEndedEvent, _di, _err)
 				}
 			case 0:
@@ -634,13 +596,7 @@ func (p *MediaMetricsManagerProxy) ReportEditingEndedEvent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReportEditingEndedEvent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReportEditingEndedEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -666,6 +622,14 @@ func (p *MediaMetricsManagerProxy) ReportEditingEndedEvent(
 func (p *MediaMetricsManagerProxy) GetTranscodingSessionId(
 	ctx context.Context,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerGetTranscodingSessionId)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerGetTranscodingSessionId, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerGetTranscodingSessionId, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -674,19 +638,13 @@ func (p *MediaMetricsManagerProxy) GetTranscodingSessionId(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaMetricsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerGetTranscodingSessionId)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerGetTranscodingSessionId, _di, _err)
 				}
 			case 0:
@@ -694,13 +652,7 @@ func (p *MediaMetricsManagerProxy) GetTranscodingSessionId(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerGetTranscodingSessionId)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerGetTranscodingSessionId, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -731,6 +683,14 @@ func (p *MediaMetricsManagerProxy) GetTranscodingSessionId(
 func (p *MediaMetricsManagerProxy) GetEditingSessionId(
 	ctx context.Context,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerGetEditingSessionId)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerGetEditingSessionId, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerGetEditingSessionId, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -739,19 +699,13 @@ func (p *MediaMetricsManagerProxy) GetEditingSessionId(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaMetricsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerGetEditingSessionId)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerGetEditingSessionId, _di, _err)
 				}
 			case 0:
@@ -759,13 +713,7 @@ func (p *MediaMetricsManagerProxy) GetEditingSessionId(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerGetEditingSessionId)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerGetEditingSessionId, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -796,6 +744,14 @@ func (p *MediaMetricsManagerProxy) GetEditingSessionId(
 func (p *MediaMetricsManagerProxy) GetBundleSessionId(
 	ctx context.Context,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerGetBundleSessionId)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerGetBundleSessionId, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerGetBundleSessionId, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -804,19 +760,13 @@ func (p *MediaMetricsManagerProxy) GetBundleSessionId(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaMetricsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerGetBundleSessionId)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerGetBundleSessionId, _di, _err)
 				}
 			case 0:
@@ -824,13 +774,7 @@ func (p *MediaMetricsManagerProxy) GetBundleSessionId(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerGetBundleSessionId)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerGetBundleSessionId, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -863,6 +807,14 @@ func (p *MediaMetricsManagerProxy) ReportBundleMetrics(
 	sessionId string,
 	metrics os.PersistableBundle,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReportBundleMetrics)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerReportBundleMetrics, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/os/PersistableBundle;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerReportBundleMetrics, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -871,14 +823,7 @@ func (p *MediaMetricsManagerProxy) ReportBundleMetrics(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaMetricsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReportBundleMetrics)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/os/PersistableBundle;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(sessionId)
 		_data.WriteInt32(1)
 		if _err := metrics.MarshalParcel(ctx, _data); _err != nil {
@@ -886,11 +831,10 @@ func (p *MediaMetricsManagerProxy) ReportBundleMetrics(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerReportBundleMetrics, _di, _err)
 				}
 			case 0:
@@ -905,13 +849,7 @@ func (p *MediaMetricsManagerProxy) ReportBundleMetrics(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReportBundleMetrics)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReportBundleMetrics, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -938,6 +876,14 @@ func (p *MediaMetricsManagerProxy) ReleaseSessionId(
 	ctx context.Context,
 	sessionId string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReleaseSessionId)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerReleaseSessionId, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerReleaseSessionId, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -946,21 +892,14 @@ func (p *MediaMetricsManagerProxy) ReleaseSessionId(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaMetricsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReleaseSessionId)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(sessionId)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaMetricsManager+"."+MethodIMediaMetricsManagerReleaseSessionId, _di, _err)
 				}
 			case 0:
@@ -970,13 +909,7 @@ func (p *MediaMetricsManagerProxy) ReleaseSessionId(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReleaseSessionId)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaMetricsManager, MethodIMediaMetricsManagerReleaseSessionId, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1007,9 +940,55 @@ type MediaMetricsManagerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*MediaMetricsManagerStub)(nil)
+var _ binder.MethodResolver = (*MediaMetricsManagerStub)(nil)
 
 func (s *MediaMetricsManagerStub) Descriptor() string {
 	return DescriptorIMediaMetricsManager
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*MediaMetricsManagerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIMediaMetricsManager {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIMediaMetricsManager, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIMediaMetricsManagerReportPlaybackMetrics:
+		return binder.MethodMetadata{Code: TransactionIMediaMetricsManagerReportPlaybackMetrics, Signature: []string{"Ljava/lang/String;", "Landroid/media/metrics/PlaybackMetrics;", "I"}}, nil
+	case MethodIMediaMetricsManagerGetPlaybackSessionId:
+		return binder.MethodMetadata{Code: TransactionIMediaMetricsManagerGetPlaybackSessionId, Signature: []string{"I"}}, nil
+	case MethodIMediaMetricsManagerGetRecordingSessionId:
+		return binder.MethodMetadata{Code: TransactionIMediaMetricsManagerGetRecordingSessionId, Signature: []string{"I"}}, nil
+	case MethodIMediaMetricsManagerReportNetworkEvent:
+		return binder.MethodMetadata{Code: TransactionIMediaMetricsManagerReportNetworkEvent, Signature: []string{"Ljava/lang/String;", "Landroid/media/metrics/NetworkEvent;", "I"}}, nil
+	case MethodIMediaMetricsManagerReportPlaybackErrorEvent:
+		return binder.MethodMetadata{Code: TransactionIMediaMetricsManagerReportPlaybackErrorEvent, Signature: []string{"Ljava/lang/String;", "Landroid/media/metrics/PlaybackErrorEvent;", "I"}}, nil
+	case MethodIMediaMetricsManagerReportPlaybackStateEvent:
+		return binder.MethodMetadata{Code: TransactionIMediaMetricsManagerReportPlaybackStateEvent, Signature: []string{"Ljava/lang/String;", "Landroid/media/metrics/PlaybackStateEvent;", "I"}}, nil
+	case MethodIMediaMetricsManagerReportTrackChangeEvent:
+		return binder.MethodMetadata{Code: TransactionIMediaMetricsManagerReportTrackChangeEvent, Signature: []string{"Ljava/lang/String;", "Landroid/media/metrics/TrackChangeEvent;", "I"}}, nil
+	case MethodIMediaMetricsManagerReportEditingEndedEvent:
+		return binder.MethodMetadata{Code: TransactionIMediaMetricsManagerReportEditingEndedEvent, Signature: []string{"Ljava/lang/String;", "Landroid/media/metrics/EditingEndedEvent;", "I"}}, nil
+	case MethodIMediaMetricsManagerGetTranscodingSessionId:
+		return binder.MethodMetadata{Code: TransactionIMediaMetricsManagerGetTranscodingSessionId, Signature: []string{"I"}}, nil
+	case MethodIMediaMetricsManagerGetEditingSessionId:
+		return binder.MethodMetadata{Code: TransactionIMediaMetricsManagerGetEditingSessionId, Signature: []string{"I"}}, nil
+	case MethodIMediaMetricsManagerGetBundleSessionId:
+		return binder.MethodMetadata{Code: TransactionIMediaMetricsManagerGetBundleSessionId, Signature: []string{"I"}}, nil
+	case MethodIMediaMetricsManagerReportBundleMetrics:
+		return binder.MethodMetadata{Code: TransactionIMediaMetricsManagerReportBundleMetrics, Signature: []string{"Ljava/lang/String;", "Landroid/os/PersistableBundle;", "I"}}, nil
+	case MethodIMediaMetricsManagerReleaseSessionId:
+		return binder.MethodMetadata{Code: TransactionIMediaMetricsManagerReleaseSessionId, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *MediaMetricsManagerStub) OnTransaction(

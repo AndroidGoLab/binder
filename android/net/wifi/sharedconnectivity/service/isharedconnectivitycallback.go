@@ -63,6 +63,14 @@ func (p *SharedConnectivityCallbackProxy) OnHotspotNetworksUpdated(
 	if len(networks) != 0 {
 		return fmt.Errorf("android.net.wifi.sharedconnectivity.app.HotspotNetwork networks: %w", parcel.ErrIncompleteCodec)
 	}
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnHotspotNetworksUpdated)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnHotspotNetworksUpdated, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnHotspotNetworksUpdated, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -70,23 +78,17 @@ func (p *SharedConnectivityCallbackProxy) OnHotspotNetworksUpdated(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISharedConnectivityCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnHotspotNetworksUpdated)
-	_compiledDescs := []string{
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if networks == nil {
 			_data.WriteInt32(-1)
 		} else {
 			_data.WriteInt32(0)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnHotspotNetworksUpdated, _di, _err)
 				}
 			case 0:
@@ -98,13 +100,7 @@ func (p *SharedConnectivityCallbackProxy) OnHotspotNetworksUpdated(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnHotspotNetworksUpdated)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnHotspotNetworksUpdated, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -123,6 +119,14 @@ func (p *SharedConnectivityCallbackProxy) OnHotspotNetworkConnectionStatusChange
 	if status != nil {
 		return fmt.Errorf("android.net.wifi.sharedconnectivity.app.HotspotNetworkConnectionStatus status: %w", parcel.ErrIncompleteCodec)
 	}
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnHotspotNetworkConnectionStatusChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnHotspotNetworkConnectionStatusChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/wifi/sharedconnectivity/app/HotspotNetworkConnectionStatus;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnHotspotNetworkConnectionStatusChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -130,19 +134,13 @@ func (p *SharedConnectivityCallbackProxy) OnHotspotNetworkConnectionStatusChange
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISharedConnectivityCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnHotspotNetworkConnectionStatusChanged)
-	_compiledDescs := []string{
-		"Landroid/net/wifi/sharedconnectivity/app/HotspotNetworkConnectionStatus;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(0)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnHotspotNetworkConnectionStatusChanged, _di, _err)
 				}
 			case 0:
@@ -150,13 +148,7 @@ func (p *SharedConnectivityCallbackProxy) OnHotspotNetworkConnectionStatusChange
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnHotspotNetworkConnectionStatusChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnHotspotNetworkConnectionStatusChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -175,6 +167,14 @@ func (p *SharedConnectivityCallbackProxy) OnKnownNetworksUpdated(
 	if len(networks) != 0 {
 		return fmt.Errorf("android.net.wifi.sharedconnectivity.app.KnownNetwork networks: %w", parcel.ErrIncompleteCodec)
 	}
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnKnownNetworksUpdated)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnKnownNetworksUpdated, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnKnownNetworksUpdated, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -182,23 +182,17 @@ func (p *SharedConnectivityCallbackProxy) OnKnownNetworksUpdated(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISharedConnectivityCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnKnownNetworksUpdated)
-	_compiledDescs := []string{
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if networks == nil {
 			_data.WriteInt32(-1)
 		} else {
 			_data.WriteInt32(0)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnKnownNetworksUpdated, _di, _err)
 				}
 			case 0:
@@ -210,13 +204,7 @@ func (p *SharedConnectivityCallbackProxy) OnKnownNetworksUpdated(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnKnownNetworksUpdated)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnKnownNetworksUpdated, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -235,6 +223,14 @@ func (p *SharedConnectivityCallbackProxy) OnKnownNetworkConnectionStatusChanged(
 	if status != nil {
 		return fmt.Errorf("android.net.wifi.sharedconnectivity.app.KnownNetworkConnectionStatus status: %w", parcel.ErrIncompleteCodec)
 	}
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnKnownNetworkConnectionStatusChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnKnownNetworkConnectionStatusChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/wifi/sharedconnectivity/app/KnownNetworkConnectionStatus;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnKnownNetworkConnectionStatusChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -242,19 +238,13 @@ func (p *SharedConnectivityCallbackProxy) OnKnownNetworkConnectionStatusChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISharedConnectivityCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnKnownNetworkConnectionStatusChanged)
-	_compiledDescs := []string{
-		"Landroid/net/wifi/sharedconnectivity/app/KnownNetworkConnectionStatus;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(0)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnKnownNetworkConnectionStatusChanged, _di, _err)
 				}
 			case 0:
@@ -262,13 +252,7 @@ func (p *SharedConnectivityCallbackProxy) OnKnownNetworkConnectionStatusChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnKnownNetworkConnectionStatusChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnKnownNetworkConnectionStatusChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -287,6 +271,14 @@ func (p *SharedConnectivityCallbackProxy) OnSharedConnectivitySettingsChanged(
 	if state != nil {
 		return fmt.Errorf("android.net.wifi.sharedconnectivity.app.SharedConnectivitySettingsState state: %w", parcel.ErrIncompleteCodec)
 	}
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnSharedConnectivitySettingsChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnSharedConnectivitySettingsChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/wifi/sharedconnectivity/app/SharedConnectivitySettingsState;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnSharedConnectivitySettingsChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -294,19 +286,13 @@ func (p *SharedConnectivityCallbackProxy) OnSharedConnectivitySettingsChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISharedConnectivityCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnSharedConnectivitySettingsChanged)
-	_compiledDescs := []string{
-		"Landroid/net/wifi/sharedconnectivity/app/SharedConnectivitySettingsState;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(0)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnSharedConnectivitySettingsChanged, _di, _err)
 				}
 			case 0:
@@ -314,13 +300,7 @@ func (p *SharedConnectivityCallbackProxy) OnSharedConnectivitySettingsChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnSharedConnectivitySettingsChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnSharedConnectivitySettingsChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -335,6 +315,14 @@ func (p *SharedConnectivityCallbackProxy) OnSharedConnectivitySettingsChanged(
 func (p *SharedConnectivityCallbackProxy) OnServiceConnected(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnServiceConnected)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnServiceConnected, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnServiceConnected, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -342,13 +330,18 @@ func (p *SharedConnectivityCallbackProxy) OnServiceConnected(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISharedConnectivityCallback)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnServiceConnected)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISharedConnectivityCallback, MethodISharedConnectivityCallbackOnServiceConnected, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISharedConnectivityCallback+"."+MethodISharedConnectivityCallbackOnServiceConnected, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -368,9 +361,41 @@ type SharedConnectivityCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SharedConnectivityCallbackStub)(nil)
+var _ binder.MethodResolver = (*SharedConnectivityCallbackStub)(nil)
 
 func (s *SharedConnectivityCallbackStub) Descriptor() string {
 	return DescriptorISharedConnectivityCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SharedConnectivityCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISharedConnectivityCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISharedConnectivityCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISharedConnectivityCallbackOnHotspotNetworksUpdated:
+		return binder.MethodMetadata{Code: TransactionISharedConnectivityCallbackOnHotspotNetworksUpdated, Signature: []string{"Ljava/util/List;"}}, nil
+	case MethodISharedConnectivityCallbackOnHotspotNetworkConnectionStatusChanged:
+		return binder.MethodMetadata{Code: TransactionISharedConnectivityCallbackOnHotspotNetworkConnectionStatusChanged, Signature: []string{"Landroid/net/wifi/sharedconnectivity/app/HotspotNetworkConnectionStatus;"}}, nil
+	case MethodISharedConnectivityCallbackOnKnownNetworksUpdated:
+		return binder.MethodMetadata{Code: TransactionISharedConnectivityCallbackOnKnownNetworksUpdated, Signature: []string{"Ljava/util/List;"}}, nil
+	case MethodISharedConnectivityCallbackOnKnownNetworkConnectionStatusChanged:
+		return binder.MethodMetadata{Code: TransactionISharedConnectivityCallbackOnKnownNetworkConnectionStatusChanged, Signature: []string{"Landroid/net/wifi/sharedconnectivity/app/KnownNetworkConnectionStatus;"}}, nil
+	case MethodISharedConnectivityCallbackOnSharedConnectivitySettingsChanged:
+		return binder.MethodMetadata{Code: TransactionISharedConnectivityCallbackOnSharedConnectivitySettingsChanged, Signature: []string{"Landroid/net/wifi/sharedconnectivity/app/SharedConnectivitySettingsState;"}}, nil
+	case MethodISharedConnectivityCallbackOnServiceConnected:
+		return binder.MethodMetadata{Code: TransactionISharedConnectivityCallbackOnServiceConnected, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SharedConnectivityCallbackStub) OnTransaction(

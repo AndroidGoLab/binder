@@ -63,29 +63,27 @@ func (p *ExternalStorageServiceProxy) StartSession(
 	lowerPath string,
 	callback os.RemoteCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIExternalStorageService, MethodIExternalStorageServiceStartSession)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceStartSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Landroid/os/ParcelFileDescriptor;", "Ljava/lang/String;", "Ljava/lang/String;", "Landroid/os/RemoteCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceStartSession, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceStartSession, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIExternalStorageService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIExternalStorageService, MethodIExternalStorageServiceStartSession)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"Landroid/os/ParcelFileDescriptor;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Landroid/os/RemoteCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(sessionId)
 		_data.WriteInt32(type_)
 		_data.WriteParcelFileDescriptor(deviceFd)
@@ -96,11 +94,10 @@ func (p *ExternalStorageServiceProxy) StartSession(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceStartSession, _di, _err)
 				}
 			case 0:
@@ -121,13 +118,7 @@ func (p *ExternalStorageServiceProxy) StartSession(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIExternalStorageService, MethodIExternalStorageServiceStartSession)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIExternalStorageService, MethodIExternalStorageServiceStartSession, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -144,36 +135,37 @@ func (p *ExternalStorageServiceProxy) EndSession(
 	sessionId string,
 	callback os.RemoteCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIExternalStorageService, MethodIExternalStorageServiceEndSession)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceEndSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/os/RemoteCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceEndSession, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceEndSession, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIExternalStorageService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIExternalStorageService, MethodIExternalStorageServiceEndSession)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/os/RemoteCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(sessionId)
 		_data.WriteInt32(1)
 		if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceEndSession, _di, _err)
 				}
 			case 0:
@@ -186,13 +178,7 @@ func (p *ExternalStorageServiceProxy) EndSession(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIExternalStorageService, MethodIExternalStorageServiceEndSession)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIExternalStorageService, MethodIExternalStorageServiceEndSession, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -210,26 +196,27 @@ func (p *ExternalStorageServiceProxy) NotifyVolumeStateChanged(
 	vol osStorage.StorageVolume,
 	callback os.RemoteCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIExternalStorageService, MethodIExternalStorageServiceNotifyVolumeStateChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceNotifyVolumeStateChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/os/storage/StorageVolume;", "Landroid/os/RemoteCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceNotifyVolumeStateChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceNotifyVolumeStateChanged, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIExternalStorageService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIExternalStorageService, MethodIExternalStorageServiceNotifyVolumeStateChanged)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/os/storage/StorageVolume;",
-		"Landroid/os/RemoteCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(sessionId)
 		_data.WriteInt32(1)
 		if _err := vol.MarshalParcel(ctx, _data); _err != nil {
@@ -240,11 +227,10 @@ func (p *ExternalStorageServiceProxy) NotifyVolumeStateChanged(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceNotifyVolumeStateChanged, _di, _err)
 				}
 			case 0:
@@ -262,13 +248,7 @@ func (p *ExternalStorageServiceProxy) NotifyVolumeStateChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIExternalStorageService, MethodIExternalStorageServiceNotifyVolumeStateChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIExternalStorageService, MethodIExternalStorageServiceNotifyVolumeStateChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -287,27 +267,27 @@ func (p *ExternalStorageServiceProxy) FreeCache(
 	bytes int64,
 	callback os.RemoteCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIExternalStorageService, MethodIExternalStorageServiceFreeCache)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceFreeCache, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "J", "Landroid/os/RemoteCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceFreeCache, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceFreeCache, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIExternalStorageService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIExternalStorageService, MethodIExternalStorageServiceFreeCache)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"J",
-		"Landroid/os/RemoteCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(sessionId)
 		_data.WriteString16(volumeUuid)
 		_data.WriteInt64(bytes)
@@ -316,11 +296,10 @@ func (p *ExternalStorageServiceProxy) FreeCache(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceFreeCache, _di, _err)
 				}
 			case 0:
@@ -337,13 +316,7 @@ func (p *ExternalStorageServiceProxy) FreeCache(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIExternalStorageService, MethodIExternalStorageServiceFreeCache)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIExternalStorageService, MethodIExternalStorageServiceFreeCache, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -362,6 +335,14 @@ func (p *ExternalStorageServiceProxy) NotifyAnrDelayStarted(
 	tid int32,
 	reason int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIExternalStorageService, MethodIExternalStorageServiceNotifyAnrDelayStarted)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceNotifyAnrDelayStarted, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceNotifyAnrDelayStarted, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -369,25 +350,16 @@ func (p *ExternalStorageServiceProxy) NotifyAnrDelayStarted(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIExternalStorageService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIExternalStorageService, MethodIExternalStorageServiceNotifyAnrDelayStarted)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(uid)
 		_data.WriteInt32(tid)
 		_data.WriteInt32(reason)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIExternalStorageService+"."+MethodIExternalStorageServiceNotifyAnrDelayStarted, _di, _err)
 				}
 			case 0:
@@ -401,13 +373,7 @@ func (p *ExternalStorageServiceProxy) NotifyAnrDelayStarted(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIExternalStorageService, MethodIExternalStorageServiceNotifyAnrDelayStarted)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIExternalStorageService, MethodIExternalStorageServiceNotifyAnrDelayStarted, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -427,9 +393,39 @@ type ExternalStorageServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ExternalStorageServiceStub)(nil)
+var _ binder.MethodResolver = (*ExternalStorageServiceStub)(nil)
 
 func (s *ExternalStorageServiceStub) Descriptor() string {
 	return DescriptorIExternalStorageService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ExternalStorageServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIExternalStorageService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIExternalStorageService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIExternalStorageServiceStartSession:
+		return binder.MethodMetadata{Code: TransactionIExternalStorageServiceStartSession, Signature: []string{"Ljava/lang/String;", "I", "Landroid/os/ParcelFileDescriptor;", "Ljava/lang/String;", "Ljava/lang/String;", "Landroid/os/RemoteCallback;"}}, nil
+	case MethodIExternalStorageServiceEndSession:
+		return binder.MethodMetadata{Code: TransactionIExternalStorageServiceEndSession, Signature: []string{"Ljava/lang/String;", "Landroid/os/RemoteCallback;"}}, nil
+	case MethodIExternalStorageServiceNotifyVolumeStateChanged:
+		return binder.MethodMetadata{Code: TransactionIExternalStorageServiceNotifyVolumeStateChanged, Signature: []string{"Ljava/lang/String;", "Landroid/os/storage/StorageVolume;", "Landroid/os/RemoteCallback;"}}, nil
+	case MethodIExternalStorageServiceFreeCache:
+		return binder.MethodMetadata{Code: TransactionIExternalStorageServiceFreeCache, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "J", "Landroid/os/RemoteCallback;"}}, nil
+	case MethodIExternalStorageServiceNotifyAnrDelayStarted:
+		return binder.MethodMetadata{Code: TransactionIExternalStorageServiceNotifyAnrDelayStarted, Signature: []string{"Ljava/lang/String;", "I", "I", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ExternalStorageServiceStub) OnTransaction(

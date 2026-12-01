@@ -44,6 +44,14 @@ func (p *GnssBatchingCallbackProxy) GnssLocationBatchCb(
 	ctx context.Context,
 	locations []GnssLocation,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIGnssBatchingCallback, MethodIGnssBatchingCallbackGnssLocationBatchCb, binder.MethodMetadata{Code: TransactionIGnssBatchingCallbackGnssLocationBatchCb, Signature: []string{"[Landroid/hardware/gnss/GnssLocation;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGnssBatchingCallback+"."+MethodIGnssBatchingCallbackGnssLocationBatchCb, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[Landroid/hardware/gnss/GnssLocation;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGnssBatchingCallback+"."+MethodIGnssBatchingCallbackGnssLocationBatchCb, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -51,12 +59,7 @@ func (p *GnssBatchingCallbackProxy) GnssLocationBatchCb(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGnssBatchingCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssBatchingCallback, MethodIGnssBatchingCallbackGnssLocationBatchCb)
-	_compiledDescs := []string{
-		"[Landroid/hardware/gnss/GnssLocation;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		{
 			_data.WriteInt32(int32(len(locations)))
 			for _, _item := range locations {
@@ -67,11 +70,10 @@ func (p *GnssBatchingCallbackProxy) GnssLocationBatchCb(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnssBatchingCallback+"."+MethodIGnssBatchingCallbackGnssLocationBatchCb, _di, _err)
 				}
 			case 0:
@@ -87,13 +89,7 @@ func (p *GnssBatchingCallbackProxy) GnssLocationBatchCb(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssBatchingCallback, MethodIGnssBatchingCallbackGnssLocationBatchCb, TransactionIGnssBatchingCallbackGnssLocationBatchCb)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssBatchingCallback, MethodIGnssBatchingCallbackGnssLocationBatchCb, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -124,9 +120,31 @@ type GnssBatchingCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*GnssBatchingCallbackStub)(nil)
+var _ binder.MethodResolver = (*GnssBatchingCallbackStub)(nil)
 
 func (s *GnssBatchingCallbackStub) Descriptor() string {
 	return DescriptorIGnssBatchingCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*GnssBatchingCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIGnssBatchingCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIGnssBatchingCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIGnssBatchingCallbackGnssLocationBatchCb:
+		return binder.MethodMetadata{Code: TransactionIGnssBatchingCallbackGnssLocationBatchCb, Signature: []string{"[Landroid/hardware/gnss/GnssLocation;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *GnssBatchingCallbackStub) OnTransaction(

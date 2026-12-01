@@ -55,6 +55,14 @@ var _ IDisplayEventConnection = (*DisplayEventConnectionProxy)(nil)
 func (p *DisplayEventConnectionProxy) StealReceiveChannel(
 	ctx context.Context,
 ) (_outOutChannel BitTube, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDisplayEventConnection, MethodIDisplayEventConnectionStealReceiveChannel)
+	if _err != nil {
+		return _outOutChannel, fmt.Errorf("resolving %s: %w", DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionStealReceiveChannel, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/gui/BitTube;"}, _method.Signature, false)
+	if _err != nil {
+		return _outOutChannel, fmt.Errorf("%s: %w", DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionStealReceiveChannel, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -62,31 +70,19 @@ func (p *DisplayEventConnectionProxy) StealReceiveChannel(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayEventConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayEventConnection, MethodIDisplayEventConnectionStealReceiveChannel)
-	_compiledDescs := []string{
-		"Landroid/gui/BitTube;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _outOutChannel, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionStealReceiveChannel, _di, _err)
 				}
 			case 0:
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayEventConnection, MethodIDisplayEventConnectionStealReceiveChannel)
-	if _err != nil {
-		return _outOutChannel, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayEventConnection, MethodIDisplayEventConnectionStealReceiveChannel, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -143,6 +139,14 @@ func (p *DisplayEventConnectionProxy) SetVsyncRate(
 	ctx context.Context,
 	count int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDisplayEventConnection, MethodIDisplayEventConnectionSetVsyncRate)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionSetVsyncRate, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionSetVsyncRate, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -150,19 +154,13 @@ func (p *DisplayEventConnectionProxy) SetVsyncRate(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayEventConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayEventConnection, MethodIDisplayEventConnectionSetVsyncRate)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(count)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionSetVsyncRate, _di, _err)
 				}
 			case 0:
@@ -170,13 +168,7 @@ func (p *DisplayEventConnectionProxy) SetVsyncRate(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayEventConnection, MethodIDisplayEventConnectionSetVsyncRate)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayEventConnection, MethodIDisplayEventConnectionSetVsyncRate, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -202,6 +194,14 @@ func (p *DisplayEventConnectionProxy) SetVsyncRate(
 func (p *DisplayEventConnectionProxy) RequestNextVsync(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDisplayEventConnection, MethodIDisplayEventConnectionRequestNextVsync)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionRequestNextVsync, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionRequestNextVsync, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -209,13 +209,18 @@ func (p *DisplayEventConnectionProxy) RequestNextVsync(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayEventConnection)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayEventConnection, MethodIDisplayEventConnectionRequestNextVsync)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayEventConnection, MethodIDisplayEventConnectionRequestNextVsync, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionRequestNextVsync, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -230,6 +235,14 @@ func (p *DisplayEventConnectionProxy) RequestNextVsync(
 func (p *DisplayEventConnectionProxy) GetLatestVsyncEventData(
 	ctx context.Context,
 ) (_result ParcelableVsyncEventData, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDisplayEventConnection, MethodIDisplayEventConnectionGetLatestVsyncEventData)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionGetLatestVsyncEventData, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionGetLatestVsyncEventData, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -237,13 +250,18 @@ func (p *DisplayEventConnectionProxy) GetLatestVsyncEventData(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayEventConnection)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayEventConnection, MethodIDisplayEventConnectionGetLatestVsyncEventData)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayEventConnection, MethodIDisplayEventConnectionGetLatestVsyncEventData, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionGetLatestVsyncEventData, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -279,6 +297,14 @@ func (p *DisplayEventConnectionProxy) GetLatestVsyncEventData(
 func (p *DisplayEventConnectionProxy) GetSchedulingPolicy(
 	ctx context.Context,
 ) (_result SchedulingPolicy, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDisplayEventConnection, MethodIDisplayEventConnectionGetSchedulingPolicy)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionGetSchedulingPolicy, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionGetSchedulingPolicy, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -286,13 +312,18 @@ func (p *DisplayEventConnectionProxy) GetSchedulingPolicy(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayEventConnection)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayEventConnection, MethodIDisplayEventConnectionGetSchedulingPolicy)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayEventConnection, MethodIDisplayEventConnectionGetSchedulingPolicy, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayEventConnection+"."+MethodIDisplayEventConnectionGetSchedulingPolicy, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -333,9 +364,39 @@ type DisplayEventConnectionStub struct {
 }
 
 var _ binder.TransactionReceiver = (*DisplayEventConnectionStub)(nil)
+var _ binder.MethodResolver = (*DisplayEventConnectionStub)(nil)
 
 func (s *DisplayEventConnectionStub) Descriptor() string {
 	return DescriptorIDisplayEventConnection
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*DisplayEventConnectionStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIDisplayEventConnection {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIDisplayEventConnection, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIDisplayEventConnectionStealReceiveChannel:
+		return binder.MethodMetadata{Code: TransactionIDisplayEventConnectionStealReceiveChannel, Signature: []string{"Landroid/gui/BitTube;"}}, nil
+	case MethodIDisplayEventConnectionSetVsyncRate:
+		return binder.MethodMetadata{Code: TransactionIDisplayEventConnectionSetVsyncRate, Signature: []string{"I"}}, nil
+	case MethodIDisplayEventConnectionRequestNextVsync:
+		return binder.MethodMetadata{Code: TransactionIDisplayEventConnectionRequestNextVsync, Signature: []string{}}, nil
+	case MethodIDisplayEventConnectionGetLatestVsyncEventData:
+		return binder.MethodMetadata{Code: TransactionIDisplayEventConnectionGetLatestVsyncEventData, Signature: []string{}}, nil
+	case MethodIDisplayEventConnectionGetSchedulingPolicy:
+		return binder.MethodMetadata{Code: TransactionIDisplayEventConnectionGetSchedulingPolicy, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *DisplayEventConnectionStub) OnTransaction(

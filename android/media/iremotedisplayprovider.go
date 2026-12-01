@@ -59,33 +59,35 @@ func (p *RemoteDisplayProviderProxy) SetCallback(
 	ctx context.Context,
 	callback IRemoteDisplayCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderSetCallback)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteDisplayProvider+"."+MethodIRemoteDisplayProviderSetCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/IRemoteDisplayCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteDisplayProvider+"."+MethodIRemoteDisplayProviderSetCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteDisplayProvider+"."+MethodIRemoteDisplayProviderSetCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRemoteDisplayProvider)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderSetCallback)
-	_compiledDescs := []string{
-		"Landroid/media/IRemoteDisplayCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteDisplayProvider+"."+MethodIRemoteDisplayProviderSetCallback, _di, _err)
 				}
 			case 0:
@@ -95,13 +97,7 @@ func (p *RemoteDisplayProviderProxy) SetCallback(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderSetCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderSetCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -117,6 +113,14 @@ func (p *RemoteDisplayProviderProxy) SetDiscoveryMode(
 	ctx context.Context,
 	mode int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderSetDiscoveryMode)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteDisplayProvider+"."+MethodIRemoteDisplayProviderSetDiscoveryMode, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteDisplayProvider+"."+MethodIRemoteDisplayProviderSetDiscoveryMode, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -124,19 +128,13 @@ func (p *RemoteDisplayProviderProxy) SetDiscoveryMode(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteDisplayProvider)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderSetDiscoveryMode)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(mode)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteDisplayProvider+"."+MethodIRemoteDisplayProviderSetDiscoveryMode, _di, _err)
 				}
 			case 0:
@@ -144,13 +142,7 @@ func (p *RemoteDisplayProviderProxy) SetDiscoveryMode(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderSetDiscoveryMode)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderSetDiscoveryMode, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -166,6 +158,14 @@ func (p *RemoteDisplayProviderProxy) Connect(
 	ctx context.Context,
 	id string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderConnect)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteDisplayProvider+"."+MethodIRemoteDisplayProviderConnect, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteDisplayProvider+"."+MethodIRemoteDisplayProviderConnect, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -173,19 +173,13 @@ func (p *RemoteDisplayProviderProxy) Connect(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteDisplayProvider)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderConnect)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(id)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteDisplayProvider+"."+MethodIRemoteDisplayProviderConnect, _di, _err)
 				}
 			case 0:
@@ -193,13 +187,7 @@ func (p *RemoteDisplayProviderProxy) Connect(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderConnect)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderConnect, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -215,6 +203,14 @@ func (p *RemoteDisplayProviderProxy) Disconnect(
 	ctx context.Context,
 	id string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderDisconnect)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteDisplayProvider+"."+MethodIRemoteDisplayProviderDisconnect, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteDisplayProvider+"."+MethodIRemoteDisplayProviderDisconnect, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -222,19 +218,13 @@ func (p *RemoteDisplayProviderProxy) Disconnect(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteDisplayProvider)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderDisconnect)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(id)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteDisplayProvider+"."+MethodIRemoteDisplayProviderDisconnect, _di, _err)
 				}
 			case 0:
@@ -242,13 +232,7 @@ func (p *RemoteDisplayProviderProxy) Disconnect(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderDisconnect)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderDisconnect, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -265,6 +249,14 @@ func (p *RemoteDisplayProviderProxy) SetVolume(
 	id string,
 	volume int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderSetVolume)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteDisplayProvider+"."+MethodIRemoteDisplayProviderSetVolume, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteDisplayProvider+"."+MethodIRemoteDisplayProviderSetVolume, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -272,21 +264,14 @@ func (p *RemoteDisplayProviderProxy) SetVolume(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteDisplayProvider)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderSetVolume)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(id)
 		_data.WriteInt32(volume)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteDisplayProvider+"."+MethodIRemoteDisplayProviderSetVolume, _di, _err)
 				}
 			case 0:
@@ -296,13 +281,7 @@ func (p *RemoteDisplayProviderProxy) SetVolume(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderSetVolume)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderSetVolume, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -319,6 +298,14 @@ func (p *RemoteDisplayProviderProxy) AdjustVolume(
 	id string,
 	delta int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderAdjustVolume)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteDisplayProvider+"."+MethodIRemoteDisplayProviderAdjustVolume, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteDisplayProvider+"."+MethodIRemoteDisplayProviderAdjustVolume, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -326,21 +313,14 @@ func (p *RemoteDisplayProviderProxy) AdjustVolume(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteDisplayProvider)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderAdjustVolume)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(id)
 		_data.WriteInt32(delta)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteDisplayProvider+"."+MethodIRemoteDisplayProviderAdjustVolume, _di, _err)
 				}
 			case 0:
@@ -350,13 +330,7 @@ func (p *RemoteDisplayProviderProxy) AdjustVolume(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderAdjustVolume)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteDisplayProvider, MethodIRemoteDisplayProviderAdjustVolume, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -376,9 +350,41 @@ type RemoteDisplayProviderStub struct {
 }
 
 var _ binder.TransactionReceiver = (*RemoteDisplayProviderStub)(nil)
+var _ binder.MethodResolver = (*RemoteDisplayProviderStub)(nil)
 
 func (s *RemoteDisplayProviderStub) Descriptor() string {
 	return DescriptorIRemoteDisplayProvider
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*RemoteDisplayProviderStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIRemoteDisplayProvider {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIRemoteDisplayProvider, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIRemoteDisplayProviderSetCallback:
+		return binder.MethodMetadata{Code: TransactionIRemoteDisplayProviderSetCallback, Signature: []string{"Landroid/media/IRemoteDisplayCallback;"}}, nil
+	case MethodIRemoteDisplayProviderSetDiscoveryMode:
+		return binder.MethodMetadata{Code: TransactionIRemoteDisplayProviderSetDiscoveryMode, Signature: []string{"I"}}, nil
+	case MethodIRemoteDisplayProviderConnect:
+		return binder.MethodMetadata{Code: TransactionIRemoteDisplayProviderConnect, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIRemoteDisplayProviderDisconnect:
+		return binder.MethodMetadata{Code: TransactionIRemoteDisplayProviderDisconnect, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIRemoteDisplayProviderSetVolume:
+		return binder.MethodMetadata{Code: TransactionIRemoteDisplayProviderSetVolume, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIRemoteDisplayProviderAdjustVolume:
+		return binder.MethodMetadata{Code: TransactionIRemoteDisplayProviderAdjustVolume, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *RemoteDisplayProviderStub) OnTransaction(

@@ -45,6 +45,14 @@ func (p *PlayerCallbackProxy) OnSessionChanged(
 	ctx context.Context,
 	session mediaSession.MediaSessionToken,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPlayerCallback, MethodIPlayerCallbackOnSessionChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPlayerCallback+"."+MethodIPlayerCallbackOnSessionChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/session/MediaSession$Token;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPlayerCallback+"."+MethodIPlayerCallbackOnSessionChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -52,22 +60,16 @@ func (p *PlayerCallbackProxy) OnSessionChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPlayerCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlayerCallback, MethodIPlayerCallbackOnSessionChanged)
-	_compiledDescs := []string{
-		"Landroid/media/session/MediaSession$Token;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := session.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlayerCallback+"."+MethodIPlayerCallbackOnSessionChanged, _di, _err)
 				}
 			case 0:
@@ -78,13 +80,7 @@ func (p *PlayerCallbackProxy) OnSessionChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlayerCallback, MethodIPlayerCallbackOnSessionChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlayerCallback, MethodIPlayerCallbackOnSessionChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -115,9 +111,31 @@ type PlayerCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*PlayerCallbackStub)(nil)
+var _ binder.MethodResolver = (*PlayerCallbackStub)(nil)
 
 func (s *PlayerCallbackStub) Descriptor() string {
 	return DescriptorIPlayerCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*PlayerCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIPlayerCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIPlayerCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIPlayerCallbackOnSessionChanged:
+		return binder.MethodMetadata{Code: TransactionIPlayerCallbackOnSessionChanged, Signature: []string{"Landroid/media/session/MediaSession$Token;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *PlayerCallbackStub) OnTransaction(

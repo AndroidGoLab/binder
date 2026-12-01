@@ -50,6 +50,14 @@ func (p *GetKeyCallbackProxy) OnSuccess(
 	ctx context.Context,
 	key RemotelyProvisionedKey,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGetKeyCallback, MethodIGetKeyCallbackOnSuccess)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGetKeyCallback+"."+MethodIGetKeyCallbackOnSuccess, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/security/rkp/RemotelyProvisionedKey;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGetKeyCallback+"."+MethodIGetKeyCallbackOnSuccess, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -57,22 +65,16 @@ func (p *GetKeyCallbackProxy) OnSuccess(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGetKeyCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGetKeyCallback, MethodIGetKeyCallbackOnSuccess)
-	_compiledDescs := []string{
-		"Landroid/security/rkp/RemotelyProvisionedKey;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := key.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGetKeyCallback+"."+MethodIGetKeyCallbackOnSuccess, _di, _err)
 				}
 			case 0:
@@ -83,13 +85,7 @@ func (p *GetKeyCallbackProxy) OnSuccess(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGetKeyCallback, MethodIGetKeyCallbackOnSuccess)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGetKeyCallback, MethodIGetKeyCallbackOnSuccess, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -104,6 +100,14 @@ func (p *GetKeyCallbackProxy) OnSuccess(
 func (p *GetKeyCallbackProxy) OnCancel(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGetKeyCallback, MethodIGetKeyCallbackOnCancel)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGetKeyCallback+"."+MethodIGetKeyCallbackOnCancel, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGetKeyCallback+"."+MethodIGetKeyCallbackOnCancel, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -111,13 +115,18 @@ func (p *GetKeyCallbackProxy) OnCancel(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGetKeyCallback)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGetKeyCallback, MethodIGetKeyCallbackOnCancel)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGetKeyCallback, MethodIGetKeyCallbackOnCancel, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGetKeyCallback+"."+MethodIGetKeyCallbackOnCancel, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -134,6 +143,14 @@ func (p *GetKeyCallbackProxy) OnError(
 	error_ IGetKeyCallbackErrorCode,
 	description string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGetKeyCallback, MethodIGetKeyCallbackOnError)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGetKeyCallback+"."+MethodIGetKeyCallbackOnError, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGetKeyCallback+"."+MethodIGetKeyCallbackOnError, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -141,21 +158,14 @@ func (p *GetKeyCallbackProxy) OnError(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGetKeyCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGetKeyCallback, MethodIGetKeyCallbackOnError)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(error_))
 		_data.WriteString16(description)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGetKeyCallback+"."+MethodIGetKeyCallbackOnError, _di, _err)
 				}
 			case 0:
@@ -165,13 +175,7 @@ func (p *GetKeyCallbackProxy) OnError(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGetKeyCallback, MethodIGetKeyCallbackOnError)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGetKeyCallback, MethodIGetKeyCallbackOnError, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -191,9 +195,35 @@ type GetKeyCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*GetKeyCallbackStub)(nil)
+var _ binder.MethodResolver = (*GetKeyCallbackStub)(nil)
 
 func (s *GetKeyCallbackStub) Descriptor() string {
 	return DescriptorIGetKeyCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*GetKeyCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIGetKeyCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIGetKeyCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIGetKeyCallbackOnSuccess:
+		return binder.MethodMetadata{Code: TransactionIGetKeyCallbackOnSuccess, Signature: []string{"Landroid/security/rkp/RemotelyProvisionedKey;"}}, nil
+	case MethodIGetKeyCallbackOnCancel:
+		return binder.MethodMetadata{Code: TransactionIGetKeyCallbackOnCancel, Signature: []string{}}, nil
+	case MethodIGetKeyCallbackOnError:
+		return binder.MethodMetadata{Code: TransactionIGetKeyCallbackOnError, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *GetKeyCallbackStub) OnTransaction(

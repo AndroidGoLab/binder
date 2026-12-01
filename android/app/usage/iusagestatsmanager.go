@@ -163,6 +163,14 @@ func (p *UsageStatsManagerProxy) QueryUsageStats(
 	beginTime int64,
 	endTime int64,
 ) (_result pm.ParceledListSlice, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryUsageStats)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryUsageStats, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "J", "J", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryUsageStats, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -171,27 +179,17 @@ func (p *UsageStatsManagerProxy) QueryUsageStats(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsageStatsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryUsageStats)
-	_compiledDescs := []string{
-		"I",
-		"J",
-		"J",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(bucketType)
 		_data.WriteInt64(beginTime)
 		_data.WriteInt64(endTime)
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryUsageStats, _di, _err)
 				}
 			case 0:
@@ -207,13 +205,7 @@ func (p *UsageStatsManagerProxy) QueryUsageStats(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryUsageStats)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryUsageStats, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -252,6 +244,14 @@ func (p *UsageStatsManagerProxy) QueryConfigurationStats(
 	beginTime int64,
 	endTime int64,
 ) (_result pm.ParceledListSlice, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryConfigurationStats)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryConfigurationStats, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "J", "J", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryConfigurationStats, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -260,25 +260,16 @@ func (p *UsageStatsManagerProxy) QueryConfigurationStats(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsageStatsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryConfigurationStats)
-	_compiledDescs := []string{
-		"I",
-		"J",
-		"J",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(bucketType)
 		_data.WriteInt64(beginTime)
 		_data.WriteInt64(endTime)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryConfigurationStats, _di, _err)
 				}
 			case 0:
@@ -292,13 +283,7 @@ func (p *UsageStatsManagerProxy) QueryConfigurationStats(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryConfigurationStats)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryConfigurationStats, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -337,6 +322,14 @@ func (p *UsageStatsManagerProxy) QueryEventStats(
 	beginTime int64,
 	endTime int64,
 ) (_result pm.ParceledListSlice, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryEventStats)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventStats, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "J", "J", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventStats, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -345,25 +338,16 @@ func (p *UsageStatsManagerProxy) QueryEventStats(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsageStatsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryEventStats)
-	_compiledDescs := []string{
-		"I",
-		"J",
-		"J",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(bucketType)
 		_data.WriteInt64(beginTime)
 		_data.WriteInt64(endTime)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventStats, _di, _err)
 				}
 			case 0:
@@ -377,13 +361,7 @@ func (p *UsageStatsManagerProxy) QueryEventStats(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryEventStats)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryEventStats, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -421,6 +399,14 @@ func (p *UsageStatsManagerProxy) QueryEvents(
 	beginTime int64,
 	endTime int64,
 ) (_result UsageEvents, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryEvents)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEvents, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "J", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEvents, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -429,23 +415,15 @@ func (p *UsageStatsManagerProxy) QueryEvents(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsageStatsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryEvents)
-	_compiledDescs := []string{
-		"J",
-		"J",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(beginTime)
 		_data.WriteInt64(endTime)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEvents, _di, _err)
 				}
 			case 0:
@@ -457,13 +435,7 @@ func (p *UsageStatsManagerProxy) QueryEvents(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryEvents)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryEvents, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -501,6 +473,14 @@ func (p *UsageStatsManagerProxy) QueryEventsForPackage(
 	beginTime int64,
 	endTime int64,
 ) (_result UsageEvents, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryEventsForPackage)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsForPackage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "J", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsForPackage, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -509,23 +489,15 @@ func (p *UsageStatsManagerProxy) QueryEventsForPackage(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsageStatsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryEventsForPackage)
-	_compiledDescs := []string{
-		"J",
-		"J",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(beginTime)
 		_data.WriteInt64(endTime)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsForPackage, _di, _err)
 				}
 			case 0:
@@ -537,13 +509,7 @@ func (p *UsageStatsManagerProxy) QueryEventsForPackage(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryEventsForPackage)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryEventsForPackage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -581,6 +547,14 @@ func (p *UsageStatsManagerProxy) QueryEventsForUser(
 	beginTime int64,
 	endTime int64,
 ) (_result UsageEvents, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryEventsForUser)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsForUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "J", "I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsForUser, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -589,25 +563,16 @@ func (p *UsageStatsManagerProxy) QueryEventsForUser(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsageStatsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryEventsForUser)
-	_compiledDescs := []string{
-		"J",
-		"J",
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(beginTime)
 		_data.WriteInt64(endTime)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsForUser, _di, _err)
 				}
 			case 0:
@@ -621,13 +586,7 @@ func (p *UsageStatsManagerProxy) QueryEventsForUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryEventsForUser)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryEventsForUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -666,6 +625,14 @@ func (p *UsageStatsManagerProxy) QueryEventsForPackageForUser(
 	endTime int64,
 	pkg string,
 ) (_result UsageEvents, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryEventsForPackageForUser)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsForPackageForUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "J", "I", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsForPackageForUser, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -674,27 +641,17 @@ func (p *UsageStatsManagerProxy) QueryEventsForPackageForUser(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsageStatsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryEventsForPackageForUser)
-	_compiledDescs := []string{
-		"J",
-		"J",
-		"I",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(beginTime)
 		_data.WriteInt64(endTime)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(pkg)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsForPackageForUser, _di, _err)
 				}
 			case 0:
@@ -710,13 +667,7 @@ func (p *UsageStatsManagerProxy) QueryEventsForPackageForUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryEventsForPackageForUser)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryEventsForPackageForUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -753,6 +704,14 @@ func (p *UsageStatsManagerProxy) QueryEventsWithFilter(
 	ctx context.Context,
 	query UsageEventsQuery,
 ) (_result UsageEvents, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryEventsWithFilter)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsWithFilter, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/usage/UsageEventsQuery;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsWithFilter, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -761,24 +720,17 @@ func (p *UsageStatsManagerProxy) QueryEventsWithFilter(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsageStatsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryEventsWithFilter)
-	_compiledDescs := []string{
-		"Landroid/app/usage/UsageEventsQuery;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := query.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryEventsWithFilter, _di, _err)
 				}
 			case 0:
@@ -791,13 +743,7 @@ func (p *UsageStatsManagerProxy) QueryEventsWithFilter(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryEventsWithFilter)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryEventsWithFilter, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -835,6 +781,14 @@ func (p *UsageStatsManagerProxy) SetAppInactive(
 	packageName string,
 	inactive bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerSetAppInactive)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerSetAppInactive, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Z", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerSetAppInactive, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -843,23 +797,15 @@ func (p *UsageStatsManagerProxy) SetAppInactive(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsageStatsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerSetAppInactive)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Z",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteBool(inactive)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerSetAppInactive, _di, _err)
 				}
 			case 0:
@@ -871,13 +817,7 @@ func (p *UsageStatsManagerProxy) SetAppInactive(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerSetAppInactive)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerSetAppInactive, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -903,6 +843,14 @@ func (p *UsageStatsManagerProxy) SetAppInactive(
 func (p *UsageStatsManagerProxy) IsAppStandbyEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerIsAppStandbyEnabled)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerIsAppStandbyEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerIsAppStandbyEnabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -910,13 +858,18 @@ func (p *UsageStatsManagerProxy) IsAppStandbyEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsageStatsManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerIsAppStandbyEnabled)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerIsAppStandbyEnabled, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerIsAppStandbyEnabled, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -948,6 +901,14 @@ func (p *UsageStatsManagerProxy) IsAppInactive(
 	ctx context.Context,
 	packageName string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerIsAppInactive)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerIsAppInactive, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerIsAppInactive, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -956,23 +917,15 @@ func (p *UsageStatsManagerProxy) IsAppInactive(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsageStatsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerIsAppInactive)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerIsAppInactive, _di, _err)
 				}
 			case 0:
@@ -984,13 +937,7 @@ func (p *UsageStatsManagerProxy) IsAppInactive(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerIsAppInactive)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerIsAppInactive, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1021,6 +968,14 @@ func (p *UsageStatsManagerProxy) IsAppInactive(
 func (p *UsageStatsManagerProxy) OnCarrierPrivilegedAppsChanged(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerOnCarrierPrivilegedAppsChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerOnCarrierPrivilegedAppsChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerOnCarrierPrivilegedAppsChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1028,13 +983,18 @@ func (p *UsageStatsManagerProxy) OnCarrierPrivilegedAppsChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsageStatsManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerOnCarrierPrivilegedAppsChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerOnCarrierPrivilegedAppsChanged, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerOnCarrierPrivilegedAppsChanged, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1064,6 +1024,14 @@ func (p *UsageStatsManagerProxy) ReportChooserSelection(
 	annotations []string,
 	action string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerReportChooserSelection)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerReportChooserSelection, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Ljava/lang/String;", "[Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerReportChooserSelection, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1072,16 +1040,7 @@ func (p *UsageStatsManagerProxy) ReportChooserSelection(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsageStatsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerReportChooserSelection)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"Ljava/lang/String;",
-		"[Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(contentType)
@@ -1095,11 +1054,10 @@ func (p *UsageStatsManagerProxy) ReportChooserSelection(
 		}
 		_data.WriteString16(action)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerReportChooserSelection, _di, _err)
 				}
 			case 0:
@@ -1122,13 +1080,7 @@ func (p *UsageStatsManagerProxy) ReportChooserSelection(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerReportChooserSelection)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerReportChooserSelection, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1155,6 +1107,14 @@ func (p *UsageStatsManagerProxy) GetAppStandbyBucket(
 	ctx context.Context,
 	packageName string,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerGetAppStandbyBucket)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerGetAppStandbyBucket, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerGetAppStandbyBucket, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1163,23 +1123,15 @@ func (p *UsageStatsManagerProxy) GetAppStandbyBucket(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsageStatsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerGetAppStandbyBucket)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerGetAppStandbyBucket, _di, _err)
 				}
 			case 0:
@@ -1191,13 +1143,7 @@ func (p *UsageStatsManagerProxy) GetAppStandbyBucket(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerGetAppStandbyBucket)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerGetAppStandbyBucket, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1230,6 +1176,14 @@ func (p *UsageStatsManagerProxy) SetAppStandbyBucket(
 	packageName string,
 	bucket int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerSetAppStandbyBucket)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerSetAppStandbyBucket, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerSetAppStandbyBucket, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1238,23 +1192,15 @@ func (p *UsageStatsManagerProxy) SetAppStandbyBucket(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsageStatsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerSetAppStandbyBucket)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(bucket)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerSetAppStandbyBucket, _di, _err)
 				}
 			case 0:
@@ -1266,13 +1212,7 @@ func (p *UsageStatsManagerProxy) SetAppStandbyBucket(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerSetAppStandbyBucket)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerSetAppStandbyBucket, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1298,6 +1238,14 @@ func (p *UsageStatsManagerProxy) SetAppStandbyBucket(
 func (p *UsageStatsManagerProxy) GetAppStandbyBuckets(
 	ctx context.Context,
 ) (_result pm.ParceledListSlice, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerGetAppStandbyBuckets)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerGetAppStandbyBuckets, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerGetAppStandbyBuckets, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1306,21 +1254,14 @@ func (p *UsageStatsManagerProxy) GetAppStandbyBuckets(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsageStatsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerGetAppStandbyBuckets)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerGetAppStandbyBuckets, _di, _err)
 				}
 			case 0:
@@ -1330,13 +1271,7 @@ func (p *UsageStatsManagerProxy) GetAppStandbyBuckets(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerGetAppStandbyBuckets)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerGetAppStandbyBuckets, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1373,6 +1308,14 @@ func (p *UsageStatsManagerProxy) SetAppStandbyBuckets(
 	ctx context.Context,
 	appBuckets pm.ParceledListSlice,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerSetAppStandbyBuckets)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerSetAppStandbyBuckets, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/pm/ParceledListSlice;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerSetAppStandbyBuckets, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1381,24 +1324,17 @@ func (p *UsageStatsManagerProxy) SetAppStandbyBuckets(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsageStatsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerSetAppStandbyBuckets)
-	_compiledDescs := []string{
-		"Landroid/content/pm/ParceledListSlice;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := appBuckets.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerSetAppStandbyBuckets, _di, _err)
 				}
 			case 0:
@@ -1411,13 +1347,7 @@ func (p *UsageStatsManagerProxy) SetAppStandbyBuckets(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerSetAppStandbyBuckets)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerSetAppStandbyBuckets, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1444,6 +1374,14 @@ func (p *UsageStatsManagerProxy) GetAppMinStandbyBucket(
 	ctx context.Context,
 	packageName string,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerGetAppMinStandbyBucket)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerGetAppMinStandbyBucket, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerGetAppMinStandbyBucket, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1452,23 +1390,15 @@ func (p *UsageStatsManagerProxy) GetAppMinStandbyBucket(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsageStatsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerGetAppMinStandbyBucket)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerGetAppMinStandbyBucket, _di, _err)
 				}
 			case 0:
@@ -1480,13 +1410,7 @@ func (p *UsageStatsManagerProxy) GetAppMinStandbyBucket(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerGetAppMinStandbyBucket)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerGetAppMinStandbyBucket, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1519,6 +1443,14 @@ func (p *UsageStatsManagerProxy) SetEstimatedLaunchTime(
 	packageName string,
 	estimatedLaunchTime int64,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerSetEstimatedLaunchTime)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerSetEstimatedLaunchTime, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "J", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerSetEstimatedLaunchTime, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1527,23 +1459,15 @@ func (p *UsageStatsManagerProxy) SetEstimatedLaunchTime(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsageStatsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerSetEstimatedLaunchTime)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"J",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt64(estimatedLaunchTime)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerSetEstimatedLaunchTime, _di, _err)
 				}
 			case 0:
@@ -1555,13 +1479,7 @@ func (p *UsageStatsManagerProxy) SetEstimatedLaunchTime(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerSetEstimatedLaunchTime)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerSetEstimatedLaunchTime, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1588,6 +1506,14 @@ func (p *UsageStatsManagerProxy) SetEstimatedLaunchTimes(
 	ctx context.Context,
 	appLaunchTimes pm.ParceledListSlice,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerSetEstimatedLaunchTimes)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerSetEstimatedLaunchTimes, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/pm/ParceledListSlice;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerSetEstimatedLaunchTimes, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1596,24 +1522,17 @@ func (p *UsageStatsManagerProxy) SetEstimatedLaunchTimes(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsageStatsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerSetEstimatedLaunchTimes)
-	_compiledDescs := []string{
-		"Landroid/content/pm/ParceledListSlice;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := appLaunchTimes.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerSetEstimatedLaunchTimes, _di, _err)
 				}
 			case 0:
@@ -1626,13 +1545,7 @@ func (p *UsageStatsManagerProxy) SetEstimatedLaunchTimes(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerSetEstimatedLaunchTimes)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerSetEstimatedLaunchTimes, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1662,6 +1575,15 @@ func (p *UsageStatsManagerProxy) RegisterAppUsageObserver(
 	timeLimitMs int64,
 	callback app.PendingIntent,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerRegisterAppUsageObserver)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerRegisterAppUsageObserver, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "[Ljava/lang/String;", "J", "Landroid/app/PendingIntent;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerRegisterAppUsageObserver, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1669,22 +1591,12 @@ func (p *UsageStatsManagerProxy) RegisterAppUsageObserver(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerRegisterAppUsageObserver, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUsageStatsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerRegisterAppUsageObserver)
-	_compiledDescs := []string{
-		"I",
-		"[Ljava/lang/String;",
-		"J",
-		"Landroid/app/PendingIntent;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(observerId)
 		if packages == nil {
 			_data.WriteInt32(-1)
@@ -1701,11 +1613,10 @@ func (p *UsageStatsManagerProxy) RegisterAppUsageObserver(
 		}
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerRegisterAppUsageObserver, _di, _err)
 				}
 			case 0:
@@ -1731,13 +1642,7 @@ func (p *UsageStatsManagerProxy) RegisterAppUsageObserver(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerRegisterAppUsageObserver)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerRegisterAppUsageObserver, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1772,6 +1677,14 @@ func (p *UsageStatsManagerProxy) UnregisterAppUsageObserver(
 	ctx context.Context,
 	observerId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerUnregisterAppUsageObserver)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerUnregisterAppUsageObserver, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerUnregisterAppUsageObserver, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1780,21 +1693,14 @@ func (p *UsageStatsManagerProxy) UnregisterAppUsageObserver(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsageStatsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerUnregisterAppUsageObserver)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(observerId)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerUnregisterAppUsageObserver, _di, _err)
 				}
 			case 0:
@@ -1804,13 +1710,7 @@ func (p *UsageStatsManagerProxy) UnregisterAppUsageObserver(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerUnregisterAppUsageObserver)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerUnregisterAppUsageObserver, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1842,6 +1742,15 @@ func (p *UsageStatsManagerProxy) RegisterUsageSessionObserver(
 	limitReachedCallbackIntent app.PendingIntent,
 	sessionEndCallbackIntent app.PendingIntent,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerRegisterUsageSessionObserver)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerRegisterUsageSessionObserver, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "[Ljava/lang/String;", "J", "J", "Landroid/app/PendingIntent;", "Landroid/app/PendingIntent;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerRegisterUsageSessionObserver, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1849,24 +1758,12 @@ func (p *UsageStatsManagerProxy) RegisterUsageSessionObserver(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerRegisterUsageSessionObserver, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUsageStatsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerRegisterUsageSessionObserver)
-	_compiledDescs := []string{
-		"I",
-		"[Ljava/lang/String;",
-		"J",
-		"J",
-		"Landroid/app/PendingIntent;",
-		"Landroid/app/PendingIntent;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(sessionObserverId)
 		if observed == nil {
 			_data.WriteInt32(-1)
@@ -1888,11 +1785,10 @@ func (p *UsageStatsManagerProxy) RegisterUsageSessionObserver(
 		}
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerRegisterUsageSessionObserver, _di, _err)
 				}
 			case 0:
@@ -1925,13 +1821,7 @@ func (p *UsageStatsManagerProxy) RegisterUsageSessionObserver(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerRegisterUsageSessionObserver)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerRegisterUsageSessionObserver, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1966,6 +1856,14 @@ func (p *UsageStatsManagerProxy) UnregisterUsageSessionObserver(
 	ctx context.Context,
 	sessionObserverId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerUnregisterUsageSessionObserver)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerUnregisterUsageSessionObserver, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerUnregisterUsageSessionObserver, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1974,21 +1872,14 @@ func (p *UsageStatsManagerProxy) UnregisterUsageSessionObserver(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsageStatsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerUnregisterUsageSessionObserver)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(sessionObserverId)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerUnregisterUsageSessionObserver, _di, _err)
 				}
 			case 0:
@@ -1998,13 +1889,7 @@ func (p *UsageStatsManagerProxy) UnregisterUsageSessionObserver(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerUnregisterUsageSessionObserver)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerUnregisterUsageSessionObserver, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2035,6 +1920,15 @@ func (p *UsageStatsManagerProxy) RegisterAppUsageLimitObserver(
 	timeUsedMs int64,
 	callback app.PendingIntent,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerRegisterAppUsageLimitObserver)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerRegisterAppUsageLimitObserver, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "[Ljava/lang/String;", "J", "J", "Landroid/app/PendingIntent;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerRegisterAppUsageLimitObserver, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2042,23 +1936,12 @@ func (p *UsageStatsManagerProxy) RegisterAppUsageLimitObserver(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerRegisterAppUsageLimitObserver, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUsageStatsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerRegisterAppUsageLimitObserver)
-	_compiledDescs := []string{
-		"I",
-		"[Ljava/lang/String;",
-		"J",
-		"J",
-		"Landroid/app/PendingIntent;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(observerId)
 		if packages == nil {
 			_data.WriteInt32(-1)
@@ -2076,11 +1959,10 @@ func (p *UsageStatsManagerProxy) RegisterAppUsageLimitObserver(
 		}
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerRegisterAppUsageLimitObserver, _di, _err)
 				}
 			case 0:
@@ -2108,13 +1990,7 @@ func (p *UsageStatsManagerProxy) RegisterAppUsageLimitObserver(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerRegisterAppUsageLimitObserver)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerRegisterAppUsageLimitObserver, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2149,6 +2025,14 @@ func (p *UsageStatsManagerProxy) UnregisterAppUsageLimitObserver(
 	ctx context.Context,
 	observerId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerUnregisterAppUsageLimitObserver)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerUnregisterAppUsageLimitObserver, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerUnregisterAppUsageLimitObserver, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2157,21 +2041,14 @@ func (p *UsageStatsManagerProxy) UnregisterAppUsageLimitObserver(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsageStatsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerUnregisterAppUsageLimitObserver)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(observerId)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerUnregisterAppUsageLimitObserver, _di, _err)
 				}
 			case 0:
@@ -2181,13 +2058,7 @@ func (p *UsageStatsManagerProxy) UnregisterAppUsageLimitObserver(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerUnregisterAppUsageLimitObserver)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerUnregisterAppUsageLimitObserver, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2215,6 +2086,15 @@ func (p *UsageStatsManagerProxy) ReportUsageStart(
 	activity binder.IBinder,
 	token string,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerReportUsageStart)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerReportUsageStart, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerReportUsageStart, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2222,31 +2102,22 @@ func (p *UsageStatsManagerProxy) ReportUsageStart(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerReportUsageStart, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUsageStatsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerReportUsageStart)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, activity, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteString16(token)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerReportUsageStart, _di, _err)
 				}
 			case 0:
@@ -2260,13 +2131,7 @@ func (p *UsageStatsManagerProxy) ReportUsageStart(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerReportUsageStart)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerReportUsageStart, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2303,6 +2168,15 @@ func (p *UsageStatsManagerProxy) ReportPastUsageStart(
 	token string,
 	timeAgoMs int64,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerReportPastUsageStart)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerReportPastUsageStart, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Ljava/lang/String;", "J", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerReportPastUsageStart, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2310,21 +2184,12 @@ func (p *UsageStatsManagerProxy) ReportPastUsageStart(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerReportPastUsageStart, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUsageStatsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerReportPastUsageStart)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"Ljava/lang/String;",
-		"J",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, activity, p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -2332,11 +2197,10 @@ func (p *UsageStatsManagerProxy) ReportPastUsageStart(
 		_data.WriteInt64(timeAgoMs)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerReportPastUsageStart, _di, _err)
 				}
 			case 0:
@@ -2352,13 +2216,7 @@ func (p *UsageStatsManagerProxy) ReportPastUsageStart(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerReportPastUsageStart)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerReportPastUsageStart, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2394,6 +2252,15 @@ func (p *UsageStatsManagerProxy) ReportUsageStop(
 	activity binder.IBinder,
 	token string,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerReportUsageStop)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerReportUsageStop, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerReportUsageStop, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2401,31 +2268,22 @@ func (p *UsageStatsManagerProxy) ReportUsageStop(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerReportUsageStop, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUsageStatsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerReportUsageStop)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, activity, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteString16(token)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerReportUsageStop, _di, _err)
 				}
 			case 0:
@@ -2439,13 +2297,7 @@ func (p *UsageStatsManagerProxy) ReportUsageStop(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerReportUsageStop)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerReportUsageStop, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2480,6 +2332,14 @@ func (p *UsageStatsManagerProxy) ReportUserInteraction(
 	ctx context.Context,
 	packageName string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerReportUserInteraction)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerReportUserInteraction, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerReportUserInteraction, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2488,21 +2348,14 @@ func (p *UsageStatsManagerProxy) ReportUserInteraction(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsageStatsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerReportUserInteraction)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerReportUserInteraction, _di, _err)
 				}
 			case 0:
@@ -2512,13 +2365,7 @@ func (p *UsageStatsManagerProxy) ReportUserInteraction(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerReportUserInteraction)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerReportUserInteraction, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2546,6 +2393,14 @@ func (p *UsageStatsManagerProxy) ReportUserInteractionWithBundle(
 	packageName string,
 	eventExtras os.PersistableBundle,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerReportUserInteractionWithBundle)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerReportUserInteractionWithBundle, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Landroid/os/PersistableBundle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerReportUserInteractionWithBundle, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2554,14 +2409,7 @@ func (p *UsageStatsManagerProxy) ReportUserInteractionWithBundle(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsageStatsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerReportUserInteractionWithBundle)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"Landroid/os/PersistableBundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
@@ -2569,11 +2417,10 @@ func (p *UsageStatsManagerProxy) ReportUserInteractionWithBundle(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerReportUserInteractionWithBundle, _di, _err)
 				}
 			case 0:
@@ -2588,13 +2435,7 @@ func (p *UsageStatsManagerProxy) ReportUserInteractionWithBundle(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerReportUserInteractionWithBundle)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerReportUserInteractionWithBundle, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2620,6 +2461,14 @@ func (p *UsageStatsManagerProxy) ReportUserInteractionWithBundle(
 func (p *UsageStatsManagerProxy) GetUsageSource(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerGetUsageSource)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerGetUsageSource, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerGetUsageSource, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2627,13 +2476,18 @@ func (p *UsageStatsManagerProxy) GetUsageSource(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsageStatsManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerGetUsageSource)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerGetUsageSource, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerGetUsageSource, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2664,6 +2518,14 @@ func (p *UsageStatsManagerProxy) GetUsageSource(
 func (p *UsageStatsManagerProxy) ForceUsageSourceSettingRead(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerForceUsageSourceSettingRead)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerForceUsageSourceSettingRead, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerForceUsageSourceSettingRead, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2671,13 +2533,18 @@ func (p *UsageStatsManagerProxy) ForceUsageSourceSettingRead(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsageStatsManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerForceUsageSourceSettingRead)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerForceUsageSourceSettingRead, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerForceUsageSourceSettingRead, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2704,6 +2571,14 @@ func (p *UsageStatsManagerProxy) GetLastTimeAnyComponentUsed(
 	ctx context.Context,
 	packageName string,
 ) (_result int64, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerGetLastTimeAnyComponentUsed)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerGetLastTimeAnyComponentUsed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerGetLastTimeAnyComponentUsed, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2712,21 +2587,14 @@ func (p *UsageStatsManagerProxy) GetLastTimeAnyComponentUsed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsageStatsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerGetLastTimeAnyComponentUsed)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerGetLastTimeAnyComponentUsed, _di, _err)
 				}
 			case 0:
@@ -2736,13 +2604,7 @@ func (p *UsageStatsManagerProxy) GetLastTimeAnyComponentUsed(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerGetLastTimeAnyComponentUsed)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerGetLastTimeAnyComponentUsed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2775,6 +2637,14 @@ func (p *UsageStatsManagerProxy) QueryBroadcastResponseStats(
 	packageName string,
 	id int64,
 ) (_result BroadcastResponseStatsList, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryBroadcastResponseStats)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryBroadcastResponseStats, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "J", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryBroadcastResponseStats, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2783,25 +2653,16 @@ func (p *UsageStatsManagerProxy) QueryBroadcastResponseStats(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsageStatsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryBroadcastResponseStats)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"J",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt64(id)
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerQueryBroadcastResponseStats, _di, _err)
 				}
 			case 0:
@@ -2815,13 +2676,7 @@ func (p *UsageStatsManagerProxy) QueryBroadcastResponseStats(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryBroadcastResponseStats)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerQueryBroadcastResponseStats, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2859,6 +2714,14 @@ func (p *UsageStatsManagerProxy) ClearBroadcastResponseStats(
 	packageName string,
 	id int64,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerClearBroadcastResponseStats)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerClearBroadcastResponseStats, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "J", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerClearBroadcastResponseStats, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2867,25 +2730,16 @@ func (p *UsageStatsManagerProxy) ClearBroadcastResponseStats(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsageStatsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerClearBroadcastResponseStats)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"J",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt64(id)
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerClearBroadcastResponseStats, _di, _err)
 				}
 			case 0:
@@ -2899,13 +2753,7 @@ func (p *UsageStatsManagerProxy) ClearBroadcastResponseStats(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerClearBroadcastResponseStats)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerClearBroadcastResponseStats, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2931,6 +2779,14 @@ func (p *UsageStatsManagerProxy) ClearBroadcastResponseStats(
 func (p *UsageStatsManagerProxy) ClearBroadcastEvents(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerClearBroadcastEvents)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerClearBroadcastEvents, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerClearBroadcastEvents, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2939,21 +2795,14 @@ func (p *UsageStatsManagerProxy) ClearBroadcastEvents(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsageStatsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerClearBroadcastEvents)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerClearBroadcastEvents, _di, _err)
 				}
 			case 0:
@@ -2963,13 +2812,7 @@ func (p *UsageStatsManagerProxy) ClearBroadcastEvents(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerClearBroadcastEvents)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerClearBroadcastEvents, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2996,6 +2839,14 @@ func (p *UsageStatsManagerProxy) IsPackageExemptedFromBroadcastResponseStats(
 	ctx context.Context,
 	packageName string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerIsPackageExemptedFromBroadcastResponseStats)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerIsPackageExemptedFromBroadcastResponseStats, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerIsPackageExemptedFromBroadcastResponseStats, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3004,21 +2855,14 @@ func (p *UsageStatsManagerProxy) IsPackageExemptedFromBroadcastResponseStats(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsageStatsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerIsPackageExemptedFromBroadcastResponseStats)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerIsPackageExemptedFromBroadcastResponseStats, _di, _err)
 				}
 			case 0:
@@ -3028,13 +2872,7 @@ func (p *UsageStatsManagerProxy) IsPackageExemptedFromBroadcastResponseStats(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerIsPackageExemptedFromBroadcastResponseStats)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerIsPackageExemptedFromBroadcastResponseStats, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3066,6 +2904,14 @@ func (p *UsageStatsManagerProxy) GetAppStandbyConstant(
 	ctx context.Context,
 	key string,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerGetAppStandbyConstant)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerGetAppStandbyConstant, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerGetAppStandbyConstant, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3073,19 +2919,13 @@ func (p *UsageStatsManagerProxy) GetAppStandbyConstant(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsageStatsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerGetAppStandbyConstant)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(key)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageStatsManager+"."+MethodIUsageStatsManagerGetAppStandbyConstant, _di, _err)
 				}
 			case 0:
@@ -3093,13 +2933,7 @@ func (p *UsageStatsManagerProxy) GetAppStandbyConstant(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageStatsManager, MethodIUsageStatsManagerGetAppStandbyConstant)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageStatsManager, MethodIUsageStatsManagerGetAppStandbyConstant, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3135,9 +2969,107 @@ type UsageStatsManagerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*UsageStatsManagerStub)(nil)
+var _ binder.MethodResolver = (*UsageStatsManagerStub)(nil)
 
 func (s *UsageStatsManagerStub) Descriptor() string {
 	return DescriptorIUsageStatsManager
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*UsageStatsManagerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIUsageStatsManager {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIUsageStatsManager, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIUsageStatsManagerQueryUsageStats:
+		return binder.MethodMetadata{Code: TransactionIUsageStatsManagerQueryUsageStats, Signature: []string{"I", "J", "J", "Ljava/lang/String;", "I"}}, nil
+	case MethodIUsageStatsManagerQueryConfigurationStats:
+		return binder.MethodMetadata{Code: TransactionIUsageStatsManagerQueryConfigurationStats, Signature: []string{"I", "J", "J", "Ljava/lang/String;"}}, nil
+	case MethodIUsageStatsManagerQueryEventStats:
+		return binder.MethodMetadata{Code: TransactionIUsageStatsManagerQueryEventStats, Signature: []string{"I", "J", "J", "Ljava/lang/String;"}}, nil
+	case MethodIUsageStatsManagerQueryEvents:
+		return binder.MethodMetadata{Code: TransactionIUsageStatsManagerQueryEvents, Signature: []string{"J", "J", "Ljava/lang/String;"}}, nil
+	case MethodIUsageStatsManagerQueryEventsForPackage:
+		return binder.MethodMetadata{Code: TransactionIUsageStatsManagerQueryEventsForPackage, Signature: []string{"J", "J", "Ljava/lang/String;"}}, nil
+	case MethodIUsageStatsManagerQueryEventsForUser:
+		return binder.MethodMetadata{Code: TransactionIUsageStatsManagerQueryEventsForUser, Signature: []string{"J", "J", "I", "Ljava/lang/String;"}}, nil
+	case MethodIUsageStatsManagerQueryEventsForPackageForUser:
+		return binder.MethodMetadata{Code: TransactionIUsageStatsManagerQueryEventsForPackageForUser, Signature: []string{"J", "J", "I", "Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIUsageStatsManagerQueryEventsWithFilter:
+		return binder.MethodMetadata{Code: TransactionIUsageStatsManagerQueryEventsWithFilter, Signature: []string{"Landroid/app/usage/UsageEventsQuery;", "Ljava/lang/String;"}}, nil
+	case MethodIUsageStatsManagerSetAppInactive:
+		return binder.MethodMetadata{Code: TransactionIUsageStatsManagerSetAppInactive, Signature: []string{"Ljava/lang/String;", "Z", "I"}}, nil
+	case MethodIUsageStatsManagerIsAppStandbyEnabled:
+		return binder.MethodMetadata{Code: TransactionIUsageStatsManagerIsAppStandbyEnabled, Signature: []string{}}, nil
+	case MethodIUsageStatsManagerIsAppInactive:
+		return binder.MethodMetadata{Code: TransactionIUsageStatsManagerIsAppInactive, Signature: []string{"Ljava/lang/String;", "I", "Ljava/lang/String;"}}, nil
+	case MethodIUsageStatsManagerOnCarrierPrivilegedAppsChanged:
+		return binder.MethodMetadata{Code: TransactionIUsageStatsManagerOnCarrierPrivilegedAppsChanged, Signature: []string{}}, nil
+	case MethodIUsageStatsManagerReportChooserSelection:
+		return binder.MethodMetadata{Code: TransactionIUsageStatsManagerReportChooserSelection, Signature: []string{"Ljava/lang/String;", "I", "Ljava/lang/String;", "[Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIUsageStatsManagerGetAppStandbyBucket:
+		return binder.MethodMetadata{Code: TransactionIUsageStatsManagerGetAppStandbyBucket, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "I"}}, nil
+	case MethodIUsageStatsManagerSetAppStandbyBucket:
+		return binder.MethodMetadata{Code: TransactionIUsageStatsManagerSetAppStandbyBucket, Signature: []string{"Ljava/lang/String;", "I", "I"}}, nil
+	case MethodIUsageStatsManagerGetAppStandbyBuckets:
+		return binder.MethodMetadata{Code: TransactionIUsageStatsManagerGetAppStandbyBuckets, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIUsageStatsManagerSetAppStandbyBuckets:
+		return binder.MethodMetadata{Code: TransactionIUsageStatsManagerSetAppStandbyBuckets, Signature: []string{"Landroid/content/pm/ParceledListSlice;", "I"}}, nil
+	case MethodIUsageStatsManagerGetAppMinStandbyBucket:
+		return binder.MethodMetadata{Code: TransactionIUsageStatsManagerGetAppMinStandbyBucket, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "I"}}, nil
+	case MethodIUsageStatsManagerSetEstimatedLaunchTime:
+		return binder.MethodMetadata{Code: TransactionIUsageStatsManagerSetEstimatedLaunchTime, Signature: []string{"Ljava/lang/String;", "J", "I"}}, nil
+	case MethodIUsageStatsManagerSetEstimatedLaunchTimes:
+		return binder.MethodMetadata{Code: TransactionIUsageStatsManagerSetEstimatedLaunchTimes, Signature: []string{"Landroid/content/pm/ParceledListSlice;", "I"}}, nil
+	case MethodIUsageStatsManagerRegisterAppUsageObserver:
+		return binder.MethodMetadata{Code: TransactionIUsageStatsManagerRegisterAppUsageObserver, Signature: []string{"I", "[Ljava/lang/String;", "J", "Landroid/app/PendingIntent;", "Ljava/lang/String;"}}, nil
+	case MethodIUsageStatsManagerUnregisterAppUsageObserver:
+		return binder.MethodMetadata{Code: TransactionIUsageStatsManagerUnregisterAppUsageObserver, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodIUsageStatsManagerRegisterUsageSessionObserver:
+		return binder.MethodMetadata{Code: TransactionIUsageStatsManagerRegisterUsageSessionObserver, Signature: []string{"I", "[Ljava/lang/String;", "J", "J", "Landroid/app/PendingIntent;", "Landroid/app/PendingIntent;", "Ljava/lang/String;"}}, nil
+	case MethodIUsageStatsManagerUnregisterUsageSessionObserver:
+		return binder.MethodMetadata{Code: TransactionIUsageStatsManagerUnregisterUsageSessionObserver, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodIUsageStatsManagerRegisterAppUsageLimitObserver:
+		return binder.MethodMetadata{Code: TransactionIUsageStatsManagerRegisterAppUsageLimitObserver, Signature: []string{"I", "[Ljava/lang/String;", "J", "J", "Landroid/app/PendingIntent;", "Ljava/lang/String;"}}, nil
+	case MethodIUsageStatsManagerUnregisterAppUsageLimitObserver:
+		return binder.MethodMetadata{Code: TransactionIUsageStatsManagerUnregisterAppUsageLimitObserver, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodIUsageStatsManagerReportUsageStart:
+		return binder.MethodMetadata{Code: TransactionIUsageStatsManagerReportUsageStart, Signature: []string{"Landroid/os/IBinder;", "Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIUsageStatsManagerReportPastUsageStart:
+		return binder.MethodMetadata{Code: TransactionIUsageStatsManagerReportPastUsageStart, Signature: []string{"Landroid/os/IBinder;", "Ljava/lang/String;", "J", "Ljava/lang/String;"}}, nil
+	case MethodIUsageStatsManagerReportUsageStop:
+		return binder.MethodMetadata{Code: TransactionIUsageStatsManagerReportUsageStop, Signature: []string{"Landroid/os/IBinder;", "Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIUsageStatsManagerReportUserInteraction:
+		return binder.MethodMetadata{Code: TransactionIUsageStatsManagerReportUserInteraction, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIUsageStatsManagerReportUserInteractionWithBundle:
+		return binder.MethodMetadata{Code: TransactionIUsageStatsManagerReportUserInteractionWithBundle, Signature: []string{"Ljava/lang/String;", "I", "Landroid/os/PersistableBundle;"}}, nil
+	case MethodIUsageStatsManagerGetUsageSource:
+		return binder.MethodMetadata{Code: TransactionIUsageStatsManagerGetUsageSource, Signature: []string{}}, nil
+	case MethodIUsageStatsManagerForceUsageSourceSettingRead:
+		return binder.MethodMetadata{Code: TransactionIUsageStatsManagerForceUsageSourceSettingRead, Signature: []string{}}, nil
+	case MethodIUsageStatsManagerGetLastTimeAnyComponentUsed:
+		return binder.MethodMetadata{Code: TransactionIUsageStatsManagerGetLastTimeAnyComponentUsed, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIUsageStatsManagerQueryBroadcastResponseStats:
+		return binder.MethodMetadata{Code: TransactionIUsageStatsManagerQueryBroadcastResponseStats, Signature: []string{"Ljava/lang/String;", "J", "Ljava/lang/String;", "I"}}, nil
+	case MethodIUsageStatsManagerClearBroadcastResponseStats:
+		return binder.MethodMetadata{Code: TransactionIUsageStatsManagerClearBroadcastResponseStats, Signature: []string{"Ljava/lang/String;", "J", "Ljava/lang/String;", "I"}}, nil
+	case MethodIUsageStatsManagerClearBroadcastEvents:
+		return binder.MethodMetadata{Code: TransactionIUsageStatsManagerClearBroadcastEvents, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIUsageStatsManagerIsPackageExemptedFromBroadcastResponseStats:
+		return binder.MethodMetadata{Code: TransactionIUsageStatsManagerIsPackageExemptedFromBroadcastResponseStats, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIUsageStatsManagerGetAppStandbyConstant:
+		return binder.MethodMetadata{Code: TransactionIUsageStatsManagerGetAppStandbyConstant, Signature: []string{"Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *UsageStatsManagerStub) OnTransaction(

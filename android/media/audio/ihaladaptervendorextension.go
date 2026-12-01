@@ -58,6 +58,14 @@ func (p *HalAdapterVendorExtensionProxy) ParseVendorParameterIds(
 	scope IHalAdapterVendorExtensionParameterScope,
 	rawKeys string,
 ) (_result []string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIHalAdapterVendorExtension, MethodIHalAdapterVendorExtensionParseVendorParameterIds)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseVendorParameterIds, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseVendorParameterIds, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -65,21 +73,14 @@ func (p *HalAdapterVendorExtensionProxy) ParseVendorParameterIds(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHalAdapterVendorExtension)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHalAdapterVendorExtension, MethodIHalAdapterVendorExtensionParseVendorParameterIds)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(scope))
 		_data.WriteString16(rawKeys)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseVendorParameterIds, _di, _err)
 				}
 			case 0:
@@ -89,13 +90,7 @@ func (p *HalAdapterVendorExtensionProxy) ParseVendorParameterIds(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHalAdapterVendorExtension, MethodIHalAdapterVendorExtensionParseVendorParameterIds)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHalAdapterVendorExtension, MethodIHalAdapterVendorExtensionParseVendorParameterIds, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -143,6 +138,14 @@ func (p *HalAdapterVendorExtensionProxy) ParseVendorParameters(
 	syncParametersLen int,
 	asyncParametersLen int,
 ) (_outSyncParameters []core.VendorParameter, _outAsyncParameters []core.VendorParameter, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIHalAdapterVendorExtension, MethodIHalAdapterVendorExtensionParseVendorParameters)
+	if _err != nil {
+		return _outSyncParameters, _outAsyncParameters, fmt.Errorf("resolving %s: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseVendorParameters, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "[Landroid/hardware/audio/core/VendorParameter;", "[Landroid/hardware/audio/core/VendorParameter;"}, _method.Signature, false)
+	if _err != nil {
+		return _outSyncParameters, _outAsyncParameters, fmt.Errorf("%s: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseVendorParameters, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -150,25 +153,16 @@ func (p *HalAdapterVendorExtensionProxy) ParseVendorParameters(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHalAdapterVendorExtension)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHalAdapterVendorExtension, MethodIHalAdapterVendorExtensionParseVendorParameters)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-		"[Landroid/hardware/audio/core/VendorParameter;",
-		"[Landroid/hardware/audio/core/VendorParameter;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(scope))
 		_data.WriteString16(rawKeysAndValues)
 		_data.WriteInt32(int32(syncParametersLen))
 		_data.WriteInt32(int32(asyncParametersLen))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _outSyncParameters, _outAsyncParameters, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseVendorParameters, _di, _err)
 				}
 			case 0:
@@ -182,13 +176,7 @@ func (p *HalAdapterVendorExtensionProxy) ParseVendorParameters(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHalAdapterVendorExtension, MethodIHalAdapterVendorExtensionParseVendorParameters)
-	if _err != nil {
-		return _outSyncParameters, _outAsyncParameters, fmt.Errorf("resolving %s.%s: %w", DescriptorIHalAdapterVendorExtension, MethodIHalAdapterVendorExtensionParseVendorParameters, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -304,6 +292,14 @@ func (p *HalAdapterVendorExtensionProxy) ParseBluetoothA2dpReconfigureOffload(
 	ctx context.Context,
 	rawValue string,
 ) (_result []core.VendorParameter, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIHalAdapterVendorExtension, MethodIHalAdapterVendorExtensionParseBluetoothA2dpReconfigureOffload)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseBluetoothA2dpReconfigureOffload, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseBluetoothA2dpReconfigureOffload, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -311,19 +307,13 @@ func (p *HalAdapterVendorExtensionProxy) ParseBluetoothA2dpReconfigureOffload(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHalAdapterVendorExtension)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHalAdapterVendorExtension, MethodIHalAdapterVendorExtensionParseBluetoothA2dpReconfigureOffload)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(rawValue)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseBluetoothA2dpReconfigureOffload, _di, _err)
 				}
 			case 0:
@@ -331,13 +321,7 @@ func (p *HalAdapterVendorExtensionProxy) ParseBluetoothA2dpReconfigureOffload(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHalAdapterVendorExtension, MethodIHalAdapterVendorExtensionParseBluetoothA2dpReconfigureOffload)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHalAdapterVendorExtension, MethodIHalAdapterVendorExtensionParseBluetoothA2dpReconfigureOffload, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -387,6 +371,14 @@ func (p *HalAdapterVendorExtensionProxy) ParseBluetoothLeReconfigureOffload(
 	ctx context.Context,
 	rawValue string,
 ) (_result []core.VendorParameter, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIHalAdapterVendorExtension, MethodIHalAdapterVendorExtensionParseBluetoothLeReconfigureOffload)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseBluetoothLeReconfigureOffload, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseBluetoothLeReconfigureOffload, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -394,19 +386,13 @@ func (p *HalAdapterVendorExtensionProxy) ParseBluetoothLeReconfigureOffload(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHalAdapterVendorExtension)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHalAdapterVendorExtension, MethodIHalAdapterVendorExtensionParseBluetoothLeReconfigureOffload)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(rawValue)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionParseBluetoothLeReconfigureOffload, _di, _err)
 				}
 			case 0:
@@ -414,13 +400,7 @@ func (p *HalAdapterVendorExtensionProxy) ParseBluetoothLeReconfigureOffload(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHalAdapterVendorExtension, MethodIHalAdapterVendorExtensionParseBluetoothLeReconfigureOffload)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHalAdapterVendorExtension, MethodIHalAdapterVendorExtensionParseBluetoothLeReconfigureOffload, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -471,6 +451,14 @@ func (p *HalAdapterVendorExtensionProxy) ProcessVendorParameters(
 	scope IHalAdapterVendorExtensionParameterScope,
 	parameters []core.VendorParameter,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIHalAdapterVendorExtension, MethodIHalAdapterVendorExtensionProcessVendorParameters)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionProcessVendorParameters, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "[Landroid/hardware/audio/core/VendorParameter;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionProcessVendorParameters, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -478,13 +466,7 @@ func (p *HalAdapterVendorExtensionProxy) ProcessVendorParameters(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHalAdapterVendorExtension)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHalAdapterVendorExtension, MethodIHalAdapterVendorExtensionProcessVendorParameters)
-	_compiledDescs := []string{
-		"I",
-		"[Landroid/hardware/audio/core/VendorParameter;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(scope))
 		{
 			_data.WriteInt32(int32(len(parameters)))
@@ -496,11 +478,10 @@ func (p *HalAdapterVendorExtensionProxy) ProcessVendorParameters(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHalAdapterVendorExtension+"."+MethodIHalAdapterVendorExtensionProcessVendorParameters, _di, _err)
 				}
 			case 0:
@@ -518,13 +499,7 @@ func (p *HalAdapterVendorExtensionProxy) ProcessVendorParameters(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHalAdapterVendorExtension, MethodIHalAdapterVendorExtensionProcessVendorParameters)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHalAdapterVendorExtension, MethodIHalAdapterVendorExtensionProcessVendorParameters, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -560,9 +535,39 @@ type HalAdapterVendorExtensionStub struct {
 }
 
 var _ binder.TransactionReceiver = (*HalAdapterVendorExtensionStub)(nil)
+var _ binder.MethodResolver = (*HalAdapterVendorExtensionStub)(nil)
 
 func (s *HalAdapterVendorExtensionStub) Descriptor() string {
 	return DescriptorIHalAdapterVendorExtension
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*HalAdapterVendorExtensionStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIHalAdapterVendorExtension {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIHalAdapterVendorExtension, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIHalAdapterVendorExtensionParseVendorParameterIds:
+		return binder.MethodMetadata{Code: TransactionIHalAdapterVendorExtensionParseVendorParameterIds, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodIHalAdapterVendorExtensionParseVendorParameters:
+		return binder.MethodMetadata{Code: TransactionIHalAdapterVendorExtensionParseVendorParameters, Signature: []string{"I", "Ljava/lang/String;", "[Landroid/hardware/audio/core/VendorParameter;", "[Landroid/hardware/audio/core/VendorParameter;"}}, nil
+	case MethodIHalAdapterVendorExtensionParseBluetoothA2dpReconfigureOffload:
+		return binder.MethodMetadata{Code: TransactionIHalAdapterVendorExtensionParseBluetoothA2dpReconfigureOffload, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIHalAdapterVendorExtensionParseBluetoothLeReconfigureOffload:
+		return binder.MethodMetadata{Code: TransactionIHalAdapterVendorExtensionParseBluetoothLeReconfigureOffload, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIHalAdapterVendorExtensionProcessVendorParameters:
+		return binder.MethodMetadata{Code: TransactionIHalAdapterVendorExtensionProcessVendorParameters, Signature: []string{"I", "[Landroid/hardware/audio/core/VendorParameter;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *HalAdapterVendorExtensionStub) OnTransaction(

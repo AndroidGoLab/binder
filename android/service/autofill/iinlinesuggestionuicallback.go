@@ -60,6 +60,14 @@ var _ IInlineSuggestionUiCallback = (*InlineSuggestionUiCallbackProxy)(nil)
 func (p *InlineSuggestionUiCallbackProxy) OnClick(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInlineSuggestionUiCallback, MethodIInlineSuggestionUiCallbackOnClick)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInlineSuggestionUiCallback+"."+MethodIInlineSuggestionUiCallbackOnClick, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInlineSuggestionUiCallback+"."+MethodIInlineSuggestionUiCallbackOnClick, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -67,13 +75,18 @@ func (p *InlineSuggestionUiCallbackProxy) OnClick(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInlineSuggestionUiCallback)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInlineSuggestionUiCallback, MethodIInlineSuggestionUiCallbackOnClick)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInlineSuggestionUiCallback, MethodIInlineSuggestionUiCallbackOnClick, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInlineSuggestionUiCallback+"."+MethodIInlineSuggestionUiCallbackOnClick, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -88,6 +101,14 @@ func (p *InlineSuggestionUiCallbackProxy) OnClick(
 func (p *InlineSuggestionUiCallbackProxy) OnLongClick(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInlineSuggestionUiCallback, MethodIInlineSuggestionUiCallbackOnLongClick)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInlineSuggestionUiCallback+"."+MethodIInlineSuggestionUiCallbackOnLongClick, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInlineSuggestionUiCallback+"."+MethodIInlineSuggestionUiCallbackOnLongClick, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -95,13 +116,18 @@ func (p *InlineSuggestionUiCallbackProxy) OnLongClick(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInlineSuggestionUiCallback)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInlineSuggestionUiCallback, MethodIInlineSuggestionUiCallbackOnLongClick)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInlineSuggestionUiCallback, MethodIInlineSuggestionUiCallbackOnLongClick, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInlineSuggestionUiCallback+"."+MethodIInlineSuggestionUiCallbackOnLongClick, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -120,27 +146,27 @@ func (p *InlineSuggestionUiCallbackProxy) OnContent(
 	width int32,
 	height int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInlineSuggestionUiCallback, MethodIInlineSuggestionUiCallbackOnContent)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInlineSuggestionUiCallback+"."+MethodIInlineSuggestionUiCallbackOnContent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/autofill/IInlineSuggestionUi;", "Landroid/view/SurfaceControlViewHost$SurfacePackage;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInlineSuggestionUiCallback+"."+MethodIInlineSuggestionUiCallbackOnContent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionUiCallback+"."+MethodIInlineSuggestionUiCallbackOnContent, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIInlineSuggestionUiCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInlineSuggestionUiCallback, MethodIInlineSuggestionUiCallbackOnContent)
-	_compiledDescs := []string{
-		"Landroid/service/autofill/IInlineSuggestionUi;",
-		"Landroid/view/SurfaceControlViewHost$SurfacePackage;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(content), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -151,11 +177,10 @@ func (p *InlineSuggestionUiCallbackProxy) OnContent(
 		_data.WriteInt32(width)
 		_data.WriteInt32(height)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInlineSuggestionUiCallback+"."+MethodIInlineSuggestionUiCallbackOnContent, _di, _err)
 				}
 			case 0:
@@ -174,13 +199,7 @@ func (p *InlineSuggestionUiCallbackProxy) OnContent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInlineSuggestionUiCallback, MethodIInlineSuggestionUiCallbackOnContent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInlineSuggestionUiCallback, MethodIInlineSuggestionUiCallbackOnContent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -195,6 +214,14 @@ func (p *InlineSuggestionUiCallbackProxy) OnContent(
 func (p *InlineSuggestionUiCallbackProxy) OnError(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInlineSuggestionUiCallback, MethodIInlineSuggestionUiCallbackOnError)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInlineSuggestionUiCallback+"."+MethodIInlineSuggestionUiCallbackOnError, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInlineSuggestionUiCallback+"."+MethodIInlineSuggestionUiCallbackOnError, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -202,13 +229,18 @@ func (p *InlineSuggestionUiCallbackProxy) OnError(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInlineSuggestionUiCallback)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInlineSuggestionUiCallback, MethodIInlineSuggestionUiCallbackOnError)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInlineSuggestionUiCallback, MethodIInlineSuggestionUiCallbackOnError, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInlineSuggestionUiCallback+"."+MethodIInlineSuggestionUiCallbackOnError, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -225,35 +257,36 @@ func (p *InlineSuggestionUiCallbackProxy) OnTransferTouchFocusToImeWindow(
 	sourceInputToken binder.IBinder,
 	displayId int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInlineSuggestionUiCallback, MethodIInlineSuggestionUiCallbackOnTransferTouchFocusToImeWindow)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInlineSuggestionUiCallback+"."+MethodIInlineSuggestionUiCallbackOnTransferTouchFocusToImeWindow, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInlineSuggestionUiCallback+"."+MethodIInlineSuggestionUiCallbackOnTransferTouchFocusToImeWindow, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionUiCallback+"."+MethodIInlineSuggestionUiCallbackOnTransferTouchFocusToImeWindow, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIInlineSuggestionUiCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInlineSuggestionUiCallback, MethodIInlineSuggestionUiCallbackOnTransferTouchFocusToImeWindow)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, sourceInputToken, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(displayId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInlineSuggestionUiCallback+"."+MethodIInlineSuggestionUiCallbackOnTransferTouchFocusToImeWindow, _di, _err)
 				}
 			case 0:
@@ -265,13 +298,7 @@ func (p *InlineSuggestionUiCallbackProxy) OnTransferTouchFocusToImeWindow(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInlineSuggestionUiCallback, MethodIInlineSuggestionUiCallbackOnTransferTouchFocusToImeWindow)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInlineSuggestionUiCallback, MethodIInlineSuggestionUiCallbackOnTransferTouchFocusToImeWindow, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -287,34 +314,36 @@ func (p *InlineSuggestionUiCallbackProxy) OnStartIntentSender(
 	ctx context.Context,
 	intentSender androidContent.IntentSender,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInlineSuggestionUiCallback, MethodIInlineSuggestionUiCallbackOnStartIntentSender)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInlineSuggestionUiCallback+"."+MethodIInlineSuggestionUiCallbackOnStartIntentSender, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/IntentSender;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInlineSuggestionUiCallback+"."+MethodIInlineSuggestionUiCallbackOnStartIntentSender, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInlineSuggestionUiCallback+"."+MethodIInlineSuggestionUiCallbackOnStartIntentSender, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIInlineSuggestionUiCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInlineSuggestionUiCallback, MethodIInlineSuggestionUiCallbackOnStartIntentSender)
-	_compiledDescs := []string{
-		"Landroid/content/IntentSender;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := intentSender.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInlineSuggestionUiCallback+"."+MethodIInlineSuggestionUiCallbackOnStartIntentSender, _di, _err)
 				}
 			case 0:
@@ -325,13 +354,7 @@ func (p *InlineSuggestionUiCallbackProxy) OnStartIntentSender(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInlineSuggestionUiCallback, MethodIInlineSuggestionUiCallbackOnStartIntentSender)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInlineSuggestionUiCallback, MethodIInlineSuggestionUiCallbackOnStartIntentSender, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -351,9 +374,41 @@ type InlineSuggestionUiCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*InlineSuggestionUiCallbackStub)(nil)
+var _ binder.MethodResolver = (*InlineSuggestionUiCallbackStub)(nil)
 
 func (s *InlineSuggestionUiCallbackStub) Descriptor() string {
 	return DescriptorIInlineSuggestionUiCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*InlineSuggestionUiCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIInlineSuggestionUiCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIInlineSuggestionUiCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIInlineSuggestionUiCallbackOnClick:
+		return binder.MethodMetadata{Code: TransactionIInlineSuggestionUiCallbackOnClick, Signature: []string{}}, nil
+	case MethodIInlineSuggestionUiCallbackOnLongClick:
+		return binder.MethodMetadata{Code: TransactionIInlineSuggestionUiCallbackOnLongClick, Signature: []string{}}, nil
+	case MethodIInlineSuggestionUiCallbackOnContent:
+		return binder.MethodMetadata{Code: TransactionIInlineSuggestionUiCallbackOnContent, Signature: []string{"Landroid/service/autofill/IInlineSuggestionUi;", "Landroid/view/SurfaceControlViewHost$SurfacePackage;", "I", "I"}}, nil
+	case MethodIInlineSuggestionUiCallbackOnError:
+		return binder.MethodMetadata{Code: TransactionIInlineSuggestionUiCallbackOnError, Signature: []string{}}, nil
+	case MethodIInlineSuggestionUiCallbackOnTransferTouchFocusToImeWindow:
+		return binder.MethodMetadata{Code: TransactionIInlineSuggestionUiCallbackOnTransferTouchFocusToImeWindow, Signature: []string{"Landroid/os/IBinder;", "I"}}, nil
+	case MethodIInlineSuggestionUiCallbackOnStartIntentSender:
+		return binder.MethodMetadata{Code: TransactionIInlineSuggestionUiCallbackOnStartIntentSender, Signature: []string{"Landroid/content/IntentSender;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *InlineSuggestionUiCallbackStub) OnTransaction(

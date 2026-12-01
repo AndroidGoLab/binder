@@ -44,6 +44,14 @@ func (p *ApplicationStartInfoCompleteListenerProxy) OnApplicationStartInfoComple
 	ctx context.Context,
 	applicationStartInfo ApplicationStartInfo,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIApplicationStartInfoCompleteListener, MethodIApplicationStartInfoCompleteListenerOnApplicationStartInfoComplete)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIApplicationStartInfoCompleteListener+"."+MethodIApplicationStartInfoCompleteListenerOnApplicationStartInfoComplete, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/ApplicationStartInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIApplicationStartInfoCompleteListener+"."+MethodIApplicationStartInfoCompleteListenerOnApplicationStartInfoComplete, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -51,22 +59,16 @@ func (p *ApplicationStartInfoCompleteListenerProxy) OnApplicationStartInfoComple
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIApplicationStartInfoCompleteListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIApplicationStartInfoCompleteListener, MethodIApplicationStartInfoCompleteListenerOnApplicationStartInfoComplete)
-	_compiledDescs := []string{
-		"Landroid/app/ApplicationStartInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := applicationStartInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIApplicationStartInfoCompleteListener+"."+MethodIApplicationStartInfoCompleteListenerOnApplicationStartInfoComplete, _di, _err)
 				}
 			case 0:
@@ -77,13 +79,7 @@ func (p *ApplicationStartInfoCompleteListenerProxy) OnApplicationStartInfoComple
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIApplicationStartInfoCompleteListener, MethodIApplicationStartInfoCompleteListenerOnApplicationStartInfoComplete)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIApplicationStartInfoCompleteListener, MethodIApplicationStartInfoCompleteListenerOnApplicationStartInfoComplete, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -114,9 +110,31 @@ type ApplicationStartInfoCompleteListenerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ApplicationStartInfoCompleteListenerStub)(nil)
+var _ binder.MethodResolver = (*ApplicationStartInfoCompleteListenerStub)(nil)
 
 func (s *ApplicationStartInfoCompleteListenerStub) Descriptor() string {
 	return DescriptorIApplicationStartInfoCompleteListener
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ApplicationStartInfoCompleteListenerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIApplicationStartInfoCompleteListener {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIApplicationStartInfoCompleteListener, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIApplicationStartInfoCompleteListenerOnApplicationStartInfoComplete:
+		return binder.MethodMetadata{Code: TransactionIApplicationStartInfoCompleteListenerOnApplicationStartInfoComplete, Signature: []string{"Landroid/app/ApplicationStartInfo;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ApplicationStartInfoCompleteListenerStub) OnTransaction(

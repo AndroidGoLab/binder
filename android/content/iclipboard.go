@@ -78,6 +78,15 @@ func (p *ClipboardProxy) SetPrimaryClip(
 	clip ClipData,
 	deviceId int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIClipboard, MethodIClipboardSetPrimaryClip)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIClipboard+"."+MethodIClipboardSetPrimaryClip, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ClipData;", "Ljava/lang/String;", "Ljava/lang/String;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIClipboard+"."+MethodIClipboardSetPrimaryClip, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -85,22 +94,12 @@ func (p *ClipboardProxy) SetPrimaryClip(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardSetPrimaryClip, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIClipboard)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIClipboard, MethodIClipboardSetPrimaryClip)
-	_compiledDescs := []string{
-		"Landroid/content/ClipData;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := clip.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -110,11 +109,10 @@ func (p *ClipboardProxy) SetPrimaryClip(
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(deviceId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIClipboard+"."+MethodIClipboardSetPrimaryClip, _di, _err)
 				}
 			case 0:
@@ -133,13 +131,7 @@ func (p *ClipboardProxy) SetPrimaryClip(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClipboard, MethodIClipboardSetPrimaryClip)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIClipboard, MethodIClipboardSetPrimaryClip, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -176,6 +168,15 @@ func (p *ClipboardProxy) SetPrimaryClipAsPackage(
 	deviceId int32,
 	sourcePackage string,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIClipboard, MethodIClipboardSetPrimaryClipAsPackage)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIClipboard+"."+MethodIClipboardSetPrimaryClipAsPackage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ClipData;", "Ljava/lang/String;", "Ljava/lang/String;", "I", "I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIClipboard+"."+MethodIClipboardSetPrimaryClipAsPackage, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -183,23 +184,12 @@ func (p *ClipboardProxy) SetPrimaryClipAsPackage(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardSetPrimaryClipAsPackage, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIClipboard)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIClipboard, MethodIClipboardSetPrimaryClipAsPackage)
-	_compiledDescs := []string{
-		"Landroid/content/ClipData;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := clip.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -210,11 +200,10 @@ func (p *ClipboardProxy) SetPrimaryClipAsPackage(
 		_data.WriteInt32(deviceId)
 		_data.WriteString16(sourcePackage)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIClipboard+"."+MethodIClipboardSetPrimaryClipAsPackage, _di, _err)
 				}
 			case 0:
@@ -235,13 +224,7 @@ func (p *ClipboardProxy) SetPrimaryClipAsPackage(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClipboard, MethodIClipboardSetPrimaryClipAsPackage)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIClipboard, MethodIClipboardSetPrimaryClipAsPackage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -276,6 +259,14 @@ func (p *ClipboardProxy) ClearPrimaryClip(
 	ctx context.Context,
 	deviceId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIClipboard, MethodIClipboardClearPrimaryClip)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIClipboard+"."+MethodIClipboardClearPrimaryClip, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIClipboard+"."+MethodIClipboardClearPrimaryClip, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -284,25 +275,16 @@ func (p *ClipboardProxy) ClearPrimaryClip(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIClipboard)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIClipboard, MethodIClipboardClearPrimaryClip)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(_identity.AttributionTag)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(deviceId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIClipboard+"."+MethodIClipboardClearPrimaryClip, _di, _err)
 				}
 			case 0:
@@ -316,13 +298,7 @@ func (p *ClipboardProxy) ClearPrimaryClip(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClipboard, MethodIClipboardClearPrimaryClip)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIClipboard, MethodIClipboardClearPrimaryClip, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -350,6 +326,15 @@ func (p *ClipboardProxy) GetPrimaryClip(
 	pkg string,
 	deviceId int32,
 ) (_result ClipData, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIClipboard, MethodIClipboardGetPrimaryClip)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIClipboard+"."+MethodIClipboardGetPrimaryClip, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIClipboard+"."+MethodIClipboardGetPrimaryClip, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -357,31 +342,21 @@ func (p *ClipboardProxy) GetPrimaryClip(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardGetPrimaryClip, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIClipboard)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIClipboard, MethodIClipboardGetPrimaryClip)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(pkg)
 		_data.WriteString16(_identity.AttributionTag)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(deviceId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIClipboard+"."+MethodIClipboardGetPrimaryClip, _di, _err)
 				}
 			case 0:
@@ -395,13 +370,7 @@ func (p *ClipboardProxy) GetPrimaryClip(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClipboard, MethodIClipboardGetPrimaryClip)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIClipboard, MethodIClipboardGetPrimaryClip, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -446,6 +415,15 @@ func (p *ClipboardProxy) GetPrimaryClipDescription(
 	ctx context.Context,
 	deviceId int32,
 ) (_result ClipDescription, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIClipboard, MethodIClipboardGetPrimaryClipDescription)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIClipboard+"."+MethodIClipboardGetPrimaryClipDescription, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIClipboard+"."+MethodIClipboardGetPrimaryClipDescription, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -453,31 +431,21 @@ func (p *ClipboardProxy) GetPrimaryClipDescription(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardGetPrimaryClipDescription, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIClipboard)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIClipboard, MethodIClipboardGetPrimaryClipDescription)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(_identity.AttributionTag)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(deviceId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIClipboard+"."+MethodIClipboardGetPrimaryClipDescription, _di, _err)
 				}
 			case 0:
@@ -491,13 +459,7 @@ func (p *ClipboardProxy) GetPrimaryClipDescription(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClipboard, MethodIClipboardGetPrimaryClipDescription)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIClipboard, MethodIClipboardGetPrimaryClipDescription, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -542,6 +504,14 @@ func (p *ClipboardProxy) HasPrimaryClip(
 	ctx context.Context,
 	deviceId int32,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIClipboard, MethodIClipboardHasPrimaryClip)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIClipboard+"."+MethodIClipboardHasPrimaryClip, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIClipboard+"."+MethodIClipboardHasPrimaryClip, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -550,25 +520,16 @@ func (p *ClipboardProxy) HasPrimaryClip(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIClipboard)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIClipboard, MethodIClipboardHasPrimaryClip)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(_identity.AttributionTag)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(deviceId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIClipboard+"."+MethodIClipboardHasPrimaryClip, _di, _err)
 				}
 			case 0:
@@ -582,13 +543,7 @@ func (p *ClipboardProxy) HasPrimaryClip(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClipboard, MethodIClipboardHasPrimaryClip)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIClipboard, MethodIClipboardHasPrimaryClip, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -621,6 +576,15 @@ func (p *ClipboardProxy) AddPrimaryClipChangedListener(
 	listener IOnPrimaryClipChangedListener,
 	deviceId int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIClipboard, MethodIClipboardAddPrimaryClipChangedListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIClipboard+"."+MethodIClipboardAddPrimaryClipChangedListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/IOnPrimaryClipChangedListener;", "Ljava/lang/String;", "Ljava/lang/String;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIClipboard+"."+MethodIClipboardAddPrimaryClipChangedListener, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -628,22 +592,12 @@ func (p *ClipboardProxy) AddPrimaryClipChangedListener(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardAddPrimaryClipChangedListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIClipboard)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIClipboard, MethodIClipboardAddPrimaryClipChangedListener)
-	_compiledDescs := []string{
-		"Landroid/content/IOnPrimaryClipChangedListener;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -652,11 +606,10 @@ func (p *ClipboardProxy) AddPrimaryClipChangedListener(
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(deviceId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIClipboard+"."+MethodIClipboardAddPrimaryClipChangedListener, _di, _err)
 				}
 			case 0:
@@ -674,13 +627,7 @@ func (p *ClipboardProxy) AddPrimaryClipChangedListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClipboard, MethodIClipboardAddPrimaryClipChangedListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIClipboard, MethodIClipboardAddPrimaryClipChangedListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -716,6 +663,15 @@ func (p *ClipboardProxy) RemovePrimaryClipChangedListener(
 	listener IOnPrimaryClipChangedListener,
 	deviceId int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIClipboard, MethodIClipboardRemovePrimaryClipChangedListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIClipboard+"."+MethodIClipboardRemovePrimaryClipChangedListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/IOnPrimaryClipChangedListener;", "Ljava/lang/String;", "Ljava/lang/String;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIClipboard+"."+MethodIClipboardRemovePrimaryClipChangedListener, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -723,22 +679,12 @@ func (p *ClipboardProxy) RemovePrimaryClipChangedListener(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClipboard+"."+MethodIClipboardRemovePrimaryClipChangedListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIClipboard)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIClipboard, MethodIClipboardRemovePrimaryClipChangedListener)
-	_compiledDescs := []string{
-		"Landroid/content/IOnPrimaryClipChangedListener;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -747,11 +693,10 @@ func (p *ClipboardProxy) RemovePrimaryClipChangedListener(
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(deviceId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIClipboard+"."+MethodIClipboardRemovePrimaryClipChangedListener, _di, _err)
 				}
 			case 0:
@@ -769,13 +714,7 @@ func (p *ClipboardProxy) RemovePrimaryClipChangedListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClipboard, MethodIClipboardRemovePrimaryClipChangedListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIClipboard, MethodIClipboardRemovePrimaryClipChangedListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -810,6 +749,14 @@ func (p *ClipboardProxy) HasClipboardText(
 	ctx context.Context,
 	deviceId int32,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIClipboard, MethodIClipboardHasClipboardText)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIClipboard+"."+MethodIClipboardHasClipboardText, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIClipboard+"."+MethodIClipboardHasClipboardText, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -818,25 +765,16 @@ func (p *ClipboardProxy) HasClipboardText(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIClipboard)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIClipboard, MethodIClipboardHasClipboardText)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(_identity.AttributionTag)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(deviceId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIClipboard+"."+MethodIClipboardHasClipboardText, _di, _err)
 				}
 			case 0:
@@ -850,13 +788,7 @@ func (p *ClipboardProxy) HasClipboardText(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClipboard, MethodIClipboardHasClipboardText)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIClipboard, MethodIClipboardHasClipboardText, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -888,6 +820,14 @@ func (p *ClipboardProxy) GetPrimaryClipSource(
 	ctx context.Context,
 	deviceId int32,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIClipboard, MethodIClipboardGetPrimaryClipSource)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIClipboard+"."+MethodIClipboardGetPrimaryClipSource, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIClipboard+"."+MethodIClipboardGetPrimaryClipSource, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -896,25 +836,16 @@ func (p *ClipboardProxy) GetPrimaryClipSource(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIClipboard)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIClipboard, MethodIClipboardGetPrimaryClipSource)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(_identity.AttributionTag)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(deviceId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIClipboard+"."+MethodIClipboardGetPrimaryClipSource, _di, _err)
 				}
 			case 0:
@@ -928,13 +859,7 @@ func (p *ClipboardProxy) GetPrimaryClipSource(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClipboard, MethodIClipboardGetPrimaryClipSource)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIClipboard, MethodIClipboardGetPrimaryClipSource, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -965,6 +890,14 @@ func (p *ClipboardProxy) GetPrimaryClipSource(
 func (p *ClipboardProxy) AreClipboardAccessNotificationsEnabledForUser(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIClipboard, MethodIClipboardAreClipboardAccessNotificationsEnabledForUser)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIClipboard+"."+MethodIClipboardAreClipboardAccessNotificationsEnabledForUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIClipboard+"."+MethodIClipboardAreClipboardAccessNotificationsEnabledForUser, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -973,19 +906,13 @@ func (p *ClipboardProxy) AreClipboardAccessNotificationsEnabledForUser(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIClipboard)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIClipboard, MethodIClipboardAreClipboardAccessNotificationsEnabledForUser)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIClipboard+"."+MethodIClipboardAreClipboardAccessNotificationsEnabledForUser, _di, _err)
 				}
 			case 0:
@@ -993,13 +920,7 @@ func (p *ClipboardProxy) AreClipboardAccessNotificationsEnabledForUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClipboard, MethodIClipboardAreClipboardAccessNotificationsEnabledForUser)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIClipboard, MethodIClipboardAreClipboardAccessNotificationsEnabledForUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1031,6 +952,14 @@ func (p *ClipboardProxy) SetClipboardAccessNotificationsEnabledForUser(
 	ctx context.Context,
 	enable bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIClipboard, MethodIClipboardSetClipboardAccessNotificationsEnabledForUser)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIClipboard+"."+MethodIClipboardSetClipboardAccessNotificationsEnabledForUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIClipboard+"."+MethodIClipboardSetClipboardAccessNotificationsEnabledForUser, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1039,21 +968,14 @@ func (p *ClipboardProxy) SetClipboardAccessNotificationsEnabledForUser(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIClipboard)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIClipboard, MethodIClipboardSetClipboardAccessNotificationsEnabledForUser)
-	_compiledDescs := []string{
-		"Z",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(enable)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIClipboard+"."+MethodIClipboardSetClipboardAccessNotificationsEnabledForUser, _di, _err)
 				}
 			case 0:
@@ -1063,13 +985,7 @@ func (p *ClipboardProxy) SetClipboardAccessNotificationsEnabledForUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClipboard, MethodIClipboardSetClipboardAccessNotificationsEnabledForUser)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIClipboard, MethodIClipboardSetClipboardAccessNotificationsEnabledForUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1100,9 +1016,53 @@ type ClipboardStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ClipboardStub)(nil)
+var _ binder.MethodResolver = (*ClipboardStub)(nil)
 
 func (s *ClipboardStub) Descriptor() string {
 	return DescriptorIClipboard
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ClipboardStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIClipboard {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIClipboard, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIClipboardSetPrimaryClip:
+		return binder.MethodMetadata{Code: TransactionIClipboardSetPrimaryClip, Signature: []string{"Landroid/content/ClipData;", "Ljava/lang/String;", "Ljava/lang/String;", "I", "I"}}, nil
+	case MethodIClipboardSetPrimaryClipAsPackage:
+		return binder.MethodMetadata{Code: TransactionIClipboardSetPrimaryClipAsPackage, Signature: []string{"Landroid/content/ClipData;", "Ljava/lang/String;", "Ljava/lang/String;", "I", "I", "Ljava/lang/String;"}}, nil
+	case MethodIClipboardClearPrimaryClip:
+		return binder.MethodMetadata{Code: TransactionIClipboardClearPrimaryClip, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "I"}}, nil
+	case MethodIClipboardGetPrimaryClip:
+		return binder.MethodMetadata{Code: TransactionIClipboardGetPrimaryClip, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "I"}}, nil
+	case MethodIClipboardGetPrimaryClipDescription:
+		return binder.MethodMetadata{Code: TransactionIClipboardGetPrimaryClipDescription, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "I"}}, nil
+	case MethodIClipboardHasPrimaryClip:
+		return binder.MethodMetadata{Code: TransactionIClipboardHasPrimaryClip, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "I"}}, nil
+	case MethodIClipboardAddPrimaryClipChangedListener:
+		return binder.MethodMetadata{Code: TransactionIClipboardAddPrimaryClipChangedListener, Signature: []string{"Landroid/content/IOnPrimaryClipChangedListener;", "Ljava/lang/String;", "Ljava/lang/String;", "I", "I"}}, nil
+	case MethodIClipboardRemovePrimaryClipChangedListener:
+		return binder.MethodMetadata{Code: TransactionIClipboardRemovePrimaryClipChangedListener, Signature: []string{"Landroid/content/IOnPrimaryClipChangedListener;", "Ljava/lang/String;", "Ljava/lang/String;", "I", "I"}}, nil
+	case MethodIClipboardHasClipboardText:
+		return binder.MethodMetadata{Code: TransactionIClipboardHasClipboardText, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "I"}}, nil
+	case MethodIClipboardGetPrimaryClipSource:
+		return binder.MethodMetadata{Code: TransactionIClipboardGetPrimaryClipSource, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "I"}}, nil
+	case MethodIClipboardAreClipboardAccessNotificationsEnabledForUser:
+		return binder.MethodMetadata{Code: TransactionIClipboardAreClipboardAccessNotificationsEnabledForUser, Signature: []string{"I"}}, nil
+	case MethodIClipboardSetClipboardAccessNotificationsEnabledForUser:
+		return binder.MethodMetadata{Code: TransactionIClipboardSetClipboardAccessNotificationsEnabledForUser, Signature: []string{"Z", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ClipboardStub) OnTransaction(

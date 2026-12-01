@@ -78,6 +78,14 @@ func (p *FaceServiceReceiverProxy) OnEnrollResult(
 	face Face,
 	remaining int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnEnrollResult)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnEnrollResult, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/face/Face;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnEnrollResult, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -85,24 +93,17 @@ func (p *FaceServiceReceiverProxy) OnEnrollResult(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFaceServiceReceiver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnEnrollResult)
-	_compiledDescs := []string{
-		"Landroid/hardware/face/Face;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := face.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(remaining)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnEnrollResult, _di, _err)
 				}
 			case 0:
@@ -115,13 +116,7 @@ func (p *FaceServiceReceiverProxy) OnEnrollResult(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnEnrollResult)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnEnrollResult, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -138,6 +133,14 @@ func (p *FaceServiceReceiverProxy) OnAcquired(
 	acquiredInfo int32,
 	vendorCode int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnAcquired)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnAcquired, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnAcquired, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -145,21 +148,14 @@ func (p *FaceServiceReceiverProxy) OnAcquired(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFaceServiceReceiver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnAcquired)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(acquiredInfo)
 		_data.WriteInt32(vendorCode)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnAcquired, _di, _err)
 				}
 			case 0:
@@ -169,13 +165,7 @@ func (p *FaceServiceReceiverProxy) OnAcquired(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnAcquired)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnAcquired, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -192,6 +182,14 @@ func (p *FaceServiceReceiverProxy) OnAuthenticationSucceeded(
 	face Face,
 	isStrongBiometric bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnAuthenticationSucceeded)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnAuthenticationSucceeded, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/face/Face;", "I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnAuthenticationSucceeded, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -200,14 +198,7 @@ func (p *FaceServiceReceiverProxy) OnAuthenticationSucceeded(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFaceServiceReceiver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnAuthenticationSucceeded)
-	_compiledDescs := []string{
-		"Landroid/hardware/face/Face;",
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := face.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -215,11 +206,10 @@ func (p *FaceServiceReceiverProxy) OnAuthenticationSucceeded(
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(isStrongBiometric)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnAuthenticationSucceeded, _di, _err)
 				}
 			case 0:
@@ -234,13 +224,7 @@ func (p *FaceServiceReceiverProxy) OnAuthenticationSucceeded(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnAuthenticationSucceeded)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnAuthenticationSucceeded, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -257,6 +241,14 @@ func (p *FaceServiceReceiverProxy) OnFaceDetected(
 	sensorId int32,
 	isStrongBiometric bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnFaceDetected)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnFaceDetected, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnFaceDetected, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -265,23 +257,15 @@ func (p *FaceServiceReceiverProxy) OnFaceDetected(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFaceServiceReceiver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnFaceDetected)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(sensorId)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(isStrongBiometric)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnFaceDetected, _di, _err)
 				}
 			case 0:
@@ -293,13 +277,7 @@ func (p *FaceServiceReceiverProxy) OnFaceDetected(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnFaceDetected)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnFaceDetected, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -314,6 +292,14 @@ func (p *FaceServiceReceiverProxy) OnFaceDetected(
 func (p *FaceServiceReceiverProxy) OnAuthenticationFailed(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnAuthenticationFailed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnAuthenticationFailed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnAuthenticationFailed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -321,13 +307,18 @@ func (p *FaceServiceReceiverProxy) OnAuthenticationFailed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFaceServiceReceiver)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnAuthenticationFailed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnAuthenticationFailed, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnAuthenticationFailed, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -344,6 +335,14 @@ func (p *FaceServiceReceiverProxy) OnError(
 	error_ int32,
 	vendorCode int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnError)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnError, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnError, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -351,21 +350,14 @@ func (p *FaceServiceReceiverProxy) OnError(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFaceServiceReceiver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnError)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(error_)
 		_data.WriteInt32(vendorCode)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnError, _di, _err)
 				}
 			case 0:
@@ -375,13 +367,7 @@ func (p *FaceServiceReceiverProxy) OnError(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnError)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnError, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -398,6 +384,14 @@ func (p *FaceServiceReceiverProxy) OnRemoved(
 	face Face,
 	remaining int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnRemoved)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnRemoved, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/face/Face;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnRemoved, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -405,24 +399,17 @@ func (p *FaceServiceReceiverProxy) OnRemoved(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFaceServiceReceiver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnRemoved)
-	_compiledDescs := []string{
-		"Landroid/hardware/face/Face;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := face.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(remaining)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnRemoved, _di, _err)
 				}
 			case 0:
@@ -435,13 +422,7 @@ func (p *FaceServiceReceiverProxy) OnRemoved(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnRemoved)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnRemoved, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -458,6 +439,14 @@ func (p *FaceServiceReceiverProxy) OnFeatureSet(
 	success bool,
 	feature int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnFeatureSet)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnFeatureSet, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnFeatureSet, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -465,21 +454,14 @@ func (p *FaceServiceReceiverProxy) OnFeatureSet(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFaceServiceReceiver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnFeatureSet)
-	_compiledDescs := []string{
-		"Z",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(success)
 		_data.WriteInt32(feature)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnFeatureSet, _di, _err)
 				}
 			case 0:
@@ -489,13 +471,7 @@ func (p *FaceServiceReceiverProxy) OnFeatureSet(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnFeatureSet)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnFeatureSet, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -513,6 +489,14 @@ func (p *FaceServiceReceiverProxy) OnFeatureGet(
 	features []int32,
 	featureState []bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnFeatureGet)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnFeatureGet, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "[I", "[Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnFeatureGet, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -520,14 +504,7 @@ func (p *FaceServiceReceiverProxy) OnFeatureGet(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFaceServiceReceiver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnFeatureGet)
-	_compiledDescs := []string{
-		"Z",
-		"[I",
-		"[Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(success)
 		if features == nil {
 			_data.WriteInt32(-1)
@@ -546,11 +523,10 @@ func (p *FaceServiceReceiverProxy) OnFeatureGet(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnFeatureGet, _di, _err)
 				}
 			case 0:
@@ -576,13 +552,7 @@ func (p *FaceServiceReceiverProxy) OnFeatureGet(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnFeatureGet)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnFeatureGet, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -599,6 +569,14 @@ func (p *FaceServiceReceiverProxy) OnChallengeGenerated(
 	sensorId int32,
 	challenge int64,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnChallengeGenerated)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnChallengeGenerated, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnChallengeGenerated, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -607,23 +585,15 @@ func (p *FaceServiceReceiverProxy) OnChallengeGenerated(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFaceServiceReceiver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnChallengeGenerated)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(sensorId)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt64(challenge)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnChallengeGenerated, _di, _err)
 				}
 			case 0:
@@ -635,13 +605,7 @@ func (p *FaceServiceReceiverProxy) OnChallengeGenerated(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnChallengeGenerated)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnChallengeGenerated, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -657,6 +621,14 @@ func (p *FaceServiceReceiverProxy) OnAuthenticationFrame(
 	ctx context.Context,
 	frame FaceAuthenticationFrame,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnAuthenticationFrame)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnAuthenticationFrame, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/face/FaceAuthenticationFrame;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnAuthenticationFrame, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -664,22 +636,16 @@ func (p *FaceServiceReceiverProxy) OnAuthenticationFrame(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFaceServiceReceiver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnAuthenticationFrame)
-	_compiledDescs := []string{
-		"Landroid/hardware/face/FaceAuthenticationFrame;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := frame.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnAuthenticationFrame, _di, _err)
 				}
 			case 0:
@@ -690,13 +656,7 @@ func (p *FaceServiceReceiverProxy) OnAuthenticationFrame(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnAuthenticationFrame)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnAuthenticationFrame, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -712,6 +672,14 @@ func (p *FaceServiceReceiverProxy) OnEnrollmentFrame(
 	ctx context.Context,
 	frame FaceEnrollFrame,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnEnrollmentFrame)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnEnrollmentFrame, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/face/FaceEnrollFrame;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnEnrollmentFrame, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -719,22 +687,16 @@ func (p *FaceServiceReceiverProxy) OnEnrollmentFrame(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFaceServiceReceiver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnEnrollmentFrame)
-	_compiledDescs := []string{
-		"Landroid/hardware/face/FaceEnrollFrame;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := frame.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceServiceReceiver+"."+MethodIFaceServiceReceiverOnEnrollmentFrame, _di, _err)
 				}
 			case 0:
@@ -745,13 +707,7 @@ func (p *FaceServiceReceiverProxy) OnEnrollmentFrame(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnEnrollmentFrame)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceServiceReceiver, MethodIFaceServiceReceiverOnEnrollmentFrame, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -771,9 +727,53 @@ type FaceServiceReceiverStub struct {
 }
 
 var _ binder.TransactionReceiver = (*FaceServiceReceiverStub)(nil)
+var _ binder.MethodResolver = (*FaceServiceReceiverStub)(nil)
 
 func (s *FaceServiceReceiverStub) Descriptor() string {
 	return DescriptorIFaceServiceReceiver
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*FaceServiceReceiverStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIFaceServiceReceiver {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIFaceServiceReceiver, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIFaceServiceReceiverOnEnrollResult:
+		return binder.MethodMetadata{Code: TransactionIFaceServiceReceiverOnEnrollResult, Signature: []string{"Landroid/hardware/face/Face;", "I"}}, nil
+	case MethodIFaceServiceReceiverOnAcquired:
+		return binder.MethodMetadata{Code: TransactionIFaceServiceReceiverOnAcquired, Signature: []string{"I", "I"}}, nil
+	case MethodIFaceServiceReceiverOnAuthenticationSucceeded:
+		return binder.MethodMetadata{Code: TransactionIFaceServiceReceiverOnAuthenticationSucceeded, Signature: []string{"Landroid/hardware/face/Face;", "I", "Z"}}, nil
+	case MethodIFaceServiceReceiverOnFaceDetected:
+		return binder.MethodMetadata{Code: TransactionIFaceServiceReceiverOnFaceDetected, Signature: []string{"I", "I", "Z"}}, nil
+	case MethodIFaceServiceReceiverOnAuthenticationFailed:
+		return binder.MethodMetadata{Code: TransactionIFaceServiceReceiverOnAuthenticationFailed, Signature: []string{}}, nil
+	case MethodIFaceServiceReceiverOnError:
+		return binder.MethodMetadata{Code: TransactionIFaceServiceReceiverOnError, Signature: []string{"I", "I"}}, nil
+	case MethodIFaceServiceReceiverOnRemoved:
+		return binder.MethodMetadata{Code: TransactionIFaceServiceReceiverOnRemoved, Signature: []string{"Landroid/hardware/face/Face;", "I"}}, nil
+	case MethodIFaceServiceReceiverOnFeatureSet:
+		return binder.MethodMetadata{Code: TransactionIFaceServiceReceiverOnFeatureSet, Signature: []string{"Z", "I"}}, nil
+	case MethodIFaceServiceReceiverOnFeatureGet:
+		return binder.MethodMetadata{Code: TransactionIFaceServiceReceiverOnFeatureGet, Signature: []string{"Z", "[I", "[Z"}}, nil
+	case MethodIFaceServiceReceiverOnChallengeGenerated:
+		return binder.MethodMetadata{Code: TransactionIFaceServiceReceiverOnChallengeGenerated, Signature: []string{"I", "I", "J"}}, nil
+	case MethodIFaceServiceReceiverOnAuthenticationFrame:
+		return binder.MethodMetadata{Code: TransactionIFaceServiceReceiverOnAuthenticationFrame, Signature: []string{"Landroid/hardware/face/FaceAuthenticationFrame;"}}, nil
+	case MethodIFaceServiceReceiverOnEnrollmentFrame:
+		return binder.MethodMetadata{Code: TransactionIFaceServiceReceiverOnEnrollmentFrame, Signature: []string{"Landroid/hardware/face/FaceEnrollFrame;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *FaceServiceReceiverStub) OnTransaction(

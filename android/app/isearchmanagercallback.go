@@ -46,6 +46,14 @@ var _ ISearchManagerCallback = (*SearchManagerCallbackProxy)(nil)
 func (p *SearchManagerCallbackProxy) OnDismiss(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISearchManagerCallback, MethodISearchManagerCallbackOnDismiss)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISearchManagerCallback+"."+MethodISearchManagerCallbackOnDismiss, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISearchManagerCallback+"."+MethodISearchManagerCallbackOnDismiss, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -53,13 +61,18 @@ func (p *SearchManagerCallbackProxy) OnDismiss(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISearchManagerCallback)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISearchManagerCallback, MethodISearchManagerCallbackOnDismiss)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISearchManagerCallback, MethodISearchManagerCallbackOnDismiss, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISearchManagerCallback+"."+MethodISearchManagerCallbackOnDismiss, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -74,6 +87,14 @@ func (p *SearchManagerCallbackProxy) OnDismiss(
 func (p *SearchManagerCallbackProxy) OnCancel(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISearchManagerCallback, MethodISearchManagerCallbackOnCancel)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISearchManagerCallback+"."+MethodISearchManagerCallbackOnCancel, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISearchManagerCallback+"."+MethodISearchManagerCallbackOnCancel, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -81,13 +102,18 @@ func (p *SearchManagerCallbackProxy) OnCancel(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISearchManagerCallback)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISearchManagerCallback, MethodISearchManagerCallbackOnCancel)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISearchManagerCallback, MethodISearchManagerCallbackOnCancel, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISearchManagerCallback+"."+MethodISearchManagerCallbackOnCancel, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -107,9 +133,33 @@ type SearchManagerCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SearchManagerCallbackStub)(nil)
+var _ binder.MethodResolver = (*SearchManagerCallbackStub)(nil)
 
 func (s *SearchManagerCallbackStub) Descriptor() string {
 	return DescriptorISearchManagerCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SearchManagerCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISearchManagerCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISearchManagerCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISearchManagerCallbackOnDismiss:
+		return binder.MethodMetadata{Code: TransactionISearchManagerCallbackOnDismiss, Signature: []string{}}, nil
+	case MethodISearchManagerCallbackOnCancel:
+		return binder.MethodMetadata{Code: TransactionISearchManagerCallbackOnCancel, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SearchManagerCallbackStub) OnTransaction(

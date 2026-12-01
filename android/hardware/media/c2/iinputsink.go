@@ -44,6 +44,14 @@ func (p *InputSinkProxy) Queue(
 	ctx context.Context,
 	workBundle WorkBundle,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIInputSink, MethodIInputSinkQueue, binder.MethodMetadata{Code: TransactionIInputSinkQueue, Signature: []string{"Landroid/hardware/media/c2/WorkBundle;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInputSink+"."+MethodIInputSinkQueue, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/media/c2/WorkBundle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInputSink+"."+MethodIInputSinkQueue, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -51,22 +59,16 @@ func (p *InputSinkProxy) Queue(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputSink)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputSink, MethodIInputSinkQueue)
-	_compiledDescs := []string{
-		"Landroid/hardware/media/c2/WorkBundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := workBundle.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputSink+"."+MethodIInputSinkQueue, _di, _err)
 				}
 			case 0:
@@ -77,13 +79,7 @@ func (p *InputSinkProxy) Queue(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIInputSink, MethodIInputSinkQueue, TransactionIInputSinkQueue)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputSink, MethodIInputSinkQueue, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -114,9 +110,31 @@ type InputSinkStub struct {
 }
 
 var _ binder.TransactionReceiver = (*InputSinkStub)(nil)
+var _ binder.MethodResolver = (*InputSinkStub)(nil)
 
 func (s *InputSinkStub) Descriptor() string {
 	return DescriptorIInputSink
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*InputSinkStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIInputSink {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIInputSink, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIInputSinkQueue:
+		return binder.MethodMetadata{Code: TransactionIInputSinkQueue, Signature: []string{"Landroid/hardware/media/c2/WorkBundle;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *InputSinkStub) OnTransaction(

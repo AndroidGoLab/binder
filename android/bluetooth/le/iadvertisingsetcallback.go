@@ -74,27 +74,27 @@ func (p *AdvertisingSetCallbackProxy) OnAdvertisingSetStarted(
 	tx_power int32,
 	status int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingSetStarted)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnAdvertisingSetStarted, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnAdvertisingSetStarted, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnAdvertisingSetStarted, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAdvertisingSetCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingSetStarted)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"I",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, advertiseBinder, p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -102,11 +102,10 @@ func (p *AdvertisingSetCallbackProxy) OnAdvertisingSetStarted(
 		_data.WriteInt32(tx_power)
 		_data.WriteInt32(status)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnAdvertisingSetStarted, _di, _err)
 				}
 			case 0:
@@ -122,13 +121,7 @@ func (p *AdvertisingSetCallbackProxy) OnAdvertisingSetStarted(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingSetStarted)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingSetStarted, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -146,6 +139,14 @@ func (p *AdvertisingSetCallbackProxy) OnOwnAddressRead(
 	addressType int32,
 	address string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnOwnAddressRead)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnOwnAddressRead, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnOwnAddressRead, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -153,23 +154,15 @@ func (p *AdvertisingSetCallbackProxy) OnOwnAddressRead(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdvertisingSetCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnOwnAddressRead)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(advertiserId)
 		_data.WriteInt32(addressType)
 		_data.WriteString16(address)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnOwnAddressRead, _di, _err)
 				}
 			case 0:
@@ -181,13 +174,7 @@ func (p *AdvertisingSetCallbackProxy) OnOwnAddressRead(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnOwnAddressRead)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnOwnAddressRead, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -203,6 +190,14 @@ func (p *AdvertisingSetCallbackProxy) OnAdvertisingSetStopped(
 	ctx context.Context,
 	advertiserId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingSetStopped)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnAdvertisingSetStopped, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnAdvertisingSetStopped, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -210,19 +205,13 @@ func (p *AdvertisingSetCallbackProxy) OnAdvertisingSetStopped(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdvertisingSetCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingSetStopped)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(advertiserId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnAdvertisingSetStopped, _di, _err)
 				}
 			case 0:
@@ -230,13 +219,7 @@ func (p *AdvertisingSetCallbackProxy) OnAdvertisingSetStopped(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingSetStopped)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingSetStopped, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -254,6 +237,14 @@ func (p *AdvertisingSetCallbackProxy) OnAdvertisingEnabled(
 	enable bool,
 	status int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingEnabled)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnAdvertisingEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnAdvertisingEnabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -261,23 +252,15 @@ func (p *AdvertisingSetCallbackProxy) OnAdvertisingEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdvertisingSetCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingEnabled)
-	_compiledDescs := []string{
-		"I",
-		"Z",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(advertiserId)
 		_data.WriteBool(enable)
 		_data.WriteInt32(status)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnAdvertisingEnabled, _di, _err)
 				}
 			case 0:
@@ -289,13 +272,7 @@ func (p *AdvertisingSetCallbackProxy) OnAdvertisingEnabled(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingEnabled)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingEnabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -312,6 +289,14 @@ func (p *AdvertisingSetCallbackProxy) OnAdvertisingDataSet(
 	advertiserId int32,
 	status int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingDataSet)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnAdvertisingDataSet, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnAdvertisingDataSet, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -319,21 +304,14 @@ func (p *AdvertisingSetCallbackProxy) OnAdvertisingDataSet(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdvertisingSetCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingDataSet)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(advertiserId)
 		_data.WriteInt32(status)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnAdvertisingDataSet, _di, _err)
 				}
 			case 0:
@@ -343,13 +321,7 @@ func (p *AdvertisingSetCallbackProxy) OnAdvertisingDataSet(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingDataSet)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingDataSet, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -366,6 +338,14 @@ func (p *AdvertisingSetCallbackProxy) OnScanResponseDataSet(
 	advertiserId int32,
 	status int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnScanResponseDataSet)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnScanResponseDataSet, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnScanResponseDataSet, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -373,21 +353,14 @@ func (p *AdvertisingSetCallbackProxy) OnScanResponseDataSet(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdvertisingSetCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnScanResponseDataSet)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(advertiserId)
 		_data.WriteInt32(status)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnScanResponseDataSet, _di, _err)
 				}
 			case 0:
@@ -397,13 +370,7 @@ func (p *AdvertisingSetCallbackProxy) OnScanResponseDataSet(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnScanResponseDataSet)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnScanResponseDataSet, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -421,6 +388,14 @@ func (p *AdvertisingSetCallbackProxy) OnAdvertisingParametersUpdated(
 	tx_power int32,
 	status int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingParametersUpdated)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnAdvertisingParametersUpdated, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnAdvertisingParametersUpdated, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -428,23 +403,15 @@ func (p *AdvertisingSetCallbackProxy) OnAdvertisingParametersUpdated(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdvertisingSetCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingParametersUpdated)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(advertiserId)
 		_data.WriteInt32(tx_power)
 		_data.WriteInt32(status)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnAdvertisingParametersUpdated, _di, _err)
 				}
 			case 0:
@@ -456,13 +423,7 @@ func (p *AdvertisingSetCallbackProxy) OnAdvertisingParametersUpdated(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingParametersUpdated)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingParametersUpdated, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -479,6 +440,14 @@ func (p *AdvertisingSetCallbackProxy) OnPeriodicAdvertisingParametersUpdated(
 	advertiserId int32,
 	status int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnPeriodicAdvertisingParametersUpdated)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnPeriodicAdvertisingParametersUpdated, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnPeriodicAdvertisingParametersUpdated, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -486,21 +455,14 @@ func (p *AdvertisingSetCallbackProxy) OnPeriodicAdvertisingParametersUpdated(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdvertisingSetCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnPeriodicAdvertisingParametersUpdated)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(advertiserId)
 		_data.WriteInt32(status)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnPeriodicAdvertisingParametersUpdated, _di, _err)
 				}
 			case 0:
@@ -510,13 +472,7 @@ func (p *AdvertisingSetCallbackProxy) OnPeriodicAdvertisingParametersUpdated(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnPeriodicAdvertisingParametersUpdated)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnPeriodicAdvertisingParametersUpdated, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -533,6 +489,14 @@ func (p *AdvertisingSetCallbackProxy) OnPeriodicAdvertisingDataSet(
 	advertiserId int32,
 	status int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnPeriodicAdvertisingDataSet)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnPeriodicAdvertisingDataSet, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnPeriodicAdvertisingDataSet, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -540,21 +504,14 @@ func (p *AdvertisingSetCallbackProxy) OnPeriodicAdvertisingDataSet(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdvertisingSetCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnPeriodicAdvertisingDataSet)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(advertiserId)
 		_data.WriteInt32(status)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnPeriodicAdvertisingDataSet, _di, _err)
 				}
 			case 0:
@@ -564,13 +521,7 @@ func (p *AdvertisingSetCallbackProxy) OnPeriodicAdvertisingDataSet(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnPeriodicAdvertisingDataSet)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnPeriodicAdvertisingDataSet, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -588,6 +539,14 @@ func (p *AdvertisingSetCallbackProxy) OnPeriodicAdvertisingEnabled(
 	enable bool,
 	status int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnPeriodicAdvertisingEnabled)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnPeriodicAdvertisingEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnPeriodicAdvertisingEnabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -595,23 +554,15 @@ func (p *AdvertisingSetCallbackProxy) OnPeriodicAdvertisingEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdvertisingSetCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnPeriodicAdvertisingEnabled)
-	_compiledDescs := []string{
-		"I",
-		"Z",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(advertiserId)
 		_data.WriteBool(enable)
 		_data.WriteInt32(status)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdvertisingSetCallback+"."+MethodIAdvertisingSetCallbackOnPeriodicAdvertisingEnabled, _di, _err)
 				}
 			case 0:
@@ -623,13 +574,7 @@ func (p *AdvertisingSetCallbackProxy) OnPeriodicAdvertisingEnabled(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnPeriodicAdvertisingEnabled)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnPeriodicAdvertisingEnabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -649,9 +594,49 @@ type AdvertisingSetCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*AdvertisingSetCallbackStub)(nil)
+var _ binder.MethodResolver = (*AdvertisingSetCallbackStub)(nil)
 
 func (s *AdvertisingSetCallbackStub) Descriptor() string {
 	return DescriptorIAdvertisingSetCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*AdvertisingSetCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIAdvertisingSetCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIAdvertisingSetCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIAdvertisingSetCallbackOnAdvertisingSetStarted:
+		return binder.MethodMetadata{Code: TransactionIAdvertisingSetCallbackOnAdvertisingSetStarted, Signature: []string{"Landroid/os/IBinder;", "I", "I", "I"}}, nil
+	case MethodIAdvertisingSetCallbackOnOwnAddressRead:
+		return binder.MethodMetadata{Code: TransactionIAdvertisingSetCallbackOnOwnAddressRead, Signature: []string{"I", "I", "Ljava/lang/String;"}}, nil
+	case MethodIAdvertisingSetCallbackOnAdvertisingSetStopped:
+		return binder.MethodMetadata{Code: TransactionIAdvertisingSetCallbackOnAdvertisingSetStopped, Signature: []string{"I"}}, nil
+	case MethodIAdvertisingSetCallbackOnAdvertisingEnabled:
+		return binder.MethodMetadata{Code: TransactionIAdvertisingSetCallbackOnAdvertisingEnabled, Signature: []string{"I", "Z", "I"}}, nil
+	case MethodIAdvertisingSetCallbackOnAdvertisingDataSet:
+		return binder.MethodMetadata{Code: TransactionIAdvertisingSetCallbackOnAdvertisingDataSet, Signature: []string{"I", "I"}}, nil
+	case MethodIAdvertisingSetCallbackOnScanResponseDataSet:
+		return binder.MethodMetadata{Code: TransactionIAdvertisingSetCallbackOnScanResponseDataSet, Signature: []string{"I", "I"}}, nil
+	case MethodIAdvertisingSetCallbackOnAdvertisingParametersUpdated:
+		return binder.MethodMetadata{Code: TransactionIAdvertisingSetCallbackOnAdvertisingParametersUpdated, Signature: []string{"I", "I", "I"}}, nil
+	case MethodIAdvertisingSetCallbackOnPeriodicAdvertisingParametersUpdated:
+		return binder.MethodMetadata{Code: TransactionIAdvertisingSetCallbackOnPeriodicAdvertisingParametersUpdated, Signature: []string{"I", "I"}}, nil
+	case MethodIAdvertisingSetCallbackOnPeriodicAdvertisingDataSet:
+		return binder.MethodMetadata{Code: TransactionIAdvertisingSetCallbackOnPeriodicAdvertisingDataSet, Signature: []string{"I", "I"}}, nil
+	case MethodIAdvertisingSetCallbackOnPeriodicAdvertisingEnabled:
+		return binder.MethodMetadata{Code: TransactionIAdvertisingSetCallbackOnPeriodicAdvertisingEnabled, Signature: []string{"I", "Z", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *AdvertisingSetCallbackStub) OnTransaction(

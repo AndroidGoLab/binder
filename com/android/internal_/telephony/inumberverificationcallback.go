@@ -47,6 +47,14 @@ func (p *NumberVerificationCallbackProxy) OnCallReceived(
 	ctx context.Context,
 	phoneNumber string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINumberVerificationCallback, MethodINumberVerificationCallbackOnCallReceived)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINumberVerificationCallback+"."+MethodINumberVerificationCallbackOnCallReceived, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINumberVerificationCallback+"."+MethodINumberVerificationCallbackOnCallReceived, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -54,19 +62,13 @@ func (p *NumberVerificationCallbackProxy) OnCallReceived(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINumberVerificationCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINumberVerificationCallback, MethodINumberVerificationCallbackOnCallReceived)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(phoneNumber)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINumberVerificationCallback+"."+MethodINumberVerificationCallbackOnCallReceived, _di, _err)
 				}
 			case 0:
@@ -74,13 +76,7 @@ func (p *NumberVerificationCallbackProxy) OnCallReceived(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINumberVerificationCallback, MethodINumberVerificationCallbackOnCallReceived)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINumberVerificationCallback, MethodINumberVerificationCallbackOnCallReceived, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -96,6 +92,14 @@ func (p *NumberVerificationCallbackProxy) OnVerificationFailed(
 	ctx context.Context,
 	reason int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINumberVerificationCallback, MethodINumberVerificationCallbackOnVerificationFailed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINumberVerificationCallback+"."+MethodINumberVerificationCallbackOnVerificationFailed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINumberVerificationCallback+"."+MethodINumberVerificationCallbackOnVerificationFailed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -103,19 +107,13 @@ func (p *NumberVerificationCallbackProxy) OnVerificationFailed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINumberVerificationCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINumberVerificationCallback, MethodINumberVerificationCallbackOnVerificationFailed)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(reason)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINumberVerificationCallback+"."+MethodINumberVerificationCallbackOnVerificationFailed, _di, _err)
 				}
 			case 0:
@@ -123,13 +121,7 @@ func (p *NumberVerificationCallbackProxy) OnVerificationFailed(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINumberVerificationCallback, MethodINumberVerificationCallbackOnVerificationFailed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINumberVerificationCallback, MethodINumberVerificationCallbackOnVerificationFailed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -149,9 +141,33 @@ type NumberVerificationCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*NumberVerificationCallbackStub)(nil)
+var _ binder.MethodResolver = (*NumberVerificationCallbackStub)(nil)
 
 func (s *NumberVerificationCallbackStub) Descriptor() string {
 	return DescriptorINumberVerificationCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*NumberVerificationCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorINumberVerificationCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorINumberVerificationCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodINumberVerificationCallbackOnCallReceived:
+		return binder.MethodMetadata{Code: TransactionINumberVerificationCallbackOnCallReceived, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodINumberVerificationCallbackOnVerificationFailed:
+		return binder.MethodMetadata{Code: TransactionINumberVerificationCallbackOnVerificationFailed, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *NumberVerificationCallbackStub) OnTransaction(

@@ -49,6 +49,14 @@ var _ ISecureElementService = (*SecureElementServiceProxy)(nil)
 func (p *SecureElementServiceProxy) GetReaders(
 	ctx context.Context,
 ) (_result []string, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISecureElementService, MethodISecureElementServiceGetReaders, binder.MethodMetadata{Code: TransactionISecureElementServiceGetReaders, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISecureElementService+"."+MethodISecureElementServiceGetReaders, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISecureElementService+"."+MethodISecureElementServiceGetReaders, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -56,13 +64,18 @@ func (p *SecureElementServiceProxy) GetReaders(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISecureElementService)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecureElementService, MethodISecureElementServiceGetReaders, TransactionISecureElementServiceGetReaders)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementService, MethodISecureElementServiceGetReaders, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISecureElementService+"."+MethodISecureElementServiceGetReaders, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -107,31 +120,33 @@ func (p *SecureElementServiceProxy) GetReader(
 	ctx context.Context,
 	reader string,
 ) (_result ISecureElementReader, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISecureElementService, MethodISecureElementServiceGetReader, binder.MethodMetadata{Code: TransactionISecureElementServiceGetReader, Signature: []string{"Ljava/lang/String;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISecureElementService+"."+MethodISecureElementServiceGetReader, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISecureElementService+"."+MethodISecureElementServiceGetReader, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementService+"."+MethodISecureElementServiceGetReader, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISecureElementService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISecureElementService, MethodISecureElementServiceGetReader)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(reader)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISecureElementService+"."+MethodISecureElementServiceGetReader, _di, _err)
 				}
 			case 0:
@@ -139,13 +154,7 @@ func (p *SecureElementServiceProxy) GetReader(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecureElementService, MethodISecureElementServiceGetReader, TransactionISecureElementServiceGetReader)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementService, MethodISecureElementServiceGetReader, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -190,6 +199,14 @@ func (p *SecureElementServiceProxy) IsNfcEventAllowed(
 	aid []byte,
 	packageNames []string,
 ) (_result []bool, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISecureElementService, MethodISecureElementServiceIsNfcEventAllowed, binder.MethodMetadata{Code: TransactionISecureElementServiceIsNfcEventAllowed, Signature: []string{"Ljava/lang/String;", "[B", "[Ljava/lang/String;", "I"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISecureElementService+"."+MethodISecureElementServiceIsNfcEventAllowed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "[B", "[Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISecureElementService+"."+MethodISecureElementServiceIsNfcEventAllowed, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -198,15 +215,7 @@ func (p *SecureElementServiceProxy) IsNfcEventAllowed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISecureElementService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISecureElementService, MethodISecureElementServiceIsNfcEventAllowed)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"[B",
-		"[Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(reader)
 		if aid == nil {
 			_data.WriteInt32(0)
@@ -221,11 +230,10 @@ func (p *SecureElementServiceProxy) IsNfcEventAllowed(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISecureElementService+"."+MethodISecureElementServiceIsNfcEventAllowed, _di, _err)
 				}
 			case 0:
@@ -248,13 +256,7 @@ func (p *SecureElementServiceProxy) IsNfcEventAllowed(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecureElementService, MethodISecureElementServiceIsNfcEventAllowed, TransactionISecureElementServiceIsNfcEventAllowed)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementService, MethodISecureElementServiceIsNfcEventAllowed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -303,9 +305,35 @@ type SecureElementServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SecureElementServiceStub)(nil)
+var _ binder.MethodResolver = (*SecureElementServiceStub)(nil)
 
 func (s *SecureElementServiceStub) Descriptor() string {
 	return DescriptorISecureElementService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SecureElementServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISecureElementService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISecureElementService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISecureElementServiceGetReaders:
+		return binder.MethodMetadata{Code: TransactionISecureElementServiceGetReaders, Signature: []string{}}, nil
+	case MethodISecureElementServiceGetReader:
+		return binder.MethodMetadata{Code: TransactionISecureElementServiceGetReader, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodISecureElementServiceIsNfcEventAllowed:
+		return binder.MethodMetadata{Code: TransactionISecureElementServiceIsNfcEventAllowed, Signature: []string{"Ljava/lang/String;", "[B", "[Ljava/lang/String;", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SecureElementServiceStub) OnTransaction(

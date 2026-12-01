@@ -178,43 +178,39 @@ var _ IUsbManager = (*UsbManagerProxy)(nil)
 func (p *UsbManagerProxy) GetDeviceList(
 	ctx context.Context,
 ) (_outDevices os.Bundle, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsbManager, MethodIUsbManagerGetDeviceList)
+	if _err != nil {
+		return _outDevices, fmt.Errorf("resolving %s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerGetDeviceList, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/Bundle;"}, _method.Signature, false)
+	if _err != nil {
+		return _outDevices, fmt.Errorf("%s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerGetDeviceList, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerGetDeviceList, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerGetDeviceList)
-	_compiledDescs := []string{
-		"Landroid/os/Bundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _outDevices, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbManager+"."+MethodIUsbManagerGetDeviceList, _di, _err)
 				}
 			case 0:
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerGetDeviceList)
-	if _err != nil {
-		return _outDevices, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerGetDeviceList, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -280,6 +276,14 @@ func (p *UsbManagerProxy) OpenDevice(
 	deviceName string,
 	packageName string,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsbManager, MethodIUsbManagerOpenDevice)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerOpenDevice, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerOpenDevice, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -287,21 +291,14 @@ func (p *UsbManagerProxy) OpenDevice(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerOpenDevice)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(deviceName)
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbManager+"."+MethodIUsbManagerOpenDevice, _di, _err)
 				}
 			case 0:
@@ -311,13 +308,7 @@ func (p *UsbManagerProxy) OpenDevice(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerOpenDevice)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerOpenDevice, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -348,25 +339,38 @@ func (p *UsbManagerProxy) OpenDevice(
 func (p *UsbManagerProxy) GetCurrentAccessory(
 	ctx context.Context,
 ) (_result UsbAccessory, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsbManager, MethodIUsbManagerGetCurrentAccessory)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerGetCurrentAccessory, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerGetCurrentAccessory, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerGetCurrentAccessory, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerGetCurrentAccessory)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerGetCurrentAccessory, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbManager+"."+MethodIUsbManagerGetCurrentAccessory, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -411,34 +415,36 @@ func (p *UsbManagerProxy) OpenAccessory(
 	ctx context.Context,
 	accessory UsbAccessory,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsbManager, MethodIUsbManagerOpenAccessory)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerOpenAccessory, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/usb/UsbAccessory;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerOpenAccessory, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerOpenAccessory, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerOpenAccessory)
-	_compiledDescs := []string{
-		"Landroid/hardware/usb/UsbAccessory;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := accessory.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbManager+"."+MethodIUsbManagerOpenAccessory, _di, _err)
 				}
 			case 0:
@@ -449,13 +455,7 @@ func (p *UsbManagerProxy) OpenAccessory(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerOpenAccessory)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerOpenAccessory, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -496,6 +496,15 @@ func (p *UsbManagerProxy) SetDevicePackage(
 	device UsbDevice,
 	packageName string,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsbManager, MethodIUsbManagerSetDevicePackage)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerSetDevicePackage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/usb/UsbDevice;", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerSetDevicePackage, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -503,20 +512,12 @@ func (p *UsbManagerProxy) SetDevicePackage(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerSetDevicePackage, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerSetDevicePackage)
-	_compiledDescs := []string{
-		"Landroid/hardware/usb/UsbDevice;",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -524,11 +525,10 @@ func (p *UsbManagerProxy) SetDevicePackage(
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbManager+"."+MethodIUsbManagerSetDevicePackage, _di, _err)
 				}
 			case 0:
@@ -543,13 +543,7 @@ func (p *UsbManagerProxy) SetDevicePackage(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerSetDevicePackage)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerSetDevicePackage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -585,6 +579,15 @@ func (p *UsbManagerProxy) SetAccessoryPackage(
 	accessory UsbAccessory,
 	packageName string,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsbManager, MethodIUsbManagerSetAccessoryPackage)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerSetAccessoryPackage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/usb/UsbAccessory;", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerSetAccessoryPackage, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -592,20 +595,12 @@ func (p *UsbManagerProxy) SetAccessoryPackage(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerSetAccessoryPackage, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerSetAccessoryPackage)
-	_compiledDescs := []string{
-		"Landroid/hardware/usb/UsbAccessory;",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := accessory.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -613,11 +608,10 @@ func (p *UsbManagerProxy) SetAccessoryPackage(
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbManager+"."+MethodIUsbManagerSetAccessoryPackage, _di, _err)
 				}
 			case 0:
@@ -632,13 +626,7 @@ func (p *UsbManagerProxy) SetAccessoryPackage(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerSetAccessoryPackage)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerSetAccessoryPackage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -675,26 +663,27 @@ func (p *UsbManagerProxy) AddDevicePackagesToPreferenceDenied(
 	packageNames []string,
 	user os.UserHandle,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsbManager, MethodIUsbManagerAddDevicePackagesToPreferenceDenied)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerAddDevicePackagesToPreferenceDenied, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/usb/UsbDevice;", "[Ljava/lang/String;", "Landroid/os/UserHandle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerAddDevicePackagesToPreferenceDenied, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerAddDevicePackagesToPreferenceDenied, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerAddDevicePackagesToPreferenceDenied)
-	_compiledDescs := []string{
-		"Landroid/hardware/usb/UsbDevice;",
-		"[Ljava/lang/String;",
-		"Landroid/os/UserHandle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -712,11 +701,10 @@ func (p *UsbManagerProxy) AddDevicePackagesToPreferenceDenied(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbManager+"."+MethodIUsbManagerAddDevicePackagesToPreferenceDenied, _di, _err)
 				}
 			case 0:
@@ -741,13 +729,7 @@ func (p *UsbManagerProxy) AddDevicePackagesToPreferenceDenied(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerAddDevicePackagesToPreferenceDenied)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerAddDevicePackagesToPreferenceDenied, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -784,26 +766,27 @@ func (p *UsbManagerProxy) AddAccessoryPackagesToPreferenceDenied(
 	packageNames []string,
 	user os.UserHandle,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsbManager, MethodIUsbManagerAddAccessoryPackagesToPreferenceDenied)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerAddAccessoryPackagesToPreferenceDenied, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/usb/UsbAccessory;", "[Ljava/lang/String;", "Landroid/os/UserHandle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerAddAccessoryPackagesToPreferenceDenied, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerAddAccessoryPackagesToPreferenceDenied, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerAddAccessoryPackagesToPreferenceDenied)
-	_compiledDescs := []string{
-		"Landroid/hardware/usb/UsbAccessory;",
-		"[Ljava/lang/String;",
-		"Landroid/os/UserHandle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := accessory.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -821,11 +804,10 @@ func (p *UsbManagerProxy) AddAccessoryPackagesToPreferenceDenied(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbManager+"."+MethodIUsbManagerAddAccessoryPackagesToPreferenceDenied, _di, _err)
 				}
 			case 0:
@@ -850,13 +832,7 @@ func (p *UsbManagerProxy) AddAccessoryPackagesToPreferenceDenied(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerAddAccessoryPackagesToPreferenceDenied)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerAddAccessoryPackagesToPreferenceDenied, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -893,26 +869,27 @@ func (p *UsbManagerProxy) RemoveDevicePackagesFromPreferenceDenied(
 	packageNames []string,
 	user os.UserHandle,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsbManager, MethodIUsbManagerRemoveDevicePackagesFromPreferenceDenied)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerRemoveDevicePackagesFromPreferenceDenied, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/usb/UsbDevice;", "[Ljava/lang/String;", "Landroid/os/UserHandle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerRemoveDevicePackagesFromPreferenceDenied, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerRemoveDevicePackagesFromPreferenceDenied, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerRemoveDevicePackagesFromPreferenceDenied)
-	_compiledDescs := []string{
-		"Landroid/hardware/usb/UsbDevice;",
-		"[Ljava/lang/String;",
-		"Landroid/os/UserHandle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -930,11 +907,10 @@ func (p *UsbManagerProxy) RemoveDevicePackagesFromPreferenceDenied(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbManager+"."+MethodIUsbManagerRemoveDevicePackagesFromPreferenceDenied, _di, _err)
 				}
 			case 0:
@@ -959,13 +935,7 @@ func (p *UsbManagerProxy) RemoveDevicePackagesFromPreferenceDenied(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerRemoveDevicePackagesFromPreferenceDenied)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerRemoveDevicePackagesFromPreferenceDenied, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1002,26 +972,27 @@ func (p *UsbManagerProxy) RemoveAccessoryPackagesFromPreferenceDenied(
 	packageNames []string,
 	user os.UserHandle,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsbManager, MethodIUsbManagerRemoveAccessoryPackagesFromPreferenceDenied)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerRemoveAccessoryPackagesFromPreferenceDenied, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/usb/UsbAccessory;", "[Ljava/lang/String;", "Landroid/os/UserHandle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerRemoveAccessoryPackagesFromPreferenceDenied, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerRemoveAccessoryPackagesFromPreferenceDenied, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerRemoveAccessoryPackagesFromPreferenceDenied)
-	_compiledDescs := []string{
-		"Landroid/hardware/usb/UsbAccessory;",
-		"[Ljava/lang/String;",
-		"Landroid/os/UserHandle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -1039,11 +1010,10 @@ func (p *UsbManagerProxy) RemoveAccessoryPackagesFromPreferenceDenied(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbManager+"."+MethodIUsbManagerRemoveAccessoryPackagesFromPreferenceDenied, _di, _err)
 				}
 			case 0:
@@ -1068,13 +1038,7 @@ func (p *UsbManagerProxy) RemoveAccessoryPackagesFromPreferenceDenied(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerRemoveAccessoryPackagesFromPreferenceDenied)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerRemoveAccessoryPackagesFromPreferenceDenied, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1112,27 +1076,27 @@ func (p *UsbManagerProxy) SetDevicePersistentPermission(
 	user os.UserHandle,
 	shouldBeGranted bool,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsbManager, MethodIUsbManagerSetDevicePersistentPermission)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerSetDevicePersistentPermission, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/usb/UsbDevice;", "I", "Landroid/os/UserHandle;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerSetDevicePersistentPermission, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerSetDevicePersistentPermission, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerSetDevicePersistentPermission)
-	_compiledDescs := []string{
-		"Landroid/hardware/usb/UsbDevice;",
-		"I",
-		"Landroid/os/UserHandle;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -1144,11 +1108,10 @@ func (p *UsbManagerProxy) SetDevicePersistentPermission(
 		}
 		_data.WriteBool(shouldBeGranted)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbManager+"."+MethodIUsbManagerSetDevicePersistentPermission, _di, _err)
 				}
 			case 0:
@@ -1168,13 +1131,7 @@ func (p *UsbManagerProxy) SetDevicePersistentPermission(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerSetDevicePersistentPermission)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerSetDevicePersistentPermission, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1212,27 +1169,27 @@ func (p *UsbManagerProxy) SetAccessoryPersistentPermission(
 	user os.UserHandle,
 	shouldBeGranted bool,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsbManager, MethodIUsbManagerSetAccessoryPersistentPermission)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerSetAccessoryPersistentPermission, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/usb/UsbAccessory;", "I", "Landroid/os/UserHandle;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerSetAccessoryPersistentPermission, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerSetAccessoryPersistentPermission, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerSetAccessoryPersistentPermission)
-	_compiledDescs := []string{
-		"Landroid/hardware/usb/UsbAccessory;",
-		"I",
-		"Landroid/os/UserHandle;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := accessory.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -1244,11 +1201,10 @@ func (p *UsbManagerProxy) SetAccessoryPersistentPermission(
 		}
 		_data.WriteBool(shouldBeGranted)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbManager+"."+MethodIUsbManagerSetAccessoryPersistentPermission, _di, _err)
 				}
 			case 0:
@@ -1268,13 +1224,7 @@ func (p *UsbManagerProxy) SetAccessoryPersistentPermission(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerSetAccessoryPersistentPermission)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerSetAccessoryPersistentPermission, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1310,36 +1260,37 @@ func (p *UsbManagerProxy) HasDevicePermission(
 	device UsbDevice,
 	packageName string,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsbManager, MethodIUsbManagerHasDevicePermission)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerHasDevicePermission, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/usb/UsbDevice;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerHasDevicePermission, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerHasDevicePermission, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerHasDevicePermission)
-	_compiledDescs := []string{
-		"Landroid/hardware/usb/UsbDevice;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbManager+"."+MethodIUsbManagerHasDevicePermission, _di, _err)
 				}
 			case 0:
@@ -1352,13 +1303,7 @@ func (p *UsbManagerProxy) HasDevicePermission(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerHasDevicePermission)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerHasDevicePermission, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1401,27 +1346,27 @@ func (p *UsbManagerProxy) HasDevicePermissionWithIdentity(
 	pid int32,
 	uid int32,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsbManager, MethodIUsbManagerHasDevicePermissionWithIdentity)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerHasDevicePermissionWithIdentity, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/usb/UsbDevice;", "Ljava/lang/String;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerHasDevicePermissionWithIdentity, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerHasDevicePermissionWithIdentity, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerHasDevicePermissionWithIdentity)
-	_compiledDescs := []string{
-		"Landroid/hardware/usb/UsbDevice;",
-		"Ljava/lang/String;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -1430,11 +1375,10 @@ func (p *UsbManagerProxy) HasDevicePermissionWithIdentity(
 		_data.WriteInt32(pid)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbManager+"."+MethodIUsbManagerHasDevicePermissionWithIdentity, _di, _err)
 				}
 			case 0:
@@ -1451,13 +1395,7 @@ func (p *UsbManagerProxy) HasDevicePermissionWithIdentity(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerHasDevicePermissionWithIdentity)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerHasDevicePermissionWithIdentity, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1497,34 +1435,36 @@ func (p *UsbManagerProxy) HasAccessoryPermission(
 	ctx context.Context,
 	accessory UsbAccessory,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsbManager, MethodIUsbManagerHasAccessoryPermission)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerHasAccessoryPermission, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/usb/UsbAccessory;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerHasAccessoryPermission, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerHasAccessoryPermission, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerHasAccessoryPermission)
-	_compiledDescs := []string{
-		"Landroid/hardware/usb/UsbAccessory;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := accessory.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbManager+"."+MethodIUsbManagerHasAccessoryPermission, _di, _err)
 				}
 			case 0:
@@ -1535,13 +1475,7 @@ func (p *UsbManagerProxy) HasAccessoryPermission(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerHasAccessoryPermission)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerHasAccessoryPermission, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1583,26 +1517,27 @@ func (p *UsbManagerProxy) HasAccessoryPermissionWithIdentity(
 	pid int32,
 	uid int32,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsbManager, MethodIUsbManagerHasAccessoryPermissionWithIdentity)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerHasAccessoryPermissionWithIdentity, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/usb/UsbAccessory;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerHasAccessoryPermissionWithIdentity, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerHasAccessoryPermissionWithIdentity, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerHasAccessoryPermissionWithIdentity)
-	_compiledDescs := []string{
-		"Landroid/hardware/usb/UsbAccessory;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := accessory.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -1610,11 +1545,10 @@ func (p *UsbManagerProxy) HasAccessoryPermissionWithIdentity(
 		_data.WriteInt32(pid)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbManager+"."+MethodIUsbManagerHasAccessoryPermissionWithIdentity, _di, _err)
 				}
 			case 0:
@@ -1629,13 +1563,7 @@ func (p *UsbManagerProxy) HasAccessoryPermissionWithIdentity(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerHasAccessoryPermissionWithIdentity)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerHasAccessoryPermissionWithIdentity, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1677,26 +1605,27 @@ func (p *UsbManagerProxy) RequestDevicePermission(
 	packageName string,
 	pi app.PendingIntent,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsbManager, MethodIUsbManagerRequestDevicePermission)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerRequestDevicePermission, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/usb/UsbDevice;", "Ljava/lang/String;", "Landroid/app/PendingIntent;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerRequestDevicePermission, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerRequestDevicePermission, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerRequestDevicePermission)
-	_compiledDescs := []string{
-		"Landroid/hardware/usb/UsbDevice;",
-		"Ljava/lang/String;",
-		"Landroid/app/PendingIntent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -1707,11 +1636,10 @@ func (p *UsbManagerProxy) RequestDevicePermission(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbManager+"."+MethodIUsbManagerRequestDevicePermission, _di, _err)
 				}
 			case 0:
@@ -1729,13 +1657,7 @@ func (p *UsbManagerProxy) RequestDevicePermission(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerRequestDevicePermission)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerRequestDevicePermission, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1772,26 +1694,27 @@ func (p *UsbManagerProxy) RequestAccessoryPermission(
 	packageName string,
 	pi app.PendingIntent,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsbManager, MethodIUsbManagerRequestAccessoryPermission)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerRequestAccessoryPermission, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/usb/UsbAccessory;", "Ljava/lang/String;", "Landroid/app/PendingIntent;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerRequestAccessoryPermission, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerRequestAccessoryPermission, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerRequestAccessoryPermission)
-	_compiledDescs := []string{
-		"Landroid/hardware/usb/UsbAccessory;",
-		"Ljava/lang/String;",
-		"Landroid/app/PendingIntent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := accessory.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -1802,11 +1725,10 @@ func (p *UsbManagerProxy) RequestAccessoryPermission(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbManager+"."+MethodIUsbManagerRequestAccessoryPermission, _di, _err)
 				}
 			case 0:
@@ -1824,13 +1746,7 @@ func (p *UsbManagerProxy) RequestAccessoryPermission(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerRequestAccessoryPermission)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerRequestAccessoryPermission, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1866,36 +1782,37 @@ func (p *UsbManagerProxy) GrantDevicePermission(
 	device UsbDevice,
 	uid int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsbManager, MethodIUsbManagerGrantDevicePermission)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerGrantDevicePermission, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/usb/UsbDevice;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerGrantDevicePermission, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerGrantDevicePermission, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerGrantDevicePermission)
-	_compiledDescs := []string{
-		"Landroid/hardware/usb/UsbDevice;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbManager+"."+MethodIUsbManagerGrantDevicePermission, _di, _err)
 				}
 			case 0:
@@ -1908,13 +1825,7 @@ func (p *UsbManagerProxy) GrantDevicePermission(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerGrantDevicePermission)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerGrantDevicePermission, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1950,36 +1861,37 @@ func (p *UsbManagerProxy) GrantAccessoryPermission(
 	accessory UsbAccessory,
 	uid int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsbManager, MethodIUsbManagerGrantAccessoryPermission)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerGrantAccessoryPermission, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/usb/UsbAccessory;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerGrantAccessoryPermission, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerGrantAccessoryPermission, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerGrantAccessoryPermission)
-	_compiledDescs := []string{
-		"Landroid/hardware/usb/UsbAccessory;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := accessory.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbManager+"."+MethodIUsbManagerGrantAccessoryPermission, _di, _err)
 				}
 			case 0:
@@ -1992,13 +1904,7 @@ func (p *UsbManagerProxy) GrantAccessoryPermission(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerGrantAccessoryPermission)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerGrantAccessoryPermission, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2033,6 +1939,14 @@ func (p *UsbManagerProxy) HasDefaults(
 	ctx context.Context,
 	packageName string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsbManager, MethodIUsbManagerHasDefaults)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerHasDefaults, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerHasDefaults, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2041,21 +1955,14 @@ func (p *UsbManagerProxy) HasDefaults(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerHasDefaults)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbManager+"."+MethodIUsbManagerHasDefaults, _di, _err)
 				}
 			case 0:
@@ -2065,13 +1972,7 @@ func (p *UsbManagerProxy) HasDefaults(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerHasDefaults)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerHasDefaults, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2103,6 +2004,14 @@ func (p *UsbManagerProxy) ClearDefaults(
 	ctx context.Context,
 	packageName string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsbManager, MethodIUsbManagerClearDefaults)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerClearDefaults, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerClearDefaults, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2111,21 +2020,14 @@ func (p *UsbManagerProxy) ClearDefaults(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerClearDefaults)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbManager+"."+MethodIUsbManagerClearDefaults, _di, _err)
 				}
 			case 0:
@@ -2135,13 +2037,7 @@ func (p *UsbManagerProxy) ClearDefaults(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerClearDefaults)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerClearDefaults, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2168,6 +2064,14 @@ func (p *UsbManagerProxy) IsFunctionEnabled(
 	ctx context.Context,
 	function string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsbManager, MethodIUsbManagerIsFunctionEnabled)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerIsFunctionEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerIsFunctionEnabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2175,19 +2079,13 @@ func (p *UsbManagerProxy) IsFunctionEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerIsFunctionEnabled)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(function)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbManager+"."+MethodIUsbManagerIsFunctionEnabled, _di, _err)
 				}
 			case 0:
@@ -2195,13 +2093,7 @@ func (p *UsbManagerProxy) IsFunctionEnabled(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerIsFunctionEnabled)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerIsFunctionEnabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2234,6 +2126,14 @@ func (p *UsbManagerProxy) SetCurrentFunctions(
 	functions int64,
 	operationId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsbManager, MethodIUsbManagerSetCurrentFunctions)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerSetCurrentFunctions, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerSetCurrentFunctions, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2241,21 +2141,14 @@ func (p *UsbManagerProxy) SetCurrentFunctions(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerSetCurrentFunctions)
-	_compiledDescs := []string{
-		"J",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(functions)
 		_data.WriteInt32(operationId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbManager+"."+MethodIUsbManagerSetCurrentFunctions, _di, _err)
 				}
 			case 0:
@@ -2265,13 +2158,7 @@ func (p *UsbManagerProxy) SetCurrentFunctions(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerSetCurrentFunctions)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerSetCurrentFunctions, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2300,6 +2187,14 @@ func (p *UsbManagerProxy) SetCurrentFunction(
 	usbDataUnlocked bool,
 	operationId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsbManager, MethodIUsbManagerSetCurrentFunction)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerSetCurrentFunction, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Z", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerSetCurrentFunction, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2307,23 +2202,15 @@ func (p *UsbManagerProxy) SetCurrentFunction(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerSetCurrentFunction)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Z",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(function)
 		_data.WriteBool(usbDataUnlocked)
 		_data.WriteInt32(operationId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbManager+"."+MethodIUsbManagerSetCurrentFunction, _di, _err)
 				}
 			case 0:
@@ -2335,13 +2222,7 @@ func (p *UsbManagerProxy) SetCurrentFunction(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerSetCurrentFunction)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerSetCurrentFunction, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2367,6 +2248,14 @@ func (p *UsbManagerProxy) SetCurrentFunction(
 func (p *UsbManagerProxy) GetCurrentFunctions(
 	ctx context.Context,
 ) (_result int64, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsbManager, MethodIUsbManagerGetCurrentFunctions)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerGetCurrentFunctions, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerGetCurrentFunctions, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2374,13 +2263,18 @@ func (p *UsbManagerProxy) GetCurrentFunctions(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerGetCurrentFunctions)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerGetCurrentFunctions, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbManager+"."+MethodIUsbManagerGetCurrentFunctions, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2411,6 +2305,14 @@ func (p *UsbManagerProxy) GetCurrentFunctions(
 func (p *UsbManagerProxy) GetCurrentUsbSpeed(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsbManager, MethodIUsbManagerGetCurrentUsbSpeed)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerGetCurrentUsbSpeed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerGetCurrentUsbSpeed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2418,13 +2320,18 @@ func (p *UsbManagerProxy) GetCurrentUsbSpeed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerGetCurrentUsbSpeed)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerGetCurrentUsbSpeed, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbManager+"."+MethodIUsbManagerGetCurrentUsbSpeed, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2455,6 +2362,14 @@ func (p *UsbManagerProxy) GetCurrentUsbSpeed(
 func (p *UsbManagerProxy) GetGadgetHalVersion(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsbManager, MethodIUsbManagerGetGadgetHalVersion)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerGetGadgetHalVersion, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerGetGadgetHalVersion, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2462,13 +2377,18 @@ func (p *UsbManagerProxy) GetGadgetHalVersion(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerGetGadgetHalVersion)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerGetGadgetHalVersion, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbManager+"."+MethodIUsbManagerGetGadgetHalVersion, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2500,6 +2420,14 @@ func (p *UsbManagerProxy) SetScreenUnlockedFunctions(
 	ctx context.Context,
 	functions int64,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsbManager, MethodIUsbManagerSetScreenUnlockedFunctions)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerSetScreenUnlockedFunctions, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerSetScreenUnlockedFunctions, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2507,19 +2435,13 @@ func (p *UsbManagerProxy) SetScreenUnlockedFunctions(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerSetScreenUnlockedFunctions)
-	_compiledDescs := []string{
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(functions)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbManager+"."+MethodIUsbManagerSetScreenUnlockedFunctions, _di, _err)
 				}
 			case 0:
@@ -2527,13 +2449,7 @@ func (p *UsbManagerProxy) SetScreenUnlockedFunctions(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerSetScreenUnlockedFunctions)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerSetScreenUnlockedFunctions, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2559,6 +2475,14 @@ func (p *UsbManagerProxy) SetScreenUnlockedFunctions(
 func (p *UsbManagerProxy) GetScreenUnlockedFunctions(
 	ctx context.Context,
 ) (_result int64, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsbManager, MethodIUsbManagerGetScreenUnlockedFunctions)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerGetScreenUnlockedFunctions, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerGetScreenUnlockedFunctions, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2566,13 +2490,18 @@ func (p *UsbManagerProxy) GetScreenUnlockedFunctions(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerGetScreenUnlockedFunctions)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerGetScreenUnlockedFunctions, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbManager+"."+MethodIUsbManagerGetScreenUnlockedFunctions, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2603,6 +2532,14 @@ func (p *UsbManagerProxy) GetScreenUnlockedFunctions(
 func (p *UsbManagerProxy) ResetUsbGadget(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsbManager, MethodIUsbManagerResetUsbGadget)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerResetUsbGadget, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerResetUsbGadget, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2610,13 +2547,18 @@ func (p *UsbManagerProxy) ResetUsbGadget(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerResetUsbGadget)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerResetUsbGadget, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbManager+"."+MethodIUsbManagerResetUsbGadget, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2645,37 +2587,37 @@ func (p *UsbManagerProxy) ResetUsbPort(
 	operationId int32,
 	callback IUsbOperationInternal,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsbManager, MethodIUsbManagerResetUsbPort)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerResetUsbPort, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Landroid/hardware/usb/IUsbOperationInternal;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerResetUsbPort, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerResetUsbPort, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerResetUsbPort)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"Landroid/hardware/usb/IUsbOperationInternal;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(portId)
 		_data.WriteInt32(operationId)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbManager+"."+MethodIUsbManagerResetUsbPort, _di, _err)
 				}
 			case 0:
@@ -2689,13 +2631,7 @@ func (p *UsbManagerProxy) ResetUsbPort(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerResetUsbPort)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerResetUsbPort, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2733,27 +2669,27 @@ func (p *UsbManagerProxy) EnableUsbData(
 	operationId int32,
 	callback IUsbOperationInternal,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsbManager, MethodIUsbManagerEnableUsbData)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerEnableUsbData, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Z", "I", "Landroid/hardware/usb/IUsbOperationInternal;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerEnableUsbData, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerEnableUsbData, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerEnableUsbData)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Z",
-		"I",
-		"Landroid/hardware/usb/IUsbOperationInternal;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(portId)
 		_data.WriteBool(enable)
 		_data.WriteInt32(operationId)
@@ -2761,11 +2697,10 @@ func (p *UsbManagerProxy) EnableUsbData(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbManager+"."+MethodIUsbManagerEnableUsbData, _di, _err)
 				}
 			case 0:
@@ -2781,13 +2716,7 @@ func (p *UsbManagerProxy) EnableUsbData(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerEnableUsbData)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerEnableUsbData, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2829,37 +2758,37 @@ func (p *UsbManagerProxy) EnableUsbDataWhileDocked(
 	operationId int32,
 	callback IUsbOperationInternal,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsbManager, MethodIUsbManagerEnableUsbDataWhileDocked)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerEnableUsbDataWhileDocked, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Landroid/hardware/usb/IUsbOperationInternal;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerEnableUsbDataWhileDocked, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerEnableUsbDataWhileDocked, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerEnableUsbDataWhileDocked)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"Landroid/hardware/usb/IUsbOperationInternal;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(portId)
 		_data.WriteInt32(operationId)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbManager+"."+MethodIUsbManagerEnableUsbDataWhileDocked, _di, _err)
 				}
 			case 0:
@@ -2873,13 +2802,7 @@ func (p *UsbManagerProxy) EnableUsbDataWhileDocked(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerEnableUsbDataWhileDocked)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerEnableUsbDataWhileDocked, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2913,6 +2836,14 @@ func (p *UsbManagerProxy) EnableUsbDataWhileDocked(
 func (p *UsbManagerProxy) GetUsbHalVersion(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsbManager, MethodIUsbManagerGetUsbHalVersion)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerGetUsbHalVersion, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerGetUsbHalVersion, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2920,13 +2851,18 @@ func (p *UsbManagerProxy) GetUsbHalVersion(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerGetUsbHalVersion)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerGetUsbHalVersion, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbManager+"."+MethodIUsbManagerGetUsbHalVersion, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2958,6 +2894,14 @@ func (p *UsbManagerProxy) GetControlFd(
 	ctx context.Context,
 	function int64,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsbManager, MethodIUsbManagerGetControlFd)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerGetControlFd, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerGetControlFd, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2965,19 +2909,13 @@ func (p *UsbManagerProxy) GetControlFd(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerGetControlFd)
-	_compiledDescs := []string{
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(function)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbManager+"."+MethodIUsbManagerGetControlFd, _di, _err)
 				}
 			case 0:
@@ -2985,13 +2923,7 @@ func (p *UsbManagerProxy) GetControlFd(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerGetControlFd)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerGetControlFd, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3022,6 +2954,14 @@ func (p *UsbManagerProxy) GetControlFd(
 func (p *UsbManagerProxy) GetPorts(
 	ctx context.Context,
 ) (_result []ParcelableUsbPort, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsbManager, MethodIUsbManagerGetPorts)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerGetPorts, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerGetPorts, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3029,13 +2969,18 @@ func (p *UsbManagerProxy) GetPorts(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerGetPorts)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerGetPorts, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbManager+"."+MethodIUsbManagerGetPorts, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3085,6 +3030,14 @@ func (p *UsbManagerProxy) GetPortStatus(
 	ctx context.Context,
 	portId string,
 ) (_result UsbPortStatus, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsbManager, MethodIUsbManagerGetPortStatus)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerGetPortStatus, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerGetPortStatus, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3092,19 +3045,13 @@ func (p *UsbManagerProxy) GetPortStatus(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerGetPortStatus)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(portId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbManager+"."+MethodIUsbManagerGetPortStatus, _di, _err)
 				}
 			case 0:
@@ -3112,13 +3059,7 @@ func (p *UsbManagerProxy) GetPortStatus(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerGetPortStatus)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerGetPortStatus, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3155,6 +3096,14 @@ func (p *UsbManagerProxy) IsModeChangeSupported(
 	ctx context.Context,
 	portId string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsbManager, MethodIUsbManagerIsModeChangeSupported)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerIsModeChangeSupported, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerIsModeChangeSupported, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3162,19 +3111,13 @@ func (p *UsbManagerProxy) IsModeChangeSupported(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerIsModeChangeSupported)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(portId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbManager+"."+MethodIUsbManagerIsModeChangeSupported, _di, _err)
 				}
 			case 0:
@@ -3182,13 +3125,7 @@ func (p *UsbManagerProxy) IsModeChangeSupported(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerIsModeChangeSupported)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerIsModeChangeSupported, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3222,6 +3159,14 @@ func (p *UsbManagerProxy) SetPortRoles(
 	powerRole int32,
 	dataRole int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsbManager, MethodIUsbManagerSetPortRoles)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerSetPortRoles, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerSetPortRoles, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3229,23 +3174,15 @@ func (p *UsbManagerProxy) SetPortRoles(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerSetPortRoles)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(portId)
 		_data.WriteInt32(powerRole)
 		_data.WriteInt32(dataRole)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbManager+"."+MethodIUsbManagerSetPortRoles, _di, _err)
 				}
 			case 0:
@@ -3257,13 +3194,7 @@ func (p *UsbManagerProxy) SetPortRoles(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerSetPortRoles)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerSetPortRoles, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3293,27 +3224,27 @@ func (p *UsbManagerProxy) EnableLimitPowerTransfer(
 	operationId int32,
 	callback IUsbOperationInternal,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsbManager, MethodIUsbManagerEnableLimitPowerTransfer)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerEnableLimitPowerTransfer, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Z", "I", "Landroid/hardware/usb/IUsbOperationInternal;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerEnableLimitPowerTransfer, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerEnableLimitPowerTransfer, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerEnableLimitPowerTransfer)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Z",
-		"I",
-		"Landroid/hardware/usb/IUsbOperationInternal;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(portId)
 		_data.WriteBool(limit)
 		_data.WriteInt32(operationId)
@@ -3321,11 +3252,10 @@ func (p *UsbManagerProxy) EnableLimitPowerTransfer(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbManager+"."+MethodIUsbManagerEnableLimitPowerTransfer, _di, _err)
 				}
 			case 0:
@@ -3341,13 +3271,7 @@ func (p *UsbManagerProxy) EnableLimitPowerTransfer(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerEnableLimitPowerTransfer)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerEnableLimitPowerTransfer, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3383,6 +3307,14 @@ func (p *UsbManagerProxy) EnableContaminantDetection(
 	portId string,
 	enable bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsbManager, MethodIUsbManagerEnableContaminantDetection)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerEnableContaminantDetection, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerEnableContaminantDetection, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3390,21 +3322,14 @@ func (p *UsbManagerProxy) EnableContaminantDetection(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerEnableContaminantDetection)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(portId)
 		_data.WriteBool(enable)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbManager+"."+MethodIUsbManagerEnableContaminantDetection, _di, _err)
 				}
 			case 0:
@@ -3414,13 +3339,7 @@ func (p *UsbManagerProxy) EnableContaminantDetection(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerEnableContaminantDetection)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerEnableContaminantDetection, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3447,6 +3366,14 @@ func (p *UsbManagerProxy) SetUsbDeviceConnectionHandler(
 	ctx context.Context,
 	usbDeviceConnectionHandler content.ComponentName,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsbManager, MethodIUsbManagerSetUsbDeviceConnectionHandler)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerSetUsbDeviceConnectionHandler, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerSetUsbDeviceConnectionHandler, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3454,22 +3381,16 @@ func (p *UsbManagerProxy) SetUsbDeviceConnectionHandler(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerSetUsbDeviceConnectionHandler)
-	_compiledDescs := []string{
-		"Landroid/content/ComponentName;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := usbDeviceConnectionHandler.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbManager+"."+MethodIUsbManagerSetUsbDeviceConnectionHandler, _di, _err)
 				}
 			case 0:
@@ -3480,13 +3401,7 @@ func (p *UsbManagerProxy) SetUsbDeviceConnectionHandler(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerSetUsbDeviceConnectionHandler)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerSetUsbDeviceConnectionHandler, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3513,33 +3428,35 @@ func (p *UsbManagerProxy) RegisterForDisplayPortEvents(
 	ctx context.Context,
 	listener IDisplayPortAltModeInfoListener,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsbManager, MethodIUsbManagerRegisterForDisplayPortEvents)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerRegisterForDisplayPortEvents, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/usb/IDisplayPortAltModeInfoListener;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerRegisterForDisplayPortEvents, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerRegisterForDisplayPortEvents, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerRegisterForDisplayPortEvents)
-	_compiledDescs := []string{
-		"Landroid/hardware/usb/IDisplayPortAltModeInfoListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbManager+"."+MethodIUsbManagerRegisterForDisplayPortEvents, _di, _err)
 				}
 			case 0:
@@ -3549,13 +3466,7 @@ func (p *UsbManagerProxy) RegisterForDisplayPortEvents(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerRegisterForDisplayPortEvents)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerRegisterForDisplayPortEvents, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3595,33 +3506,35 @@ func (p *UsbManagerProxy) UnregisterForDisplayPortEvents(
 	ctx context.Context,
 	listener IDisplayPortAltModeInfoListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsbManager, MethodIUsbManagerUnregisterForDisplayPortEvents)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerUnregisterForDisplayPortEvents, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/usb/IDisplayPortAltModeInfoListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsbManager+"."+MethodIUsbManagerUnregisterForDisplayPortEvents, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbManager+"."+MethodIUsbManagerUnregisterForDisplayPortEvents, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUsbManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbManager, MethodIUsbManagerUnregisterForDisplayPortEvents)
-	_compiledDescs := []string{
-		"Landroid/hardware/usb/IDisplayPortAltModeInfoListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbManager+"."+MethodIUsbManagerUnregisterForDisplayPortEvents, _di, _err)
 				}
 			case 0:
@@ -3631,13 +3544,7 @@ func (p *UsbManagerProxy) UnregisterForDisplayPortEvents(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsbManager, MethodIUsbManagerUnregisterForDisplayPortEvents)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbManager, MethodIUsbManagerUnregisterForDisplayPortEvents, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3676,9 +3583,119 @@ type UsbManagerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*UsbManagerStub)(nil)
+var _ binder.MethodResolver = (*UsbManagerStub)(nil)
 
 func (s *UsbManagerStub) Descriptor() string {
 	return DescriptorIUsbManager
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*UsbManagerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIUsbManager {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIUsbManager, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIUsbManagerGetDeviceList:
+		return binder.MethodMetadata{Code: TransactionIUsbManagerGetDeviceList, Signature: []string{"Landroid/os/Bundle;"}}, nil
+	case MethodIUsbManagerOpenDevice:
+		return binder.MethodMetadata{Code: TransactionIUsbManagerOpenDevice, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIUsbManagerGetCurrentAccessory:
+		return binder.MethodMetadata{Code: TransactionIUsbManagerGetCurrentAccessory, Signature: []string{}}, nil
+	case MethodIUsbManagerOpenAccessory:
+		return binder.MethodMetadata{Code: TransactionIUsbManagerOpenAccessory, Signature: []string{"Landroid/hardware/usb/UsbAccessory;"}}, nil
+	case MethodIUsbManagerSetDevicePackage:
+		return binder.MethodMetadata{Code: TransactionIUsbManagerSetDevicePackage, Signature: []string{"Landroid/hardware/usb/UsbDevice;", "Ljava/lang/String;", "I"}}, nil
+	case MethodIUsbManagerSetAccessoryPackage:
+		return binder.MethodMetadata{Code: TransactionIUsbManagerSetAccessoryPackage, Signature: []string{"Landroid/hardware/usb/UsbAccessory;", "Ljava/lang/String;", "I"}}, nil
+	case MethodIUsbManagerAddDevicePackagesToPreferenceDenied:
+		return binder.MethodMetadata{Code: TransactionIUsbManagerAddDevicePackagesToPreferenceDenied, Signature: []string{"Landroid/hardware/usb/UsbDevice;", "[Ljava/lang/String;", "Landroid/os/UserHandle;"}}, nil
+	case MethodIUsbManagerAddAccessoryPackagesToPreferenceDenied:
+		return binder.MethodMetadata{Code: TransactionIUsbManagerAddAccessoryPackagesToPreferenceDenied, Signature: []string{"Landroid/hardware/usb/UsbAccessory;", "[Ljava/lang/String;", "Landroid/os/UserHandle;"}}, nil
+	case MethodIUsbManagerRemoveDevicePackagesFromPreferenceDenied:
+		return binder.MethodMetadata{Code: TransactionIUsbManagerRemoveDevicePackagesFromPreferenceDenied, Signature: []string{"Landroid/hardware/usb/UsbDevice;", "[Ljava/lang/String;", "Landroid/os/UserHandle;"}}, nil
+	case MethodIUsbManagerRemoveAccessoryPackagesFromPreferenceDenied:
+		return binder.MethodMetadata{Code: TransactionIUsbManagerRemoveAccessoryPackagesFromPreferenceDenied, Signature: []string{"Landroid/hardware/usb/UsbAccessory;", "[Ljava/lang/String;", "Landroid/os/UserHandle;"}}, nil
+	case MethodIUsbManagerSetDevicePersistentPermission:
+		return binder.MethodMetadata{Code: TransactionIUsbManagerSetDevicePersistentPermission, Signature: []string{"Landroid/hardware/usb/UsbDevice;", "I", "Landroid/os/UserHandle;", "Z"}}, nil
+	case MethodIUsbManagerSetAccessoryPersistentPermission:
+		return binder.MethodMetadata{Code: TransactionIUsbManagerSetAccessoryPersistentPermission, Signature: []string{"Landroid/hardware/usb/UsbAccessory;", "I", "Landroid/os/UserHandle;", "Z"}}, nil
+	case MethodIUsbManagerHasDevicePermission:
+		return binder.MethodMetadata{Code: TransactionIUsbManagerHasDevicePermission, Signature: []string{"Landroid/hardware/usb/UsbDevice;", "Ljava/lang/String;"}}, nil
+	case MethodIUsbManagerHasDevicePermissionWithIdentity:
+		return binder.MethodMetadata{Code: TransactionIUsbManagerHasDevicePermissionWithIdentity, Signature: []string{"Landroid/hardware/usb/UsbDevice;", "Ljava/lang/String;", "I", "I"}}, nil
+	case MethodIUsbManagerHasAccessoryPermission:
+		return binder.MethodMetadata{Code: TransactionIUsbManagerHasAccessoryPermission, Signature: []string{"Landroid/hardware/usb/UsbAccessory;"}}, nil
+	case MethodIUsbManagerHasAccessoryPermissionWithIdentity:
+		return binder.MethodMetadata{Code: TransactionIUsbManagerHasAccessoryPermissionWithIdentity, Signature: []string{"Landroid/hardware/usb/UsbAccessory;", "I", "I"}}, nil
+	case MethodIUsbManagerRequestDevicePermission:
+		return binder.MethodMetadata{Code: TransactionIUsbManagerRequestDevicePermission, Signature: []string{"Landroid/hardware/usb/UsbDevice;", "Ljava/lang/String;", "Landroid/app/PendingIntent;"}}, nil
+	case MethodIUsbManagerRequestAccessoryPermission:
+		return binder.MethodMetadata{Code: TransactionIUsbManagerRequestAccessoryPermission, Signature: []string{"Landroid/hardware/usb/UsbAccessory;", "Ljava/lang/String;", "Landroid/app/PendingIntent;"}}, nil
+	case MethodIUsbManagerGrantDevicePermission:
+		return binder.MethodMetadata{Code: TransactionIUsbManagerGrantDevicePermission, Signature: []string{"Landroid/hardware/usb/UsbDevice;", "I"}}, nil
+	case MethodIUsbManagerGrantAccessoryPermission:
+		return binder.MethodMetadata{Code: TransactionIUsbManagerGrantAccessoryPermission, Signature: []string{"Landroid/hardware/usb/UsbAccessory;", "I"}}, nil
+	case MethodIUsbManagerHasDefaults:
+		return binder.MethodMetadata{Code: TransactionIUsbManagerHasDefaults, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIUsbManagerClearDefaults:
+		return binder.MethodMetadata{Code: TransactionIUsbManagerClearDefaults, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIUsbManagerIsFunctionEnabled:
+		return binder.MethodMetadata{Code: TransactionIUsbManagerIsFunctionEnabled, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIUsbManagerSetCurrentFunctions:
+		return binder.MethodMetadata{Code: TransactionIUsbManagerSetCurrentFunctions, Signature: []string{"J", "I"}}, nil
+	case MethodIUsbManagerSetCurrentFunction:
+		return binder.MethodMetadata{Code: TransactionIUsbManagerSetCurrentFunction, Signature: []string{"Ljava/lang/String;", "Z", "I"}}, nil
+	case MethodIUsbManagerGetCurrentFunctions:
+		return binder.MethodMetadata{Code: TransactionIUsbManagerGetCurrentFunctions, Signature: []string{}}, nil
+	case MethodIUsbManagerGetCurrentUsbSpeed:
+		return binder.MethodMetadata{Code: TransactionIUsbManagerGetCurrentUsbSpeed, Signature: []string{}}, nil
+	case MethodIUsbManagerGetGadgetHalVersion:
+		return binder.MethodMetadata{Code: TransactionIUsbManagerGetGadgetHalVersion, Signature: []string{}}, nil
+	case MethodIUsbManagerSetScreenUnlockedFunctions:
+		return binder.MethodMetadata{Code: TransactionIUsbManagerSetScreenUnlockedFunctions, Signature: []string{"J"}}, nil
+	case MethodIUsbManagerGetScreenUnlockedFunctions:
+		return binder.MethodMetadata{Code: TransactionIUsbManagerGetScreenUnlockedFunctions, Signature: []string{}}, nil
+	case MethodIUsbManagerResetUsbGadget:
+		return binder.MethodMetadata{Code: TransactionIUsbManagerResetUsbGadget, Signature: []string{}}, nil
+	case MethodIUsbManagerResetUsbPort:
+		return binder.MethodMetadata{Code: TransactionIUsbManagerResetUsbPort, Signature: []string{"Ljava/lang/String;", "I", "Landroid/hardware/usb/IUsbOperationInternal;"}}, nil
+	case MethodIUsbManagerEnableUsbData:
+		return binder.MethodMetadata{Code: TransactionIUsbManagerEnableUsbData, Signature: []string{"Ljava/lang/String;", "Z", "I", "Landroid/hardware/usb/IUsbOperationInternal;"}}, nil
+	case MethodIUsbManagerEnableUsbDataWhileDocked:
+		return binder.MethodMetadata{Code: TransactionIUsbManagerEnableUsbDataWhileDocked, Signature: []string{"Ljava/lang/String;", "I", "Landroid/hardware/usb/IUsbOperationInternal;"}}, nil
+	case MethodIUsbManagerGetUsbHalVersion:
+		return binder.MethodMetadata{Code: TransactionIUsbManagerGetUsbHalVersion, Signature: []string{}}, nil
+	case MethodIUsbManagerGetControlFd:
+		return binder.MethodMetadata{Code: TransactionIUsbManagerGetControlFd, Signature: []string{"J"}}, nil
+	case MethodIUsbManagerGetPorts:
+		return binder.MethodMetadata{Code: TransactionIUsbManagerGetPorts, Signature: []string{}}, nil
+	case MethodIUsbManagerGetPortStatus:
+		return binder.MethodMetadata{Code: TransactionIUsbManagerGetPortStatus, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIUsbManagerIsModeChangeSupported:
+		return binder.MethodMetadata{Code: TransactionIUsbManagerIsModeChangeSupported, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIUsbManagerSetPortRoles:
+		return binder.MethodMetadata{Code: TransactionIUsbManagerSetPortRoles, Signature: []string{"Ljava/lang/String;", "I", "I"}}, nil
+	case MethodIUsbManagerEnableLimitPowerTransfer:
+		return binder.MethodMetadata{Code: TransactionIUsbManagerEnableLimitPowerTransfer, Signature: []string{"Ljava/lang/String;", "Z", "I", "Landroid/hardware/usb/IUsbOperationInternal;"}}, nil
+	case MethodIUsbManagerEnableContaminantDetection:
+		return binder.MethodMetadata{Code: TransactionIUsbManagerEnableContaminantDetection, Signature: []string{"Ljava/lang/String;", "Z"}}, nil
+	case MethodIUsbManagerSetUsbDeviceConnectionHandler:
+		return binder.MethodMetadata{Code: TransactionIUsbManagerSetUsbDeviceConnectionHandler, Signature: []string{"Landroid/content/ComponentName;"}}, nil
+	case MethodIUsbManagerRegisterForDisplayPortEvents:
+		return binder.MethodMetadata{Code: TransactionIUsbManagerRegisterForDisplayPortEvents, Signature: []string{"Landroid/hardware/usb/IDisplayPortAltModeInfoListener;"}}, nil
+	case MethodIUsbManagerUnregisterForDisplayPortEvents:
+		return binder.MethodMetadata{Code: TransactionIUsbManagerUnregisterForDisplayPortEvents, Signature: []string{"Landroid/hardware/usb/IDisplayPortAltModeInfoListener;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *UsbManagerStub) OnTransaction(

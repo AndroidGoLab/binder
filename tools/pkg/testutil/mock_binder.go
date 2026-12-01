@@ -88,3 +88,11 @@ func (m *MockBinder) Transport() binder.VersionAwareTransport {
 func (m *MockBinder) Identity() binder.CallerIdentity {
 	return binder.CallerIdentity{}
 }
+
+func (t *MockBinder) ResolveMethod(ctx context.Context, descriptor binder.Descriptor, method binder.MethodName) (binder.MethodMetadata, error) {
+	code, err := t.ResolveCode(ctx, string(descriptor), string(method))
+	if err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	return binder.MethodMetadata{Code: code}, nil
+}

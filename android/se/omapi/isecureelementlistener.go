@@ -39,9 +39,27 @@ type SecureElementListenerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SecureElementListenerStub)(nil)
+var _ binder.MethodResolver = (*SecureElementListenerStub)(nil)
 
 func (s *SecureElementListenerStub) Descriptor() string {
 	return DescriptorISecureElementListener
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SecureElementListenerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISecureElementListener {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISecureElementListener, descriptor, binder.ErrUnknownMethod)
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SecureElementListenerStub) OnTransaction(

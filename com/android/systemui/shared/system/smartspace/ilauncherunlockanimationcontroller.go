@@ -62,6 +62,14 @@ func (p *LauncherUnlockAnimationControllerProxy) PrepareForUnlock(
 	lockscreenSmartspaceBounds graphics.Rect,
 	selectedPage int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerPrepareForUnlock)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerPrepareForUnlock, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "Landroid/graphics/Rect;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerPrepareForUnlock, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -69,14 +77,7 @@ func (p *LauncherUnlockAnimationControllerProxy) PrepareForUnlock(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILauncherUnlockAnimationController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerPrepareForUnlock)
-	_compiledDescs := []string{
-		"Z",
-		"Landroid/graphics/Rect;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(animateSmartspace)
 		_data.WriteInt32(1)
 		if _err := lockscreenSmartspaceBounds.MarshalParcel(ctx, _data); _err != nil {
@@ -84,11 +85,10 @@ func (p *LauncherUnlockAnimationControllerProxy) PrepareForUnlock(
 		}
 		_data.WriteInt32(selectedPage)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerPrepareForUnlock, _di, _err)
 				}
 			case 0:
@@ -103,13 +103,7 @@ func (p *LauncherUnlockAnimationControllerProxy) PrepareForUnlock(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerPrepareForUnlock)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerPrepareForUnlock, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -137,6 +131,14 @@ func (p *LauncherUnlockAnimationControllerProxy) SetUnlockAmount(
 	amount float32,
 	forceIfAnimating bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerSetUnlockAmount)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerSetUnlockAmount, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"F", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerSetUnlockAmount, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -144,21 +146,14 @@ func (p *LauncherUnlockAnimationControllerProxy) SetUnlockAmount(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILauncherUnlockAnimationController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerSetUnlockAmount)
-	_compiledDescs := []string{
-		"F",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteFloat32(amount)
 		_data.WriteBool(forceIfAnimating)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerSetUnlockAmount, _di, _err)
 				}
 			case 0:
@@ -168,13 +163,7 @@ func (p *LauncherUnlockAnimationControllerProxy) SetUnlockAmount(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerSetUnlockAmount)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerSetUnlockAmount, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -192,6 +181,14 @@ func (p *LauncherUnlockAnimationControllerProxy) PlayUnlockAnimation(
 	duration int64,
 	startDelay int64,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerPlayUnlockAnimation)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerPlayUnlockAnimation, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "J", "J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerPlayUnlockAnimation, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -199,23 +196,15 @@ func (p *LauncherUnlockAnimationControllerProxy) PlayUnlockAnimation(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILauncherUnlockAnimationController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerPlayUnlockAnimation)
-	_compiledDescs := []string{
-		"Z",
-		"J",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(unlocked)
 		_data.WriteInt64(duration)
 		_data.WriteInt64(startDelay)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerPlayUnlockAnimation, _di, _err)
 				}
 			case 0:
@@ -227,13 +216,7 @@ func (p *LauncherUnlockAnimationControllerProxy) PlayUnlockAnimation(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerPlayUnlockAnimation)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerPlayUnlockAnimation, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -249,6 +232,14 @@ func (p *LauncherUnlockAnimationControllerProxy) SetSmartspaceSelectedPage(
 	ctx context.Context,
 	selectedPage int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerSetSmartspaceSelectedPage)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerSetSmartspaceSelectedPage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerSetSmartspaceSelectedPage, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -256,19 +247,13 @@ func (p *LauncherUnlockAnimationControllerProxy) SetSmartspaceSelectedPage(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILauncherUnlockAnimationController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerSetSmartspaceSelectedPage)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(selectedPage)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerSetSmartspaceSelectedPage, _di, _err)
 				}
 			case 0:
@@ -276,13 +261,7 @@ func (p *LauncherUnlockAnimationControllerProxy) SetSmartspaceSelectedPage(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerSetSmartspaceSelectedPage)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerSetSmartspaceSelectedPage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -298,6 +277,14 @@ func (p *LauncherUnlockAnimationControllerProxy) SetSmartspaceVisibility(
 	ctx context.Context,
 	visibility int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerSetSmartspaceVisibility)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerSetSmartspaceVisibility, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerSetSmartspaceVisibility, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -305,19 +292,13 @@ func (p *LauncherUnlockAnimationControllerProxy) SetSmartspaceVisibility(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILauncherUnlockAnimationController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerSetSmartspaceVisibility)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(visibility)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerSetSmartspaceVisibility, _di, _err)
 				}
 			case 0:
@@ -325,13 +306,7 @@ func (p *LauncherUnlockAnimationControllerProxy) SetSmartspaceVisibility(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerSetSmartspaceVisibility)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerSetSmartspaceVisibility, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -357,6 +332,14 @@ func (p *LauncherUnlockAnimationControllerProxy) SetSmartspaceVisibility(
 func (p *LauncherUnlockAnimationControllerProxy) DispatchSmartspaceStateToSysui(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerDispatchSmartspaceStateToSysui)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerDispatchSmartspaceStateToSysui, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerDispatchSmartspaceStateToSysui, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -364,13 +347,18 @@ func (p *LauncherUnlockAnimationControllerProxy) DispatchSmartspaceStateToSysui(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILauncherUnlockAnimationController)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerDispatchSmartspaceStateToSysui)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherUnlockAnimationController, MethodILauncherUnlockAnimationControllerDispatchSmartspaceStateToSysui, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherUnlockAnimationController+"."+MethodILauncherUnlockAnimationControllerDispatchSmartspaceStateToSysui, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -390,9 +378,41 @@ type LauncherUnlockAnimationControllerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*LauncherUnlockAnimationControllerStub)(nil)
+var _ binder.MethodResolver = (*LauncherUnlockAnimationControllerStub)(nil)
 
 func (s *LauncherUnlockAnimationControllerStub) Descriptor() string {
 	return DescriptorILauncherUnlockAnimationController
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*LauncherUnlockAnimationControllerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorILauncherUnlockAnimationController {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorILauncherUnlockAnimationController, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodILauncherUnlockAnimationControllerPrepareForUnlock:
+		return binder.MethodMetadata{Code: TransactionILauncherUnlockAnimationControllerPrepareForUnlock, Signature: []string{"Z", "Landroid/graphics/Rect;", "I"}}, nil
+	case MethodILauncherUnlockAnimationControllerSetUnlockAmount:
+		return binder.MethodMetadata{Code: TransactionILauncherUnlockAnimationControllerSetUnlockAmount, Signature: []string{"F", "Z"}}, nil
+	case MethodILauncherUnlockAnimationControllerPlayUnlockAnimation:
+		return binder.MethodMetadata{Code: TransactionILauncherUnlockAnimationControllerPlayUnlockAnimation, Signature: []string{"Z", "J", "J"}}, nil
+	case MethodILauncherUnlockAnimationControllerSetSmartspaceSelectedPage:
+		return binder.MethodMetadata{Code: TransactionILauncherUnlockAnimationControllerSetSmartspaceSelectedPage, Signature: []string{"I"}}, nil
+	case MethodILauncherUnlockAnimationControllerSetSmartspaceVisibility:
+		return binder.MethodMetadata{Code: TransactionILauncherUnlockAnimationControllerSetSmartspaceVisibility, Signature: []string{"I"}}, nil
+	case MethodILauncherUnlockAnimationControllerDispatchSmartspaceStateToSysui:
+		return binder.MethodMetadata{Code: TransactionILauncherUnlockAnimationControllerDispatchSmartspaceStateToSysui, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *LauncherUnlockAnimationControllerStub) OnTransaction(

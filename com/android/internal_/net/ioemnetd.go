@@ -46,6 +46,14 @@ var _ IOemNetd = (*OemNetdProxy)(nil)
 func (p *OemNetdProxy) IsAlive(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOemNetd, MethodIOemNetdIsAlive)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOemNetd+"."+MethodIOemNetdIsAlive, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIOemNetd+"."+MethodIOemNetdIsAlive, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -53,13 +61,18 @@ func (p *OemNetdProxy) IsAlive(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOemNetd)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOemNetd, MethodIOemNetdIsAlive)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOemNetd, MethodIOemNetdIsAlive, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOemNetd+"."+MethodIOemNetdIsAlive, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -91,33 +104,35 @@ func (p *OemNetdProxy) RegisterOemUnsolicitedEventListener(
 	ctx context.Context,
 	listener IOemNetdUnsolicitedEventListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOemNetd, MethodIOemNetdRegisterOemUnsolicitedEventListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOemNetd+"."+MethodIOemNetdRegisterOemUnsolicitedEventListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/net/IOemNetdUnsolicitedEventListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOemNetd+"."+MethodIOemNetdRegisterOemUnsolicitedEventListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOemNetd+"."+MethodIOemNetdRegisterOemUnsolicitedEventListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIOemNetd)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOemNetd, MethodIOemNetdRegisterOemUnsolicitedEventListener)
-	_compiledDescs := []string{
-		"Lcom/android/internal/net/IOemNetdUnsolicitedEventListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOemNetd+"."+MethodIOemNetdRegisterOemUnsolicitedEventListener, _di, _err)
 				}
 			case 0:
@@ -127,13 +142,7 @@ func (p *OemNetdProxy) RegisterOemUnsolicitedEventListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOemNetd, MethodIOemNetdRegisterOemUnsolicitedEventListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOemNetd, MethodIOemNetdRegisterOemUnsolicitedEventListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -172,9 +181,33 @@ type OemNetdStub struct {
 }
 
 var _ binder.TransactionReceiver = (*OemNetdStub)(nil)
+var _ binder.MethodResolver = (*OemNetdStub)(nil)
 
 func (s *OemNetdStub) Descriptor() string {
 	return DescriptorIOemNetd
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*OemNetdStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIOemNetd {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIOemNetd, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIOemNetdIsAlive:
+		return binder.MethodMetadata{Code: TransactionIOemNetdIsAlive, Signature: []string{}}, nil
+	case MethodIOemNetdRegisterOemUnsolicitedEventListener:
+		return binder.MethodMetadata{Code: TransactionIOemNetdRegisterOemUnsolicitedEventListener, Signature: []string{"Lcom/android/internal/net/IOemNetdUnsolicitedEventListener;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *OemNetdStub) OnTransaction(

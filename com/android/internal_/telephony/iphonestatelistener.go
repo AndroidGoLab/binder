@@ -167,6 +167,14 @@ func (p *PhoneStateListenerProxy) OnServiceStateChanged(
 	ctx context.Context,
 	serviceState androidTelephony.ServiceState,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnServiceStateChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnServiceStateChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/ServiceState;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnServiceStateChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -174,22 +182,16 @@ func (p *PhoneStateListenerProxy) OnServiceStateChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnServiceStateChanged)
-	_compiledDescs := []string{
-		"Landroid/telephony/ServiceState;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := serviceState.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnServiceStateChanged, _di, _err)
 				}
 			case 0:
@@ -200,13 +202,7 @@ func (p *PhoneStateListenerProxy) OnServiceStateChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnServiceStateChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnServiceStateChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -222,6 +218,14 @@ func (p *PhoneStateListenerProxy) OnSignalStrengthChanged(
 	ctx context.Context,
 	asu int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnSignalStrengthChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnSignalStrengthChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnSignalStrengthChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -229,19 +233,13 @@ func (p *PhoneStateListenerProxy) OnSignalStrengthChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnSignalStrengthChanged)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(asu)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnSignalStrengthChanged, _di, _err)
 				}
 			case 0:
@@ -249,13 +247,7 @@ func (p *PhoneStateListenerProxy) OnSignalStrengthChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnSignalStrengthChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnSignalStrengthChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -271,6 +263,14 @@ func (p *PhoneStateListenerProxy) OnMessageWaitingIndicatorChanged(
 	ctx context.Context,
 	mwi bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnMessageWaitingIndicatorChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnMessageWaitingIndicatorChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnMessageWaitingIndicatorChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -278,19 +278,13 @@ func (p *PhoneStateListenerProxy) OnMessageWaitingIndicatorChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnMessageWaitingIndicatorChanged)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(mwi)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnMessageWaitingIndicatorChanged, _di, _err)
 				}
 			case 0:
@@ -298,13 +292,7 @@ func (p *PhoneStateListenerProxy) OnMessageWaitingIndicatorChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnMessageWaitingIndicatorChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnMessageWaitingIndicatorChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -320,6 +308,14 @@ func (p *PhoneStateListenerProxy) OnCallForwardingIndicatorChanged(
 	ctx context.Context,
 	cfi bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCallForwardingIndicatorChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCallForwardingIndicatorChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCallForwardingIndicatorChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -327,19 +323,13 @@ func (p *PhoneStateListenerProxy) OnCallForwardingIndicatorChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCallForwardingIndicatorChanged)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(cfi)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCallForwardingIndicatorChanged, _di, _err)
 				}
 			case 0:
@@ -347,13 +337,7 @@ func (p *PhoneStateListenerProxy) OnCallForwardingIndicatorChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCallForwardingIndicatorChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCallForwardingIndicatorChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -369,6 +353,14 @@ func (p *PhoneStateListenerProxy) OnCellLocationChanged(
 	ctx context.Context,
 	location androidTelephony.CellIdentity,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCellLocationChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCellLocationChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/CellIdentity;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCellLocationChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -376,22 +368,16 @@ func (p *PhoneStateListenerProxy) OnCellLocationChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCellLocationChanged)
-	_compiledDescs := []string{
-		"Landroid/telephony/CellIdentity;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := location.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCellLocationChanged, _di, _err)
 				}
 			case 0:
@@ -402,13 +388,7 @@ func (p *PhoneStateListenerProxy) OnCellLocationChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCellLocationChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCellLocationChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -425,6 +405,14 @@ func (p *PhoneStateListenerProxy) OnLegacyCallStateChanged(
 	state int32,
 	incomingNumber string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnLegacyCallStateChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnLegacyCallStateChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnLegacyCallStateChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -432,21 +420,14 @@ func (p *PhoneStateListenerProxy) OnLegacyCallStateChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnLegacyCallStateChanged)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(state)
 		_data.WriteString16(incomingNumber)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnLegacyCallStateChanged, _di, _err)
 				}
 			case 0:
@@ -456,13 +437,7 @@ func (p *PhoneStateListenerProxy) OnLegacyCallStateChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnLegacyCallStateChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnLegacyCallStateChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -478,6 +453,14 @@ func (p *PhoneStateListenerProxy) OnCallStateChanged(
 	ctx context.Context,
 	state int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCallStateChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCallStateChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCallStateChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -485,19 +468,13 @@ func (p *PhoneStateListenerProxy) OnCallStateChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCallStateChanged)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(state)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCallStateChanged, _di, _err)
 				}
 			case 0:
@@ -505,13 +482,7 @@ func (p *PhoneStateListenerProxy) OnCallStateChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCallStateChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCallStateChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -528,6 +499,14 @@ func (p *PhoneStateListenerProxy) OnDataConnectionStateChanged(
 	state int32,
 	networkType int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnDataConnectionStateChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnDataConnectionStateChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnDataConnectionStateChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -535,21 +514,14 @@ func (p *PhoneStateListenerProxy) OnDataConnectionStateChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnDataConnectionStateChanged)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(state)
 		_data.WriteInt32(networkType)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnDataConnectionStateChanged, _di, _err)
 				}
 			case 0:
@@ -559,13 +531,7 @@ func (p *PhoneStateListenerProxy) OnDataConnectionStateChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnDataConnectionStateChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnDataConnectionStateChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -581,6 +547,14 @@ func (p *PhoneStateListenerProxy) OnDataActivity(
 	ctx context.Context,
 	direction int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnDataActivity)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnDataActivity, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnDataActivity, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -588,19 +562,13 @@ func (p *PhoneStateListenerProxy) OnDataActivity(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnDataActivity)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(direction)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnDataActivity, _di, _err)
 				}
 			case 0:
@@ -608,13 +576,7 @@ func (p *PhoneStateListenerProxy) OnDataActivity(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnDataActivity)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnDataActivity, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -630,6 +592,14 @@ func (p *PhoneStateListenerProxy) OnSignalStrengthsChanged(
 	ctx context.Context,
 	signalStrength androidTelephony.SignalStrength,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnSignalStrengthsChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnSignalStrengthsChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/SignalStrength;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnSignalStrengthsChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -637,22 +607,16 @@ func (p *PhoneStateListenerProxy) OnSignalStrengthsChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnSignalStrengthsChanged)
-	_compiledDescs := []string{
-		"Landroid/telephony/SignalStrength;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := signalStrength.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnSignalStrengthsChanged, _di, _err)
 				}
 			case 0:
@@ -663,13 +627,7 @@ func (p *PhoneStateListenerProxy) OnSignalStrengthsChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnSignalStrengthsChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnSignalStrengthsChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -685,6 +643,14 @@ func (p *PhoneStateListenerProxy) OnCellInfoChanged(
 	ctx context.Context,
 	cellInfo []androidTelephony.CellInfo,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCellInfoChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCellInfoChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCellInfoChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -692,12 +658,7 @@ func (p *PhoneStateListenerProxy) OnCellInfoChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCellInfoChanged)
-	_compiledDescs := []string{
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if cellInfo == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -710,11 +671,10 @@ func (p *PhoneStateListenerProxy) OnCellInfoChanged(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCellInfoChanged, _di, _err)
 				}
 			case 0:
@@ -732,13 +692,7 @@ func (p *PhoneStateListenerProxy) OnCellInfoChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCellInfoChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCellInfoChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -754,6 +708,14 @@ func (p *PhoneStateListenerProxy) OnPreciseCallStateChanged(
 	ctx context.Context,
 	callState androidTelephony.PreciseCallState,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnPreciseCallStateChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnPreciseCallStateChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/PreciseCallState;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnPreciseCallStateChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -761,22 +723,16 @@ func (p *PhoneStateListenerProxy) OnPreciseCallStateChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnPreciseCallStateChanged)
-	_compiledDescs := []string{
-		"Landroid/telephony/PreciseCallState;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := callState.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnPreciseCallStateChanged, _di, _err)
 				}
 			case 0:
@@ -787,13 +743,7 @@ func (p *PhoneStateListenerProxy) OnPreciseCallStateChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnPreciseCallStateChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnPreciseCallStateChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -809,6 +759,14 @@ func (p *PhoneStateListenerProxy) OnPreciseDataConnectionStateChanged(
 	ctx context.Context,
 	dataConnectionState androidTelephony.PreciseDataConnectionState,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnPreciseDataConnectionStateChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnPreciseDataConnectionStateChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/PreciseDataConnectionState;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnPreciseDataConnectionStateChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -816,22 +774,16 @@ func (p *PhoneStateListenerProxy) OnPreciseDataConnectionStateChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnPreciseDataConnectionStateChanged)
-	_compiledDescs := []string{
-		"Landroid/telephony/PreciseDataConnectionState;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := dataConnectionState.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnPreciseDataConnectionStateChanged, _di, _err)
 				}
 			case 0:
@@ -842,13 +794,7 @@ func (p *PhoneStateListenerProxy) OnPreciseDataConnectionStateChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnPreciseDataConnectionStateChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnPreciseDataConnectionStateChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -864,6 +810,14 @@ func (p *PhoneStateListenerProxy) OnDataConnectionRealTimeInfoChanged(
 	ctx context.Context,
 	dcRtInfo androidTelephony.DataConnectionRealTimeInfo,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnDataConnectionRealTimeInfoChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnDataConnectionRealTimeInfoChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/DataConnectionRealTimeInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnDataConnectionRealTimeInfoChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -871,22 +825,16 @@ func (p *PhoneStateListenerProxy) OnDataConnectionRealTimeInfoChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnDataConnectionRealTimeInfoChanged)
-	_compiledDescs := []string{
-		"Landroid/telephony/DataConnectionRealTimeInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := dcRtInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnDataConnectionRealTimeInfoChanged, _di, _err)
 				}
 			case 0:
@@ -897,13 +845,7 @@ func (p *PhoneStateListenerProxy) OnDataConnectionRealTimeInfoChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnDataConnectionRealTimeInfoChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnDataConnectionRealTimeInfoChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -919,6 +861,14 @@ func (p *PhoneStateListenerProxy) OnSrvccStateChanged(
 	ctx context.Context,
 	state int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnSrvccStateChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnSrvccStateChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnSrvccStateChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -926,19 +876,13 @@ func (p *PhoneStateListenerProxy) OnSrvccStateChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnSrvccStateChanged)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(state)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnSrvccStateChanged, _di, _err)
 				}
 			case 0:
@@ -946,13 +890,7 @@ func (p *PhoneStateListenerProxy) OnSrvccStateChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnSrvccStateChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnSrvccStateChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -968,6 +906,14 @@ func (p *PhoneStateListenerProxy) OnVoiceActivationStateChanged(
 	ctx context.Context,
 	activationState int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnVoiceActivationStateChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnVoiceActivationStateChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnVoiceActivationStateChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -975,19 +921,13 @@ func (p *PhoneStateListenerProxy) OnVoiceActivationStateChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnVoiceActivationStateChanged)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(activationState)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnVoiceActivationStateChanged, _di, _err)
 				}
 			case 0:
@@ -995,13 +935,7 @@ func (p *PhoneStateListenerProxy) OnVoiceActivationStateChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnVoiceActivationStateChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnVoiceActivationStateChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1017,6 +951,14 @@ func (p *PhoneStateListenerProxy) OnDataActivationStateChanged(
 	ctx context.Context,
 	activationState int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnDataActivationStateChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnDataActivationStateChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnDataActivationStateChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1024,19 +966,13 @@ func (p *PhoneStateListenerProxy) OnDataActivationStateChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnDataActivationStateChanged)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(activationState)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnDataActivationStateChanged, _di, _err)
 				}
 			case 0:
@@ -1044,13 +980,7 @@ func (p *PhoneStateListenerProxy) OnDataActivationStateChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnDataActivationStateChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnDataActivationStateChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1066,6 +996,14 @@ func (p *PhoneStateListenerProxy) OnOemHookRawEvent(
 	ctx context.Context,
 	rawData []byte,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnOemHookRawEvent)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnOemHookRawEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnOemHookRawEvent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1073,19 +1011,13 @@ func (p *PhoneStateListenerProxy) OnOemHookRawEvent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnOemHookRawEvent)
-	_compiledDescs := []string{
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteByteArray(rawData)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnOemHookRawEvent, _di, _err)
 				}
 			case 0:
@@ -1093,13 +1025,7 @@ func (p *PhoneStateListenerProxy) OnOemHookRawEvent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnOemHookRawEvent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnOemHookRawEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1115,6 +1041,14 @@ func (p *PhoneStateListenerProxy) OnCarrierNetworkChange(
 	ctx context.Context,
 	active bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCarrierNetworkChange)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCarrierNetworkChange, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCarrierNetworkChange, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1122,19 +1056,13 @@ func (p *PhoneStateListenerProxy) OnCarrierNetworkChange(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCarrierNetworkChange)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(active)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCarrierNetworkChange, _di, _err)
 				}
 			case 0:
@@ -1142,13 +1070,7 @@ func (p *PhoneStateListenerProxy) OnCarrierNetworkChange(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCarrierNetworkChange)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCarrierNetworkChange, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1164,6 +1086,14 @@ func (p *PhoneStateListenerProxy) OnUserMobileDataStateChanged(
 	ctx context.Context,
 	enabled bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnUserMobileDataStateChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnUserMobileDataStateChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnUserMobileDataStateChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1171,19 +1101,13 @@ func (p *PhoneStateListenerProxy) OnUserMobileDataStateChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnUserMobileDataStateChanged)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnUserMobileDataStateChanged, _di, _err)
 				}
 			case 0:
@@ -1191,13 +1115,7 @@ func (p *PhoneStateListenerProxy) OnUserMobileDataStateChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnUserMobileDataStateChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnUserMobileDataStateChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1213,6 +1131,14 @@ func (p *PhoneStateListenerProxy) OnDisplayInfoChanged(
 	ctx context.Context,
 	telephonyDisplayInfo androidTelephony.TelephonyDisplayInfo,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnDisplayInfoChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnDisplayInfoChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/TelephonyDisplayInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnDisplayInfoChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1220,22 +1146,16 @@ func (p *PhoneStateListenerProxy) OnDisplayInfoChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnDisplayInfoChanged)
-	_compiledDescs := []string{
-		"Landroid/telephony/TelephonyDisplayInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := telephonyDisplayInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnDisplayInfoChanged, _di, _err)
 				}
 			case 0:
@@ -1246,13 +1166,7 @@ func (p *PhoneStateListenerProxy) OnDisplayInfoChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnDisplayInfoChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnDisplayInfoChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1268,6 +1182,14 @@ func (p *PhoneStateListenerProxy) OnPhoneCapabilityChanged(
 	ctx context.Context,
 	capability androidTelephony.PhoneCapability,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnPhoneCapabilityChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnPhoneCapabilityChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/PhoneCapability;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnPhoneCapabilityChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1275,22 +1197,16 @@ func (p *PhoneStateListenerProxy) OnPhoneCapabilityChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnPhoneCapabilityChanged)
-	_compiledDescs := []string{
-		"Landroid/telephony/PhoneCapability;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := capability.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnPhoneCapabilityChanged, _di, _err)
 				}
 			case 0:
@@ -1301,13 +1217,7 @@ func (p *PhoneStateListenerProxy) OnPhoneCapabilityChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnPhoneCapabilityChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnPhoneCapabilityChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1323,6 +1233,14 @@ func (p *PhoneStateListenerProxy) OnActiveDataSubIdChanged(
 	ctx context.Context,
 	subId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnActiveDataSubIdChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnActiveDataSubIdChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnActiveDataSubIdChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1330,19 +1248,13 @@ func (p *PhoneStateListenerProxy) OnActiveDataSubIdChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnActiveDataSubIdChanged)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(subId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnActiveDataSubIdChanged, _di, _err)
 				}
 			case 0:
@@ -1350,13 +1262,7 @@ func (p *PhoneStateListenerProxy) OnActiveDataSubIdChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnActiveDataSubIdChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnActiveDataSubIdChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1372,6 +1278,14 @@ func (p *PhoneStateListenerProxy) OnRadioPowerStateChanged(
 	ctx context.Context,
 	state int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnRadioPowerStateChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnRadioPowerStateChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnRadioPowerStateChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1379,19 +1293,13 @@ func (p *PhoneStateListenerProxy) OnRadioPowerStateChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnRadioPowerStateChanged)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(state)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnRadioPowerStateChanged, _di, _err)
 				}
 			case 0:
@@ -1399,13 +1307,7 @@ func (p *PhoneStateListenerProxy) OnRadioPowerStateChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnRadioPowerStateChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnRadioPowerStateChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1421,6 +1323,14 @@ func (p *PhoneStateListenerProxy) OnCallStatesChanged(
 	ctx context.Context,
 	callStateList []androidTelephony.CallState,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCallStatesChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCallStatesChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCallStatesChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1428,12 +1338,7 @@ func (p *PhoneStateListenerProxy) OnCallStatesChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCallStatesChanged)
-	_compiledDescs := []string{
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if callStateList == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -1446,11 +1351,10 @@ func (p *PhoneStateListenerProxy) OnCallStatesChanged(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCallStatesChanged, _di, _err)
 				}
 			case 0:
@@ -1468,13 +1372,7 @@ func (p *PhoneStateListenerProxy) OnCallStatesChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCallStatesChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCallStatesChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1490,6 +1388,14 @@ func (p *PhoneStateListenerProxy) OnEmergencyNumberListChanged(
 	ctx context.Context,
 	emergencyNumberList map[any]any,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnEmergencyNumberListChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnEmergencyNumberListChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/Map;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnEmergencyNumberListChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1497,12 +1403,7 @@ func (p *PhoneStateListenerProxy) OnEmergencyNumberListChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnEmergencyNumberListChanged)
-	_compiledDescs := []string{
-		"Ljava/util/Map;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if emergencyNumberList == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -1513,11 +1414,10 @@ func (p *PhoneStateListenerProxy) OnEmergencyNumberListChanged(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnEmergencyNumberListChanged, _di, _err)
 				}
 			case 0:
@@ -1533,13 +1433,7 @@ func (p *PhoneStateListenerProxy) OnEmergencyNumberListChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnEmergencyNumberListChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnEmergencyNumberListChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1556,6 +1450,14 @@ func (p *PhoneStateListenerProxy) OnOutgoingEmergencyCall(
 	placedEmergencyNumber emergency.EmergencyNumber,
 	subscriptionId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnOutgoingEmergencyCall)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnOutgoingEmergencyCall, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/emergency/EmergencyNumber;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnOutgoingEmergencyCall, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1563,24 +1465,17 @@ func (p *PhoneStateListenerProxy) OnOutgoingEmergencyCall(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnOutgoingEmergencyCall)
-	_compiledDescs := []string{
-		"Landroid/telephony/emergency/EmergencyNumber;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := placedEmergencyNumber.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(subscriptionId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnOutgoingEmergencyCall, _di, _err)
 				}
 			case 0:
@@ -1593,13 +1488,7 @@ func (p *PhoneStateListenerProxy) OnOutgoingEmergencyCall(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnOutgoingEmergencyCall)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnOutgoingEmergencyCall, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1616,6 +1505,14 @@ func (p *PhoneStateListenerProxy) OnOutgoingEmergencySms(
 	sentEmergencyNumber emergency.EmergencyNumber,
 	subscriptionId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnOutgoingEmergencySms)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnOutgoingEmergencySms, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/emergency/EmergencyNumber;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnOutgoingEmergencySms, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1623,24 +1520,17 @@ func (p *PhoneStateListenerProxy) OnOutgoingEmergencySms(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnOutgoingEmergencySms)
-	_compiledDescs := []string{
-		"Landroid/telephony/emergency/EmergencyNumber;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := sentEmergencyNumber.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(subscriptionId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnOutgoingEmergencySms, _di, _err)
 				}
 			case 0:
@@ -1653,13 +1543,7 @@ func (p *PhoneStateListenerProxy) OnOutgoingEmergencySms(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnOutgoingEmergencySms)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnOutgoingEmergencySms, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1676,6 +1560,14 @@ func (p *PhoneStateListenerProxy) OnCallDisconnectCauseChanged(
 	disconnectCause int32,
 	preciseDisconnectCause int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCallDisconnectCauseChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCallDisconnectCauseChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCallDisconnectCauseChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1683,21 +1575,14 @@ func (p *PhoneStateListenerProxy) OnCallDisconnectCauseChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCallDisconnectCauseChanged)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(disconnectCause)
 		_data.WriteInt32(preciseDisconnectCause)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCallDisconnectCauseChanged, _di, _err)
 				}
 			case 0:
@@ -1707,13 +1592,7 @@ func (p *PhoneStateListenerProxy) OnCallDisconnectCauseChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCallDisconnectCauseChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCallDisconnectCauseChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1729,6 +1608,14 @@ func (p *PhoneStateListenerProxy) OnImsCallDisconnectCauseChanged(
 	ctx context.Context,
 	imsReasonInfo ims.ImsReasonInfo,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnImsCallDisconnectCauseChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnImsCallDisconnectCauseChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/ims/ImsReasonInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnImsCallDisconnectCauseChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1736,22 +1623,16 @@ func (p *PhoneStateListenerProxy) OnImsCallDisconnectCauseChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnImsCallDisconnectCauseChanged)
-	_compiledDescs := []string{
-		"Landroid/telephony/ims/ImsReasonInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := imsReasonInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnImsCallDisconnectCauseChanged, _di, _err)
 				}
 			case 0:
@@ -1762,13 +1643,7 @@ func (p *PhoneStateListenerProxy) OnImsCallDisconnectCauseChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnImsCallDisconnectCauseChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnImsCallDisconnectCauseChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1788,6 +1663,14 @@ func (p *PhoneStateListenerProxy) OnRegistrationFailed(
 	causeCode int32,
 	additionalCauseCode int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnRegistrationFailed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnRegistrationFailed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/CellIdentity;", "Ljava/lang/String;", "I", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnRegistrationFailed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1795,16 +1678,7 @@ func (p *PhoneStateListenerProxy) OnRegistrationFailed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnRegistrationFailed)
-	_compiledDescs := []string{
-		"Landroid/telephony/CellIdentity;",
-		"Ljava/lang/String;",
-		"I",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := cellIdentity.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -1814,11 +1688,10 @@ func (p *PhoneStateListenerProxy) OnRegistrationFailed(
 		_data.WriteInt32(causeCode)
 		_data.WriteInt32(additionalCauseCode)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnRegistrationFailed, _di, _err)
 				}
 			case 0:
@@ -1837,13 +1710,7 @@ func (p *PhoneStateListenerProxy) OnRegistrationFailed(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnRegistrationFailed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnRegistrationFailed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1859,6 +1726,14 @@ func (p *PhoneStateListenerProxy) OnBarringInfoChanged(
 	ctx context.Context,
 	barringInfo androidTelephony.BarringInfo,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnBarringInfoChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnBarringInfoChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/BarringInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnBarringInfoChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1866,22 +1741,16 @@ func (p *PhoneStateListenerProxy) OnBarringInfoChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnBarringInfoChanged)
-	_compiledDescs := []string{
-		"Landroid/telephony/BarringInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := barringInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnBarringInfoChanged, _di, _err)
 				}
 			case 0:
@@ -1892,13 +1761,7 @@ func (p *PhoneStateListenerProxy) OnBarringInfoChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnBarringInfoChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnBarringInfoChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1914,6 +1777,14 @@ func (p *PhoneStateListenerProxy) OnPhysicalChannelConfigChanged(
 	ctx context.Context,
 	configs []androidTelephony.PhysicalChannelConfig,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnPhysicalChannelConfigChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnPhysicalChannelConfigChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnPhysicalChannelConfigChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1921,12 +1792,7 @@ func (p *PhoneStateListenerProxy) OnPhysicalChannelConfigChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnPhysicalChannelConfigChanged)
-	_compiledDescs := []string{
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if configs == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -1939,11 +1805,10 @@ func (p *PhoneStateListenerProxy) OnPhysicalChannelConfigChanged(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnPhysicalChannelConfigChanged, _di, _err)
 				}
 			case 0:
@@ -1961,13 +1826,7 @@ func (p *PhoneStateListenerProxy) OnPhysicalChannelConfigChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnPhysicalChannelConfigChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnPhysicalChannelConfigChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1984,6 +1843,14 @@ func (p *PhoneStateListenerProxy) OnDataEnabledChanged(
 	enabled bool,
 	reason int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnDataEnabledChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnDataEnabledChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnDataEnabledChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1991,21 +1858,14 @@ func (p *PhoneStateListenerProxy) OnDataEnabledChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnDataEnabledChanged)
-	_compiledDescs := []string{
-		"Z",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(enabled)
 		_data.WriteInt32(reason)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnDataEnabledChanged, _di, _err)
 				}
 			case 0:
@@ -2015,13 +1875,7 @@ func (p *PhoneStateListenerProxy) OnDataEnabledChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnDataEnabledChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnDataEnabledChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2038,6 +1892,14 @@ func (p *PhoneStateListenerProxy) OnAllowedNetworkTypesChanged(
 	reason int32,
 	allowedNetworkType int64,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnAllowedNetworkTypesChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnAllowedNetworkTypesChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnAllowedNetworkTypesChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2045,21 +1907,14 @@ func (p *PhoneStateListenerProxy) OnAllowedNetworkTypesChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnAllowedNetworkTypesChanged)
-	_compiledDescs := []string{
-		"I",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(reason)
 		_data.WriteInt64(allowedNetworkType)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnAllowedNetworkTypesChanged, _di, _err)
 				}
 			case 0:
@@ -2069,13 +1924,7 @@ func (p *PhoneStateListenerProxy) OnAllowedNetworkTypesChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnAllowedNetworkTypesChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnAllowedNetworkTypesChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2091,6 +1940,14 @@ func (p *PhoneStateListenerProxy) OnLinkCapacityEstimateChanged(
 	ctx context.Context,
 	linkCapacityEstimateList []androidTelephony.LinkCapacityEstimate,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnLinkCapacityEstimateChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnLinkCapacityEstimateChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnLinkCapacityEstimateChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2098,12 +1955,7 @@ func (p *PhoneStateListenerProxy) OnLinkCapacityEstimateChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnLinkCapacityEstimateChanged)
-	_compiledDescs := []string{
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if linkCapacityEstimateList == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -2116,11 +1968,10 @@ func (p *PhoneStateListenerProxy) OnLinkCapacityEstimateChanged(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnLinkCapacityEstimateChanged, _di, _err)
 				}
 			case 0:
@@ -2138,13 +1989,7 @@ func (p *PhoneStateListenerProxy) OnLinkCapacityEstimateChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnLinkCapacityEstimateChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnLinkCapacityEstimateChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2160,6 +2005,14 @@ func (p *PhoneStateListenerProxy) OnMediaQualityStatusChanged(
 	ctx context.Context,
 	mediaQualityStatus ims.MediaQualityStatus,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnMediaQualityStatusChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnMediaQualityStatusChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/ims/MediaQualityStatus;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnMediaQualityStatusChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2167,22 +2020,16 @@ func (p *PhoneStateListenerProxy) OnMediaQualityStatusChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnMediaQualityStatusChanged)
-	_compiledDescs := []string{
-		"Landroid/telephony/ims/MediaQualityStatus;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := mediaQualityStatus.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnMediaQualityStatusChanged, _di, _err)
 				}
 			case 0:
@@ -2193,13 +2040,7 @@ func (p *PhoneStateListenerProxy) OnMediaQualityStatusChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnMediaQualityStatusChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnMediaQualityStatusChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2215,6 +2056,14 @@ func (p *PhoneStateListenerProxy) OnCallBackModeStarted(
 	ctx context.Context,
 	type_ int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCallBackModeStarted)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCallBackModeStarted, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCallBackModeStarted, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2222,19 +2071,13 @@ func (p *PhoneStateListenerProxy) OnCallBackModeStarted(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCallBackModeStarted)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(type_)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCallBackModeStarted, _di, _err)
 				}
 			case 0:
@@ -2242,13 +2085,7 @@ func (p *PhoneStateListenerProxy) OnCallBackModeStarted(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCallBackModeStarted)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCallBackModeStarted, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2265,6 +2102,14 @@ func (p *PhoneStateListenerProxy) OnCallBackModeStopped(
 	type_ int32,
 	reason int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCallBackModeStopped)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCallBackModeStopped, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCallBackModeStopped, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2272,21 +2117,14 @@ func (p *PhoneStateListenerProxy) OnCallBackModeStopped(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCallBackModeStopped)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(type_)
 		_data.WriteInt32(reason)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCallBackModeStopped, _di, _err)
 				}
 			case 0:
@@ -2296,13 +2134,7 @@ func (p *PhoneStateListenerProxy) OnCallBackModeStopped(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCallBackModeStopped)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCallBackModeStopped, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2318,6 +2150,14 @@ func (p *PhoneStateListenerProxy) OnSimultaneousCallingStateChanged(
 	ctx context.Context,
 	subIds []int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnSimultaneousCallingStateChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnSimultaneousCallingStateChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnSimultaneousCallingStateChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2325,12 +2165,7 @@ func (p *PhoneStateListenerProxy) OnSimultaneousCallingStateChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnSimultaneousCallingStateChanged)
-	_compiledDescs := []string{
-		"[I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if subIds == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -2340,11 +2175,10 @@ func (p *PhoneStateListenerProxy) OnSimultaneousCallingStateChanged(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnSimultaneousCallingStateChanged, _di, _err)
 				}
 			case 0:
@@ -2359,13 +2193,7 @@ func (p *PhoneStateListenerProxy) OnSimultaneousCallingStateChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnSimultaneousCallingStateChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnSimultaneousCallingStateChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2381,6 +2209,14 @@ func (p *PhoneStateListenerProxy) OnCarrierRoamingNtnModeChanged(
 	ctx context.Context,
 	active bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCarrierRoamingNtnModeChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCarrierRoamingNtnModeChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCarrierRoamingNtnModeChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2388,19 +2224,13 @@ func (p *PhoneStateListenerProxy) OnCarrierRoamingNtnModeChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCarrierRoamingNtnModeChanged)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(active)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPhoneStateListener+"."+MethodIPhoneStateListenerOnCarrierRoamingNtnModeChanged, _di, _err)
 				}
 			case 0:
@@ -2408,13 +2238,7 @@ func (p *PhoneStateListenerProxy) OnCarrierRoamingNtnModeChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCarrierRoamingNtnModeChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnCarrierRoamingNtnModeChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2434,9 +2258,111 @@ type PhoneStateListenerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*PhoneStateListenerStub)(nil)
+var _ binder.MethodResolver = (*PhoneStateListenerStub)(nil)
 
 func (s *PhoneStateListenerStub) Descriptor() string {
 	return DescriptorIPhoneStateListener
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*PhoneStateListenerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIPhoneStateListener {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIPhoneStateListener, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIPhoneStateListenerOnServiceStateChanged:
+		return binder.MethodMetadata{Code: TransactionIPhoneStateListenerOnServiceStateChanged, Signature: []string{"Landroid/telephony/ServiceState;"}}, nil
+	case MethodIPhoneStateListenerOnSignalStrengthChanged:
+		return binder.MethodMetadata{Code: TransactionIPhoneStateListenerOnSignalStrengthChanged, Signature: []string{"I"}}, nil
+	case MethodIPhoneStateListenerOnMessageWaitingIndicatorChanged:
+		return binder.MethodMetadata{Code: TransactionIPhoneStateListenerOnMessageWaitingIndicatorChanged, Signature: []string{"Z"}}, nil
+	case MethodIPhoneStateListenerOnCallForwardingIndicatorChanged:
+		return binder.MethodMetadata{Code: TransactionIPhoneStateListenerOnCallForwardingIndicatorChanged, Signature: []string{"Z"}}, nil
+	case MethodIPhoneStateListenerOnCellLocationChanged:
+		return binder.MethodMetadata{Code: TransactionIPhoneStateListenerOnCellLocationChanged, Signature: []string{"Landroid/telephony/CellIdentity;"}}, nil
+	case MethodIPhoneStateListenerOnLegacyCallStateChanged:
+		return binder.MethodMetadata{Code: TransactionIPhoneStateListenerOnLegacyCallStateChanged, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodIPhoneStateListenerOnCallStateChanged:
+		return binder.MethodMetadata{Code: TransactionIPhoneStateListenerOnCallStateChanged, Signature: []string{"I"}}, nil
+	case MethodIPhoneStateListenerOnDataConnectionStateChanged:
+		return binder.MethodMetadata{Code: TransactionIPhoneStateListenerOnDataConnectionStateChanged, Signature: []string{"I", "I"}}, nil
+	case MethodIPhoneStateListenerOnDataActivity:
+		return binder.MethodMetadata{Code: TransactionIPhoneStateListenerOnDataActivity, Signature: []string{"I"}}, nil
+	case MethodIPhoneStateListenerOnSignalStrengthsChanged:
+		return binder.MethodMetadata{Code: TransactionIPhoneStateListenerOnSignalStrengthsChanged, Signature: []string{"Landroid/telephony/SignalStrength;"}}, nil
+	case MethodIPhoneStateListenerOnCellInfoChanged:
+		return binder.MethodMetadata{Code: TransactionIPhoneStateListenerOnCellInfoChanged, Signature: []string{"Ljava/util/List;"}}, nil
+	case MethodIPhoneStateListenerOnPreciseCallStateChanged:
+		return binder.MethodMetadata{Code: TransactionIPhoneStateListenerOnPreciseCallStateChanged, Signature: []string{"Landroid/telephony/PreciseCallState;"}}, nil
+	case MethodIPhoneStateListenerOnPreciseDataConnectionStateChanged:
+		return binder.MethodMetadata{Code: TransactionIPhoneStateListenerOnPreciseDataConnectionStateChanged, Signature: []string{"Landroid/telephony/PreciseDataConnectionState;"}}, nil
+	case MethodIPhoneStateListenerOnDataConnectionRealTimeInfoChanged:
+		return binder.MethodMetadata{Code: TransactionIPhoneStateListenerOnDataConnectionRealTimeInfoChanged, Signature: []string{"Landroid/telephony/DataConnectionRealTimeInfo;"}}, nil
+	case MethodIPhoneStateListenerOnSrvccStateChanged:
+		return binder.MethodMetadata{Code: TransactionIPhoneStateListenerOnSrvccStateChanged, Signature: []string{"I"}}, nil
+	case MethodIPhoneStateListenerOnVoiceActivationStateChanged:
+		return binder.MethodMetadata{Code: TransactionIPhoneStateListenerOnVoiceActivationStateChanged, Signature: []string{"I"}}, nil
+	case MethodIPhoneStateListenerOnDataActivationStateChanged:
+		return binder.MethodMetadata{Code: TransactionIPhoneStateListenerOnDataActivationStateChanged, Signature: []string{"I"}}, nil
+	case MethodIPhoneStateListenerOnOemHookRawEvent:
+		return binder.MethodMetadata{Code: TransactionIPhoneStateListenerOnOemHookRawEvent, Signature: []string{"[B"}}, nil
+	case MethodIPhoneStateListenerOnCarrierNetworkChange:
+		return binder.MethodMetadata{Code: TransactionIPhoneStateListenerOnCarrierNetworkChange, Signature: []string{"Z"}}, nil
+	case MethodIPhoneStateListenerOnUserMobileDataStateChanged:
+		return binder.MethodMetadata{Code: TransactionIPhoneStateListenerOnUserMobileDataStateChanged, Signature: []string{"Z"}}, nil
+	case MethodIPhoneStateListenerOnDisplayInfoChanged:
+		return binder.MethodMetadata{Code: TransactionIPhoneStateListenerOnDisplayInfoChanged, Signature: []string{"Landroid/telephony/TelephonyDisplayInfo;"}}, nil
+	case MethodIPhoneStateListenerOnPhoneCapabilityChanged:
+		return binder.MethodMetadata{Code: TransactionIPhoneStateListenerOnPhoneCapabilityChanged, Signature: []string{"Landroid/telephony/PhoneCapability;"}}, nil
+	case MethodIPhoneStateListenerOnActiveDataSubIdChanged:
+		return binder.MethodMetadata{Code: TransactionIPhoneStateListenerOnActiveDataSubIdChanged, Signature: []string{"I"}}, nil
+	case MethodIPhoneStateListenerOnRadioPowerStateChanged:
+		return binder.MethodMetadata{Code: TransactionIPhoneStateListenerOnRadioPowerStateChanged, Signature: []string{"I"}}, nil
+	case MethodIPhoneStateListenerOnCallStatesChanged:
+		return binder.MethodMetadata{Code: TransactionIPhoneStateListenerOnCallStatesChanged, Signature: []string{"Ljava/util/List;"}}, nil
+	case MethodIPhoneStateListenerOnEmergencyNumberListChanged:
+		return binder.MethodMetadata{Code: TransactionIPhoneStateListenerOnEmergencyNumberListChanged, Signature: []string{"Ljava/util/Map;"}}, nil
+	case MethodIPhoneStateListenerOnOutgoingEmergencyCall:
+		return binder.MethodMetadata{Code: TransactionIPhoneStateListenerOnOutgoingEmergencyCall, Signature: []string{"Landroid/telephony/emergency/EmergencyNumber;", "I"}}, nil
+	case MethodIPhoneStateListenerOnOutgoingEmergencySms:
+		return binder.MethodMetadata{Code: TransactionIPhoneStateListenerOnOutgoingEmergencySms, Signature: []string{"Landroid/telephony/emergency/EmergencyNumber;", "I"}}, nil
+	case MethodIPhoneStateListenerOnCallDisconnectCauseChanged:
+		return binder.MethodMetadata{Code: TransactionIPhoneStateListenerOnCallDisconnectCauseChanged, Signature: []string{"I", "I"}}, nil
+	case MethodIPhoneStateListenerOnImsCallDisconnectCauseChanged:
+		return binder.MethodMetadata{Code: TransactionIPhoneStateListenerOnImsCallDisconnectCauseChanged, Signature: []string{"Landroid/telephony/ims/ImsReasonInfo;"}}, nil
+	case MethodIPhoneStateListenerOnRegistrationFailed:
+		return binder.MethodMetadata{Code: TransactionIPhoneStateListenerOnRegistrationFailed, Signature: []string{"Landroid/telephony/CellIdentity;", "Ljava/lang/String;", "I", "I", "I"}}, nil
+	case MethodIPhoneStateListenerOnBarringInfoChanged:
+		return binder.MethodMetadata{Code: TransactionIPhoneStateListenerOnBarringInfoChanged, Signature: []string{"Landroid/telephony/BarringInfo;"}}, nil
+	case MethodIPhoneStateListenerOnPhysicalChannelConfigChanged:
+		return binder.MethodMetadata{Code: TransactionIPhoneStateListenerOnPhysicalChannelConfigChanged, Signature: []string{"Ljava/util/List;"}}, nil
+	case MethodIPhoneStateListenerOnDataEnabledChanged:
+		return binder.MethodMetadata{Code: TransactionIPhoneStateListenerOnDataEnabledChanged, Signature: []string{"Z", "I"}}, nil
+	case MethodIPhoneStateListenerOnAllowedNetworkTypesChanged:
+		return binder.MethodMetadata{Code: TransactionIPhoneStateListenerOnAllowedNetworkTypesChanged, Signature: []string{"I", "J"}}, nil
+	case MethodIPhoneStateListenerOnLinkCapacityEstimateChanged:
+		return binder.MethodMetadata{Code: TransactionIPhoneStateListenerOnLinkCapacityEstimateChanged, Signature: []string{"Ljava/util/List;"}}, nil
+	case MethodIPhoneStateListenerOnMediaQualityStatusChanged:
+		return binder.MethodMetadata{Code: TransactionIPhoneStateListenerOnMediaQualityStatusChanged, Signature: []string{"Landroid/telephony/ims/MediaQualityStatus;"}}, nil
+	case MethodIPhoneStateListenerOnCallBackModeStarted:
+		return binder.MethodMetadata{Code: TransactionIPhoneStateListenerOnCallBackModeStarted, Signature: []string{"I"}}, nil
+	case MethodIPhoneStateListenerOnCallBackModeStopped:
+		return binder.MethodMetadata{Code: TransactionIPhoneStateListenerOnCallBackModeStopped, Signature: []string{"I", "I"}}, nil
+	case MethodIPhoneStateListenerOnSimultaneousCallingStateChanged:
+		return binder.MethodMetadata{Code: TransactionIPhoneStateListenerOnSimultaneousCallingStateChanged, Signature: []string{"[I"}}, nil
+	case MethodIPhoneStateListenerOnCarrierRoamingNtnModeChanged:
+		return binder.MethodMetadata{Code: TransactionIPhoneStateListenerOnCarrierRoamingNtnModeChanged, Signature: []string{"Z"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *PhoneStateListenerStub) OnTransaction(

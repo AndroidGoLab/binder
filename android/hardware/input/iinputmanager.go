@@ -260,6 +260,14 @@ var _ IInputManager = (*InputManagerProxy)(nil)
 func (p *InputManagerProxy) GetVelocityTrackerStrategy(
 	ctx context.Context,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerGetVelocityTrackerStrategy)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetVelocityTrackerStrategy, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetVelocityTrackerStrategy, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -267,13 +275,18 @@ func (p *InputManagerProxy) GetVelocityTrackerStrategy(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerGetVelocityTrackerStrategy)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerGetVelocityTrackerStrategy, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetVelocityTrackerStrategy, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -305,31 +318,33 @@ func (p *InputManagerProxy) GetInputDevice(
 	ctx context.Context,
 	deviceId int32,
 ) (_result view.InputDevice, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerGetInputDevice)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetInputDevice, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetInputDevice, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetInputDevice, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerGetInputDevice)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(deviceId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetInputDevice, _di, _err)
 				}
 			case 0:
@@ -337,13 +352,7 @@ func (p *InputManagerProxy) GetInputDevice(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerGetInputDevice)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerGetInputDevice, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -387,6 +396,14 @@ func (p *InputManagerProxy) GetInputDevice(
 func (p *InputManagerProxy) GetInputDeviceIds(
 	ctx context.Context,
 ) (_result []int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerGetInputDeviceIds)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetInputDeviceIds, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetInputDeviceIds, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -394,13 +411,18 @@ func (p *InputManagerProxy) GetInputDeviceIds(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerGetInputDeviceIds)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerGetInputDeviceIds, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetInputDeviceIds, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -445,6 +467,14 @@ func (p *InputManagerProxy) IsInputDeviceEnabled(
 	ctx context.Context,
 	deviceId int32,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerIsInputDeviceEnabled)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerIsInputDeviceEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerIsInputDeviceEnabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -452,19 +482,13 @@ func (p *InputManagerProxy) IsInputDeviceEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerIsInputDeviceEnabled)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(deviceId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerIsInputDeviceEnabled, _di, _err)
 				}
 			case 0:
@@ -472,13 +496,7 @@ func (p *InputManagerProxy) IsInputDeviceEnabled(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerIsInputDeviceEnabled)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerIsInputDeviceEnabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -510,6 +528,14 @@ func (p *InputManagerProxy) EnableInputDevice(
 	ctx context.Context,
 	deviceId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerEnableInputDevice)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerEnableInputDevice, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerEnableInputDevice, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -517,19 +543,13 @@ func (p *InputManagerProxy) EnableInputDevice(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerEnableInputDevice)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(deviceId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerEnableInputDevice, _di, _err)
 				}
 			case 0:
@@ -537,13 +557,7 @@ func (p *InputManagerProxy) EnableInputDevice(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerEnableInputDevice)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerEnableInputDevice, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -570,6 +584,14 @@ func (p *InputManagerProxy) DisableInputDevice(
 	ctx context.Context,
 	deviceId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerDisableInputDevice)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerDisableInputDevice, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerDisableInputDevice, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -577,19 +599,13 @@ func (p *InputManagerProxy) DisableInputDevice(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerDisableInputDevice)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(deviceId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerDisableInputDevice, _di, _err)
 				}
 			case 0:
@@ -597,13 +613,7 @@ func (p *InputManagerProxy) DisableInputDevice(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerDisableInputDevice)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerDisableInputDevice, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -633,6 +643,14 @@ func (p *InputManagerProxy) HasKeys(
 	keyCodes []int32,
 	keyExistsLen int,
 ) (_result bool, _outKeyExists []bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerHasKeys)
+	if _err != nil {
+		return _result, _outKeyExists, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerHasKeys, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "[I", "[Z"}, _method.Signature, false)
+	if _err != nil {
+		return _result, _outKeyExists, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerHasKeys, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -640,15 +658,7 @@ func (p *InputManagerProxy) HasKeys(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerHasKeys)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"[I",
-		"[Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(deviceId)
 		_data.WriteInt32(sourceMask)
 		if keyCodes == nil {
@@ -661,11 +671,10 @@ func (p *InputManagerProxy) HasKeys(
 		}
 		_data.WriteInt32(int32(keyExistsLen))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, _outKeyExists, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerHasKeys, _di, _err)
 				}
 			case 0:
@@ -686,13 +695,7 @@ func (p *InputManagerProxy) HasKeys(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerHasKeys)
-	if _err != nil {
-		return _result, _outKeyExists, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerHasKeys, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -769,6 +772,14 @@ func (p *InputManagerProxy) GetKeyCodeForKeyLocation(
 	deviceId int32,
 	locationKeyCode int32,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerGetKeyCodeForKeyLocation)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyCodeForKeyLocation, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyCodeForKeyLocation, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -776,21 +787,14 @@ func (p *InputManagerProxy) GetKeyCodeForKeyLocation(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerGetKeyCodeForKeyLocation)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(deviceId)
 		_data.WriteInt32(locationKeyCode)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyCodeForKeyLocation, _di, _err)
 				}
 			case 0:
@@ -800,13 +804,7 @@ func (p *InputManagerProxy) GetKeyCodeForKeyLocation(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerGetKeyCodeForKeyLocation)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerGetKeyCodeForKeyLocation, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -838,31 +836,33 @@ func (p *InputManagerProxy) GetKeyCharacterMap(
 	ctx context.Context,
 	layoutDescriptor string,
 ) (_result view.KeyCharacterMap, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerGetKeyCharacterMap)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyCharacterMap, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyCharacterMap, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetKeyCharacterMap, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerGetKeyCharacterMap)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(layoutDescriptor)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyCharacterMap, _di, _err)
 				}
 			case 0:
@@ -870,13 +870,7 @@ func (p *InputManagerProxy) GetKeyCharacterMap(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerGetKeyCharacterMap)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerGetKeyCharacterMap, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -920,6 +914,14 @@ func (p *InputManagerProxy) GetKeyCharacterMap(
 func (p *InputManagerProxy) GetMousePointerSpeed(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerGetMousePointerSpeed)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetMousePointerSpeed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetMousePointerSpeed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -927,13 +929,18 @@ func (p *InputManagerProxy) GetMousePointerSpeed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerGetMousePointerSpeed)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerGetMousePointerSpeed, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetMousePointerSpeed, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -965,6 +972,14 @@ func (p *InputManagerProxy) TryPointerSpeed(
 	ctx context.Context,
 	speed int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerTryPointerSpeed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerTryPointerSpeed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerTryPointerSpeed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -972,19 +987,13 @@ func (p *InputManagerProxy) TryPointerSpeed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerTryPointerSpeed)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(speed)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerTryPointerSpeed, _di, _err)
 				}
 			case 0:
@@ -992,13 +1001,7 @@ func (p *InputManagerProxy) TryPointerSpeed(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerTryPointerSpeed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerTryPointerSpeed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1026,6 +1029,14 @@ func (p *InputManagerProxy) InjectInputEvent(
 	ev view.InputEvent,
 	mode int32,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerInjectInputEvent)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerInjectInputEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/InputEvent;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerInjectInputEvent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1033,24 +1044,17 @@ func (p *InputManagerProxy) InjectInputEvent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerInjectInputEvent)
-	_compiledDescs := []string{
-		"Landroid/view/InputEvent;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := ev.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(mode)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerInjectInputEvent, _di, _err)
 				}
 			case 0:
@@ -1063,13 +1067,7 @@ func (p *InputManagerProxy) InjectInputEvent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerInjectInputEvent)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerInjectInputEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1103,6 +1101,14 @@ func (p *InputManagerProxy) InjectInputEventToTarget(
 	mode int32,
 	targetUid int32,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerInjectInputEventToTarget)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerInjectInputEventToTarget, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/InputEvent;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerInjectInputEventToTarget, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1110,14 +1116,7 @@ func (p *InputManagerProxy) InjectInputEventToTarget(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerInjectInputEventToTarget)
-	_compiledDescs := []string{
-		"Landroid/view/InputEvent;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := ev.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -1125,11 +1124,10 @@ func (p *InputManagerProxy) InjectInputEventToTarget(
 		_data.WriteInt32(mode)
 		_data.WriteInt32(targetUid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerInjectInputEventToTarget, _di, _err)
 				}
 			case 0:
@@ -1144,13 +1142,7 @@ func (p *InputManagerProxy) InjectInputEventToTarget(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerInjectInputEventToTarget)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerInjectInputEventToTarget, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1182,6 +1174,14 @@ func (p *InputManagerProxy) VerifyInputEvent(
 	ctx context.Context,
 	ev view.InputEvent,
 ) (_result view.VerifiedInputEvent, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerVerifyInputEvent)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerVerifyInputEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/InputEvent;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerVerifyInputEvent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1189,22 +1189,16 @@ func (p *InputManagerProxy) VerifyInputEvent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerVerifyInputEvent)
-	_compiledDescs := []string{
-		"Landroid/view/InputEvent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := ev.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerVerifyInputEvent, _di, _err)
 				}
 			case 0:
@@ -1215,13 +1209,7 @@ func (p *InputManagerProxy) VerifyInputEvent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerVerifyInputEvent)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerVerifyInputEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1259,6 +1247,14 @@ func (p *InputManagerProxy) GetTouchCalibrationForInputDevice(
 	inputDeviceDescriptor string,
 	rotation int32,
 ) (_result TouchCalibration, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerGetTouchCalibrationForInputDevice)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetTouchCalibrationForInputDevice, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetTouchCalibrationForInputDevice, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1266,21 +1262,14 @@ func (p *InputManagerProxy) GetTouchCalibrationForInputDevice(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerGetTouchCalibrationForInputDevice)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(inputDeviceDescriptor)
 		_data.WriteInt32(rotation)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetTouchCalibrationForInputDevice, _di, _err)
 				}
 			case 0:
@@ -1290,13 +1279,7 @@ func (p *InputManagerProxy) GetTouchCalibrationForInputDevice(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerGetTouchCalibrationForInputDevice)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerGetTouchCalibrationForInputDevice, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1335,6 +1318,14 @@ func (p *InputManagerProxy) SetTouchCalibrationForInputDevice(
 	rotation int32,
 	calibration TouchCalibration,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerSetTouchCalibrationForInputDevice)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerSetTouchCalibrationForInputDevice, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Landroid/hardware/input/TouchCalibration;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerSetTouchCalibrationForInputDevice, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1342,14 +1333,7 @@ func (p *InputManagerProxy) SetTouchCalibrationForInputDevice(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerSetTouchCalibrationForInputDevice)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"Landroid/hardware/input/TouchCalibration;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(inputDeviceDescriptor)
 		_data.WriteInt32(rotation)
 		_data.WriteInt32(1)
@@ -1357,11 +1341,10 @@ func (p *InputManagerProxy) SetTouchCalibrationForInputDevice(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerSetTouchCalibrationForInputDevice, _di, _err)
 				}
 			case 0:
@@ -1376,13 +1359,7 @@ func (p *InputManagerProxy) SetTouchCalibrationForInputDevice(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerSetTouchCalibrationForInputDevice)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerSetTouchCalibrationForInputDevice, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1408,6 +1385,14 @@ func (p *InputManagerProxy) SetTouchCalibrationForInputDevice(
 func (p *InputManagerProxy) GetKeyboardLayouts(
 	ctx context.Context,
 ) (_result []KeyboardLayout, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerGetKeyboardLayouts)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayouts, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayouts, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1415,13 +1400,18 @@ func (p *InputManagerProxy) GetKeyboardLayouts(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerGetKeyboardLayouts)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerGetKeyboardLayouts, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayouts, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1471,6 +1461,14 @@ func (p *InputManagerProxy) GetKeyboardLayoutsForInputDevice(
 	ctx context.Context,
 	identifier InputDeviceIdentifier,
 ) (_result []KeyboardLayout, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerGetKeyboardLayoutsForInputDevice)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayoutsForInputDevice, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/input/InputDeviceIdentifier;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayoutsForInputDevice, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1478,22 +1476,16 @@ func (p *InputManagerProxy) GetKeyboardLayoutsForInputDevice(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerGetKeyboardLayoutsForInputDevice)
-	_compiledDescs := []string{
-		"Landroid/hardware/input/InputDeviceIdentifier;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := identifier.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayoutsForInputDevice, _di, _err)
 				}
 			case 0:
@@ -1504,13 +1496,7 @@ func (p *InputManagerProxy) GetKeyboardLayoutsForInputDevice(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerGetKeyboardLayoutsForInputDevice)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerGetKeyboardLayoutsForInputDevice, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1560,6 +1546,14 @@ func (p *InputManagerProxy) GetKeyboardLayout(
 	ctx context.Context,
 	keyboardLayoutDescriptor string,
 ) (_result KeyboardLayout, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerGetKeyboardLayout)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayout, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayout, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1567,19 +1561,13 @@ func (p *InputManagerProxy) GetKeyboardLayout(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerGetKeyboardLayout)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(keyboardLayoutDescriptor)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayout, _di, _err)
 				}
 			case 0:
@@ -1587,13 +1575,7 @@ func (p *InputManagerProxy) GetKeyboardLayout(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerGetKeyboardLayout)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerGetKeyboardLayout, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1630,6 +1612,14 @@ func (p *InputManagerProxy) GetCurrentKeyboardLayoutForInputDevice(
 	ctx context.Context,
 	identifier InputDeviceIdentifier,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerGetCurrentKeyboardLayoutForInputDevice)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetCurrentKeyboardLayoutForInputDevice, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/input/InputDeviceIdentifier;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetCurrentKeyboardLayoutForInputDevice, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1637,22 +1627,16 @@ func (p *InputManagerProxy) GetCurrentKeyboardLayoutForInputDevice(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerGetCurrentKeyboardLayoutForInputDevice)
-	_compiledDescs := []string{
-		"Landroid/hardware/input/InputDeviceIdentifier;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := identifier.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetCurrentKeyboardLayoutForInputDevice, _di, _err)
 				}
 			case 0:
@@ -1663,13 +1647,7 @@ func (p *InputManagerProxy) GetCurrentKeyboardLayoutForInputDevice(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerGetCurrentKeyboardLayoutForInputDevice)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerGetCurrentKeyboardLayoutForInputDevice, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1702,6 +1680,14 @@ func (p *InputManagerProxy) SetCurrentKeyboardLayoutForInputDevice(
 	identifier InputDeviceIdentifier,
 	keyboardLayoutDescriptor string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerSetCurrentKeyboardLayoutForInputDevice)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerSetCurrentKeyboardLayoutForInputDevice, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/input/InputDeviceIdentifier;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerSetCurrentKeyboardLayoutForInputDevice, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1709,24 +1695,17 @@ func (p *InputManagerProxy) SetCurrentKeyboardLayoutForInputDevice(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerSetCurrentKeyboardLayoutForInputDevice)
-	_compiledDescs := []string{
-		"Landroid/hardware/input/InputDeviceIdentifier;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := identifier.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(keyboardLayoutDescriptor)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerSetCurrentKeyboardLayoutForInputDevice, _di, _err)
 				}
 			case 0:
@@ -1739,13 +1718,7 @@ func (p *InputManagerProxy) SetCurrentKeyboardLayoutForInputDevice(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerSetCurrentKeyboardLayoutForInputDevice)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerSetCurrentKeyboardLayoutForInputDevice, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1772,6 +1745,14 @@ func (p *InputManagerProxy) GetEnabledKeyboardLayoutsForInputDevice(
 	ctx context.Context,
 	identifier InputDeviceIdentifier,
 ) (_result []string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerGetEnabledKeyboardLayoutsForInputDevice)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetEnabledKeyboardLayoutsForInputDevice, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/input/InputDeviceIdentifier;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetEnabledKeyboardLayoutsForInputDevice, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1779,22 +1760,16 @@ func (p *InputManagerProxy) GetEnabledKeyboardLayoutsForInputDevice(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerGetEnabledKeyboardLayoutsForInputDevice)
-	_compiledDescs := []string{
-		"Landroid/hardware/input/InputDeviceIdentifier;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := identifier.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetEnabledKeyboardLayoutsForInputDevice, _di, _err)
 				}
 			case 0:
@@ -1805,13 +1780,7 @@ func (p *InputManagerProxy) GetEnabledKeyboardLayoutsForInputDevice(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerGetEnabledKeyboardLayoutsForInputDevice)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerGetEnabledKeyboardLayoutsForInputDevice, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1857,6 +1826,14 @@ func (p *InputManagerProxy) AddKeyboardLayoutForInputDevice(
 	identifier InputDeviceIdentifier,
 	keyboardLayoutDescriptor string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerAddKeyboardLayoutForInputDevice)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerAddKeyboardLayoutForInputDevice, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/input/InputDeviceIdentifier;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerAddKeyboardLayoutForInputDevice, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1864,24 +1841,17 @@ func (p *InputManagerProxy) AddKeyboardLayoutForInputDevice(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerAddKeyboardLayoutForInputDevice)
-	_compiledDescs := []string{
-		"Landroid/hardware/input/InputDeviceIdentifier;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := identifier.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(keyboardLayoutDescriptor)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerAddKeyboardLayoutForInputDevice, _di, _err)
 				}
 			case 0:
@@ -1894,13 +1864,7 @@ func (p *InputManagerProxy) AddKeyboardLayoutForInputDevice(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerAddKeyboardLayoutForInputDevice)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerAddKeyboardLayoutForInputDevice, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1928,6 +1892,14 @@ func (p *InputManagerProxy) RemoveKeyboardLayoutForInputDevice(
 	identifier InputDeviceIdentifier,
 	keyboardLayoutDescriptor string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerRemoveKeyboardLayoutForInputDevice)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerRemoveKeyboardLayoutForInputDevice, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/input/InputDeviceIdentifier;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerRemoveKeyboardLayoutForInputDevice, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1935,24 +1907,17 @@ func (p *InputManagerProxy) RemoveKeyboardLayoutForInputDevice(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerRemoveKeyboardLayoutForInputDevice)
-	_compiledDescs := []string{
-		"Landroid/hardware/input/InputDeviceIdentifier;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := identifier.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(keyboardLayoutDescriptor)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerRemoveKeyboardLayoutForInputDevice, _di, _err)
 				}
 			case 0:
@@ -1965,13 +1930,7 @@ func (p *InputManagerProxy) RemoveKeyboardLayoutForInputDevice(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerRemoveKeyboardLayoutForInputDevice)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerRemoveKeyboardLayoutForInputDevice, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2000,6 +1959,15 @@ func (p *InputManagerProxy) GetKeyboardLayoutForInputDevice(
 	imeInfo inputmethod.InputMethodInfo,
 	imeSubtype inputmethod.InputMethodSubtype,
 ) (_result KeyboardLayoutSelectionResult, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerGetKeyboardLayoutForInputDevice)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayoutForInputDevice, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/input/InputDeviceIdentifier;", "I", "Landroid/view/inputmethod/InputMethodInfo;", "Landroid/view/inputmethod/InputMethodSubtype;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayoutForInputDevice, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2007,21 +1975,12 @@ func (p *InputManagerProxy) GetKeyboardLayoutForInputDevice(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayoutForInputDevice, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerGetKeyboardLayoutForInputDevice)
-	_compiledDescs := []string{
-		"Landroid/hardware/input/InputDeviceIdentifier;",
-		"I",
-		"Landroid/view/inputmethod/InputMethodInfo;",
-		"Landroid/view/inputmethod/InputMethodSubtype;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := identifier.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -2036,11 +1995,10 @@ func (p *InputManagerProxy) GetKeyboardLayoutForInputDevice(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayoutForInputDevice, _di, _err)
 				}
 			case 0:
@@ -2063,13 +2021,7 @@ func (p *InputManagerProxy) GetKeyboardLayoutForInputDevice(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerGetKeyboardLayoutForInputDevice)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerGetKeyboardLayoutForInputDevice, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2117,6 +2069,15 @@ func (p *InputManagerProxy) SetKeyboardLayoutForInputDevice(
 	imeSubtype inputmethod.InputMethodSubtype,
 	keyboardLayoutDescriptor string,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerSetKeyboardLayoutForInputDevice)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerSetKeyboardLayoutForInputDevice, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/input/InputDeviceIdentifier;", "I", "Landroid/view/inputmethod/InputMethodInfo;", "Landroid/view/inputmethod/InputMethodSubtype;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerSetKeyboardLayoutForInputDevice, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2124,22 +2085,12 @@ func (p *InputManagerProxy) SetKeyboardLayoutForInputDevice(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerSetKeyboardLayoutForInputDevice, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerSetKeyboardLayoutForInputDevice)
-	_compiledDescs := []string{
-		"Landroid/hardware/input/InputDeviceIdentifier;",
-		"I",
-		"Landroid/view/inputmethod/InputMethodInfo;",
-		"Landroid/view/inputmethod/InputMethodSubtype;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := identifier.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -2155,11 +2106,10 @@ func (p *InputManagerProxy) SetKeyboardLayoutForInputDevice(
 		}
 		_data.WriteString16(keyboardLayoutDescriptor)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerSetKeyboardLayoutForInputDevice, _di, _err)
 				}
 			case 0:
@@ -2184,13 +2134,7 @@ func (p *InputManagerProxy) SetKeyboardLayoutForInputDevice(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerSetKeyboardLayoutForInputDevice)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerSetKeyboardLayoutForInputDevice, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2227,6 +2171,15 @@ func (p *InputManagerProxy) GetKeyboardLayoutListForInputDevice(
 	imeInfo inputmethod.InputMethodInfo,
 	imeSubtype inputmethod.InputMethodSubtype,
 ) (_result []KeyboardLayout, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerGetKeyboardLayoutListForInputDevice)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayoutListForInputDevice, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/input/InputDeviceIdentifier;", "I", "Landroid/view/inputmethod/InputMethodInfo;", "Landroid/view/inputmethod/InputMethodSubtype;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayoutListForInputDevice, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2234,21 +2187,12 @@ func (p *InputManagerProxy) GetKeyboardLayoutListForInputDevice(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayoutListForInputDevice, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerGetKeyboardLayoutListForInputDevice)
-	_compiledDescs := []string{
-		"Landroid/hardware/input/InputDeviceIdentifier;",
-		"I",
-		"Landroid/view/inputmethod/InputMethodInfo;",
-		"Landroid/view/inputmethod/InputMethodSubtype;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := identifier.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -2263,11 +2207,10 @@ func (p *InputManagerProxy) GetKeyboardLayoutListForInputDevice(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetKeyboardLayoutListForInputDevice, _di, _err)
 				}
 			case 0:
@@ -2290,13 +2233,7 @@ func (p *InputManagerProxy) GetKeyboardLayoutListForInputDevice(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerGetKeyboardLayoutListForInputDevice)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerGetKeyboardLayoutListForInputDevice, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2355,6 +2292,14 @@ func (p *InputManagerProxy) RemapModifierKey(
 	fromKey int32,
 	toKey int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerRemapModifierKey)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerRemapModifierKey, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerRemapModifierKey, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2362,21 +2307,14 @@ func (p *InputManagerProxy) RemapModifierKey(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerRemapModifierKey)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(fromKey)
 		_data.WriteInt32(toKey)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerRemapModifierKey, _di, _err)
 				}
 			case 0:
@@ -2386,13 +2324,7 @@ func (p *InputManagerProxy) RemapModifierKey(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerRemapModifierKey)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerRemapModifierKey, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2418,6 +2350,14 @@ func (p *InputManagerProxy) RemapModifierKey(
 func (p *InputManagerProxy) ClearAllModifierKeyRemappings(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerClearAllModifierKeyRemappings)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerClearAllModifierKeyRemappings, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerClearAllModifierKeyRemappings, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2425,13 +2365,18 @@ func (p *InputManagerProxy) ClearAllModifierKeyRemappings(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerClearAllModifierKeyRemappings)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerClearAllModifierKeyRemappings, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerClearAllModifierKeyRemappings, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2457,6 +2402,14 @@ func (p *InputManagerProxy) ClearAllModifierKeyRemappings(
 func (p *InputManagerProxy) GetModifierKeyRemapping(
 	ctx context.Context,
 ) (_result map[any]any, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerGetModifierKeyRemapping)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetModifierKeyRemapping, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetModifierKeyRemapping, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2464,13 +2417,18 @@ func (p *InputManagerProxy) GetModifierKeyRemapping(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerGetModifierKeyRemapping)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerGetModifierKeyRemapping, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetModifierKeyRemapping, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2518,33 +2476,35 @@ func (p *InputManagerProxy) RegisterInputDevicesChangedListener(
 	ctx context.Context,
 	listener IInputDevicesChangedListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerRegisterInputDevicesChangedListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerRegisterInputDevicesChangedListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/input/IInputDevicesChangedListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerRegisterInputDevicesChangedListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerRegisterInputDevicesChangedListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerRegisterInputDevicesChangedListener)
-	_compiledDescs := []string{
-		"Landroid/hardware/input/IInputDevicesChangedListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerRegisterInputDevicesChangedListener, _di, _err)
 				}
 			case 0:
@@ -2554,13 +2514,7 @@ func (p *InputManagerProxy) RegisterInputDevicesChangedListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerRegisterInputDevicesChangedListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerRegisterInputDevicesChangedListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2594,6 +2548,14 @@ func (p *InputManagerProxy) RegisterInputDevicesChangedListener(
 func (p *InputManagerProxy) IsInTabletMode(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerIsInTabletMode)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerIsInTabletMode, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerIsInTabletMode, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2601,13 +2563,18 @@ func (p *InputManagerProxy) IsInTabletMode(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerIsInTabletMode)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerIsInTabletMode, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerIsInTabletMode, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2639,33 +2606,35 @@ func (p *InputManagerProxy) RegisterTabletModeChangedListener(
 	ctx context.Context,
 	listener ITabletModeChangedListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerRegisterTabletModeChangedListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerRegisterTabletModeChangedListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/input/ITabletModeChangedListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerRegisterTabletModeChangedListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerRegisterTabletModeChangedListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerRegisterTabletModeChangedListener)
-	_compiledDescs := []string{
-		"Landroid/hardware/input/ITabletModeChangedListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerRegisterTabletModeChangedListener, _di, _err)
 				}
 			case 0:
@@ -2675,13 +2644,7 @@ func (p *InputManagerProxy) RegisterTabletModeChangedListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerRegisterTabletModeChangedListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerRegisterTabletModeChangedListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2715,6 +2678,14 @@ func (p *InputManagerProxy) RegisterTabletModeChangedListener(
 func (p *InputManagerProxy) IsMicMuted(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerIsMicMuted)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerIsMicMuted, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerIsMicMuted, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2722,13 +2693,18 @@ func (p *InputManagerProxy) IsMicMuted(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerIsMicMuted)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerIsMicMuted, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerIsMicMuted, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2762,26 +2738,27 @@ func (p *InputManagerProxy) Vibrate(
 	effect os.VibrationEffect,
 	token binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerVibrate)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerVibrate, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/os/VibrationEffect;", "Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerVibrate, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerVibrate, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerVibrate)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/os/VibrationEffect;",
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(deviceId)
 		_data.WriteInt32(1)
 		if _err := effect.MarshalParcel(ctx, _data); _err != nil {
@@ -2791,11 +2768,10 @@ func (p *InputManagerProxy) Vibrate(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerVibrate, _di, _err)
 				}
 			case 0:
@@ -2812,13 +2788,7 @@ func (p *InputManagerProxy) Vibrate(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerVibrate)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerVibrate, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2855,26 +2825,27 @@ func (p *InputManagerProxy) VibrateCombined(
 	vibration os.CombinedVibration,
 	token binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerVibrateCombined)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerVibrateCombined, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/os/CombinedVibration;", "Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerVibrateCombined, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerVibrateCombined, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerVibrateCombined)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/os/CombinedVibration;",
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(deviceId)
 		_data.WriteInt32(1)
 		if _err := vibration.MarshalParcel(ctx, _data); _err != nil {
@@ -2884,11 +2855,10 @@ func (p *InputManagerProxy) VibrateCombined(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerVibrateCombined, _di, _err)
 				}
 			case 0:
@@ -2905,13 +2875,7 @@ func (p *InputManagerProxy) VibrateCombined(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerVibrateCombined)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerVibrateCombined, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2947,35 +2911,36 @@ func (p *InputManagerProxy) CancelVibrate(
 	deviceId int32,
 	token binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerCancelVibrate)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerCancelVibrate, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerCancelVibrate, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerCancelVibrate, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerCancelVibrate)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(deviceId)
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerCancelVibrate, _di, _err)
 				}
 			case 0:
@@ -2987,13 +2952,7 @@ func (p *InputManagerProxy) CancelVibrate(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerCancelVibrate)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerCancelVibrate, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3028,6 +2987,14 @@ func (p *InputManagerProxy) GetVibratorIds(
 	ctx context.Context,
 	deviceId int32,
 ) (_result []int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerGetVibratorIds)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetVibratorIds, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetVibratorIds, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3035,19 +3002,13 @@ func (p *InputManagerProxy) GetVibratorIds(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerGetVibratorIds)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(deviceId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetVibratorIds, _di, _err)
 				}
 			case 0:
@@ -3055,13 +3016,7 @@ func (p *InputManagerProxy) GetVibratorIds(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerGetVibratorIds)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerGetVibratorIds, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3106,6 +3061,14 @@ func (p *InputManagerProxy) IsVibrating(
 	ctx context.Context,
 	deviceId int32,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerIsVibrating)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerIsVibrating, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerIsVibrating, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3113,19 +3076,13 @@ func (p *InputManagerProxy) IsVibrating(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerIsVibrating)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(deviceId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerIsVibrating, _di, _err)
 				}
 			case 0:
@@ -3133,13 +3090,7 @@ func (p *InputManagerProxy) IsVibrating(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerIsVibrating)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerIsVibrating, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3172,35 +3123,36 @@ func (p *InputManagerProxy) RegisterVibratorStateListener(
 	deviceId int32,
 	listener os.IVibratorStateListener,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerRegisterVibratorStateListener)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerRegisterVibratorStateListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/os/IVibratorStateListener;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerRegisterVibratorStateListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerRegisterVibratorStateListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerRegisterVibratorStateListener)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/os/IVibratorStateListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(deviceId)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerRegisterVibratorStateListener, _di, _err)
 				}
 			case 0:
@@ -3212,13 +3164,7 @@ func (p *InputManagerProxy) RegisterVibratorStateListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerRegisterVibratorStateListener)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerRegisterVibratorStateListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3259,35 +3205,36 @@ func (p *InputManagerProxy) UnregisterVibratorStateListener(
 	deviceId int32,
 	listener os.IVibratorStateListener,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerUnregisterVibratorStateListener)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerUnregisterVibratorStateListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/os/IVibratorStateListener;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerUnregisterVibratorStateListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerUnregisterVibratorStateListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerUnregisterVibratorStateListener)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/os/IVibratorStateListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(deviceId)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerUnregisterVibratorStateListener, _di, _err)
 				}
 			case 0:
@@ -3299,13 +3246,7 @@ func (p *InputManagerProxy) UnregisterVibratorStateListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerUnregisterVibratorStateListener)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerUnregisterVibratorStateListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3345,6 +3286,14 @@ func (p *InputManagerProxy) GetBatteryState(
 	ctx context.Context,
 	deviceId int32,
 ) (_result IInputDeviceBatteryState, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerGetBatteryState)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetBatteryState, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetBatteryState, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3352,19 +3301,13 @@ func (p *InputManagerProxy) GetBatteryState(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerGetBatteryState)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(deviceId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetBatteryState, _di, _err)
 				}
 			case 0:
@@ -3372,13 +3315,7 @@ func (p *InputManagerProxy) GetBatteryState(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerGetBatteryState)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerGetBatteryState, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3415,6 +3352,14 @@ func (p *InputManagerProxy) SetPointerIconType(
 	ctx context.Context,
 	typeId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerSetPointerIconType)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerSetPointerIconType, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerSetPointerIconType, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3422,19 +3367,13 @@ func (p *InputManagerProxy) SetPointerIconType(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerSetPointerIconType)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(typeId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerSetPointerIconType, _di, _err)
 				}
 			case 0:
@@ -3442,13 +3381,7 @@ func (p *InputManagerProxy) SetPointerIconType(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerSetPointerIconType)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerSetPointerIconType, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3475,6 +3408,14 @@ func (p *InputManagerProxy) SetCustomPointerIcon(
 	ctx context.Context,
 	icon view.PointerIcon,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerSetCustomPointerIcon)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerSetCustomPointerIcon, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/PointerIcon;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerSetCustomPointerIcon, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3482,22 +3423,16 @@ func (p *InputManagerProxy) SetCustomPointerIcon(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerSetCustomPointerIcon)
-	_compiledDescs := []string{
-		"Landroid/view/PointerIcon;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := icon.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerSetCustomPointerIcon, _di, _err)
 				}
 			case 0:
@@ -3508,13 +3443,7 @@ func (p *InputManagerProxy) SetCustomPointerIcon(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerSetCustomPointerIcon)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerSetCustomPointerIcon, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3545,28 +3474,27 @@ func (p *InputManagerProxy) SetPointerIcon(
 	pointerId int32,
 	inputToken binder.IBinder,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerSetPointerIcon)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerSetPointerIcon, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/PointerIcon;", "I", "I", "I", "Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerSetPointerIcon, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerSetPointerIcon, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerSetPointerIcon)
-	_compiledDescs := []string{
-		"Landroid/view/PointerIcon;",
-		"I",
-		"I",
-		"I",
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := icon.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -3578,11 +3506,10 @@ func (p *InputManagerProxy) SetPointerIcon(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerSetPointerIcon, _di, _err)
 				}
 			case 0:
@@ -3603,13 +3530,7 @@ func (p *InputManagerProxy) SetPointerIcon(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerSetPointerIcon)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerSetPointerIcon, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3650,35 +3571,36 @@ func (p *InputManagerProxy) RequestPointerCapture(
 	inputChannelToken binder.IBinder,
 	enabled bool,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerRequestPointerCapture)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerRequestPointerCapture, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerRequestPointerCapture, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerRequestPointerCapture, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerRequestPointerCapture)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, inputChannelToken, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerRequestPointerCapture, _di, _err)
 				}
 			case 0:
@@ -3690,13 +3612,7 @@ func (p *InputManagerProxy) RequestPointerCapture(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerRequestPointerCapture)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerRequestPointerCapture, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3714,37 +3630,37 @@ func (p *InputManagerProxy) MonitorGestureInput(
 	name string,
 	displayId int32,
 ) (_result view.InputMonitor, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerMonitorGestureInput)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerMonitorGestureInput, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerMonitorGestureInput, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerMonitorGestureInput, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerMonitorGestureInput)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(name)
 		_data.WriteInt32(displayId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerMonitorGestureInput, _di, _err)
 				}
 			case 0:
@@ -3758,13 +3674,7 @@ func (p *InputManagerProxy) MonitorGestureInput(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerMonitorGestureInput)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerMonitorGestureInput, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3810,6 +3720,14 @@ func (p *InputManagerProxy) AddPortAssociation(
 	inputPort string,
 	displayPort int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerAddPortAssociation)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerAddPortAssociation, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerAddPortAssociation, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3817,21 +3735,14 @@ func (p *InputManagerProxy) AddPortAssociation(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerAddPortAssociation)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(inputPort)
 		_data.WriteInt32(displayPort)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerAddPortAssociation, _di, _err)
 				}
 			case 0:
@@ -3841,13 +3752,7 @@ func (p *InputManagerProxy) AddPortAssociation(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerAddPortAssociation)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerAddPortAssociation, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3874,6 +3779,14 @@ func (p *InputManagerProxy) RemovePortAssociation(
 	ctx context.Context,
 	inputPort string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerRemovePortAssociation)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerRemovePortAssociation, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerRemovePortAssociation, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3881,19 +3794,13 @@ func (p *InputManagerProxy) RemovePortAssociation(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerRemovePortAssociation)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(inputPort)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerRemovePortAssociation, _di, _err)
 				}
 			case 0:
@@ -3901,13 +3808,7 @@ func (p *InputManagerProxy) RemovePortAssociation(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerRemovePortAssociation)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerRemovePortAssociation, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3935,6 +3836,14 @@ func (p *InputManagerProxy) AddUniqueIdAssociation(
 	inputPort string,
 	displayUniqueId string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerAddUniqueIdAssociation)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerAddUniqueIdAssociation, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerAddUniqueIdAssociation, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3942,21 +3851,14 @@ func (p *InputManagerProxy) AddUniqueIdAssociation(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerAddUniqueIdAssociation)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(inputPort)
 		_data.WriteString16(displayUniqueId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerAddUniqueIdAssociation, _di, _err)
 				}
 			case 0:
@@ -3966,13 +3868,7 @@ func (p *InputManagerProxy) AddUniqueIdAssociation(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerAddUniqueIdAssociation)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerAddUniqueIdAssociation, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3999,6 +3895,14 @@ func (p *InputManagerProxy) RemoveUniqueIdAssociation(
 	ctx context.Context,
 	inputPort string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerRemoveUniqueIdAssociation)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerRemoveUniqueIdAssociation, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerRemoveUniqueIdAssociation, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4006,19 +3910,13 @@ func (p *InputManagerProxy) RemoveUniqueIdAssociation(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerRemoveUniqueIdAssociation)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(inputPort)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerRemoveUniqueIdAssociation, _di, _err)
 				}
 			case 0:
@@ -4026,13 +3924,7 @@ func (p *InputManagerProxy) RemoveUniqueIdAssociation(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerRemoveUniqueIdAssociation)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerRemoveUniqueIdAssociation, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4059,6 +3951,14 @@ func (p *InputManagerProxy) GetSensorList(
 	ctx context.Context,
 	deviceId int32,
 ) (_result []InputSensorInfo, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerGetSensorList)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetSensorList, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetSensorList, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4066,19 +3966,13 @@ func (p *InputManagerProxy) GetSensorList(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerGetSensorList)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(deviceId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetSensorList, _di, _err)
 				}
 			case 0:
@@ -4086,13 +3980,7 @@ func (p *InputManagerProxy) GetSensorList(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerGetSensorList)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerGetSensorList, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4142,33 +4030,35 @@ func (p *InputManagerProxy) RegisterSensorListener(
 	ctx context.Context,
 	listener IInputSensorEventListener,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerRegisterSensorListener)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerRegisterSensorListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/input/IInputSensorEventListener;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerRegisterSensorListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerRegisterSensorListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerRegisterSensorListener)
-	_compiledDescs := []string{
-		"Landroid/hardware/input/IInputSensorEventListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerRegisterSensorListener, _di, _err)
 				}
 			case 0:
@@ -4178,13 +4068,7 @@ func (p *InputManagerProxy) RegisterSensorListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerRegisterSensorListener)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerRegisterSensorListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4224,33 +4108,35 @@ func (p *InputManagerProxy) UnregisterSensorListener(
 	ctx context.Context,
 	listener IInputSensorEventListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerUnregisterSensorListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerUnregisterSensorListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/input/IInputSensorEventListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerUnregisterSensorListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerUnregisterSensorListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerUnregisterSensorListener)
-	_compiledDescs := []string{
-		"Landroid/hardware/input/IInputSensorEventListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerUnregisterSensorListener, _di, _err)
 				}
 			case 0:
@@ -4260,13 +4146,7 @@ func (p *InputManagerProxy) UnregisterSensorListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerUnregisterSensorListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerUnregisterSensorListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4304,6 +4184,14 @@ func (p *InputManagerProxy) EnableSensor(
 	samplingPeriodUs int32,
 	maxBatchReportLatencyUs int32,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerEnableSensor)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerEnableSensor, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerEnableSensor, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4311,25 +4199,16 @@ func (p *InputManagerProxy) EnableSensor(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerEnableSensor)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(deviceId)
 		_data.WriteInt32(sensorType)
 		_data.WriteInt32(samplingPeriodUs)
 		_data.WriteInt32(maxBatchReportLatencyUs)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerEnableSensor, _di, _err)
 				}
 			case 0:
@@ -4343,13 +4222,7 @@ func (p *InputManagerProxy) EnableSensor(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerEnableSensor)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerEnableSensor, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4382,6 +4255,14 @@ func (p *InputManagerProxy) DisableSensor(
 	deviceId int32,
 	sensorType int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerDisableSensor)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerDisableSensor, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerDisableSensor, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4389,21 +4270,14 @@ func (p *InputManagerProxy) DisableSensor(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerDisableSensor)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(deviceId)
 		_data.WriteInt32(sensorType)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerDisableSensor, _di, _err)
 				}
 			case 0:
@@ -4413,13 +4287,7 @@ func (p *InputManagerProxy) DisableSensor(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerDisableSensor)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerDisableSensor, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4447,6 +4315,14 @@ func (p *InputManagerProxy) FlushSensor(
 	deviceId int32,
 	sensorType int32,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerFlushSensor)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerFlushSensor, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerFlushSensor, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4454,21 +4330,14 @@ func (p *InputManagerProxy) FlushSensor(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerFlushSensor)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(deviceId)
 		_data.WriteInt32(sensorType)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerFlushSensor, _di, _err)
 				}
 			case 0:
@@ -4478,13 +4347,7 @@ func (p *InputManagerProxy) FlushSensor(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerFlushSensor)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerFlushSensor, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4516,6 +4379,14 @@ func (p *InputManagerProxy) GetLights(
 	ctx context.Context,
 	deviceId int32,
 ) (_result []lights.Light, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerGetLights)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetLights, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetLights, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4523,19 +4394,13 @@ func (p *InputManagerProxy) GetLights(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerGetLights)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(deviceId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetLights, _di, _err)
 				}
 			case 0:
@@ -4543,13 +4408,7 @@ func (p *InputManagerProxy) GetLights(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerGetLights)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerGetLights, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4600,6 +4459,14 @@ func (p *InputManagerProxy) GetLightState(
 	deviceId int32,
 	lightId int32,
 ) (_result lights.LightState, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerGetLightState)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetLightState, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetLightState, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4607,21 +4474,14 @@ func (p *InputManagerProxy) GetLightState(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerGetLightState)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(deviceId)
 		_data.WriteInt32(lightId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetLightState, _di, _err)
 				}
 			case 0:
@@ -4631,13 +4491,7 @@ func (p *InputManagerProxy) GetLightState(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerGetLightState)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerGetLightState, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4677,27 +4531,27 @@ func (p *InputManagerProxy) SetLightStates(
 	states []lights.LightState,
 	token binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerSetLightStates)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerSetLightStates, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "[I", "[Landroid/hardware/lights/LightState;", "Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerSetLightStates, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerSetLightStates, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerSetLightStates)
-	_compiledDescs := []string{
-		"I",
-		"[I",
-		"[Landroid/hardware/lights/LightState;",
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(deviceId)
 		if lightIds == nil {
 			_data.WriteInt32(-1)
@@ -4722,11 +4576,10 @@ func (p *InputManagerProxy) SetLightStates(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerSetLightStates, _di, _err)
 				}
 			case 0:
@@ -4759,13 +4612,7 @@ func (p *InputManagerProxy) SetLightStates(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerSetLightStates)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerSetLightStates, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4802,37 +4649,37 @@ func (p *InputManagerProxy) OpenLightSession(
 	opPkg string,
 	token binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerOpenLightSession)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerOpenLightSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerOpenLightSession, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerOpenLightSession, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerOpenLightSession)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(deviceId)
 		_data.WriteString16(opPkg)
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerOpenLightSession, _di, _err)
 				}
 			case 0:
@@ -4846,13 +4693,7 @@ func (p *InputManagerProxy) OpenLightSession(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerOpenLightSession)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerOpenLightSession, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4888,35 +4729,36 @@ func (p *InputManagerProxy) CloseLightSession(
 	deviceId int32,
 	token binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerCloseLightSession)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerCloseLightSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerCloseLightSession, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerCloseLightSession, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerCloseLightSession)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(deviceId)
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerCloseLightSession, _di, _err)
 				}
 			case 0:
@@ -4928,13 +4770,7 @@ func (p *InputManagerProxy) CloseLightSession(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerCloseLightSession)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerCloseLightSession, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4968,6 +4804,14 @@ func (p *InputManagerProxy) CloseLightSession(
 func (p *InputManagerProxy) CancelCurrentTouch(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerCancelCurrentTouch)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerCancelCurrentTouch, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerCancelCurrentTouch, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4975,13 +4819,18 @@ func (p *InputManagerProxy) CancelCurrentTouch(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerCancelCurrentTouch)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerCancelCurrentTouch, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerCancelCurrentTouch, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -5009,35 +4858,36 @@ func (p *InputManagerProxy) RegisterBatteryListener(
 	deviceId int32,
 	listener IInputDeviceBatteryListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerRegisterBatteryListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerRegisterBatteryListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/hardware/input/IInputDeviceBatteryListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerRegisterBatteryListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerRegisterBatteryListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerRegisterBatteryListener)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/hardware/input/IInputDeviceBatteryListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(deviceId)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerRegisterBatteryListener, _di, _err)
 				}
 			case 0:
@@ -5049,13 +4899,7 @@ func (p *InputManagerProxy) RegisterBatteryListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerRegisterBatteryListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerRegisterBatteryListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -5091,35 +4935,36 @@ func (p *InputManagerProxy) UnregisterBatteryListener(
 	deviceId int32,
 	listener IInputDeviceBatteryListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerUnregisterBatteryListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerUnregisterBatteryListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/hardware/input/IInputDeviceBatteryListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerUnregisterBatteryListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerUnregisterBatteryListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerUnregisterBatteryListener)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/hardware/input/IInputDeviceBatteryListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(deviceId)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerUnregisterBatteryListener, _di, _err)
 				}
 			case 0:
@@ -5131,13 +4976,7 @@ func (p *InputManagerProxy) UnregisterBatteryListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerUnregisterBatteryListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerUnregisterBatteryListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -5172,6 +5011,14 @@ func (p *InputManagerProxy) GetInputDeviceBluetoothAddress(
 	ctx context.Context,
 	deviceId int32,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerGetInputDeviceBluetoothAddress)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetInputDeviceBluetoothAddress, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetInputDeviceBluetoothAddress, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -5179,19 +5026,13 @@ func (p *InputManagerProxy) GetInputDeviceBluetoothAddress(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerGetInputDeviceBluetoothAddress)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(deviceId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetInputDeviceBluetoothAddress, _di, _err)
 				}
 			case 0:
@@ -5199,13 +5040,7 @@ func (p *InputManagerProxy) GetInputDeviceBluetoothAddress(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerGetInputDeviceBluetoothAddress)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerGetInputDeviceBluetoothAddress, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -5237,33 +5072,35 @@ func (p *InputManagerProxy) PilferPointers(
 	ctx context.Context,
 	inputChannelToken binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerPilferPointers)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerPilferPointers, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerPilferPointers, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerPilferPointers, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerPilferPointers)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, inputChannelToken, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerPilferPointers, _di, _err)
 				}
 			case 0:
@@ -5273,13 +5110,7 @@ func (p *InputManagerProxy) PilferPointers(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerPilferPointers)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerPilferPointers, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -5314,33 +5145,35 @@ func (p *InputManagerProxy) RegisterKeyboardBacklightListener(
 	ctx context.Context,
 	listener IKeyboardBacklightListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerRegisterKeyboardBacklightListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerRegisterKeyboardBacklightListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/input/IKeyboardBacklightListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerRegisterKeyboardBacklightListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerRegisterKeyboardBacklightListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerRegisterKeyboardBacklightListener)
-	_compiledDescs := []string{
-		"Landroid/hardware/input/IKeyboardBacklightListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerRegisterKeyboardBacklightListener, _di, _err)
 				}
 			case 0:
@@ -5350,13 +5183,7 @@ func (p *InputManagerProxy) RegisterKeyboardBacklightListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerRegisterKeyboardBacklightListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerRegisterKeyboardBacklightListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -5391,33 +5218,35 @@ func (p *InputManagerProxy) UnregisterKeyboardBacklightListener(
 	ctx context.Context,
 	listener IKeyboardBacklightListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerUnregisterKeyboardBacklightListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerUnregisterKeyboardBacklightListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/input/IKeyboardBacklightListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerUnregisterKeyboardBacklightListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerUnregisterKeyboardBacklightListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerUnregisterKeyboardBacklightListener)
-	_compiledDescs := []string{
-		"Landroid/hardware/input/IKeyboardBacklightListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerUnregisterKeyboardBacklightListener, _di, _err)
 				}
 			case 0:
@@ -5427,13 +5256,7 @@ func (p *InputManagerProxy) UnregisterKeyboardBacklightListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerUnregisterKeyboardBacklightListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerUnregisterKeyboardBacklightListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -5468,6 +5291,14 @@ func (p *InputManagerProxy) GetHostUsiVersionFromDisplayConfig(
 	ctx context.Context,
 	displayId int32,
 ) (_result HostUsiVersion, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerGetHostUsiVersionFromDisplayConfig)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetHostUsiVersionFromDisplayConfig, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerGetHostUsiVersionFromDisplayConfig, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -5475,19 +5306,13 @@ func (p *InputManagerProxy) GetHostUsiVersionFromDisplayConfig(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerGetHostUsiVersionFromDisplayConfig)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(displayId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerGetHostUsiVersionFromDisplayConfig, _di, _err)
 				}
 			case 0:
@@ -5495,13 +5320,7 @@ func (p *InputManagerProxy) GetHostUsiVersionFromDisplayConfig(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerGetHostUsiVersionFromDisplayConfig)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerGetHostUsiVersionFromDisplayConfig, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -5538,33 +5357,35 @@ func (p *InputManagerProxy) RegisterStickyModifierStateListener(
 	ctx context.Context,
 	listener IStickyModifierStateListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerRegisterStickyModifierStateListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerRegisterStickyModifierStateListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/input/IStickyModifierStateListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerRegisterStickyModifierStateListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerRegisterStickyModifierStateListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerRegisterStickyModifierStateListener)
-	_compiledDescs := []string{
-		"Landroid/hardware/input/IStickyModifierStateListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerRegisterStickyModifierStateListener, _di, _err)
 				}
 			case 0:
@@ -5574,13 +5395,7 @@ func (p *InputManagerProxy) RegisterStickyModifierStateListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerRegisterStickyModifierStateListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerRegisterStickyModifierStateListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -5615,33 +5430,35 @@ func (p *InputManagerProxy) UnregisterStickyModifierStateListener(
 	ctx context.Context,
 	listener IStickyModifierStateListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputManager, MethodIInputManagerUnregisterStickyModifierStateListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInputManager+"."+MethodIInputManagerUnregisterStickyModifierStateListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/input/IStickyModifierStateListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInputManager+"."+MethodIInputManagerUnregisterStickyModifierStateListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputManager+"."+MethodIInputManagerUnregisterStickyModifierStateListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIInputManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerUnregisterStickyModifierStateListener)
-	_compiledDescs := []string{
-		"Landroid/hardware/input/IStickyModifierStateListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputManager+"."+MethodIInputManagerUnregisterStickyModifierStateListener, _di, _err)
 				}
 			case 0:
@@ -5651,13 +5468,7 @@ func (p *InputManagerProxy) UnregisterStickyModifierStateListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputManager, MethodIInputManagerUnregisterStickyModifierStateListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputManager, MethodIInputManagerUnregisterStickyModifierStateListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -5696,9 +5507,173 @@ type InputManagerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*InputManagerStub)(nil)
+var _ binder.MethodResolver = (*InputManagerStub)(nil)
 
 func (s *InputManagerStub) Descriptor() string {
 	return DescriptorIInputManager
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*InputManagerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIInputManager {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIInputManager, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIInputManagerGetVelocityTrackerStrategy:
+		return binder.MethodMetadata{Code: TransactionIInputManagerGetVelocityTrackerStrategy, Signature: []string{}}, nil
+	case MethodIInputManagerGetInputDevice:
+		return binder.MethodMetadata{Code: TransactionIInputManagerGetInputDevice, Signature: []string{"I"}}, nil
+	case MethodIInputManagerGetInputDeviceIds:
+		return binder.MethodMetadata{Code: TransactionIInputManagerGetInputDeviceIds, Signature: []string{}}, nil
+	case MethodIInputManagerIsInputDeviceEnabled:
+		return binder.MethodMetadata{Code: TransactionIInputManagerIsInputDeviceEnabled, Signature: []string{"I"}}, nil
+	case MethodIInputManagerEnableInputDevice:
+		return binder.MethodMetadata{Code: TransactionIInputManagerEnableInputDevice, Signature: []string{"I"}}, nil
+	case MethodIInputManagerDisableInputDevice:
+		return binder.MethodMetadata{Code: TransactionIInputManagerDisableInputDevice, Signature: []string{"I"}}, nil
+	case MethodIInputManagerHasKeys:
+		return binder.MethodMetadata{Code: TransactionIInputManagerHasKeys, Signature: []string{"I", "I", "[I", "[Z"}}, nil
+	case MethodIInputManagerGetKeyCodeForKeyLocation:
+		return binder.MethodMetadata{Code: TransactionIInputManagerGetKeyCodeForKeyLocation, Signature: []string{"I", "I"}}, nil
+	case MethodIInputManagerGetKeyCharacterMap:
+		return binder.MethodMetadata{Code: TransactionIInputManagerGetKeyCharacterMap, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIInputManagerGetMousePointerSpeed:
+		return binder.MethodMetadata{Code: TransactionIInputManagerGetMousePointerSpeed, Signature: []string{}}, nil
+	case MethodIInputManagerTryPointerSpeed:
+		return binder.MethodMetadata{Code: TransactionIInputManagerTryPointerSpeed, Signature: []string{"I"}}, nil
+	case MethodIInputManagerInjectInputEvent:
+		return binder.MethodMetadata{Code: TransactionIInputManagerInjectInputEvent, Signature: []string{"Landroid/view/InputEvent;", "I"}}, nil
+	case MethodIInputManagerInjectInputEventToTarget:
+		return binder.MethodMetadata{Code: TransactionIInputManagerInjectInputEventToTarget, Signature: []string{"Landroid/view/InputEvent;", "I", "I"}}, nil
+	case MethodIInputManagerVerifyInputEvent:
+		return binder.MethodMetadata{Code: TransactionIInputManagerVerifyInputEvent, Signature: []string{"Landroid/view/InputEvent;"}}, nil
+	case MethodIInputManagerGetTouchCalibrationForInputDevice:
+		return binder.MethodMetadata{Code: TransactionIInputManagerGetTouchCalibrationForInputDevice, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIInputManagerSetTouchCalibrationForInputDevice:
+		return binder.MethodMetadata{Code: TransactionIInputManagerSetTouchCalibrationForInputDevice, Signature: []string{"Ljava/lang/String;", "I", "Landroid/hardware/input/TouchCalibration;"}}, nil
+	case MethodIInputManagerGetKeyboardLayouts:
+		return binder.MethodMetadata{Code: TransactionIInputManagerGetKeyboardLayouts, Signature: []string{}}, nil
+	case MethodIInputManagerGetKeyboardLayoutsForInputDevice:
+		return binder.MethodMetadata{Code: TransactionIInputManagerGetKeyboardLayoutsForInputDevice, Signature: []string{"Landroid/hardware/input/InputDeviceIdentifier;"}}, nil
+	case MethodIInputManagerGetKeyboardLayout:
+		return binder.MethodMetadata{Code: TransactionIInputManagerGetKeyboardLayout, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIInputManagerGetCurrentKeyboardLayoutForInputDevice:
+		return binder.MethodMetadata{Code: TransactionIInputManagerGetCurrentKeyboardLayoutForInputDevice, Signature: []string{"Landroid/hardware/input/InputDeviceIdentifier;"}}, nil
+	case MethodIInputManagerSetCurrentKeyboardLayoutForInputDevice:
+		return binder.MethodMetadata{Code: TransactionIInputManagerSetCurrentKeyboardLayoutForInputDevice, Signature: []string{"Landroid/hardware/input/InputDeviceIdentifier;", "Ljava/lang/String;"}}, nil
+	case MethodIInputManagerGetEnabledKeyboardLayoutsForInputDevice:
+		return binder.MethodMetadata{Code: TransactionIInputManagerGetEnabledKeyboardLayoutsForInputDevice, Signature: []string{"Landroid/hardware/input/InputDeviceIdentifier;"}}, nil
+	case MethodIInputManagerAddKeyboardLayoutForInputDevice:
+		return binder.MethodMetadata{Code: TransactionIInputManagerAddKeyboardLayoutForInputDevice, Signature: []string{"Landroid/hardware/input/InputDeviceIdentifier;", "Ljava/lang/String;"}}, nil
+	case MethodIInputManagerRemoveKeyboardLayoutForInputDevice:
+		return binder.MethodMetadata{Code: TransactionIInputManagerRemoveKeyboardLayoutForInputDevice, Signature: []string{"Landroid/hardware/input/InputDeviceIdentifier;", "Ljava/lang/String;"}}, nil
+	case MethodIInputManagerGetKeyboardLayoutForInputDevice:
+		return binder.MethodMetadata{Code: TransactionIInputManagerGetKeyboardLayoutForInputDevice, Signature: []string{"Landroid/hardware/input/InputDeviceIdentifier;", "I", "Landroid/view/inputmethod/InputMethodInfo;", "Landroid/view/inputmethod/InputMethodSubtype;"}}, nil
+	case MethodIInputManagerSetKeyboardLayoutForInputDevice:
+		return binder.MethodMetadata{Code: TransactionIInputManagerSetKeyboardLayoutForInputDevice, Signature: []string{"Landroid/hardware/input/InputDeviceIdentifier;", "I", "Landroid/view/inputmethod/InputMethodInfo;", "Landroid/view/inputmethod/InputMethodSubtype;", "Ljava/lang/String;"}}, nil
+	case MethodIInputManagerGetKeyboardLayoutListForInputDevice:
+		return binder.MethodMetadata{Code: TransactionIInputManagerGetKeyboardLayoutListForInputDevice, Signature: []string{"Landroid/hardware/input/InputDeviceIdentifier;", "I", "Landroid/view/inputmethod/InputMethodInfo;", "Landroid/view/inputmethod/InputMethodSubtype;"}}, nil
+	case MethodIInputManagerRemapModifierKey:
+		return binder.MethodMetadata{Code: TransactionIInputManagerRemapModifierKey, Signature: []string{"I", "I"}}, nil
+	case MethodIInputManagerClearAllModifierKeyRemappings:
+		return binder.MethodMetadata{Code: TransactionIInputManagerClearAllModifierKeyRemappings, Signature: []string{}}, nil
+	case MethodIInputManagerGetModifierKeyRemapping:
+		return binder.MethodMetadata{Code: TransactionIInputManagerGetModifierKeyRemapping, Signature: []string{}}, nil
+	case MethodIInputManagerRegisterInputDevicesChangedListener:
+		return binder.MethodMetadata{Code: TransactionIInputManagerRegisterInputDevicesChangedListener, Signature: []string{"Landroid/hardware/input/IInputDevicesChangedListener;"}}, nil
+	case MethodIInputManagerIsInTabletMode:
+		return binder.MethodMetadata{Code: TransactionIInputManagerIsInTabletMode, Signature: []string{}}, nil
+	case MethodIInputManagerRegisterTabletModeChangedListener:
+		return binder.MethodMetadata{Code: TransactionIInputManagerRegisterTabletModeChangedListener, Signature: []string{"Landroid/hardware/input/ITabletModeChangedListener;"}}, nil
+	case MethodIInputManagerIsMicMuted:
+		return binder.MethodMetadata{Code: TransactionIInputManagerIsMicMuted, Signature: []string{}}, nil
+	case MethodIInputManagerVibrate:
+		return binder.MethodMetadata{Code: TransactionIInputManagerVibrate, Signature: []string{"I", "Landroid/os/VibrationEffect;", "Landroid/os/IBinder;"}}, nil
+	case MethodIInputManagerVibrateCombined:
+		return binder.MethodMetadata{Code: TransactionIInputManagerVibrateCombined, Signature: []string{"I", "Landroid/os/CombinedVibration;", "Landroid/os/IBinder;"}}, nil
+	case MethodIInputManagerCancelVibrate:
+		return binder.MethodMetadata{Code: TransactionIInputManagerCancelVibrate, Signature: []string{"I", "Landroid/os/IBinder;"}}, nil
+	case MethodIInputManagerGetVibratorIds:
+		return binder.MethodMetadata{Code: TransactionIInputManagerGetVibratorIds, Signature: []string{"I"}}, nil
+	case MethodIInputManagerIsVibrating:
+		return binder.MethodMetadata{Code: TransactionIInputManagerIsVibrating, Signature: []string{"I"}}, nil
+	case MethodIInputManagerRegisterVibratorStateListener:
+		return binder.MethodMetadata{Code: TransactionIInputManagerRegisterVibratorStateListener, Signature: []string{"I", "Landroid/os/IVibratorStateListener;"}}, nil
+	case MethodIInputManagerUnregisterVibratorStateListener:
+		return binder.MethodMetadata{Code: TransactionIInputManagerUnregisterVibratorStateListener, Signature: []string{"I", "Landroid/os/IVibratorStateListener;"}}, nil
+	case MethodIInputManagerGetBatteryState:
+		return binder.MethodMetadata{Code: TransactionIInputManagerGetBatteryState, Signature: []string{"I"}}, nil
+	case MethodIInputManagerSetPointerIconType:
+		return binder.MethodMetadata{Code: TransactionIInputManagerSetPointerIconType, Signature: []string{"I"}}, nil
+	case MethodIInputManagerSetCustomPointerIcon:
+		return binder.MethodMetadata{Code: TransactionIInputManagerSetCustomPointerIcon, Signature: []string{"Landroid/view/PointerIcon;"}}, nil
+	case MethodIInputManagerSetPointerIcon:
+		return binder.MethodMetadata{Code: TransactionIInputManagerSetPointerIcon, Signature: []string{"Landroid/view/PointerIcon;", "I", "I", "I", "Landroid/os/IBinder;"}}, nil
+	case MethodIInputManagerRequestPointerCapture:
+		return binder.MethodMetadata{Code: TransactionIInputManagerRequestPointerCapture, Signature: []string{"Landroid/os/IBinder;", "Z"}}, nil
+	case MethodIInputManagerMonitorGestureInput:
+		return binder.MethodMetadata{Code: TransactionIInputManagerMonitorGestureInput, Signature: []string{"Landroid/os/IBinder;", "Ljava/lang/String;", "I"}}, nil
+	case MethodIInputManagerAddPortAssociation:
+		return binder.MethodMetadata{Code: TransactionIInputManagerAddPortAssociation, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIInputManagerRemovePortAssociation:
+		return binder.MethodMetadata{Code: TransactionIInputManagerRemovePortAssociation, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIInputManagerAddUniqueIdAssociation:
+		return binder.MethodMetadata{Code: TransactionIInputManagerAddUniqueIdAssociation, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIInputManagerRemoveUniqueIdAssociation:
+		return binder.MethodMetadata{Code: TransactionIInputManagerRemoveUniqueIdAssociation, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIInputManagerGetSensorList:
+		return binder.MethodMetadata{Code: TransactionIInputManagerGetSensorList, Signature: []string{"I"}}, nil
+	case MethodIInputManagerRegisterSensorListener:
+		return binder.MethodMetadata{Code: TransactionIInputManagerRegisterSensorListener, Signature: []string{"Landroid/hardware/input/IInputSensorEventListener;"}}, nil
+	case MethodIInputManagerUnregisterSensorListener:
+		return binder.MethodMetadata{Code: TransactionIInputManagerUnregisterSensorListener, Signature: []string{"Landroid/hardware/input/IInputSensorEventListener;"}}, nil
+	case MethodIInputManagerEnableSensor:
+		return binder.MethodMetadata{Code: TransactionIInputManagerEnableSensor, Signature: []string{"I", "I", "I", "I"}}, nil
+	case MethodIInputManagerDisableSensor:
+		return binder.MethodMetadata{Code: TransactionIInputManagerDisableSensor, Signature: []string{"I", "I"}}, nil
+	case MethodIInputManagerFlushSensor:
+		return binder.MethodMetadata{Code: TransactionIInputManagerFlushSensor, Signature: []string{"I", "I"}}, nil
+	case MethodIInputManagerGetLights:
+		return binder.MethodMetadata{Code: TransactionIInputManagerGetLights, Signature: []string{"I"}}, nil
+	case MethodIInputManagerGetLightState:
+		return binder.MethodMetadata{Code: TransactionIInputManagerGetLightState, Signature: []string{"I", "I"}}, nil
+	case MethodIInputManagerSetLightStates:
+		return binder.MethodMetadata{Code: TransactionIInputManagerSetLightStates, Signature: []string{"I", "[I", "[Landroid/hardware/lights/LightState;", "Landroid/os/IBinder;"}}, nil
+	case MethodIInputManagerOpenLightSession:
+		return binder.MethodMetadata{Code: TransactionIInputManagerOpenLightSession, Signature: []string{"I", "Ljava/lang/String;", "Landroid/os/IBinder;"}}, nil
+	case MethodIInputManagerCloseLightSession:
+		return binder.MethodMetadata{Code: TransactionIInputManagerCloseLightSession, Signature: []string{"I", "Landroid/os/IBinder;"}}, nil
+	case MethodIInputManagerCancelCurrentTouch:
+		return binder.MethodMetadata{Code: TransactionIInputManagerCancelCurrentTouch, Signature: []string{}}, nil
+	case MethodIInputManagerRegisterBatteryListener:
+		return binder.MethodMetadata{Code: TransactionIInputManagerRegisterBatteryListener, Signature: []string{"I", "Landroid/hardware/input/IInputDeviceBatteryListener;"}}, nil
+	case MethodIInputManagerUnregisterBatteryListener:
+		return binder.MethodMetadata{Code: TransactionIInputManagerUnregisterBatteryListener, Signature: []string{"I", "Landroid/hardware/input/IInputDeviceBatteryListener;"}}, nil
+	case MethodIInputManagerGetInputDeviceBluetoothAddress:
+		return binder.MethodMetadata{Code: TransactionIInputManagerGetInputDeviceBluetoothAddress, Signature: []string{"I"}}, nil
+	case MethodIInputManagerPilferPointers:
+		return binder.MethodMetadata{Code: TransactionIInputManagerPilferPointers, Signature: []string{"Landroid/os/IBinder;"}}, nil
+	case MethodIInputManagerRegisterKeyboardBacklightListener:
+		return binder.MethodMetadata{Code: TransactionIInputManagerRegisterKeyboardBacklightListener, Signature: []string{"Landroid/hardware/input/IKeyboardBacklightListener;"}}, nil
+	case MethodIInputManagerUnregisterKeyboardBacklightListener:
+		return binder.MethodMetadata{Code: TransactionIInputManagerUnregisterKeyboardBacklightListener, Signature: []string{"Landroid/hardware/input/IKeyboardBacklightListener;"}}, nil
+	case MethodIInputManagerGetHostUsiVersionFromDisplayConfig:
+		return binder.MethodMetadata{Code: TransactionIInputManagerGetHostUsiVersionFromDisplayConfig, Signature: []string{"I"}}, nil
+	case MethodIInputManagerRegisterStickyModifierStateListener:
+		return binder.MethodMetadata{Code: TransactionIInputManagerRegisterStickyModifierStateListener, Signature: []string{"Landroid/hardware/input/IStickyModifierStateListener;"}}, nil
+	case MethodIInputManagerUnregisterStickyModifierStateListener:
+		return binder.MethodMetadata{Code: TransactionIInputManagerUnregisterStickyModifierStateListener, Signature: []string{"Landroid/hardware/input/IStickyModifierStateListener;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *InputManagerStub) OnTransaction(

@@ -54,6 +54,14 @@ func (p *AllocatorProxy) Allocate(
 	descriptor []byte,
 	count int32,
 ) (_result AllocationResult, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIAllocator, MethodIAllocatorAllocate, binder.MethodMetadata{Code: TransactionIAllocatorAllocate, Signature: []string{"[B", "I"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAllocator+"."+MethodIAllocatorAllocate, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAllocator+"."+MethodIAllocatorAllocate, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -61,13 +69,7 @@ func (p *AllocatorProxy) Allocate(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAllocator)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAllocator, MethodIAllocatorAllocate)
-	_compiledDescs := []string{
-		"[B",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if descriptor == nil {
 			_data.WriteInt32(0)
 		} else {
@@ -75,11 +77,10 @@ func (p *AllocatorProxy) Allocate(
 		}
 		_data.WriteInt32(count)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAllocator+"."+MethodIAllocatorAllocate, _di, _err)
 				}
 			case 0:
@@ -93,13 +94,7 @@ func (p *AllocatorProxy) Allocate(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIAllocator, MethodIAllocatorAllocate, TransactionIAllocatorAllocate)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAllocator, MethodIAllocatorAllocate, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -137,6 +132,14 @@ func (p *AllocatorProxy) Allocate2(
 	descriptor BufferDescriptorInfo,
 	count int32,
 ) (_result AllocationResult, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIAllocator, MethodIAllocatorAllocate2, binder.MethodMetadata{Code: TransactionIAllocatorAllocate2, Signature: []string{"Landroid/hardware/graphics/allocator/BufferDescriptorInfo;", "I"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAllocator+"."+MethodIAllocatorAllocate2, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/graphics/allocator/BufferDescriptorInfo;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAllocator+"."+MethodIAllocatorAllocate2, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -144,24 +147,17 @@ func (p *AllocatorProxy) Allocate2(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAllocator)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAllocator, MethodIAllocatorAllocate2)
-	_compiledDescs := []string{
-		"Landroid/hardware/graphics/allocator/BufferDescriptorInfo;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := descriptor.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(count)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAllocator+"."+MethodIAllocatorAllocate2, _di, _err)
 				}
 			case 0:
@@ -174,13 +170,7 @@ func (p *AllocatorProxy) Allocate2(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIAllocator, MethodIAllocatorAllocate2, TransactionIAllocatorAllocate2)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAllocator, MethodIAllocatorAllocate2, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -217,6 +207,14 @@ func (p *AllocatorProxy) IsSupported(
 	ctx context.Context,
 	descriptor BufferDescriptorInfo,
 ) (_result bool, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIAllocator, MethodIAllocatorIsSupported, binder.MethodMetadata{Code: TransactionIAllocatorIsSupported, Signature: []string{"Landroid/hardware/graphics/allocator/BufferDescriptorInfo;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAllocator+"."+MethodIAllocatorIsSupported, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/graphics/allocator/BufferDescriptorInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAllocator+"."+MethodIAllocatorIsSupported, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -224,22 +222,16 @@ func (p *AllocatorProxy) IsSupported(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAllocator)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAllocator, MethodIAllocatorIsSupported)
-	_compiledDescs := []string{
-		"Landroid/hardware/graphics/allocator/BufferDescriptorInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := descriptor.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAllocator+"."+MethodIAllocatorIsSupported, _di, _err)
 				}
 			case 0:
@@ -250,13 +242,7 @@ func (p *AllocatorProxy) IsSupported(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIAllocator, MethodIAllocatorIsSupported, TransactionIAllocatorIsSupported)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAllocator, MethodIAllocatorIsSupported, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -287,6 +273,14 @@ func (p *AllocatorProxy) IsSupported(
 func (p *AllocatorProxy) GetIMapperLibrarySuffix(
 	ctx context.Context,
 ) (_result string, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIAllocator, MethodIAllocatorGetIMapperLibrarySuffix, binder.MethodMetadata{Code: TransactionIAllocatorGetIMapperLibrarySuffix, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAllocator+"."+MethodIAllocatorGetIMapperLibrarySuffix, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAllocator+"."+MethodIAllocatorGetIMapperLibrarySuffix, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -294,13 +288,18 @@ func (p *AllocatorProxy) GetIMapperLibrarySuffix(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAllocator)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIAllocator, MethodIAllocatorGetIMapperLibrarySuffix, TransactionIAllocatorGetIMapperLibrarySuffix)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAllocator, MethodIAllocatorGetIMapperLibrarySuffix, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAllocator+"."+MethodIAllocatorGetIMapperLibrarySuffix, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -336,9 +335,37 @@ type AllocatorStub struct {
 }
 
 var _ binder.TransactionReceiver = (*AllocatorStub)(nil)
+var _ binder.MethodResolver = (*AllocatorStub)(nil)
 
 func (s *AllocatorStub) Descriptor() string {
 	return DescriptorIAllocator
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*AllocatorStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIAllocator {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIAllocator, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIAllocatorAllocate:
+		return binder.MethodMetadata{Code: TransactionIAllocatorAllocate, Signature: []string{"[B", "I"}}, nil
+	case MethodIAllocatorAllocate2:
+		return binder.MethodMetadata{Code: TransactionIAllocatorAllocate2, Signature: []string{"Landroid/hardware/graphics/allocator/BufferDescriptorInfo;", "I"}}, nil
+	case MethodIAllocatorIsSupported:
+		return binder.MethodMetadata{Code: TransactionIAllocatorIsSupported, Signature: []string{"Landroid/hardware/graphics/allocator/BufferDescriptorInfo;"}}, nil
+	case MethodIAllocatorGetIMapperLibrarySuffix:
+		return binder.MethodMetadata{Code: TransactionIAllocatorGetIMapperLibrarySuffix, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *AllocatorStub) OnTransaction(

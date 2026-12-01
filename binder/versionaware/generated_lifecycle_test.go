@@ -93,6 +93,14 @@ func (tr *lifecycleTransport) ResolveCode(
 	return lifecycleCode, tr.resolveErr
 }
 
+// ResolveMethod returns fixture metadata before any request resources are acquired.
+//
+// Example: a failed lookup must not pin callback registrations.
+func (tr *lifecycleTransport) ResolveMethod(context.Context, binder.Descriptor, binder.MethodName) (binder.MethodMetadata, error) {
+	tr.resolved++
+	return binder.MethodMetadata{Code: lifecycleCode}, tr.resolveErr
+}
+
 // ProtocolCapabilities selects the AIDL binder reference layout with stability words.
 //
 // Example: serialize two local Binder callbacks for a modern endpoint.
@@ -267,12 +275,12 @@ func TestEmittedProxyReleasesRequestLeaseBeforeSendFailure(t *testing.T) {
 				err := proxy.CloseDevice(t.Context(), first, second)
 				if failure == "later marshal" {
 					require.ErrorContains(t, err, "another transport")
-					require.Zero(t, tr.resolved)
+					require.Equal(t, 1, tr.resolved)
 					require.Len(t, tr.registered, 1)
 				} else {
 					require.ErrorIs(t, err, resolveErr)
 					require.Equal(t, 1, tr.resolved)
-					require.Len(t, tr.registered, 2)
+					require.Empty(t, tr.registered)
 				}
 				require.Zero(t, tr.sent)
 				releaseCtx, cancel := context.WithCancel(t.Context())

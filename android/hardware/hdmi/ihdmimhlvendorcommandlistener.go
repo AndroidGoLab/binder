@@ -47,6 +47,14 @@ func (p *HdmiMhlVendorCommandListenerProxy) OnReceived(
 	length int32,
 	data []byte,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIHdmiMhlVendorCommandListener, MethodIHdmiMhlVendorCommandListenerOnReceived)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIHdmiMhlVendorCommandListener+"."+MethodIHdmiMhlVendorCommandListenerOnReceived, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "I", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIHdmiMhlVendorCommandListener+"."+MethodIHdmiMhlVendorCommandListenerOnReceived, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -54,25 +62,16 @@ func (p *HdmiMhlVendorCommandListenerProxy) OnReceived(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHdmiMhlVendorCommandListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHdmiMhlVendorCommandListener, MethodIHdmiMhlVendorCommandListenerOnReceived)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"I",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(portId)
 		_data.WriteInt32(offset)
 		_data.WriteInt32(length)
 		_data.WriteByteArray(data)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHdmiMhlVendorCommandListener+"."+MethodIHdmiMhlVendorCommandListenerOnReceived, _di, _err)
 				}
 			case 0:
@@ -86,13 +85,7 @@ func (p *HdmiMhlVendorCommandListenerProxy) OnReceived(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdmiMhlVendorCommandListener, MethodIHdmiMhlVendorCommandListenerOnReceived)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiMhlVendorCommandListener, MethodIHdmiMhlVendorCommandListenerOnReceived, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -112,9 +105,31 @@ type HdmiMhlVendorCommandListenerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*HdmiMhlVendorCommandListenerStub)(nil)
+var _ binder.MethodResolver = (*HdmiMhlVendorCommandListenerStub)(nil)
 
 func (s *HdmiMhlVendorCommandListenerStub) Descriptor() string {
 	return DescriptorIHdmiMhlVendorCommandListener
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*HdmiMhlVendorCommandListenerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIHdmiMhlVendorCommandListener {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIHdmiMhlVendorCommandListener, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIHdmiMhlVendorCommandListenerOnReceived:
+		return binder.MethodMetadata{Code: TransactionIHdmiMhlVendorCommandListenerOnReceived, Signature: []string{"I", "I", "I", "[B"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *HdmiMhlVendorCommandListenerStub) OnTransaction(

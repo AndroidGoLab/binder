@@ -47,6 +47,14 @@ func (p *CarrierConfigChangeListenerProxy) OnCarrierConfigChanged(
 	carrierId int32,
 	specificCarrierId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICarrierConfigChangeListener, MethodICarrierConfigChangeListenerOnCarrierConfigChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICarrierConfigChangeListener+"."+MethodICarrierConfigChangeListenerOnCarrierConfigChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICarrierConfigChangeListener+"."+MethodICarrierConfigChangeListenerOnCarrierConfigChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -54,25 +62,16 @@ func (p *CarrierConfigChangeListenerProxy) OnCarrierConfigChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICarrierConfigChangeListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarrierConfigChangeListener, MethodICarrierConfigChangeListenerOnCarrierConfigChanged)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(slotIndex)
 		_data.WriteInt32(subId)
 		_data.WriteInt32(carrierId)
 		_data.WriteInt32(specificCarrierId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICarrierConfigChangeListener+"."+MethodICarrierConfigChangeListenerOnCarrierConfigChanged, _di, _err)
 				}
 			case 0:
@@ -86,13 +85,7 @@ func (p *CarrierConfigChangeListenerProxy) OnCarrierConfigChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierConfigChangeListener, MethodICarrierConfigChangeListenerOnCarrierConfigChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierConfigChangeListener, MethodICarrierConfigChangeListenerOnCarrierConfigChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -112,9 +105,31 @@ type CarrierConfigChangeListenerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*CarrierConfigChangeListenerStub)(nil)
+var _ binder.MethodResolver = (*CarrierConfigChangeListenerStub)(nil)
 
 func (s *CarrierConfigChangeListenerStub) Descriptor() string {
 	return DescriptorICarrierConfigChangeListener
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*CarrierConfigChangeListenerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorICarrierConfigChangeListener {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorICarrierConfigChangeListener, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodICarrierConfigChangeListenerOnCarrierConfigChanged:
+		return binder.MethodMetadata{Code: TransactionICarrierConfigChangeListenerOnCarrierConfigChanged, Signature: []string{"I", "I", "I", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *CarrierConfigChangeListenerStub) OnTransaction(

@@ -54,6 +54,14 @@ func (p *DistanceMeasurementCallbackProxy) OnStarted(
 	ctx context.Context,
 	device types.BluetoothDevice,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDistanceMeasurementCallback, MethodIDistanceMeasurementCallbackOnStarted)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDistanceMeasurementCallback+"."+MethodIDistanceMeasurementCallbackOnStarted, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDistanceMeasurementCallback+"."+MethodIDistanceMeasurementCallbackOnStarted, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -61,22 +69,16 @@ func (p *DistanceMeasurementCallbackProxy) OnStarted(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDistanceMeasurementCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDistanceMeasurementCallback, MethodIDistanceMeasurementCallbackOnStarted)
-	_compiledDescs := []string{
-		"Landroid/bluetooth/BluetoothDevice;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDistanceMeasurementCallback+"."+MethodIDistanceMeasurementCallbackOnStarted, _di, _err)
 				}
 			case 0:
@@ -87,13 +89,7 @@ func (p *DistanceMeasurementCallbackProxy) OnStarted(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDistanceMeasurementCallback, MethodIDistanceMeasurementCallbackOnStarted)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDistanceMeasurementCallback, MethodIDistanceMeasurementCallbackOnStarted, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -110,6 +106,14 @@ func (p *DistanceMeasurementCallbackProxy) OnStartFail(
 	device types.BluetoothDevice,
 	reason int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDistanceMeasurementCallback, MethodIDistanceMeasurementCallbackOnStartFail)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDistanceMeasurementCallback+"."+MethodIDistanceMeasurementCallbackOnStartFail, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDistanceMeasurementCallback+"."+MethodIDistanceMeasurementCallbackOnStartFail, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -117,24 +121,17 @@ func (p *DistanceMeasurementCallbackProxy) OnStartFail(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDistanceMeasurementCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDistanceMeasurementCallback, MethodIDistanceMeasurementCallbackOnStartFail)
-	_compiledDescs := []string{
-		"Landroid/bluetooth/BluetoothDevice;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(reason)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDistanceMeasurementCallback+"."+MethodIDistanceMeasurementCallbackOnStartFail, _di, _err)
 				}
 			case 0:
@@ -147,13 +144,7 @@ func (p *DistanceMeasurementCallbackProxy) OnStartFail(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDistanceMeasurementCallback, MethodIDistanceMeasurementCallbackOnStartFail)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDistanceMeasurementCallback, MethodIDistanceMeasurementCallbackOnStartFail, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -170,6 +161,14 @@ func (p *DistanceMeasurementCallbackProxy) OnStopped(
 	device types.BluetoothDevice,
 	reason int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDistanceMeasurementCallback, MethodIDistanceMeasurementCallbackOnStopped)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDistanceMeasurementCallback+"."+MethodIDistanceMeasurementCallbackOnStopped, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDistanceMeasurementCallback+"."+MethodIDistanceMeasurementCallbackOnStopped, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -177,24 +176,17 @@ func (p *DistanceMeasurementCallbackProxy) OnStopped(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDistanceMeasurementCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDistanceMeasurementCallback, MethodIDistanceMeasurementCallbackOnStopped)
-	_compiledDescs := []string{
-		"Landroid/bluetooth/BluetoothDevice;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(reason)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDistanceMeasurementCallback+"."+MethodIDistanceMeasurementCallbackOnStopped, _di, _err)
 				}
 			case 0:
@@ -207,13 +199,7 @@ func (p *DistanceMeasurementCallbackProxy) OnStopped(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDistanceMeasurementCallback, MethodIDistanceMeasurementCallbackOnStopped)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDistanceMeasurementCallback, MethodIDistanceMeasurementCallbackOnStopped, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -230,6 +216,14 @@ func (p *DistanceMeasurementCallbackProxy) OnResult(
 	device types.BluetoothDevice,
 	result DistanceMeasurementResult,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDistanceMeasurementCallback, MethodIDistanceMeasurementCallbackOnResult)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDistanceMeasurementCallback+"."+MethodIDistanceMeasurementCallbackOnResult, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;", "Landroid/bluetooth/le/DistanceMeasurementResult;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDistanceMeasurementCallback+"."+MethodIDistanceMeasurementCallbackOnResult, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -237,13 +231,7 @@ func (p *DistanceMeasurementCallbackProxy) OnResult(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDistanceMeasurementCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDistanceMeasurementCallback, MethodIDistanceMeasurementCallbackOnResult)
-	_compiledDescs := []string{
-		"Landroid/bluetooth/BluetoothDevice;",
-		"Landroid/bluetooth/le/DistanceMeasurementResult;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -253,11 +241,10 @@ func (p *DistanceMeasurementCallbackProxy) OnResult(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDistanceMeasurementCallback+"."+MethodIDistanceMeasurementCallbackOnResult, _di, _err)
 				}
 			case 0:
@@ -273,13 +260,7 @@ func (p *DistanceMeasurementCallbackProxy) OnResult(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDistanceMeasurementCallback, MethodIDistanceMeasurementCallbackOnResult)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDistanceMeasurementCallback, MethodIDistanceMeasurementCallbackOnResult, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -299,9 +280,37 @@ type DistanceMeasurementCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*DistanceMeasurementCallbackStub)(nil)
+var _ binder.MethodResolver = (*DistanceMeasurementCallbackStub)(nil)
 
 func (s *DistanceMeasurementCallbackStub) Descriptor() string {
 	return DescriptorIDistanceMeasurementCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*DistanceMeasurementCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIDistanceMeasurementCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIDistanceMeasurementCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIDistanceMeasurementCallbackOnStarted:
+		return binder.MethodMetadata{Code: TransactionIDistanceMeasurementCallbackOnStarted, Signature: []string{"Landroid/bluetooth/BluetoothDevice;"}}, nil
+	case MethodIDistanceMeasurementCallbackOnStartFail:
+		return binder.MethodMetadata{Code: TransactionIDistanceMeasurementCallbackOnStartFail, Signature: []string{"Landroid/bluetooth/BluetoothDevice;", "I"}}, nil
+	case MethodIDistanceMeasurementCallbackOnStopped:
+		return binder.MethodMetadata{Code: TransactionIDistanceMeasurementCallbackOnStopped, Signature: []string{"Landroid/bluetooth/BluetoothDevice;", "I"}}, nil
+	case MethodIDistanceMeasurementCallbackOnResult:
+		return binder.MethodMetadata{Code: TransactionIDistanceMeasurementCallbackOnResult, Signature: []string{"Landroid/bluetooth/BluetoothDevice;", "Landroid/bluetooth/le/DistanceMeasurementResult;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *DistanceMeasurementCallbackStub) OnTransaction(

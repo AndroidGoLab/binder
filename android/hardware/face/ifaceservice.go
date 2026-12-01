@@ -149,6 +149,15 @@ func (p *FaceServiceProxy) CreateTestSession(
 	sensorId int32,
 	callback biometrics.ITestSessionCallback,
 ) (_result biometrics.ITestSession, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFaceService, MethodIFaceServiceCreateTestSession)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIFaceService+"."+MethodIFaceServiceCreateTestSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/hardware/biometrics/ITestSessionCallback;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIFaceService+"."+MethodIFaceServiceCreateTestSession, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -156,31 +165,22 @@ func (p *FaceServiceProxy) CreateTestSession(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceCreateTestSession, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFaceService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceService, MethodIFaceServiceCreateTestSession)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/hardware/biometrics/ITestSessionCallback;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(sensorId)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceService+"."+MethodIFaceServiceCreateTestSession, _di, _err)
 				}
 			case 0:
@@ -194,13 +194,7 @@ func (p *FaceServiceProxy) CreateTestSession(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceService, MethodIFaceServiceCreateTestSession)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceService, MethodIFaceServiceCreateTestSession, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -244,6 +238,14 @@ func (p *FaceServiceProxy) DumpSensorServiceStateProto(
 	sensorId int32,
 	clearSchedulerBuffer bool,
 ) (_result []byte, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFaceService, MethodIFaceServiceDumpSensorServiceStateProto)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIFaceService+"."+MethodIFaceServiceDumpSensorServiceStateProto, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIFaceService+"."+MethodIFaceServiceDumpSensorServiceStateProto, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -251,21 +253,14 @@ func (p *FaceServiceProxy) DumpSensorServiceStateProto(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFaceService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceService, MethodIFaceServiceDumpSensorServiceStateProto)
-	_compiledDescs := []string{
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(sensorId)
 		_data.WriteBool(clearSchedulerBuffer)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceService+"."+MethodIFaceServiceDumpSensorServiceStateProto, _di, _err)
 				}
 			case 0:
@@ -275,13 +270,7 @@ func (p *FaceServiceProxy) DumpSensorServiceStateProto(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceService, MethodIFaceServiceDumpSensorServiceStateProto)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceService, MethodIFaceServiceDumpSensorServiceStateProto, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -312,6 +301,14 @@ func (p *FaceServiceProxy) DumpSensorServiceStateProto(
 func (p *FaceServiceProxy) GetSensorPropertiesInternal(
 	ctx context.Context,
 ) (_result []FaceSensorPropertiesInternal, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFaceService, MethodIFaceServiceGetSensorPropertiesInternal)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIFaceService+"."+MethodIFaceServiceGetSensorPropertiesInternal, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIFaceService+"."+MethodIFaceServiceGetSensorPropertiesInternal, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -320,19 +317,13 @@ func (p *FaceServiceProxy) GetSensorPropertiesInternal(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFaceService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceService, MethodIFaceServiceGetSensorPropertiesInternal)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceService+"."+MethodIFaceServiceGetSensorPropertiesInternal, _di, _err)
 				}
 			case 0:
@@ -340,13 +331,7 @@ func (p *FaceServiceProxy) GetSensorPropertiesInternal(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceService, MethodIFaceServiceGetSensorPropertiesInternal)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceService, MethodIFaceServiceGetSensorPropertiesInternal, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -396,6 +381,14 @@ func (p *FaceServiceProxy) GetSensorProperties(
 	ctx context.Context,
 	sensorId int32,
 ) (_result FaceSensorPropertiesInternal, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFaceService, MethodIFaceServiceGetSensorProperties)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIFaceService+"."+MethodIFaceServiceGetSensorProperties, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIFaceService+"."+MethodIFaceServiceGetSensorProperties, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -404,21 +397,14 @@ func (p *FaceServiceProxy) GetSensorProperties(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFaceService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceService, MethodIFaceServiceGetSensorProperties)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(sensorId)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceService+"."+MethodIFaceServiceGetSensorProperties, _di, _err)
 				}
 			case 0:
@@ -428,13 +414,7 @@ func (p *FaceServiceProxy) GetSensorProperties(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceService, MethodIFaceServiceGetSensorProperties)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceService, MethodIFaceServiceGetSensorProperties, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -474,27 +454,27 @@ func (p *FaceServiceProxy) Authenticate(
 	receiver IFaceServiceReceiver,
 	options FaceAuthenticateOptions,
 ) (_result int64, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFaceService, MethodIFaceServiceAuthenticate)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIFaceService+"."+MethodIFaceServiceAuthenticate, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "J", "Landroid/hardware/face/IFaceServiceReceiver;", "Landroid/hardware/face/FaceAuthenticateOptions;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIFaceService+"."+MethodIFaceServiceAuthenticate, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceAuthenticate, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFaceService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceService, MethodIFaceServiceAuthenticate)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"J",
-		"Landroid/hardware/face/IFaceServiceReceiver;",
-		"Landroid/hardware/face/FaceAuthenticateOptions;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
@@ -507,11 +487,10 @@ func (p *FaceServiceProxy) Authenticate(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceService+"."+MethodIFaceServiceAuthenticate, _di, _err)
 				}
 			case 0:
@@ -532,13 +511,7 @@ func (p *FaceServiceProxy) Authenticate(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceService, MethodIFaceServiceAuthenticate)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceService, MethodIFaceServiceAuthenticate, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -580,26 +553,27 @@ func (p *FaceServiceProxy) DetectFace(
 	receiver IFaceServiceReceiver,
 	options FaceAuthenticateOptions,
 ) (_result int64, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFaceService, MethodIFaceServiceDetectFace)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIFaceService+"."+MethodIFaceServiceDetectFace, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/hardware/face/IFaceServiceReceiver;", "Landroid/hardware/face/FaceAuthenticateOptions;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIFaceService+"."+MethodIFaceServiceDetectFace, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceDetectFace, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFaceService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceService, MethodIFaceServiceDetectFace)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"Landroid/hardware/face/IFaceServiceReceiver;",
-		"Landroid/hardware/face/FaceAuthenticateOptions;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
@@ -611,11 +585,10 @@ func (p *FaceServiceProxy) DetectFace(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceService+"."+MethodIFaceServiceDetectFace, _di, _err)
 				}
 			case 0:
@@ -634,13 +607,7 @@ func (p *FaceServiceProxy) DetectFace(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceService, MethodIFaceServiceDetectFace)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceService, MethodIFaceServiceDetectFace, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -687,31 +654,27 @@ func (p *FaceServiceProxy) PrepareForAuthentication(
 	cookie int32,
 	allowBackgroundAuthentication bool,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFaceService, MethodIFaceServicePrepareForAuthentication)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFaceService+"."+MethodIFaceServicePrepareForAuthentication, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "Landroid/os/IBinder;", "J", "Landroid/hardware/biometrics/IBiometricSensorReceiver;", "Landroid/hardware/face/FaceAuthenticateOptions;", "J", "I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFaceService+"."+MethodIFaceServicePrepareForAuthentication, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServicePrepareForAuthentication, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFaceService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceService, MethodIFaceServicePrepareForAuthentication)
-	_compiledDescs := []string{
-		"Z",
-		"Landroid/os/IBinder;",
-		"J",
-		"Landroid/hardware/biometrics/IBiometricSensorReceiver;",
-		"Landroid/hardware/face/FaceAuthenticateOptions;",
-		"J",
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(requireConfirmation)
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
@@ -728,11 +691,10 @@ func (p *FaceServiceProxy) PrepareForAuthentication(
 		_data.WriteInt32(cookie)
 		_data.WriteBool(allowBackgroundAuthentication)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceService+"."+MethodIFaceServicePrepareForAuthentication, _di, _err)
 				}
 			case 0:
@@ -761,13 +723,7 @@ func (p *FaceServiceProxy) PrepareForAuthentication(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceService, MethodIFaceServicePrepareForAuthentication)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceService, MethodIFaceServicePrepareForAuthentication, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -803,6 +759,14 @@ func (p *FaceServiceProxy) StartPreparedClient(
 	sensorId int32,
 	cookie int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFaceService, MethodIFaceServiceStartPreparedClient)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFaceService+"."+MethodIFaceServiceStartPreparedClient, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFaceService+"."+MethodIFaceServiceStartPreparedClient, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -810,21 +774,14 @@ func (p *FaceServiceProxy) StartPreparedClient(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFaceService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceService, MethodIFaceServiceStartPreparedClient)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(sensorId)
 		_data.WriteInt32(cookie)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceService+"."+MethodIFaceServiceStartPreparedClient, _di, _err)
 				}
 			case 0:
@@ -834,13 +791,7 @@ func (p *FaceServiceProxy) StartPreparedClient(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceService, MethodIFaceServiceStartPreparedClient)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceService, MethodIFaceServiceStartPreparedClient, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -868,6 +819,15 @@ func (p *FaceServiceProxy) CancelAuthentication(
 	token binder.IBinder,
 	requestId int64,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFaceService, MethodIFaceServiceCancelAuthentication)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFaceService+"."+MethodIFaceServiceCancelAuthentication, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Ljava/lang/String;", "J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFaceService+"."+MethodIFaceServiceCancelAuthentication, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -875,31 +835,22 @@ func (p *FaceServiceProxy) CancelAuthentication(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceCancelAuthentication, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFaceService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceService, MethodIFaceServiceCancelAuthentication)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"Ljava/lang/String;",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt64(requestId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceService+"."+MethodIFaceServiceCancelAuthentication, _di, _err)
 				}
 			case 0:
@@ -913,13 +864,7 @@ func (p *FaceServiceProxy) CancelAuthentication(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceService, MethodIFaceServiceCancelAuthentication)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceService, MethodIFaceServiceCancelAuthentication, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -955,6 +900,15 @@ func (p *FaceServiceProxy) CancelFaceDetect(
 	token binder.IBinder,
 	requestId int64,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFaceService, MethodIFaceServiceCancelFaceDetect)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFaceService+"."+MethodIFaceServiceCancelFaceDetect, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Ljava/lang/String;", "J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFaceService+"."+MethodIFaceServiceCancelFaceDetect, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -962,31 +916,22 @@ func (p *FaceServiceProxy) CancelFaceDetect(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceCancelFaceDetect, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFaceService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceService, MethodIFaceServiceCancelFaceDetect)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"Ljava/lang/String;",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt64(requestId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceService+"."+MethodIFaceServiceCancelFaceDetect, _di, _err)
 				}
 			case 0:
@@ -1000,13 +945,7 @@ func (p *FaceServiceProxy) CancelFaceDetect(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceService, MethodIFaceServiceCancelFaceDetect)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceService, MethodIFaceServiceCancelFaceDetect, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1043,6 +982,15 @@ func (p *FaceServiceProxy) CancelAuthenticationFromService(
 	token binder.IBinder,
 	requestId int64,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFaceService, MethodIFaceServiceCancelAuthenticationFromService)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFaceService+"."+MethodIFaceServiceCancelAuthenticationFromService, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/os/IBinder;", "Ljava/lang/String;", "J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFaceService+"."+MethodIFaceServiceCancelAuthenticationFromService, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1050,21 +998,12 @@ func (p *FaceServiceProxy) CancelAuthenticationFromService(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceCancelAuthenticationFromService, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFaceService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceService, MethodIFaceServiceCancelAuthenticationFromService)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/os/IBinder;",
-		"Ljava/lang/String;",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(sensorId)
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
@@ -1072,11 +1011,10 @@ func (p *FaceServiceProxy) CancelAuthenticationFromService(
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt64(requestId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceService+"."+MethodIFaceServiceCancelAuthenticationFromService, _di, _err)
 				}
 			case 0:
@@ -1092,13 +1030,7 @@ func (p *FaceServiceProxy) CancelAuthenticationFromService(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceService, MethodIFaceServiceCancelAuthenticationFromService)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceService, MethodIFaceServiceCancelAuthenticationFromService, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1139,6 +1071,15 @@ func (p *FaceServiceProxy) Enroll(
 	debugConsent bool,
 	options FaceEnrollOptions,
 ) (_result int64, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFaceService, MethodIFaceServiceEnroll)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIFaceService+"."+MethodIFaceServiceEnroll, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/os/IBinder;", "[B", "Landroid/hardware/face/IFaceServiceReceiver;", "Ljava/lang/String;", "[I", "Landroid/view/Surface;", "Z", "Landroid/hardware/face/FaceEnrollOptions;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIFaceService+"."+MethodIFaceServiceEnroll, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1146,26 +1087,12 @@ func (p *FaceServiceProxy) Enroll(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceEnroll, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFaceService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceService, MethodIFaceServiceEnroll)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/os/IBinder;",
-		"[B",
-		"Landroid/hardware/face/IFaceServiceReceiver;",
-		"Ljava/lang/String;",
-		"[I",
-		"Landroid/view/Surface;",
-		"Z",
-		"Landroid/hardware/face/FaceEnrollOptions;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _result, _err
@@ -1193,11 +1120,10 @@ func (p *FaceServiceProxy) Enroll(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceService+"."+MethodIFaceServiceEnroll, _di, _err)
 				}
 			case 0:
@@ -1238,13 +1164,7 @@ func (p *FaceServiceProxy) Enroll(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceService, MethodIFaceServiceEnroll)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceService, MethodIFaceServiceEnroll, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1287,6 +1207,15 @@ func (p *FaceServiceProxy) EnrollRemotely(
 	receiver IFaceServiceReceiver,
 	disabledFeatures []int32,
 ) (_result int64, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFaceService, MethodIFaceServiceEnrollRemotely)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIFaceService+"."+MethodIFaceServiceEnrollRemotely, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/os/IBinder;", "[B", "Landroid/hardware/face/IFaceServiceReceiver;", "Ljava/lang/String;", "[I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIFaceService+"."+MethodIFaceServiceEnrollRemotely, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1294,23 +1223,12 @@ func (p *FaceServiceProxy) EnrollRemotely(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceEnrollRemotely, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFaceService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceService, MethodIFaceServiceEnrollRemotely)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/os/IBinder;",
-		"[B",
-		"Landroid/hardware/face/IFaceServiceReceiver;",
-		"Ljava/lang/String;",
-		"[I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _result, _err
@@ -1329,11 +1247,10 @@ func (p *FaceServiceProxy) EnrollRemotely(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceService+"."+MethodIFaceServiceEnrollRemotely, _di, _err)
 				}
 			case 0:
@@ -1362,13 +1279,7 @@ func (p *FaceServiceProxy) EnrollRemotely(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceService, MethodIFaceServiceEnrollRemotely)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceService, MethodIFaceServiceEnrollRemotely, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1409,35 +1320,36 @@ func (p *FaceServiceProxy) CancelEnrollment(
 	token binder.IBinder,
 	requestId int64,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFaceService, MethodIFaceServiceCancelEnrollment)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFaceService+"."+MethodIFaceServiceCancelEnrollment, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFaceService+"."+MethodIFaceServiceCancelEnrollment, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceCancelEnrollment, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFaceService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceService, MethodIFaceServiceCancelEnrollment)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt64(requestId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceService+"."+MethodIFaceServiceCancelEnrollment, _di, _err)
 				}
 			case 0:
@@ -1449,13 +1361,7 @@ func (p *FaceServiceProxy) CancelEnrollment(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceService, MethodIFaceServiceCancelEnrollment)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceService, MethodIFaceServiceCancelEnrollment, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1492,6 +1398,15 @@ func (p *FaceServiceProxy) Remove(
 	faceId int32,
 	receiver IFaceServiceReceiver,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFaceService, MethodIFaceServiceRemove)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFaceService+"."+MethodIFaceServiceRemove, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I", "I", "Landroid/hardware/face/IFaceServiceReceiver;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFaceService+"."+MethodIFaceServiceRemove, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1499,22 +1414,12 @@ func (p *FaceServiceProxy) Remove(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceRemove, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFaceService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceService, MethodIFaceServiceRemove)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"I",
-		"I",
-		"Landroid/hardware/face/IFaceServiceReceiver;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -1525,11 +1430,10 @@ func (p *FaceServiceProxy) Remove(
 		}
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceService+"."+MethodIFaceServiceRemove, _di, _err)
 				}
 			case 0:
@@ -1549,13 +1453,7 @@ func (p *FaceServiceProxy) Remove(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceService, MethodIFaceServiceRemove)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceService, MethodIFaceServiceRemove, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1591,6 +1489,15 @@ func (p *FaceServiceProxy) RemoveAll(
 	token binder.IBinder,
 	receiver IFaceServiceReceiver,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFaceService, MethodIFaceServiceRemoveAll)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFaceService+"."+MethodIFaceServiceRemoveAll, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I", "Landroid/hardware/face/IFaceServiceReceiver;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFaceService+"."+MethodIFaceServiceRemoveAll, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1598,21 +1505,12 @@ func (p *FaceServiceProxy) RemoveAll(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceRemoveAll, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFaceService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceService, MethodIFaceServiceRemoveAll)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"I",
-		"Landroid/hardware/face/IFaceServiceReceiver;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -1622,11 +1520,10 @@ func (p *FaceServiceProxy) RemoveAll(
 		}
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceService+"."+MethodIFaceServiceRemoveAll, _di, _err)
 				}
 			case 0:
@@ -1644,13 +1541,7 @@ func (p *FaceServiceProxy) RemoveAll(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceService, MethodIFaceServiceRemoveAll)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceService, MethodIFaceServiceRemoveAll, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1685,6 +1576,14 @@ func (p *FaceServiceProxy) GetEnrolledFaces(
 	ctx context.Context,
 	sensorId int32,
 ) (_result []Face, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFaceService, MethodIFaceServiceGetEnrolledFaces)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIFaceService+"."+MethodIFaceServiceGetEnrolledFaces, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIFaceService+"."+MethodIFaceServiceGetEnrolledFaces, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1693,23 +1592,15 @@ func (p *FaceServiceProxy) GetEnrolledFaces(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFaceService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceService, MethodIFaceServiceGetEnrolledFaces)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(sensorId)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceService+"."+MethodIFaceServiceGetEnrolledFaces, _di, _err)
 				}
 			case 0:
@@ -1721,13 +1612,7 @@ func (p *FaceServiceProxy) GetEnrolledFaces(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceService, MethodIFaceServiceGetEnrolledFaces)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceService, MethodIFaceServiceGetEnrolledFaces, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1777,6 +1662,14 @@ func (p *FaceServiceProxy) IsHardwareDetected(
 	ctx context.Context,
 	sensorId int32,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFaceService, MethodIFaceServiceIsHardwareDetected)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIFaceService+"."+MethodIFaceServiceIsHardwareDetected, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIFaceService+"."+MethodIFaceServiceIsHardwareDetected, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1785,21 +1678,14 @@ func (p *FaceServiceProxy) IsHardwareDetected(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFaceService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceService, MethodIFaceServiceIsHardwareDetected)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(sensorId)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceService+"."+MethodIFaceServiceIsHardwareDetected, _di, _err)
 				}
 			case 0:
@@ -1809,13 +1695,7 @@ func (p *FaceServiceProxy) IsHardwareDetected(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceService, MethodIFaceServiceIsHardwareDetected)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceService, MethodIFaceServiceIsHardwareDetected, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1849,6 +1729,15 @@ func (p *FaceServiceProxy) GenerateChallenge(
 	sensorId int32,
 	receiver IFaceServiceReceiver,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFaceService, MethodIFaceServiceGenerateChallenge)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFaceService+"."+MethodIFaceServiceGenerateChallenge, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I", "I", "Landroid/hardware/face/IFaceServiceReceiver;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFaceService+"."+MethodIFaceServiceGenerateChallenge, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1856,22 +1745,12 @@ func (p *FaceServiceProxy) GenerateChallenge(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceGenerateChallenge, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFaceService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceService, MethodIFaceServiceGenerateChallenge)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"I",
-		"I",
-		"Landroid/hardware/face/IFaceServiceReceiver;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -1882,11 +1761,10 @@ func (p *FaceServiceProxy) GenerateChallenge(
 		}
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceService+"."+MethodIFaceServiceGenerateChallenge, _di, _err)
 				}
 			case 0:
@@ -1906,13 +1784,7 @@ func (p *FaceServiceProxy) GenerateChallenge(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceService, MethodIFaceServiceGenerateChallenge)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceService, MethodIFaceServiceGenerateChallenge, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1949,6 +1821,15 @@ func (p *FaceServiceProxy) RevokeChallenge(
 	sensorId int32,
 	challenge int64,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFaceService, MethodIFaceServiceRevokeChallenge)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFaceService+"."+MethodIFaceServiceRevokeChallenge, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I", "I", "Ljava/lang/String;", "J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFaceService+"."+MethodIFaceServiceRevokeChallenge, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1956,22 +1837,12 @@ func (p *FaceServiceProxy) RevokeChallenge(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceRevokeChallenge, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFaceService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceService, MethodIFaceServiceRevokeChallenge)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"I",
-		"I",
-		"Ljava/lang/String;",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -1980,11 +1851,10 @@ func (p *FaceServiceProxy) RevokeChallenge(
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt64(challenge)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceService+"."+MethodIFaceServiceRevokeChallenge, _di, _err)
 				}
 			case 0:
@@ -2002,13 +1872,7 @@ func (p *FaceServiceProxy) RevokeChallenge(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceService, MethodIFaceServiceRevokeChallenge)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceService, MethodIFaceServiceRevokeChallenge, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2043,6 +1907,14 @@ func (p *FaceServiceProxy) HasEnrolledFaces(
 	ctx context.Context,
 	sensorId int32,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFaceService, MethodIFaceServiceHasEnrolledFaces)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIFaceService+"."+MethodIFaceServiceHasEnrolledFaces, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIFaceService+"."+MethodIFaceServiceHasEnrolledFaces, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2051,23 +1923,15 @@ func (p *FaceServiceProxy) HasEnrolledFaces(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFaceService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceService, MethodIFaceServiceHasEnrolledFaces)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(sensorId)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceService+"."+MethodIFaceServiceHasEnrolledFaces, _di, _err)
 				}
 			case 0:
@@ -2079,13 +1943,7 @@ func (p *FaceServiceProxy) HasEnrolledFaces(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceService, MethodIFaceServiceHasEnrolledFaces)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceService, MethodIFaceServiceHasEnrolledFaces, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2117,6 +1975,14 @@ func (p *FaceServiceProxy) GetLockoutModeForUser(
 	ctx context.Context,
 	sensorId int32,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFaceService, MethodIFaceServiceGetLockoutModeForUser)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIFaceService+"."+MethodIFaceServiceGetLockoutModeForUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIFaceService+"."+MethodIFaceServiceGetLockoutModeForUser, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2125,21 +1991,14 @@ func (p *FaceServiceProxy) GetLockoutModeForUser(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFaceService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceService, MethodIFaceServiceGetLockoutModeForUser)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(sensorId)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceService+"."+MethodIFaceServiceGetLockoutModeForUser, _di, _err)
 				}
 			case 0:
@@ -2149,13 +2008,7 @@ func (p *FaceServiceProxy) GetLockoutModeForUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceService, MethodIFaceServiceGetLockoutModeForUser)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceService, MethodIFaceServiceGetLockoutModeForUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2188,6 +2041,15 @@ func (p *FaceServiceProxy) InvalidateAuthenticatorId(
 	sensorId int32,
 	callback biometrics.IInvalidationCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFaceService, MethodIFaceServiceInvalidateAuthenticatorId)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFaceService+"."+MethodIFaceServiceInvalidateAuthenticatorId, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Landroid/hardware/biometrics/IInvalidationCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFaceService+"."+MethodIFaceServiceInvalidateAuthenticatorId, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2195,31 +2057,22 @@ func (p *FaceServiceProxy) InvalidateAuthenticatorId(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceInvalidateAuthenticatorId, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFaceService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceService, MethodIFaceServiceInvalidateAuthenticatorId)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"Landroid/hardware/biometrics/IInvalidationCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(sensorId)
 		_data.WriteInt32(_identity.UserID)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceService+"."+MethodIFaceServiceInvalidateAuthenticatorId, _di, _err)
 				}
 			case 0:
@@ -2233,13 +2086,7 @@ func (p *FaceServiceProxy) InvalidateAuthenticatorId(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceService, MethodIFaceServiceInvalidateAuthenticatorId)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceService, MethodIFaceServiceInvalidateAuthenticatorId, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2274,6 +2121,14 @@ func (p *FaceServiceProxy) GetAuthenticatorId(
 	ctx context.Context,
 	sensorId int32,
 ) (_result int64, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFaceService, MethodIFaceServiceGetAuthenticatorId)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIFaceService+"."+MethodIFaceServiceGetAuthenticatorId, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIFaceService+"."+MethodIFaceServiceGetAuthenticatorId, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2282,21 +2137,14 @@ func (p *FaceServiceProxy) GetAuthenticatorId(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFaceService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceService, MethodIFaceServiceGetAuthenticatorId)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(sensorId)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceService+"."+MethodIFaceServiceGetAuthenticatorId, _di, _err)
 				}
 			case 0:
@@ -2306,13 +2154,7 @@ func (p *FaceServiceProxy) GetAuthenticatorId(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceService, MethodIFaceServiceGetAuthenticatorId)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceService, MethodIFaceServiceGetAuthenticatorId, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2346,6 +2188,15 @@ func (p *FaceServiceProxy) ResetLockout(
 	sensorId int32,
 	hardwareAuthToken []byte,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFaceService, MethodIFaceServiceResetLockout)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFaceService+"."+MethodIFaceServiceResetLockout, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I", "I", "[B", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFaceService+"."+MethodIFaceServiceResetLockout, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2353,22 +2204,12 @@ func (p *FaceServiceProxy) ResetLockout(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceResetLockout, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFaceService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceService, MethodIFaceServiceResetLockout)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"I",
-		"I",
-		"[B",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -2377,11 +2218,10 @@ func (p *FaceServiceProxy) ResetLockout(
 		_data.WriteByteArray(hardwareAuthToken)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceService+"."+MethodIFaceServiceResetLockout, _di, _err)
 				}
 			case 0:
@@ -2399,13 +2239,7 @@ func (p *FaceServiceProxy) ResetLockout(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceService, MethodIFaceServiceResetLockout)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceService, MethodIFaceServiceResetLockout, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2440,6 +2274,15 @@ func (p *FaceServiceProxy) AddLockoutResetCallback(
 	ctx context.Context,
 	callback biometrics.IBiometricServiceLockoutResetCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFaceService, MethodIFaceServiceAddLockoutResetCallback)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFaceService+"."+MethodIFaceServiceAddLockoutResetCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/biometrics/IBiometricServiceLockoutResetCallback;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFaceService+"."+MethodIFaceServiceAddLockoutResetCallback, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2447,29 +2290,21 @@ func (p *FaceServiceProxy) AddLockoutResetCallback(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceAddLockoutResetCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFaceService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceService, MethodIFaceServiceAddLockoutResetCallback)
-	_compiledDescs := []string{
-		"Landroid/hardware/biometrics/IBiometricServiceLockoutResetCallback;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceService+"."+MethodIFaceServiceAddLockoutResetCallback, _di, _err)
 				}
 			case 0:
@@ -2481,13 +2316,7 @@ func (p *FaceServiceProxy) AddLockoutResetCallback(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceService, MethodIFaceServiceAddLockoutResetCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceService, MethodIFaceServiceAddLockoutResetCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2526,6 +2355,15 @@ func (p *FaceServiceProxy) SetFeature(
 	hardwareAuthToken []byte,
 	receiver IFaceServiceReceiver,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFaceService, MethodIFaceServiceSetFeature)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFaceService+"."+MethodIFaceServiceSetFeature, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I", "I", "Z", "[B", "Landroid/hardware/face/IFaceServiceReceiver;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFaceService+"."+MethodIFaceServiceSetFeature, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2533,24 +2371,12 @@ func (p *FaceServiceProxy) SetFeature(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceSetFeature, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFaceService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceService, MethodIFaceServiceSetFeature)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"I",
-		"I",
-		"Z",
-		"[B",
-		"Landroid/hardware/face/IFaceServiceReceiver;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -2563,11 +2389,10 @@ func (p *FaceServiceProxy) SetFeature(
 		}
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceService+"."+MethodIFaceServiceSetFeature, _di, _err)
 				}
 			case 0:
@@ -2591,13 +2416,7 @@ func (p *FaceServiceProxy) SetFeature(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceService, MethodIFaceServiceSetFeature)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceService, MethodIFaceServiceSetFeature, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2634,6 +2453,15 @@ func (p *FaceServiceProxy) GetFeature(
 	feature int32,
 	receiver IFaceServiceReceiver,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFaceService, MethodIFaceServiceGetFeature)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFaceService+"."+MethodIFaceServiceGetFeature, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I", "I", "Landroid/hardware/face/IFaceServiceReceiver;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFaceService+"."+MethodIFaceServiceGetFeature, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2641,22 +2469,12 @@ func (p *FaceServiceProxy) GetFeature(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceGetFeature, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFaceService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceService, MethodIFaceServiceGetFeature)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"I",
-		"I",
-		"Landroid/hardware/face/IFaceServiceReceiver;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -2667,11 +2485,10 @@ func (p *FaceServiceProxy) GetFeature(
 		}
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceService+"."+MethodIFaceServiceGetFeature, _di, _err)
 				}
 			case 0:
@@ -2691,13 +2508,7 @@ func (p *FaceServiceProxy) GetFeature(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceService, MethodIFaceServiceGetFeature)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceService, MethodIFaceServiceGetFeature, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2732,6 +2543,14 @@ func (p *FaceServiceProxy) RegisterAuthenticators(
 	ctx context.Context,
 	hidlSensors []FaceSensorPropertiesInternal,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFaceService, MethodIFaceServiceRegisterAuthenticators)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFaceService+"."+MethodIFaceServiceRegisterAuthenticators, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFaceService+"."+MethodIFaceServiceRegisterAuthenticators, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2739,12 +2558,7 @@ func (p *FaceServiceProxy) RegisterAuthenticators(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFaceService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceService, MethodIFaceServiceRegisterAuthenticators)
-	_compiledDescs := []string{
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if hidlSensors == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -2757,11 +2571,10 @@ func (p *FaceServiceProxy) RegisterAuthenticators(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceService+"."+MethodIFaceServiceRegisterAuthenticators, _di, _err)
 				}
 			case 0:
@@ -2779,13 +2592,7 @@ func (p *FaceServiceProxy) RegisterAuthenticators(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceService, MethodIFaceServiceRegisterAuthenticators)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceService, MethodIFaceServiceRegisterAuthenticators, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2812,6 +2619,14 @@ func (p *FaceServiceProxy) RegisterAuthenticatorsLegacy(
 	ctx context.Context,
 	faceSensorConfigurations FaceSensorConfigurations,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFaceService, MethodIFaceServiceRegisterAuthenticatorsLegacy)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFaceService+"."+MethodIFaceServiceRegisterAuthenticatorsLegacy, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/face/FaceSensorConfigurations;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFaceService+"."+MethodIFaceServiceRegisterAuthenticatorsLegacy, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2819,22 +2634,16 @@ func (p *FaceServiceProxy) RegisterAuthenticatorsLegacy(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFaceService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceService, MethodIFaceServiceRegisterAuthenticatorsLegacy)
-	_compiledDescs := []string{
-		"Landroid/hardware/face/FaceSensorConfigurations;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := faceSensorConfigurations.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceService+"."+MethodIFaceServiceRegisterAuthenticatorsLegacy, _di, _err)
 				}
 			case 0:
@@ -2845,13 +2654,7 @@ func (p *FaceServiceProxy) RegisterAuthenticatorsLegacy(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceService, MethodIFaceServiceRegisterAuthenticatorsLegacy)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceService, MethodIFaceServiceRegisterAuthenticatorsLegacy, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2878,33 +2681,35 @@ func (p *FaceServiceProxy) AddAuthenticatorsRegisteredCallback(
 	ctx context.Context,
 	callback IFaceAuthenticatorsRegisteredCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFaceService, MethodIFaceServiceAddAuthenticatorsRegisteredCallback)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFaceService+"."+MethodIFaceServiceAddAuthenticatorsRegisteredCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/face/IFaceAuthenticatorsRegisteredCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFaceService+"."+MethodIFaceServiceAddAuthenticatorsRegisteredCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceAddAuthenticatorsRegisteredCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFaceService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceService, MethodIFaceServiceAddAuthenticatorsRegisteredCallback)
-	_compiledDescs := []string{
-		"Landroid/hardware/face/IFaceAuthenticatorsRegisteredCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceService+"."+MethodIFaceServiceAddAuthenticatorsRegisteredCallback, _di, _err)
 				}
 			case 0:
@@ -2914,13 +2719,7 @@ func (p *FaceServiceProxy) AddAuthenticatorsRegisteredCallback(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceService, MethodIFaceServiceAddAuthenticatorsRegisteredCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceService, MethodIFaceServiceAddAuthenticatorsRegisteredCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2955,33 +2754,35 @@ func (p *FaceServiceProxy) RegisterAuthenticationStateListener(
 	ctx context.Context,
 	listener biometrics.AuthenticationStateListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFaceService, MethodIFaceServiceRegisterAuthenticationStateListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFaceService+"."+MethodIFaceServiceRegisterAuthenticationStateListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/biometrics/AuthenticationStateListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFaceService+"."+MethodIFaceServiceRegisterAuthenticationStateListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceRegisterAuthenticationStateListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFaceService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceService, MethodIFaceServiceRegisterAuthenticationStateListener)
-	_compiledDescs := []string{
-		"Landroid/hardware/biometrics/AuthenticationStateListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceService+"."+MethodIFaceServiceRegisterAuthenticationStateListener, _di, _err)
 				}
 			case 0:
@@ -2991,13 +2792,7 @@ func (p *FaceServiceProxy) RegisterAuthenticationStateListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceService, MethodIFaceServiceRegisterAuthenticationStateListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceService, MethodIFaceServiceRegisterAuthenticationStateListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3032,33 +2827,35 @@ func (p *FaceServiceProxy) UnregisterAuthenticationStateListener(
 	ctx context.Context,
 	listener biometrics.AuthenticationStateListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFaceService, MethodIFaceServiceUnregisterAuthenticationStateListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFaceService+"."+MethodIFaceServiceUnregisterAuthenticationStateListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/biometrics/AuthenticationStateListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFaceService+"."+MethodIFaceServiceUnregisterAuthenticationStateListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceUnregisterAuthenticationStateListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFaceService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceService, MethodIFaceServiceUnregisterAuthenticationStateListener)
-	_compiledDescs := []string{
-		"Landroid/hardware/biometrics/AuthenticationStateListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceService+"."+MethodIFaceServiceUnregisterAuthenticationStateListener, _di, _err)
 				}
 			case 0:
@@ -3068,13 +2865,7 @@ func (p *FaceServiceProxy) UnregisterAuthenticationStateListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceService, MethodIFaceServiceUnregisterAuthenticationStateListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceService, MethodIFaceServiceUnregisterAuthenticationStateListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3109,33 +2900,35 @@ func (p *FaceServiceProxy) RegisterBiometricStateListener(
 	ctx context.Context,
 	listener biometrics.IBiometricStateListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFaceService, MethodIFaceServiceRegisterBiometricStateListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFaceService+"."+MethodIFaceServiceRegisterBiometricStateListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/biometrics/IBiometricStateListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFaceService+"."+MethodIFaceServiceRegisterBiometricStateListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFaceService+"."+MethodIFaceServiceRegisterBiometricStateListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFaceService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFaceService, MethodIFaceServiceRegisterBiometricStateListener)
-	_compiledDescs := []string{
-		"Landroid/hardware/biometrics/IBiometricStateListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceService+"."+MethodIFaceServiceRegisterBiometricStateListener, _di, _err)
 				}
 			case 0:
@@ -3145,13 +2938,7 @@ func (p *FaceServiceProxy) RegisterBiometricStateListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceService, MethodIFaceServiceRegisterBiometricStateListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceService, MethodIFaceServiceRegisterBiometricStateListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3185,6 +2972,14 @@ func (p *FaceServiceProxy) RegisterBiometricStateListener(
 func (p *FaceServiceProxy) ScheduleWatchdog(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFaceService, MethodIFaceServiceScheduleWatchdog)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFaceService+"."+MethodIFaceServiceScheduleWatchdog, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFaceService+"."+MethodIFaceServiceScheduleWatchdog, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3192,13 +2987,18 @@ func (p *FaceServiceProxy) ScheduleWatchdog(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFaceService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFaceService, MethodIFaceServiceScheduleWatchdog)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFaceService, MethodIFaceServiceScheduleWatchdog, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFaceService+"."+MethodIFaceServiceScheduleWatchdog, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3218,9 +3018,99 @@ type FaceServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*FaceServiceStub)(nil)
+var _ binder.MethodResolver = (*FaceServiceStub)(nil)
 
 func (s *FaceServiceStub) Descriptor() string {
 	return DescriptorIFaceService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*FaceServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIFaceService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIFaceService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIFaceServiceCreateTestSession:
+		return binder.MethodMetadata{Code: TransactionIFaceServiceCreateTestSession, Signature: []string{"I", "Landroid/hardware/biometrics/ITestSessionCallback;", "Ljava/lang/String;"}}, nil
+	case MethodIFaceServiceDumpSensorServiceStateProto:
+		return binder.MethodMetadata{Code: TransactionIFaceServiceDumpSensorServiceStateProto, Signature: []string{"I", "Z"}}, nil
+	case MethodIFaceServiceGetSensorPropertiesInternal:
+		return binder.MethodMetadata{Code: TransactionIFaceServiceGetSensorPropertiesInternal, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIFaceServiceGetSensorProperties:
+		return binder.MethodMetadata{Code: TransactionIFaceServiceGetSensorProperties, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodIFaceServiceAuthenticate:
+		return binder.MethodMetadata{Code: TransactionIFaceServiceAuthenticate, Signature: []string{"Landroid/os/IBinder;", "J", "Landroid/hardware/face/IFaceServiceReceiver;", "Landroid/hardware/face/FaceAuthenticateOptions;"}}, nil
+	case MethodIFaceServiceDetectFace:
+		return binder.MethodMetadata{Code: TransactionIFaceServiceDetectFace, Signature: []string{"Landroid/os/IBinder;", "Landroid/hardware/face/IFaceServiceReceiver;", "Landroid/hardware/face/FaceAuthenticateOptions;"}}, nil
+	case MethodIFaceServicePrepareForAuthentication:
+		return binder.MethodMetadata{Code: TransactionIFaceServicePrepareForAuthentication, Signature: []string{"Z", "Landroid/os/IBinder;", "J", "Landroid/hardware/biometrics/IBiometricSensorReceiver;", "Landroid/hardware/face/FaceAuthenticateOptions;", "J", "I", "Z"}}, nil
+	case MethodIFaceServiceStartPreparedClient:
+		return binder.MethodMetadata{Code: TransactionIFaceServiceStartPreparedClient, Signature: []string{"I", "I"}}, nil
+	case MethodIFaceServiceCancelAuthentication:
+		return binder.MethodMetadata{Code: TransactionIFaceServiceCancelAuthentication, Signature: []string{"Landroid/os/IBinder;", "Ljava/lang/String;", "J"}}, nil
+	case MethodIFaceServiceCancelFaceDetect:
+		return binder.MethodMetadata{Code: TransactionIFaceServiceCancelFaceDetect, Signature: []string{"Landroid/os/IBinder;", "Ljava/lang/String;", "J"}}, nil
+	case MethodIFaceServiceCancelAuthenticationFromService:
+		return binder.MethodMetadata{Code: TransactionIFaceServiceCancelAuthenticationFromService, Signature: []string{"I", "Landroid/os/IBinder;", "Ljava/lang/String;", "J"}}, nil
+	case MethodIFaceServiceEnroll:
+		return binder.MethodMetadata{Code: TransactionIFaceServiceEnroll, Signature: []string{"I", "Landroid/os/IBinder;", "[B", "Landroid/hardware/face/IFaceServiceReceiver;", "Ljava/lang/String;", "[I", "Landroid/view/Surface;", "Z", "Landroid/hardware/face/FaceEnrollOptions;"}}, nil
+	case MethodIFaceServiceEnrollRemotely:
+		return binder.MethodMetadata{Code: TransactionIFaceServiceEnrollRemotely, Signature: []string{"I", "Landroid/os/IBinder;", "[B", "Landroid/hardware/face/IFaceServiceReceiver;", "Ljava/lang/String;", "[I"}}, nil
+	case MethodIFaceServiceCancelEnrollment:
+		return binder.MethodMetadata{Code: TransactionIFaceServiceCancelEnrollment, Signature: []string{"Landroid/os/IBinder;", "J"}}, nil
+	case MethodIFaceServiceRemove:
+		return binder.MethodMetadata{Code: TransactionIFaceServiceRemove, Signature: []string{"Landroid/os/IBinder;", "I", "I", "Landroid/hardware/face/IFaceServiceReceiver;", "Ljava/lang/String;"}}, nil
+	case MethodIFaceServiceRemoveAll:
+		return binder.MethodMetadata{Code: TransactionIFaceServiceRemoveAll, Signature: []string{"Landroid/os/IBinder;", "I", "Landroid/hardware/face/IFaceServiceReceiver;", "Ljava/lang/String;"}}, nil
+	case MethodIFaceServiceGetEnrolledFaces:
+		return binder.MethodMetadata{Code: TransactionIFaceServiceGetEnrolledFaces, Signature: []string{"I", "I", "Ljava/lang/String;"}}, nil
+	case MethodIFaceServiceIsHardwareDetected:
+		return binder.MethodMetadata{Code: TransactionIFaceServiceIsHardwareDetected, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodIFaceServiceGenerateChallenge:
+		return binder.MethodMetadata{Code: TransactionIFaceServiceGenerateChallenge, Signature: []string{"Landroid/os/IBinder;", "I", "I", "Landroid/hardware/face/IFaceServiceReceiver;", "Ljava/lang/String;"}}, nil
+	case MethodIFaceServiceRevokeChallenge:
+		return binder.MethodMetadata{Code: TransactionIFaceServiceRevokeChallenge, Signature: []string{"Landroid/os/IBinder;", "I", "I", "Ljava/lang/String;", "J"}}, nil
+	case MethodIFaceServiceHasEnrolledFaces:
+		return binder.MethodMetadata{Code: TransactionIFaceServiceHasEnrolledFaces, Signature: []string{"I", "I", "Ljava/lang/String;"}}, nil
+	case MethodIFaceServiceGetLockoutModeForUser:
+		return binder.MethodMetadata{Code: TransactionIFaceServiceGetLockoutModeForUser, Signature: []string{"I", "I"}}, nil
+	case MethodIFaceServiceInvalidateAuthenticatorId:
+		return binder.MethodMetadata{Code: TransactionIFaceServiceInvalidateAuthenticatorId, Signature: []string{"I", "I", "Landroid/hardware/biometrics/IInvalidationCallback;"}}, nil
+	case MethodIFaceServiceGetAuthenticatorId:
+		return binder.MethodMetadata{Code: TransactionIFaceServiceGetAuthenticatorId, Signature: []string{"I", "I"}}, nil
+	case MethodIFaceServiceResetLockout:
+		return binder.MethodMetadata{Code: TransactionIFaceServiceResetLockout, Signature: []string{"Landroid/os/IBinder;", "I", "I", "[B", "Ljava/lang/String;"}}, nil
+	case MethodIFaceServiceAddLockoutResetCallback:
+		return binder.MethodMetadata{Code: TransactionIFaceServiceAddLockoutResetCallback, Signature: []string{"Landroid/hardware/biometrics/IBiometricServiceLockoutResetCallback;", "Ljava/lang/String;"}}, nil
+	case MethodIFaceServiceSetFeature:
+		return binder.MethodMetadata{Code: TransactionIFaceServiceSetFeature, Signature: []string{"Landroid/os/IBinder;", "I", "I", "Z", "[B", "Landroid/hardware/face/IFaceServiceReceiver;", "Ljava/lang/String;"}}, nil
+	case MethodIFaceServiceGetFeature:
+		return binder.MethodMetadata{Code: TransactionIFaceServiceGetFeature, Signature: []string{"Landroid/os/IBinder;", "I", "I", "Landroid/hardware/face/IFaceServiceReceiver;", "Ljava/lang/String;"}}, nil
+	case MethodIFaceServiceRegisterAuthenticators:
+		return binder.MethodMetadata{Code: TransactionIFaceServiceRegisterAuthenticators, Signature: []string{"Ljava/util/List;"}}, nil
+	case MethodIFaceServiceRegisterAuthenticatorsLegacy:
+		return binder.MethodMetadata{Code: TransactionIFaceServiceRegisterAuthenticatorsLegacy, Signature: []string{"Landroid/hardware/face/FaceSensorConfigurations;"}}, nil
+	case MethodIFaceServiceAddAuthenticatorsRegisteredCallback:
+		return binder.MethodMetadata{Code: TransactionIFaceServiceAddAuthenticatorsRegisteredCallback, Signature: []string{"Landroid/hardware/face/IFaceAuthenticatorsRegisteredCallback;"}}, nil
+	case MethodIFaceServiceRegisterAuthenticationStateListener:
+		return binder.MethodMetadata{Code: TransactionIFaceServiceRegisterAuthenticationStateListener, Signature: []string{"Landroid/hardware/biometrics/AuthenticationStateListener;"}}, nil
+	case MethodIFaceServiceUnregisterAuthenticationStateListener:
+		return binder.MethodMetadata{Code: TransactionIFaceServiceUnregisterAuthenticationStateListener, Signature: []string{"Landroid/hardware/biometrics/AuthenticationStateListener;"}}, nil
+	case MethodIFaceServiceRegisterBiometricStateListener:
+		return binder.MethodMetadata{Code: TransactionIFaceServiceRegisterBiometricStateListener, Signature: []string{"Landroid/hardware/biometrics/IBiometricStateListener;"}}, nil
+	case MethodIFaceServiceScheduleWatchdog:
+		return binder.MethodMetadata{Code: TransactionIFaceServiceScheduleWatchdog, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *FaceServiceStub) OnTransaction(

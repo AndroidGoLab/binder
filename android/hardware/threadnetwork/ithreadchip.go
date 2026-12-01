@@ -59,33 +59,35 @@ func (p *ThreadChipProxy) Open(
 	ctx context.Context,
 	callback IThreadChipCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIThreadChip, MethodIThreadChipOpen, binder.MethodMetadata{Code: TransactionIThreadChipOpen, Signature: []string{"Landroid/hardware/threadnetwork/IThreadChipCallback;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIThreadChip+"."+MethodIThreadChipOpen, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/threadnetwork/IThreadChipCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIThreadChip+"."+MethodIThreadChipOpen, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIThreadChip+"."+MethodIThreadChipOpen, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIThreadChip)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIThreadChip, MethodIThreadChipOpen)
-	_compiledDescs := []string{
-		"Landroid/hardware/threadnetwork/IThreadChipCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIThreadChip+"."+MethodIThreadChipOpen, _di, _err)
 				}
 			case 0:
@@ -95,13 +97,7 @@ func (p *ThreadChipProxy) Open(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIThreadChip, MethodIThreadChipOpen, TransactionIThreadChipOpen)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIThreadChip, MethodIThreadChipOpen, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -135,6 +131,14 @@ func (p *ThreadChipProxy) Open(
 func (p *ThreadChipProxy) Close(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIThreadChip, MethodIThreadChipClose, binder.MethodMetadata{Code: TransactionIThreadChipClose, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIThreadChip+"."+MethodIThreadChipClose, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIThreadChip+"."+MethodIThreadChipClose, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -142,13 +146,18 @@ func (p *ThreadChipProxy) Close(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIThreadChip)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIThreadChip, MethodIThreadChipClose, TransactionIThreadChipClose)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIThreadChip, MethodIThreadChipClose, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIThreadChip+"."+MethodIThreadChipClose, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -174,6 +183,14 @@ func (p *ThreadChipProxy) Close(
 func (p *ThreadChipProxy) HardwareReset(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIThreadChip, MethodIThreadChipHardwareReset, binder.MethodMetadata{Code: TransactionIThreadChipHardwareReset, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIThreadChip+"."+MethodIThreadChipHardwareReset, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIThreadChip+"."+MethodIThreadChipHardwareReset, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -181,13 +198,18 @@ func (p *ThreadChipProxy) HardwareReset(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIThreadChip)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIThreadChip, MethodIThreadChipHardwareReset, TransactionIThreadChipHardwareReset)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIThreadChip, MethodIThreadChipHardwareReset, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIThreadChip+"."+MethodIThreadChipHardwareReset, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -214,6 +236,14 @@ func (p *ThreadChipProxy) SendSpinelFrame(
 	ctx context.Context,
 	frame []byte,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIThreadChip, MethodIThreadChipSendSpinelFrame, binder.MethodMetadata{Code: TransactionIThreadChipSendSpinelFrame, Signature: []string{"[B"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIThreadChip+"."+MethodIThreadChipSendSpinelFrame, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIThreadChip+"."+MethodIThreadChipSendSpinelFrame, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -221,23 +251,17 @@ func (p *ThreadChipProxy) SendSpinelFrame(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIThreadChip)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIThreadChip, MethodIThreadChipSendSpinelFrame)
-	_compiledDescs := []string{
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if frame == nil {
 			_data.WriteInt32(0)
 		} else {
 			_data.WriteByteArray(frame)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIThreadChip+"."+MethodIThreadChipSendSpinelFrame, _di, _err)
 				}
 			case 0:
@@ -249,13 +273,7 @@ func (p *ThreadChipProxy) SendSpinelFrame(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIThreadChip, MethodIThreadChipSendSpinelFrame, TransactionIThreadChipSendSpinelFrame)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIThreadChip, MethodIThreadChipSendSpinelFrame, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -286,9 +304,37 @@ type ThreadChipStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ThreadChipStub)(nil)
+var _ binder.MethodResolver = (*ThreadChipStub)(nil)
 
 func (s *ThreadChipStub) Descriptor() string {
 	return DescriptorIThreadChip
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ThreadChipStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIThreadChip {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIThreadChip, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIThreadChipOpen:
+		return binder.MethodMetadata{Code: TransactionIThreadChipOpen, Signature: []string{"Landroid/hardware/threadnetwork/IThreadChipCallback;"}}, nil
+	case MethodIThreadChipClose:
+		return binder.MethodMetadata{Code: TransactionIThreadChipClose, Signature: []string{}}, nil
+	case MethodIThreadChipHardwareReset:
+		return binder.MethodMetadata{Code: TransactionIThreadChipHardwareReset, Signature: []string{}}, nil
+	case MethodIThreadChipSendSpinelFrame:
+		return binder.MethodMetadata{Code: TransactionIThreadChipSendSpinelFrame, Signature: []string{"[B"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ThreadChipStub) OnTransaction(

@@ -55,6 +55,14 @@ func (p *FocusListenerProxy) AbandonAudioFocus(
 	usage string,
 	zoneId int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIFocusListener, MethodIFocusListenerAbandonAudioFocus, binder.MethodMetadata{Code: TransactionIFocusListenerAbandonAudioFocus, Signature: []string{"Ljava/lang/String;", "I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFocusListener+"."+MethodIFocusListenerAbandonAudioFocus, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFocusListener+"."+MethodIFocusListenerAbandonAudioFocus, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -62,21 +70,14 @@ func (p *FocusListenerProxy) AbandonAudioFocus(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFocusListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFocusListener, MethodIFocusListenerAbandonAudioFocus)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(usage)
 		_data.WriteInt32(zoneId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFocusListener+"."+MethodIFocusListenerAbandonAudioFocus, _di, _err)
 				}
 			case 0:
@@ -86,13 +87,7 @@ func (p *FocusListenerProxy) AbandonAudioFocus(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFocusListener, MethodIFocusListenerAbandonAudioFocus, TransactionIFocusListenerAbandonAudioFocus)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFocusListener, MethodIFocusListenerAbandonAudioFocus, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -110,6 +105,14 @@ func (p *FocusListenerProxy) RequestAudioFocus(
 	zoneId int32,
 	focusGain AudioFocusChange,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIFocusListener, MethodIFocusListenerRequestAudioFocus, binder.MethodMetadata{Code: TransactionIFocusListenerRequestAudioFocus, Signature: []string{"Ljava/lang/String;", "I", "I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFocusListener+"."+MethodIFocusListenerRequestAudioFocus, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFocusListener+"."+MethodIFocusListenerRequestAudioFocus, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -117,23 +120,15 @@ func (p *FocusListenerProxy) RequestAudioFocus(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFocusListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFocusListener, MethodIFocusListenerRequestAudioFocus)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(usage)
 		_data.WriteInt32(zoneId)
 		_data.WriteInt32(int32(focusGain))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFocusListener+"."+MethodIFocusListenerRequestAudioFocus, _di, _err)
 				}
 			case 0:
@@ -145,13 +140,7 @@ func (p *FocusListenerProxy) RequestAudioFocus(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFocusListener, MethodIFocusListenerRequestAudioFocus, TransactionIFocusListenerRequestAudioFocus)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFocusListener, MethodIFocusListenerRequestAudioFocus, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -168,6 +157,14 @@ func (p *FocusListenerProxy) AbandonAudioFocusWithMetaData(
 	playbackMetaData common.PlaybackTrackMetadata,
 	zoneId int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIFocusListener, MethodIFocusListenerAbandonAudioFocusWithMetaData, binder.MethodMetadata{Code: TransactionIFocusListenerAbandonAudioFocusWithMetaData, Signature: []string{"Landroid/hardware/audio/common/PlaybackTrackMetadata;", "I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFocusListener+"."+MethodIFocusListenerAbandonAudioFocusWithMetaData, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/audio/common/PlaybackTrackMetadata;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFocusListener+"."+MethodIFocusListenerAbandonAudioFocusWithMetaData, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -175,24 +172,17 @@ func (p *FocusListenerProxy) AbandonAudioFocusWithMetaData(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFocusListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFocusListener, MethodIFocusListenerAbandonAudioFocusWithMetaData)
-	_compiledDescs := []string{
-		"Landroid/hardware/audio/common/PlaybackTrackMetadata;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := playbackMetaData.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(zoneId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFocusListener+"."+MethodIFocusListenerAbandonAudioFocusWithMetaData, _di, _err)
 				}
 			case 0:
@@ -205,13 +195,7 @@ func (p *FocusListenerProxy) AbandonAudioFocusWithMetaData(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFocusListener, MethodIFocusListenerAbandonAudioFocusWithMetaData, TransactionIFocusListenerAbandonAudioFocusWithMetaData)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFocusListener, MethodIFocusListenerAbandonAudioFocusWithMetaData, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -229,6 +213,14 @@ func (p *FocusListenerProxy) RequestAudioFocusWithMetaData(
 	zoneId int32,
 	focusGain AudioFocusChange,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIFocusListener, MethodIFocusListenerRequestAudioFocusWithMetaData, binder.MethodMetadata{Code: TransactionIFocusListenerRequestAudioFocusWithMetaData, Signature: []string{"Landroid/hardware/audio/common/PlaybackTrackMetadata;", "I", "I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFocusListener+"."+MethodIFocusListenerRequestAudioFocusWithMetaData, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/audio/common/PlaybackTrackMetadata;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFocusListener+"."+MethodIFocusListenerRequestAudioFocusWithMetaData, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -236,14 +228,7 @@ func (p *FocusListenerProxy) RequestAudioFocusWithMetaData(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFocusListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFocusListener, MethodIFocusListenerRequestAudioFocusWithMetaData)
-	_compiledDescs := []string{
-		"Landroid/hardware/audio/common/PlaybackTrackMetadata;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := playbackMetaData.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -251,11 +236,10 @@ func (p *FocusListenerProxy) RequestAudioFocusWithMetaData(
 		_data.WriteInt32(zoneId)
 		_data.WriteInt32(int32(focusGain))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFocusListener+"."+MethodIFocusListenerRequestAudioFocusWithMetaData, _di, _err)
 				}
 			case 0:
@@ -270,13 +254,7 @@ func (p *FocusListenerProxy) RequestAudioFocusWithMetaData(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFocusListener, MethodIFocusListenerRequestAudioFocusWithMetaData, TransactionIFocusListenerRequestAudioFocusWithMetaData)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFocusListener, MethodIFocusListenerRequestAudioFocusWithMetaData, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -296,9 +274,37 @@ type FocusListenerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*FocusListenerStub)(nil)
+var _ binder.MethodResolver = (*FocusListenerStub)(nil)
 
 func (s *FocusListenerStub) Descriptor() string {
 	return DescriptorIFocusListener
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*FocusListenerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIFocusListener {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIFocusListener, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIFocusListenerAbandonAudioFocus:
+		return binder.MethodMetadata{Code: TransactionIFocusListenerAbandonAudioFocus, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIFocusListenerRequestAudioFocus:
+		return binder.MethodMetadata{Code: TransactionIFocusListenerRequestAudioFocus, Signature: []string{"Ljava/lang/String;", "I", "I"}}, nil
+	case MethodIFocusListenerAbandonAudioFocusWithMetaData:
+		return binder.MethodMetadata{Code: TransactionIFocusListenerAbandonAudioFocusWithMetaData, Signature: []string{"Landroid/hardware/audio/common/PlaybackTrackMetadata;", "I"}}, nil
+	case MethodIFocusListenerRequestAudioFocusWithMetaData:
+		return binder.MethodMetadata{Code: TransactionIFocusListenerRequestAudioFocusWithMetaData, Signature: []string{"Landroid/hardware/audio/common/PlaybackTrackMetadata;", "I", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *FocusListenerStub) OnTransaction(

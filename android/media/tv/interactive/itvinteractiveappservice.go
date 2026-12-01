@@ -61,33 +61,35 @@ func (p *TvInteractiveAppServiceProxy) RegisterCallback(
 	ctx context.Context,
 	callback ITvInteractiveAppServiceCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvInteractiveAppService, MethodITvInteractiveAppServiceRegisterCallback)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvInteractiveAppService+"."+MethodITvInteractiveAppServiceRegisterCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/tv/interactive/ITvInteractiveAppServiceCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppService+"."+MethodITvInteractiveAppServiceRegisterCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppService+"."+MethodITvInteractiveAppServiceRegisterCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppService, MethodITvInteractiveAppServiceRegisterCallback)
-	_compiledDescs := []string{
-		"Landroid/media/tv/interactive/ITvInteractiveAppServiceCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInteractiveAppService+"."+MethodITvInteractiveAppServiceRegisterCallback, _di, _err)
 				}
 			case 0:
@@ -97,13 +99,7 @@ func (p *TvInteractiveAppServiceProxy) RegisterCallback(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppService, MethodITvInteractiveAppServiceRegisterCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppService, MethodITvInteractiveAppServiceRegisterCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -119,33 +115,35 @@ func (p *TvInteractiveAppServiceProxy) UnregisterCallback(
 	ctx context.Context,
 	callback ITvInteractiveAppServiceCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvInteractiveAppService, MethodITvInteractiveAppServiceUnregisterCallback)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvInteractiveAppService+"."+MethodITvInteractiveAppServiceUnregisterCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/tv/interactive/ITvInteractiveAppServiceCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppService+"."+MethodITvInteractiveAppServiceUnregisterCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppService+"."+MethodITvInteractiveAppServiceUnregisterCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppService, MethodITvInteractiveAppServiceUnregisterCallback)
-	_compiledDescs := []string{
-		"Landroid/media/tv/interactive/ITvInteractiveAppServiceCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInteractiveAppService+"."+MethodITvInteractiveAppServiceUnregisterCallback, _di, _err)
 				}
 			case 0:
@@ -155,13 +153,7 @@ func (p *TvInteractiveAppServiceProxy) UnregisterCallback(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppService, MethodITvInteractiveAppServiceUnregisterCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppService, MethodITvInteractiveAppServiceUnregisterCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -180,27 +172,27 @@ func (p *TvInteractiveAppServiceProxy) CreateSession(
 	iAppServiceId string,
 	type_ int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvInteractiveAppService, MethodITvInteractiveAppServiceCreateSession)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvInteractiveAppService+"."+MethodITvInteractiveAppServiceCreateSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/InputChannel;", "Landroid/media/tv/interactive/ITvInteractiveAppSessionCallback;", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppService+"."+MethodITvInteractiveAppServiceCreateSession, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppService+"."+MethodITvInteractiveAppServiceCreateSession, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppService, MethodITvInteractiveAppServiceCreateSession)
-	_compiledDescs := []string{
-		"Landroid/view/InputChannel;",
-		"Landroid/media/tv/interactive/ITvInteractiveAppSessionCallback;",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := channel.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -211,11 +203,10 @@ func (p *TvInteractiveAppServiceProxy) CreateSession(
 		_data.WriteString16(iAppServiceId)
 		_data.WriteInt32(type_)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInteractiveAppService+"."+MethodITvInteractiveAppServiceCreateSession, _di, _err)
 				}
 			case 0:
@@ -234,13 +225,7 @@ func (p *TvInteractiveAppServiceProxy) CreateSession(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppService, MethodITvInteractiveAppServiceCreateSession)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppService, MethodITvInteractiveAppServiceCreateSession, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -256,6 +241,14 @@ func (p *TvInteractiveAppServiceProxy) RegisterAppLinkInfo(
 	ctx context.Context,
 	info AppLinkInfo,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvInteractiveAppService, MethodITvInteractiveAppServiceRegisterAppLinkInfo)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvInteractiveAppService+"."+MethodITvInteractiveAppServiceRegisterAppLinkInfo, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/tv/interactive/AppLinkInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppService+"."+MethodITvInteractiveAppServiceRegisterAppLinkInfo, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -263,22 +256,16 @@ func (p *TvInteractiveAppServiceProxy) RegisterAppLinkInfo(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppService, MethodITvInteractiveAppServiceRegisterAppLinkInfo)
-	_compiledDescs := []string{
-		"Landroid/media/tv/interactive/AppLinkInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInteractiveAppService+"."+MethodITvInteractiveAppServiceRegisterAppLinkInfo, _di, _err)
 				}
 			case 0:
@@ -289,13 +276,7 @@ func (p *TvInteractiveAppServiceProxy) RegisterAppLinkInfo(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppService, MethodITvInteractiveAppServiceRegisterAppLinkInfo)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppService, MethodITvInteractiveAppServiceRegisterAppLinkInfo, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -311,6 +292,14 @@ func (p *TvInteractiveAppServiceProxy) UnregisterAppLinkInfo(
 	ctx context.Context,
 	info AppLinkInfo,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvInteractiveAppService, MethodITvInteractiveAppServiceUnregisterAppLinkInfo)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvInteractiveAppService+"."+MethodITvInteractiveAppServiceUnregisterAppLinkInfo, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/tv/interactive/AppLinkInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppService+"."+MethodITvInteractiveAppServiceUnregisterAppLinkInfo, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -318,22 +307,16 @@ func (p *TvInteractiveAppServiceProxy) UnregisterAppLinkInfo(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppService, MethodITvInteractiveAppServiceUnregisterAppLinkInfo)
-	_compiledDescs := []string{
-		"Landroid/media/tv/interactive/AppLinkInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInteractiveAppService+"."+MethodITvInteractiveAppServiceUnregisterAppLinkInfo, _di, _err)
 				}
 			case 0:
@@ -344,13 +327,7 @@ func (p *TvInteractiveAppServiceProxy) UnregisterAppLinkInfo(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppService, MethodITvInteractiveAppServiceUnregisterAppLinkInfo)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppService, MethodITvInteractiveAppServiceUnregisterAppLinkInfo, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -366,34 +343,36 @@ func (p *TvInteractiveAppServiceProxy) SendAppLinkCommand(
 	ctx context.Context,
 	command os.Bundle,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvInteractiveAppService, MethodITvInteractiveAppServiceSendAppLinkCommand)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvInteractiveAppService+"."+MethodITvInteractiveAppServiceSendAppLinkCommand, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/Bundle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvInteractiveAppService+"."+MethodITvInteractiveAppServiceSendAppLinkCommand, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInteractiveAppService+"."+MethodITvInteractiveAppServiceSendAppLinkCommand, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppService, MethodITvInteractiveAppServiceSendAppLinkCommand)
-	_compiledDescs := []string{
-		"Landroid/os/Bundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := command.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInteractiveAppService+"."+MethodITvInteractiveAppServiceSendAppLinkCommand, _di, _err)
 				}
 			case 0:
@@ -404,13 +383,7 @@ func (p *TvInteractiveAppServiceProxy) SendAppLinkCommand(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInteractiveAppService, MethodITvInteractiveAppServiceSendAppLinkCommand)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInteractiveAppService, MethodITvInteractiveAppServiceSendAppLinkCommand, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -430,9 +403,41 @@ type TvInteractiveAppServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*TvInteractiveAppServiceStub)(nil)
+var _ binder.MethodResolver = (*TvInteractiveAppServiceStub)(nil)
 
 func (s *TvInteractiveAppServiceStub) Descriptor() string {
 	return DescriptorITvInteractiveAppService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*TvInteractiveAppServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorITvInteractiveAppService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorITvInteractiveAppService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodITvInteractiveAppServiceRegisterCallback:
+		return binder.MethodMetadata{Code: TransactionITvInteractiveAppServiceRegisterCallback, Signature: []string{"Landroid/media/tv/interactive/ITvInteractiveAppServiceCallback;"}}, nil
+	case MethodITvInteractiveAppServiceUnregisterCallback:
+		return binder.MethodMetadata{Code: TransactionITvInteractiveAppServiceUnregisterCallback, Signature: []string{"Landroid/media/tv/interactive/ITvInteractiveAppServiceCallback;"}}, nil
+	case MethodITvInteractiveAppServiceCreateSession:
+		return binder.MethodMetadata{Code: TransactionITvInteractiveAppServiceCreateSession, Signature: []string{"Landroid/view/InputChannel;", "Landroid/media/tv/interactive/ITvInteractiveAppSessionCallback;", "Ljava/lang/String;", "I"}}, nil
+	case MethodITvInteractiveAppServiceRegisterAppLinkInfo:
+		return binder.MethodMetadata{Code: TransactionITvInteractiveAppServiceRegisterAppLinkInfo, Signature: []string{"Landroid/media/tv/interactive/AppLinkInfo;"}}, nil
+	case MethodITvInteractiveAppServiceUnregisterAppLinkInfo:
+		return binder.MethodMetadata{Code: TransactionITvInteractiveAppServiceUnregisterAppLinkInfo, Signature: []string{"Landroid/media/tv/interactive/AppLinkInfo;"}}, nil
+	case MethodITvInteractiveAppServiceSendAppLinkCommand:
+		return binder.MethodMetadata{Code: TransactionITvInteractiveAppServiceSendAppLinkCommand, Signature: []string{"Landroid/os/Bundle;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *TvInteractiveAppServiceStub) OnTransaction(

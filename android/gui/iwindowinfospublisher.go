@@ -45,6 +45,14 @@ func (p *WindowInfosPublisherProxy) AckWindowInfosReceived(
 	vsyncId int64,
 	listenerId int64,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWindowInfosPublisher, MethodIWindowInfosPublisherAckWindowInfosReceived)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWindowInfosPublisher+"."+MethodIWindowInfosPublisherAckWindowInfosReceived, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWindowInfosPublisher+"."+MethodIWindowInfosPublisherAckWindowInfosReceived, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -52,21 +60,14 @@ func (p *WindowInfosPublisherProxy) AckWindowInfosReceived(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWindowInfosPublisher)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowInfosPublisher, MethodIWindowInfosPublisherAckWindowInfosReceived)
-	_compiledDescs := []string{
-		"J",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(vsyncId)
 		_data.WriteInt64(listenerId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWindowInfosPublisher+"."+MethodIWindowInfosPublisherAckWindowInfosReceived, _di, _err)
 				}
 			case 0:
@@ -76,13 +77,7 @@ func (p *WindowInfosPublisherProxy) AckWindowInfosReceived(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWindowInfosPublisher, MethodIWindowInfosPublisherAckWindowInfosReceived)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWindowInfosPublisher, MethodIWindowInfosPublisherAckWindowInfosReceived, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -102,9 +97,31 @@ type WindowInfosPublisherStub struct {
 }
 
 var _ binder.TransactionReceiver = (*WindowInfosPublisherStub)(nil)
+var _ binder.MethodResolver = (*WindowInfosPublisherStub)(nil)
 
 func (s *WindowInfosPublisherStub) Descriptor() string {
 	return DescriptorIWindowInfosPublisher
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*WindowInfosPublisherStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIWindowInfosPublisher {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIWindowInfosPublisher, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIWindowInfosPublisherAckWindowInfosReceived:
+		return binder.MethodMetadata{Code: TransactionIWindowInfosPublisherAckWindowInfosReceived, Signature: []string{"J", "J"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *WindowInfosPublisherStub) OnTransaction(

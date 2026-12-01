@@ -95,6 +95,14 @@ var _ IAudioTrack = (*AudioTrackProxy)(nil)
 func (p *AudioTrackProxy) GetCblk(
 	ctx context.Context,
 ) (_result SharedFileRegion, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioTrack, MethodIAudioTrackGetCblk)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetCblk, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetCblk, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -102,13 +110,18 @@ func (p *AudioTrackProxy) GetCblk(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioTrack)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioTrack, MethodIAudioTrackGetCblk)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioTrack, MethodIAudioTrackGetCblk, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetCblk, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -144,6 +157,14 @@ func (p *AudioTrackProxy) GetCblk(
 func (p *AudioTrackProxy) Start(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioTrack, MethodIAudioTrackStart)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackStart, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackStart, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -151,13 +172,18 @@ func (p *AudioTrackProxy) Start(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioTrack)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioTrack, MethodIAudioTrackStart)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioTrack, MethodIAudioTrackStart, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackStart, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -188,6 +214,14 @@ func (p *AudioTrackProxy) Start(
 func (p *AudioTrackProxy) Stop(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioTrack, MethodIAudioTrackStop)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackStop, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackStop, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -195,13 +229,18 @@ func (p *AudioTrackProxy) Stop(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioTrack)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioTrack, MethodIAudioTrackStop)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioTrack, MethodIAudioTrackStop, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackStop, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -227,6 +266,14 @@ func (p *AudioTrackProxy) Stop(
 func (p *AudioTrackProxy) Flush(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioTrack, MethodIAudioTrackFlush)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackFlush, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackFlush, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -234,13 +281,18 @@ func (p *AudioTrackProxy) Flush(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioTrack)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioTrack, MethodIAudioTrackFlush)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioTrack, MethodIAudioTrackFlush, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackFlush, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -266,6 +318,14 @@ func (p *AudioTrackProxy) Flush(
 func (p *AudioTrackProxy) Pause(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioTrack, MethodIAudioTrackPause)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackPause, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackPause, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -273,13 +333,18 @@ func (p *AudioTrackProxy) Pause(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioTrack)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioTrack, MethodIAudioTrackPause)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioTrack, MethodIAudioTrackPause, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackPause, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -306,6 +371,14 @@ func (p *AudioTrackProxy) AttachAuxEffect(
 	ctx context.Context,
 	effectId int32,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioTrack, MethodIAudioTrackAttachAuxEffect)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackAttachAuxEffect, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackAttachAuxEffect, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -313,19 +386,13 @@ func (p *AudioTrackProxy) AttachAuxEffect(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioTrack)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioTrack, MethodIAudioTrackAttachAuxEffect)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(effectId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackAttachAuxEffect, _di, _err)
 				}
 			case 0:
@@ -333,13 +400,7 @@ func (p *AudioTrackProxy) AttachAuxEffect(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioTrack, MethodIAudioTrackAttachAuxEffect)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioTrack, MethodIAudioTrackAttachAuxEffect, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -371,6 +432,14 @@ func (p *AudioTrackProxy) SetParameters(
 	ctx context.Context,
 	keyValuePairs string,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioTrack, MethodIAudioTrackSetParameters)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackSetParameters, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackSetParameters, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -378,19 +447,13 @@ func (p *AudioTrackProxy) SetParameters(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioTrack)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioTrack, MethodIAudioTrackSetParameters)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(keyValuePairs)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackSetParameters, _di, _err)
 				}
 			case 0:
@@ -398,13 +461,7 @@ func (p *AudioTrackProxy) SetParameters(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioTrack, MethodIAudioTrackSetParameters)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioTrack, MethodIAudioTrackSetParameters, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -437,6 +494,14 @@ func (p *AudioTrackProxy) SelectPresentation(
 	presentationId int32,
 	programId int32,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioTrack, MethodIAudioTrackSelectPresentation)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackSelectPresentation, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackSelectPresentation, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -444,21 +509,14 @@ func (p *AudioTrackProxy) SelectPresentation(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioTrack)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioTrack, MethodIAudioTrackSelectPresentation)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(presentationId)
 		_data.WriteInt32(programId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackSelectPresentation, _di, _err)
 				}
 			case 0:
@@ -468,13 +526,7 @@ func (p *AudioTrackProxy) SelectPresentation(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioTrack, MethodIAudioTrackSelectPresentation)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioTrack, MethodIAudioTrackSelectPresentation, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -505,6 +557,14 @@ func (p *AudioTrackProxy) SelectPresentation(
 func (p *AudioTrackProxy) GetTimestamp(
 	ctx context.Context,
 ) (_result int32, _outTimestamp AudioTimestampInternal, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioTrack, MethodIAudioTrackGetTimestamp)
+	if _err != nil {
+		return _result, _outTimestamp, fmt.Errorf("resolving %s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetTimestamp, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/AudioTimestampInternal;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, _outTimestamp, fmt.Errorf("%s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetTimestamp, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -512,31 +572,19 @@ func (p *AudioTrackProxy) GetTimestamp(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioTrack)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioTrack, MethodIAudioTrackGetTimestamp)
-	_compiledDescs := []string{
-		"Landroid/media/AudioTimestampInternal;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, _outTimestamp, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetTimestamp, _di, _err)
 				}
 			case 0:
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioTrack, MethodIAudioTrackGetTimestamp)
-	if _err != nil {
-		return _result, _outTimestamp, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioTrack, MethodIAudioTrackGetTimestamp, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -597,6 +645,14 @@ func (p *AudioTrackProxy) GetTimestamp(
 func (p *AudioTrackProxy) Signal(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioTrack, MethodIAudioTrackSignal)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackSignal, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackSignal, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -604,13 +660,18 @@ func (p *AudioTrackProxy) Signal(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioTrack)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioTrack, MethodIAudioTrackSignal)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioTrack, MethodIAudioTrackSignal, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackSignal, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -638,6 +699,14 @@ func (p *AudioTrackProxy) ApplyVolumeShaper(
 	configuration VolumeShaperConfiguration,
 	operation VolumeShaperOperation,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioTrack, MethodIAudioTrackApplyVolumeShaper)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackApplyVolumeShaper, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/VolumeShaperConfiguration;", "Landroid/media/VolumeShaperOperation;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackApplyVolumeShaper, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -645,13 +714,7 @@ func (p *AudioTrackProxy) ApplyVolumeShaper(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioTrack)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioTrack, MethodIAudioTrackApplyVolumeShaper)
-	_compiledDescs := []string{
-		"Landroid/media/VolumeShaperConfiguration;",
-		"Landroid/media/VolumeShaperOperation;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := configuration.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -661,11 +724,10 @@ func (p *AudioTrackProxy) ApplyVolumeShaper(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackApplyVolumeShaper, _di, _err)
 				}
 			case 0:
@@ -681,13 +743,7 @@ func (p *AudioTrackProxy) ApplyVolumeShaper(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioTrack, MethodIAudioTrackApplyVolumeShaper)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioTrack, MethodIAudioTrackApplyVolumeShaper, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -719,6 +775,14 @@ func (p *AudioTrackProxy) GetVolumeShaperState(
 	ctx context.Context,
 	id int32,
 ) (_result VolumeShaperState, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioTrack, MethodIAudioTrackGetVolumeShaperState)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetVolumeShaperState, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetVolumeShaperState, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -726,19 +790,13 @@ func (p *AudioTrackProxy) GetVolumeShaperState(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioTrack)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioTrack, MethodIAudioTrackGetVolumeShaperState)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(id)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetVolumeShaperState, _di, _err)
 				}
 			case 0:
@@ -746,13 +804,7 @@ func (p *AudioTrackProxy) GetVolumeShaperState(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioTrack, MethodIAudioTrackGetVolumeShaperState)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioTrack, MethodIAudioTrackGetVolumeShaperState, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -788,6 +840,14 @@ func (p *AudioTrackProxy) GetVolumeShaperState(
 func (p *AudioTrackProxy) GetDualMonoMode(
 	ctx context.Context,
 ) (_result common.AudioDualMonoMode, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioTrack, MethodIAudioTrackGetDualMonoMode)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetDualMonoMode, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetDualMonoMode, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -795,13 +855,18 @@ func (p *AudioTrackProxy) GetDualMonoMode(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioTrack)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioTrack, MethodIAudioTrackGetDualMonoMode)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioTrack, MethodIAudioTrackGetDualMonoMode, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetDualMonoMode, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -834,6 +899,14 @@ func (p *AudioTrackProxy) SetDualMonoMode(
 	ctx context.Context,
 	mode common.AudioDualMonoMode,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioTrack, MethodIAudioTrackSetDualMonoMode)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackSetDualMonoMode, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackSetDualMonoMode, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -841,19 +914,13 @@ func (p *AudioTrackProxy) SetDualMonoMode(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioTrack)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioTrack, MethodIAudioTrackSetDualMonoMode)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(mode))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackSetDualMonoMode, _di, _err)
 				}
 			case 0:
@@ -861,13 +928,7 @@ func (p *AudioTrackProxy) SetDualMonoMode(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioTrack, MethodIAudioTrackSetDualMonoMode)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioTrack, MethodIAudioTrackSetDualMonoMode, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -893,6 +954,14 @@ func (p *AudioTrackProxy) SetDualMonoMode(
 func (p *AudioTrackProxy) GetAudioDescriptionMixLevel(
 	ctx context.Context,
 ) (_result float32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioTrack, MethodIAudioTrackGetAudioDescriptionMixLevel)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetAudioDescriptionMixLevel, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetAudioDescriptionMixLevel, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -900,13 +969,18 @@ func (p *AudioTrackProxy) GetAudioDescriptionMixLevel(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioTrack)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioTrack, MethodIAudioTrackGetAudioDescriptionMixLevel)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioTrack, MethodIAudioTrackGetAudioDescriptionMixLevel, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetAudioDescriptionMixLevel, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -938,6 +1012,14 @@ func (p *AudioTrackProxy) SetAudioDescriptionMixLevel(
 	ctx context.Context,
 	leveldB float32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioTrack, MethodIAudioTrackSetAudioDescriptionMixLevel)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackSetAudioDescriptionMixLevel, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"F"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackSetAudioDescriptionMixLevel, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -945,19 +1027,13 @@ func (p *AudioTrackProxy) SetAudioDescriptionMixLevel(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioTrack)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioTrack, MethodIAudioTrackSetAudioDescriptionMixLevel)
-	_compiledDescs := []string{
-		"F",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteFloat32(leveldB)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackSetAudioDescriptionMixLevel, _di, _err)
 				}
 			case 0:
@@ -965,13 +1041,7 @@ func (p *AudioTrackProxy) SetAudioDescriptionMixLevel(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioTrack, MethodIAudioTrackSetAudioDescriptionMixLevel)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioTrack, MethodIAudioTrackSetAudioDescriptionMixLevel, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -997,6 +1067,14 @@ func (p *AudioTrackProxy) SetAudioDescriptionMixLevel(
 func (p *AudioTrackProxy) GetPlaybackRateParameters(
 	ctx context.Context,
 ) (_result common.AudioPlaybackRate, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioTrack, MethodIAudioTrackGetPlaybackRateParameters)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetPlaybackRateParameters, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetPlaybackRateParameters, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1004,13 +1082,18 @@ func (p *AudioTrackProxy) GetPlaybackRateParameters(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioTrack)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioTrack, MethodIAudioTrackGetPlaybackRateParameters)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioTrack, MethodIAudioTrackGetPlaybackRateParameters, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackGetPlaybackRateParameters, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1047,6 +1130,14 @@ func (p *AudioTrackProxy) SetPlaybackRateParameters(
 	ctx context.Context,
 	playbackRate common.AudioPlaybackRate,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAudioTrack, MethodIAudioTrackSetPlaybackRateParameters)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackSetPlaybackRateParameters, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/audio/common/AudioPlaybackRate;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackSetPlaybackRateParameters, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1054,22 +1145,16 @@ func (p *AudioTrackProxy) SetPlaybackRateParameters(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAudioTrack)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioTrack, MethodIAudioTrackSetPlaybackRateParameters)
-	_compiledDescs := []string{
-		"Landroid/media/audio/common/AudioPlaybackRate;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := playbackRate.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAudioTrack+"."+MethodIAudioTrackSetPlaybackRateParameters, _di, _err)
 				}
 			case 0:
@@ -1080,13 +1165,7 @@ func (p *AudioTrackProxy) SetPlaybackRateParameters(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAudioTrack, MethodIAudioTrackSetPlaybackRateParameters)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAudioTrack, MethodIAudioTrackSetPlaybackRateParameters, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1117,9 +1196,65 @@ type AudioTrackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*AudioTrackStub)(nil)
+var _ binder.MethodResolver = (*AudioTrackStub)(nil)
 
 func (s *AudioTrackStub) Descriptor() string {
 	return DescriptorIAudioTrack
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*AudioTrackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIAudioTrack {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIAudioTrack, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIAudioTrackGetCblk:
+		return binder.MethodMetadata{Code: TransactionIAudioTrackGetCblk, Signature: []string{}}, nil
+	case MethodIAudioTrackStart:
+		return binder.MethodMetadata{Code: TransactionIAudioTrackStart, Signature: []string{}}, nil
+	case MethodIAudioTrackStop:
+		return binder.MethodMetadata{Code: TransactionIAudioTrackStop, Signature: []string{}}, nil
+	case MethodIAudioTrackFlush:
+		return binder.MethodMetadata{Code: TransactionIAudioTrackFlush, Signature: []string{}}, nil
+	case MethodIAudioTrackPause:
+		return binder.MethodMetadata{Code: TransactionIAudioTrackPause, Signature: []string{}}, nil
+	case MethodIAudioTrackAttachAuxEffect:
+		return binder.MethodMetadata{Code: TransactionIAudioTrackAttachAuxEffect, Signature: []string{"I"}}, nil
+	case MethodIAudioTrackSetParameters:
+		return binder.MethodMetadata{Code: TransactionIAudioTrackSetParameters, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIAudioTrackSelectPresentation:
+		return binder.MethodMetadata{Code: TransactionIAudioTrackSelectPresentation, Signature: []string{"I", "I"}}, nil
+	case MethodIAudioTrackGetTimestamp:
+		return binder.MethodMetadata{Code: TransactionIAudioTrackGetTimestamp, Signature: []string{"Landroid/media/AudioTimestampInternal;"}}, nil
+	case MethodIAudioTrackSignal:
+		return binder.MethodMetadata{Code: TransactionIAudioTrackSignal, Signature: []string{}}, nil
+	case MethodIAudioTrackApplyVolumeShaper:
+		return binder.MethodMetadata{Code: TransactionIAudioTrackApplyVolumeShaper, Signature: []string{"Landroid/media/VolumeShaperConfiguration;", "Landroid/media/VolumeShaperOperation;"}}, nil
+	case MethodIAudioTrackGetVolumeShaperState:
+		return binder.MethodMetadata{Code: TransactionIAudioTrackGetVolumeShaperState, Signature: []string{"I"}}, nil
+	case MethodIAudioTrackGetDualMonoMode:
+		return binder.MethodMetadata{Code: TransactionIAudioTrackGetDualMonoMode, Signature: []string{}}, nil
+	case MethodIAudioTrackSetDualMonoMode:
+		return binder.MethodMetadata{Code: TransactionIAudioTrackSetDualMonoMode, Signature: []string{"I"}}, nil
+	case MethodIAudioTrackGetAudioDescriptionMixLevel:
+		return binder.MethodMetadata{Code: TransactionIAudioTrackGetAudioDescriptionMixLevel, Signature: []string{}}, nil
+	case MethodIAudioTrackSetAudioDescriptionMixLevel:
+		return binder.MethodMetadata{Code: TransactionIAudioTrackSetAudioDescriptionMixLevel, Signature: []string{"F"}}, nil
+	case MethodIAudioTrackGetPlaybackRateParameters:
+		return binder.MethodMetadata{Code: TransactionIAudioTrackGetPlaybackRateParameters, Signature: []string{}}, nil
+	case MethodIAudioTrackSetPlaybackRateParameters:
+		return binder.MethodMetadata{Code: TransactionIAudioTrackSetPlaybackRateParameters, Signature: []string{"Landroid/media/audio/common/AudioPlaybackRate;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *AudioTrackStub) OnTransaction(

@@ -67,6 +67,14 @@ var _ IVibratorManagerService = (*VibratorManagerServiceProxy)(nil)
 func (p *VibratorManagerServiceProxy) GetVibratorIds(
 	ctx context.Context,
 ) (_result []int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVibratorManagerService, MethodIVibratorManagerServiceGetVibratorIds)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceGetVibratorIds, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceGetVibratorIds, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -74,13 +82,18 @@ func (p *VibratorManagerServiceProxy) GetVibratorIds(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVibratorManagerService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVibratorManagerService, MethodIVibratorManagerServiceGetVibratorIds)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVibratorManagerService, MethodIVibratorManagerServiceGetVibratorIds, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceGetVibratorIds, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -125,6 +138,14 @@ func (p *VibratorManagerServiceProxy) GetVibratorInfo(
 	ctx context.Context,
 	vibratorId int32,
 ) (_result VibratorInfo, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVibratorManagerService, MethodIVibratorManagerServiceGetVibratorInfo)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceGetVibratorInfo, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceGetVibratorInfo, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -132,19 +153,13 @@ func (p *VibratorManagerServiceProxy) GetVibratorInfo(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVibratorManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVibratorManagerService, MethodIVibratorManagerServiceGetVibratorInfo)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(vibratorId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceGetVibratorInfo, _di, _err)
 				}
 			case 0:
@@ -152,13 +167,7 @@ func (p *VibratorManagerServiceProxy) GetVibratorInfo(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVibratorManagerService, MethodIVibratorManagerServiceGetVibratorInfo)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVibratorManagerService, MethodIVibratorManagerServiceGetVibratorInfo, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -195,6 +204,14 @@ func (p *VibratorManagerServiceProxy) IsVibrating(
 	ctx context.Context,
 	vibratorId int32,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVibratorManagerService, MethodIVibratorManagerServiceIsVibrating)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceIsVibrating, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceIsVibrating, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -202,19 +219,13 @@ func (p *VibratorManagerServiceProxy) IsVibrating(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVibratorManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVibratorManagerService, MethodIVibratorManagerServiceIsVibrating)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(vibratorId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceIsVibrating, _di, _err)
 				}
 			case 0:
@@ -222,13 +233,7 @@ func (p *VibratorManagerServiceProxy) IsVibrating(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVibratorManagerService, MethodIVibratorManagerServiceIsVibrating)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVibratorManagerService, MethodIVibratorManagerServiceIsVibrating, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -261,35 +266,36 @@ func (p *VibratorManagerServiceProxy) RegisterVibratorStateListener(
 	vibratorId int32,
 	listener IVibratorStateListener,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVibratorManagerService, MethodIVibratorManagerServiceRegisterVibratorStateListener)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceRegisterVibratorStateListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/os/IVibratorStateListener;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceRegisterVibratorStateListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceRegisterVibratorStateListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVibratorManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVibratorManagerService, MethodIVibratorManagerServiceRegisterVibratorStateListener)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/os/IVibratorStateListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(vibratorId)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceRegisterVibratorStateListener, _di, _err)
 				}
 			case 0:
@@ -301,13 +307,7 @@ func (p *VibratorManagerServiceProxy) RegisterVibratorStateListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVibratorManagerService, MethodIVibratorManagerServiceRegisterVibratorStateListener)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVibratorManagerService, MethodIVibratorManagerServiceRegisterVibratorStateListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -348,35 +348,36 @@ func (p *VibratorManagerServiceProxy) UnregisterVibratorStateListener(
 	vibratorId int32,
 	listener IVibratorStateListener,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVibratorManagerService, MethodIVibratorManagerServiceUnregisterVibratorStateListener)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceUnregisterVibratorStateListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/os/IVibratorStateListener;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceUnregisterVibratorStateListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceUnregisterVibratorStateListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVibratorManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVibratorManagerService, MethodIVibratorManagerServiceUnregisterVibratorStateListener)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/os/IVibratorStateListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(vibratorId)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceUnregisterVibratorStateListener, _di, _err)
 				}
 			case 0:
@@ -388,13 +389,7 @@ func (p *VibratorManagerServiceProxy) UnregisterVibratorStateListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVibratorManagerService, MethodIVibratorManagerServiceUnregisterVibratorStateListener)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVibratorManagerService, MethodIVibratorManagerServiceUnregisterVibratorStateListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -438,6 +433,14 @@ func (p *VibratorManagerServiceProxy) SetAlwaysOnEffect(
 	vibration CombinedVibration,
 	attributes VibrationAttributes,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVibratorManagerService, MethodIVibratorManagerServiceSetAlwaysOnEffect)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceSetAlwaysOnEffect, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "I", "Landroid/os/CombinedVibration;", "Landroid/os/VibrationAttributes;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceSetAlwaysOnEffect, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -445,16 +448,7 @@ func (p *VibratorManagerServiceProxy) SetAlwaysOnEffect(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVibratorManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVibratorManagerService, MethodIVibratorManagerServiceSetAlwaysOnEffect)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-		"I",
-		"Landroid/os/CombinedVibration;",
-		"Landroid/os/VibrationAttributes;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(uid)
 		_data.WriteString16(opPkg)
 		_data.WriteInt32(alwaysOnId)
@@ -467,11 +461,10 @@ func (p *VibratorManagerServiceProxy) SetAlwaysOnEffect(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceSetAlwaysOnEffect, _di, _err)
 				}
 			case 0:
@@ -493,13 +486,7 @@ func (p *VibratorManagerServiceProxy) SetAlwaysOnEffect(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVibratorManagerService, MethodIVibratorManagerServiceSetAlwaysOnEffect)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVibratorManagerService, MethodIVibratorManagerServiceSetAlwaysOnEffect, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -537,30 +524,27 @@ func (p *VibratorManagerServiceProxy) Vibrate(
 	reason string,
 	token binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVibratorManagerService, MethodIVibratorManagerServiceVibrate)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceVibrate, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Ljava/lang/String;", "Landroid/os/CombinedVibration;", "Landroid/os/VibrationAttributes;", "Ljava/lang/String;", "Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceVibrate, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceVibrate, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVibratorManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVibratorManagerService, MethodIVibratorManagerServiceVibrate)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"Ljava/lang/String;",
-		"Landroid/os/CombinedVibration;",
-		"Landroid/os/VibrationAttributes;",
-		"Ljava/lang/String;",
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(uid)
 		_data.WriteInt32(deviceId)
 		_data.WriteString16(opPkg)
@@ -577,11 +561,10 @@ func (p *VibratorManagerServiceProxy) Vibrate(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceVibrate, _di, _err)
 				}
 			case 0:
@@ -609,13 +592,7 @@ func (p *VibratorManagerServiceProxy) Vibrate(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVibratorManagerService, MethodIVibratorManagerServiceVibrate)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVibratorManagerService, MethodIVibratorManagerServiceVibrate, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -651,35 +628,36 @@ func (p *VibratorManagerServiceProxy) CancelVibrate(
 	usageFilter int32,
 	token binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVibratorManagerService, MethodIVibratorManagerServiceCancelVibrate)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceCancelVibrate, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceCancelVibrate, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceCancelVibrate, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVibratorManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVibratorManagerService, MethodIVibratorManagerServiceCancelVibrate)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(usageFilter)
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServiceCancelVibrate, _di, _err)
 				}
 			case 0:
@@ -691,13 +669,7 @@ func (p *VibratorManagerServiceProxy) CancelVibrate(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVibratorManagerService, MethodIVibratorManagerServiceCancelVibrate)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVibratorManagerService, MethodIVibratorManagerServiceCancelVibrate, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -738,6 +710,14 @@ func (p *VibratorManagerServiceProxy) PerformHapticFeedback(
 	reason string,
 	fromIme bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVibratorManagerService, MethodIVibratorManagerServicePerformHapticFeedback)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServicePerformHapticFeedback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Ljava/lang/String;", "I", "Z", "Ljava/lang/String;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServicePerformHapticFeedback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -745,18 +725,7 @@ func (p *VibratorManagerServiceProxy) PerformHapticFeedback(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVibratorManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVibratorManagerService, MethodIVibratorManagerServicePerformHapticFeedback)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"Ljava/lang/String;",
-		"I",
-		"Z",
-		"Ljava/lang/String;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(uid)
 		_data.WriteInt32(deviceId)
 		_data.WriteString16(opPkg)
@@ -765,11 +734,10 @@ func (p *VibratorManagerServiceProxy) PerformHapticFeedback(
 		_data.WriteString16(reason)
 		_data.WriteBool(fromIme)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVibratorManagerService+"."+MethodIVibratorManagerServicePerformHapticFeedback, _di, _err)
 				}
 			case 0:
@@ -789,13 +757,7 @@ func (p *VibratorManagerServiceProxy) PerformHapticFeedback(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVibratorManagerService, MethodIVibratorManagerServicePerformHapticFeedback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVibratorManagerService, MethodIVibratorManagerServicePerformHapticFeedback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -815,9 +777,47 @@ type VibratorManagerServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*VibratorManagerServiceStub)(nil)
+var _ binder.MethodResolver = (*VibratorManagerServiceStub)(nil)
 
 func (s *VibratorManagerServiceStub) Descriptor() string {
 	return DescriptorIVibratorManagerService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*VibratorManagerServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIVibratorManagerService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIVibratorManagerService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIVibratorManagerServiceGetVibratorIds:
+		return binder.MethodMetadata{Code: TransactionIVibratorManagerServiceGetVibratorIds, Signature: []string{}}, nil
+	case MethodIVibratorManagerServiceGetVibratorInfo:
+		return binder.MethodMetadata{Code: TransactionIVibratorManagerServiceGetVibratorInfo, Signature: []string{"I"}}, nil
+	case MethodIVibratorManagerServiceIsVibrating:
+		return binder.MethodMetadata{Code: TransactionIVibratorManagerServiceIsVibrating, Signature: []string{"I"}}, nil
+	case MethodIVibratorManagerServiceRegisterVibratorStateListener:
+		return binder.MethodMetadata{Code: TransactionIVibratorManagerServiceRegisterVibratorStateListener, Signature: []string{"I", "Landroid/os/IVibratorStateListener;"}}, nil
+	case MethodIVibratorManagerServiceUnregisterVibratorStateListener:
+		return binder.MethodMetadata{Code: TransactionIVibratorManagerServiceUnregisterVibratorStateListener, Signature: []string{"I", "Landroid/os/IVibratorStateListener;"}}, nil
+	case MethodIVibratorManagerServiceSetAlwaysOnEffect:
+		return binder.MethodMetadata{Code: TransactionIVibratorManagerServiceSetAlwaysOnEffect, Signature: []string{"I", "Ljava/lang/String;", "I", "Landroid/os/CombinedVibration;", "Landroid/os/VibrationAttributes;"}}, nil
+	case MethodIVibratorManagerServiceVibrate:
+		return binder.MethodMetadata{Code: TransactionIVibratorManagerServiceVibrate, Signature: []string{"I", "I", "Ljava/lang/String;", "Landroid/os/CombinedVibration;", "Landroid/os/VibrationAttributes;", "Ljava/lang/String;", "Landroid/os/IBinder;"}}, nil
+	case MethodIVibratorManagerServiceCancelVibrate:
+		return binder.MethodMetadata{Code: TransactionIVibratorManagerServiceCancelVibrate, Signature: []string{"I", "Landroid/os/IBinder;"}}, nil
+	case MethodIVibratorManagerServicePerformHapticFeedback:
+		return binder.MethodMetadata{Code: TransactionIVibratorManagerServicePerformHapticFeedback, Signature: []string{"I", "I", "Ljava/lang/String;", "I", "Z", "Ljava/lang/String;", "Z"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *VibratorManagerServiceStub) OnTransaction(

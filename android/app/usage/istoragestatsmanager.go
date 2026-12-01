@@ -81,6 +81,14 @@ func (p *StorageStatsManagerProxy) IsQuotaSupported(
 	ctx context.Context,
 	volumeUuid string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerIsQuotaSupported)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerIsQuotaSupported, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerIsQuotaSupported, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -89,21 +97,14 @@ func (p *StorageStatsManagerProxy) IsQuotaSupported(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIStorageStatsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerIsQuotaSupported)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(volumeUuid)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerIsQuotaSupported, _di, _err)
 				}
 			case 0:
@@ -113,13 +114,7 @@ func (p *StorageStatsManagerProxy) IsQuotaSupported(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerIsQuotaSupported)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageStatsManager, MethodIStorageStatsManagerIsQuotaSupported, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -151,6 +146,14 @@ func (p *StorageStatsManagerProxy) IsReservedSupported(
 	ctx context.Context,
 	volumeUuid string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerIsReservedSupported)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerIsReservedSupported, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerIsReservedSupported, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -159,21 +162,14 @@ func (p *StorageStatsManagerProxy) IsReservedSupported(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIStorageStatsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerIsReservedSupported)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(volumeUuid)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerIsReservedSupported, _di, _err)
 				}
 			case 0:
@@ -183,13 +179,7 @@ func (p *StorageStatsManagerProxy) IsReservedSupported(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerIsReservedSupported)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageStatsManager, MethodIStorageStatsManagerIsReservedSupported, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -221,6 +211,14 @@ func (p *StorageStatsManagerProxy) GetTotalBytes(
 	ctx context.Context,
 	volumeUuid string,
 ) (_result int64, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerGetTotalBytes)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerGetTotalBytes, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerGetTotalBytes, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -229,21 +227,14 @@ func (p *StorageStatsManagerProxy) GetTotalBytes(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIStorageStatsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerGetTotalBytes)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(volumeUuid)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerGetTotalBytes, _di, _err)
 				}
 			case 0:
@@ -253,13 +244,7 @@ func (p *StorageStatsManagerProxy) GetTotalBytes(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerGetTotalBytes)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageStatsManager, MethodIStorageStatsManagerGetTotalBytes, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -291,6 +276,14 @@ func (p *StorageStatsManagerProxy) GetFreeBytes(
 	ctx context.Context,
 	volumeUuid string,
 ) (_result int64, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerGetFreeBytes)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerGetFreeBytes, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerGetFreeBytes, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -299,21 +292,14 @@ func (p *StorageStatsManagerProxy) GetFreeBytes(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIStorageStatsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerGetFreeBytes)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(volumeUuid)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerGetFreeBytes, _di, _err)
 				}
 			case 0:
@@ -323,13 +309,7 @@ func (p *StorageStatsManagerProxy) GetFreeBytes(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerGetFreeBytes)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageStatsManager, MethodIStorageStatsManagerGetFreeBytes, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -361,6 +341,14 @@ func (p *StorageStatsManagerProxy) GetCacheBytes(
 	ctx context.Context,
 	volumeUuid string,
 ) (_result int64, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerGetCacheBytes)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerGetCacheBytes, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerGetCacheBytes, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -369,21 +357,14 @@ func (p *StorageStatsManagerProxy) GetCacheBytes(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIStorageStatsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerGetCacheBytes)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(volumeUuid)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerGetCacheBytes, _di, _err)
 				}
 			case 0:
@@ -393,13 +374,7 @@ func (p *StorageStatsManagerProxy) GetCacheBytes(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerGetCacheBytes)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageStatsManager, MethodIStorageStatsManagerGetCacheBytes, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -432,6 +407,14 @@ func (p *StorageStatsManagerProxy) GetCacheQuotaBytes(
 	volumeUuid string,
 	uid int32,
 ) (_result int64, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerGetCacheQuotaBytes)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerGetCacheQuotaBytes, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerGetCacheQuotaBytes, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -440,23 +423,15 @@ func (p *StorageStatsManagerProxy) GetCacheQuotaBytes(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIStorageStatsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerGetCacheQuotaBytes)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(volumeUuid)
 		_data.WriteInt32(uid)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerGetCacheQuotaBytes, _di, _err)
 				}
 			case 0:
@@ -468,13 +443,7 @@ func (p *StorageStatsManagerProxy) GetCacheQuotaBytes(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerGetCacheQuotaBytes)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageStatsManager, MethodIStorageStatsManagerGetCacheQuotaBytes, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -507,6 +476,14 @@ func (p *StorageStatsManagerProxy) QueryStatsForPackage(
 	volumeUuid string,
 	packageName string,
 ) (_result StorageStats, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryStatsForPackage)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryStatsForPackage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryStatsForPackage, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -515,25 +492,16 @@ func (p *StorageStatsManagerProxy) QueryStatsForPackage(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIStorageStatsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryStatsForPackage)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(volumeUuid)
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryStatsForPackage, _di, _err)
 				}
 			case 0:
@@ -547,13 +515,7 @@ func (p *StorageStatsManagerProxy) QueryStatsForPackage(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryStatsForPackage)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryStatsForPackage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -591,6 +553,14 @@ func (p *StorageStatsManagerProxy) QueryStatsForUid(
 	volumeUuid string,
 	uid int32,
 ) (_result StorageStats, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryStatsForUid)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryStatsForUid, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryStatsForUid, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -599,23 +569,15 @@ func (p *StorageStatsManagerProxy) QueryStatsForUid(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIStorageStatsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryStatsForUid)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(volumeUuid)
 		_data.WriteInt32(uid)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryStatsForUid, _di, _err)
 				}
 			case 0:
@@ -627,13 +589,7 @@ func (p *StorageStatsManagerProxy) QueryStatsForUid(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryStatsForUid)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryStatsForUid, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -670,6 +626,14 @@ func (p *StorageStatsManagerProxy) QueryStatsForUser(
 	ctx context.Context,
 	volumeUuid string,
 ) (_result StorageStats, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryStatsForUser)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryStatsForUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryStatsForUser, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -678,23 +642,15 @@ func (p *StorageStatsManagerProxy) QueryStatsForUser(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIStorageStatsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryStatsForUser)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(volumeUuid)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryStatsForUser, _di, _err)
 				}
 			case 0:
@@ -706,13 +662,7 @@ func (p *StorageStatsManagerProxy) QueryStatsForUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryStatsForUser)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryStatsForUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -749,6 +699,14 @@ func (p *StorageStatsManagerProxy) QueryExternalStatsForUser(
 	ctx context.Context,
 	volumeUuid string,
 ) (_result ExternalStorageStats, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryExternalStatsForUser)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryExternalStatsForUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryExternalStatsForUser, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -757,23 +715,15 @@ func (p *StorageStatsManagerProxy) QueryExternalStatsForUser(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIStorageStatsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryExternalStatsForUser)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(volumeUuid)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryExternalStatsForUser, _di, _err)
 				}
 			case 0:
@@ -785,13 +735,7 @@ func (p *StorageStatsManagerProxy) QueryExternalStatsForUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryExternalStatsForUser)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryExternalStatsForUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -829,6 +773,14 @@ func (p *StorageStatsManagerProxy) QueryCratesForPackage(
 	volumeUuid string,
 	packageName string,
 ) (_result pm.ParceledListSlice, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryCratesForPackage)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryCratesForPackage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryCratesForPackage, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -837,25 +789,16 @@ func (p *StorageStatsManagerProxy) QueryCratesForPackage(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIStorageStatsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryCratesForPackage)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(volumeUuid)
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryCratesForPackage, _di, _err)
 				}
 			case 0:
@@ -869,13 +812,7 @@ func (p *StorageStatsManagerProxy) QueryCratesForPackage(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryCratesForPackage)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryCratesForPackage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -913,6 +850,14 @@ func (p *StorageStatsManagerProxy) QueryCratesForUid(
 	volumeUuid string,
 	uid int32,
 ) (_result pm.ParceledListSlice, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryCratesForUid)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryCratesForUid, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryCratesForUid, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -921,23 +866,15 @@ func (p *StorageStatsManagerProxy) QueryCratesForUid(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIStorageStatsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryCratesForUid)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(volumeUuid)
 		_data.WriteInt32(uid)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryCratesForUid, _di, _err)
 				}
 			case 0:
@@ -949,13 +886,7 @@ func (p *StorageStatsManagerProxy) QueryCratesForUid(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryCratesForUid)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryCratesForUid, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -992,6 +923,14 @@ func (p *StorageStatsManagerProxy) QueryCratesForUser(
 	ctx context.Context,
 	volumeUuid string,
 ) (_result pm.ParceledListSlice, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryCratesForUser)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryCratesForUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryCratesForUser, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1000,23 +939,15 @@ func (p *StorageStatsManagerProxy) QueryCratesForUser(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIStorageStatsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryCratesForUser)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(volumeUuid)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStorageStatsManager+"."+MethodIStorageStatsManagerQueryCratesForUser, _di, _err)
 				}
 			case 0:
@@ -1028,13 +959,7 @@ func (p *StorageStatsManagerProxy) QueryCratesForUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryCratesForUser)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStorageStatsManager, MethodIStorageStatsManagerQueryCratesForUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1075,9 +1000,55 @@ type StorageStatsManagerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*StorageStatsManagerStub)(nil)
+var _ binder.MethodResolver = (*StorageStatsManagerStub)(nil)
 
 func (s *StorageStatsManagerStub) Descriptor() string {
 	return DescriptorIStorageStatsManager
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*StorageStatsManagerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIStorageStatsManager {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIStorageStatsManager, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIStorageStatsManagerIsQuotaSupported:
+		return binder.MethodMetadata{Code: TransactionIStorageStatsManagerIsQuotaSupported, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIStorageStatsManagerIsReservedSupported:
+		return binder.MethodMetadata{Code: TransactionIStorageStatsManagerIsReservedSupported, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIStorageStatsManagerGetTotalBytes:
+		return binder.MethodMetadata{Code: TransactionIStorageStatsManagerGetTotalBytes, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIStorageStatsManagerGetFreeBytes:
+		return binder.MethodMetadata{Code: TransactionIStorageStatsManagerGetFreeBytes, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIStorageStatsManagerGetCacheBytes:
+		return binder.MethodMetadata{Code: TransactionIStorageStatsManagerGetCacheBytes, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIStorageStatsManagerGetCacheQuotaBytes:
+		return binder.MethodMetadata{Code: TransactionIStorageStatsManagerGetCacheQuotaBytes, Signature: []string{"Ljava/lang/String;", "I", "Ljava/lang/String;"}}, nil
+	case MethodIStorageStatsManagerQueryStatsForPackage:
+		return binder.MethodMetadata{Code: TransactionIStorageStatsManagerQueryStatsForPackage, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "Ljava/lang/String;"}}, nil
+	case MethodIStorageStatsManagerQueryStatsForUid:
+		return binder.MethodMetadata{Code: TransactionIStorageStatsManagerQueryStatsForUid, Signature: []string{"Ljava/lang/String;", "I", "Ljava/lang/String;"}}, nil
+	case MethodIStorageStatsManagerQueryStatsForUser:
+		return binder.MethodMetadata{Code: TransactionIStorageStatsManagerQueryStatsForUser, Signature: []string{"Ljava/lang/String;", "I", "Ljava/lang/String;"}}, nil
+	case MethodIStorageStatsManagerQueryExternalStatsForUser:
+		return binder.MethodMetadata{Code: TransactionIStorageStatsManagerQueryExternalStatsForUser, Signature: []string{"Ljava/lang/String;", "I", "Ljava/lang/String;"}}, nil
+	case MethodIStorageStatsManagerQueryCratesForPackage:
+		return binder.MethodMetadata{Code: TransactionIStorageStatsManagerQueryCratesForPackage, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "Ljava/lang/String;"}}, nil
+	case MethodIStorageStatsManagerQueryCratesForUid:
+		return binder.MethodMetadata{Code: TransactionIStorageStatsManagerQueryCratesForUid, Signature: []string{"Ljava/lang/String;", "I", "Ljava/lang/String;"}}, nil
+	case MethodIStorageStatsManagerQueryCratesForUser:
+		return binder.MethodMetadata{Code: TransactionIStorageStatsManagerQueryCratesForUser, Signature: []string{"Ljava/lang/String;", "I", "Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *StorageStatsManagerStub) OnTransaction(

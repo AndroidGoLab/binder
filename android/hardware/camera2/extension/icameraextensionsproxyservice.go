@@ -65,33 +65,35 @@ func (p *CameraExtensionsProxyServiceProxy) RegisterClient(
 	ctx context.Context,
 	token binder.IBinder,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceRegisterClient)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceRegisterClient, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceRegisterClient, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceRegisterClient, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorICameraExtensionsProxyService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceRegisterClient)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceRegisterClient, _di, _err)
 				}
 			case 0:
@@ -101,13 +103,7 @@ func (p *CameraExtensionsProxyServiceProxy) RegisterClient(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceRegisterClient)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceRegisterClient, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -147,33 +143,35 @@ func (p *CameraExtensionsProxyServiceProxy) UnregisterClient(
 	ctx context.Context,
 	token binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceUnregisterClient)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceUnregisterClient, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceUnregisterClient, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceUnregisterClient, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorICameraExtensionsProxyService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceUnregisterClient)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceUnregisterClient, _di, _err)
 				}
 			case 0:
@@ -183,13 +181,7 @@ func (p *CameraExtensionsProxyServiceProxy) UnregisterClient(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceUnregisterClient)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceUnregisterClient, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -223,6 +215,14 @@ func (p *CameraExtensionsProxyServiceProxy) UnregisterClient(
 func (p *CameraExtensionsProxyServiceProxy) AdvancedExtensionsSupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceAdvancedExtensionsSupported)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceAdvancedExtensionsSupported, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceAdvancedExtensionsSupported, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -230,13 +230,18 @@ func (p *CameraExtensionsProxyServiceProxy) AdvancedExtensionsSupported(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICameraExtensionsProxyService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceAdvancedExtensionsSupported)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceAdvancedExtensionsSupported, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceAdvancedExtensionsSupported, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -268,33 +273,35 @@ func (p *CameraExtensionsProxyServiceProxy) InitializeSession(
 	ctx context.Context,
 	cb IInitializeSessionCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceInitializeSession)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceInitializeSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/camera2/extension/IInitializeSessionCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceInitializeSession, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceInitializeSession, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorICameraExtensionsProxyService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceInitializeSession)
-	_compiledDescs := []string{
-		"Landroid/hardware/camera2/extension/IInitializeSessionCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceInitializeSession, _di, _err)
 				}
 			case 0:
@@ -304,13 +311,7 @@ func (p *CameraExtensionsProxyServiceProxy) InitializeSession(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceInitializeSession)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceInitializeSession, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -344,6 +345,14 @@ func (p *CameraExtensionsProxyServiceProxy) InitializeSession(
 func (p *CameraExtensionsProxyServiceProxy) ReleaseSession(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceReleaseSession)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceReleaseSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceReleaseSession, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -351,13 +360,18 @@ func (p *CameraExtensionsProxyServiceProxy) ReleaseSession(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICameraExtensionsProxyService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceReleaseSession)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceReleaseSession, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceReleaseSession, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -384,31 +398,33 @@ func (p *CameraExtensionsProxyServiceProxy) InitializePreviewExtension(
 	ctx context.Context,
 	extensionType int32,
 ) (_result IPreviewExtenderImpl, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceInitializePreviewExtension)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceInitializePreviewExtension, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceInitializePreviewExtension, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceInitializePreviewExtension, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorICameraExtensionsProxyService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceInitializePreviewExtension)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(extensionType)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceInitializePreviewExtension, _di, _err)
 				}
 			case 0:
@@ -416,13 +432,7 @@ func (p *CameraExtensionsProxyServiceProxy) InitializePreviewExtension(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceInitializePreviewExtension)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceInitializePreviewExtension, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -465,31 +475,33 @@ func (p *CameraExtensionsProxyServiceProxy) InitializeImageExtension(
 	ctx context.Context,
 	extensionType int32,
 ) (_result IImageCaptureExtenderImpl, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceInitializeImageExtension)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceInitializeImageExtension, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceInitializeImageExtension, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceInitializeImageExtension, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorICameraExtensionsProxyService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceInitializeImageExtension)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(extensionType)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceInitializeImageExtension, _di, _err)
 				}
 			case 0:
@@ -497,13 +509,7 @@ func (p *CameraExtensionsProxyServiceProxy) InitializeImageExtension(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceInitializeImageExtension)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceInitializeImageExtension, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -546,31 +552,33 @@ func (p *CameraExtensionsProxyServiceProxy) InitializeAdvancedExtension(
 	ctx context.Context,
 	extensionType int32,
 ) (_result IAdvancedExtenderImpl, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceInitializeAdvancedExtension)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceInitializeAdvancedExtension, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceInitializeAdvancedExtension, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceInitializeAdvancedExtension, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorICameraExtensionsProxyService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceInitializeAdvancedExtension)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(extensionType)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraExtensionsProxyService+"."+MethodICameraExtensionsProxyServiceInitializeAdvancedExtension, _di, _err)
 				}
 			case 0:
@@ -578,13 +586,7 @@ func (p *CameraExtensionsProxyServiceProxy) InitializeAdvancedExtension(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceInitializeAdvancedExtension)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraExtensionsProxyService, MethodICameraExtensionsProxyServiceInitializeAdvancedExtension, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -631,9 +633,45 @@ type CameraExtensionsProxyServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*CameraExtensionsProxyServiceStub)(nil)
+var _ binder.MethodResolver = (*CameraExtensionsProxyServiceStub)(nil)
 
 func (s *CameraExtensionsProxyServiceStub) Descriptor() string {
 	return DescriptorICameraExtensionsProxyService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*CameraExtensionsProxyServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorICameraExtensionsProxyService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorICameraExtensionsProxyService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodICameraExtensionsProxyServiceRegisterClient:
+		return binder.MethodMetadata{Code: TransactionICameraExtensionsProxyServiceRegisterClient, Signature: []string{"Landroid/os/IBinder;"}}, nil
+	case MethodICameraExtensionsProxyServiceUnregisterClient:
+		return binder.MethodMetadata{Code: TransactionICameraExtensionsProxyServiceUnregisterClient, Signature: []string{"Landroid/os/IBinder;"}}, nil
+	case MethodICameraExtensionsProxyServiceAdvancedExtensionsSupported:
+		return binder.MethodMetadata{Code: TransactionICameraExtensionsProxyServiceAdvancedExtensionsSupported, Signature: []string{}}, nil
+	case MethodICameraExtensionsProxyServiceInitializeSession:
+		return binder.MethodMetadata{Code: TransactionICameraExtensionsProxyServiceInitializeSession, Signature: []string{"Landroid/hardware/camera2/extension/IInitializeSessionCallback;"}}, nil
+	case MethodICameraExtensionsProxyServiceReleaseSession:
+		return binder.MethodMetadata{Code: TransactionICameraExtensionsProxyServiceReleaseSession, Signature: []string{}}, nil
+	case MethodICameraExtensionsProxyServiceInitializePreviewExtension:
+		return binder.MethodMetadata{Code: TransactionICameraExtensionsProxyServiceInitializePreviewExtension, Signature: []string{"I"}}, nil
+	case MethodICameraExtensionsProxyServiceInitializeImageExtension:
+		return binder.MethodMetadata{Code: TransactionICameraExtensionsProxyServiceInitializeImageExtension, Signature: []string{"I"}}, nil
+	case MethodICameraExtensionsProxyServiceInitializeAdvancedExtension:
+		return binder.MethodMetadata{Code: TransactionICameraExtensionsProxyServiceInitializeAdvancedExtension, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *CameraExtensionsProxyServiceStub) OnTransaction(

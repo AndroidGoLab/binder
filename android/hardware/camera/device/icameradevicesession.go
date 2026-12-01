@@ -77,6 +77,14 @@ var _ ICameraDeviceSession = (*CameraDeviceSessionProxy)(nil)
 func (p *CameraDeviceSessionProxy) Close(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICameraDeviceSession, MethodICameraDeviceSessionClose, binder.MethodMetadata{Code: TransactionICameraDeviceSessionClose, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICameraDeviceSession+"."+MethodICameraDeviceSessionClose, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICameraDeviceSession+"."+MethodICameraDeviceSessionClose, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -84,13 +92,18 @@ func (p *CameraDeviceSessionProxy) Close(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICameraDeviceSession)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraDeviceSession, MethodICameraDeviceSessionClose, TransactionICameraDeviceSessionClose)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceSession, MethodICameraDeviceSessionClose, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraDeviceSession+"."+MethodICameraDeviceSessionClose, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -117,6 +130,14 @@ func (p *CameraDeviceSessionProxy) ConfigureStreams(
 	ctx context.Context,
 	requestedConfiguration StreamConfiguration,
 ) (_result []HalStream, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICameraDeviceSession, MethodICameraDeviceSessionConfigureStreams, binder.MethodMetadata{Code: TransactionICameraDeviceSessionConfigureStreams, Signature: []string{"Landroid/hardware/camera/device/StreamConfiguration;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorICameraDeviceSession+"."+MethodICameraDeviceSessionConfigureStreams, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/camera/device/StreamConfiguration;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorICameraDeviceSession+"."+MethodICameraDeviceSessionConfigureStreams, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -124,22 +145,16 @@ func (p *CameraDeviceSessionProxy) ConfigureStreams(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICameraDeviceSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraDeviceSession, MethodICameraDeviceSessionConfigureStreams)
-	_compiledDescs := []string{
-		"Landroid/hardware/camera/device/StreamConfiguration;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := requestedConfiguration.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraDeviceSession+"."+MethodICameraDeviceSessionConfigureStreams, _di, _err)
 				}
 			case 0:
@@ -150,13 +165,7 @@ func (p *CameraDeviceSessionProxy) ConfigureStreams(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraDeviceSession, MethodICameraDeviceSessionConfigureStreams, TransactionICameraDeviceSessionConfigureStreams)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceSession, MethodICameraDeviceSessionConfigureStreams, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -206,6 +215,14 @@ func (p *CameraDeviceSessionProxy) ConstructDefaultRequestSettings(
 	ctx context.Context,
 	type_ RequestTemplate,
 ) (_result CameraMetadata, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICameraDeviceSession, MethodICameraDeviceSessionConstructDefaultRequestSettings, binder.MethodMetadata{Code: TransactionICameraDeviceSessionConstructDefaultRequestSettings, Signature: []string{"I"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorICameraDeviceSession+"."+MethodICameraDeviceSessionConstructDefaultRequestSettings, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorICameraDeviceSession+"."+MethodICameraDeviceSessionConstructDefaultRequestSettings, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -213,19 +230,13 @@ func (p *CameraDeviceSessionProxy) ConstructDefaultRequestSettings(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICameraDeviceSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraDeviceSession, MethodICameraDeviceSessionConstructDefaultRequestSettings)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(type_))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraDeviceSession+"."+MethodICameraDeviceSessionConstructDefaultRequestSettings, _di, _err)
 				}
 			case 0:
@@ -233,13 +244,7 @@ func (p *CameraDeviceSessionProxy) ConstructDefaultRequestSettings(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraDeviceSession, MethodICameraDeviceSessionConstructDefaultRequestSettings, TransactionICameraDeviceSessionConstructDefaultRequestSettings)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceSession, MethodICameraDeviceSessionConstructDefaultRequestSettings, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -275,6 +280,14 @@ func (p *CameraDeviceSessionProxy) ConstructDefaultRequestSettings(
 func (p *CameraDeviceSessionProxy) Flush(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICameraDeviceSession, MethodICameraDeviceSessionFlush, binder.MethodMetadata{Code: TransactionICameraDeviceSessionFlush, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICameraDeviceSession+"."+MethodICameraDeviceSessionFlush, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICameraDeviceSession+"."+MethodICameraDeviceSessionFlush, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -282,13 +295,18 @@ func (p *CameraDeviceSessionProxy) Flush(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICameraDeviceSession)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraDeviceSession, MethodICameraDeviceSessionFlush, TransactionICameraDeviceSessionFlush)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceSession, MethodICameraDeviceSessionFlush, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraDeviceSession+"."+MethodICameraDeviceSessionFlush, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -314,6 +332,14 @@ func (p *CameraDeviceSessionProxy) Flush(
 func (p *CameraDeviceSessionProxy) GetCaptureRequestMetadataQueue(
 	ctx context.Context,
 ) (_result fmq.MQDescriptor, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICameraDeviceSession, MethodICameraDeviceSessionGetCaptureRequestMetadataQueue, binder.MethodMetadata{Code: TransactionICameraDeviceSessionGetCaptureRequestMetadataQueue, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorICameraDeviceSession+"."+MethodICameraDeviceSessionGetCaptureRequestMetadataQueue, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorICameraDeviceSession+"."+MethodICameraDeviceSessionGetCaptureRequestMetadataQueue, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -321,13 +347,18 @@ func (p *CameraDeviceSessionProxy) GetCaptureRequestMetadataQueue(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICameraDeviceSession)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraDeviceSession, MethodICameraDeviceSessionGetCaptureRequestMetadataQueue, TransactionICameraDeviceSessionGetCaptureRequestMetadataQueue)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceSession, MethodICameraDeviceSessionGetCaptureRequestMetadataQueue, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraDeviceSession+"."+MethodICameraDeviceSessionGetCaptureRequestMetadataQueue, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -363,6 +394,14 @@ func (p *CameraDeviceSessionProxy) GetCaptureRequestMetadataQueue(
 func (p *CameraDeviceSessionProxy) GetCaptureResultMetadataQueue(
 	ctx context.Context,
 ) (_result fmq.MQDescriptor, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICameraDeviceSession, MethodICameraDeviceSessionGetCaptureResultMetadataQueue, binder.MethodMetadata{Code: TransactionICameraDeviceSessionGetCaptureResultMetadataQueue, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorICameraDeviceSession+"."+MethodICameraDeviceSessionGetCaptureResultMetadataQueue, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorICameraDeviceSession+"."+MethodICameraDeviceSessionGetCaptureResultMetadataQueue, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -370,13 +409,18 @@ func (p *CameraDeviceSessionProxy) GetCaptureResultMetadataQueue(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICameraDeviceSession)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraDeviceSession, MethodICameraDeviceSessionGetCaptureResultMetadataQueue, TransactionICameraDeviceSessionGetCaptureResultMetadataQueue)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceSession, MethodICameraDeviceSessionGetCaptureResultMetadataQueue, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraDeviceSession+"."+MethodICameraDeviceSessionGetCaptureResultMetadataQueue, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -414,6 +458,14 @@ func (p *CameraDeviceSessionProxy) IsReconfigurationRequired(
 	oldSessionParams CameraMetadata,
 	newSessionParams CameraMetadata,
 ) (_result bool, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICameraDeviceSession, MethodICameraDeviceSessionIsReconfigurationRequired, binder.MethodMetadata{Code: TransactionICameraDeviceSessionIsReconfigurationRequired, Signature: []string{"Landroid/hardware/camera/device/CameraMetadata;", "Landroid/hardware/camera/device/CameraMetadata;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorICameraDeviceSession+"."+MethodICameraDeviceSessionIsReconfigurationRequired, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/camera/device/CameraMetadata;", "Landroid/hardware/camera/device/CameraMetadata;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorICameraDeviceSession+"."+MethodICameraDeviceSessionIsReconfigurationRequired, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -421,13 +473,7 @@ func (p *CameraDeviceSessionProxy) IsReconfigurationRequired(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICameraDeviceSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraDeviceSession, MethodICameraDeviceSessionIsReconfigurationRequired)
-	_compiledDescs := []string{
-		"Landroid/hardware/camera/device/CameraMetadata;",
-		"Landroid/hardware/camera/device/CameraMetadata;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := oldSessionParams.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -437,11 +483,10 @@ func (p *CameraDeviceSessionProxy) IsReconfigurationRequired(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraDeviceSession+"."+MethodICameraDeviceSessionIsReconfigurationRequired, _di, _err)
 				}
 			case 0:
@@ -457,13 +502,7 @@ func (p *CameraDeviceSessionProxy) IsReconfigurationRequired(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraDeviceSession, MethodICameraDeviceSessionIsReconfigurationRequired, TransactionICameraDeviceSessionIsReconfigurationRequired)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceSession, MethodICameraDeviceSessionIsReconfigurationRequired, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -496,6 +535,14 @@ func (p *CameraDeviceSessionProxy) ProcessCaptureRequest(
 	requests []CaptureRequest,
 	cachesToRemove []BufferCache,
 ) (_result int32, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICameraDeviceSession, MethodICameraDeviceSessionProcessCaptureRequest, binder.MethodMetadata{Code: TransactionICameraDeviceSessionProcessCaptureRequest, Signature: []string{"[Landroid/hardware/camera/device/CaptureRequest;", "[Landroid/hardware/camera/device/BufferCache;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorICameraDeviceSession+"."+MethodICameraDeviceSessionProcessCaptureRequest, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[Landroid/hardware/camera/device/CaptureRequest;", "[Landroid/hardware/camera/device/BufferCache;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorICameraDeviceSession+"."+MethodICameraDeviceSessionProcessCaptureRequest, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -503,13 +550,7 @@ func (p *CameraDeviceSessionProxy) ProcessCaptureRequest(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICameraDeviceSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraDeviceSession, MethodICameraDeviceSessionProcessCaptureRequest)
-	_compiledDescs := []string{
-		"[Landroid/hardware/camera/device/CaptureRequest;",
-		"[Landroid/hardware/camera/device/BufferCache;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		{
 			_data.WriteInt32(int32(len(requests)))
 			for _, _item := range requests {
@@ -529,11 +570,10 @@ func (p *CameraDeviceSessionProxy) ProcessCaptureRequest(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraDeviceSession+"."+MethodICameraDeviceSessionProcessCaptureRequest, _di, _err)
 				}
 			case 0:
@@ -559,13 +599,7 @@ func (p *CameraDeviceSessionProxy) ProcessCaptureRequest(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraDeviceSession, MethodICameraDeviceSessionProcessCaptureRequest, TransactionICameraDeviceSessionProcessCaptureRequest)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceSession, MethodICameraDeviceSessionProcessCaptureRequest, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -598,6 +632,14 @@ func (p *CameraDeviceSessionProxy) SignalStreamFlush(
 	streamIds []int32,
 	streamConfigCounter int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICameraDeviceSession, MethodICameraDeviceSessionSignalStreamFlush, binder.MethodMetadata{Code: TransactionICameraDeviceSessionSignalStreamFlush, Signature: []string{"[I", "I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICameraDeviceSession+"."+MethodICameraDeviceSessionSignalStreamFlush, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICameraDeviceSession+"."+MethodICameraDeviceSessionSignalStreamFlush, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -605,13 +647,7 @@ func (p *CameraDeviceSessionProxy) SignalStreamFlush(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICameraDeviceSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraDeviceSession, MethodICameraDeviceSessionSignalStreamFlush)
-	_compiledDescs := []string{
-		"[I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		{
 			_data.WriteInt32(int32(len(streamIds)))
 			for _, _item := range streamIds {
@@ -620,11 +656,10 @@ func (p *CameraDeviceSessionProxy) SignalStreamFlush(
 		}
 		_data.WriteInt32(streamConfigCounter)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraDeviceSession+"."+MethodICameraDeviceSessionSignalStreamFlush, _di, _err)
 				}
 			case 0:
@@ -639,13 +674,7 @@ func (p *CameraDeviceSessionProxy) SignalStreamFlush(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraDeviceSession, MethodICameraDeviceSessionSignalStreamFlush, TransactionICameraDeviceSessionSignalStreamFlush)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceSession, MethodICameraDeviceSessionSignalStreamFlush, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -661,25 +690,27 @@ func (p *CameraDeviceSessionProxy) SwitchToOffline(
 	ctx context.Context,
 	streamsToKeep []int32,
 ) (_result ICameraOfflineSession, _outOfflineSessionInfo CameraOfflineSessionInfo, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICameraDeviceSession, MethodICameraDeviceSessionSwitchToOffline, binder.MethodMetadata{Code: TransactionICameraDeviceSessionSwitchToOffline, Signature: []string{"[I", "Landroid/hardware/camera/device/CameraOfflineSessionInfo;"}})
+	if _err != nil {
+		return _result, _outOfflineSessionInfo, fmt.Errorf("resolving %s: %w", DescriptorICameraDeviceSession+"."+MethodICameraDeviceSessionSwitchToOffline, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[I", "Landroid/hardware/camera/device/CameraOfflineSessionInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, _outOfflineSessionInfo, fmt.Errorf("%s: %w", DescriptorICameraDeviceSession+"."+MethodICameraDeviceSessionSwitchToOffline, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICameraDeviceSession+"."+MethodICameraDeviceSessionSwitchToOffline, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorICameraDeviceSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraDeviceSession, MethodICameraDeviceSessionSwitchToOffline)
-	_compiledDescs := []string{
-		"[I",
-		"Landroid/hardware/camera/device/CameraOfflineSessionInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		{
 			_data.WriteInt32(int32(len(streamsToKeep)))
 			for _, _item := range streamsToKeep {
@@ -687,11 +718,10 @@ func (p *CameraDeviceSessionProxy) SwitchToOffline(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, _outOfflineSessionInfo, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraDeviceSession+"."+MethodICameraDeviceSessionSwitchToOffline, _di, _err)
 				}
 			case 0:
@@ -705,13 +735,7 @@ func (p *CameraDeviceSessionProxy) SwitchToOffline(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraDeviceSession, MethodICameraDeviceSessionSwitchToOffline, TransactionICameraDeviceSessionSwitchToOffline)
-	if _err != nil {
-		return _result, _outOfflineSessionInfo, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceSession, MethodICameraDeviceSessionSwitchToOffline, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -785,6 +809,14 @@ func (p *CameraDeviceSessionProxy) RepeatingRequestEnd(
 	frameNumber int32,
 	streamIds []int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICameraDeviceSession, MethodICameraDeviceSessionRepeatingRequestEnd, binder.MethodMetadata{Code: TransactionICameraDeviceSessionRepeatingRequestEnd, Signature: []string{"I", "[I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICameraDeviceSession+"."+MethodICameraDeviceSessionRepeatingRequestEnd, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "[I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICameraDeviceSession+"."+MethodICameraDeviceSessionRepeatingRequestEnd, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -792,13 +824,7 @@ func (p *CameraDeviceSessionProxy) RepeatingRequestEnd(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICameraDeviceSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraDeviceSession, MethodICameraDeviceSessionRepeatingRequestEnd)
-	_compiledDescs := []string{
-		"I",
-		"[I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(frameNumber)
 		{
 			_data.WriteInt32(int32(len(streamIds)))
@@ -807,11 +833,10 @@ func (p *CameraDeviceSessionProxy) RepeatingRequestEnd(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraDeviceSession+"."+MethodICameraDeviceSessionRepeatingRequestEnd, _di, _err)
 				}
 			case 0:
@@ -826,13 +851,7 @@ func (p *CameraDeviceSessionProxy) RepeatingRequestEnd(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraDeviceSession, MethodICameraDeviceSessionRepeatingRequestEnd, TransactionICameraDeviceSessionRepeatingRequestEnd)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceSession, MethodICameraDeviceSessionRepeatingRequestEnd, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -859,6 +878,14 @@ func (p *CameraDeviceSessionProxy) ConfigureStreamsV2(
 	ctx context.Context,
 	requestedConfiguration StreamConfiguration,
 ) (_result ConfigureStreamsRet, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICameraDeviceSession, MethodICameraDeviceSessionConfigureStreamsV2, binder.MethodMetadata{Code: TransactionICameraDeviceSessionConfigureStreamsV2, Signature: []string{"Landroid/hardware/camera/device/StreamConfiguration;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorICameraDeviceSession+"."+MethodICameraDeviceSessionConfigureStreamsV2, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/camera/device/StreamConfiguration;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorICameraDeviceSession+"."+MethodICameraDeviceSessionConfigureStreamsV2, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -866,22 +893,16 @@ func (p *CameraDeviceSessionProxy) ConfigureStreamsV2(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICameraDeviceSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraDeviceSession, MethodICameraDeviceSessionConfigureStreamsV2)
-	_compiledDescs := []string{
-		"Landroid/hardware/camera/device/StreamConfiguration;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := requestedConfiguration.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICameraDeviceSession+"."+MethodICameraDeviceSessionConfigureStreamsV2, _di, _err)
 				}
 			case 0:
@@ -892,13 +913,7 @@ func (p *CameraDeviceSessionProxy) ConfigureStreamsV2(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICameraDeviceSession, MethodICameraDeviceSessionConfigureStreamsV2, TransactionICameraDeviceSessionConfigureStreamsV2)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICameraDeviceSession, MethodICameraDeviceSessionConfigureStreamsV2, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -939,9 +954,53 @@ type CameraDeviceSessionStub struct {
 }
 
 var _ binder.TransactionReceiver = (*CameraDeviceSessionStub)(nil)
+var _ binder.MethodResolver = (*CameraDeviceSessionStub)(nil)
 
 func (s *CameraDeviceSessionStub) Descriptor() string {
 	return DescriptorICameraDeviceSession
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*CameraDeviceSessionStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorICameraDeviceSession {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorICameraDeviceSession, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodICameraDeviceSessionClose:
+		return binder.MethodMetadata{Code: TransactionICameraDeviceSessionClose, Signature: []string{}}, nil
+	case MethodICameraDeviceSessionConfigureStreams:
+		return binder.MethodMetadata{Code: TransactionICameraDeviceSessionConfigureStreams, Signature: []string{"Landroid/hardware/camera/device/StreamConfiguration;"}}, nil
+	case MethodICameraDeviceSessionConstructDefaultRequestSettings:
+		return binder.MethodMetadata{Code: TransactionICameraDeviceSessionConstructDefaultRequestSettings, Signature: []string{"I"}}, nil
+	case MethodICameraDeviceSessionFlush:
+		return binder.MethodMetadata{Code: TransactionICameraDeviceSessionFlush, Signature: []string{}}, nil
+	case MethodICameraDeviceSessionGetCaptureRequestMetadataQueue:
+		return binder.MethodMetadata{Code: TransactionICameraDeviceSessionGetCaptureRequestMetadataQueue, Signature: []string{}}, nil
+	case MethodICameraDeviceSessionGetCaptureResultMetadataQueue:
+		return binder.MethodMetadata{Code: TransactionICameraDeviceSessionGetCaptureResultMetadataQueue, Signature: []string{}}, nil
+	case MethodICameraDeviceSessionIsReconfigurationRequired:
+		return binder.MethodMetadata{Code: TransactionICameraDeviceSessionIsReconfigurationRequired, Signature: []string{"Landroid/hardware/camera/device/CameraMetadata;", "Landroid/hardware/camera/device/CameraMetadata;"}}, nil
+	case MethodICameraDeviceSessionProcessCaptureRequest:
+		return binder.MethodMetadata{Code: TransactionICameraDeviceSessionProcessCaptureRequest, Signature: []string{"[Landroid/hardware/camera/device/CaptureRequest;", "[Landroid/hardware/camera/device/BufferCache;"}}, nil
+	case MethodICameraDeviceSessionSignalStreamFlush:
+		return binder.MethodMetadata{Code: TransactionICameraDeviceSessionSignalStreamFlush, Signature: []string{"[I", "I"}}, nil
+	case MethodICameraDeviceSessionSwitchToOffline:
+		return binder.MethodMetadata{Code: TransactionICameraDeviceSessionSwitchToOffline, Signature: []string{"[I", "Landroid/hardware/camera/device/CameraOfflineSessionInfo;"}}, nil
+	case MethodICameraDeviceSessionRepeatingRequestEnd:
+		return binder.MethodMetadata{Code: TransactionICameraDeviceSessionRepeatingRequestEnd, Signature: []string{"I", "[I"}}, nil
+	case MethodICameraDeviceSessionConfigureStreamsV2:
+		return binder.MethodMetadata{Code: TransactionICameraDeviceSessionConfigureStreamsV2, Signature: []string{"Landroid/hardware/camera/device/StreamConfiguration;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *CameraDeviceSessionStub) OnTransaction(

@@ -47,6 +47,14 @@ func (p *EthernetServiceListenerProxy) OnEthernetStateChanged(
 	ctx context.Context,
 	state int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIEthernetServiceListener, MethodIEthernetServiceListenerOnEthernetStateChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIEthernetServiceListener+"."+MethodIEthernetServiceListenerOnEthernetStateChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIEthernetServiceListener+"."+MethodIEthernetServiceListenerOnEthernetStateChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -54,19 +62,13 @@ func (p *EthernetServiceListenerProxy) OnEthernetStateChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIEthernetServiceListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEthernetServiceListener, MethodIEthernetServiceListenerOnEthernetStateChanged)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(state)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEthernetServiceListener+"."+MethodIEthernetServiceListenerOnEthernetStateChanged, _di, _err)
 				}
 			case 0:
@@ -74,13 +76,7 @@ func (p *EthernetServiceListenerProxy) OnEthernetStateChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEthernetServiceListener, MethodIEthernetServiceListenerOnEthernetStateChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEthernetServiceListener, MethodIEthernetServiceListenerOnEthernetStateChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -102,6 +98,14 @@ func (p *EthernetServiceListenerProxy) OnInterfaceStateChanged(
 	if configuration != nil {
 		return fmt.Errorf("android.net.IpConfiguration configuration: %w", parcel.ErrIncompleteCodec)
 	}
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIEthernetServiceListener, MethodIEthernetServiceListenerOnInterfaceStateChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIEthernetServiceListener+"."+MethodIEthernetServiceListenerOnInterfaceStateChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "I", "Landroid/net/IpConfiguration;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIEthernetServiceListener+"."+MethodIEthernetServiceListenerOnInterfaceStateChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -109,25 +113,16 @@ func (p *EthernetServiceListenerProxy) OnInterfaceStateChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIEthernetServiceListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEthernetServiceListener, MethodIEthernetServiceListenerOnInterfaceStateChanged)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"I",
-		"Landroid/net/IpConfiguration;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(iface)
 		_data.WriteInt32(state)
 		_data.WriteInt32(role)
 		_data.WriteInt32(0)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEthernetServiceListener+"."+MethodIEthernetServiceListenerOnInterfaceStateChanged, _di, _err)
 				}
 			case 0:
@@ -141,13 +136,7 @@ func (p *EthernetServiceListenerProxy) OnInterfaceStateChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIEthernetServiceListener, MethodIEthernetServiceListenerOnInterfaceStateChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEthernetServiceListener, MethodIEthernetServiceListenerOnInterfaceStateChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -167,9 +156,33 @@ type EthernetServiceListenerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*EthernetServiceListenerStub)(nil)
+var _ binder.MethodResolver = (*EthernetServiceListenerStub)(nil)
 
 func (s *EthernetServiceListenerStub) Descriptor() string {
 	return DescriptorIEthernetServiceListener
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*EthernetServiceListenerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIEthernetServiceListener {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIEthernetServiceListener, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIEthernetServiceListenerOnEthernetStateChanged:
+		return binder.MethodMetadata{Code: TransactionIEthernetServiceListenerOnEthernetStateChanged, Signature: []string{"I"}}, nil
+	case MethodIEthernetServiceListenerOnInterfaceStateChanged:
+		return binder.MethodMetadata{Code: TransactionIEthernetServiceListenerOnInterfaceStateChanged, Signature: []string{"Ljava/lang/String;", "I", "I", "Landroid/net/IpConfiguration;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *EthernetServiceListenerStub) OnTransaction(

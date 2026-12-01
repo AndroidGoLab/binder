@@ -47,6 +47,14 @@ func (p *BinderWorkSourceNestedServiceProxy) NestedCallWithWorkSourceToSet(
 	ctx context.Context,
 	uidToBlame int32,
 ) (_result []int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBinderWorkSourceNestedService, MethodIBinderWorkSourceNestedServiceNestedCallWithWorkSourceToSet)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBinderWorkSourceNestedService+"."+MethodIBinderWorkSourceNestedServiceNestedCallWithWorkSourceToSet, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBinderWorkSourceNestedService+"."+MethodIBinderWorkSourceNestedServiceNestedCallWithWorkSourceToSet, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -54,19 +62,13 @@ func (p *BinderWorkSourceNestedServiceProxy) NestedCallWithWorkSourceToSet(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBinderWorkSourceNestedService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBinderWorkSourceNestedService, MethodIBinderWorkSourceNestedServiceNestedCallWithWorkSourceToSet)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(uidToBlame)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBinderWorkSourceNestedService+"."+MethodIBinderWorkSourceNestedServiceNestedCallWithWorkSourceToSet, _di, _err)
 				}
 			case 0:
@@ -74,13 +76,7 @@ func (p *BinderWorkSourceNestedServiceProxy) NestedCallWithWorkSourceToSet(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBinderWorkSourceNestedService, MethodIBinderWorkSourceNestedServiceNestedCallWithWorkSourceToSet)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBinderWorkSourceNestedService, MethodIBinderWorkSourceNestedServiceNestedCallWithWorkSourceToSet, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -124,6 +120,14 @@ func (p *BinderWorkSourceNestedServiceProxy) NestedCallWithWorkSourceToSet(
 func (p *BinderWorkSourceNestedServiceProxy) NestedCall(
 	ctx context.Context,
 ) (_result []int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBinderWorkSourceNestedService, MethodIBinderWorkSourceNestedServiceNestedCall)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBinderWorkSourceNestedService+"."+MethodIBinderWorkSourceNestedServiceNestedCall, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBinderWorkSourceNestedService+"."+MethodIBinderWorkSourceNestedServiceNestedCall, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -131,13 +135,18 @@ func (p *BinderWorkSourceNestedServiceProxy) NestedCall(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBinderWorkSourceNestedService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBinderWorkSourceNestedService, MethodIBinderWorkSourceNestedServiceNestedCall)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBinderWorkSourceNestedService, MethodIBinderWorkSourceNestedServiceNestedCall, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBinderWorkSourceNestedService+"."+MethodIBinderWorkSourceNestedServiceNestedCall, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -186,9 +195,33 @@ type BinderWorkSourceNestedServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*BinderWorkSourceNestedServiceStub)(nil)
+var _ binder.MethodResolver = (*BinderWorkSourceNestedServiceStub)(nil)
 
 func (s *BinderWorkSourceNestedServiceStub) Descriptor() string {
 	return DescriptorIBinderWorkSourceNestedService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*BinderWorkSourceNestedServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIBinderWorkSourceNestedService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIBinderWorkSourceNestedService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIBinderWorkSourceNestedServiceNestedCallWithWorkSourceToSet:
+		return binder.MethodMetadata{Code: TransactionIBinderWorkSourceNestedServiceNestedCallWithWorkSourceToSet, Signature: []string{"I"}}, nil
+	case MethodIBinderWorkSourceNestedServiceNestedCall:
+		return binder.MethodMetadata{Code: TransactionIBinderWorkSourceNestedServiceNestedCall, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *BinderWorkSourceNestedServiceStub) OnTransaction(

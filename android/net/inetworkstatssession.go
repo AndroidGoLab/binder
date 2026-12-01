@@ -76,6 +76,14 @@ func (p *NetworkStatsSessionProxy) GetDeviceSummaryForNetwork(
 	if template != nil {
 		return _result, fmt.Errorf("android.net.NetworkTemplate template: %w", parcel.ErrIncompleteCodec)
 	}
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetDeviceSummaryForNetwork)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetDeviceSummaryForNetwork, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/NetworkTemplate;", "J", "J"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetDeviceSummaryForNetwork, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -83,23 +91,15 @@ func (p *NetworkStatsSessionProxy) GetDeviceSummaryForNetwork(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkStatsSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetDeviceSummaryForNetwork)
-	_compiledDescs := []string{
-		"Landroid/net/NetworkTemplate;",
-		"J",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(0)
 		_data.WriteInt64(start)
 		_data.WriteInt64(end)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetDeviceSummaryForNetwork, _di, _err)
 				}
 			case 0:
@@ -111,13 +111,7 @@ func (p *NetworkStatsSessionProxy) GetDeviceSummaryForNetwork(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetDeviceSummaryForNetwork)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetDeviceSummaryForNetwork, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -159,6 +153,14 @@ func (p *NetworkStatsSessionProxy) GetSummaryForNetwork(
 	if template != nil {
 		return _result, fmt.Errorf("android.net.NetworkTemplate template: %w", parcel.ErrIncompleteCodec)
 	}
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetSummaryForNetwork)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetSummaryForNetwork, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/NetworkTemplate;", "J", "J"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetSummaryForNetwork, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -166,23 +168,15 @@ func (p *NetworkStatsSessionProxy) GetSummaryForNetwork(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkStatsSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetSummaryForNetwork)
-	_compiledDescs := []string{
-		"Landroid/net/NetworkTemplate;",
-		"J",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(0)
 		_data.WriteInt64(start)
 		_data.WriteInt64(end)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetSummaryForNetwork, _di, _err)
 				}
 			case 0:
@@ -194,13 +188,7 @@ func (p *NetworkStatsSessionProxy) GetSummaryForNetwork(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetSummaryForNetwork)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetSummaryForNetwork, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -241,6 +229,14 @@ func (p *NetworkStatsSessionProxy) GetHistoryForNetwork(
 	if template != nil {
 		return _result, fmt.Errorf("android.net.NetworkTemplate template: %w", parcel.ErrIncompleteCodec)
 	}
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetHistoryForNetwork)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryForNetwork, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/NetworkTemplate;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryForNetwork, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -248,21 +244,14 @@ func (p *NetworkStatsSessionProxy) GetHistoryForNetwork(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkStatsSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetHistoryForNetwork)
-	_compiledDescs := []string{
-		"Landroid/net/NetworkTemplate;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(0)
 		_data.WriteInt32(fields)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryForNetwork, _di, _err)
 				}
 			case 0:
@@ -272,13 +261,7 @@ func (p *NetworkStatsSessionProxy) GetHistoryForNetwork(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetHistoryForNetwork)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetHistoryForNetwork, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -321,6 +304,14 @@ func (p *NetworkStatsSessionProxy) GetHistoryIntervalForNetwork(
 	if template != nil {
 		return _result, fmt.Errorf("android.net.NetworkTemplate template: %w", parcel.ErrIncompleteCodec)
 	}
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetHistoryIntervalForNetwork)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryIntervalForNetwork, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/NetworkTemplate;", "I", "J", "J"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryIntervalForNetwork, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -328,25 +319,16 @@ func (p *NetworkStatsSessionProxy) GetHistoryIntervalForNetwork(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkStatsSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetHistoryIntervalForNetwork)
-	_compiledDescs := []string{
-		"Landroid/net/NetworkTemplate;",
-		"I",
-		"J",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(0)
 		_data.WriteInt32(fields)
 		_data.WriteInt64(start)
 		_data.WriteInt64(end)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryIntervalForNetwork, _di, _err)
 				}
 			case 0:
@@ -360,13 +342,7 @@ func (p *NetworkStatsSessionProxy) GetHistoryIntervalForNetwork(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetHistoryIntervalForNetwork)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetHistoryIntervalForNetwork, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -409,6 +385,14 @@ func (p *NetworkStatsSessionProxy) GetSummaryForAllUid(
 	if template != nil {
 		return _result, fmt.Errorf("android.net.NetworkTemplate template: %w", parcel.ErrIncompleteCodec)
 	}
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetSummaryForAllUid)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetSummaryForAllUid, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/NetworkTemplate;", "J", "J", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetSummaryForAllUid, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -416,25 +400,16 @@ func (p *NetworkStatsSessionProxy) GetSummaryForAllUid(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkStatsSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetSummaryForAllUid)
-	_compiledDescs := []string{
-		"Landroid/net/NetworkTemplate;",
-		"J",
-		"J",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(0)
 		_data.WriteInt64(start)
 		_data.WriteInt64(end)
 		_data.WriteBool(includeTags)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetSummaryForAllUid, _di, _err)
 				}
 			case 0:
@@ -448,13 +423,7 @@ func (p *NetworkStatsSessionProxy) GetSummaryForAllUid(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetSummaryForAllUid)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetSummaryForAllUid, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -496,6 +465,14 @@ func (p *NetworkStatsSessionProxy) GetTaggedSummaryForAllUid(
 	if template != nil {
 		return _result, fmt.Errorf("android.net.NetworkTemplate template: %w", parcel.ErrIncompleteCodec)
 	}
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetTaggedSummaryForAllUid)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetTaggedSummaryForAllUid, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/NetworkTemplate;", "J", "J"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetTaggedSummaryForAllUid, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -503,23 +480,15 @@ func (p *NetworkStatsSessionProxy) GetTaggedSummaryForAllUid(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkStatsSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetTaggedSummaryForAllUid)
-	_compiledDescs := []string{
-		"Landroid/net/NetworkTemplate;",
-		"J",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(0)
 		_data.WriteInt64(start)
 		_data.WriteInt64(end)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetTaggedSummaryForAllUid, _di, _err)
 				}
 			case 0:
@@ -531,13 +500,7 @@ func (p *NetworkStatsSessionProxy) GetTaggedSummaryForAllUid(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetTaggedSummaryForAllUid)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetTaggedSummaryForAllUid, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -581,6 +544,14 @@ func (p *NetworkStatsSessionProxy) GetHistoryForUid(
 	if template != nil {
 		return _result, fmt.Errorf("android.net.NetworkTemplate template: %w", parcel.ErrIncompleteCodec)
 	}
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetHistoryForUid)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryForUid, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/NetworkTemplate;", "I", "I", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryForUid, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -588,27 +559,17 @@ func (p *NetworkStatsSessionProxy) GetHistoryForUid(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkStatsSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetHistoryForUid)
-	_compiledDescs := []string{
-		"Landroid/net/NetworkTemplate;",
-		"I",
-		"I",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(0)
 		_data.WriteInt32(uid)
 		_data.WriteInt32(set)
 		_data.WriteInt32(tag)
 		_data.WriteInt32(fields)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryForUid, _di, _err)
 				}
 			case 0:
@@ -624,13 +585,7 @@ func (p *NetworkStatsSessionProxy) GetHistoryForUid(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetHistoryForUid)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetHistoryForUid, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -676,6 +631,14 @@ func (p *NetworkStatsSessionProxy) GetHistoryIntervalForUid(
 	if template != nil {
 		return _result, fmt.Errorf("android.net.NetworkTemplate template: %w", parcel.ErrIncompleteCodec)
 	}
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetHistoryIntervalForUid)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryIntervalForUid, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/NetworkTemplate;", "I", "I", "I", "I", "J", "J"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryIntervalForUid, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -683,18 +646,7 @@ func (p *NetworkStatsSessionProxy) GetHistoryIntervalForUid(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkStatsSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetHistoryIntervalForUid)
-	_compiledDescs := []string{
-		"Landroid/net/NetworkTemplate;",
-		"I",
-		"I",
-		"I",
-		"I",
-		"J",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(0)
 		_data.WriteInt32(uid)
 		_data.WriteInt32(set)
@@ -703,11 +655,10 @@ func (p *NetworkStatsSessionProxy) GetHistoryIntervalForUid(
 		_data.WriteInt64(start)
 		_data.WriteInt64(end)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetHistoryIntervalForUid, _di, _err)
 				}
 			case 0:
@@ -727,13 +678,7 @@ func (p *NetworkStatsSessionProxy) GetHistoryIntervalForUid(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetHistoryIntervalForUid)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetHistoryIntervalForUid, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -769,6 +714,14 @@ func (p *NetworkStatsSessionProxy) GetHistoryIntervalForUid(
 func (p *NetworkStatsSessionProxy) GetRelevantUids(
 	ctx context.Context,
 ) (_result []int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetRelevantUids)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetRelevantUids, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetRelevantUids, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -776,13 +729,18 @@ func (p *NetworkStatsSessionProxy) GetRelevantUids(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkStatsSession)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetRelevantUids)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsSession, MethodINetworkStatsSessionGetRelevantUids, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionGetRelevantUids, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -826,6 +784,14 @@ func (p *NetworkStatsSessionProxy) GetRelevantUids(
 func (p *NetworkStatsSessionProxy) Close(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionClose)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionClose, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionClose, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -833,13 +799,18 @@ func (p *NetworkStatsSessionProxy) Close(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkStatsSession)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsSession, MethodINetworkStatsSessionClose)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsSession, MethodINetworkStatsSessionClose, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkStatsSession+"."+MethodINetworkStatsSessionClose, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -870,9 +841,49 @@ type NetworkStatsSessionStub struct {
 }
 
 var _ binder.TransactionReceiver = (*NetworkStatsSessionStub)(nil)
+var _ binder.MethodResolver = (*NetworkStatsSessionStub)(nil)
 
 func (s *NetworkStatsSessionStub) Descriptor() string {
 	return DescriptorINetworkStatsSession
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*NetworkStatsSessionStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorINetworkStatsSession {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorINetworkStatsSession, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodINetworkStatsSessionGetDeviceSummaryForNetwork:
+		return binder.MethodMetadata{Code: TransactionINetworkStatsSessionGetDeviceSummaryForNetwork, Signature: []string{"Landroid/net/NetworkTemplate;", "J", "J"}}, nil
+	case MethodINetworkStatsSessionGetSummaryForNetwork:
+		return binder.MethodMetadata{Code: TransactionINetworkStatsSessionGetSummaryForNetwork, Signature: []string{"Landroid/net/NetworkTemplate;", "J", "J"}}, nil
+	case MethodINetworkStatsSessionGetHistoryForNetwork:
+		return binder.MethodMetadata{Code: TransactionINetworkStatsSessionGetHistoryForNetwork, Signature: []string{"Landroid/net/NetworkTemplate;", "I"}}, nil
+	case MethodINetworkStatsSessionGetHistoryIntervalForNetwork:
+		return binder.MethodMetadata{Code: TransactionINetworkStatsSessionGetHistoryIntervalForNetwork, Signature: []string{"Landroid/net/NetworkTemplate;", "I", "J", "J"}}, nil
+	case MethodINetworkStatsSessionGetSummaryForAllUid:
+		return binder.MethodMetadata{Code: TransactionINetworkStatsSessionGetSummaryForAllUid, Signature: []string{"Landroid/net/NetworkTemplate;", "J", "J", "Z"}}, nil
+	case MethodINetworkStatsSessionGetTaggedSummaryForAllUid:
+		return binder.MethodMetadata{Code: TransactionINetworkStatsSessionGetTaggedSummaryForAllUid, Signature: []string{"Landroid/net/NetworkTemplate;", "J", "J"}}, nil
+	case MethodINetworkStatsSessionGetHistoryForUid:
+		return binder.MethodMetadata{Code: TransactionINetworkStatsSessionGetHistoryForUid, Signature: []string{"Landroid/net/NetworkTemplate;", "I", "I", "I", "I"}}, nil
+	case MethodINetworkStatsSessionGetHistoryIntervalForUid:
+		return binder.MethodMetadata{Code: TransactionINetworkStatsSessionGetHistoryIntervalForUid, Signature: []string{"Landroid/net/NetworkTemplate;", "I", "I", "I", "I", "J", "J"}}, nil
+	case MethodINetworkStatsSessionGetRelevantUids:
+		return binder.MethodMetadata{Code: TransactionINetworkStatsSessionGetRelevantUids, Signature: []string{}}, nil
+	case MethodINetworkStatsSessionClose:
+		return binder.MethodMetadata{Code: TransactionINetworkStatsSessionClose, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *NetworkStatsSessionStub) OnTransaction(

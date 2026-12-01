@@ -51,6 +51,14 @@ func (p *BackupObserverProxy) OnUpdate(
 	currentPackage string,
 	backupProgress BackupProgress,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBackupObserver, MethodIBackupObserverOnUpdate)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBackupObserver+"."+MethodIBackupObserverOnUpdate, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/app/backup/BackupProgress;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBackupObserver+"."+MethodIBackupObserverOnUpdate, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -58,24 +66,17 @@ func (p *BackupObserverProxy) OnUpdate(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBackupObserver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupObserver, MethodIBackupObserverOnUpdate)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/app/backup/BackupProgress;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(currentPackage)
 		_data.WriteInt32(1)
 		if _err := backupProgress.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBackupObserver+"."+MethodIBackupObserverOnUpdate, _di, _err)
 				}
 			case 0:
@@ -88,13 +89,7 @@ func (p *BackupObserverProxy) OnUpdate(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupObserver, MethodIBackupObserverOnUpdate)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupObserver, MethodIBackupObserverOnUpdate, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -111,6 +106,14 @@ func (p *BackupObserverProxy) OnResult(
 	target string,
 	status int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBackupObserver, MethodIBackupObserverOnResult)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBackupObserver+"."+MethodIBackupObserverOnResult, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBackupObserver+"."+MethodIBackupObserverOnResult, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -118,21 +121,14 @@ func (p *BackupObserverProxy) OnResult(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBackupObserver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupObserver, MethodIBackupObserverOnResult)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(target)
 		_data.WriteInt32(status)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBackupObserver+"."+MethodIBackupObserverOnResult, _di, _err)
 				}
 			case 0:
@@ -142,13 +138,7 @@ func (p *BackupObserverProxy) OnResult(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupObserver, MethodIBackupObserverOnResult)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupObserver, MethodIBackupObserverOnResult, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -164,6 +154,14 @@ func (p *BackupObserverProxy) BackupFinished(
 	ctx context.Context,
 	status int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBackupObserver, MethodIBackupObserverBackupFinished)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBackupObserver+"."+MethodIBackupObserverBackupFinished, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBackupObserver+"."+MethodIBackupObserverBackupFinished, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -171,19 +169,13 @@ func (p *BackupObserverProxy) BackupFinished(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBackupObserver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupObserver, MethodIBackupObserverBackupFinished)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(status)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBackupObserver+"."+MethodIBackupObserverBackupFinished, _di, _err)
 				}
 			case 0:
@@ -191,13 +183,7 @@ func (p *BackupObserverProxy) BackupFinished(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupObserver, MethodIBackupObserverBackupFinished)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupObserver, MethodIBackupObserverBackupFinished, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -217,9 +203,35 @@ type BackupObserverStub struct {
 }
 
 var _ binder.TransactionReceiver = (*BackupObserverStub)(nil)
+var _ binder.MethodResolver = (*BackupObserverStub)(nil)
 
 func (s *BackupObserverStub) Descriptor() string {
 	return DescriptorIBackupObserver
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*BackupObserverStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIBackupObserver {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIBackupObserver, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIBackupObserverOnUpdate:
+		return binder.MethodMetadata{Code: TransactionIBackupObserverOnUpdate, Signature: []string{"Ljava/lang/String;", "Landroid/app/backup/BackupProgress;"}}, nil
+	case MethodIBackupObserverOnResult:
+		return binder.MethodMetadata{Code: TransactionIBackupObserverOnResult, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIBackupObserverBackupFinished:
+		return binder.MethodMetadata{Code: TransactionIBackupObserverBackupFinished, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *BackupObserverStub) OnTransaction(

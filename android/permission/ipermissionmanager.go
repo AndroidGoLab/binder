@@ -137,6 +137,14 @@ func (p *PermissionManagerProxy) GetAllPermissionGroups(
 	ctx context.Context,
 	flags int32,
 ) (_result pm.ParceledListSlice, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPermissionManager, MethodIPermissionManagerGetAllPermissionGroups)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAllPermissionGroups, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAllPermissionGroups, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -144,19 +152,13 @@ func (p *PermissionManagerProxy) GetAllPermissionGroups(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerGetAllPermissionGroups)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(flags)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAllPermissionGroups, _di, _err)
 				}
 			case 0:
@@ -164,13 +166,7 @@ func (p *PermissionManagerProxy) GetAllPermissionGroups(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerGetAllPermissionGroups)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerGetAllPermissionGroups, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -208,33 +204,34 @@ func (p *PermissionManagerProxy) GetPermissionGroupInfo(
 	groupName string,
 	flags int32,
 ) (_result pm.PermissionGroupInfo, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPermissionManager, MethodIPermissionManagerGetPermissionGroupInfo)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetPermissionGroupInfo, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetPermissionGroupInfo, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerGetPermissionGroupInfo, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerGetPermissionGroupInfo)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(groupName)
 		_data.WriteInt32(flags)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetPermissionGroupInfo, _di, _err)
 				}
 			case 0:
@@ -244,13 +241,7 @@ func (p *PermissionManagerProxy) GetPermissionGroupInfo(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerGetPermissionGroupInfo)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerGetPermissionGroupInfo, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -297,35 +288,35 @@ func (p *PermissionManagerProxy) GetPermissionInfo(
 	packageName string,
 	flags int32,
 ) (_result pm.PermissionInfo, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPermissionManager, MethodIPermissionManagerGetPermissionInfo)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetPermissionInfo, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetPermissionInfo, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerGetPermissionInfo, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerGetPermissionInfo)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(permissionName)
 		_data.WriteString16(packageName)
 		_data.WriteInt32(flags)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetPermissionInfo, _di, _err)
 				}
 			case 0:
@@ -337,13 +328,7 @@ func (p *PermissionManagerProxy) GetPermissionInfo(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerGetPermissionInfo)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerGetPermissionInfo, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -389,6 +374,14 @@ func (p *PermissionManagerProxy) QueryPermissionsByGroup(
 	groupName string,
 	flags int32,
 ) (_result pm.ParceledListSlice, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPermissionManager, MethodIPermissionManagerQueryPermissionsByGroup)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerQueryPermissionsByGroup, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerQueryPermissionsByGroup, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -396,21 +389,14 @@ func (p *PermissionManagerProxy) QueryPermissionsByGroup(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerQueryPermissionsByGroup)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(groupName)
 		_data.WriteInt32(flags)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerQueryPermissionsByGroup, _di, _err)
 				}
 			case 0:
@@ -420,13 +406,7 @@ func (p *PermissionManagerProxy) QueryPermissionsByGroup(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerQueryPermissionsByGroup)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerQueryPermissionsByGroup, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -464,36 +444,37 @@ func (p *PermissionManagerProxy) AddPermission(
 	permissionInfo pm.PermissionInfo,
 	async bool,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPermissionManager, MethodIPermissionManagerAddPermission)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerAddPermission, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/pm/PermissionInfo;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerAddPermission, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerAddPermission, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerAddPermission)
-	_compiledDescs := []string{
-		"Landroid/content/pm/PermissionInfo;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := permissionInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteBool(async)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerAddPermission, _di, _err)
 				}
 			case 0:
@@ -506,13 +487,7 @@ func (p *PermissionManagerProxy) AddPermission(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerAddPermission)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerAddPermission, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -552,6 +527,14 @@ func (p *PermissionManagerProxy) RemovePermission(
 	ctx context.Context,
 	permissionName string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPermissionManager, MethodIPermissionManagerRemovePermission)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerRemovePermission, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerRemovePermission, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -559,19 +542,13 @@ func (p *PermissionManagerProxy) RemovePermission(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerRemovePermission)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(permissionName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerRemovePermission, _di, _err)
 				}
 			case 0:
@@ -579,13 +556,7 @@ func (p *PermissionManagerProxy) RemovePermission(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerRemovePermission)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerRemovePermission, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -614,6 +585,14 @@ func (p *PermissionManagerProxy) GetPermissionFlags(
 	permissionName string,
 	persistentDeviceId string,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPermissionManager, MethodIPermissionManagerGetPermissionFlags)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetPermissionFlags, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetPermissionFlags, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -622,25 +601,16 @@ func (p *PermissionManagerProxy) GetPermissionFlags(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerGetPermissionFlags)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteString16(permissionName)
 		_data.WriteString16(persistentDeviceId)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetPermissionFlags, _di, _err)
 				}
 			case 0:
@@ -654,13 +624,7 @@ func (p *PermissionManagerProxy) GetPermissionFlags(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerGetPermissionFlags)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerGetPermissionFlags, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -697,6 +661,14 @@ func (p *PermissionManagerProxy) UpdatePermissionFlags(
 	checkAdjustPolicyFlagPermission bool,
 	persistentDeviceId string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPermissionManager, MethodIPermissionManagerUpdatePermissionFlags)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerUpdatePermissionFlags, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "I", "Z", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerUpdatePermissionFlags, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -705,18 +677,7 @@ func (p *PermissionManagerProxy) UpdatePermissionFlags(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerUpdatePermissionFlags)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-		"I",
-		"Z",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteString16(permissionName)
 		_data.WriteInt32(flagMask)
@@ -725,11 +686,10 @@ func (p *PermissionManagerProxy) UpdatePermissionFlags(
 		_data.WriteString16(persistentDeviceId)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerUpdatePermissionFlags, _di, _err)
 				}
 			case 0:
@@ -749,13 +709,7 @@ func (p *PermissionManagerProxy) UpdatePermissionFlags(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerUpdatePermissionFlags)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerUpdatePermissionFlags, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -783,6 +737,14 @@ func (p *PermissionManagerProxy) UpdatePermissionFlagsForAllApps(
 	flagMask int32,
 	flagValues int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPermissionManager, MethodIPermissionManagerUpdatePermissionFlagsForAllApps)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerUpdatePermissionFlagsForAllApps, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerUpdatePermissionFlagsForAllApps, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -791,23 +753,15 @@ func (p *PermissionManagerProxy) UpdatePermissionFlagsForAllApps(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerUpdatePermissionFlagsForAllApps)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(flagMask)
 		_data.WriteInt32(flagValues)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerUpdatePermissionFlagsForAllApps, _di, _err)
 				}
 			case 0:
@@ -819,13 +773,7 @@ func (p *PermissionManagerProxy) UpdatePermissionFlagsForAllApps(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerUpdatePermissionFlagsForAllApps)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerUpdatePermissionFlagsForAllApps, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -852,33 +800,35 @@ func (p *PermissionManagerProxy) AddOnPermissionsChangeListener(
 	ctx context.Context,
 	listener IOnPermissionsChangeListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPermissionManager, MethodIPermissionManagerAddOnPermissionsChangeListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerAddOnPermissionsChangeListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/permission/IOnPermissionsChangeListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerAddOnPermissionsChangeListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerAddOnPermissionsChangeListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerAddOnPermissionsChangeListener)
-	_compiledDescs := []string{
-		"Landroid/permission/IOnPermissionsChangeListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerAddOnPermissionsChangeListener, _di, _err)
 				}
 			case 0:
@@ -888,13 +838,7 @@ func (p *PermissionManagerProxy) AddOnPermissionsChangeListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerAddOnPermissionsChangeListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerAddOnPermissionsChangeListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -929,33 +873,35 @@ func (p *PermissionManagerProxy) RemoveOnPermissionsChangeListener(
 	ctx context.Context,
 	listener IOnPermissionsChangeListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPermissionManager, MethodIPermissionManagerRemoveOnPermissionsChangeListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerRemoveOnPermissionsChangeListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/permission/IOnPermissionsChangeListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerRemoveOnPermissionsChangeListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerRemoveOnPermissionsChangeListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerRemoveOnPermissionsChangeListener)
-	_compiledDescs := []string{
-		"Landroid/permission/IOnPermissionsChangeListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerRemoveOnPermissionsChangeListener, _di, _err)
 				}
 			case 0:
@@ -965,13 +911,7 @@ func (p *PermissionManagerProxy) RemoveOnPermissionsChangeListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerRemoveOnPermissionsChangeListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerRemoveOnPermissionsChangeListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1007,6 +947,14 @@ func (p *PermissionManagerProxy) GetAllowlistedRestrictedPermissions(
 	packageName string,
 	flags int32,
 ) (_result []string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPermissionManager, MethodIPermissionManagerGetAllowlistedRestrictedPermissions)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAllowlistedRestrictedPermissions, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAllowlistedRestrictedPermissions, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1015,23 +963,15 @@ func (p *PermissionManagerProxy) GetAllowlistedRestrictedPermissions(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerGetAllowlistedRestrictedPermissions)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(flags)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAllowlistedRestrictedPermissions, _di, _err)
 				}
 			case 0:
@@ -1043,13 +983,7 @@ func (p *PermissionManagerProxy) GetAllowlistedRestrictedPermissions(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerGetAllowlistedRestrictedPermissions)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerGetAllowlistedRestrictedPermissions, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1096,6 +1030,14 @@ func (p *PermissionManagerProxy) AddAllowlistedRestrictedPermission(
 	permissionName string,
 	flags int32,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPermissionManager, MethodIPermissionManagerAddAllowlistedRestrictedPermission)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerAddAllowlistedRestrictedPermission, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerAddAllowlistedRestrictedPermission, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1104,25 +1046,16 @@ func (p *PermissionManagerProxy) AddAllowlistedRestrictedPermission(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerAddAllowlistedRestrictedPermission)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteString16(permissionName)
 		_data.WriteInt32(flags)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerAddAllowlistedRestrictedPermission, _di, _err)
 				}
 			case 0:
@@ -1136,13 +1069,7 @@ func (p *PermissionManagerProxy) AddAllowlistedRestrictedPermission(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerAddAllowlistedRestrictedPermission)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerAddAllowlistedRestrictedPermission, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1176,6 +1103,14 @@ func (p *PermissionManagerProxy) RemoveAllowlistedRestrictedPermission(
 	permissionName string,
 	flags int32,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPermissionManager, MethodIPermissionManagerRemoveAllowlistedRestrictedPermission)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerRemoveAllowlistedRestrictedPermission, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerRemoveAllowlistedRestrictedPermission, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1184,25 +1119,16 @@ func (p *PermissionManagerProxy) RemoveAllowlistedRestrictedPermission(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerRemoveAllowlistedRestrictedPermission)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteString16(permissionName)
 		_data.WriteInt32(flags)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerRemoveAllowlistedRestrictedPermission, _di, _err)
 				}
 			case 0:
@@ -1216,13 +1142,7 @@ func (p *PermissionManagerProxy) RemoveAllowlistedRestrictedPermission(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerRemoveAllowlistedRestrictedPermission)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerRemoveAllowlistedRestrictedPermission, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1256,6 +1176,14 @@ func (p *PermissionManagerProxy) GrantRuntimePermission(
 	permissionName string,
 	persistentDeviceId string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPermissionManager, MethodIPermissionManagerGrantRuntimePermission)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGrantRuntimePermission, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGrantRuntimePermission, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1264,25 +1192,16 @@ func (p *PermissionManagerProxy) GrantRuntimePermission(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerGrantRuntimePermission)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteString16(permissionName)
 		_data.WriteString16(persistentDeviceId)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGrantRuntimePermission, _di, _err)
 				}
 			case 0:
@@ -1296,13 +1215,7 @@ func (p *PermissionManagerProxy) GrantRuntimePermission(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerGrantRuntimePermission)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerGrantRuntimePermission, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1332,6 +1245,14 @@ func (p *PermissionManagerProxy) RevokeRuntimePermission(
 	persistentDeviceId string,
 	reason string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPermissionManager, MethodIPermissionManagerRevokeRuntimePermission)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerRevokeRuntimePermission, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerRevokeRuntimePermission, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1340,27 +1261,17 @@ func (p *PermissionManagerProxy) RevokeRuntimePermission(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerRevokeRuntimePermission)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteString16(permissionName)
 		_data.WriteString16(persistentDeviceId)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(reason)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerRevokeRuntimePermission, _di, _err)
 				}
 			case 0:
@@ -1376,13 +1287,7 @@ func (p *PermissionManagerProxy) RevokeRuntimePermission(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerRevokeRuntimePermission)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerRevokeRuntimePermission, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1409,6 +1314,14 @@ func (p *PermissionManagerProxy) RevokePostNotificationPermissionWithoutKillForT
 	ctx context.Context,
 	packageName string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPermissionManager, MethodIPermissionManagerRevokePostNotificationPermissionWithoutKillForTest)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerRevokePostNotificationPermissionWithoutKillForTest, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerRevokePostNotificationPermissionWithoutKillForTest, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1417,21 +1330,14 @@ func (p *PermissionManagerProxy) RevokePostNotificationPermissionWithoutKillForT
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerRevokePostNotificationPermissionWithoutKillForTest)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerRevokePostNotificationPermissionWithoutKillForTest, _di, _err)
 				}
 			case 0:
@@ -1441,13 +1347,7 @@ func (p *PermissionManagerProxy) RevokePostNotificationPermissionWithoutKillForT
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerRevokePostNotificationPermissionWithoutKillForTest)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerRevokePostNotificationPermissionWithoutKillForTest, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1476,6 +1376,14 @@ func (p *PermissionManagerProxy) ShouldShowRequestPermissionRationale(
 	permissionName string,
 	deviceId int32,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPermissionManager, MethodIPermissionManagerShouldShowRequestPermissionRationale)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerShouldShowRequestPermissionRationale, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerShouldShowRequestPermissionRationale, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1484,25 +1392,16 @@ func (p *PermissionManagerProxy) ShouldShowRequestPermissionRationale(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerShouldShowRequestPermissionRationale)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteString16(permissionName)
 		_data.WriteInt32(deviceId)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerShouldShowRequestPermissionRationale, _di, _err)
 				}
 			case 0:
@@ -1516,13 +1415,7 @@ func (p *PermissionManagerProxy) ShouldShowRequestPermissionRationale(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerShouldShowRequestPermissionRationale)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerShouldShowRequestPermissionRationale, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1556,6 +1449,14 @@ func (p *PermissionManagerProxy) IsPermissionRevokedByPolicy(
 	permissionName string,
 	deviceId int32,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPermissionManager, MethodIPermissionManagerIsPermissionRevokedByPolicy)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerIsPermissionRevokedByPolicy, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerIsPermissionRevokedByPolicy, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1564,25 +1465,16 @@ func (p *PermissionManagerProxy) IsPermissionRevokedByPolicy(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerIsPermissionRevokedByPolicy)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteString16(permissionName)
 		_data.WriteInt32(deviceId)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerIsPermissionRevokedByPolicy, _di, _err)
 				}
 			case 0:
@@ -1596,13 +1488,7 @@ func (p *PermissionManagerProxy) IsPermissionRevokedByPolicy(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerIsPermissionRevokedByPolicy)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerIsPermissionRevokedByPolicy, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1633,6 +1519,14 @@ func (p *PermissionManagerProxy) IsPermissionRevokedByPolicy(
 func (p *PermissionManagerProxy) GetSplitPermissions(
 	ctx context.Context,
 ) (_result []pmPermission.SplitPermissionInfoParcelable, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPermissionManager, MethodIPermissionManagerGetSplitPermissions)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetSplitPermissions, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetSplitPermissions, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1640,13 +1534,18 @@ func (p *PermissionManagerProxy) GetSplitPermissions(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerGetSplitPermissions)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerGetSplitPermissions, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetSplitPermissions, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1699,6 +1598,14 @@ func (p *PermissionManagerProxy) StartOneTimePermissionSession(
 	timeout int64,
 	revokeAfterKilledDelay int64,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPermissionManager, MethodIPermissionManagerStartOneTimePermissionSession)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerStartOneTimePermissionSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "I", "J", "J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerStartOneTimePermissionSession, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1707,27 +1614,17 @@ func (p *PermissionManagerProxy) StartOneTimePermissionSession(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerStartOneTimePermissionSession)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"I",
-		"J",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(deviceId)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt64(timeout)
 		_data.WriteInt64(revokeAfterKilledDelay)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerStartOneTimePermissionSession, _di, _err)
 				}
 			case 0:
@@ -1743,13 +1640,7 @@ func (p *PermissionManagerProxy) StartOneTimePermissionSession(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerStartOneTimePermissionSession)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerStartOneTimePermissionSession, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1776,6 +1667,14 @@ func (p *PermissionManagerProxy) StopOneTimePermissionSession(
 	ctx context.Context,
 	packageName string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPermissionManager, MethodIPermissionManagerStopOneTimePermissionSession)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerStopOneTimePermissionSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerStopOneTimePermissionSession, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1784,21 +1683,14 @@ func (p *PermissionManagerProxy) StopOneTimePermissionSession(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerStopOneTimePermissionSession)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerStopOneTimePermissionSession, _di, _err)
 				}
 			case 0:
@@ -1808,13 +1700,7 @@ func (p *PermissionManagerProxy) StopOneTimePermissionSession(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerStopOneTimePermissionSession)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerStopOneTimePermissionSession, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1840,6 +1726,14 @@ func (p *PermissionManagerProxy) StopOneTimePermissionSession(
 func (p *PermissionManagerProxy) GetAutoRevokeExemptionRequestedPackages(
 	ctx context.Context,
 ) (_result []string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPermissionManager, MethodIPermissionManagerGetAutoRevokeExemptionRequestedPackages)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAutoRevokeExemptionRequestedPackages, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAutoRevokeExemptionRequestedPackages, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1848,19 +1742,13 @@ func (p *PermissionManagerProxy) GetAutoRevokeExemptionRequestedPackages(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerGetAutoRevokeExemptionRequestedPackages)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAutoRevokeExemptionRequestedPackages, _di, _err)
 				}
 			case 0:
@@ -1868,13 +1756,7 @@ func (p *PermissionManagerProxy) GetAutoRevokeExemptionRequestedPackages(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerGetAutoRevokeExemptionRequestedPackages)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerGetAutoRevokeExemptionRequestedPackages, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1918,6 +1800,14 @@ func (p *PermissionManagerProxy) GetAutoRevokeExemptionRequestedPackages(
 func (p *PermissionManagerProxy) GetAutoRevokeExemptionGrantedPackages(
 	ctx context.Context,
 ) (_result []string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPermissionManager, MethodIPermissionManagerGetAutoRevokeExemptionGrantedPackages)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAutoRevokeExemptionGrantedPackages, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAutoRevokeExemptionGrantedPackages, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1926,19 +1816,13 @@ func (p *PermissionManagerProxy) GetAutoRevokeExemptionGrantedPackages(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerGetAutoRevokeExemptionGrantedPackages)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAutoRevokeExemptionGrantedPackages, _di, _err)
 				}
 			case 0:
@@ -1946,13 +1830,7 @@ func (p *PermissionManagerProxy) GetAutoRevokeExemptionGrantedPackages(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerGetAutoRevokeExemptionGrantedPackages)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerGetAutoRevokeExemptionGrantedPackages, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1998,6 +1876,14 @@ func (p *PermissionManagerProxy) SetAutoRevokeExempted(
 	packageName string,
 	exempted bool,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPermissionManager, MethodIPermissionManagerSetAutoRevokeExempted)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerSetAutoRevokeExempted, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Z", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerSetAutoRevokeExempted, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2006,23 +1892,15 @@ func (p *PermissionManagerProxy) SetAutoRevokeExempted(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerSetAutoRevokeExempted)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Z",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteBool(exempted)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerSetAutoRevokeExempted, _di, _err)
 				}
 			case 0:
@@ -2034,13 +1912,7 @@ func (p *PermissionManagerProxy) SetAutoRevokeExempted(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerSetAutoRevokeExempted)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerSetAutoRevokeExempted, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2072,6 +1944,14 @@ func (p *PermissionManagerProxy) IsAutoRevokeExempted(
 	ctx context.Context,
 	packageName string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPermissionManager, MethodIPermissionManagerIsAutoRevokeExempted)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerIsAutoRevokeExempted, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerIsAutoRevokeExempted, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2080,21 +1960,14 @@ func (p *PermissionManagerProxy) IsAutoRevokeExempted(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerIsAutoRevokeExempted)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerIsAutoRevokeExempted, _di, _err)
 				}
 			case 0:
@@ -2104,13 +1977,7 @@ func (p *PermissionManagerProxy) IsAutoRevokeExempted(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerIsAutoRevokeExempted)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerIsAutoRevokeExempted, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2142,34 +2009,36 @@ func (p *PermissionManagerProxy) RegisterAttributionSource(
 	ctx context.Context,
 	source content.AttributionSourceState,
 ) (_result binder.IBinder, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPermissionManager, MethodIPermissionManagerRegisterAttributionSource)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerRegisterAttributionSource, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/AttributionSourceState;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerRegisterAttributionSource, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerRegisterAttributionSource, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerRegisterAttributionSource)
-	_compiledDescs := []string{
-		"Landroid/content/AttributionSourceState;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := source.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerRegisterAttributionSource, _di, _err)
 				}
 			case 0:
@@ -2180,13 +2049,7 @@ func (p *PermissionManagerProxy) RegisterAttributionSource(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerRegisterAttributionSource)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerRegisterAttributionSource, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2227,34 +2090,36 @@ func (p *PermissionManagerProxy) IsRegisteredAttributionSource(
 	ctx context.Context,
 	source content.AttributionSourceState,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPermissionManager, MethodIPermissionManagerIsRegisteredAttributionSource)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerIsRegisteredAttributionSource, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/AttributionSourceState;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerIsRegisteredAttributionSource, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPermissionManager+"."+MethodIPermissionManagerIsRegisteredAttributionSource, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerIsRegisteredAttributionSource)
-	_compiledDescs := []string{
-		"Landroid/content/AttributionSourceState;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := source.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerIsRegisteredAttributionSource, _di, _err)
 				}
 			case 0:
@@ -2265,13 +2130,7 @@ func (p *PermissionManagerProxy) IsRegisteredAttributionSource(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerIsRegisteredAttributionSource)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerIsRegisteredAttributionSource, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2313,6 +2172,14 @@ func (p *PermissionManagerProxy) CheckPermission(
 	permissionName string,
 	persistentDeviceId string,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPermissionManager, MethodIPermissionManagerCheckPermission)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerCheckPermission, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerCheckPermission, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2321,25 +2188,16 @@ func (p *PermissionManagerProxy) CheckPermission(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerCheckPermission)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteString16(permissionName)
 		_data.WriteString16(persistentDeviceId)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerCheckPermission, _di, _err)
 				}
 			case 0:
@@ -2353,13 +2211,7 @@ func (p *PermissionManagerProxy) CheckPermission(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerCheckPermission)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerCheckPermission, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2393,6 +2245,14 @@ func (p *PermissionManagerProxy) CheckUidPermission(
 	permissionName string,
 	deviceId int32,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPermissionManager, MethodIPermissionManagerCheckUidPermission)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerCheckUidPermission, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerCheckUidPermission, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2400,23 +2260,15 @@ func (p *PermissionManagerProxy) CheckUidPermission(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerCheckUidPermission)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(uid)
 		_data.WriteString16(permissionName)
 		_data.WriteInt32(deviceId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerCheckUidPermission, _di, _err)
 				}
 			case 0:
@@ -2428,13 +2280,7 @@ func (p *PermissionManagerProxy) CheckUidPermission(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerCheckUidPermission)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerCheckUidPermission, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2467,6 +2313,14 @@ func (p *PermissionManagerProxy) GetAllPermissionStates(
 	packageName string,
 	persistentDeviceId string,
 ) (_result map[string]PermissionManagerPermissionState, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPermissionManager, MethodIPermissionManagerGetAllPermissionStates)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAllPermissionStates, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAllPermissionStates, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2475,23 +2329,15 @@ func (p *PermissionManagerProxy) GetAllPermissionStates(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerGetAllPermissionStates)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteString16(persistentDeviceId)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPermissionManager+"."+MethodIPermissionManagerGetAllPermissionStates, _di, _err)
 				}
 			case 0:
@@ -2503,13 +2349,7 @@ func (p *PermissionManagerProxy) GetAllPermissionStates(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPermissionManager, MethodIPermissionManagerGetAllPermissionStates)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPermissionManager, MethodIPermissionManagerGetAllPermissionStates, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2564,9 +2404,91 @@ type PermissionManagerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*PermissionManagerStub)(nil)
+var _ binder.MethodResolver = (*PermissionManagerStub)(nil)
 
 func (s *PermissionManagerStub) Descriptor() string {
 	return DescriptorIPermissionManager
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*PermissionManagerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIPermissionManager {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIPermissionManager, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIPermissionManagerGetAllPermissionGroups:
+		return binder.MethodMetadata{Code: TransactionIPermissionManagerGetAllPermissionGroups, Signature: []string{"I"}}, nil
+	case MethodIPermissionManagerGetPermissionGroupInfo:
+		return binder.MethodMetadata{Code: TransactionIPermissionManagerGetPermissionGroupInfo, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIPermissionManagerGetPermissionInfo:
+		return binder.MethodMetadata{Code: TransactionIPermissionManagerGetPermissionInfo, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "I"}}, nil
+	case MethodIPermissionManagerQueryPermissionsByGroup:
+		return binder.MethodMetadata{Code: TransactionIPermissionManagerQueryPermissionsByGroup, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIPermissionManagerAddPermission:
+		return binder.MethodMetadata{Code: TransactionIPermissionManagerAddPermission, Signature: []string{"Landroid/content/pm/PermissionInfo;", "Z"}}, nil
+	case MethodIPermissionManagerRemovePermission:
+		return binder.MethodMetadata{Code: TransactionIPermissionManagerRemovePermission, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIPermissionManagerGetPermissionFlags:
+		return binder.MethodMetadata{Code: TransactionIPermissionManagerGetPermissionFlags, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "I"}}, nil
+	case MethodIPermissionManagerUpdatePermissionFlags:
+		return binder.MethodMetadata{Code: TransactionIPermissionManagerUpdatePermissionFlags, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "I", "Z", "Ljava/lang/String;", "I"}}, nil
+	case MethodIPermissionManagerUpdatePermissionFlagsForAllApps:
+		return binder.MethodMetadata{Code: TransactionIPermissionManagerUpdatePermissionFlagsForAllApps, Signature: []string{"I", "I", "I"}}, nil
+	case MethodIPermissionManagerAddOnPermissionsChangeListener:
+		return binder.MethodMetadata{Code: TransactionIPermissionManagerAddOnPermissionsChangeListener, Signature: []string{"Landroid/permission/IOnPermissionsChangeListener;"}}, nil
+	case MethodIPermissionManagerRemoveOnPermissionsChangeListener:
+		return binder.MethodMetadata{Code: TransactionIPermissionManagerRemoveOnPermissionsChangeListener, Signature: []string{"Landroid/permission/IOnPermissionsChangeListener;"}}, nil
+	case MethodIPermissionManagerGetAllowlistedRestrictedPermissions:
+		return binder.MethodMetadata{Code: TransactionIPermissionManagerGetAllowlistedRestrictedPermissions, Signature: []string{"Ljava/lang/String;", "I", "I"}}, nil
+	case MethodIPermissionManagerAddAllowlistedRestrictedPermission:
+		return binder.MethodMetadata{Code: TransactionIPermissionManagerAddAllowlistedRestrictedPermission, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "I"}}, nil
+	case MethodIPermissionManagerRemoveAllowlistedRestrictedPermission:
+		return binder.MethodMetadata{Code: TransactionIPermissionManagerRemoveAllowlistedRestrictedPermission, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "I"}}, nil
+	case MethodIPermissionManagerGrantRuntimePermission:
+		return binder.MethodMetadata{Code: TransactionIPermissionManagerGrantRuntimePermission, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "I"}}, nil
+	case MethodIPermissionManagerRevokeRuntimePermission:
+		return binder.MethodMetadata{Code: TransactionIPermissionManagerRevokeRuntimePermission, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "I", "Ljava/lang/String;"}}, nil
+	case MethodIPermissionManagerRevokePostNotificationPermissionWithoutKillForTest:
+		return binder.MethodMetadata{Code: TransactionIPermissionManagerRevokePostNotificationPermissionWithoutKillForTest, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIPermissionManagerShouldShowRequestPermissionRationale:
+		return binder.MethodMetadata{Code: TransactionIPermissionManagerShouldShowRequestPermissionRationale, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "I"}}, nil
+	case MethodIPermissionManagerIsPermissionRevokedByPolicy:
+		return binder.MethodMetadata{Code: TransactionIPermissionManagerIsPermissionRevokedByPolicy, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "I"}}, nil
+	case MethodIPermissionManagerGetSplitPermissions:
+		return binder.MethodMetadata{Code: TransactionIPermissionManagerGetSplitPermissions, Signature: []string{}}, nil
+	case MethodIPermissionManagerStartOneTimePermissionSession:
+		return binder.MethodMetadata{Code: TransactionIPermissionManagerStartOneTimePermissionSession, Signature: []string{"Ljava/lang/String;", "I", "I", "J", "J"}}, nil
+	case MethodIPermissionManagerStopOneTimePermissionSession:
+		return binder.MethodMetadata{Code: TransactionIPermissionManagerStopOneTimePermissionSession, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIPermissionManagerGetAutoRevokeExemptionRequestedPackages:
+		return binder.MethodMetadata{Code: TransactionIPermissionManagerGetAutoRevokeExemptionRequestedPackages, Signature: []string{"I"}}, nil
+	case MethodIPermissionManagerGetAutoRevokeExemptionGrantedPackages:
+		return binder.MethodMetadata{Code: TransactionIPermissionManagerGetAutoRevokeExemptionGrantedPackages, Signature: []string{"I"}}, nil
+	case MethodIPermissionManagerSetAutoRevokeExempted:
+		return binder.MethodMetadata{Code: TransactionIPermissionManagerSetAutoRevokeExempted, Signature: []string{"Ljava/lang/String;", "Z", "I"}}, nil
+	case MethodIPermissionManagerIsAutoRevokeExempted:
+		return binder.MethodMetadata{Code: TransactionIPermissionManagerIsAutoRevokeExempted, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIPermissionManagerRegisterAttributionSource:
+		return binder.MethodMetadata{Code: TransactionIPermissionManagerRegisterAttributionSource, Signature: []string{"Landroid/content/AttributionSourceState;"}}, nil
+	case MethodIPermissionManagerIsRegisteredAttributionSource:
+		return binder.MethodMetadata{Code: TransactionIPermissionManagerIsRegisteredAttributionSource, Signature: []string{"Landroid/content/AttributionSourceState;"}}, nil
+	case MethodIPermissionManagerCheckPermission:
+		return binder.MethodMetadata{Code: TransactionIPermissionManagerCheckPermission, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "I"}}, nil
+	case MethodIPermissionManagerCheckUidPermission:
+		return binder.MethodMetadata{Code: TransactionIPermissionManagerCheckUidPermission, Signature: []string{"I", "Ljava/lang/String;", "I"}}, nil
+	case MethodIPermissionManagerGetAllPermissionStates:
+		return binder.MethodMetadata{Code: TransactionIPermissionManagerGetAllPermissionStates, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *PermissionManagerStub) OnTransaction(

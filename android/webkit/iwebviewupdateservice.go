@@ -71,6 +71,14 @@ var _ IWebViewUpdateService = (*WebViewUpdateServiceProxy)(nil)
 func (p *WebViewUpdateServiceProxy) NotifyRelroCreationCompleted(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceNotifyRelroCreationCompleted)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceNotifyRelroCreationCompleted, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceNotifyRelroCreationCompleted, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -78,13 +86,18 @@ func (p *WebViewUpdateServiceProxy) NotifyRelroCreationCompleted(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWebViewUpdateService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceNotifyRelroCreationCompleted)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceNotifyRelroCreationCompleted, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceNotifyRelroCreationCompleted, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -110,6 +123,14 @@ func (p *WebViewUpdateServiceProxy) NotifyRelroCreationCompleted(
 func (p *WebViewUpdateServiceProxy) WaitForAndGetProvider(
 	ctx context.Context,
 ) (_result WebViewProviderResponse, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceWaitForAndGetProvider)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceWaitForAndGetProvider, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceWaitForAndGetProvider, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -117,13 +138,18 @@ func (p *WebViewUpdateServiceProxy) WaitForAndGetProvider(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWebViewUpdateService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceWaitForAndGetProvider)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceWaitForAndGetProvider, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceWaitForAndGetProvider, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -160,6 +186,14 @@ func (p *WebViewUpdateServiceProxy) ChangeProviderAndSetting(
 	ctx context.Context,
 	newProvider string,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceChangeProviderAndSetting)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceChangeProviderAndSetting, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceChangeProviderAndSetting, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -167,19 +201,13 @@ func (p *WebViewUpdateServiceProxy) ChangeProviderAndSetting(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWebViewUpdateService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceChangeProviderAndSetting)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(newProvider)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceChangeProviderAndSetting, _di, _err)
 				}
 			case 0:
@@ -187,13 +215,7 @@ func (p *WebViewUpdateServiceProxy) ChangeProviderAndSetting(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceChangeProviderAndSetting)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceChangeProviderAndSetting, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -224,6 +246,14 @@ func (p *WebViewUpdateServiceProxy) ChangeProviderAndSetting(
 func (p *WebViewUpdateServiceProxy) GetValidWebViewPackages(
 	ctx context.Context,
 ) (_result []WebViewProviderInfo, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceGetValidWebViewPackages)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetValidWebViewPackages, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetValidWebViewPackages, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -231,13 +261,18 @@ func (p *WebViewUpdateServiceProxy) GetValidWebViewPackages(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWebViewUpdateService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceGetValidWebViewPackages)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceGetValidWebViewPackages, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetValidWebViewPackages, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -286,6 +321,14 @@ func (p *WebViewUpdateServiceProxy) GetValidWebViewPackages(
 func (p *WebViewUpdateServiceProxy) GetAllWebViewPackages(
 	ctx context.Context,
 ) (_result []WebViewProviderInfo, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceGetAllWebViewPackages)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetAllWebViewPackages, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetAllWebViewPackages, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -293,13 +336,18 @@ func (p *WebViewUpdateServiceProxy) GetAllWebViewPackages(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWebViewUpdateService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceGetAllWebViewPackages)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceGetAllWebViewPackages, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetAllWebViewPackages, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -348,6 +396,14 @@ func (p *WebViewUpdateServiceProxy) GetAllWebViewPackages(
 func (p *WebViewUpdateServiceProxy) GetCurrentWebViewPackageName(
 	ctx context.Context,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceGetCurrentWebViewPackageName)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetCurrentWebViewPackageName, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetCurrentWebViewPackageName, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -355,13 +411,18 @@ func (p *WebViewUpdateServiceProxy) GetCurrentWebViewPackageName(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWebViewUpdateService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceGetCurrentWebViewPackageName)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceGetCurrentWebViewPackageName, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetCurrentWebViewPackageName, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -392,6 +453,14 @@ func (p *WebViewUpdateServiceProxy) GetCurrentWebViewPackageName(
 func (p *WebViewUpdateServiceProxy) GetCurrentWebViewPackage(
 	ctx context.Context,
 ) (_result pm.PackageInfo, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceGetCurrentWebViewPackage)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetCurrentWebViewPackage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetCurrentWebViewPackage, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -399,13 +468,18 @@ func (p *WebViewUpdateServiceProxy) GetCurrentWebViewPackage(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWebViewUpdateService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceGetCurrentWebViewPackage)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceGetCurrentWebViewPackage, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetCurrentWebViewPackage, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -441,6 +515,14 @@ func (p *WebViewUpdateServiceProxy) GetCurrentWebViewPackage(
 func (p *WebViewUpdateServiceProxy) IsMultiProcessEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceIsMultiProcessEnabled)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceIsMultiProcessEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceIsMultiProcessEnabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -448,13 +530,18 @@ func (p *WebViewUpdateServiceProxy) IsMultiProcessEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWebViewUpdateService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceIsMultiProcessEnabled)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceIsMultiProcessEnabled, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceIsMultiProcessEnabled, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -486,6 +573,14 @@ func (p *WebViewUpdateServiceProxy) EnableMultiProcess(
 	ctx context.Context,
 	enable bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceEnableMultiProcess)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceEnableMultiProcess, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceEnableMultiProcess, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -493,19 +588,13 @@ func (p *WebViewUpdateServiceProxy) EnableMultiProcess(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWebViewUpdateService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceEnableMultiProcess)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(enable)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceEnableMultiProcess, _di, _err)
 				}
 			case 0:
@@ -513,13 +602,7 @@ func (p *WebViewUpdateServiceProxy) EnableMultiProcess(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceEnableMultiProcess)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceEnableMultiProcess, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -545,6 +628,14 @@ func (p *WebViewUpdateServiceProxy) EnableMultiProcess(
 func (p *WebViewUpdateServiceProxy) GetDefaultWebViewPackage(
 	ctx context.Context,
 ) (_result WebViewProviderInfo, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceGetDefaultWebViewPackage)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetDefaultWebViewPackage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetDefaultWebViewPackage, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -552,13 +643,18 @@ func (p *WebViewUpdateServiceProxy) GetDefaultWebViewPackage(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWebViewUpdateService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceGetDefaultWebViewPackage)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWebViewUpdateService, MethodIWebViewUpdateServiceGetDefaultWebViewPackage, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWebViewUpdateService+"."+MethodIWebViewUpdateServiceGetDefaultWebViewPackage, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -599,9 +695,49 @@ type WebViewUpdateServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*WebViewUpdateServiceStub)(nil)
+var _ binder.MethodResolver = (*WebViewUpdateServiceStub)(nil)
 
 func (s *WebViewUpdateServiceStub) Descriptor() string {
 	return DescriptorIWebViewUpdateService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*WebViewUpdateServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIWebViewUpdateService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIWebViewUpdateService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIWebViewUpdateServiceNotifyRelroCreationCompleted:
+		return binder.MethodMetadata{Code: TransactionIWebViewUpdateServiceNotifyRelroCreationCompleted, Signature: []string{}}, nil
+	case MethodIWebViewUpdateServiceWaitForAndGetProvider:
+		return binder.MethodMetadata{Code: TransactionIWebViewUpdateServiceWaitForAndGetProvider, Signature: []string{}}, nil
+	case MethodIWebViewUpdateServiceChangeProviderAndSetting:
+		return binder.MethodMetadata{Code: TransactionIWebViewUpdateServiceChangeProviderAndSetting, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIWebViewUpdateServiceGetValidWebViewPackages:
+		return binder.MethodMetadata{Code: TransactionIWebViewUpdateServiceGetValidWebViewPackages, Signature: []string{}}, nil
+	case MethodIWebViewUpdateServiceGetAllWebViewPackages:
+		return binder.MethodMetadata{Code: TransactionIWebViewUpdateServiceGetAllWebViewPackages, Signature: []string{}}, nil
+	case MethodIWebViewUpdateServiceGetCurrentWebViewPackageName:
+		return binder.MethodMetadata{Code: TransactionIWebViewUpdateServiceGetCurrentWebViewPackageName, Signature: []string{}}, nil
+	case MethodIWebViewUpdateServiceGetCurrentWebViewPackage:
+		return binder.MethodMetadata{Code: TransactionIWebViewUpdateServiceGetCurrentWebViewPackage, Signature: []string{}}, nil
+	case MethodIWebViewUpdateServiceIsMultiProcessEnabled:
+		return binder.MethodMetadata{Code: TransactionIWebViewUpdateServiceIsMultiProcessEnabled, Signature: []string{}}, nil
+	case MethodIWebViewUpdateServiceEnableMultiProcess:
+		return binder.MethodMetadata{Code: TransactionIWebViewUpdateServiceEnableMultiProcess, Signature: []string{"Z"}}, nil
+	case MethodIWebViewUpdateServiceGetDefaultWebViewPackage:
+		return binder.MethodMetadata{Code: TransactionIWebViewUpdateServiceGetDefaultWebViewPackage, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *WebViewUpdateServiceStub) OnTransaction(

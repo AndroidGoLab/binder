@@ -79,6 +79,15 @@ func (p *PeopleManagerProxy) GetConversation(
 	packageName string,
 	shortcutId string,
 ) (_result ConversationChannel, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPeopleManager, MethodIPeopleManagerGetConversation)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerGetConversation, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerGetConversation, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -86,29 +95,20 @@ func (p *PeopleManagerProxy) GetConversation(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPeopleManager+"."+MethodIPeopleManagerGetConversation, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPeopleManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPeopleManager, MethodIPeopleManagerGetConversation)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(shortcutId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerGetConversation, _di, _err)
 				}
 			case 0:
@@ -120,13 +120,7 @@ func (p *PeopleManagerProxy) GetConversation(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPeopleManager, MethodIPeopleManagerGetConversation)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPeopleManager, MethodIPeopleManagerGetConversation, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -170,6 +164,14 @@ func (p *PeopleManagerProxy) GetConversation(
 func (p *PeopleManagerProxy) GetRecentConversations(
 	ctx context.Context,
 ) (_result pm.ParceledListSlice, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPeopleManager, MethodIPeopleManagerGetRecentConversations)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerGetRecentConversations, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerGetRecentConversations, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -177,13 +179,18 @@ func (p *PeopleManagerProxy) GetRecentConversations(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPeopleManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPeopleManager, MethodIPeopleManagerGetRecentConversations)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPeopleManager, MethodIPeopleManagerGetRecentConversations, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerGetRecentConversations, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -221,6 +228,14 @@ func (p *PeopleManagerProxy) RemoveRecentConversation(
 	packageName string,
 	shortcutId string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPeopleManager, MethodIPeopleManagerRemoveRecentConversation)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerRemoveRecentConversation, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerRemoveRecentConversation, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -229,23 +244,15 @@ func (p *PeopleManagerProxy) RemoveRecentConversation(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPeopleManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPeopleManager, MethodIPeopleManagerRemoveRecentConversation)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(shortcutId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerRemoveRecentConversation, _di, _err)
 				}
 			case 0:
@@ -257,13 +264,7 @@ func (p *PeopleManagerProxy) RemoveRecentConversation(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPeopleManager, MethodIPeopleManagerRemoveRecentConversation)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPeopleManager, MethodIPeopleManagerRemoveRecentConversation, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -289,6 +290,14 @@ func (p *PeopleManagerProxy) RemoveRecentConversation(
 func (p *PeopleManagerProxy) RemoveAllRecentConversations(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPeopleManager, MethodIPeopleManagerRemoveAllRecentConversations)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerRemoveAllRecentConversations, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerRemoveAllRecentConversations, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -296,13 +305,18 @@ func (p *PeopleManagerProxy) RemoveAllRecentConversations(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPeopleManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPeopleManager, MethodIPeopleManagerRemoveAllRecentConversations)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPeopleManager, MethodIPeopleManagerRemoveAllRecentConversations, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerRemoveAllRecentConversations, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -330,6 +344,14 @@ func (p *PeopleManagerProxy) IsConversation(
 	packageName string,
 	shortcutId string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPeopleManager, MethodIPeopleManagerIsConversation)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerIsConversation, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerIsConversation, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -338,23 +360,15 @@ func (p *PeopleManagerProxy) IsConversation(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPeopleManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPeopleManager, MethodIPeopleManagerIsConversation)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(shortcutId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerIsConversation, _di, _err)
 				}
 			case 0:
@@ -366,13 +380,7 @@ func (p *PeopleManagerProxy) IsConversation(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPeopleManager, MethodIPeopleManagerIsConversation)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPeopleManager, MethodIPeopleManagerIsConversation, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -405,6 +413,14 @@ func (p *PeopleManagerProxy) GetLastInteraction(
 	packageName string,
 	shortcutId string,
 ) (_result int64, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPeopleManager, MethodIPeopleManagerGetLastInteraction)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerGetLastInteraction, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerGetLastInteraction, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -413,23 +429,15 @@ func (p *PeopleManagerProxy) GetLastInteraction(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPeopleManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPeopleManager, MethodIPeopleManagerGetLastInteraction)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(shortcutId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerGetLastInteraction, _di, _err)
 				}
 			case 0:
@@ -441,13 +449,7 @@ func (p *PeopleManagerProxy) GetLastInteraction(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPeopleManager, MethodIPeopleManagerGetLastInteraction)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPeopleManager, MethodIPeopleManagerGetLastInteraction, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -481,6 +483,14 @@ func (p *PeopleManagerProxy) AddOrUpdateStatus(
 	conversationId string,
 	status ConversationStatus,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPeopleManager, MethodIPeopleManagerAddOrUpdateStatus)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerAddOrUpdateStatus, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Ljava/lang/String;", "Landroid/app/people/ConversationStatus;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerAddOrUpdateStatus, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -489,15 +499,7 @@ func (p *PeopleManagerProxy) AddOrUpdateStatus(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPeopleManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPeopleManager, MethodIPeopleManagerAddOrUpdateStatus)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"Ljava/lang/String;",
-		"Landroid/app/people/ConversationStatus;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(conversationId)
@@ -506,11 +508,10 @@ func (p *PeopleManagerProxy) AddOrUpdateStatus(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerAddOrUpdateStatus, _di, _err)
 				}
 			case 0:
@@ -527,13 +528,7 @@ func (p *PeopleManagerProxy) AddOrUpdateStatus(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPeopleManager, MethodIPeopleManagerAddOrUpdateStatus)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPeopleManager, MethodIPeopleManagerAddOrUpdateStatus, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -562,6 +557,14 @@ func (p *PeopleManagerProxy) ClearStatus(
 	conversationId string,
 	statusId string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPeopleManager, MethodIPeopleManagerClearStatus)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerClearStatus, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerClearStatus, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -570,25 +573,16 @@ func (p *PeopleManagerProxy) ClearStatus(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPeopleManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPeopleManager, MethodIPeopleManagerClearStatus)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(conversationId)
 		_data.WriteString16(statusId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerClearStatus, _di, _err)
 				}
 			case 0:
@@ -602,13 +596,7 @@ func (p *PeopleManagerProxy) ClearStatus(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPeopleManager, MethodIPeopleManagerClearStatus)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPeopleManager, MethodIPeopleManagerClearStatus, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -636,6 +624,14 @@ func (p *PeopleManagerProxy) ClearStatuses(
 	packageName string,
 	conversationId string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPeopleManager, MethodIPeopleManagerClearStatuses)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerClearStatuses, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerClearStatuses, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -644,23 +640,15 @@ func (p *PeopleManagerProxy) ClearStatuses(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPeopleManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPeopleManager, MethodIPeopleManagerClearStatuses)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(conversationId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerClearStatuses, _di, _err)
 				}
 			case 0:
@@ -672,13 +660,7 @@ func (p *PeopleManagerProxy) ClearStatuses(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPeopleManager, MethodIPeopleManagerClearStatuses)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPeopleManager, MethodIPeopleManagerClearStatuses, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -706,6 +688,14 @@ func (p *PeopleManagerProxy) GetStatuses(
 	packageName string,
 	conversationId string,
 ) (_result pm.ParceledListSlice, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPeopleManager, MethodIPeopleManagerGetStatuses)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerGetStatuses, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerGetStatuses, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -714,23 +704,15 @@ func (p *PeopleManagerProxy) GetStatuses(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPeopleManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPeopleManager, MethodIPeopleManagerGetStatuses)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(conversationId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerGetStatuses, _di, _err)
 				}
 			case 0:
@@ -742,13 +724,7 @@ func (p *PeopleManagerProxy) GetStatuses(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPeopleManager, MethodIPeopleManagerGetStatuses)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPeopleManager, MethodIPeopleManagerGetStatuses, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -787,6 +763,15 @@ func (p *PeopleManagerProxy) RegisterConversationListener(
 	shortcutId string,
 	callback IConversationListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPeopleManager, MethodIPeopleManagerRegisterConversationListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerRegisterConversationListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Ljava/lang/String;", "Landroid/app/people/IConversationListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerRegisterConversationListener, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -794,21 +779,12 @@ func (p *PeopleManagerProxy) RegisterConversationListener(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPeopleManager+"."+MethodIPeopleManagerRegisterConversationListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPeopleManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPeopleManager, MethodIPeopleManagerRegisterConversationListener)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"Ljava/lang/String;",
-		"Landroid/app/people/IConversationListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(shortcutId)
@@ -816,11 +792,10 @@ func (p *PeopleManagerProxy) RegisterConversationListener(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerRegisterConversationListener, _di, _err)
 				}
 			case 0:
@@ -836,13 +811,7 @@ func (p *PeopleManagerProxy) RegisterConversationListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPeopleManager, MethodIPeopleManagerRegisterConversationListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPeopleManager, MethodIPeopleManagerRegisterConversationListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -877,33 +846,35 @@ func (p *PeopleManagerProxy) UnregisterConversationListener(
 	ctx context.Context,
 	callback IConversationListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPeopleManager, MethodIPeopleManagerUnregisterConversationListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerUnregisterConversationListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/people/IConversationListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerUnregisterConversationListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPeopleManager+"."+MethodIPeopleManagerUnregisterConversationListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPeopleManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPeopleManager, MethodIPeopleManagerUnregisterConversationListener)
-	_compiledDescs := []string{
-		"Landroid/app/people/IConversationListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPeopleManager+"."+MethodIPeopleManagerUnregisterConversationListener, _di, _err)
 				}
 			case 0:
@@ -913,13 +884,7 @@ func (p *PeopleManagerProxy) UnregisterConversationListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPeopleManager, MethodIPeopleManagerUnregisterConversationListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPeopleManager, MethodIPeopleManagerUnregisterConversationListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -958,9 +923,53 @@ type PeopleManagerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*PeopleManagerStub)(nil)
+var _ binder.MethodResolver = (*PeopleManagerStub)(nil)
 
 func (s *PeopleManagerStub) Descriptor() string {
 	return DescriptorIPeopleManager
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*PeopleManagerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIPeopleManager {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIPeopleManager, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIPeopleManagerGetConversation:
+		return binder.MethodMetadata{Code: TransactionIPeopleManagerGetConversation, Signature: []string{"Ljava/lang/String;", "I", "Ljava/lang/String;"}}, nil
+	case MethodIPeopleManagerGetRecentConversations:
+		return binder.MethodMetadata{Code: TransactionIPeopleManagerGetRecentConversations, Signature: []string{}}, nil
+	case MethodIPeopleManagerRemoveRecentConversation:
+		return binder.MethodMetadata{Code: TransactionIPeopleManagerRemoveRecentConversation, Signature: []string{"Ljava/lang/String;", "I", "Ljava/lang/String;"}}, nil
+	case MethodIPeopleManagerRemoveAllRecentConversations:
+		return binder.MethodMetadata{Code: TransactionIPeopleManagerRemoveAllRecentConversations, Signature: []string{}}, nil
+	case MethodIPeopleManagerIsConversation:
+		return binder.MethodMetadata{Code: TransactionIPeopleManagerIsConversation, Signature: []string{"Ljava/lang/String;", "I", "Ljava/lang/String;"}}, nil
+	case MethodIPeopleManagerGetLastInteraction:
+		return binder.MethodMetadata{Code: TransactionIPeopleManagerGetLastInteraction, Signature: []string{"Ljava/lang/String;", "I", "Ljava/lang/String;"}}, nil
+	case MethodIPeopleManagerAddOrUpdateStatus:
+		return binder.MethodMetadata{Code: TransactionIPeopleManagerAddOrUpdateStatus, Signature: []string{"Ljava/lang/String;", "I", "Ljava/lang/String;", "Landroid/app/people/ConversationStatus;"}}, nil
+	case MethodIPeopleManagerClearStatus:
+		return binder.MethodMetadata{Code: TransactionIPeopleManagerClearStatus, Signature: []string{"Ljava/lang/String;", "I", "Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIPeopleManagerClearStatuses:
+		return binder.MethodMetadata{Code: TransactionIPeopleManagerClearStatuses, Signature: []string{"Ljava/lang/String;", "I", "Ljava/lang/String;"}}, nil
+	case MethodIPeopleManagerGetStatuses:
+		return binder.MethodMetadata{Code: TransactionIPeopleManagerGetStatuses, Signature: []string{"Ljava/lang/String;", "I", "Ljava/lang/String;"}}, nil
+	case MethodIPeopleManagerRegisterConversationListener:
+		return binder.MethodMetadata{Code: TransactionIPeopleManagerRegisterConversationListener, Signature: []string{"Ljava/lang/String;", "I", "Ljava/lang/String;", "Landroid/app/people/IConversationListener;"}}, nil
+	case MethodIPeopleManagerUnregisterConversationListener:
+		return binder.MethodMetadata{Code: TransactionIPeopleManagerUnregisterConversationListener, Signature: []string{"Landroid/app/people/IConversationListener;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *PeopleManagerStub) OnTransaction(

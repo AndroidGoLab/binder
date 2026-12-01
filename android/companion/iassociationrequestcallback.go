@@ -51,34 +51,36 @@ func (p *AssociationRequestCallbackProxy) OnAssociationPending(
 	ctx context.Context,
 	pendingIntent app.PendingIntent,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAssociationRequestCallback, MethodIAssociationRequestCallbackOnAssociationPending)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAssociationRequestCallback+"."+MethodIAssociationRequestCallbackOnAssociationPending, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/PendingIntent;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAssociationRequestCallback+"."+MethodIAssociationRequestCallbackOnAssociationPending, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAssociationRequestCallback+"."+MethodIAssociationRequestCallbackOnAssociationPending, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAssociationRequestCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAssociationRequestCallback, MethodIAssociationRequestCallbackOnAssociationPending)
-	_compiledDescs := []string{
-		"Landroid/app/PendingIntent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := pendingIntent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAssociationRequestCallback+"."+MethodIAssociationRequestCallbackOnAssociationPending, _di, _err)
 				}
 			case 0:
@@ -89,13 +91,7 @@ func (p *AssociationRequestCallbackProxy) OnAssociationPending(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAssociationRequestCallback, MethodIAssociationRequestCallbackOnAssociationPending)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAssociationRequestCallback, MethodIAssociationRequestCallbackOnAssociationPending, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -111,6 +107,14 @@ func (p *AssociationRequestCallbackProxy) OnAssociationCreated(
 	ctx context.Context,
 	associationInfo AssociationInfo,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAssociationRequestCallback, MethodIAssociationRequestCallbackOnAssociationCreated)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAssociationRequestCallback+"."+MethodIAssociationRequestCallbackOnAssociationCreated, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/companion/AssociationInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAssociationRequestCallback+"."+MethodIAssociationRequestCallbackOnAssociationCreated, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -118,22 +122,16 @@ func (p *AssociationRequestCallbackProxy) OnAssociationCreated(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAssociationRequestCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAssociationRequestCallback, MethodIAssociationRequestCallbackOnAssociationCreated)
-	_compiledDescs := []string{
-		"Landroid/companion/AssociationInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := associationInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAssociationRequestCallback+"."+MethodIAssociationRequestCallbackOnAssociationCreated, _di, _err)
 				}
 			case 0:
@@ -144,13 +142,7 @@ func (p *AssociationRequestCallbackProxy) OnAssociationCreated(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAssociationRequestCallback, MethodIAssociationRequestCallbackOnAssociationCreated)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAssociationRequestCallback, MethodIAssociationRequestCallbackOnAssociationCreated, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -166,31 +158,33 @@ func (p *AssociationRequestCallbackProxy) OnFailure(
 	ctx context.Context,
 	error_ string,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAssociationRequestCallback, MethodIAssociationRequestCallbackOnFailure)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAssociationRequestCallback+"."+MethodIAssociationRequestCallbackOnFailure, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/CharSequence;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAssociationRequestCallback+"."+MethodIAssociationRequestCallbackOnFailure, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAssociationRequestCallback+"."+MethodIAssociationRequestCallbackOnFailure, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAssociationRequestCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAssociationRequestCallback, MethodIAssociationRequestCallbackOnFailure)
-	_compiledDescs := []string{
-		"Ljava/lang/CharSequence;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(error_)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAssociationRequestCallback+"."+MethodIAssociationRequestCallbackOnFailure, _di, _err)
 				}
 			case 0:
@@ -198,13 +192,7 @@ func (p *AssociationRequestCallbackProxy) OnFailure(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAssociationRequestCallback, MethodIAssociationRequestCallbackOnFailure)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAssociationRequestCallback, MethodIAssociationRequestCallbackOnFailure, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -224,9 +212,35 @@ type AssociationRequestCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*AssociationRequestCallbackStub)(nil)
+var _ binder.MethodResolver = (*AssociationRequestCallbackStub)(nil)
 
 func (s *AssociationRequestCallbackStub) Descriptor() string {
 	return DescriptorIAssociationRequestCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*AssociationRequestCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIAssociationRequestCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIAssociationRequestCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIAssociationRequestCallbackOnAssociationPending:
+		return binder.MethodMetadata{Code: TransactionIAssociationRequestCallbackOnAssociationPending, Signature: []string{"Landroid/app/PendingIntent;"}}, nil
+	case MethodIAssociationRequestCallbackOnAssociationCreated:
+		return binder.MethodMetadata{Code: TransactionIAssociationRequestCallbackOnAssociationCreated, Signature: []string{"Landroid/companion/AssociationInfo;"}}, nil
+	case MethodIAssociationRequestCallbackOnFailure:
+		return binder.MethodMetadata{Code: TransactionIAssociationRequestCallbackOnFailure, Signature: []string{"Ljava/lang/CharSequence;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *AssociationRequestCallbackStub) OnTransaction(

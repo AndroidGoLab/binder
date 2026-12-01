@@ -61,33 +61,35 @@ func (p *AGnssRilProxy) SetCallback(
 	ctx context.Context,
 	callback IAGnssRilCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIAGnssRil, MethodIAGnssRilSetCallback, binder.MethodMetadata{Code: TransactionIAGnssRilSetCallback, Signature: []string{"Landroid/hardware/gnss/IAGnssRilCallback;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAGnssRil+"."+MethodIAGnssRilSetCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/gnss/IAGnssRilCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAGnssRil+"."+MethodIAGnssRilSetCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAGnssRil+"."+MethodIAGnssRilSetCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAGnssRil)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAGnssRil, MethodIAGnssRilSetCallback)
-	_compiledDescs := []string{
-		"Landroid/hardware/gnss/IAGnssRilCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAGnssRil+"."+MethodIAGnssRilSetCallback, _di, _err)
 				}
 			case 0:
@@ -97,13 +99,7 @@ func (p *AGnssRilProxy) SetCallback(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIAGnssRil, MethodIAGnssRilSetCallback, TransactionIAGnssRilSetCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAGnssRil, MethodIAGnssRilSetCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -138,6 +134,14 @@ func (p *AGnssRilProxy) SetRefLocation(
 	ctx context.Context,
 	agnssReflocation IAGnssRilAGnssRefLocation,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIAGnssRil, MethodIAGnssRilSetRefLocation, binder.MethodMetadata{Code: TransactionIAGnssRilSetRefLocation, Signature: []string{"Landroid/hardware/gnss/IAGnssRil$AGnssRefLocation;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAGnssRil+"."+MethodIAGnssRilSetRefLocation, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/gnss/IAGnssRil$AGnssRefLocation;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAGnssRil+"."+MethodIAGnssRilSetRefLocation, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -145,22 +149,16 @@ func (p *AGnssRilProxy) SetRefLocation(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAGnssRil)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAGnssRil, MethodIAGnssRilSetRefLocation)
-	_compiledDescs := []string{
-		"Landroid/hardware/gnss/IAGnssRil$AGnssRefLocation;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := agnssReflocation.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAGnssRil+"."+MethodIAGnssRilSetRefLocation, _di, _err)
 				}
 			case 0:
@@ -171,13 +169,7 @@ func (p *AGnssRilProxy) SetRefLocation(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIAGnssRil, MethodIAGnssRilSetRefLocation, TransactionIAGnssRilSetRefLocation)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAGnssRil, MethodIAGnssRilSetRefLocation, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -205,6 +197,14 @@ func (p *AGnssRilProxy) SetSetId(
 	type_ IAGnssRilSetIdType,
 	setid string,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIAGnssRil, MethodIAGnssRilSetSetId, binder.MethodMetadata{Code: TransactionIAGnssRilSetSetId, Signature: []string{"I", "Ljava/lang/String;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAGnssRil+"."+MethodIAGnssRilSetSetId, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAGnssRil+"."+MethodIAGnssRilSetSetId, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -212,21 +212,14 @@ func (p *AGnssRilProxy) SetSetId(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAGnssRil)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAGnssRil, MethodIAGnssRilSetSetId)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(type_))
 		_data.WriteString16(setid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAGnssRil+"."+MethodIAGnssRilSetSetId, _di, _err)
 				}
 			case 0:
@@ -236,13 +229,7 @@ func (p *AGnssRilProxy) SetSetId(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIAGnssRil, MethodIAGnssRilSetSetId, TransactionIAGnssRilSetSetId)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAGnssRil, MethodIAGnssRilSetSetId, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -269,6 +256,14 @@ func (p *AGnssRilProxy) UpdateNetworkState(
 	ctx context.Context,
 	attributes IAGnssRilNetworkAttributes,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIAGnssRil, MethodIAGnssRilUpdateNetworkState, binder.MethodMetadata{Code: TransactionIAGnssRilUpdateNetworkState, Signature: []string{"Landroid/hardware/gnss/IAGnssRil$NetworkAttributes;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAGnssRil+"."+MethodIAGnssRilUpdateNetworkState, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/gnss/IAGnssRil$NetworkAttributes;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAGnssRil+"."+MethodIAGnssRilUpdateNetworkState, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -276,22 +271,16 @@ func (p *AGnssRilProxy) UpdateNetworkState(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAGnssRil)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAGnssRil, MethodIAGnssRilUpdateNetworkState)
-	_compiledDescs := []string{
-		"Landroid/hardware/gnss/IAGnssRil$NetworkAttributes;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := attributes.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAGnssRil+"."+MethodIAGnssRilUpdateNetworkState, _di, _err)
 				}
 			case 0:
@@ -302,13 +291,7 @@ func (p *AGnssRilProxy) UpdateNetworkState(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIAGnssRil, MethodIAGnssRilUpdateNetworkState, TransactionIAGnssRilUpdateNetworkState)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAGnssRil, MethodIAGnssRilUpdateNetworkState, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -336,6 +319,14 @@ func (p *AGnssRilProxy) InjectNiSuplMessageData(
 	msgData []byte,
 	slotIndex int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIAGnssRil, MethodIAGnssRilInjectNiSuplMessageData, binder.MethodMetadata{Code: TransactionIAGnssRilInjectNiSuplMessageData, Signature: []string{"[B", "I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAGnssRil+"."+MethodIAGnssRilInjectNiSuplMessageData, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAGnssRil+"."+MethodIAGnssRilInjectNiSuplMessageData, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -343,13 +334,7 @@ func (p *AGnssRilProxy) InjectNiSuplMessageData(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAGnssRil)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAGnssRil, MethodIAGnssRilInjectNiSuplMessageData)
-	_compiledDescs := []string{
-		"[B",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if msgData == nil {
 			_data.WriteInt32(0)
 		} else {
@@ -357,11 +342,10 @@ func (p *AGnssRilProxy) InjectNiSuplMessageData(
 		}
 		_data.WriteInt32(slotIndex)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAGnssRil+"."+MethodIAGnssRilInjectNiSuplMessageData, _di, _err)
 				}
 			case 0:
@@ -375,13 +359,7 @@ func (p *AGnssRilProxy) InjectNiSuplMessageData(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIAGnssRil, MethodIAGnssRilInjectNiSuplMessageData, TransactionIAGnssRilInjectNiSuplMessageData)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAGnssRil, MethodIAGnssRilInjectNiSuplMessageData, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -412,9 +390,39 @@ type AGnssRilStub struct {
 }
 
 var _ binder.TransactionReceiver = (*AGnssRilStub)(nil)
+var _ binder.MethodResolver = (*AGnssRilStub)(nil)
 
 func (s *AGnssRilStub) Descriptor() string {
 	return DescriptorIAGnssRil
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*AGnssRilStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIAGnssRil {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIAGnssRil, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIAGnssRilSetCallback:
+		return binder.MethodMetadata{Code: TransactionIAGnssRilSetCallback, Signature: []string{"Landroid/hardware/gnss/IAGnssRilCallback;"}}, nil
+	case MethodIAGnssRilSetRefLocation:
+		return binder.MethodMetadata{Code: TransactionIAGnssRilSetRefLocation, Signature: []string{"Landroid/hardware/gnss/IAGnssRil$AGnssRefLocation;"}}, nil
+	case MethodIAGnssRilSetSetId:
+		return binder.MethodMetadata{Code: TransactionIAGnssRilSetSetId, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodIAGnssRilUpdateNetworkState:
+		return binder.MethodMetadata{Code: TransactionIAGnssRilUpdateNetworkState, Signature: []string{"Landroid/hardware/gnss/IAGnssRil$NetworkAttributes;"}}, nil
+	case MethodIAGnssRilInjectNiSuplMessageData:
+		return binder.MethodMetadata{Code: TransactionIAGnssRilInjectNiSuplMessageData, Signature: []string{"[B", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *AGnssRilStub) OnTransaction(

@@ -47,6 +47,14 @@ func (p *OnMediaKeyEventDispatchedListenerProxy) OnMediaKeyEventDispatched(
 	packageName string,
 	sessionToken MediaSessionToken,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOnMediaKeyEventDispatchedListener, MethodIOnMediaKeyEventDispatchedListenerOnMediaKeyEventDispatched)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOnMediaKeyEventDispatchedListener+"."+MethodIOnMediaKeyEventDispatchedListenerOnMediaKeyEventDispatched, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/KeyEvent;", "Ljava/lang/String;", "Landroid/media/session/MediaSession$Token;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOnMediaKeyEventDispatchedListener+"."+MethodIOnMediaKeyEventDispatchedListenerOnMediaKeyEventDispatched, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -54,14 +62,7 @@ func (p *OnMediaKeyEventDispatchedListenerProxy) OnMediaKeyEventDispatched(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOnMediaKeyEventDispatchedListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnMediaKeyEventDispatchedListener, MethodIOnMediaKeyEventDispatchedListenerOnMediaKeyEventDispatched)
-	_compiledDescs := []string{
-		"Landroid/view/KeyEvent;",
-		"Ljava/lang/String;",
-		"Landroid/media/session/MediaSession$Token;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -72,11 +73,10 @@ func (p *OnMediaKeyEventDispatchedListenerProxy) OnMediaKeyEventDispatched(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOnMediaKeyEventDispatchedListener+"."+MethodIOnMediaKeyEventDispatchedListenerOnMediaKeyEventDispatched, _di, _err)
 				}
 			case 0:
@@ -94,13 +94,7 @@ func (p *OnMediaKeyEventDispatchedListenerProxy) OnMediaKeyEventDispatched(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnMediaKeyEventDispatchedListener, MethodIOnMediaKeyEventDispatchedListenerOnMediaKeyEventDispatched)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnMediaKeyEventDispatchedListener, MethodIOnMediaKeyEventDispatchedListenerOnMediaKeyEventDispatched, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -120,9 +114,31 @@ type OnMediaKeyEventDispatchedListenerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*OnMediaKeyEventDispatchedListenerStub)(nil)
+var _ binder.MethodResolver = (*OnMediaKeyEventDispatchedListenerStub)(nil)
 
 func (s *OnMediaKeyEventDispatchedListenerStub) Descriptor() string {
 	return DescriptorIOnMediaKeyEventDispatchedListener
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*OnMediaKeyEventDispatchedListenerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIOnMediaKeyEventDispatchedListener {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIOnMediaKeyEventDispatchedListener, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIOnMediaKeyEventDispatchedListenerOnMediaKeyEventDispatched:
+		return binder.MethodMetadata{Code: TransactionIOnMediaKeyEventDispatchedListenerOnMediaKeyEventDispatched, Signature: []string{"Landroid/view/KeyEvent;", "Ljava/lang/String;", "Landroid/media/session/MediaSession$Token;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *OnMediaKeyEventDispatchedListenerStub) OnTransaction(

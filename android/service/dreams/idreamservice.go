@@ -54,27 +54,27 @@ func (p *DreamServiceProxy) Attach(
 	isPreviewMode bool,
 	started os.IRemoteCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDreamService, MethodIDreamServiceAttach)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDreamService+"."+MethodIDreamServiceAttach, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Z", "Z", "Landroid/os/IRemoteCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDreamService+"."+MethodIDreamServiceAttach, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamService+"."+MethodIDreamServiceAttach, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIDreamService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDreamService, MethodIDreamServiceAttach)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"Z",
-		"Z",
-		"Landroid/os/IRemoteCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -84,11 +84,10 @@ func (p *DreamServiceProxy) Attach(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDreamService+"."+MethodIDreamServiceAttach, _di, _err)
 				}
 			case 0:
@@ -106,13 +105,7 @@ func (p *DreamServiceProxy) Attach(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamService, MethodIDreamServiceAttach)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamService, MethodIDreamServiceAttach, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -127,6 +120,14 @@ func (p *DreamServiceProxy) Attach(
 func (p *DreamServiceProxy) Detach(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDreamService, MethodIDreamServiceDetach)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDreamService+"."+MethodIDreamServiceDetach, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDreamService+"."+MethodIDreamServiceDetach, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -134,13 +135,18 @@ func (p *DreamServiceProxy) Detach(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDreamService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamService, MethodIDreamServiceDetach)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamService, MethodIDreamServiceDetach, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDreamService+"."+MethodIDreamServiceDetach, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -155,6 +161,14 @@ func (p *DreamServiceProxy) Detach(
 func (p *DreamServiceProxy) WakeUp(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDreamService, MethodIDreamServiceWakeUp)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDreamService+"."+MethodIDreamServiceWakeUp, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDreamService+"."+MethodIDreamServiceWakeUp, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -162,13 +176,18 @@ func (p *DreamServiceProxy) WakeUp(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDreamService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamService, MethodIDreamServiceWakeUp)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamService, MethodIDreamServiceWakeUp, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDreamService+"."+MethodIDreamServiceWakeUp, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -188,9 +207,35 @@ type DreamServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*DreamServiceStub)(nil)
+var _ binder.MethodResolver = (*DreamServiceStub)(nil)
 
 func (s *DreamServiceStub) Descriptor() string {
 	return DescriptorIDreamService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*DreamServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIDreamService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIDreamService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIDreamServiceAttach:
+		return binder.MethodMetadata{Code: TransactionIDreamServiceAttach, Signature: []string{"Landroid/os/IBinder;", "Z", "Z", "Landroid/os/IRemoteCallback;"}}, nil
+	case MethodIDreamServiceDetach:
+		return binder.MethodMetadata{Code: TransactionIDreamServiceDetach, Signature: []string{}}, nil
+	case MethodIDreamServiceWakeUp:
+		return binder.MethodMetadata{Code: TransactionIDreamServiceWakeUp, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *DreamServiceStub) OnTransaction(

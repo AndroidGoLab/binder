@@ -71,6 +71,14 @@ func (p *LegacyPermissionManagerProxy) CheckDeviceIdentifierAccess(
 	pid int32,
 	uid int32,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerCheckDeviceIdentifierAccess)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerCheckDeviceIdentifierAccess, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerCheckDeviceIdentifierAccess, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -79,27 +87,17 @@ func (p *LegacyPermissionManagerProxy) CheckDeviceIdentifierAccess(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILegacyPermissionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerCheckDeviceIdentifierAccess)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteString16(message)
 		_data.WriteString16(_identity.AttributionTag)
 		_data.WriteInt32(pid)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerCheckDeviceIdentifierAccess, _di, _err)
 				}
 			case 0:
@@ -115,13 +113,7 @@ func (p *LegacyPermissionManagerProxy) CheckDeviceIdentifierAccess(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerCheckDeviceIdentifierAccess)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerCheckDeviceIdentifierAccess, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -156,6 +148,14 @@ func (p *LegacyPermissionManagerProxy) CheckPhoneNumberAccess(
 	pid int32,
 	uid int32,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerCheckPhoneNumberAccess)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerCheckPhoneNumberAccess, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerCheckPhoneNumberAccess, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -164,27 +164,17 @@ func (p *LegacyPermissionManagerProxy) CheckPhoneNumberAccess(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILegacyPermissionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerCheckPhoneNumberAccess)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteString16(message)
 		_data.WriteString16(_identity.AttributionTag)
 		_data.WriteInt32(pid)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerCheckPhoneNumberAccess, _di, _err)
 				}
 			case 0:
@@ -200,13 +190,7 @@ func (p *LegacyPermissionManagerProxy) CheckPhoneNumberAccess(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerCheckPhoneNumberAccess)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerCheckPhoneNumberAccess, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -238,6 +222,14 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledCarrierAp
 	ctx context.Context,
 	packageNames []string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledCarrierApps)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledCarrierApps, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledCarrierApps, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -246,13 +238,7 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledCarrierAp
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILegacyPermissionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledCarrierApps)
-	_compiledDescs := []string{
-		"[Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if packageNames == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -263,11 +249,10 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledCarrierAp
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledCarrierApps, _di, _err)
 				}
 			case 0:
@@ -284,13 +269,7 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledCarrierAp
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledCarrierApps)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledCarrierApps, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -317,6 +296,14 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledImsServic
 	ctx context.Context,
 	packageNames []string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledImsServices)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledImsServices, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledImsServices, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -325,13 +312,7 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledImsServic
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILegacyPermissionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledImsServices)
-	_compiledDescs := []string{
-		"[Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if packageNames == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -342,11 +323,10 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledImsServic
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledImsServices, _di, _err)
 				}
 			case 0:
@@ -363,13 +343,7 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledImsServic
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledImsServices)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledImsServices, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -396,6 +370,14 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledTelephony
 	ctx context.Context,
 	packageNames []string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledTelephonyDataServices)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledTelephonyDataServices, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledTelephonyDataServices, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -404,13 +386,7 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledTelephony
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILegacyPermissionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledTelephonyDataServices)
-	_compiledDescs := []string{
-		"[Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if packageNames == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -421,11 +397,10 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledTelephony
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledTelephonyDataServices, _di, _err)
 				}
 			case 0:
@@ -442,13 +417,7 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToEnabledTelephony
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledTelephonyDataServices)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledTelephonyDataServices, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -475,6 +444,14 @@ func (p *LegacyPermissionManagerProxy) RevokeDefaultPermissionsFromDisabledTelep
 	ctx context.Context,
 	packageNames []string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerRevokeDefaultPermissionsFromDisabledTelephonyDataServices)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerRevokeDefaultPermissionsFromDisabledTelephonyDataServices, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerRevokeDefaultPermissionsFromDisabledTelephonyDataServices, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -483,13 +460,7 @@ func (p *LegacyPermissionManagerProxy) RevokeDefaultPermissionsFromDisabledTelep
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILegacyPermissionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerRevokeDefaultPermissionsFromDisabledTelephonyDataServices)
-	_compiledDescs := []string{
-		"[Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if packageNames == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -500,11 +471,10 @@ func (p *LegacyPermissionManagerProxy) RevokeDefaultPermissionsFromDisabledTelep
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerRevokeDefaultPermissionsFromDisabledTelephonyDataServices, _di, _err)
 				}
 			case 0:
@@ -521,13 +491,7 @@ func (p *LegacyPermissionManagerProxy) RevokeDefaultPermissionsFromDisabledTelep
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerRevokeDefaultPermissionsFromDisabledTelephonyDataServices)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerRevokeDefaultPermissionsFromDisabledTelephonyDataServices, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -554,6 +518,14 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToActiveLuiApp(
 	ctx context.Context,
 	packageName string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToActiveLuiApp)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToActiveLuiApp, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToActiveLuiApp, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -562,21 +534,14 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToActiveLuiApp(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILegacyPermissionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToActiveLuiApp)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToActiveLuiApp, _di, _err)
 				}
 			case 0:
@@ -586,13 +551,7 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToActiveLuiApp(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToActiveLuiApp)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToActiveLuiApp, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -619,6 +578,14 @@ func (p *LegacyPermissionManagerProxy) RevokeDefaultPermissionsFromLuiApps(
 	ctx context.Context,
 	packageNames []string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerRevokeDefaultPermissionsFromLuiApps)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerRevokeDefaultPermissionsFromLuiApps, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerRevokeDefaultPermissionsFromLuiApps, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -627,13 +594,7 @@ func (p *LegacyPermissionManagerProxy) RevokeDefaultPermissionsFromLuiApps(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILegacyPermissionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerRevokeDefaultPermissionsFromLuiApps)
-	_compiledDescs := []string{
-		"[Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if packageNames == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -644,11 +605,10 @@ func (p *LegacyPermissionManagerProxy) RevokeDefaultPermissionsFromLuiApps(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerRevokeDefaultPermissionsFromLuiApps, _di, _err)
 				}
 			case 0:
@@ -665,13 +625,7 @@ func (p *LegacyPermissionManagerProxy) RevokeDefaultPermissionsFromLuiApps(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerRevokeDefaultPermissionsFromLuiApps)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerRevokeDefaultPermissionsFromLuiApps, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -698,6 +652,14 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToCarrierServiceAp
 	ctx context.Context,
 	packageName string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToCarrierServiceApp)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToCarrierServiceApp, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToCarrierServiceApp, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -706,21 +668,14 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToCarrierServiceAp
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILegacyPermissionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToCarrierServiceApp)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILegacyPermissionManager+"."+MethodILegacyPermissionManagerGrantDefaultPermissionsToCarrierServiceApp, _di, _err)
 				}
 			case 0:
@@ -730,13 +685,7 @@ func (p *LegacyPermissionManagerProxy) GrantDefaultPermissionsToCarrierServiceAp
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToCarrierServiceApp)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILegacyPermissionManager, MethodILegacyPermissionManagerGrantDefaultPermissionsToCarrierServiceApp, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -767,9 +716,47 @@ type LegacyPermissionManagerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*LegacyPermissionManagerStub)(nil)
+var _ binder.MethodResolver = (*LegacyPermissionManagerStub)(nil)
 
 func (s *LegacyPermissionManagerStub) Descriptor() string {
 	return DescriptorILegacyPermissionManager
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*LegacyPermissionManagerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorILegacyPermissionManager {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorILegacyPermissionManager, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodILegacyPermissionManagerCheckDeviceIdentifierAccess:
+		return binder.MethodMetadata{Code: TransactionILegacyPermissionManagerCheckDeviceIdentifierAccess, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "I", "I"}}, nil
+	case MethodILegacyPermissionManagerCheckPhoneNumberAccess:
+		return binder.MethodMetadata{Code: TransactionILegacyPermissionManagerCheckPhoneNumberAccess, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "I", "I"}}, nil
+	case MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledCarrierApps:
+		return binder.MethodMetadata{Code: TransactionILegacyPermissionManagerGrantDefaultPermissionsToEnabledCarrierApps, Signature: []string{"[Ljava/lang/String;", "I"}}, nil
+	case MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledImsServices:
+		return binder.MethodMetadata{Code: TransactionILegacyPermissionManagerGrantDefaultPermissionsToEnabledImsServices, Signature: []string{"[Ljava/lang/String;", "I"}}, nil
+	case MethodILegacyPermissionManagerGrantDefaultPermissionsToEnabledTelephonyDataServices:
+		return binder.MethodMetadata{Code: TransactionILegacyPermissionManagerGrantDefaultPermissionsToEnabledTelephonyDataServices, Signature: []string{"[Ljava/lang/String;", "I"}}, nil
+	case MethodILegacyPermissionManagerRevokeDefaultPermissionsFromDisabledTelephonyDataServices:
+		return binder.MethodMetadata{Code: TransactionILegacyPermissionManagerRevokeDefaultPermissionsFromDisabledTelephonyDataServices, Signature: []string{"[Ljava/lang/String;", "I"}}, nil
+	case MethodILegacyPermissionManagerGrantDefaultPermissionsToActiveLuiApp:
+		return binder.MethodMetadata{Code: TransactionILegacyPermissionManagerGrantDefaultPermissionsToActiveLuiApp, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodILegacyPermissionManagerRevokeDefaultPermissionsFromLuiApps:
+		return binder.MethodMetadata{Code: TransactionILegacyPermissionManagerRevokeDefaultPermissionsFromLuiApps, Signature: []string{"[Ljava/lang/String;", "I"}}, nil
+	case MethodILegacyPermissionManagerGrantDefaultPermissionsToCarrierServiceApp:
+		return binder.MethodMetadata{Code: TransactionILegacyPermissionManagerGrantDefaultPermissionsToCarrierServiceApp, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *LegacyPermissionManagerStub) OnTransaction(

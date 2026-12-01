@@ -48,6 +48,14 @@ func (p *TunerDvrCallbackProxy) OnRecordStatus(
 	ctx context.Context,
 	status tvTuner.RecordStatus,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITunerDvrCallback, MethodITunerDvrCallbackOnRecordStatus)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITunerDvrCallback+"."+MethodITunerDvrCallbackOnRecordStatus, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITunerDvrCallback+"."+MethodITunerDvrCallbackOnRecordStatus, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -55,19 +63,13 @@ func (p *TunerDvrCallbackProxy) OnRecordStatus(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITunerDvrCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITunerDvrCallback, MethodITunerDvrCallbackOnRecordStatus)
-	_compiledDescs := []string{
-		"B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WritePaddedByte(byte(status))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerDvrCallback+"."+MethodITunerDvrCallbackOnRecordStatus, _di, _err)
 				}
 			case 0:
@@ -75,13 +77,7 @@ func (p *TunerDvrCallbackProxy) OnRecordStatus(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerDvrCallback, MethodITunerDvrCallbackOnRecordStatus)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerDvrCallback, MethodITunerDvrCallbackOnRecordStatus, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -108,6 +104,14 @@ func (p *TunerDvrCallbackProxy) OnPlaybackStatus(
 	ctx context.Context,
 	status tvTuner.PlaybackStatus,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITunerDvrCallback, MethodITunerDvrCallbackOnPlaybackStatus)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITunerDvrCallback+"."+MethodITunerDvrCallbackOnPlaybackStatus, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITunerDvrCallback+"."+MethodITunerDvrCallbackOnPlaybackStatus, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -115,19 +119,13 @@ func (p *TunerDvrCallbackProxy) OnPlaybackStatus(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITunerDvrCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITunerDvrCallback, MethodITunerDvrCallbackOnPlaybackStatus)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(status))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerDvrCallback+"."+MethodITunerDvrCallbackOnPlaybackStatus, _di, _err)
 				}
 			case 0:
@@ -135,13 +133,7 @@ func (p *TunerDvrCallbackProxy) OnPlaybackStatus(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerDvrCallback, MethodITunerDvrCallbackOnPlaybackStatus)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerDvrCallback, MethodITunerDvrCallbackOnPlaybackStatus, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -172,9 +164,33 @@ type TunerDvrCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*TunerDvrCallbackStub)(nil)
+var _ binder.MethodResolver = (*TunerDvrCallbackStub)(nil)
 
 func (s *TunerDvrCallbackStub) Descriptor() string {
 	return DescriptorITunerDvrCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*TunerDvrCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorITunerDvrCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorITunerDvrCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodITunerDvrCallbackOnRecordStatus:
+		return binder.MethodMetadata{Code: TransactionITunerDvrCallbackOnRecordStatus, Signature: []string{"B"}}, nil
+	case MethodITunerDvrCallbackOnPlaybackStatus:
+		return binder.MethodMetadata{Code: TransactionITunerDvrCallbackOnPlaybackStatus, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *TunerDvrCallbackStub) OnTransaction(

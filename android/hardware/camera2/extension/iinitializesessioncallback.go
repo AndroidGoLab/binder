@@ -46,6 +46,14 @@ var _ IInitializeSessionCallback = (*InitializeSessionCallbackProxy)(nil)
 func (p *InitializeSessionCallbackProxy) OnSuccess(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInitializeSessionCallback, MethodIInitializeSessionCallbackOnSuccess)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInitializeSessionCallback+"."+MethodIInitializeSessionCallbackOnSuccess, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInitializeSessionCallback+"."+MethodIInitializeSessionCallbackOnSuccess, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -53,13 +61,18 @@ func (p *InitializeSessionCallbackProxy) OnSuccess(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInitializeSessionCallback)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInitializeSessionCallback, MethodIInitializeSessionCallbackOnSuccess)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInitializeSessionCallback, MethodIInitializeSessionCallbackOnSuccess, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInitializeSessionCallback+"."+MethodIInitializeSessionCallbackOnSuccess, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -85,6 +98,14 @@ func (p *InitializeSessionCallbackProxy) OnSuccess(
 func (p *InitializeSessionCallbackProxy) OnFailure(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInitializeSessionCallback, MethodIInitializeSessionCallbackOnFailure)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInitializeSessionCallback+"."+MethodIInitializeSessionCallbackOnFailure, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInitializeSessionCallback+"."+MethodIInitializeSessionCallbackOnFailure, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -92,13 +113,18 @@ func (p *InitializeSessionCallbackProxy) OnFailure(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInitializeSessionCallback)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInitializeSessionCallback, MethodIInitializeSessionCallbackOnFailure)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInitializeSessionCallback, MethodIInitializeSessionCallbackOnFailure, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInitializeSessionCallback+"."+MethodIInitializeSessionCallbackOnFailure, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -129,9 +155,33 @@ type InitializeSessionCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*InitializeSessionCallbackStub)(nil)
+var _ binder.MethodResolver = (*InitializeSessionCallbackStub)(nil)
 
 func (s *InitializeSessionCallbackStub) Descriptor() string {
 	return DescriptorIInitializeSessionCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*InitializeSessionCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIInitializeSessionCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIInitializeSessionCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIInitializeSessionCallbackOnSuccess:
+		return binder.MethodMetadata{Code: TransactionIInitializeSessionCallbackOnSuccess, Signature: []string{}}, nil
+	case MethodIInitializeSessionCallbackOnFailure:
+		return binder.MethodMetadata{Code: TransactionIInitializeSessionCallbackOnFailure, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *InitializeSessionCallbackStub) OnTransaction(

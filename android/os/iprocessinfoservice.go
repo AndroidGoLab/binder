@@ -48,6 +48,14 @@ func (p *ProcessInfoServiceProxy) GetProcessStatesFromPids(
 	pids []int32,
 	statesLen int,
 ) (_outStates []int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIProcessInfoService, MethodIProcessInfoServiceGetProcessStatesFromPids)
+	if _err != nil {
+		return _outStates, fmt.Errorf("resolving %s: %w", DescriptorIProcessInfoService+"."+MethodIProcessInfoServiceGetProcessStatesFromPids, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[I", "[I"}, _method.Signature, false)
+	if _err != nil {
+		return _outStates, fmt.Errorf("%s: %w", DescriptorIProcessInfoService+"."+MethodIProcessInfoServiceGetProcessStatesFromPids, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -55,13 +63,7 @@ func (p *ProcessInfoServiceProxy) GetProcessStatesFromPids(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIProcessInfoService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIProcessInfoService, MethodIProcessInfoServiceGetProcessStatesFromPids)
-	_compiledDescs := []string{
-		"[I",
-		"[I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if pids == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -72,11 +74,10 @@ func (p *ProcessInfoServiceProxy) GetProcessStatesFromPids(
 		}
 		_data.WriteInt32(int32(statesLen))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _outStates, fmt.Errorf("%s: device parameter %d: %w", DescriptorIProcessInfoService+"."+MethodIProcessInfoServiceGetProcessStatesFromPids, _di, _err)
 				}
 			case 0:
@@ -93,13 +94,7 @@ func (p *ProcessInfoServiceProxy) GetProcessStatesFromPids(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProcessInfoService, MethodIProcessInfoServiceGetProcessStatesFromPids)
-	if _err != nil {
-		return _outStates, fmt.Errorf("resolving %s.%s: %w", DescriptorIProcessInfoService, MethodIProcessInfoServiceGetProcessStatesFromPids, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -172,6 +167,14 @@ func (p *ProcessInfoServiceProxy) GetProcessStatesAndOomScoresFromPids(
 	statesLen int,
 	scoresLen int,
 ) (_outStates []int32, _outScores []int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIProcessInfoService, MethodIProcessInfoServiceGetProcessStatesAndOomScoresFromPids)
+	if _err != nil {
+		return _outStates, _outScores, fmt.Errorf("resolving %s: %w", DescriptorIProcessInfoService+"."+MethodIProcessInfoServiceGetProcessStatesAndOomScoresFromPids, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[I", "[I", "[I"}, _method.Signature, false)
+	if _err != nil {
+		return _outStates, _outScores, fmt.Errorf("%s: %w", DescriptorIProcessInfoService+"."+MethodIProcessInfoServiceGetProcessStatesAndOomScoresFromPids, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -179,14 +182,7 @@ func (p *ProcessInfoServiceProxy) GetProcessStatesAndOomScoresFromPids(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIProcessInfoService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIProcessInfoService, MethodIProcessInfoServiceGetProcessStatesAndOomScoresFromPids)
-	_compiledDescs := []string{
-		"[I",
-		"[I",
-		"[I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if pids == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -198,11 +194,10 @@ func (p *ProcessInfoServiceProxy) GetProcessStatesAndOomScoresFromPids(
 		_data.WriteInt32(int32(statesLen))
 		_data.WriteInt32(int32(scoresLen))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _outStates, _outScores, fmt.Errorf("%s: device parameter %d: %w", DescriptorIProcessInfoService+"."+MethodIProcessInfoServiceGetProcessStatesAndOomScoresFromPids, _di, _err)
 				}
 			case 0:
@@ -221,13 +216,7 @@ func (p *ProcessInfoServiceProxy) GetProcessStatesAndOomScoresFromPids(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProcessInfoService, MethodIProcessInfoServiceGetProcessStatesAndOomScoresFromPids)
-	if _err != nil {
-		return _outStates, _outScores, fmt.Errorf("resolving %s.%s: %w", DescriptorIProcessInfoService, MethodIProcessInfoServiceGetProcessStatesAndOomScoresFromPids, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -339,9 +328,33 @@ type ProcessInfoServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ProcessInfoServiceStub)(nil)
+var _ binder.MethodResolver = (*ProcessInfoServiceStub)(nil)
 
 func (s *ProcessInfoServiceStub) Descriptor() string {
 	return DescriptorIProcessInfoService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ProcessInfoServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIProcessInfoService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIProcessInfoService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIProcessInfoServiceGetProcessStatesFromPids:
+		return binder.MethodMetadata{Code: TransactionIProcessInfoServiceGetProcessStatesFromPids, Signature: []string{"[I", "[I"}}, nil
+	case MethodIProcessInfoServiceGetProcessStatesAndOomScoresFromPids:
+		return binder.MethodMetadata{Code: TransactionIProcessInfoServiceGetProcessStatesAndOomScoresFromPids, Signature: []string{"[I", "[I", "[I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ProcessInfoServiceStub) OnTransaction(

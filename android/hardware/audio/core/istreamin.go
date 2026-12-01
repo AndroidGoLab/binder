@@ -77,25 +77,38 @@ var _ IStreamIn = (*StreamInProxy)(nil)
 func (p *StreamInProxy) GetStreamCommon(
 	ctx context.Context,
 ) (_result IStreamCommon, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIStreamIn, MethodIStreamInGetStreamCommon, binder.MethodMetadata{Code: TransactionIStreamInGetStreamCommon, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIStreamIn+"."+MethodIStreamInGetStreamCommon, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIStreamIn+"."+MethodIStreamInGetStreamCommon, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamIn+"."+MethodIStreamInGetStreamCommon, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIStreamIn)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamIn, MethodIStreamInGetStreamCommon, TransactionIStreamInGetStreamCommon)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamIn, MethodIStreamInGetStreamCommon, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamIn+"."+MethodIStreamInGetStreamCommon, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -137,6 +150,14 @@ func (p *StreamInProxy) GetStreamCommon(
 func (p *StreamInProxy) GetActiveMicrophones(
 	ctx context.Context,
 ) (_result []common.MicrophoneDynamicInfo, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIStreamIn, MethodIStreamInGetActiveMicrophones, binder.MethodMetadata{Code: TransactionIStreamInGetActiveMicrophones, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIStreamIn+"."+MethodIStreamInGetActiveMicrophones, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIStreamIn+"."+MethodIStreamInGetActiveMicrophones, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -144,13 +165,18 @@ func (p *StreamInProxy) GetActiveMicrophones(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIStreamIn)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamIn, MethodIStreamInGetActiveMicrophones, TransactionIStreamInGetActiveMicrophones)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamIn, MethodIStreamInGetActiveMicrophones, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamIn+"."+MethodIStreamInGetActiveMicrophones, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -199,6 +225,14 @@ func (p *StreamInProxy) GetActiveMicrophones(
 func (p *StreamInProxy) GetMicrophoneDirection(
 	ctx context.Context,
 ) (_result IStreamInMicrophoneDirection, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIStreamIn, MethodIStreamInGetMicrophoneDirection, binder.MethodMetadata{Code: TransactionIStreamInGetMicrophoneDirection, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIStreamIn+"."+MethodIStreamInGetMicrophoneDirection, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIStreamIn+"."+MethodIStreamInGetMicrophoneDirection, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -206,13 +240,18 @@ func (p *StreamInProxy) GetMicrophoneDirection(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIStreamIn)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamIn, MethodIStreamInGetMicrophoneDirection, TransactionIStreamInGetMicrophoneDirection)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamIn, MethodIStreamInGetMicrophoneDirection, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamIn+"."+MethodIStreamInGetMicrophoneDirection, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -245,6 +284,14 @@ func (p *StreamInProxy) SetMicrophoneDirection(
 	ctx context.Context,
 	direction IStreamInMicrophoneDirection,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIStreamIn, MethodIStreamInSetMicrophoneDirection, binder.MethodMetadata{Code: TransactionIStreamInSetMicrophoneDirection, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIStreamIn+"."+MethodIStreamInSetMicrophoneDirection, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIStreamIn+"."+MethodIStreamInSetMicrophoneDirection, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -252,19 +299,13 @@ func (p *StreamInProxy) SetMicrophoneDirection(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIStreamIn)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStreamIn, MethodIStreamInSetMicrophoneDirection)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(direction))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamIn+"."+MethodIStreamInSetMicrophoneDirection, _di, _err)
 				}
 			case 0:
@@ -272,13 +313,7 @@ func (p *StreamInProxy) SetMicrophoneDirection(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamIn, MethodIStreamInSetMicrophoneDirection, TransactionIStreamInSetMicrophoneDirection)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamIn, MethodIStreamInSetMicrophoneDirection, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -304,6 +339,14 @@ func (p *StreamInProxy) SetMicrophoneDirection(
 func (p *StreamInProxy) GetMicrophoneFieldDimension(
 	ctx context.Context,
 ) (_result float32, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIStreamIn, MethodIStreamInGetMicrophoneFieldDimension, binder.MethodMetadata{Code: TransactionIStreamInGetMicrophoneFieldDimension, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIStreamIn+"."+MethodIStreamInGetMicrophoneFieldDimension, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIStreamIn+"."+MethodIStreamInGetMicrophoneFieldDimension, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -311,13 +354,18 @@ func (p *StreamInProxy) GetMicrophoneFieldDimension(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIStreamIn)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamIn, MethodIStreamInGetMicrophoneFieldDimension, TransactionIStreamInGetMicrophoneFieldDimension)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamIn, MethodIStreamInGetMicrophoneFieldDimension, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamIn+"."+MethodIStreamInGetMicrophoneFieldDimension, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -349,6 +397,14 @@ func (p *StreamInProxy) SetMicrophoneFieldDimension(
 	ctx context.Context,
 	zoom float32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIStreamIn, MethodIStreamInSetMicrophoneFieldDimension, binder.MethodMetadata{Code: TransactionIStreamInSetMicrophoneFieldDimension, Signature: []string{"F"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIStreamIn+"."+MethodIStreamInSetMicrophoneFieldDimension, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"F"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIStreamIn+"."+MethodIStreamInSetMicrophoneFieldDimension, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -356,19 +412,13 @@ func (p *StreamInProxy) SetMicrophoneFieldDimension(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIStreamIn)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStreamIn, MethodIStreamInSetMicrophoneFieldDimension)
-	_compiledDescs := []string{
-		"F",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteFloat32(zoom)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamIn+"."+MethodIStreamInSetMicrophoneFieldDimension, _di, _err)
 				}
 			case 0:
@@ -376,13 +426,7 @@ func (p *StreamInProxy) SetMicrophoneFieldDimension(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamIn, MethodIStreamInSetMicrophoneFieldDimension, TransactionIStreamInSetMicrophoneFieldDimension)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamIn, MethodIStreamInSetMicrophoneFieldDimension, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -409,6 +453,14 @@ func (p *StreamInProxy) UpdateMetadata(
 	ctx context.Context,
 	sinkMetadata audioCommon.SinkMetadata,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIStreamIn, MethodIStreamInUpdateMetadata, binder.MethodMetadata{Code: TransactionIStreamInUpdateMetadata, Signature: []string{"Landroid/hardware/audio/common/SinkMetadata;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIStreamIn+"."+MethodIStreamInUpdateMetadata, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/audio/common/SinkMetadata;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIStreamIn+"."+MethodIStreamInUpdateMetadata, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -416,22 +468,16 @@ func (p *StreamInProxy) UpdateMetadata(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIStreamIn)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStreamIn, MethodIStreamInUpdateMetadata)
-	_compiledDescs := []string{
-		"Landroid/hardware/audio/common/SinkMetadata;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := sinkMetadata.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamIn+"."+MethodIStreamInUpdateMetadata, _di, _err)
 				}
 			case 0:
@@ -442,13 +488,7 @@ func (p *StreamInProxy) UpdateMetadata(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamIn, MethodIStreamInUpdateMetadata, TransactionIStreamInUpdateMetadata)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamIn, MethodIStreamInUpdateMetadata, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -474,6 +514,14 @@ func (p *StreamInProxy) UpdateMetadata(
 func (p *StreamInProxy) GetHwGain(
 	ctx context.Context,
 ) (_result []float32, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIStreamIn, MethodIStreamInGetHwGain, binder.MethodMetadata{Code: TransactionIStreamInGetHwGain, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIStreamIn+"."+MethodIStreamInGetHwGain, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIStreamIn+"."+MethodIStreamInGetHwGain, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -481,13 +529,18 @@ func (p *StreamInProxy) GetHwGain(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIStreamIn)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamIn, MethodIStreamInGetHwGain, TransactionIStreamInGetHwGain)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamIn, MethodIStreamInGetHwGain, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamIn+"."+MethodIStreamInGetHwGain, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -532,6 +585,14 @@ func (p *StreamInProxy) SetHwGain(
 	ctx context.Context,
 	channelGains []float32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIStreamIn, MethodIStreamInSetHwGain, binder.MethodMetadata{Code: TransactionIStreamInSetHwGain, Signature: []string{"[F"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIStreamIn+"."+MethodIStreamInSetHwGain, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[F"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIStreamIn+"."+MethodIStreamInSetHwGain, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -539,12 +600,7 @@ func (p *StreamInProxy) SetHwGain(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIStreamIn)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStreamIn, MethodIStreamInSetHwGain)
-	_compiledDescs := []string{
-		"[F",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		{
 			_data.WriteInt32(int32(len(channelGains)))
 			for _, _item := range channelGains {
@@ -552,11 +608,10 @@ func (p *StreamInProxy) SetHwGain(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamIn+"."+MethodIStreamInSetHwGain, _di, _err)
 				}
 			case 0:
@@ -569,13 +624,7 @@ func (p *StreamInProxy) SetHwGain(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamIn, MethodIStreamInSetHwGain, TransactionIStreamInSetHwGain)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamIn, MethodIStreamInSetHwGain, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -606,9 +655,47 @@ type StreamInStub struct {
 }
 
 var _ binder.TransactionReceiver = (*StreamInStub)(nil)
+var _ binder.MethodResolver = (*StreamInStub)(nil)
 
 func (s *StreamInStub) Descriptor() string {
 	return DescriptorIStreamIn
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*StreamInStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIStreamIn {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIStreamIn, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIStreamInGetStreamCommon:
+		return binder.MethodMetadata{Code: TransactionIStreamInGetStreamCommon, Signature: []string{}}, nil
+	case MethodIStreamInGetActiveMicrophones:
+		return binder.MethodMetadata{Code: TransactionIStreamInGetActiveMicrophones, Signature: []string{}}, nil
+	case MethodIStreamInGetMicrophoneDirection:
+		return binder.MethodMetadata{Code: TransactionIStreamInGetMicrophoneDirection, Signature: []string{}}, nil
+	case MethodIStreamInSetMicrophoneDirection:
+		return binder.MethodMetadata{Code: TransactionIStreamInSetMicrophoneDirection, Signature: []string{"I"}}, nil
+	case MethodIStreamInGetMicrophoneFieldDimension:
+		return binder.MethodMetadata{Code: TransactionIStreamInGetMicrophoneFieldDimension, Signature: []string{}}, nil
+	case MethodIStreamInSetMicrophoneFieldDimension:
+		return binder.MethodMetadata{Code: TransactionIStreamInSetMicrophoneFieldDimension, Signature: []string{"F"}}, nil
+	case MethodIStreamInUpdateMetadata:
+		return binder.MethodMetadata{Code: TransactionIStreamInUpdateMetadata, Signature: []string{"Landroid/hardware/audio/common/SinkMetadata;"}}, nil
+	case MethodIStreamInGetHwGain:
+		return binder.MethodMetadata{Code: TransactionIStreamInGetHwGain, Signature: []string{}}, nil
+	case MethodIStreamInSetHwGain:
+		return binder.MethodMetadata{Code: TransactionIStreamInSetHwGain, Signature: []string{"[F"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *StreamInStub) OnTransaction(

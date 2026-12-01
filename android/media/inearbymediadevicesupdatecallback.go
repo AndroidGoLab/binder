@@ -44,6 +44,14 @@ func (p *NearbyMediaDevicesUpdateCallbackProxy) OnDevicesUpdated(
 	ctx context.Context,
 	nearbyDevices []NearbyDevice,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINearbyMediaDevicesUpdateCallback, MethodINearbyMediaDevicesUpdateCallbackOnDevicesUpdated)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINearbyMediaDevicesUpdateCallback+"."+MethodINearbyMediaDevicesUpdateCallbackOnDevicesUpdated, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINearbyMediaDevicesUpdateCallback+"."+MethodINearbyMediaDevicesUpdateCallbackOnDevicesUpdated, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -51,12 +59,7 @@ func (p *NearbyMediaDevicesUpdateCallbackProxy) OnDevicesUpdated(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINearbyMediaDevicesUpdateCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINearbyMediaDevicesUpdateCallback, MethodINearbyMediaDevicesUpdateCallbackOnDevicesUpdated)
-	_compiledDescs := []string{
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if nearbyDevices == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -69,11 +72,10 @@ func (p *NearbyMediaDevicesUpdateCallbackProxy) OnDevicesUpdated(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINearbyMediaDevicesUpdateCallback+"."+MethodINearbyMediaDevicesUpdateCallbackOnDevicesUpdated, _di, _err)
 				}
 			case 0:
@@ -91,13 +93,7 @@ func (p *NearbyMediaDevicesUpdateCallbackProxy) OnDevicesUpdated(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINearbyMediaDevicesUpdateCallback, MethodINearbyMediaDevicesUpdateCallbackOnDevicesUpdated)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINearbyMediaDevicesUpdateCallback, MethodINearbyMediaDevicesUpdateCallbackOnDevicesUpdated, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -117,9 +113,31 @@ type NearbyMediaDevicesUpdateCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*NearbyMediaDevicesUpdateCallbackStub)(nil)
+var _ binder.MethodResolver = (*NearbyMediaDevicesUpdateCallbackStub)(nil)
 
 func (s *NearbyMediaDevicesUpdateCallbackStub) Descriptor() string {
 	return DescriptorINearbyMediaDevicesUpdateCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*NearbyMediaDevicesUpdateCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorINearbyMediaDevicesUpdateCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorINearbyMediaDevicesUpdateCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodINearbyMediaDevicesUpdateCallbackOnDevicesUpdated:
+		return binder.MethodMetadata{Code: TransactionINearbyMediaDevicesUpdateCallbackOnDevicesUpdated, Signature: []string{"Ljava/util/List;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *NearbyMediaDevicesUpdateCallbackStub) OnTransaction(

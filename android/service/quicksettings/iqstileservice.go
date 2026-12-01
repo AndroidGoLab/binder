@@ -58,6 +58,14 @@ var _ IQSTileService = (*QSTileServiceProxy)(nil)
 func (p *QSTileServiceProxy) OnTileAdded(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIQSTileService, MethodIQSTileServiceOnTileAdded)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIQSTileService+"."+MethodIQSTileServiceOnTileAdded, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIQSTileService+"."+MethodIQSTileServiceOnTileAdded, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -65,13 +73,18 @@ func (p *QSTileServiceProxy) OnTileAdded(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIQSTileService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQSTileService, MethodIQSTileServiceOnTileAdded)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQSTileService, MethodIQSTileServiceOnTileAdded, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIQSTileService+"."+MethodIQSTileServiceOnTileAdded, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -86,6 +99,14 @@ func (p *QSTileServiceProxy) OnTileAdded(
 func (p *QSTileServiceProxy) OnTileRemoved(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIQSTileService, MethodIQSTileServiceOnTileRemoved)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIQSTileService+"."+MethodIQSTileServiceOnTileRemoved, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIQSTileService+"."+MethodIQSTileServiceOnTileRemoved, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -93,13 +114,18 @@ func (p *QSTileServiceProxy) OnTileRemoved(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIQSTileService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQSTileService, MethodIQSTileServiceOnTileRemoved)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQSTileService, MethodIQSTileServiceOnTileRemoved, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIQSTileService+"."+MethodIQSTileServiceOnTileRemoved, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -114,6 +140,14 @@ func (p *QSTileServiceProxy) OnTileRemoved(
 func (p *QSTileServiceProxy) OnStartListening(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIQSTileService, MethodIQSTileServiceOnStartListening)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIQSTileService+"."+MethodIQSTileServiceOnStartListening, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIQSTileService+"."+MethodIQSTileServiceOnStartListening, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -121,13 +155,18 @@ func (p *QSTileServiceProxy) OnStartListening(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIQSTileService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQSTileService, MethodIQSTileServiceOnStartListening)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQSTileService, MethodIQSTileServiceOnStartListening, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIQSTileService+"."+MethodIQSTileServiceOnStartListening, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -142,6 +181,14 @@ func (p *QSTileServiceProxy) OnStartListening(
 func (p *QSTileServiceProxy) OnStopListening(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIQSTileService, MethodIQSTileServiceOnStopListening)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIQSTileService+"."+MethodIQSTileServiceOnStopListening, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIQSTileService+"."+MethodIQSTileServiceOnStopListening, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -149,13 +196,18 @@ func (p *QSTileServiceProxy) OnStopListening(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIQSTileService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQSTileService, MethodIQSTileServiceOnStopListening)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQSTileService, MethodIQSTileServiceOnStopListening, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIQSTileService+"."+MethodIQSTileServiceOnStopListening, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -171,33 +223,35 @@ func (p *QSTileServiceProxy) OnClick(
 	ctx context.Context,
 	wtoken binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIQSTileService, MethodIQSTileServiceOnClick)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIQSTileService+"."+MethodIQSTileServiceOnClick, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIQSTileService+"."+MethodIQSTileServiceOnClick, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSTileService+"."+MethodIQSTileServiceOnClick, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIQSTileService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIQSTileService, MethodIQSTileServiceOnClick)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, wtoken, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIQSTileService+"."+MethodIQSTileServiceOnClick, _di, _err)
 				}
 			case 0:
@@ -207,13 +261,7 @@ func (p *QSTileServiceProxy) OnClick(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQSTileService, MethodIQSTileServiceOnClick)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQSTileService, MethodIQSTileServiceOnClick, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -228,6 +276,14 @@ func (p *QSTileServiceProxy) OnClick(
 func (p *QSTileServiceProxy) OnUnlockComplete(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIQSTileService, MethodIQSTileServiceOnUnlockComplete)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIQSTileService+"."+MethodIQSTileServiceOnUnlockComplete, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIQSTileService+"."+MethodIQSTileServiceOnUnlockComplete, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -235,13 +291,18 @@ func (p *QSTileServiceProxy) OnUnlockComplete(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIQSTileService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQSTileService, MethodIQSTileServiceOnUnlockComplete)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQSTileService, MethodIQSTileServiceOnUnlockComplete, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIQSTileService+"."+MethodIQSTileServiceOnUnlockComplete, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -261,9 +322,41 @@ type QSTileServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*QSTileServiceStub)(nil)
+var _ binder.MethodResolver = (*QSTileServiceStub)(nil)
 
 func (s *QSTileServiceStub) Descriptor() string {
 	return DescriptorIQSTileService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*QSTileServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIQSTileService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIQSTileService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIQSTileServiceOnTileAdded:
+		return binder.MethodMetadata{Code: TransactionIQSTileServiceOnTileAdded, Signature: []string{}}, nil
+	case MethodIQSTileServiceOnTileRemoved:
+		return binder.MethodMetadata{Code: TransactionIQSTileServiceOnTileRemoved, Signature: []string{}}, nil
+	case MethodIQSTileServiceOnStartListening:
+		return binder.MethodMetadata{Code: TransactionIQSTileServiceOnStartListening, Signature: []string{}}, nil
+	case MethodIQSTileServiceOnStopListening:
+		return binder.MethodMetadata{Code: TransactionIQSTileServiceOnStopListening, Signature: []string{}}, nil
+	case MethodIQSTileServiceOnClick:
+		return binder.MethodMetadata{Code: TransactionIQSTileServiceOnClick, Signature: []string{"Landroid/os/IBinder;"}}, nil
+	case MethodIQSTileServiceOnUnlockComplete:
+		return binder.MethodMetadata{Code: TransactionIQSTileServiceOnUnlockComplete, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *QSTileServiceStub) OnTransaction(

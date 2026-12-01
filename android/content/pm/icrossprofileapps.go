@@ -78,6 +78,15 @@ func (p *CrossProfileAppsProxy) StartActivityAsUser(
 	task binder.IBinder,
 	options os.Bundle,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsStartActivityAsUser)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsStartActivityAsUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/IApplicationThread;", "Ljava/lang/String;", "Ljava/lang/String;", "Landroid/content/ComponentName;", "I", "Z", "Landroid/os/IBinder;", "Landroid/os/Bundle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsStartActivityAsUser, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -85,25 +94,12 @@ func (p *CrossProfileAppsProxy) StartActivityAsUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossProfileApps+"."+MethodICrossProfileAppsStartActivityAsUser, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorICrossProfileApps)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsStartActivityAsUser)
-	_compiledDescs := []string{
-		"Landroid/app/IApplicationThread;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Landroid/content/ComponentName;",
-		"I",
-		"Z",
-		"Landroid/os/IBinder;",
-		"Landroid/os/Bundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(caller), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -123,11 +119,10 @@ func (p *CrossProfileAppsProxy) StartActivityAsUser(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsStartActivityAsUser, _di, _err)
 				}
 			case 0:
@@ -159,13 +154,7 @@ func (p *CrossProfileAppsProxy) StartActivityAsUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsStartActivityAsUser)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICrossProfileApps, MethodICrossProfileAppsStartActivityAsUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -203,6 +192,15 @@ func (p *CrossProfileAppsProxy) StartActivityAsUserByIntent(
 	callingActivity binder.IBinder,
 	options os.Bundle,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsStartActivityAsUserByIntent)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsStartActivityAsUserByIntent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/IApplicationThread;", "Ljava/lang/String;", "Ljava/lang/String;", "Landroid/content/Intent;", "I", "Landroid/os/IBinder;", "Landroid/os/Bundle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsStartActivityAsUserByIntent, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -210,24 +208,12 @@ func (p *CrossProfileAppsProxy) StartActivityAsUserByIntent(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICrossProfileApps+"."+MethodICrossProfileAppsStartActivityAsUserByIntent, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorICrossProfileApps)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsStartActivityAsUserByIntent)
-	_compiledDescs := []string{
-		"Landroid/app/IApplicationThread;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Landroid/content/Intent;",
-		"I",
-		"Landroid/os/IBinder;",
-		"Landroid/os/Bundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(caller), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -246,11 +232,10 @@ func (p *CrossProfileAppsProxy) StartActivityAsUserByIntent(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsStartActivityAsUserByIntent, _di, _err)
 				}
 			case 0:
@@ -280,13 +265,7 @@ func (p *CrossProfileAppsProxy) StartActivityAsUserByIntent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsStartActivityAsUserByIntent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICrossProfileApps, MethodICrossProfileAppsStartActivityAsUserByIntent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -320,6 +299,14 @@ func (p *CrossProfileAppsProxy) StartActivityAsUserByIntent(
 func (p *CrossProfileAppsProxy) GetTargetUserProfiles(
 	ctx context.Context,
 ) (_result []os.UserHandle, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsGetTargetUserProfiles)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsGetTargetUserProfiles, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsGetTargetUserProfiles, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -328,19 +315,13 @@ func (p *CrossProfileAppsProxy) GetTargetUserProfiles(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICrossProfileApps)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsGetTargetUserProfiles)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsGetTargetUserProfiles, _di, _err)
 				}
 			case 0:
@@ -348,13 +329,7 @@ func (p *CrossProfileAppsProxy) GetTargetUserProfiles(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsGetTargetUserProfiles)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICrossProfileApps, MethodICrossProfileAppsGetTargetUserProfiles, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -403,6 +378,14 @@ func (p *CrossProfileAppsProxy) GetTargetUserProfiles(
 func (p *CrossProfileAppsProxy) CanInteractAcrossProfiles(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsCanInteractAcrossProfiles)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsCanInteractAcrossProfiles, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsCanInteractAcrossProfiles, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -411,19 +394,13 @@ func (p *CrossProfileAppsProxy) CanInteractAcrossProfiles(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICrossProfileApps)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsCanInteractAcrossProfiles)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsCanInteractAcrossProfiles, _di, _err)
 				}
 			case 0:
@@ -431,13 +408,7 @@ func (p *CrossProfileAppsProxy) CanInteractAcrossProfiles(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsCanInteractAcrossProfiles)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICrossProfileApps, MethodICrossProfileAppsCanInteractAcrossProfiles, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -468,6 +439,14 @@ func (p *CrossProfileAppsProxy) CanInteractAcrossProfiles(
 func (p *CrossProfileAppsProxy) CanRequestInteractAcrossProfiles(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsCanRequestInteractAcrossProfiles)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsCanRequestInteractAcrossProfiles, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsCanRequestInteractAcrossProfiles, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -476,19 +455,13 @@ func (p *CrossProfileAppsProxy) CanRequestInteractAcrossProfiles(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICrossProfileApps)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsCanRequestInteractAcrossProfiles)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsCanRequestInteractAcrossProfiles, _di, _err)
 				}
 			case 0:
@@ -496,13 +469,7 @@ func (p *CrossProfileAppsProxy) CanRequestInteractAcrossProfiles(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsCanRequestInteractAcrossProfiles)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICrossProfileApps, MethodICrossProfileAppsCanRequestInteractAcrossProfiles, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -535,6 +502,14 @@ func (p *CrossProfileAppsProxy) SetInteractAcrossProfilesAppOp(
 	packageName string,
 	newMode int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsSetInteractAcrossProfilesAppOp)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsSetInteractAcrossProfilesAppOp, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsSetInteractAcrossProfilesAppOp, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -543,23 +518,15 @@ func (p *CrossProfileAppsProxy) SetInteractAcrossProfilesAppOp(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICrossProfileApps)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsSetInteractAcrossProfilesAppOp)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(packageName)
 		_data.WriteInt32(newMode)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsSetInteractAcrossProfilesAppOp, _di, _err)
 				}
 			case 0:
@@ -571,13 +538,7 @@ func (p *CrossProfileAppsProxy) SetInteractAcrossProfilesAppOp(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsSetInteractAcrossProfilesAppOp)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICrossProfileApps, MethodICrossProfileAppsSetInteractAcrossProfilesAppOp, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -604,6 +565,14 @@ func (p *CrossProfileAppsProxy) CanConfigureInteractAcrossProfiles(
 	ctx context.Context,
 	packageName string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsCanConfigureInteractAcrossProfiles)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsCanConfigureInteractAcrossProfiles, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsCanConfigureInteractAcrossProfiles, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -612,21 +581,14 @@ func (p *CrossProfileAppsProxy) CanConfigureInteractAcrossProfiles(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICrossProfileApps)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsCanConfigureInteractAcrossProfiles)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsCanConfigureInteractAcrossProfiles, _di, _err)
 				}
 			case 0:
@@ -636,13 +598,7 @@ func (p *CrossProfileAppsProxy) CanConfigureInteractAcrossProfiles(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsCanConfigureInteractAcrossProfiles)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICrossProfileApps, MethodICrossProfileAppsCanConfigureInteractAcrossProfiles, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -674,6 +630,14 @@ func (p *CrossProfileAppsProxy) CanUserAttemptToConfigureInteractAcrossProfiles(
 	ctx context.Context,
 	packageName string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsCanUserAttemptToConfigureInteractAcrossProfiles)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsCanUserAttemptToConfigureInteractAcrossProfiles, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsCanUserAttemptToConfigureInteractAcrossProfiles, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -682,21 +646,14 @@ func (p *CrossProfileAppsProxy) CanUserAttemptToConfigureInteractAcrossProfiles(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICrossProfileApps)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsCanUserAttemptToConfigureInteractAcrossProfiles)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsCanUserAttemptToConfigureInteractAcrossProfiles, _di, _err)
 				}
 			case 0:
@@ -706,13 +663,7 @@ func (p *CrossProfileAppsProxy) CanUserAttemptToConfigureInteractAcrossProfiles(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsCanUserAttemptToConfigureInteractAcrossProfiles)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICrossProfileApps, MethodICrossProfileAppsCanUserAttemptToConfigureInteractAcrossProfiles, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -744,6 +695,14 @@ func (p *CrossProfileAppsProxy) ResetInteractAcrossProfilesAppOps(
 	ctx context.Context,
 	packageNames []string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsResetInteractAcrossProfilesAppOps)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsResetInteractAcrossProfilesAppOps, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsResetInteractAcrossProfilesAppOps, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -752,13 +711,7 @@ func (p *CrossProfileAppsProxy) ResetInteractAcrossProfilesAppOps(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICrossProfileApps)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsResetInteractAcrossProfilesAppOps)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		if packageNames == nil {
 			_data.WriteInt32(-1)
@@ -769,11 +722,10 @@ func (p *CrossProfileAppsProxy) ResetInteractAcrossProfilesAppOps(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsResetInteractAcrossProfilesAppOps, _di, _err)
 				}
 			case 0:
@@ -790,13 +742,7 @@ func (p *CrossProfileAppsProxy) ResetInteractAcrossProfilesAppOps(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsResetInteractAcrossProfilesAppOps)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICrossProfileApps, MethodICrossProfileAppsResetInteractAcrossProfilesAppOps, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -822,6 +768,14 @@ func (p *CrossProfileAppsProxy) ResetInteractAcrossProfilesAppOps(
 func (p *CrossProfileAppsProxy) ClearInteractAcrossProfilesAppOps(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsClearInteractAcrossProfilesAppOps)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsClearInteractAcrossProfilesAppOps, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsClearInteractAcrossProfilesAppOps, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -830,19 +784,13 @@ func (p *CrossProfileAppsProxy) ClearInteractAcrossProfilesAppOps(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICrossProfileApps)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsClearInteractAcrossProfilesAppOps)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICrossProfileApps+"."+MethodICrossProfileAppsClearInteractAcrossProfilesAppOps, _di, _err)
 				}
 			case 0:
@@ -850,13 +798,7 @@ func (p *CrossProfileAppsProxy) ClearInteractAcrossProfilesAppOps(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsClearInteractAcrossProfilesAppOps)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICrossProfileApps, MethodICrossProfileAppsClearInteractAcrossProfilesAppOps, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -887,9 +829,49 @@ type CrossProfileAppsStub struct {
 }
 
 var _ binder.TransactionReceiver = (*CrossProfileAppsStub)(nil)
+var _ binder.MethodResolver = (*CrossProfileAppsStub)(nil)
 
 func (s *CrossProfileAppsStub) Descriptor() string {
 	return DescriptorICrossProfileApps
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*CrossProfileAppsStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorICrossProfileApps {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorICrossProfileApps, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodICrossProfileAppsStartActivityAsUser:
+		return binder.MethodMetadata{Code: TransactionICrossProfileAppsStartActivityAsUser, Signature: []string{"Landroid/app/IApplicationThread;", "Ljava/lang/String;", "Ljava/lang/String;", "Landroid/content/ComponentName;", "I", "Z", "Landroid/os/IBinder;", "Landroid/os/Bundle;"}}, nil
+	case MethodICrossProfileAppsStartActivityAsUserByIntent:
+		return binder.MethodMetadata{Code: TransactionICrossProfileAppsStartActivityAsUserByIntent, Signature: []string{"Landroid/app/IApplicationThread;", "Ljava/lang/String;", "Ljava/lang/String;", "Landroid/content/Intent;", "I", "Landroid/os/IBinder;", "Landroid/os/Bundle;"}}, nil
+	case MethodICrossProfileAppsGetTargetUserProfiles:
+		return binder.MethodMetadata{Code: TransactionICrossProfileAppsGetTargetUserProfiles, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodICrossProfileAppsCanInteractAcrossProfiles:
+		return binder.MethodMetadata{Code: TransactionICrossProfileAppsCanInteractAcrossProfiles, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodICrossProfileAppsCanRequestInteractAcrossProfiles:
+		return binder.MethodMetadata{Code: TransactionICrossProfileAppsCanRequestInteractAcrossProfiles, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodICrossProfileAppsSetInteractAcrossProfilesAppOp:
+		return binder.MethodMetadata{Code: TransactionICrossProfileAppsSetInteractAcrossProfilesAppOp, Signature: []string{"I", "Ljava/lang/String;", "I"}}, nil
+	case MethodICrossProfileAppsCanConfigureInteractAcrossProfiles:
+		return binder.MethodMetadata{Code: TransactionICrossProfileAppsCanConfigureInteractAcrossProfiles, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodICrossProfileAppsCanUserAttemptToConfigureInteractAcrossProfiles:
+		return binder.MethodMetadata{Code: TransactionICrossProfileAppsCanUserAttemptToConfigureInteractAcrossProfiles, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodICrossProfileAppsResetInteractAcrossProfilesAppOps:
+		return binder.MethodMetadata{Code: TransactionICrossProfileAppsResetInteractAcrossProfilesAppOps, Signature: []string{"I", "Ljava/util/List;"}}, nil
+	case MethodICrossProfileAppsClearInteractAcrossProfilesAppOps:
+		return binder.MethodMetadata{Code: TransactionICrossProfileAppsClearInteractAcrossProfilesAppOps, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *CrossProfileAppsStub) OnTransaction(

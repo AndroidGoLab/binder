@@ -77,3 +77,11 @@ func TestScrollCaptureReturnsCallableCancellation(t *testing.T) {
 	require.NoError(t, err)
 	require.Nil(t, cancellation)
 }
+
+func (t *cancellationWireTransport) ResolveMethod(ctx context.Context, descriptor binder.Descriptor, method binder.MethodName) (binder.MethodMetadata, error) {
+	code, err := t.ResolveCode(ctx, string(descriptor), string(method))
+	if err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	return binder.MethodMetadata{Code: code, Signature: t.ResolveMethodSignature(ctx, string(descriptor), string(method))}, nil
+}

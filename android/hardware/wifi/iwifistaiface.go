@@ -145,6 +145,14 @@ var _ IWifiStaIface = (*WifiStaIfaceProxy)(nil)
 func (p *WifiStaIfaceProxy) GetName(
 	ctx context.Context,
 ) (_result string, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceGetName, binder.MethodMetadata{Code: TransactionIWifiStaIfaceGetName, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceGetName, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceGetName, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -152,13 +160,18 @@ func (p *WifiStaIfaceProxy) GetName(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiStaIface)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceGetName, TransactionIWifiStaIfaceGetName)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiStaIface, MethodIWifiStaIfaceGetName, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceGetName, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -190,6 +203,14 @@ func (p *WifiStaIfaceProxy) ConfigureRoaming(
 	ctx context.Context,
 	config StaRoamingConfig,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceConfigureRoaming, binder.MethodMetadata{Code: TransactionIWifiStaIfaceConfigureRoaming, Signature: []string{"Landroid/hardware/wifi/StaRoamingConfig;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceConfigureRoaming, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/wifi/StaRoamingConfig;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceConfigureRoaming, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -197,22 +218,16 @@ func (p *WifiStaIfaceProxy) ConfigureRoaming(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiStaIface)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiStaIface, MethodIWifiStaIfaceConfigureRoaming)
-	_compiledDescs := []string{
-		"Landroid/hardware/wifi/StaRoamingConfig;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := config.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceConfigureRoaming, _di, _err)
 				}
 			case 0:
@@ -223,13 +238,7 @@ func (p *WifiStaIfaceProxy) ConfigureRoaming(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceConfigureRoaming, TransactionIWifiStaIfaceConfigureRoaming)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiStaIface, MethodIWifiStaIfaceConfigureRoaming, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -255,6 +264,14 @@ func (p *WifiStaIfaceProxy) ConfigureRoaming(
 func (p *WifiStaIfaceProxy) DisableLinkLayerStatsCollection(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceDisableLinkLayerStatsCollection, binder.MethodMetadata{Code: TransactionIWifiStaIfaceDisableLinkLayerStatsCollection, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceDisableLinkLayerStatsCollection, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceDisableLinkLayerStatsCollection, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -262,13 +279,18 @@ func (p *WifiStaIfaceProxy) DisableLinkLayerStatsCollection(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiStaIface)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceDisableLinkLayerStatsCollection, TransactionIWifiStaIfaceDisableLinkLayerStatsCollection)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiStaIface, MethodIWifiStaIfaceDisableLinkLayerStatsCollection, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceDisableLinkLayerStatsCollection, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -295,6 +317,14 @@ func (p *WifiStaIfaceProxy) EnableLinkLayerStatsCollection(
 	ctx context.Context,
 	debug bool,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceEnableLinkLayerStatsCollection, binder.MethodMetadata{Code: TransactionIWifiStaIfaceEnableLinkLayerStatsCollection, Signature: []string{"Z"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceEnableLinkLayerStatsCollection, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceEnableLinkLayerStatsCollection, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -302,19 +332,13 @@ func (p *WifiStaIfaceProxy) EnableLinkLayerStatsCollection(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiStaIface)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiStaIface, MethodIWifiStaIfaceEnableLinkLayerStatsCollection)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(debug)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceEnableLinkLayerStatsCollection, _di, _err)
 				}
 			case 0:
@@ -322,13 +346,7 @@ func (p *WifiStaIfaceProxy) EnableLinkLayerStatsCollection(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceEnableLinkLayerStatsCollection, TransactionIWifiStaIfaceEnableLinkLayerStatsCollection)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiStaIface, MethodIWifiStaIfaceEnableLinkLayerStatsCollection, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -355,6 +373,14 @@ func (p *WifiStaIfaceProxy) EnableNdOffload(
 	ctx context.Context,
 	enable bool,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceEnableNdOffload, binder.MethodMetadata{Code: TransactionIWifiStaIfaceEnableNdOffload, Signature: []string{"Z"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceEnableNdOffload, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceEnableNdOffload, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -362,19 +388,13 @@ func (p *WifiStaIfaceProxy) EnableNdOffload(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiStaIface)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiStaIface, MethodIWifiStaIfaceEnableNdOffload)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(enable)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceEnableNdOffload, _di, _err)
 				}
 			case 0:
@@ -382,13 +402,7 @@ func (p *WifiStaIfaceProxy) EnableNdOffload(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceEnableNdOffload, TransactionIWifiStaIfaceEnableNdOffload)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiStaIface, MethodIWifiStaIfaceEnableNdOffload, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -414,6 +428,14 @@ func (p *WifiStaIfaceProxy) EnableNdOffload(
 func (p *WifiStaIfaceProxy) GetApfPacketFilterCapabilities(
 	ctx context.Context,
 ) (_result StaApfPacketFilterCapabilities, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceGetApfPacketFilterCapabilities, binder.MethodMetadata{Code: TransactionIWifiStaIfaceGetApfPacketFilterCapabilities, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceGetApfPacketFilterCapabilities, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceGetApfPacketFilterCapabilities, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -421,13 +443,18 @@ func (p *WifiStaIfaceProxy) GetApfPacketFilterCapabilities(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiStaIface)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceGetApfPacketFilterCapabilities, TransactionIWifiStaIfaceGetApfPacketFilterCapabilities)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiStaIface, MethodIWifiStaIfaceGetApfPacketFilterCapabilities, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceGetApfPacketFilterCapabilities, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -463,6 +490,14 @@ func (p *WifiStaIfaceProxy) GetApfPacketFilterCapabilities(
 func (p *WifiStaIfaceProxy) GetBackgroundScanCapabilities(
 	ctx context.Context,
 ) (_result StaBackgroundScanCapabilities, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceGetBackgroundScanCapabilities, binder.MethodMetadata{Code: TransactionIWifiStaIfaceGetBackgroundScanCapabilities, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceGetBackgroundScanCapabilities, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceGetBackgroundScanCapabilities, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -470,13 +505,18 @@ func (p *WifiStaIfaceProxy) GetBackgroundScanCapabilities(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiStaIface)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceGetBackgroundScanCapabilities, TransactionIWifiStaIfaceGetBackgroundScanCapabilities)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiStaIface, MethodIWifiStaIfaceGetBackgroundScanCapabilities, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceGetBackgroundScanCapabilities, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -512,6 +552,14 @@ func (p *WifiStaIfaceProxy) GetBackgroundScanCapabilities(
 func (p *WifiStaIfaceProxy) GetFeatureSet(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceGetFeatureSet, binder.MethodMetadata{Code: TransactionIWifiStaIfaceGetFeatureSet, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceGetFeatureSet, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceGetFeatureSet, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -519,13 +567,18 @@ func (p *WifiStaIfaceProxy) GetFeatureSet(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiStaIface)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceGetFeatureSet, TransactionIWifiStaIfaceGetFeatureSet)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiStaIface, MethodIWifiStaIfaceGetFeatureSet, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceGetFeatureSet, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -556,6 +609,14 @@ func (p *WifiStaIfaceProxy) GetFeatureSet(
 func (p *WifiStaIfaceProxy) GetDebugRxPacketFates(
 	ctx context.Context,
 ) (_result []WifiDebugRxPacketFateReport, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceGetDebugRxPacketFates, binder.MethodMetadata{Code: TransactionIWifiStaIfaceGetDebugRxPacketFates, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceGetDebugRxPacketFates, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceGetDebugRxPacketFates, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -563,13 +624,18 @@ func (p *WifiStaIfaceProxy) GetDebugRxPacketFates(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiStaIface)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceGetDebugRxPacketFates, TransactionIWifiStaIfaceGetDebugRxPacketFates)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiStaIface, MethodIWifiStaIfaceGetDebugRxPacketFates, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceGetDebugRxPacketFates, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -618,6 +684,14 @@ func (p *WifiStaIfaceProxy) GetDebugRxPacketFates(
 func (p *WifiStaIfaceProxy) GetDebugTxPacketFates(
 	ctx context.Context,
 ) (_result []WifiDebugTxPacketFateReport, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceGetDebugTxPacketFates, binder.MethodMetadata{Code: TransactionIWifiStaIfaceGetDebugTxPacketFates, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceGetDebugTxPacketFates, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceGetDebugTxPacketFates, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -625,13 +699,18 @@ func (p *WifiStaIfaceProxy) GetDebugTxPacketFates(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiStaIface)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceGetDebugTxPacketFates, TransactionIWifiStaIfaceGetDebugTxPacketFates)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiStaIface, MethodIWifiStaIfaceGetDebugTxPacketFates, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceGetDebugTxPacketFates, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -680,6 +759,14 @@ func (p *WifiStaIfaceProxy) GetDebugTxPacketFates(
 func (p *WifiStaIfaceProxy) GetFactoryMacAddress(
 	ctx context.Context,
 ) (_result []byte, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceGetFactoryMacAddress, binder.MethodMetadata{Code: TransactionIWifiStaIfaceGetFactoryMacAddress, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceGetFactoryMacAddress, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceGetFactoryMacAddress, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -687,13 +774,18 @@ func (p *WifiStaIfaceProxy) GetFactoryMacAddress(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiStaIface)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceGetFactoryMacAddress, TransactionIWifiStaIfaceGetFactoryMacAddress)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiStaIface, MethodIWifiStaIfaceGetFactoryMacAddress, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceGetFactoryMacAddress, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -724,6 +816,14 @@ func (p *WifiStaIfaceProxy) GetFactoryMacAddress(
 func (p *WifiStaIfaceProxy) GetLinkLayerStats(
 	ctx context.Context,
 ) (_result StaLinkLayerStats, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceGetLinkLayerStats, binder.MethodMetadata{Code: TransactionIWifiStaIfaceGetLinkLayerStats, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceGetLinkLayerStats, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceGetLinkLayerStats, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -731,13 +831,18 @@ func (p *WifiStaIfaceProxy) GetLinkLayerStats(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiStaIface)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceGetLinkLayerStats, TransactionIWifiStaIfaceGetLinkLayerStats)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiStaIface, MethodIWifiStaIfaceGetLinkLayerStats, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceGetLinkLayerStats, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -773,6 +878,14 @@ func (p *WifiStaIfaceProxy) GetLinkLayerStats(
 func (p *WifiStaIfaceProxy) GetRoamingCapabilities(
 	ctx context.Context,
 ) (_result StaRoamingCapabilities, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceGetRoamingCapabilities, binder.MethodMetadata{Code: TransactionIWifiStaIfaceGetRoamingCapabilities, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceGetRoamingCapabilities, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceGetRoamingCapabilities, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -780,13 +893,18 @@ func (p *WifiStaIfaceProxy) GetRoamingCapabilities(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiStaIface)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceGetRoamingCapabilities, TransactionIWifiStaIfaceGetRoamingCapabilities)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiStaIface, MethodIWifiStaIfaceGetRoamingCapabilities, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceGetRoamingCapabilities, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -823,6 +941,14 @@ func (p *WifiStaIfaceProxy) InstallApfPacketFilter(
 	ctx context.Context,
 	program []byte,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceInstallApfPacketFilter, binder.MethodMetadata{Code: TransactionIWifiStaIfaceInstallApfPacketFilter, Signature: []string{"[B"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceInstallApfPacketFilter, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceInstallApfPacketFilter, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -830,23 +956,17 @@ func (p *WifiStaIfaceProxy) InstallApfPacketFilter(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiStaIface)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiStaIface, MethodIWifiStaIfaceInstallApfPacketFilter)
-	_compiledDescs := []string{
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if program == nil {
 			_data.WriteInt32(0)
 		} else {
 			_data.WriteByteArray(program)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceInstallApfPacketFilter, _di, _err)
 				}
 			case 0:
@@ -858,13 +978,7 @@ func (p *WifiStaIfaceProxy) InstallApfPacketFilter(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceInstallApfPacketFilter, TransactionIWifiStaIfaceInstallApfPacketFilter)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiStaIface, MethodIWifiStaIfaceInstallApfPacketFilter, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -890,6 +1004,14 @@ func (p *WifiStaIfaceProxy) InstallApfPacketFilter(
 func (p *WifiStaIfaceProxy) ReadApfPacketFilterData(
 	ctx context.Context,
 ) (_result []byte, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceReadApfPacketFilterData, binder.MethodMetadata{Code: TransactionIWifiStaIfaceReadApfPacketFilterData, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceReadApfPacketFilterData, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceReadApfPacketFilterData, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -897,13 +1019,18 @@ func (p *WifiStaIfaceProxy) ReadApfPacketFilterData(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiStaIface)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceReadApfPacketFilterData, TransactionIWifiStaIfaceReadApfPacketFilterData)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiStaIface, MethodIWifiStaIfaceReadApfPacketFilterData, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceReadApfPacketFilterData, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -935,33 +1062,35 @@ func (p *WifiStaIfaceProxy) RegisterEventCallback(
 	ctx context.Context,
 	callback IWifiStaIfaceEventCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceRegisterEventCallback, binder.MethodMetadata{Code: TransactionIWifiStaIfaceRegisterEventCallback, Signature: []string{"Landroid/hardware/wifi/IWifiStaIfaceEventCallback;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceRegisterEventCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/wifi/IWifiStaIfaceEventCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceRegisterEventCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceRegisterEventCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIWifiStaIface)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiStaIface, MethodIWifiStaIfaceRegisterEventCallback)
-	_compiledDescs := []string{
-		"Landroid/hardware/wifi/IWifiStaIfaceEventCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceRegisterEventCallback, _di, _err)
 				}
 			case 0:
@@ -971,13 +1100,7 @@ func (p *WifiStaIfaceProxy) RegisterEventCallback(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceRegisterEventCallback, TransactionIWifiStaIfaceRegisterEventCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiStaIface, MethodIWifiStaIfaceRegisterEventCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1012,6 +1135,14 @@ func (p *WifiStaIfaceProxy) SetMacAddress(
 	ctx context.Context,
 	mac []byte,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceSetMacAddress, binder.MethodMetadata{Code: TransactionIWifiStaIfaceSetMacAddress, Signature: []string{"[B"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceSetMacAddress, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceSetMacAddress, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1019,23 +1150,17 @@ func (p *WifiStaIfaceProxy) SetMacAddress(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiStaIface)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiStaIface, MethodIWifiStaIfaceSetMacAddress)
-	_compiledDescs := []string{
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if mac == nil {
 			_data.WriteInt32(0)
 		} else {
 			_data.WriteByteArray(mac)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceSetMacAddress, _di, _err)
 				}
 			case 0:
@@ -1047,13 +1172,7 @@ func (p *WifiStaIfaceProxy) SetMacAddress(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceSetMacAddress, TransactionIWifiStaIfaceSetMacAddress)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiStaIface, MethodIWifiStaIfaceSetMacAddress, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1080,6 +1199,14 @@ func (p *WifiStaIfaceProxy) SetRoamingState(
 	ctx context.Context,
 	state StaRoamingState,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceSetRoamingState, binder.MethodMetadata{Code: TransactionIWifiStaIfaceSetRoamingState, Signature: []string{"B"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceSetRoamingState, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceSetRoamingState, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1087,19 +1214,13 @@ func (p *WifiStaIfaceProxy) SetRoamingState(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiStaIface)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiStaIface, MethodIWifiStaIfaceSetRoamingState)
-	_compiledDescs := []string{
-		"B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WritePaddedByte(byte(state))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceSetRoamingState, _di, _err)
 				}
 			case 0:
@@ -1107,13 +1228,7 @@ func (p *WifiStaIfaceProxy) SetRoamingState(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceSetRoamingState, TransactionIWifiStaIfaceSetRoamingState)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiStaIface, MethodIWifiStaIfaceSetRoamingState, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1140,6 +1255,14 @@ func (p *WifiStaIfaceProxy) SetScanMode(
 	ctx context.Context,
 	enable bool,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceSetScanMode, binder.MethodMetadata{Code: TransactionIWifiStaIfaceSetScanMode, Signature: []string{"Z"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceSetScanMode, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceSetScanMode, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1147,19 +1270,13 @@ func (p *WifiStaIfaceProxy) SetScanMode(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiStaIface)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiStaIface, MethodIWifiStaIfaceSetScanMode)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(enable)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceSetScanMode, _di, _err)
 				}
 			case 0:
@@ -1167,13 +1284,7 @@ func (p *WifiStaIfaceProxy) SetScanMode(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceSetScanMode, TransactionIWifiStaIfaceSetScanMode)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiStaIface, MethodIWifiStaIfaceSetScanMode, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1201,6 +1312,14 @@ func (p *WifiStaIfaceProxy) StartBackgroundScan(
 	cmdId int32,
 	params StaBackgroundScanParameters,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceStartBackgroundScan, binder.MethodMetadata{Code: TransactionIWifiStaIfaceStartBackgroundScan, Signature: []string{"I", "Landroid/hardware/wifi/StaBackgroundScanParameters;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceStartBackgroundScan, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/hardware/wifi/StaBackgroundScanParameters;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceStartBackgroundScan, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1208,24 +1327,17 @@ func (p *WifiStaIfaceProxy) StartBackgroundScan(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiStaIface)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiStaIface, MethodIWifiStaIfaceStartBackgroundScan)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/hardware/wifi/StaBackgroundScanParameters;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(cmdId)
 		_data.WriteInt32(1)
 		if _err := params.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceStartBackgroundScan, _di, _err)
 				}
 			case 0:
@@ -1238,13 +1350,7 @@ func (p *WifiStaIfaceProxy) StartBackgroundScan(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceStartBackgroundScan, TransactionIWifiStaIfaceStartBackgroundScan)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiStaIface, MethodIWifiStaIfaceStartBackgroundScan, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1270,6 +1376,14 @@ func (p *WifiStaIfaceProxy) StartBackgroundScan(
 func (p *WifiStaIfaceProxy) StartDebugPacketFateMonitoring(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceStartDebugPacketFateMonitoring, binder.MethodMetadata{Code: TransactionIWifiStaIfaceStartDebugPacketFateMonitoring, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceStartDebugPacketFateMonitoring, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceStartDebugPacketFateMonitoring, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1277,13 +1391,18 @@ func (p *WifiStaIfaceProxy) StartDebugPacketFateMonitoring(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiStaIface)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceStartDebugPacketFateMonitoring, TransactionIWifiStaIfaceStartDebugPacketFateMonitoring)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiStaIface, MethodIWifiStaIfaceStartDebugPacketFateMonitoring, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceStartDebugPacketFateMonitoring, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1312,6 +1431,14 @@ func (p *WifiStaIfaceProxy) StartRssiMonitoring(
 	maxRssi int32,
 	minRssi int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceStartRssiMonitoring, binder.MethodMetadata{Code: TransactionIWifiStaIfaceStartRssiMonitoring, Signature: []string{"I", "I", "I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceStartRssiMonitoring, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceStartRssiMonitoring, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1319,23 +1446,15 @@ func (p *WifiStaIfaceProxy) StartRssiMonitoring(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiStaIface)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiStaIface, MethodIWifiStaIfaceStartRssiMonitoring)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(cmdId)
 		_data.WriteInt32(maxRssi)
 		_data.WriteInt32(minRssi)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceStartRssiMonitoring, _di, _err)
 				}
 			case 0:
@@ -1347,13 +1466,7 @@ func (p *WifiStaIfaceProxy) StartRssiMonitoring(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceStartRssiMonitoring, TransactionIWifiStaIfaceStartRssiMonitoring)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiStaIface, MethodIWifiStaIfaceStartRssiMonitoring, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1385,6 +1498,14 @@ func (p *WifiStaIfaceProxy) StartSendingKeepAlivePackets(
 	dstAddress []byte,
 	periodInMs int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceStartSendingKeepAlivePackets, binder.MethodMetadata{Code: TransactionIWifiStaIfaceStartSendingKeepAlivePackets, Signature: []string{"I", "[B", "C", "[B", "[B", "I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceStartSendingKeepAlivePackets, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "[B", "C", "[B", "[B", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceStartSendingKeepAlivePackets, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1392,17 +1513,7 @@ func (p *WifiStaIfaceProxy) StartSendingKeepAlivePackets(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiStaIface)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiStaIface, MethodIWifiStaIfaceStartSendingKeepAlivePackets)
-	_compiledDescs := []string{
-		"I",
-		"[B",
-		"C",
-		"[B",
-		"[B",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(cmdId)
 		if ipPacketData == nil {
 			_data.WriteInt32(0)
@@ -1422,11 +1533,10 @@ func (p *WifiStaIfaceProxy) StartSendingKeepAlivePackets(
 		}
 		_data.WriteInt32(periodInMs)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceStartSendingKeepAlivePackets, _di, _err)
 				}
 			case 0:
@@ -1456,13 +1566,7 @@ func (p *WifiStaIfaceProxy) StartSendingKeepAlivePackets(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceStartSendingKeepAlivePackets, TransactionIWifiStaIfaceStartSendingKeepAlivePackets)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiStaIface, MethodIWifiStaIfaceStartSendingKeepAlivePackets, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1489,6 +1593,14 @@ func (p *WifiStaIfaceProxy) StopBackgroundScan(
 	ctx context.Context,
 	cmdId int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceStopBackgroundScan, binder.MethodMetadata{Code: TransactionIWifiStaIfaceStopBackgroundScan, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceStopBackgroundScan, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceStopBackgroundScan, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1496,19 +1608,13 @@ func (p *WifiStaIfaceProxy) StopBackgroundScan(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiStaIface)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiStaIface, MethodIWifiStaIfaceStopBackgroundScan)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(cmdId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceStopBackgroundScan, _di, _err)
 				}
 			case 0:
@@ -1516,13 +1622,7 @@ func (p *WifiStaIfaceProxy) StopBackgroundScan(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceStopBackgroundScan, TransactionIWifiStaIfaceStopBackgroundScan)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiStaIface, MethodIWifiStaIfaceStopBackgroundScan, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1549,6 +1649,14 @@ func (p *WifiStaIfaceProxy) StopRssiMonitoring(
 	ctx context.Context,
 	cmdId int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceStopRssiMonitoring, binder.MethodMetadata{Code: TransactionIWifiStaIfaceStopRssiMonitoring, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceStopRssiMonitoring, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceStopRssiMonitoring, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1556,19 +1664,13 @@ func (p *WifiStaIfaceProxy) StopRssiMonitoring(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiStaIface)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiStaIface, MethodIWifiStaIfaceStopRssiMonitoring)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(cmdId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceStopRssiMonitoring, _di, _err)
 				}
 			case 0:
@@ -1576,13 +1678,7 @@ func (p *WifiStaIfaceProxy) StopRssiMonitoring(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceStopRssiMonitoring, TransactionIWifiStaIfaceStopRssiMonitoring)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiStaIface, MethodIWifiStaIfaceStopRssiMonitoring, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1609,6 +1705,14 @@ func (p *WifiStaIfaceProxy) StopSendingKeepAlivePackets(
 	ctx context.Context,
 	cmdId int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceStopSendingKeepAlivePackets, binder.MethodMetadata{Code: TransactionIWifiStaIfaceStopSendingKeepAlivePackets, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceStopSendingKeepAlivePackets, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceStopSendingKeepAlivePackets, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1616,19 +1720,13 @@ func (p *WifiStaIfaceProxy) StopSendingKeepAlivePackets(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiStaIface)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiStaIface, MethodIWifiStaIfaceStopSendingKeepAlivePackets)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(cmdId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceStopSendingKeepAlivePackets, _di, _err)
 				}
 			case 0:
@@ -1636,13 +1734,7 @@ func (p *WifiStaIfaceProxy) StopSendingKeepAlivePackets(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceStopSendingKeepAlivePackets, TransactionIWifiStaIfaceStopSendingKeepAlivePackets)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiStaIface, MethodIWifiStaIfaceStopSendingKeepAlivePackets, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1669,6 +1761,14 @@ func (p *WifiStaIfaceProxy) SetDtimMultiplier(
 	ctx context.Context,
 	multiplier int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceSetDtimMultiplier, binder.MethodMetadata{Code: TransactionIWifiStaIfaceSetDtimMultiplier, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceSetDtimMultiplier, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceSetDtimMultiplier, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1676,19 +1776,13 @@ func (p *WifiStaIfaceProxy) SetDtimMultiplier(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiStaIface)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiStaIface, MethodIWifiStaIfaceSetDtimMultiplier)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(multiplier)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceSetDtimMultiplier, _di, _err)
 				}
 			case 0:
@@ -1696,13 +1790,7 @@ func (p *WifiStaIfaceProxy) SetDtimMultiplier(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceSetDtimMultiplier, TransactionIWifiStaIfaceSetDtimMultiplier)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiStaIface, MethodIWifiStaIfaceSetDtimMultiplier, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1728,6 +1816,14 @@ func (p *WifiStaIfaceProxy) SetDtimMultiplier(
 func (p *WifiStaIfaceProxy) GetCachedScanData(
 	ctx context.Context,
 ) (_result CachedScanData, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceGetCachedScanData, binder.MethodMetadata{Code: TransactionIWifiStaIfaceGetCachedScanData, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceGetCachedScanData, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceGetCachedScanData, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1735,13 +1831,18 @@ func (p *WifiStaIfaceProxy) GetCachedScanData(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiStaIface)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceGetCachedScanData, TransactionIWifiStaIfaceGetCachedScanData)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiStaIface, MethodIWifiStaIfaceGetCachedScanData, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceGetCachedScanData, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1777,6 +1878,14 @@ func (p *WifiStaIfaceProxy) GetCachedScanData(
 func (p *WifiStaIfaceProxy) TwtGetCapabilities(
 	ctx context.Context,
 ) (_result TwtCapabilities, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceTwtGetCapabilities, binder.MethodMetadata{Code: TransactionIWifiStaIfaceTwtGetCapabilities, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceTwtGetCapabilities, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceTwtGetCapabilities, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1784,13 +1893,18 @@ func (p *WifiStaIfaceProxy) TwtGetCapabilities(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiStaIface)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceTwtGetCapabilities, TransactionIWifiStaIfaceTwtGetCapabilities)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiStaIface, MethodIWifiStaIfaceTwtGetCapabilities, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceTwtGetCapabilities, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1828,6 +1942,14 @@ func (p *WifiStaIfaceProxy) TwtSessionSetup(
 	cmdId int32,
 	twtRequest TwtRequest,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceTwtSessionSetup, binder.MethodMetadata{Code: TransactionIWifiStaIfaceTwtSessionSetup, Signature: []string{"I", "Landroid/hardware/wifi/TwtRequest;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceTwtSessionSetup, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/hardware/wifi/TwtRequest;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceTwtSessionSetup, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1835,24 +1957,17 @@ func (p *WifiStaIfaceProxy) TwtSessionSetup(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiStaIface)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiStaIface, MethodIWifiStaIfaceTwtSessionSetup)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/hardware/wifi/TwtRequest;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(cmdId)
 		_data.WriteInt32(1)
 		if _err := twtRequest.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceTwtSessionSetup, _di, _err)
 				}
 			case 0:
@@ -1865,13 +1980,7 @@ func (p *WifiStaIfaceProxy) TwtSessionSetup(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceTwtSessionSetup, TransactionIWifiStaIfaceTwtSessionSetup)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiStaIface, MethodIWifiStaIfaceTwtSessionSetup, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1900,6 +2009,14 @@ func (p *WifiStaIfaceProxy) TwtSessionUpdate(
 	sessionId int32,
 	twtRequest TwtRequest,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceTwtSessionUpdate, binder.MethodMetadata{Code: TransactionIWifiStaIfaceTwtSessionUpdate, Signature: []string{"I", "I", "Landroid/hardware/wifi/TwtRequest;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceTwtSessionUpdate, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Landroid/hardware/wifi/TwtRequest;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceTwtSessionUpdate, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1907,14 +2024,7 @@ func (p *WifiStaIfaceProxy) TwtSessionUpdate(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiStaIface)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiStaIface, MethodIWifiStaIfaceTwtSessionUpdate)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"Landroid/hardware/wifi/TwtRequest;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(cmdId)
 		_data.WriteInt32(sessionId)
 		_data.WriteInt32(1)
@@ -1922,11 +2032,10 @@ func (p *WifiStaIfaceProxy) TwtSessionUpdate(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceTwtSessionUpdate, _di, _err)
 				}
 			case 0:
@@ -1941,13 +2050,7 @@ func (p *WifiStaIfaceProxy) TwtSessionUpdate(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceTwtSessionUpdate, TransactionIWifiStaIfaceTwtSessionUpdate)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiStaIface, MethodIWifiStaIfaceTwtSessionUpdate, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1975,6 +2078,14 @@ func (p *WifiStaIfaceProxy) TwtSessionSuspend(
 	cmdId int32,
 	sessionId int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceTwtSessionSuspend, binder.MethodMetadata{Code: TransactionIWifiStaIfaceTwtSessionSuspend, Signature: []string{"I", "I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceTwtSessionSuspend, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceTwtSessionSuspend, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1982,21 +2093,14 @@ func (p *WifiStaIfaceProxy) TwtSessionSuspend(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiStaIface)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiStaIface, MethodIWifiStaIfaceTwtSessionSuspend)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(cmdId)
 		_data.WriteInt32(sessionId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceTwtSessionSuspend, _di, _err)
 				}
 			case 0:
@@ -2006,13 +2110,7 @@ func (p *WifiStaIfaceProxy) TwtSessionSuspend(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceTwtSessionSuspend, TransactionIWifiStaIfaceTwtSessionSuspend)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiStaIface, MethodIWifiStaIfaceTwtSessionSuspend, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2040,6 +2138,14 @@ func (p *WifiStaIfaceProxy) TwtSessionResume(
 	cmdId int32,
 	sessionId int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceTwtSessionResume, binder.MethodMetadata{Code: TransactionIWifiStaIfaceTwtSessionResume, Signature: []string{"I", "I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceTwtSessionResume, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceTwtSessionResume, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2047,21 +2153,14 @@ func (p *WifiStaIfaceProxy) TwtSessionResume(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiStaIface)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiStaIface, MethodIWifiStaIfaceTwtSessionResume)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(cmdId)
 		_data.WriteInt32(sessionId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceTwtSessionResume, _di, _err)
 				}
 			case 0:
@@ -2071,13 +2170,7 @@ func (p *WifiStaIfaceProxy) TwtSessionResume(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceTwtSessionResume, TransactionIWifiStaIfaceTwtSessionResume)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiStaIface, MethodIWifiStaIfaceTwtSessionResume, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2105,6 +2198,14 @@ func (p *WifiStaIfaceProxy) TwtSessionTeardown(
 	cmdId int32,
 	sessionId int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceTwtSessionTeardown, binder.MethodMetadata{Code: TransactionIWifiStaIfaceTwtSessionTeardown, Signature: []string{"I", "I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceTwtSessionTeardown, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceTwtSessionTeardown, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2112,21 +2213,14 @@ func (p *WifiStaIfaceProxy) TwtSessionTeardown(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiStaIface)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiStaIface, MethodIWifiStaIfaceTwtSessionTeardown)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(cmdId)
 		_data.WriteInt32(sessionId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceTwtSessionTeardown, _di, _err)
 				}
 			case 0:
@@ -2136,13 +2230,7 @@ func (p *WifiStaIfaceProxy) TwtSessionTeardown(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceTwtSessionTeardown, TransactionIWifiStaIfaceTwtSessionTeardown)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiStaIface, MethodIWifiStaIfaceTwtSessionTeardown, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2170,6 +2258,14 @@ func (p *WifiStaIfaceProxy) TwtSessionGetStats(
 	cmdId int32,
 	sessionId int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceTwtSessionGetStats, binder.MethodMetadata{Code: TransactionIWifiStaIfaceTwtSessionGetStats, Signature: []string{"I", "I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceTwtSessionGetStats, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceTwtSessionGetStats, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2177,21 +2273,14 @@ func (p *WifiStaIfaceProxy) TwtSessionGetStats(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiStaIface)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiStaIface, MethodIWifiStaIfaceTwtSessionGetStats)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(cmdId)
 		_data.WriteInt32(sessionId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiStaIface+"."+MethodIWifiStaIfaceTwtSessionGetStats, _di, _err)
 				}
 			case 0:
@@ -2201,13 +2290,7 @@ func (p *WifiStaIfaceProxy) TwtSessionGetStats(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWifiStaIface, MethodIWifiStaIfaceTwtSessionGetStats, TransactionIWifiStaIfaceTwtSessionGetStats)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiStaIface, MethodIWifiStaIfaceTwtSessionGetStats, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2238,9 +2321,99 @@ type WifiStaIfaceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*WifiStaIfaceStub)(nil)
+var _ binder.MethodResolver = (*WifiStaIfaceStub)(nil)
 
 func (s *WifiStaIfaceStub) Descriptor() string {
 	return DescriptorIWifiStaIface
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*WifiStaIfaceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIWifiStaIface {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIWifiStaIface, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIWifiStaIfaceGetName:
+		return binder.MethodMetadata{Code: TransactionIWifiStaIfaceGetName, Signature: []string{}}, nil
+	case MethodIWifiStaIfaceConfigureRoaming:
+		return binder.MethodMetadata{Code: TransactionIWifiStaIfaceConfigureRoaming, Signature: []string{"Landroid/hardware/wifi/StaRoamingConfig;"}}, nil
+	case MethodIWifiStaIfaceDisableLinkLayerStatsCollection:
+		return binder.MethodMetadata{Code: TransactionIWifiStaIfaceDisableLinkLayerStatsCollection, Signature: []string{}}, nil
+	case MethodIWifiStaIfaceEnableLinkLayerStatsCollection:
+		return binder.MethodMetadata{Code: TransactionIWifiStaIfaceEnableLinkLayerStatsCollection, Signature: []string{"Z"}}, nil
+	case MethodIWifiStaIfaceEnableNdOffload:
+		return binder.MethodMetadata{Code: TransactionIWifiStaIfaceEnableNdOffload, Signature: []string{"Z"}}, nil
+	case MethodIWifiStaIfaceGetApfPacketFilterCapabilities:
+		return binder.MethodMetadata{Code: TransactionIWifiStaIfaceGetApfPacketFilterCapabilities, Signature: []string{}}, nil
+	case MethodIWifiStaIfaceGetBackgroundScanCapabilities:
+		return binder.MethodMetadata{Code: TransactionIWifiStaIfaceGetBackgroundScanCapabilities, Signature: []string{}}, nil
+	case MethodIWifiStaIfaceGetFeatureSet:
+		return binder.MethodMetadata{Code: TransactionIWifiStaIfaceGetFeatureSet, Signature: []string{}}, nil
+	case MethodIWifiStaIfaceGetDebugRxPacketFates:
+		return binder.MethodMetadata{Code: TransactionIWifiStaIfaceGetDebugRxPacketFates, Signature: []string{}}, nil
+	case MethodIWifiStaIfaceGetDebugTxPacketFates:
+		return binder.MethodMetadata{Code: TransactionIWifiStaIfaceGetDebugTxPacketFates, Signature: []string{}}, nil
+	case MethodIWifiStaIfaceGetFactoryMacAddress:
+		return binder.MethodMetadata{Code: TransactionIWifiStaIfaceGetFactoryMacAddress, Signature: []string{}}, nil
+	case MethodIWifiStaIfaceGetLinkLayerStats:
+		return binder.MethodMetadata{Code: TransactionIWifiStaIfaceGetLinkLayerStats, Signature: []string{}}, nil
+	case MethodIWifiStaIfaceGetRoamingCapabilities:
+		return binder.MethodMetadata{Code: TransactionIWifiStaIfaceGetRoamingCapabilities, Signature: []string{}}, nil
+	case MethodIWifiStaIfaceInstallApfPacketFilter:
+		return binder.MethodMetadata{Code: TransactionIWifiStaIfaceInstallApfPacketFilter, Signature: []string{"[B"}}, nil
+	case MethodIWifiStaIfaceReadApfPacketFilterData:
+		return binder.MethodMetadata{Code: TransactionIWifiStaIfaceReadApfPacketFilterData, Signature: []string{}}, nil
+	case MethodIWifiStaIfaceRegisterEventCallback:
+		return binder.MethodMetadata{Code: TransactionIWifiStaIfaceRegisterEventCallback, Signature: []string{"Landroid/hardware/wifi/IWifiStaIfaceEventCallback;"}}, nil
+	case MethodIWifiStaIfaceSetMacAddress:
+		return binder.MethodMetadata{Code: TransactionIWifiStaIfaceSetMacAddress, Signature: []string{"[B"}}, nil
+	case MethodIWifiStaIfaceSetRoamingState:
+		return binder.MethodMetadata{Code: TransactionIWifiStaIfaceSetRoamingState, Signature: []string{"B"}}, nil
+	case MethodIWifiStaIfaceSetScanMode:
+		return binder.MethodMetadata{Code: TransactionIWifiStaIfaceSetScanMode, Signature: []string{"Z"}}, nil
+	case MethodIWifiStaIfaceStartBackgroundScan:
+		return binder.MethodMetadata{Code: TransactionIWifiStaIfaceStartBackgroundScan, Signature: []string{"I", "Landroid/hardware/wifi/StaBackgroundScanParameters;"}}, nil
+	case MethodIWifiStaIfaceStartDebugPacketFateMonitoring:
+		return binder.MethodMetadata{Code: TransactionIWifiStaIfaceStartDebugPacketFateMonitoring, Signature: []string{}}, nil
+	case MethodIWifiStaIfaceStartRssiMonitoring:
+		return binder.MethodMetadata{Code: TransactionIWifiStaIfaceStartRssiMonitoring, Signature: []string{"I", "I", "I"}}, nil
+	case MethodIWifiStaIfaceStartSendingKeepAlivePackets:
+		return binder.MethodMetadata{Code: TransactionIWifiStaIfaceStartSendingKeepAlivePackets, Signature: []string{"I", "[B", "C", "[B", "[B", "I"}}, nil
+	case MethodIWifiStaIfaceStopBackgroundScan:
+		return binder.MethodMetadata{Code: TransactionIWifiStaIfaceStopBackgroundScan, Signature: []string{"I"}}, nil
+	case MethodIWifiStaIfaceStopRssiMonitoring:
+		return binder.MethodMetadata{Code: TransactionIWifiStaIfaceStopRssiMonitoring, Signature: []string{"I"}}, nil
+	case MethodIWifiStaIfaceStopSendingKeepAlivePackets:
+		return binder.MethodMetadata{Code: TransactionIWifiStaIfaceStopSendingKeepAlivePackets, Signature: []string{"I"}}, nil
+	case MethodIWifiStaIfaceSetDtimMultiplier:
+		return binder.MethodMetadata{Code: TransactionIWifiStaIfaceSetDtimMultiplier, Signature: []string{"I"}}, nil
+	case MethodIWifiStaIfaceGetCachedScanData:
+		return binder.MethodMetadata{Code: TransactionIWifiStaIfaceGetCachedScanData, Signature: []string{}}, nil
+	case MethodIWifiStaIfaceTwtGetCapabilities:
+		return binder.MethodMetadata{Code: TransactionIWifiStaIfaceTwtGetCapabilities, Signature: []string{}}, nil
+	case MethodIWifiStaIfaceTwtSessionSetup:
+		return binder.MethodMetadata{Code: TransactionIWifiStaIfaceTwtSessionSetup, Signature: []string{"I", "Landroid/hardware/wifi/TwtRequest;"}}, nil
+	case MethodIWifiStaIfaceTwtSessionUpdate:
+		return binder.MethodMetadata{Code: TransactionIWifiStaIfaceTwtSessionUpdate, Signature: []string{"I", "I", "Landroid/hardware/wifi/TwtRequest;"}}, nil
+	case MethodIWifiStaIfaceTwtSessionSuspend:
+		return binder.MethodMetadata{Code: TransactionIWifiStaIfaceTwtSessionSuspend, Signature: []string{"I", "I"}}, nil
+	case MethodIWifiStaIfaceTwtSessionResume:
+		return binder.MethodMetadata{Code: TransactionIWifiStaIfaceTwtSessionResume, Signature: []string{"I", "I"}}, nil
+	case MethodIWifiStaIfaceTwtSessionTeardown:
+		return binder.MethodMetadata{Code: TransactionIWifiStaIfaceTwtSessionTeardown, Signature: []string{"I", "I"}}, nil
+	case MethodIWifiStaIfaceTwtSessionGetStats:
+		return binder.MethodMetadata{Code: TransactionIWifiStaIfaceTwtSessionGetStats, Signature: []string{"I", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *WifiStaIfaceStub) OnTransaction(

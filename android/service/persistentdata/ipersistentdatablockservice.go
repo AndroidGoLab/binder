@@ -80,6 +80,14 @@ func (p *PersistentDataBlockServiceProxy) Write(
 	ctx context.Context,
 	data []byte,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceWrite)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceWrite, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceWrite, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -87,19 +95,13 @@ func (p *PersistentDataBlockServiceProxy) Write(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPersistentDataBlockService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceWrite)
-	_compiledDescs := []string{
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteByteArray(data)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceWrite, _di, _err)
 				}
 			case 0:
@@ -107,13 +109,7 @@ func (p *PersistentDataBlockServiceProxy) Write(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceWrite)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceWrite, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -144,6 +140,14 @@ func (p *PersistentDataBlockServiceProxy) Write(
 func (p *PersistentDataBlockServiceProxy) Read(
 	ctx context.Context,
 ) (_result []byte, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceRead)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceRead, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceRead, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -151,13 +155,18 @@ func (p *PersistentDataBlockServiceProxy) Read(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPersistentDataBlockService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceRead)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceRead, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceRead, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -188,6 +197,14 @@ func (p *PersistentDataBlockServiceProxy) Read(
 func (p *PersistentDataBlockServiceProxy) Wipe(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceWipe)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceWipe, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceWipe, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -195,13 +212,18 @@ func (p *PersistentDataBlockServiceProxy) Wipe(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPersistentDataBlockService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceWipe)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceWipe, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceWipe, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -227,6 +249,14 @@ func (p *PersistentDataBlockServiceProxy) Wipe(
 func (p *PersistentDataBlockServiceProxy) GetDataBlockSize(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceGetDataBlockSize)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetDataBlockSize, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetDataBlockSize, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -234,13 +264,18 @@ func (p *PersistentDataBlockServiceProxy) GetDataBlockSize(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPersistentDataBlockService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceGetDataBlockSize)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceGetDataBlockSize, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetDataBlockSize, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -271,6 +306,14 @@ func (p *PersistentDataBlockServiceProxy) GetDataBlockSize(
 func (p *PersistentDataBlockServiceProxy) GetMaximumDataBlockSize(
 	ctx context.Context,
 ) (_result int64, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceGetMaximumDataBlockSize)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetMaximumDataBlockSize, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetMaximumDataBlockSize, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -278,13 +321,18 @@ func (p *PersistentDataBlockServiceProxy) GetMaximumDataBlockSize(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPersistentDataBlockService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceGetMaximumDataBlockSize)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceGetMaximumDataBlockSize, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetMaximumDataBlockSize, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -316,6 +364,14 @@ func (p *PersistentDataBlockServiceProxy) SetOemUnlockEnabled(
 	ctx context.Context,
 	enabled bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceSetOemUnlockEnabled)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceSetOemUnlockEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceSetOemUnlockEnabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -323,19 +379,13 @@ func (p *PersistentDataBlockServiceProxy) SetOemUnlockEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPersistentDataBlockService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceSetOemUnlockEnabled)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceSetOemUnlockEnabled, _di, _err)
 				}
 			case 0:
@@ -343,13 +393,7 @@ func (p *PersistentDataBlockServiceProxy) SetOemUnlockEnabled(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceSetOemUnlockEnabled)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceSetOemUnlockEnabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -375,6 +419,14 @@ func (p *PersistentDataBlockServiceProxy) SetOemUnlockEnabled(
 func (p *PersistentDataBlockServiceProxy) GetOemUnlockEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceGetOemUnlockEnabled)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetOemUnlockEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetOemUnlockEnabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -382,13 +434,18 @@ func (p *PersistentDataBlockServiceProxy) GetOemUnlockEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPersistentDataBlockService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceGetOemUnlockEnabled)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceGetOemUnlockEnabled, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetOemUnlockEnabled, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -419,6 +476,14 @@ func (p *PersistentDataBlockServiceProxy) GetOemUnlockEnabled(
 func (p *PersistentDataBlockServiceProxy) GetFlashLockState(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceGetFlashLockState)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetFlashLockState, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetFlashLockState, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -426,13 +491,18 @@ func (p *PersistentDataBlockServiceProxy) GetFlashLockState(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPersistentDataBlockService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceGetFlashLockState)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceGetFlashLockState, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetFlashLockState, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -463,6 +533,14 @@ func (p *PersistentDataBlockServiceProxy) GetFlashLockState(
 func (p *PersistentDataBlockServiceProxy) HasFrpCredentialHandle(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceHasFrpCredentialHandle)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceHasFrpCredentialHandle, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceHasFrpCredentialHandle, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -470,13 +548,18 @@ func (p *PersistentDataBlockServiceProxy) HasFrpCredentialHandle(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPersistentDataBlockService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceHasFrpCredentialHandle)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceHasFrpCredentialHandle, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceHasFrpCredentialHandle, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -507,6 +590,14 @@ func (p *PersistentDataBlockServiceProxy) HasFrpCredentialHandle(
 func (p *PersistentDataBlockServiceProxy) GetPersistentDataPackageName(
 	ctx context.Context,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceGetPersistentDataPackageName)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetPersistentDataPackageName, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetPersistentDataPackageName, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -514,13 +605,18 @@ func (p *PersistentDataBlockServiceProxy) GetPersistentDataPackageName(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPersistentDataBlockService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceGetPersistentDataPackageName)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceGetPersistentDataPackageName, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceGetPersistentDataPackageName, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -551,6 +647,14 @@ func (p *PersistentDataBlockServiceProxy) GetPersistentDataPackageName(
 func (p *PersistentDataBlockServiceProxy) IsFactoryResetProtectionActive(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceIsFactoryResetProtectionActive)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceIsFactoryResetProtectionActive, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceIsFactoryResetProtectionActive, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -558,13 +662,18 @@ func (p *PersistentDataBlockServiceProxy) IsFactoryResetProtectionActive(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPersistentDataBlockService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceIsFactoryResetProtectionActive)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceIsFactoryResetProtectionActive, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceIsFactoryResetProtectionActive, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -596,6 +705,14 @@ func (p *PersistentDataBlockServiceProxy) DeactivateFactoryResetProtection(
 	ctx context.Context,
 	secret []byte,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceDeactivateFactoryResetProtection)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceDeactivateFactoryResetProtection, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceDeactivateFactoryResetProtection, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -603,19 +720,13 @@ func (p *PersistentDataBlockServiceProxy) DeactivateFactoryResetProtection(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPersistentDataBlockService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceDeactivateFactoryResetProtection)
-	_compiledDescs := []string{
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteByteArray(secret)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceDeactivateFactoryResetProtection, _di, _err)
 				}
 			case 0:
@@ -623,13 +734,7 @@ func (p *PersistentDataBlockServiceProxy) DeactivateFactoryResetProtection(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceDeactivateFactoryResetProtection)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceDeactivateFactoryResetProtection, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -661,6 +766,14 @@ func (p *PersistentDataBlockServiceProxy) SetFactoryResetProtectionSecret(
 	ctx context.Context,
 	secret []byte,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceSetFactoryResetProtectionSecret)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceSetFactoryResetProtectionSecret, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceSetFactoryResetProtectionSecret, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -668,19 +781,13 @@ func (p *PersistentDataBlockServiceProxy) SetFactoryResetProtectionSecret(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPersistentDataBlockService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceSetFactoryResetProtectionSecret)
-	_compiledDescs := []string{
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteByteArray(secret)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPersistentDataBlockService+"."+MethodIPersistentDataBlockServiceSetFactoryResetProtectionSecret, _di, _err)
 				}
 			case 0:
@@ -688,13 +795,7 @@ func (p *PersistentDataBlockServiceProxy) SetFactoryResetProtectionSecret(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceSetFactoryResetProtectionSecret)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPersistentDataBlockService, MethodIPersistentDataBlockServiceSetFactoryResetProtectionSecret, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -730,9 +831,55 @@ type PersistentDataBlockServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*PersistentDataBlockServiceStub)(nil)
+var _ binder.MethodResolver = (*PersistentDataBlockServiceStub)(nil)
 
 func (s *PersistentDataBlockServiceStub) Descriptor() string {
 	return DescriptorIPersistentDataBlockService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*PersistentDataBlockServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIPersistentDataBlockService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIPersistentDataBlockService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIPersistentDataBlockServiceWrite:
+		return binder.MethodMetadata{Code: TransactionIPersistentDataBlockServiceWrite, Signature: []string{"[B"}}, nil
+	case MethodIPersistentDataBlockServiceRead:
+		return binder.MethodMetadata{Code: TransactionIPersistentDataBlockServiceRead, Signature: []string{}}, nil
+	case MethodIPersistentDataBlockServiceWipe:
+		return binder.MethodMetadata{Code: TransactionIPersistentDataBlockServiceWipe, Signature: []string{}}, nil
+	case MethodIPersistentDataBlockServiceGetDataBlockSize:
+		return binder.MethodMetadata{Code: TransactionIPersistentDataBlockServiceGetDataBlockSize, Signature: []string{}}, nil
+	case MethodIPersistentDataBlockServiceGetMaximumDataBlockSize:
+		return binder.MethodMetadata{Code: TransactionIPersistentDataBlockServiceGetMaximumDataBlockSize, Signature: []string{}}, nil
+	case MethodIPersistentDataBlockServiceSetOemUnlockEnabled:
+		return binder.MethodMetadata{Code: TransactionIPersistentDataBlockServiceSetOemUnlockEnabled, Signature: []string{"Z"}}, nil
+	case MethodIPersistentDataBlockServiceGetOemUnlockEnabled:
+		return binder.MethodMetadata{Code: TransactionIPersistentDataBlockServiceGetOemUnlockEnabled, Signature: []string{}}, nil
+	case MethodIPersistentDataBlockServiceGetFlashLockState:
+		return binder.MethodMetadata{Code: TransactionIPersistentDataBlockServiceGetFlashLockState, Signature: []string{}}, nil
+	case MethodIPersistentDataBlockServiceHasFrpCredentialHandle:
+		return binder.MethodMetadata{Code: TransactionIPersistentDataBlockServiceHasFrpCredentialHandle, Signature: []string{}}, nil
+	case MethodIPersistentDataBlockServiceGetPersistentDataPackageName:
+		return binder.MethodMetadata{Code: TransactionIPersistentDataBlockServiceGetPersistentDataPackageName, Signature: []string{}}, nil
+	case MethodIPersistentDataBlockServiceIsFactoryResetProtectionActive:
+		return binder.MethodMetadata{Code: TransactionIPersistentDataBlockServiceIsFactoryResetProtectionActive, Signature: []string{}}, nil
+	case MethodIPersistentDataBlockServiceDeactivateFactoryResetProtection:
+		return binder.MethodMetadata{Code: TransactionIPersistentDataBlockServiceDeactivateFactoryResetProtection, Signature: []string{"[B"}}, nil
+	case MethodIPersistentDataBlockServiceSetFactoryResetProtectionSecret:
+		return binder.MethodMetadata{Code: TransactionIPersistentDataBlockServiceSetFactoryResetProtectionSecret, Signature: []string{"[B"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *PersistentDataBlockServiceStub) OnTransaction(

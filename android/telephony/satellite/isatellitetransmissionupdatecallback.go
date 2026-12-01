@@ -53,6 +53,14 @@ func (p *SatelliteTransmissionUpdateCallbackProxy) OnSendDatagramStateChanged(
 	sendPendingCount int32,
 	errorCode int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISatelliteTransmissionUpdateCallback, MethodISatelliteTransmissionUpdateCallbackOnSendDatagramStateChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISatelliteTransmissionUpdateCallback+"."+MethodISatelliteTransmissionUpdateCallbackOnSendDatagramStateChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISatelliteTransmissionUpdateCallback+"."+MethodISatelliteTransmissionUpdateCallbackOnSendDatagramStateChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -60,25 +68,16 @@ func (p *SatelliteTransmissionUpdateCallbackProxy) OnSendDatagramStateChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISatelliteTransmissionUpdateCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatelliteTransmissionUpdateCallback, MethodISatelliteTransmissionUpdateCallbackOnSendDatagramStateChanged)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(datagramType)
 		_data.WriteInt32(state)
 		_data.WriteInt32(sendPendingCount)
 		_data.WriteInt32(errorCode)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISatelliteTransmissionUpdateCallback+"."+MethodISatelliteTransmissionUpdateCallbackOnSendDatagramStateChanged, _di, _err)
 				}
 			case 0:
@@ -92,13 +91,7 @@ func (p *SatelliteTransmissionUpdateCallbackProxy) OnSendDatagramStateChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatelliteTransmissionUpdateCallback, MethodISatelliteTransmissionUpdateCallbackOnSendDatagramStateChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatelliteTransmissionUpdateCallback, MethodISatelliteTransmissionUpdateCallbackOnSendDatagramStateChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -116,6 +109,14 @@ func (p *SatelliteTransmissionUpdateCallbackProxy) OnReceiveDatagramStateChanged
 	receivePendingCount int32,
 	errorCode int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISatelliteTransmissionUpdateCallback, MethodISatelliteTransmissionUpdateCallbackOnReceiveDatagramStateChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISatelliteTransmissionUpdateCallback+"."+MethodISatelliteTransmissionUpdateCallbackOnReceiveDatagramStateChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISatelliteTransmissionUpdateCallback+"."+MethodISatelliteTransmissionUpdateCallbackOnReceiveDatagramStateChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -123,23 +124,15 @@ func (p *SatelliteTransmissionUpdateCallbackProxy) OnReceiveDatagramStateChanged
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISatelliteTransmissionUpdateCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatelliteTransmissionUpdateCallback, MethodISatelliteTransmissionUpdateCallbackOnReceiveDatagramStateChanged)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(state)
 		_data.WriteInt32(receivePendingCount)
 		_data.WriteInt32(errorCode)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISatelliteTransmissionUpdateCallback+"."+MethodISatelliteTransmissionUpdateCallbackOnReceiveDatagramStateChanged, _di, _err)
 				}
 			case 0:
@@ -151,13 +144,7 @@ func (p *SatelliteTransmissionUpdateCallbackProxy) OnReceiveDatagramStateChanged
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatelliteTransmissionUpdateCallback, MethodISatelliteTransmissionUpdateCallbackOnReceiveDatagramStateChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatelliteTransmissionUpdateCallback, MethodISatelliteTransmissionUpdateCallbackOnReceiveDatagramStateChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -173,6 +160,14 @@ func (p *SatelliteTransmissionUpdateCallbackProxy) OnSatellitePositionChanged(
 	ctx context.Context,
 	pointingInfo PointingInfo,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISatelliteTransmissionUpdateCallback, MethodISatelliteTransmissionUpdateCallbackOnSatellitePositionChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISatelliteTransmissionUpdateCallback+"."+MethodISatelliteTransmissionUpdateCallbackOnSatellitePositionChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/satellite/PointingInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISatelliteTransmissionUpdateCallback+"."+MethodISatelliteTransmissionUpdateCallbackOnSatellitePositionChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -180,22 +175,16 @@ func (p *SatelliteTransmissionUpdateCallbackProxy) OnSatellitePositionChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISatelliteTransmissionUpdateCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatelliteTransmissionUpdateCallback, MethodISatelliteTransmissionUpdateCallbackOnSatellitePositionChanged)
-	_compiledDescs := []string{
-		"Landroid/telephony/satellite/PointingInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := pointingInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISatelliteTransmissionUpdateCallback+"."+MethodISatelliteTransmissionUpdateCallbackOnSatellitePositionChanged, _di, _err)
 				}
 			case 0:
@@ -206,13 +195,7 @@ func (p *SatelliteTransmissionUpdateCallbackProxy) OnSatellitePositionChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatelliteTransmissionUpdateCallback, MethodISatelliteTransmissionUpdateCallbackOnSatellitePositionChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatelliteTransmissionUpdateCallback, MethodISatelliteTransmissionUpdateCallbackOnSatellitePositionChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -232,9 +215,35 @@ type SatelliteTransmissionUpdateCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SatelliteTransmissionUpdateCallbackStub)(nil)
+var _ binder.MethodResolver = (*SatelliteTransmissionUpdateCallbackStub)(nil)
 
 func (s *SatelliteTransmissionUpdateCallbackStub) Descriptor() string {
 	return DescriptorISatelliteTransmissionUpdateCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SatelliteTransmissionUpdateCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISatelliteTransmissionUpdateCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISatelliteTransmissionUpdateCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISatelliteTransmissionUpdateCallbackOnSendDatagramStateChanged:
+		return binder.MethodMetadata{Code: TransactionISatelliteTransmissionUpdateCallbackOnSendDatagramStateChanged, Signature: []string{"I", "I", "I", "I"}}, nil
+	case MethodISatelliteTransmissionUpdateCallbackOnReceiveDatagramStateChanged:
+		return binder.MethodMetadata{Code: TransactionISatelliteTransmissionUpdateCallbackOnReceiveDatagramStateChanged, Signature: []string{"I", "I", "I"}}, nil
+	case MethodISatelliteTransmissionUpdateCallbackOnSatellitePositionChanged:
+		return binder.MethodMetadata{Code: TransactionISatelliteTransmissionUpdateCallbackOnSatellitePositionChanged, Signature: []string{"Landroid/telephony/satellite/PointingInfo;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SatelliteTransmissionUpdateCallbackStub) OnTransaction(

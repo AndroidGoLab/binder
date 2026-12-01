@@ -158,6 +158,14 @@ func (p *DrmPluginProxy) CloseSession(
 	ctx context.Context,
 	sessionId []byte,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginCloseSession, binder.MethodMetadata{Code: TransactionIDrmPluginCloseSession, Signature: []string{"[B"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginCloseSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginCloseSession, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -165,23 +173,17 @@ func (p *DrmPluginProxy) CloseSession(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDrmPlugin, MethodIDrmPluginCloseSession)
-	_compiledDescs := []string{
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if sessionId == nil {
 			_data.WriteInt32(0)
 		} else {
 			_data.WriteByteArray(sessionId)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginCloseSession, _di, _err)
 				}
 			case 0:
@@ -193,13 +195,7 @@ func (p *DrmPluginProxy) CloseSession(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginCloseSession, TransactionIDrmPluginCloseSession)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginCloseSession, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -229,6 +225,14 @@ func (p *DrmPluginProxy) Decrypt(
 	input []byte,
 	iv []byte,
 ) (_result []byte, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginDecrypt, binder.MethodMetadata{Code: TransactionIDrmPluginDecrypt, Signature: []string{"[B", "[B", "[B", "[B"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginDecrypt, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "[B", "[B", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginDecrypt, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -236,15 +240,7 @@ func (p *DrmPluginProxy) Decrypt(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDrmPlugin, MethodIDrmPluginDecrypt)
-	_compiledDescs := []string{
-		"[B",
-		"[B",
-		"[B",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if sessionId == nil {
 			_data.WriteInt32(0)
 		} else {
@@ -266,11 +262,10 @@ func (p *DrmPluginProxy) Decrypt(
 			_data.WriteByteArray(iv)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginDecrypt, _di, _err)
 				}
 			case 0:
@@ -300,13 +295,7 @@ func (p *DrmPluginProxy) Decrypt(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginDecrypt, TransactionIDrmPluginDecrypt)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginDecrypt, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -341,6 +330,14 @@ func (p *DrmPluginProxy) Encrypt(
 	input []byte,
 	iv []byte,
 ) (_result []byte, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginEncrypt, binder.MethodMetadata{Code: TransactionIDrmPluginEncrypt, Signature: []string{"[B", "[B", "[B", "[B"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginEncrypt, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "[B", "[B", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginEncrypt, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -348,15 +345,7 @@ func (p *DrmPluginProxy) Encrypt(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDrmPlugin, MethodIDrmPluginEncrypt)
-	_compiledDescs := []string{
-		"[B",
-		"[B",
-		"[B",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if sessionId == nil {
 			_data.WriteInt32(0)
 		} else {
@@ -378,11 +367,10 @@ func (p *DrmPluginProxy) Encrypt(
 			_data.WriteByteArray(iv)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginEncrypt, _di, _err)
 				}
 			case 0:
@@ -412,13 +400,7 @@ func (p *DrmPluginProxy) Encrypt(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginEncrypt, TransactionIDrmPluginEncrypt)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginEncrypt, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -449,6 +431,14 @@ func (p *DrmPluginProxy) Encrypt(
 func (p *DrmPluginProxy) GetHdcpLevels(
 	ctx context.Context,
 ) (_result HdcpLevels, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetHdcpLevels, binder.MethodMetadata{Code: TransactionIDrmPluginGetHdcpLevels, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetHdcpLevels, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetHdcpLevels, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -456,13 +446,18 @@ func (p *DrmPluginProxy) GetHdcpLevels(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetHdcpLevels, TransactionIDrmPluginGetHdcpLevels)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginGetHdcpLevels, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetHdcpLevels, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -503,6 +498,14 @@ func (p *DrmPluginProxy) GetKeyRequest(
 	keyType KeyType,
 	optionalParameters []KeyValue,
 ) (_result KeyRequest, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetKeyRequest, binder.MethodMetadata{Code: TransactionIDrmPluginGetKeyRequest, Signature: []string{"[B", "[B", "Ljava/lang/String;", "I", "[Landroid/hardware/drm/KeyValue;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetKeyRequest, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "[B", "Ljava/lang/String;", "I", "[Landroid/hardware/drm/KeyValue;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetKeyRequest, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -510,16 +513,7 @@ func (p *DrmPluginProxy) GetKeyRequest(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDrmPlugin, MethodIDrmPluginGetKeyRequest)
-	_compiledDescs := []string{
-		"[B",
-		"[B",
-		"Ljava/lang/String;",
-		"I",
-		"[Landroid/hardware/drm/KeyValue;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if scope == nil {
 			_data.WriteInt32(0)
 		} else {
@@ -542,11 +536,10 @@ func (p *DrmPluginProxy) GetKeyRequest(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetKeyRequest, _di, _err)
 				}
 			case 0:
@@ -578,13 +571,7 @@ func (p *DrmPluginProxy) GetKeyRequest(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetKeyRequest, TransactionIDrmPluginGetKeyRequest)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginGetKeyRequest, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -620,6 +607,14 @@ func (p *DrmPluginProxy) GetKeyRequest(
 func (p *DrmPluginProxy) GetLogMessages(
 	ctx context.Context,
 ) (_result []LogMessage, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetLogMessages, binder.MethodMetadata{Code: TransactionIDrmPluginGetLogMessages, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetLogMessages, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetLogMessages, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -627,13 +622,18 @@ func (p *DrmPluginProxy) GetLogMessages(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetLogMessages, TransactionIDrmPluginGetLogMessages)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginGetLogMessages, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetLogMessages, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -682,6 +682,14 @@ func (p *DrmPluginProxy) GetLogMessages(
 func (p *DrmPluginProxy) GetMetrics(
 	ctx context.Context,
 ) (_result []DrmMetricGroup, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetMetrics, binder.MethodMetadata{Code: TransactionIDrmPluginGetMetrics, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetMetrics, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetMetrics, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -689,13 +697,18 @@ func (p *DrmPluginProxy) GetMetrics(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetMetrics, TransactionIDrmPluginGetMetrics)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginGetMetrics, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetMetrics, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -744,6 +757,14 @@ func (p *DrmPluginProxy) GetMetrics(
 func (p *DrmPluginProxy) GetNumberOfSessions(
 	ctx context.Context,
 ) (_result NumberOfSessions, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetNumberOfSessions, binder.MethodMetadata{Code: TransactionIDrmPluginGetNumberOfSessions, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetNumberOfSessions, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetNumberOfSessions, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -751,13 +772,18 @@ func (p *DrmPluginProxy) GetNumberOfSessions(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetNumberOfSessions, TransactionIDrmPluginGetNumberOfSessions)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginGetNumberOfSessions, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetNumberOfSessions, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -793,6 +819,14 @@ func (p *DrmPluginProxy) GetNumberOfSessions(
 func (p *DrmPluginProxy) GetOfflineLicenseKeySetIds(
 	ctx context.Context,
 ) (_result []KeySetId, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetOfflineLicenseKeySetIds, binder.MethodMetadata{Code: TransactionIDrmPluginGetOfflineLicenseKeySetIds, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetOfflineLicenseKeySetIds, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetOfflineLicenseKeySetIds, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -800,13 +834,18 @@ func (p *DrmPluginProxy) GetOfflineLicenseKeySetIds(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetOfflineLicenseKeySetIds, TransactionIDrmPluginGetOfflineLicenseKeySetIds)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginGetOfflineLicenseKeySetIds, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetOfflineLicenseKeySetIds, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -856,6 +895,14 @@ func (p *DrmPluginProxy) GetOfflineLicenseState(
 	ctx context.Context,
 	keySetId KeySetId,
 ) (_result OfflineLicenseState, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetOfflineLicenseState, binder.MethodMetadata{Code: TransactionIDrmPluginGetOfflineLicenseState, Signature: []string{"Landroid/hardware/drm/KeySetId;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetOfflineLicenseState, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/drm/KeySetId;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetOfflineLicenseState, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -863,22 +910,16 @@ func (p *DrmPluginProxy) GetOfflineLicenseState(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDrmPlugin, MethodIDrmPluginGetOfflineLicenseState)
-	_compiledDescs := []string{
-		"Landroid/hardware/drm/KeySetId;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := keySetId.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetOfflineLicenseState, _di, _err)
 				}
 			case 0:
@@ -889,13 +930,7 @@ func (p *DrmPluginProxy) GetOfflineLicenseState(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetOfflineLicenseState, TransactionIDrmPluginGetOfflineLicenseState)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginGetOfflineLicenseState, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -928,6 +963,14 @@ func (p *DrmPluginProxy) GetPropertyByteArray(
 	ctx context.Context,
 	propertyName string,
 ) (_result []byte, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetPropertyByteArray, binder.MethodMetadata{Code: TransactionIDrmPluginGetPropertyByteArray, Signature: []string{"Ljava/lang/String;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetPropertyByteArray, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetPropertyByteArray, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -935,19 +978,13 @@ func (p *DrmPluginProxy) GetPropertyByteArray(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDrmPlugin, MethodIDrmPluginGetPropertyByteArray)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(propertyName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetPropertyByteArray, _di, _err)
 				}
 			case 0:
@@ -955,13 +992,7 @@ func (p *DrmPluginProxy) GetPropertyByteArray(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetPropertyByteArray, TransactionIDrmPluginGetPropertyByteArray)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginGetPropertyByteArray, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -993,6 +1024,14 @@ func (p *DrmPluginProxy) GetPropertyString(
 	ctx context.Context,
 	propertyName string,
 ) (_result string, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetPropertyString, binder.MethodMetadata{Code: TransactionIDrmPluginGetPropertyString, Signature: []string{"Ljava/lang/String;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetPropertyString, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetPropertyString, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1000,19 +1039,13 @@ func (p *DrmPluginProxy) GetPropertyString(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDrmPlugin, MethodIDrmPluginGetPropertyString)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(propertyName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetPropertyString, _di, _err)
 				}
 			case 0:
@@ -1020,13 +1053,7 @@ func (p *DrmPluginProxy) GetPropertyString(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetPropertyString, TransactionIDrmPluginGetPropertyString)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginGetPropertyString, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1059,6 +1086,14 @@ func (p *DrmPluginProxy) GetProvisionRequest(
 	certificateType string,
 	certificateAuthority string,
 ) (_result ProvisionRequest, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetProvisionRequest, binder.MethodMetadata{Code: TransactionIDrmPluginGetProvisionRequest, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetProvisionRequest, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetProvisionRequest, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1066,21 +1101,14 @@ func (p *DrmPluginProxy) GetProvisionRequest(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDrmPlugin, MethodIDrmPluginGetProvisionRequest)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(certificateType)
 		_data.WriteString16(certificateAuthority)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetProvisionRequest, _di, _err)
 				}
 			case 0:
@@ -1090,13 +1118,7 @@ func (p *DrmPluginProxy) GetProvisionRequest(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetProvisionRequest, TransactionIDrmPluginGetProvisionRequest)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginGetProvisionRequest, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1133,6 +1155,14 @@ func (p *DrmPluginProxy) GetSecureStop(
 	ctx context.Context,
 	secureStopId SecureStopId,
 ) (_result SecureStop, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetSecureStop, binder.MethodMetadata{Code: TransactionIDrmPluginGetSecureStop, Signature: []string{"Landroid/hardware/drm/SecureStopId;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStop, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/drm/SecureStopId;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStop, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1140,22 +1170,16 @@ func (p *DrmPluginProxy) GetSecureStop(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDrmPlugin, MethodIDrmPluginGetSecureStop)
-	_compiledDescs := []string{
-		"Landroid/hardware/drm/SecureStopId;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := secureStopId.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStop, _di, _err)
 				}
 			case 0:
@@ -1166,13 +1190,7 @@ func (p *DrmPluginProxy) GetSecureStop(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetSecureStop, TransactionIDrmPluginGetSecureStop)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginGetSecureStop, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1208,6 +1226,14 @@ func (p *DrmPluginProxy) GetSecureStop(
 func (p *DrmPluginProxy) GetSecureStopIds(
 	ctx context.Context,
 ) (_result []SecureStopId, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetSecureStopIds, binder.MethodMetadata{Code: TransactionIDrmPluginGetSecureStopIds, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStopIds, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStopIds, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1215,13 +1241,18 @@ func (p *DrmPluginProxy) GetSecureStopIds(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetSecureStopIds, TransactionIDrmPluginGetSecureStopIds)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginGetSecureStopIds, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStopIds, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1270,6 +1301,14 @@ func (p *DrmPluginProxy) GetSecureStopIds(
 func (p *DrmPluginProxy) GetSecureStops(
 	ctx context.Context,
 ) (_result []SecureStop, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetSecureStops, binder.MethodMetadata{Code: TransactionIDrmPluginGetSecureStops, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStops, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStops, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1277,13 +1316,18 @@ func (p *DrmPluginProxy) GetSecureStops(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetSecureStops, TransactionIDrmPluginGetSecureStops)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginGetSecureStops, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecureStops, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1333,6 +1377,14 @@ func (p *DrmPluginProxy) GetSecurityLevel(
 	ctx context.Context,
 	sessionId []byte,
 ) (_result SecurityLevel, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetSecurityLevel, binder.MethodMetadata{Code: TransactionIDrmPluginGetSecurityLevel, Signature: []string{"[B"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecurityLevel, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecurityLevel, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1340,23 +1392,17 @@ func (p *DrmPluginProxy) GetSecurityLevel(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDrmPlugin, MethodIDrmPluginGetSecurityLevel)
-	_compiledDescs := []string{
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if sessionId == nil {
 			_data.WriteInt32(0)
 		} else {
 			_data.WriteByteArray(sessionId)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginGetSecurityLevel, _di, _err)
 				}
 			case 0:
@@ -1368,13 +1414,7 @@ func (p *DrmPluginProxy) GetSecurityLevel(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginGetSecurityLevel, TransactionIDrmPluginGetSecurityLevel)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginGetSecurityLevel, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1407,6 +1447,14 @@ func (p *DrmPluginProxy) OpenSession(
 	ctx context.Context,
 	securityLevel SecurityLevel,
 ) (_result []byte, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginOpenSession, binder.MethodMetadata{Code: TransactionIDrmPluginOpenSession, Signature: []string{"I"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginOpenSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginOpenSession, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1414,19 +1462,13 @@ func (p *DrmPluginProxy) OpenSession(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDrmPlugin, MethodIDrmPluginOpenSession)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(securityLevel))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginOpenSession, _di, _err)
 				}
 			case 0:
@@ -1434,13 +1476,7 @@ func (p *DrmPluginProxy) OpenSession(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginOpenSession, TransactionIDrmPluginOpenSession)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginOpenSession, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1473,6 +1509,14 @@ func (p *DrmPluginProxy) ProvideKeyResponse(
 	scope []byte,
 	response []byte,
 ) (_result KeySetId, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginProvideKeyResponse, binder.MethodMetadata{Code: TransactionIDrmPluginProvideKeyResponse, Signature: []string{"[B", "[B"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginProvideKeyResponse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginProvideKeyResponse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1480,13 +1524,7 @@ func (p *DrmPluginProxy) ProvideKeyResponse(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDrmPlugin, MethodIDrmPluginProvideKeyResponse)
-	_compiledDescs := []string{
-		"[B",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if scope == nil {
 			_data.WriteInt32(0)
 		} else {
@@ -1498,11 +1536,10 @@ func (p *DrmPluginProxy) ProvideKeyResponse(
 			_data.WriteByteArray(response)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginProvideKeyResponse, _di, _err)
 				}
 			case 0:
@@ -1520,13 +1557,7 @@ func (p *DrmPluginProxy) ProvideKeyResponse(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginProvideKeyResponse, TransactionIDrmPluginProvideKeyResponse)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginProvideKeyResponse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1563,6 +1594,14 @@ func (p *DrmPluginProxy) ProvideProvisionResponse(
 	ctx context.Context,
 	response []byte,
 ) (_result ProvideProvisionResponseResult, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginProvideProvisionResponse, binder.MethodMetadata{Code: TransactionIDrmPluginProvideProvisionResponse, Signature: []string{"[B"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginProvideProvisionResponse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginProvideProvisionResponse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1570,23 +1609,17 @@ func (p *DrmPluginProxy) ProvideProvisionResponse(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDrmPlugin, MethodIDrmPluginProvideProvisionResponse)
-	_compiledDescs := []string{
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if response == nil {
 			_data.WriteInt32(0)
 		} else {
 			_data.WriteByteArray(response)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginProvideProvisionResponse, _di, _err)
 				}
 			case 0:
@@ -1598,13 +1631,7 @@ func (p *DrmPluginProxy) ProvideProvisionResponse(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginProvideProvisionResponse, TransactionIDrmPluginProvideProvisionResponse)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginProvideProvisionResponse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1641,6 +1668,14 @@ func (p *DrmPluginProxy) QueryKeyStatus(
 	ctx context.Context,
 	sessionId []byte,
 ) (_result []KeyValue, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginQueryKeyStatus, binder.MethodMetadata{Code: TransactionIDrmPluginQueryKeyStatus, Signature: []string{"[B"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginQueryKeyStatus, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginQueryKeyStatus, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1648,23 +1683,17 @@ func (p *DrmPluginProxy) QueryKeyStatus(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDrmPlugin, MethodIDrmPluginQueryKeyStatus)
-	_compiledDescs := []string{
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if sessionId == nil {
 			_data.WriteInt32(0)
 		} else {
 			_data.WriteByteArray(sessionId)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginQueryKeyStatus, _di, _err)
 				}
 			case 0:
@@ -1676,13 +1705,7 @@ func (p *DrmPluginProxy) QueryKeyStatus(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginQueryKeyStatus, TransactionIDrmPluginQueryKeyStatus)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginQueryKeyStatus, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1731,6 +1754,14 @@ func (p *DrmPluginProxy) QueryKeyStatus(
 func (p *DrmPluginProxy) ReleaseAllSecureStops(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginReleaseAllSecureStops, binder.MethodMetadata{Code: TransactionIDrmPluginReleaseAllSecureStops, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginReleaseAllSecureStops, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginReleaseAllSecureStops, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1738,13 +1769,18 @@ func (p *DrmPluginProxy) ReleaseAllSecureStops(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginReleaseAllSecureStops, TransactionIDrmPluginReleaseAllSecureStops)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginReleaseAllSecureStops, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginReleaseAllSecureStops, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1771,6 +1807,14 @@ func (p *DrmPluginProxy) ReleaseSecureStop(
 	ctx context.Context,
 	secureStopId SecureStopId,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginReleaseSecureStop, binder.MethodMetadata{Code: TransactionIDrmPluginReleaseSecureStop, Signature: []string{"Landroid/hardware/drm/SecureStopId;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginReleaseSecureStop, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/drm/SecureStopId;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginReleaseSecureStop, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1778,22 +1822,16 @@ func (p *DrmPluginProxy) ReleaseSecureStop(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDrmPlugin, MethodIDrmPluginReleaseSecureStop)
-	_compiledDescs := []string{
-		"Landroid/hardware/drm/SecureStopId;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := secureStopId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginReleaseSecureStop, _di, _err)
 				}
 			case 0:
@@ -1804,13 +1842,7 @@ func (p *DrmPluginProxy) ReleaseSecureStop(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginReleaseSecureStop, TransactionIDrmPluginReleaseSecureStop)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginReleaseSecureStop, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1837,6 +1869,14 @@ func (p *DrmPluginProxy) ReleaseSecureStops(
 	ctx context.Context,
 	ssRelease OpaqueData,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginReleaseSecureStops, binder.MethodMetadata{Code: TransactionIDrmPluginReleaseSecureStops, Signature: []string{"Landroid/hardware/drm/OpaqueData;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginReleaseSecureStops, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/drm/OpaqueData;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginReleaseSecureStops, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1844,22 +1884,16 @@ func (p *DrmPluginProxy) ReleaseSecureStops(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDrmPlugin, MethodIDrmPluginReleaseSecureStops)
-	_compiledDescs := []string{
-		"Landroid/hardware/drm/OpaqueData;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := ssRelease.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginReleaseSecureStops, _di, _err)
 				}
 			case 0:
@@ -1870,13 +1904,7 @@ func (p *DrmPluginProxy) ReleaseSecureStops(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginReleaseSecureStops, TransactionIDrmPluginReleaseSecureStops)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginReleaseSecureStops, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1902,6 +1930,14 @@ func (p *DrmPluginProxy) ReleaseSecureStops(
 func (p *DrmPluginProxy) RemoveAllSecureStops(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginRemoveAllSecureStops, binder.MethodMetadata{Code: TransactionIDrmPluginRemoveAllSecureStops, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginRemoveAllSecureStops, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginRemoveAllSecureStops, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1909,13 +1945,18 @@ func (p *DrmPluginProxy) RemoveAllSecureStops(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginRemoveAllSecureStops, TransactionIDrmPluginRemoveAllSecureStops)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginRemoveAllSecureStops, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginRemoveAllSecureStops, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1942,6 +1983,14 @@ func (p *DrmPluginProxy) RemoveKeys(
 	ctx context.Context,
 	sessionId []byte,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginRemoveKeys, binder.MethodMetadata{Code: TransactionIDrmPluginRemoveKeys, Signature: []string{"[B"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginRemoveKeys, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginRemoveKeys, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1949,23 +1998,17 @@ func (p *DrmPluginProxy) RemoveKeys(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDrmPlugin, MethodIDrmPluginRemoveKeys)
-	_compiledDescs := []string{
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if sessionId == nil {
 			_data.WriteInt32(0)
 		} else {
 			_data.WriteByteArray(sessionId)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginRemoveKeys, _di, _err)
 				}
 			case 0:
@@ -1977,13 +2020,7 @@ func (p *DrmPluginProxy) RemoveKeys(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginRemoveKeys, TransactionIDrmPluginRemoveKeys)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginRemoveKeys, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2010,6 +2047,14 @@ func (p *DrmPluginProxy) RemoveOfflineLicense(
 	ctx context.Context,
 	keySetId KeySetId,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginRemoveOfflineLicense, binder.MethodMetadata{Code: TransactionIDrmPluginRemoveOfflineLicense, Signature: []string{"Landroid/hardware/drm/KeySetId;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginRemoveOfflineLicense, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/drm/KeySetId;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginRemoveOfflineLicense, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2017,22 +2062,16 @@ func (p *DrmPluginProxy) RemoveOfflineLicense(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDrmPlugin, MethodIDrmPluginRemoveOfflineLicense)
-	_compiledDescs := []string{
-		"Landroid/hardware/drm/KeySetId;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := keySetId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginRemoveOfflineLicense, _di, _err)
 				}
 			case 0:
@@ -2043,13 +2082,7 @@ func (p *DrmPluginProxy) RemoveOfflineLicense(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginRemoveOfflineLicense, TransactionIDrmPluginRemoveOfflineLicense)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginRemoveOfflineLicense, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2076,6 +2109,14 @@ func (p *DrmPluginProxy) RemoveSecureStop(
 	ctx context.Context,
 	secureStopId SecureStopId,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginRemoveSecureStop, binder.MethodMetadata{Code: TransactionIDrmPluginRemoveSecureStop, Signature: []string{"Landroid/hardware/drm/SecureStopId;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginRemoveSecureStop, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/drm/SecureStopId;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginRemoveSecureStop, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2083,22 +2124,16 @@ func (p *DrmPluginProxy) RemoveSecureStop(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDrmPlugin, MethodIDrmPluginRemoveSecureStop)
-	_compiledDescs := []string{
-		"Landroid/hardware/drm/SecureStopId;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := secureStopId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginRemoveSecureStop, _di, _err)
 				}
 			case 0:
@@ -2109,13 +2144,7 @@ func (p *DrmPluginProxy) RemoveSecureStop(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginRemoveSecureStop, TransactionIDrmPluginRemoveSecureStop)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginRemoveSecureStop, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2143,6 +2172,14 @@ func (p *DrmPluginProxy) RequiresSecureDecoder(
 	mime string,
 	level SecurityLevel,
 ) (_result bool, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginRequiresSecureDecoder, binder.MethodMetadata{Code: TransactionIDrmPluginRequiresSecureDecoder, Signature: []string{"Ljava/lang/String;", "I"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginRequiresSecureDecoder, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginRequiresSecureDecoder, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2150,21 +2187,14 @@ func (p *DrmPluginProxy) RequiresSecureDecoder(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDrmPlugin, MethodIDrmPluginRequiresSecureDecoder)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(mime)
 		_data.WriteInt32(int32(level))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginRequiresSecureDecoder, _di, _err)
 				}
 			case 0:
@@ -2174,13 +2204,7 @@ func (p *DrmPluginProxy) RequiresSecureDecoder(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginRequiresSecureDecoder, TransactionIDrmPluginRequiresSecureDecoder)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginRequiresSecureDecoder, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2213,6 +2237,14 @@ func (p *DrmPluginProxy) RestoreKeys(
 	sessionId []byte,
 	keySetId KeySetId,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginRestoreKeys, binder.MethodMetadata{Code: TransactionIDrmPluginRestoreKeys, Signature: []string{"[B", "Landroid/hardware/drm/KeySetId;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginRestoreKeys, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "Landroid/hardware/drm/KeySetId;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginRestoreKeys, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2220,13 +2252,7 @@ func (p *DrmPluginProxy) RestoreKeys(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDrmPlugin, MethodIDrmPluginRestoreKeys)
-	_compiledDescs := []string{
-		"[B",
-		"Landroid/hardware/drm/KeySetId;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if sessionId == nil {
 			_data.WriteInt32(0)
 		} else {
@@ -2237,11 +2263,10 @@ func (p *DrmPluginProxy) RestoreKeys(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginRestoreKeys, _di, _err)
 				}
 			case 0:
@@ -2258,13 +2283,7 @@ func (p *DrmPluginProxy) RestoreKeys(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginRestoreKeys, TransactionIDrmPluginRestoreKeys)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginRestoreKeys, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2292,6 +2311,14 @@ func (p *DrmPluginProxy) SetCipherAlgorithm(
 	sessionId []byte,
 	algorithm string,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginSetCipherAlgorithm, binder.MethodMetadata{Code: TransactionIDrmPluginSetCipherAlgorithm, Signature: []string{"[B", "Ljava/lang/String;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSetCipherAlgorithm, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSetCipherAlgorithm, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2299,13 +2326,7 @@ func (p *DrmPluginProxy) SetCipherAlgorithm(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDrmPlugin, MethodIDrmPluginSetCipherAlgorithm)
-	_compiledDescs := []string{
-		"[B",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if sessionId == nil {
 			_data.WriteInt32(0)
 		} else {
@@ -2313,11 +2334,10 @@ func (p *DrmPluginProxy) SetCipherAlgorithm(
 		}
 		_data.WriteString16(algorithm)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSetCipherAlgorithm, _di, _err)
 				}
 			case 0:
@@ -2331,13 +2351,7 @@ func (p *DrmPluginProxy) SetCipherAlgorithm(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginSetCipherAlgorithm, TransactionIDrmPluginSetCipherAlgorithm)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginSetCipherAlgorithm, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2364,33 +2378,35 @@ func (p *DrmPluginProxy) SetListener(
 	ctx context.Context,
 	listener IDrmPluginListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginSetListener, binder.MethodMetadata{Code: TransactionIDrmPluginSetListener, Signature: []string{"Landroid/hardware/drm/IDrmPluginListener;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSetListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/drm/IDrmPluginListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSetListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmPlugin+"."+MethodIDrmPluginSetListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDrmPlugin, MethodIDrmPluginSetListener)
-	_compiledDescs := []string{
-		"Landroid/hardware/drm/IDrmPluginListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSetListener, _di, _err)
 				}
 			case 0:
@@ -2400,13 +2416,7 @@ func (p *DrmPluginProxy) SetListener(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginSetListener, TransactionIDrmPluginSetListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginSetListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2442,6 +2452,14 @@ func (p *DrmPluginProxy) SetMacAlgorithm(
 	sessionId []byte,
 	algorithm string,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginSetMacAlgorithm, binder.MethodMetadata{Code: TransactionIDrmPluginSetMacAlgorithm, Signature: []string{"[B", "Ljava/lang/String;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSetMacAlgorithm, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSetMacAlgorithm, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2449,13 +2467,7 @@ func (p *DrmPluginProxy) SetMacAlgorithm(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDrmPlugin, MethodIDrmPluginSetMacAlgorithm)
-	_compiledDescs := []string{
-		"[B",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if sessionId == nil {
 			_data.WriteInt32(0)
 		} else {
@@ -2463,11 +2475,10 @@ func (p *DrmPluginProxy) SetMacAlgorithm(
 		}
 		_data.WriteString16(algorithm)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSetMacAlgorithm, _di, _err)
 				}
 			case 0:
@@ -2481,13 +2492,7 @@ func (p *DrmPluginProxy) SetMacAlgorithm(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginSetMacAlgorithm, TransactionIDrmPluginSetMacAlgorithm)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginSetMacAlgorithm, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2515,6 +2520,14 @@ func (p *DrmPluginProxy) SetPlaybackId(
 	sessionId []byte,
 	playbackId string,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginSetPlaybackId, binder.MethodMetadata{Code: TransactionIDrmPluginSetPlaybackId, Signature: []string{"[B", "Ljava/lang/String;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSetPlaybackId, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSetPlaybackId, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2522,13 +2535,7 @@ func (p *DrmPluginProxy) SetPlaybackId(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDrmPlugin, MethodIDrmPluginSetPlaybackId)
-	_compiledDescs := []string{
-		"[B",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if sessionId == nil {
 			_data.WriteInt32(0)
 		} else {
@@ -2536,11 +2543,10 @@ func (p *DrmPluginProxy) SetPlaybackId(
 		}
 		_data.WriteString16(playbackId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSetPlaybackId, _di, _err)
 				}
 			case 0:
@@ -2554,13 +2560,7 @@ func (p *DrmPluginProxy) SetPlaybackId(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginSetPlaybackId, TransactionIDrmPluginSetPlaybackId)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginSetPlaybackId, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2588,6 +2588,14 @@ func (p *DrmPluginProxy) SetPropertyByteArray(
 	propertyName string,
 	value []byte,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginSetPropertyByteArray, binder.MethodMetadata{Code: TransactionIDrmPluginSetPropertyByteArray, Signature: []string{"Ljava/lang/String;", "[B"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSetPropertyByteArray, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSetPropertyByteArray, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2595,13 +2603,7 @@ func (p *DrmPluginProxy) SetPropertyByteArray(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDrmPlugin, MethodIDrmPluginSetPropertyByteArray)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(propertyName)
 		if value == nil {
 			_data.WriteInt32(0)
@@ -2609,11 +2611,10 @@ func (p *DrmPluginProxy) SetPropertyByteArray(
 			_data.WriteByteArray(value)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSetPropertyByteArray, _di, _err)
 				}
 			case 0:
@@ -2627,13 +2628,7 @@ func (p *DrmPluginProxy) SetPropertyByteArray(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginSetPropertyByteArray, TransactionIDrmPluginSetPropertyByteArray)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginSetPropertyByteArray, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2661,6 +2656,14 @@ func (p *DrmPluginProxy) SetPropertyString(
 	propertyName string,
 	value string,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginSetPropertyString, binder.MethodMetadata{Code: TransactionIDrmPluginSetPropertyString, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSetPropertyString, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSetPropertyString, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2668,21 +2671,14 @@ func (p *DrmPluginProxy) SetPropertyString(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDrmPlugin, MethodIDrmPluginSetPropertyString)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(propertyName)
 		_data.WriteString16(value)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSetPropertyString, _di, _err)
 				}
 			case 0:
@@ -2692,13 +2688,7 @@ func (p *DrmPluginProxy) SetPropertyString(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginSetPropertyString, TransactionIDrmPluginSetPropertyString)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginSetPropertyString, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2727,6 +2717,14 @@ func (p *DrmPluginProxy) Sign(
 	keyId []byte,
 	message []byte,
 ) (_result []byte, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginSign, binder.MethodMetadata{Code: TransactionIDrmPluginSign, Signature: []string{"[B", "[B", "[B"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSign, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "[B", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSign, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2734,14 +2732,7 @@ func (p *DrmPluginProxy) Sign(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDrmPlugin, MethodIDrmPluginSign)
-	_compiledDescs := []string{
-		"[B",
-		"[B",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if sessionId == nil {
 			_data.WriteInt32(0)
 		} else {
@@ -2758,11 +2749,10 @@ func (p *DrmPluginProxy) Sign(
 			_data.WriteByteArray(message)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSign, _di, _err)
 				}
 			case 0:
@@ -2786,13 +2776,7 @@ func (p *DrmPluginProxy) Sign(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginSign, TransactionIDrmPluginSign)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginSign, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2827,6 +2811,14 @@ func (p *DrmPluginProxy) SignRSA(
 	message []byte,
 	wrappedkey []byte,
 ) (_result []byte, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginSignRSA, binder.MethodMetadata{Code: TransactionIDrmPluginSignRSA, Signature: []string{"[B", "Ljava/lang/String;", "[B", "[B"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSignRSA, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "Ljava/lang/String;", "[B", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSignRSA, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2834,15 +2826,7 @@ func (p *DrmPluginProxy) SignRSA(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDrmPlugin, MethodIDrmPluginSignRSA)
-	_compiledDescs := []string{
-		"[B",
-		"Ljava/lang/String;",
-		"[B",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if sessionId == nil {
 			_data.WriteInt32(0)
 		} else {
@@ -2860,11 +2844,10 @@ func (p *DrmPluginProxy) SignRSA(
 			_data.WriteByteArray(wrappedkey)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginSignRSA, _di, _err)
 				}
 			case 0:
@@ -2890,13 +2873,7 @@ func (p *DrmPluginProxy) SignRSA(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginSignRSA, TransactionIDrmPluginSignRSA)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginSignRSA, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2931,6 +2908,14 @@ func (p *DrmPluginProxy) Verify(
 	message []byte,
 	signature []byte,
 ) (_result bool, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginVerify, binder.MethodMetadata{Code: TransactionIDrmPluginVerify, Signature: []string{"[B", "[B", "[B", "[B"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginVerify, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "[B", "[B", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginVerify, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2938,15 +2923,7 @@ func (p *DrmPluginProxy) Verify(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDrmPlugin, MethodIDrmPluginVerify)
-	_compiledDescs := []string{
-		"[B",
-		"[B",
-		"[B",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if sessionId == nil {
 			_data.WriteInt32(0)
 		} else {
@@ -2968,11 +2945,10 @@ func (p *DrmPluginProxy) Verify(
 			_data.WriteByteArray(signature)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmPlugin+"."+MethodIDrmPluginVerify, _di, _err)
 				}
 			case 0:
@@ -3002,13 +2978,7 @@ func (p *DrmPluginProxy) Verify(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmPlugin, MethodIDrmPluginVerify, TransactionIDrmPluginVerify)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmPlugin, MethodIDrmPluginVerify, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3044,9 +3014,107 @@ type DrmPluginStub struct {
 }
 
 var _ binder.TransactionReceiver = (*DrmPluginStub)(nil)
+var _ binder.MethodResolver = (*DrmPluginStub)(nil)
 
 func (s *DrmPluginStub) Descriptor() string {
 	return DescriptorIDrmPlugin
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*DrmPluginStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIDrmPlugin {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIDrmPlugin, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIDrmPluginCloseSession:
+		return binder.MethodMetadata{Code: TransactionIDrmPluginCloseSession, Signature: []string{"[B"}}, nil
+	case MethodIDrmPluginDecrypt:
+		return binder.MethodMetadata{Code: TransactionIDrmPluginDecrypt, Signature: []string{"[B", "[B", "[B", "[B"}}, nil
+	case MethodIDrmPluginEncrypt:
+		return binder.MethodMetadata{Code: TransactionIDrmPluginEncrypt, Signature: []string{"[B", "[B", "[B", "[B"}}, nil
+	case MethodIDrmPluginGetHdcpLevels:
+		return binder.MethodMetadata{Code: TransactionIDrmPluginGetHdcpLevels, Signature: []string{}}, nil
+	case MethodIDrmPluginGetKeyRequest:
+		return binder.MethodMetadata{Code: TransactionIDrmPluginGetKeyRequest, Signature: []string{"[B", "[B", "Ljava/lang/String;", "I", "[Landroid/hardware/drm/KeyValue;"}}, nil
+	case MethodIDrmPluginGetLogMessages:
+		return binder.MethodMetadata{Code: TransactionIDrmPluginGetLogMessages, Signature: []string{}}, nil
+	case MethodIDrmPluginGetMetrics:
+		return binder.MethodMetadata{Code: TransactionIDrmPluginGetMetrics, Signature: []string{}}, nil
+	case MethodIDrmPluginGetNumberOfSessions:
+		return binder.MethodMetadata{Code: TransactionIDrmPluginGetNumberOfSessions, Signature: []string{}}, nil
+	case MethodIDrmPluginGetOfflineLicenseKeySetIds:
+		return binder.MethodMetadata{Code: TransactionIDrmPluginGetOfflineLicenseKeySetIds, Signature: []string{}}, nil
+	case MethodIDrmPluginGetOfflineLicenseState:
+		return binder.MethodMetadata{Code: TransactionIDrmPluginGetOfflineLicenseState, Signature: []string{"Landroid/hardware/drm/KeySetId;"}}, nil
+	case MethodIDrmPluginGetPropertyByteArray:
+		return binder.MethodMetadata{Code: TransactionIDrmPluginGetPropertyByteArray, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIDrmPluginGetPropertyString:
+		return binder.MethodMetadata{Code: TransactionIDrmPluginGetPropertyString, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIDrmPluginGetProvisionRequest:
+		return binder.MethodMetadata{Code: TransactionIDrmPluginGetProvisionRequest, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIDrmPluginGetSecureStop:
+		return binder.MethodMetadata{Code: TransactionIDrmPluginGetSecureStop, Signature: []string{"Landroid/hardware/drm/SecureStopId;"}}, nil
+	case MethodIDrmPluginGetSecureStopIds:
+		return binder.MethodMetadata{Code: TransactionIDrmPluginGetSecureStopIds, Signature: []string{}}, nil
+	case MethodIDrmPluginGetSecureStops:
+		return binder.MethodMetadata{Code: TransactionIDrmPluginGetSecureStops, Signature: []string{}}, nil
+	case MethodIDrmPluginGetSecurityLevel:
+		return binder.MethodMetadata{Code: TransactionIDrmPluginGetSecurityLevel, Signature: []string{"[B"}}, nil
+	case MethodIDrmPluginOpenSession:
+		return binder.MethodMetadata{Code: TransactionIDrmPluginOpenSession, Signature: []string{"I"}}, nil
+	case MethodIDrmPluginProvideKeyResponse:
+		return binder.MethodMetadata{Code: TransactionIDrmPluginProvideKeyResponse, Signature: []string{"[B", "[B"}}, nil
+	case MethodIDrmPluginProvideProvisionResponse:
+		return binder.MethodMetadata{Code: TransactionIDrmPluginProvideProvisionResponse, Signature: []string{"[B"}}, nil
+	case MethodIDrmPluginQueryKeyStatus:
+		return binder.MethodMetadata{Code: TransactionIDrmPluginQueryKeyStatus, Signature: []string{"[B"}}, nil
+	case MethodIDrmPluginReleaseAllSecureStops:
+		return binder.MethodMetadata{Code: TransactionIDrmPluginReleaseAllSecureStops, Signature: []string{}}, nil
+	case MethodIDrmPluginReleaseSecureStop:
+		return binder.MethodMetadata{Code: TransactionIDrmPluginReleaseSecureStop, Signature: []string{"Landroid/hardware/drm/SecureStopId;"}}, nil
+	case MethodIDrmPluginReleaseSecureStops:
+		return binder.MethodMetadata{Code: TransactionIDrmPluginReleaseSecureStops, Signature: []string{"Landroid/hardware/drm/OpaqueData;"}}, nil
+	case MethodIDrmPluginRemoveAllSecureStops:
+		return binder.MethodMetadata{Code: TransactionIDrmPluginRemoveAllSecureStops, Signature: []string{}}, nil
+	case MethodIDrmPluginRemoveKeys:
+		return binder.MethodMetadata{Code: TransactionIDrmPluginRemoveKeys, Signature: []string{"[B"}}, nil
+	case MethodIDrmPluginRemoveOfflineLicense:
+		return binder.MethodMetadata{Code: TransactionIDrmPluginRemoveOfflineLicense, Signature: []string{"Landroid/hardware/drm/KeySetId;"}}, nil
+	case MethodIDrmPluginRemoveSecureStop:
+		return binder.MethodMetadata{Code: TransactionIDrmPluginRemoveSecureStop, Signature: []string{"Landroid/hardware/drm/SecureStopId;"}}, nil
+	case MethodIDrmPluginRequiresSecureDecoder:
+		return binder.MethodMetadata{Code: TransactionIDrmPluginRequiresSecureDecoder, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIDrmPluginRestoreKeys:
+		return binder.MethodMetadata{Code: TransactionIDrmPluginRestoreKeys, Signature: []string{"[B", "Landroid/hardware/drm/KeySetId;"}}, nil
+	case MethodIDrmPluginSetCipherAlgorithm:
+		return binder.MethodMetadata{Code: TransactionIDrmPluginSetCipherAlgorithm, Signature: []string{"[B", "Ljava/lang/String;"}}, nil
+	case MethodIDrmPluginSetListener:
+		return binder.MethodMetadata{Code: TransactionIDrmPluginSetListener, Signature: []string{"Landroid/hardware/drm/IDrmPluginListener;"}}, nil
+	case MethodIDrmPluginSetMacAlgorithm:
+		return binder.MethodMetadata{Code: TransactionIDrmPluginSetMacAlgorithm, Signature: []string{"[B", "Ljava/lang/String;"}}, nil
+	case MethodIDrmPluginSetPlaybackId:
+		return binder.MethodMetadata{Code: TransactionIDrmPluginSetPlaybackId, Signature: []string{"[B", "Ljava/lang/String;"}}, nil
+	case MethodIDrmPluginSetPropertyByteArray:
+		return binder.MethodMetadata{Code: TransactionIDrmPluginSetPropertyByteArray, Signature: []string{"Ljava/lang/String;", "[B"}}, nil
+	case MethodIDrmPluginSetPropertyString:
+		return binder.MethodMetadata{Code: TransactionIDrmPluginSetPropertyString, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIDrmPluginSign:
+		return binder.MethodMetadata{Code: TransactionIDrmPluginSign, Signature: []string{"[B", "[B", "[B"}}, nil
+	case MethodIDrmPluginSignRSA:
+		return binder.MethodMetadata{Code: TransactionIDrmPluginSignRSA, Signature: []string{"[B", "Ljava/lang/String;", "[B", "[B"}}, nil
+	case MethodIDrmPluginVerify:
+		return binder.MethodMetadata{Code: TransactionIDrmPluginVerify, Signature: []string{"[B", "[B", "[B", "[B"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *DrmPluginStub) OnTransaction(

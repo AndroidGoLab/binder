@@ -84,6 +84,14 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnKeyphraseDetected(
 	recognitionEvent soundtrigger.SoundTriggerKeyphraseRecognitionEvent,
 	result types.HotwordDetectedResult,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnKeyphraseDetected)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnKeyphraseDetected, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/soundtrigger/SoundTrigger$KeyphraseRecognitionEvent;", "Landroid/service/voice/HotwordDetectedResult;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnKeyphraseDetected, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -91,13 +99,7 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnKeyphraseDetected(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHotwordRecognitionStatusCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnKeyphraseDetected)
-	_compiledDescs := []string{
-		"Landroid/hardware/soundtrigger/SoundTrigger$KeyphraseRecognitionEvent;",
-		"Landroid/service/voice/HotwordDetectedResult;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := recognitionEvent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -107,11 +109,10 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnKeyphraseDetected(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnKeyphraseDetected, _di, _err)
 				}
 			case 0:
@@ -127,13 +128,7 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnKeyphraseDetected(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnKeyphraseDetected)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnKeyphraseDetected, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -149,6 +144,14 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnKeyphraseDetectedFromExternalS
 	ctx context.Context,
 	result types.HotwordDetectedResult,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnKeyphraseDetectedFromExternalSource)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnKeyphraseDetectedFromExternalSource, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/voice/HotwordDetectedResult;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnKeyphraseDetectedFromExternalSource, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -156,22 +159,16 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnKeyphraseDetectedFromExternalS
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHotwordRecognitionStatusCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnKeyphraseDetectedFromExternalSource)
-	_compiledDescs := []string{
-		"Landroid/service/voice/HotwordDetectedResult;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := result.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnKeyphraseDetectedFromExternalSource, _di, _err)
 				}
 			case 0:
@@ -182,13 +179,7 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnKeyphraseDetectedFromExternalS
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnKeyphraseDetectedFromExternalSource)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnKeyphraseDetectedFromExternalSource, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -204,6 +195,14 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnGenericSoundTriggerDetected(
 	ctx context.Context,
 	recognitionEvent soundtrigger.SoundTriggerGenericRecognitionEvent,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnGenericSoundTriggerDetected)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnGenericSoundTriggerDetected, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/soundtrigger/SoundTrigger$GenericRecognitionEvent;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnGenericSoundTriggerDetected, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -211,22 +210,16 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnGenericSoundTriggerDetected(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHotwordRecognitionStatusCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnGenericSoundTriggerDetected)
-	_compiledDescs := []string{
-		"Landroid/hardware/soundtrigger/SoundTrigger$GenericRecognitionEvent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := recognitionEvent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnGenericSoundTriggerDetected, _di, _err)
 				}
 			case 0:
@@ -237,13 +230,7 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnGenericSoundTriggerDetected(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnGenericSoundTriggerDetected)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnGenericSoundTriggerDetected, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -259,6 +246,14 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnRejected(
 	ctx context.Context,
 	result types.HotwordRejectedResult,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnRejected)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnRejected, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/voice/HotwordRejectedResult;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnRejected, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -266,22 +261,16 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnRejected(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHotwordRecognitionStatusCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnRejected)
-	_compiledDescs := []string{
-		"Landroid/service/voice/HotwordRejectedResult;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := result.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnRejected, _di, _err)
 				}
 			case 0:
@@ -292,13 +281,7 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnRejected(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnRejected)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnRejected, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -314,6 +297,14 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnHotwordDetectionServiceFailure
 	ctx context.Context,
 	hotwordDetectionServiceFailure types.HotwordDetectionServiceFailure,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnHotwordDetectionServiceFailure)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnHotwordDetectionServiceFailure, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/voice/HotwordDetectionServiceFailure;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnHotwordDetectionServiceFailure, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -321,22 +312,16 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnHotwordDetectionServiceFailure
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHotwordRecognitionStatusCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnHotwordDetectionServiceFailure)
-	_compiledDescs := []string{
-		"Landroid/service/voice/HotwordDetectionServiceFailure;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := hotwordDetectionServiceFailure.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnHotwordDetectionServiceFailure, _di, _err)
 				}
 			case 0:
@@ -347,13 +332,7 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnHotwordDetectionServiceFailure
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnHotwordDetectionServiceFailure)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnHotwordDetectionServiceFailure, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -369,6 +348,14 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnVisualQueryDetectionServiceFai
 	ctx context.Context,
 	visualQueryDetectionServiceFailure types.VisualQueryDetectionServiceFailure,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnVisualQueryDetectionServiceFailure)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnVisualQueryDetectionServiceFailure, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/voice/VisualQueryDetectionServiceFailure;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnVisualQueryDetectionServiceFailure, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -376,22 +363,16 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnVisualQueryDetectionServiceFai
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHotwordRecognitionStatusCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnVisualQueryDetectionServiceFailure)
-	_compiledDescs := []string{
-		"Landroid/service/voice/VisualQueryDetectionServiceFailure;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := visualQueryDetectionServiceFailure.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnVisualQueryDetectionServiceFailure, _di, _err)
 				}
 			case 0:
@@ -402,13 +383,7 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnVisualQueryDetectionServiceFai
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnVisualQueryDetectionServiceFailure)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnVisualQueryDetectionServiceFailure, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -424,6 +399,14 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnSoundTriggerFailure(
 	ctx context.Context,
 	soundTriggerFailure types.SoundTriggerFailure,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnSoundTriggerFailure)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnSoundTriggerFailure, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/voice/SoundTriggerFailure;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnSoundTriggerFailure, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -431,22 +414,16 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnSoundTriggerFailure(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHotwordRecognitionStatusCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnSoundTriggerFailure)
-	_compiledDescs := []string{
-		"Landroid/service/voice/SoundTriggerFailure;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := soundTriggerFailure.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnSoundTriggerFailure, _di, _err)
 				}
 			case 0:
@@ -457,13 +434,7 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnSoundTriggerFailure(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnSoundTriggerFailure)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnSoundTriggerFailure, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -479,6 +450,14 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnUnknownFailure(
 	ctx context.Context,
 	errorMessage string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnUnknownFailure)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnUnknownFailure, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnUnknownFailure, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -486,19 +465,13 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnUnknownFailure(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHotwordRecognitionStatusCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnUnknownFailure)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(errorMessage)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnUnknownFailure, _di, _err)
 				}
 			case 0:
@@ -506,13 +479,7 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnUnknownFailure(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnUnknownFailure)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnUnknownFailure, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -527,6 +494,14 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnUnknownFailure(
 func (p *HotwordRecognitionStatusCallbackProxy) OnRecognitionPaused(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnRecognitionPaused)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnRecognitionPaused, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnRecognitionPaused, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -534,13 +509,18 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnRecognitionPaused(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHotwordRecognitionStatusCallback)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnRecognitionPaused)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnRecognitionPaused, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnRecognitionPaused, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -555,6 +535,14 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnRecognitionPaused(
 func (p *HotwordRecognitionStatusCallbackProxy) OnRecognitionResumed(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnRecognitionResumed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnRecognitionResumed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnRecognitionResumed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -562,13 +550,18 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnRecognitionResumed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHotwordRecognitionStatusCallback)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnRecognitionResumed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnRecognitionResumed, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnRecognitionResumed, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -584,6 +577,14 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnStatusReported(
 	ctx context.Context,
 	status int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnStatusReported)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnStatusReported, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnStatusReported, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -591,19 +592,13 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnStatusReported(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHotwordRecognitionStatusCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnStatusReported)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(status)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnStatusReported, _di, _err)
 				}
 			case 0:
@@ -611,13 +606,7 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnStatusReported(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnStatusReported)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnStatusReported, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -632,6 +621,14 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnStatusReported(
 func (p *HotwordRecognitionStatusCallbackProxy) OnProcessRestarted(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnProcessRestarted)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnProcessRestarted, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnProcessRestarted, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -639,13 +636,18 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnProcessRestarted(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHotwordRecognitionStatusCallback)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnProcessRestarted)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnProcessRestarted, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnProcessRestarted, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -662,6 +664,14 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnOpenFile(
 	filename string,
 	future infra.AndroidFuture,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnOpenFile)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnOpenFile, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Lcom/android/internal/infra/AndroidFuture;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnOpenFile, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -669,24 +679,17 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnOpenFile(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHotwordRecognitionStatusCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnOpenFile)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Lcom/android/internal/infra/AndroidFuture;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(filename)
 		_data.WriteInt32(1)
 		if _err := future.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHotwordRecognitionStatusCallback+"."+MethodIHotwordRecognitionStatusCallbackOnOpenFile, _di, _err)
 				}
 			case 0:
@@ -699,13 +702,7 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnOpenFile(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnOpenFile)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnOpenFile, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -725,9 +722,55 @@ type HotwordRecognitionStatusCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*HotwordRecognitionStatusCallbackStub)(nil)
+var _ binder.MethodResolver = (*HotwordRecognitionStatusCallbackStub)(nil)
 
 func (s *HotwordRecognitionStatusCallbackStub) Descriptor() string {
 	return DescriptorIHotwordRecognitionStatusCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*HotwordRecognitionStatusCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIHotwordRecognitionStatusCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIHotwordRecognitionStatusCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIHotwordRecognitionStatusCallbackOnKeyphraseDetected:
+		return binder.MethodMetadata{Code: TransactionIHotwordRecognitionStatusCallbackOnKeyphraseDetected, Signature: []string{"Landroid/hardware/soundtrigger/SoundTrigger$KeyphraseRecognitionEvent;", "Landroid/service/voice/HotwordDetectedResult;"}}, nil
+	case MethodIHotwordRecognitionStatusCallbackOnKeyphraseDetectedFromExternalSource:
+		return binder.MethodMetadata{Code: TransactionIHotwordRecognitionStatusCallbackOnKeyphraseDetectedFromExternalSource, Signature: []string{"Landroid/service/voice/HotwordDetectedResult;"}}, nil
+	case MethodIHotwordRecognitionStatusCallbackOnGenericSoundTriggerDetected:
+		return binder.MethodMetadata{Code: TransactionIHotwordRecognitionStatusCallbackOnGenericSoundTriggerDetected, Signature: []string{"Landroid/hardware/soundtrigger/SoundTrigger$GenericRecognitionEvent;"}}, nil
+	case MethodIHotwordRecognitionStatusCallbackOnRejected:
+		return binder.MethodMetadata{Code: TransactionIHotwordRecognitionStatusCallbackOnRejected, Signature: []string{"Landroid/service/voice/HotwordRejectedResult;"}}, nil
+	case MethodIHotwordRecognitionStatusCallbackOnHotwordDetectionServiceFailure:
+		return binder.MethodMetadata{Code: TransactionIHotwordRecognitionStatusCallbackOnHotwordDetectionServiceFailure, Signature: []string{"Landroid/service/voice/HotwordDetectionServiceFailure;"}}, nil
+	case MethodIHotwordRecognitionStatusCallbackOnVisualQueryDetectionServiceFailure:
+		return binder.MethodMetadata{Code: TransactionIHotwordRecognitionStatusCallbackOnVisualQueryDetectionServiceFailure, Signature: []string{"Landroid/service/voice/VisualQueryDetectionServiceFailure;"}}, nil
+	case MethodIHotwordRecognitionStatusCallbackOnSoundTriggerFailure:
+		return binder.MethodMetadata{Code: TransactionIHotwordRecognitionStatusCallbackOnSoundTriggerFailure, Signature: []string{"Landroid/service/voice/SoundTriggerFailure;"}}, nil
+	case MethodIHotwordRecognitionStatusCallbackOnUnknownFailure:
+		return binder.MethodMetadata{Code: TransactionIHotwordRecognitionStatusCallbackOnUnknownFailure, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIHotwordRecognitionStatusCallbackOnRecognitionPaused:
+		return binder.MethodMetadata{Code: TransactionIHotwordRecognitionStatusCallbackOnRecognitionPaused, Signature: []string{}}, nil
+	case MethodIHotwordRecognitionStatusCallbackOnRecognitionResumed:
+		return binder.MethodMetadata{Code: TransactionIHotwordRecognitionStatusCallbackOnRecognitionResumed, Signature: []string{}}, nil
+	case MethodIHotwordRecognitionStatusCallbackOnStatusReported:
+		return binder.MethodMetadata{Code: TransactionIHotwordRecognitionStatusCallbackOnStatusReported, Signature: []string{"I"}}, nil
+	case MethodIHotwordRecognitionStatusCallbackOnProcessRestarted:
+		return binder.MethodMetadata{Code: TransactionIHotwordRecognitionStatusCallbackOnProcessRestarted, Signature: []string{}}, nil
+	case MethodIHotwordRecognitionStatusCallbackOnOpenFile:
+		return binder.MethodMetadata{Code: TransactionIHotwordRecognitionStatusCallbackOnOpenFile, Signature: []string{"Ljava/lang/String;", "Lcom/android/internal/infra/AndroidFuture;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *HotwordRecognitionStatusCallbackStub) OnTransaction(

@@ -61,6 +61,14 @@ func (p *TestNetworkManagerProxy) CreateInterface(
 	if len(addrs) != 0 {
 		return _result, fmt.Errorf("android.net.LinkAddress addrs: %w", parcel.ErrIncompleteCodec)
 	}
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITestNetworkManager, MethodITestNetworkManagerCreateInterface)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorITestNetworkManager+"."+MethodITestNetworkManagerCreateInterface, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "Z", "Z", "Z", "[Landroid/net/LinkAddress;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorITestNetworkManager+"."+MethodITestNetworkManagerCreateInterface, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -68,17 +76,7 @@ func (p *TestNetworkManagerProxy) CreateInterface(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITestNetworkManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITestNetworkManager, MethodITestNetworkManagerCreateInterface)
-	_compiledDescs := []string{
-		"Z",
-		"Z",
-		"Z",
-		"Z",
-		"[Landroid/net/LinkAddress;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(isTun)
 		_data.WriteBool(hasCarrier)
 		_data.WriteBool(bringUp)
@@ -90,11 +88,10 @@ func (p *TestNetworkManagerProxy) CreateInterface(
 		}
 		_data.WriteString16(iface)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITestNetworkManager+"."+MethodITestNetworkManagerCreateInterface, _di, _err)
 				}
 			case 0:
@@ -116,13 +113,7 @@ func (p *TestNetworkManagerProxy) CreateInterface(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITestNetworkManager, MethodITestNetworkManagerCreateInterface)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITestNetworkManager, MethodITestNetworkManagerCreateInterface, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -163,6 +154,14 @@ func (p *TestNetworkManagerProxy) SetCarrierEnabled(
 	if iface != nil {
 		return fmt.Errorf("android.net.TestNetworkInterface iface: %w", parcel.ErrIncompleteCodec)
 	}
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITestNetworkManager, MethodITestNetworkManagerSetCarrierEnabled)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITestNetworkManager+"."+MethodITestNetworkManagerSetCarrierEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/TestNetworkInterface;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITestNetworkManager+"."+MethodITestNetworkManagerSetCarrierEnabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -170,21 +169,14 @@ func (p *TestNetworkManagerProxy) SetCarrierEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITestNetworkManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITestNetworkManager, MethodITestNetworkManagerSetCarrierEnabled)
-	_compiledDescs := []string{
-		"Landroid/net/TestNetworkInterface;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(0)
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITestNetworkManager+"."+MethodITestNetworkManagerSetCarrierEnabled, _di, _err)
 				}
 			case 0:
@@ -194,13 +186,7 @@ func (p *TestNetworkManagerProxy) SetCarrierEnabled(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITestNetworkManager, MethodITestNetworkManagerSetCarrierEnabled)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITestNetworkManager, MethodITestNetworkManagerSetCarrierEnabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -234,28 +220,27 @@ func (p *TestNetworkManagerProxy) SetupTestNetwork(
 	if lp != nil {
 		return fmt.Errorf("android.net.LinkProperties lp: %w", parcel.ErrIncompleteCodec)
 	}
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITestNetworkManager, MethodITestNetworkManagerSetupTestNetwork)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITestNetworkManager+"."+MethodITestNetworkManagerSetupTestNetwork, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/net/LinkProperties;", "Z", "[I", "Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITestNetworkManager+"."+MethodITestNetworkManagerSetupTestNetwork, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITestNetworkManager+"."+MethodITestNetworkManagerSetupTestNetwork, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITestNetworkManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITestNetworkManager, MethodITestNetworkManagerSetupTestNetwork)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/net/LinkProperties;",
-		"Z",
-		"[I",
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(iface)
 		_data.WriteInt32(0)
 		_data.WriteBool(isMetered)
@@ -271,11 +256,10 @@ func (p *TestNetworkManagerProxy) SetupTestNetwork(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITestNetworkManager+"."+MethodITestNetworkManagerSetupTestNetwork, _di, _err)
 				}
 			case 0:
@@ -300,13 +284,7 @@ func (p *TestNetworkManagerProxy) SetupTestNetwork(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITestNetworkManager, MethodITestNetworkManagerSetupTestNetwork)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITestNetworkManager, MethodITestNetworkManagerSetupTestNetwork, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -341,6 +319,14 @@ func (p *TestNetworkManagerProxy) TeardownTestNetwork(
 	ctx context.Context,
 	netId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITestNetworkManager, MethodITestNetworkManagerTeardownTestNetwork)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITestNetworkManager+"."+MethodITestNetworkManagerTeardownTestNetwork, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITestNetworkManager+"."+MethodITestNetworkManagerTeardownTestNetwork, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -348,19 +334,13 @@ func (p *TestNetworkManagerProxy) TeardownTestNetwork(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITestNetworkManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITestNetworkManager, MethodITestNetworkManagerTeardownTestNetwork)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(netId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITestNetworkManager+"."+MethodITestNetworkManagerTeardownTestNetwork, _di, _err)
 				}
 			case 0:
@@ -368,13 +348,7 @@ func (p *TestNetworkManagerProxy) TeardownTestNetwork(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITestNetworkManager, MethodITestNetworkManagerTeardownTestNetwork)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITestNetworkManager, MethodITestNetworkManagerTeardownTestNetwork, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -405,9 +379,37 @@ type TestNetworkManagerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*TestNetworkManagerStub)(nil)
+var _ binder.MethodResolver = (*TestNetworkManagerStub)(nil)
 
 func (s *TestNetworkManagerStub) Descriptor() string {
 	return DescriptorITestNetworkManager
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*TestNetworkManagerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorITestNetworkManager {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorITestNetworkManager, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodITestNetworkManagerCreateInterface:
+		return binder.MethodMetadata{Code: TransactionITestNetworkManagerCreateInterface, Signature: []string{"Z", "Z", "Z", "Z", "[Landroid/net/LinkAddress;", "Ljava/lang/String;"}}, nil
+	case MethodITestNetworkManagerSetCarrierEnabled:
+		return binder.MethodMetadata{Code: TransactionITestNetworkManagerSetCarrierEnabled, Signature: []string{"Landroid/net/TestNetworkInterface;", "Z"}}, nil
+	case MethodITestNetworkManagerSetupTestNetwork:
+		return binder.MethodMetadata{Code: TransactionITestNetworkManagerSetupTestNetwork, Signature: []string{"Ljava/lang/String;", "Landroid/net/LinkProperties;", "Z", "[I", "Landroid/os/IBinder;"}}, nil
+	case MethodITestNetworkManagerTeardownTestNetwork:
+		return binder.MethodMetadata{Code: TransactionITestNetworkManagerTeardownTestNetwork, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *TestNetworkManagerStub) OnTransaction(

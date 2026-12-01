@@ -89,6 +89,14 @@ func (p *AidlTestProxy) IntMethod(
 	ctx context.Context,
 	a int32,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAidlTest, MethodIAidlTestIntMethod)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAidlTest+"."+MethodIAidlTestIntMethod, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAidlTest+"."+MethodIAidlTestIntMethod, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -96,19 +104,13 @@ func (p *AidlTestProxy) IntMethod(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAidlTest)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAidlTest, MethodIAidlTestIntMethod)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(a)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAidlTest+"."+MethodIAidlTestIntMethod, _di, _err)
 				}
 			case 0:
@@ -116,13 +118,7 @@ func (p *AidlTestProxy) IntMethod(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAidlTest, MethodIAidlTestIntMethod)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAidlTest, MethodIAidlTestIntMethod, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -154,6 +150,14 @@ func (p *AidlTestProxy) ParcelableIn(
 	ctx context.Context,
 	p_ AidlTestTestParcelable,
 ) (_result AidlTestTestParcelable, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAidlTest, MethodIAidlTestParcelableIn)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAidlTest+"."+MethodIAidlTestParcelableIn, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/AidlTest$TestParcelable;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAidlTest+"."+MethodIAidlTestParcelableIn, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -161,22 +165,16 @@ func (p *AidlTestProxy) ParcelableIn(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAidlTest)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAidlTest, MethodIAidlTestParcelableIn)
-	_compiledDescs := []string{
-		"Landroid/os/AidlTest$TestParcelable;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := p_.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAidlTest+"."+MethodIAidlTestParcelableIn, _di, _err)
 				}
 			case 0:
@@ -187,13 +185,7 @@ func (p *AidlTestProxy) ParcelableIn(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAidlTest, MethodIAidlTestParcelableIn)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAidlTest, MethodIAidlTestParcelableIn, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -229,6 +221,14 @@ func (p *AidlTestProxy) ParcelableIn(
 func (p *AidlTestProxy) ParcelableOut(
 	ctx context.Context,
 ) (_result AidlTestTestParcelable, _outP_ AidlTestTestParcelable, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAidlTest, MethodIAidlTestParcelableOut)
+	if _err != nil {
+		return _result, _outP_, fmt.Errorf("resolving %s: %w", DescriptorIAidlTest+"."+MethodIAidlTestParcelableOut, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/AidlTest$TestParcelable;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, _outP_, fmt.Errorf("%s: %w", DescriptorIAidlTest+"."+MethodIAidlTestParcelableOut, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -236,31 +236,19 @@ func (p *AidlTestProxy) ParcelableOut(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAidlTest)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAidlTest, MethodIAidlTestParcelableOut)
-	_compiledDescs := []string{
-		"Landroid/os/AidlTest$TestParcelable;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, _outP_, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAidlTest+"."+MethodIAidlTestParcelableOut, _di, _err)
 				}
 			case 0:
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAidlTest, MethodIAidlTestParcelableOut)
-	if _err != nil {
-		return _result, _outP_, fmt.Errorf("resolving %s.%s: %w", DescriptorIAidlTest, MethodIAidlTestParcelableOut, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -328,6 +316,14 @@ func (p *AidlTestProxy) ParcelableInOut(
 	p_ AidlTestTestParcelable,
 ) (_result AidlTestTestParcelable, _outP_ AidlTestTestParcelable, _err error) {
 	_outP_ = p_
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAidlTest, MethodIAidlTestParcelableInOut)
+	if _err != nil {
+		return _result, _outP_, fmt.Errorf("resolving %s: %w", DescriptorIAidlTest+"."+MethodIAidlTestParcelableInOut, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/AidlTest$TestParcelable;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, _outP_, fmt.Errorf("%s: %w", DescriptorIAidlTest+"."+MethodIAidlTestParcelableInOut, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -335,22 +331,16 @@ func (p *AidlTestProxy) ParcelableInOut(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAidlTest)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAidlTest, MethodIAidlTestParcelableInOut)
-	_compiledDescs := []string{
-		"Landroid/os/AidlTest$TestParcelable;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := _outP_.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _outP_, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, _outP_, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAidlTest+"."+MethodIAidlTestParcelableInOut, _di, _err)
 				}
 			case 0:
@@ -361,13 +351,7 @@ func (p *AidlTestProxy) ParcelableInOut(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAidlTest, MethodIAidlTestParcelableInOut)
-	if _err != nil {
-		return _result, _outP_, fmt.Errorf("resolving %s.%s: %w", DescriptorIAidlTest, MethodIAidlTestParcelableInOut, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -436,6 +420,14 @@ func (p *AidlTestProxy) ListParcelableLonger(
 	index int32,
 ) (_result AidlTestTestParcelable, _outList []AidlTestTestParcelable, _err error) {
 	_outList = list
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAidlTest, MethodIAidlTestListParcelableLonger)
+	if _err != nil {
+		return _result, _outList, fmt.Errorf("resolving %s: %w", DescriptorIAidlTest+"."+MethodIAidlTestListParcelableLonger, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, _outList, fmt.Errorf("%s: %w", DescriptorIAidlTest+"."+MethodIAidlTestListParcelableLonger, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -443,13 +435,7 @@ func (p *AidlTestProxy) ListParcelableLonger(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAidlTest)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAidlTest, MethodIAidlTestListParcelableLonger)
-	_compiledDescs := []string{
-		"Ljava/util/List;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _outList == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -463,11 +449,10 @@ func (p *AidlTestProxy) ListParcelableLonger(
 		}
 		_data.WriteInt32(index)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, _outList, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAidlTest+"."+MethodIAidlTestListParcelableLonger, _di, _err)
 				}
 			case 0:
@@ -487,13 +472,7 @@ func (p *AidlTestProxy) ListParcelableLonger(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAidlTest, MethodIAidlTestListParcelableLonger)
-	if _err != nil {
-		return _result, _outList, fmt.Errorf("resolving %s.%s: %w", DescriptorIAidlTest, MethodIAidlTestListParcelableLonger, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -580,6 +559,14 @@ func (p *AidlTestProxy) ListParcelableShorter(
 	index int32,
 ) (_result int32, _outList []AidlTestTestParcelable, _err error) {
 	_outList = list
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAidlTest, MethodIAidlTestListParcelableShorter)
+	if _err != nil {
+		return _result, _outList, fmt.Errorf("resolving %s: %w", DescriptorIAidlTest+"."+MethodIAidlTestListParcelableShorter, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, _outList, fmt.Errorf("%s: %w", DescriptorIAidlTest+"."+MethodIAidlTestListParcelableShorter, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -587,13 +574,7 @@ func (p *AidlTestProxy) ListParcelableShorter(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAidlTest)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAidlTest, MethodIAidlTestListParcelableShorter)
-	_compiledDescs := []string{
-		"Ljava/util/List;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _outList == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -607,11 +588,10 @@ func (p *AidlTestProxy) ListParcelableShorter(
 		}
 		_data.WriteInt32(index)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, _outList, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAidlTest+"."+MethodIAidlTestListParcelableShorter, _di, _err)
 				}
 			case 0:
@@ -631,13 +611,7 @@ func (p *AidlTestProxy) ListParcelableShorter(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAidlTest, MethodIAidlTestListParcelableShorter)
-	if _err != nil {
-		return _result, _outList, fmt.Errorf("resolving %s.%s: %w", DescriptorIAidlTest, MethodIAidlTestListParcelableShorter, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -720,6 +694,14 @@ func (p *AidlTestProxy) BooleanArray(
 	a2 []bool,
 ) (_result []bool, _outA1 []bool, _outA2 []bool, _err error) {
 	_outA2 = a2
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAidlTest, MethodIAidlTestBooleanArray)
+	if _err != nil {
+		return _result, _outA1, _outA2, fmt.Errorf("resolving %s: %w", DescriptorIAidlTest+"."+MethodIAidlTestBooleanArray, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[Z", "[Z", "[Z"}, _method.Signature, false)
+	if _err != nil {
+		return _result, _outA1, _outA2, fmt.Errorf("%s: %w", DescriptorIAidlTest+"."+MethodIAidlTestBooleanArray, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -727,14 +709,7 @@ func (p *AidlTestProxy) BooleanArray(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAidlTest)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAidlTest, MethodIAidlTestBooleanArray)
-	_compiledDescs := []string{
-		"[Z",
-		"[Z",
-		"[Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if a0 == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -753,11 +728,10 @@ func (p *AidlTestProxy) BooleanArray(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, _outA1, _outA2, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAidlTest+"."+MethodIAidlTestBooleanArray, _di, _err)
 				}
 			case 0:
@@ -783,13 +757,7 @@ func (p *AidlTestProxy) BooleanArray(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAidlTest, MethodIAidlTestBooleanArray)
-	if _err != nil {
-		return _result, _outA1, _outA2, fmt.Errorf("resolving %s.%s: %w", DescriptorIAidlTest, MethodIAidlTestBooleanArray, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -918,6 +886,14 @@ func (p *AidlTestProxy) CharArray(
 	a2 []uint16,
 ) (_result []uint16, _outA1 []uint16, _outA2 []uint16, _err error) {
 	_outA2 = a2
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAidlTest, MethodIAidlTestCharArray)
+	if _err != nil {
+		return _result, _outA1, _outA2, fmt.Errorf("resolving %s: %w", DescriptorIAidlTest+"."+MethodIAidlTestCharArray, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[C", "[C", "[C"}, _method.Signature, false)
+	if _err != nil {
+		return _result, _outA1, _outA2, fmt.Errorf("%s: %w", DescriptorIAidlTest+"."+MethodIAidlTestCharArray, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -925,14 +901,7 @@ func (p *AidlTestProxy) CharArray(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAidlTest)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAidlTest, MethodIAidlTestCharArray)
-	_compiledDescs := []string{
-		"[C",
-		"[C",
-		"[C",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if a0 == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -951,11 +920,10 @@ func (p *AidlTestProxy) CharArray(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, _outA1, _outA2, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAidlTest+"."+MethodIAidlTestCharArray, _di, _err)
 				}
 			case 0:
@@ -981,13 +949,7 @@ func (p *AidlTestProxy) CharArray(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAidlTest, MethodIAidlTestCharArray)
-	if _err != nil {
-		return _result, _outA1, _outA2, fmt.Errorf("resolving %s.%s: %w", DescriptorIAidlTest, MethodIAidlTestCharArray, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1121,6 +1083,14 @@ func (p *AidlTestProxy) IntArray(
 	a2 []int32,
 ) (_result []int32, _outA1 []int32, _outA2 []int32, _err error) {
 	_outA2 = a2
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAidlTest, MethodIAidlTestIntArray)
+	if _err != nil {
+		return _result, _outA1, _outA2, fmt.Errorf("resolving %s: %w", DescriptorIAidlTest+"."+MethodIAidlTestIntArray, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[I", "[I", "[I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, _outA1, _outA2, fmt.Errorf("%s: %w", DescriptorIAidlTest+"."+MethodIAidlTestIntArray, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1128,14 +1098,7 @@ func (p *AidlTestProxy) IntArray(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAidlTest)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAidlTest, MethodIAidlTestIntArray)
-	_compiledDescs := []string{
-		"[I",
-		"[I",
-		"[I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if a0 == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -1154,11 +1117,10 @@ func (p *AidlTestProxy) IntArray(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, _outA1, _outA2, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAidlTest+"."+MethodIAidlTestIntArray, _di, _err)
 				}
 			case 0:
@@ -1184,13 +1146,7 @@ func (p *AidlTestProxy) IntArray(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAidlTest, MethodIAidlTestIntArray)
-	if _err != nil {
-		return _result, _outA1, _outA2, fmt.Errorf("resolving %s.%s: %w", DescriptorIAidlTest, MethodIAidlTestIntArray, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1319,6 +1275,14 @@ func (p *AidlTestProxy) LongArray(
 	a2 []int64,
 ) (_result []int64, _outA1 []int64, _outA2 []int64, _err error) {
 	_outA2 = a2
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAidlTest, MethodIAidlTestLongArray)
+	if _err != nil {
+		return _result, _outA1, _outA2, fmt.Errorf("resolving %s: %w", DescriptorIAidlTest+"."+MethodIAidlTestLongArray, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[J", "[J", "[J"}, _method.Signature, false)
+	if _err != nil {
+		return _result, _outA1, _outA2, fmt.Errorf("%s: %w", DescriptorIAidlTest+"."+MethodIAidlTestLongArray, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1326,14 +1290,7 @@ func (p *AidlTestProxy) LongArray(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAidlTest)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAidlTest, MethodIAidlTestLongArray)
-	_compiledDescs := []string{
-		"[J",
-		"[J",
-		"[J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if a0 == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -1352,11 +1309,10 @@ func (p *AidlTestProxy) LongArray(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, _outA1, _outA2, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAidlTest+"."+MethodIAidlTestLongArray, _di, _err)
 				}
 			case 0:
@@ -1382,13 +1338,7 @@ func (p *AidlTestProxy) LongArray(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAidlTest, MethodIAidlTestLongArray)
-	if _err != nil {
-		return _result, _outA1, _outA2, fmt.Errorf("resolving %s.%s: %w", DescriptorIAidlTest, MethodIAidlTestLongArray, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1517,6 +1467,14 @@ func (p *AidlTestProxy) FloatArray(
 	a2 []float32,
 ) (_result []float32, _outA1 []float32, _outA2 []float32, _err error) {
 	_outA2 = a2
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAidlTest, MethodIAidlTestFloatArray)
+	if _err != nil {
+		return _result, _outA1, _outA2, fmt.Errorf("resolving %s: %w", DescriptorIAidlTest+"."+MethodIAidlTestFloatArray, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[F", "[F", "[F"}, _method.Signature, false)
+	if _err != nil {
+		return _result, _outA1, _outA2, fmt.Errorf("%s: %w", DescriptorIAidlTest+"."+MethodIAidlTestFloatArray, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1524,14 +1482,7 @@ func (p *AidlTestProxy) FloatArray(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAidlTest)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAidlTest, MethodIAidlTestFloatArray)
-	_compiledDescs := []string{
-		"[F",
-		"[F",
-		"[F",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if a0 == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -1550,11 +1501,10 @@ func (p *AidlTestProxy) FloatArray(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, _outA1, _outA2, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAidlTest+"."+MethodIAidlTestFloatArray, _di, _err)
 				}
 			case 0:
@@ -1580,13 +1530,7 @@ func (p *AidlTestProxy) FloatArray(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAidlTest, MethodIAidlTestFloatArray)
-	if _err != nil {
-		return _result, _outA1, _outA2, fmt.Errorf("resolving %s.%s: %w", DescriptorIAidlTest, MethodIAidlTestFloatArray, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1715,6 +1659,14 @@ func (p *AidlTestProxy) DoubleArray(
 	a2 []float64,
 ) (_result []float64, _outA1 []float64, _outA2 []float64, _err error) {
 	_outA2 = a2
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAidlTest, MethodIAidlTestDoubleArray)
+	if _err != nil {
+		return _result, _outA1, _outA2, fmt.Errorf("resolving %s: %w", DescriptorIAidlTest+"."+MethodIAidlTestDoubleArray, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[D", "[D", "[D"}, _method.Signature, false)
+	if _err != nil {
+		return _result, _outA1, _outA2, fmt.Errorf("%s: %w", DescriptorIAidlTest+"."+MethodIAidlTestDoubleArray, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1722,14 +1674,7 @@ func (p *AidlTestProxy) DoubleArray(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAidlTest)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAidlTest, MethodIAidlTestDoubleArray)
-	_compiledDescs := []string{
-		"[D",
-		"[D",
-		"[D",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if a0 == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -1748,11 +1693,10 @@ func (p *AidlTestProxy) DoubleArray(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, _outA1, _outA2, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAidlTest+"."+MethodIAidlTestDoubleArray, _di, _err)
 				}
 			case 0:
@@ -1778,13 +1722,7 @@ func (p *AidlTestProxy) DoubleArray(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAidlTest, MethodIAidlTestDoubleArray)
-	if _err != nil {
-		return _result, _outA1, _outA2, fmt.Errorf("resolving %s.%s: %w", DescriptorIAidlTest, MethodIAidlTestDoubleArray, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1913,6 +1851,14 @@ func (p *AidlTestProxy) StringArray(
 	a2 []string,
 ) (_result []string, _outA1 []string, _outA2 []string, _err error) {
 	_outA2 = a2
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAidlTest, MethodIAidlTestStringArray)
+	if _err != nil {
+		return _result, _outA1, _outA2, fmt.Errorf("resolving %s: %w", DescriptorIAidlTest+"."+MethodIAidlTestStringArray, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[Ljava/lang/String;", "[Ljava/lang/String;", "[Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, _outA1, _outA2, fmt.Errorf("%s: %w", DescriptorIAidlTest+"."+MethodIAidlTestStringArray, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1920,14 +1866,7 @@ func (p *AidlTestProxy) StringArray(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAidlTest)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAidlTest, MethodIAidlTestStringArray)
-	_compiledDescs := []string{
-		"[Ljava/lang/String;",
-		"[Ljava/lang/String;",
-		"[Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if a0 == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -1946,11 +1885,10 @@ func (p *AidlTestProxy) StringArray(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, _outA1, _outA2, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAidlTest+"."+MethodIAidlTestStringArray, _di, _err)
 				}
 			case 0:
@@ -1976,13 +1914,7 @@ func (p *AidlTestProxy) StringArray(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAidlTest, MethodIAidlTestStringArray)
-	if _err != nil {
-		return _result, _outA1, _outA2, fmt.Errorf("resolving %s.%s: %w", DescriptorIAidlTest, MethodIAidlTestStringArray, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2111,6 +2043,14 @@ func (p *AidlTestProxy) ParcelableArray(
 	a2 []AidlTestTestParcelable,
 ) (_result []AidlTestTestParcelable, _outA1 []AidlTestTestParcelable, _outA2 []AidlTestTestParcelable, _err error) {
 	_outA2 = a2
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAidlTest, MethodIAidlTestParcelableArray)
+	if _err != nil {
+		return _result, _outA1, _outA2, fmt.Errorf("resolving %s: %w", DescriptorIAidlTest+"."+MethodIAidlTestParcelableArray, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[Landroid/os/AidlTest$TestParcelable;", "[Landroid/os/AidlTest$TestParcelable;", "[Landroid/os/AidlTest$TestParcelable;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, _outA1, _outA2, fmt.Errorf("%s: %w", DescriptorIAidlTest+"."+MethodIAidlTestParcelableArray, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2118,14 +2058,7 @@ func (p *AidlTestProxy) ParcelableArray(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAidlTest)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAidlTest, MethodIAidlTestParcelableArray)
-	_compiledDescs := []string{
-		"[Landroid/os/AidlTest$TestParcelable;",
-		"[Landroid/os/AidlTest$TestParcelable;",
-		"[Landroid/os/AidlTest$TestParcelable;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if a0 == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -2150,11 +2083,10 @@ func (p *AidlTestProxy) ParcelableArray(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, _outA1, _outA2, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAidlTest+"."+MethodIAidlTestParcelableArray, _di, _err)
 				}
 			case 0:
@@ -2186,13 +2118,7 @@ func (p *AidlTestProxy) ParcelableArray(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAidlTest, MethodIAidlTestParcelableArray)
-	if _err != nil {
-		return _result, _outA1, _outA2, fmt.Errorf("resolving %s.%s: %w", DescriptorIAidlTest, MethodIAidlTestParcelableArray, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2330,6 +2256,14 @@ func (p *AidlTestProxy) ParcelableArray(
 func (p *AidlTestProxy) VoidSecurityException(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAidlTest, MethodIAidlTestVoidSecurityException)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAidlTest+"."+MethodIAidlTestVoidSecurityException, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAidlTest+"."+MethodIAidlTestVoidSecurityException, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2337,13 +2271,18 @@ func (p *AidlTestProxy) VoidSecurityException(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAidlTest)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAidlTest, MethodIAidlTestVoidSecurityException)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAidlTest, MethodIAidlTestVoidSecurityException, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAidlTest+"."+MethodIAidlTestVoidSecurityException, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2369,6 +2308,14 @@ func (p *AidlTestProxy) VoidSecurityException(
 func (p *AidlTestProxy) IntSecurityException(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAidlTest, MethodIAidlTestIntSecurityException)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAidlTest+"."+MethodIAidlTestIntSecurityException, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAidlTest+"."+MethodIAidlTestIntSecurityException, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2376,13 +2323,18 @@ func (p *AidlTestProxy) IntSecurityException(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAidlTest)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAidlTest, MethodIAidlTestIntSecurityException)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAidlTest, MethodIAidlTestIntSecurityException, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAidlTest+"."+MethodIAidlTestIntSecurityException, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2418,9 +2370,61 @@ type AidlTestStub struct {
 }
 
 var _ binder.TransactionReceiver = (*AidlTestStub)(nil)
+var _ binder.MethodResolver = (*AidlTestStub)(nil)
 
 func (s *AidlTestStub) Descriptor() string {
 	return DescriptorIAidlTest
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*AidlTestStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIAidlTest {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIAidlTest, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIAidlTestIntMethod:
+		return binder.MethodMetadata{Code: TransactionIAidlTestIntMethod, Signature: []string{"I"}}, nil
+	case MethodIAidlTestParcelableIn:
+		return binder.MethodMetadata{Code: TransactionIAidlTestParcelableIn, Signature: []string{"Landroid/os/AidlTest$TestParcelable;"}}, nil
+	case MethodIAidlTestParcelableOut:
+		return binder.MethodMetadata{Code: TransactionIAidlTestParcelableOut, Signature: []string{"Landroid/os/AidlTest$TestParcelable;"}}, nil
+	case MethodIAidlTestParcelableInOut:
+		return binder.MethodMetadata{Code: TransactionIAidlTestParcelableInOut, Signature: []string{"Landroid/os/AidlTest$TestParcelable;"}}, nil
+	case MethodIAidlTestListParcelableLonger:
+		return binder.MethodMetadata{Code: TransactionIAidlTestListParcelableLonger, Signature: []string{"Ljava/util/List;", "I"}}, nil
+	case MethodIAidlTestListParcelableShorter:
+		return binder.MethodMetadata{Code: TransactionIAidlTestListParcelableShorter, Signature: []string{"Ljava/util/List;", "I"}}, nil
+	case MethodIAidlTestBooleanArray:
+		return binder.MethodMetadata{Code: TransactionIAidlTestBooleanArray, Signature: []string{"[Z", "[Z", "[Z"}}, nil
+	case MethodIAidlTestCharArray:
+		return binder.MethodMetadata{Code: TransactionIAidlTestCharArray, Signature: []string{"[C", "[C", "[C"}}, nil
+	case MethodIAidlTestIntArray:
+		return binder.MethodMetadata{Code: TransactionIAidlTestIntArray, Signature: []string{"[I", "[I", "[I"}}, nil
+	case MethodIAidlTestLongArray:
+		return binder.MethodMetadata{Code: TransactionIAidlTestLongArray, Signature: []string{"[J", "[J", "[J"}}, nil
+	case MethodIAidlTestFloatArray:
+		return binder.MethodMetadata{Code: TransactionIAidlTestFloatArray, Signature: []string{"[F", "[F", "[F"}}, nil
+	case MethodIAidlTestDoubleArray:
+		return binder.MethodMetadata{Code: TransactionIAidlTestDoubleArray, Signature: []string{"[D", "[D", "[D"}}, nil
+	case MethodIAidlTestStringArray:
+		return binder.MethodMetadata{Code: TransactionIAidlTestStringArray, Signature: []string{"[Ljava/lang/String;", "[Ljava/lang/String;", "[Ljava/lang/String;"}}, nil
+	case MethodIAidlTestParcelableArray:
+		return binder.MethodMetadata{Code: TransactionIAidlTestParcelableArray, Signature: []string{"[Landroid/os/AidlTest$TestParcelable;", "[Landroid/os/AidlTest$TestParcelable;", "[Landroid/os/AidlTest$TestParcelable;"}}, nil
+	case MethodIAidlTestVoidSecurityException:
+		return binder.MethodMetadata{Code: TransactionIAidlTestVoidSecurityException, Signature: []string{}}, nil
+	case MethodIAidlTestIntSecurityException:
+		return binder.MethodMetadata{Code: TransactionIAidlTestIntSecurityException, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *AidlTestStub) OnTransaction(

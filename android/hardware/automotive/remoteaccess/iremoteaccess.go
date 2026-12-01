@@ -79,6 +79,14 @@ var _ IRemoteAccess = (*RemoteAccessProxy)(nil)
 func (p *RemoteAccessProxy) GetVehicleId(
 	ctx context.Context,
 ) (_result string, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessGetVehicleId, binder.MethodMetadata{Code: TransactionIRemoteAccessGetVehicleId, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetVehicleId, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetVehicleId, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -86,13 +94,18 @@ func (p *RemoteAccessProxy) GetVehicleId(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteAccess)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessGetVehicleId, TransactionIRemoteAccessGetVehicleId)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteAccess, MethodIRemoteAccessGetVehicleId, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetVehicleId, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -123,6 +136,14 @@ func (p *RemoteAccessProxy) GetVehicleId(
 func (p *RemoteAccessProxy) GetWakeupServiceName(
 	ctx context.Context,
 ) (_result string, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessGetWakeupServiceName, binder.MethodMetadata{Code: TransactionIRemoteAccessGetWakeupServiceName, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetWakeupServiceName, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetWakeupServiceName, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -130,13 +151,18 @@ func (p *RemoteAccessProxy) GetWakeupServiceName(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteAccess)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessGetWakeupServiceName, TransactionIRemoteAccessGetWakeupServiceName)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteAccess, MethodIRemoteAccessGetWakeupServiceName, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetWakeupServiceName, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -167,6 +193,14 @@ func (p *RemoteAccessProxy) GetWakeupServiceName(
 func (p *RemoteAccessProxy) GetProcessorId(
 	ctx context.Context,
 ) (_result string, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessGetProcessorId, binder.MethodMetadata{Code: TransactionIRemoteAccessGetProcessorId, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetProcessorId, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetProcessorId, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -174,13 +208,18 @@ func (p *RemoteAccessProxy) GetProcessorId(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteAccess)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessGetProcessorId, TransactionIRemoteAccessGetProcessorId)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteAccess, MethodIRemoteAccessGetProcessorId, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetProcessorId, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -212,33 +251,35 @@ func (p *RemoteAccessProxy) SetRemoteTaskCallback(
 	ctx context.Context,
 	callback IRemoteTaskCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessSetRemoteTaskCallback, binder.MethodMetadata{Code: TransactionIRemoteAccessSetRemoteTaskCallback, Signature: []string{"Landroid/hardware/automotive/remoteaccess/IRemoteTaskCallback;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessSetRemoteTaskCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/automotive/remoteaccess/IRemoteTaskCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessSetRemoteTaskCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteAccess+"."+MethodIRemoteAccessSetRemoteTaskCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRemoteAccess)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteAccess, MethodIRemoteAccessSetRemoteTaskCallback)
-	_compiledDescs := []string{
-		"Landroid/hardware/automotive/remoteaccess/IRemoteTaskCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessSetRemoteTaskCallback, _di, _err)
 				}
 			case 0:
@@ -248,13 +289,7 @@ func (p *RemoteAccessProxy) SetRemoteTaskCallback(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessSetRemoteTaskCallback, TransactionIRemoteAccessSetRemoteTaskCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteAccess, MethodIRemoteAccessSetRemoteTaskCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -288,6 +323,14 @@ func (p *RemoteAccessProxy) SetRemoteTaskCallback(
 func (p *RemoteAccessProxy) ClearRemoteTaskCallback(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessClearRemoteTaskCallback, binder.MethodMetadata{Code: TransactionIRemoteAccessClearRemoteTaskCallback, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessClearRemoteTaskCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessClearRemoteTaskCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -295,13 +338,18 @@ func (p *RemoteAccessProxy) ClearRemoteTaskCallback(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteAccess)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessClearRemoteTaskCallback, TransactionIRemoteAccessClearRemoteTaskCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteAccess, MethodIRemoteAccessClearRemoteTaskCallback, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessClearRemoteTaskCallback, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -328,6 +376,14 @@ func (p *RemoteAccessProxy) NotifyApStateChange(
 	ctx context.Context,
 	state ApState,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessNotifyApStateChange, binder.MethodMetadata{Code: TransactionIRemoteAccessNotifyApStateChange, Signature: []string{"Landroid/hardware/automotive/remoteaccess/ApState;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessNotifyApStateChange, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/automotive/remoteaccess/ApState;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessNotifyApStateChange, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -335,22 +391,16 @@ func (p *RemoteAccessProxy) NotifyApStateChange(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteAccess)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteAccess, MethodIRemoteAccessNotifyApStateChange)
-	_compiledDescs := []string{
-		"Landroid/hardware/automotive/remoteaccess/ApState;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := state.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessNotifyApStateChange, _di, _err)
 				}
 			case 0:
@@ -361,13 +411,7 @@ func (p *RemoteAccessProxy) NotifyApStateChange(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessNotifyApStateChange, TransactionIRemoteAccessNotifyApStateChange)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteAccess, MethodIRemoteAccessNotifyApStateChange, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -393,6 +437,14 @@ func (p *RemoteAccessProxy) NotifyApStateChange(
 func (p *RemoteAccessProxy) IsTaskScheduleSupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessIsTaskScheduleSupported, binder.MethodMetadata{Code: TransactionIRemoteAccessIsTaskScheduleSupported, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessIsTaskScheduleSupported, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessIsTaskScheduleSupported, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -400,13 +452,18 @@ func (p *RemoteAccessProxy) IsTaskScheduleSupported(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteAccess)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessIsTaskScheduleSupported, TransactionIRemoteAccessIsTaskScheduleSupported)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteAccess, MethodIRemoteAccessIsTaskScheduleSupported, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessIsTaskScheduleSupported, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -437,6 +494,14 @@ func (p *RemoteAccessProxy) IsTaskScheduleSupported(
 func (p *RemoteAccessProxy) GetSupportedTaskTypesForScheduling(
 	ctx context.Context,
 ) (_result []TaskType, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessGetSupportedTaskTypesForScheduling, binder.MethodMetadata{Code: TransactionIRemoteAccessGetSupportedTaskTypesForScheduling, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetSupportedTaskTypesForScheduling, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetSupportedTaskTypesForScheduling, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -444,13 +509,18 @@ func (p *RemoteAccessProxy) GetSupportedTaskTypesForScheduling(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteAccess)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessGetSupportedTaskTypesForScheduling, TransactionIRemoteAccessGetSupportedTaskTypesForScheduling)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteAccess, MethodIRemoteAccessGetSupportedTaskTypesForScheduling, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetSupportedTaskTypesForScheduling, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -496,6 +566,14 @@ func (p *RemoteAccessProxy) ScheduleTask(
 	ctx context.Context,
 	scheduleInfo ScheduleInfo,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessScheduleTask, binder.MethodMetadata{Code: TransactionIRemoteAccessScheduleTask, Signature: []string{"Landroid/hardware/automotive/remoteaccess/ScheduleInfo;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessScheduleTask, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/automotive/remoteaccess/ScheduleInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessScheduleTask, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -503,22 +581,16 @@ func (p *RemoteAccessProxy) ScheduleTask(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteAccess)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteAccess, MethodIRemoteAccessScheduleTask)
-	_compiledDescs := []string{
-		"Landroid/hardware/automotive/remoteaccess/ScheduleInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := scheduleInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessScheduleTask, _di, _err)
 				}
 			case 0:
@@ -529,13 +601,7 @@ func (p *RemoteAccessProxy) ScheduleTask(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessScheduleTask, TransactionIRemoteAccessScheduleTask)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteAccess, MethodIRemoteAccessScheduleTask, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -563,6 +629,14 @@ func (p *RemoteAccessProxy) UnscheduleTask(
 	clientId string,
 	scheduleId string,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessUnscheduleTask, binder.MethodMetadata{Code: TransactionIRemoteAccessUnscheduleTask, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessUnscheduleTask, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessUnscheduleTask, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -570,21 +644,14 @@ func (p *RemoteAccessProxy) UnscheduleTask(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteAccess)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteAccess, MethodIRemoteAccessUnscheduleTask)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(clientId)
 		_data.WriteString16(scheduleId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessUnscheduleTask, _di, _err)
 				}
 			case 0:
@@ -594,13 +661,7 @@ func (p *RemoteAccessProxy) UnscheduleTask(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessUnscheduleTask, TransactionIRemoteAccessUnscheduleTask)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteAccess, MethodIRemoteAccessUnscheduleTask, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -627,6 +688,14 @@ func (p *RemoteAccessProxy) UnscheduleAllTasks(
 	ctx context.Context,
 	clientId string,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessUnscheduleAllTasks, binder.MethodMetadata{Code: TransactionIRemoteAccessUnscheduleAllTasks, Signature: []string{"Ljava/lang/String;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessUnscheduleAllTasks, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessUnscheduleAllTasks, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -634,19 +703,13 @@ func (p *RemoteAccessProxy) UnscheduleAllTasks(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteAccess)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteAccess, MethodIRemoteAccessUnscheduleAllTasks)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(clientId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessUnscheduleAllTasks, _di, _err)
 				}
 			case 0:
@@ -654,13 +717,7 @@ func (p *RemoteAccessProxy) UnscheduleAllTasks(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessUnscheduleAllTasks, TransactionIRemoteAccessUnscheduleAllTasks)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteAccess, MethodIRemoteAccessUnscheduleAllTasks, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -688,6 +745,14 @@ func (p *RemoteAccessProxy) IsTaskScheduled(
 	clientId string,
 	scheduleId string,
 ) (_result bool, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessIsTaskScheduled, binder.MethodMetadata{Code: TransactionIRemoteAccessIsTaskScheduled, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessIsTaskScheduled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessIsTaskScheduled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -695,21 +760,14 @@ func (p *RemoteAccessProxy) IsTaskScheduled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteAccess)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteAccess, MethodIRemoteAccessIsTaskScheduled)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(clientId)
 		_data.WriteString16(scheduleId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessIsTaskScheduled, _di, _err)
 				}
 			case 0:
@@ -719,13 +777,7 @@ func (p *RemoteAccessProxy) IsTaskScheduled(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessIsTaskScheduled, TransactionIRemoteAccessIsTaskScheduled)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteAccess, MethodIRemoteAccessIsTaskScheduled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -757,6 +809,14 @@ func (p *RemoteAccessProxy) GetAllPendingScheduledTasks(
 	ctx context.Context,
 	clientId string,
 ) (_result []ScheduleInfo, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessGetAllPendingScheduledTasks, binder.MethodMetadata{Code: TransactionIRemoteAccessGetAllPendingScheduledTasks, Signature: []string{"Ljava/lang/String;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetAllPendingScheduledTasks, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetAllPendingScheduledTasks, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -764,19 +824,13 @@ func (p *RemoteAccessProxy) GetAllPendingScheduledTasks(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteAccess)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteAccess, MethodIRemoteAccessGetAllPendingScheduledTasks)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(clientId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteAccess+"."+MethodIRemoteAccessGetAllPendingScheduledTasks, _di, _err)
 				}
 			case 0:
@@ -784,13 +838,7 @@ func (p *RemoteAccessProxy) GetAllPendingScheduledTasks(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRemoteAccess, MethodIRemoteAccessGetAllPendingScheduledTasks, TransactionIRemoteAccessGetAllPendingScheduledTasks)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteAccess, MethodIRemoteAccessGetAllPendingScheduledTasks, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -844,9 +892,55 @@ type RemoteAccessStub struct {
 }
 
 var _ binder.TransactionReceiver = (*RemoteAccessStub)(nil)
+var _ binder.MethodResolver = (*RemoteAccessStub)(nil)
 
 func (s *RemoteAccessStub) Descriptor() string {
 	return DescriptorIRemoteAccess
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*RemoteAccessStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIRemoteAccess {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIRemoteAccess, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIRemoteAccessGetVehicleId:
+		return binder.MethodMetadata{Code: TransactionIRemoteAccessGetVehicleId, Signature: []string{}}, nil
+	case MethodIRemoteAccessGetWakeupServiceName:
+		return binder.MethodMetadata{Code: TransactionIRemoteAccessGetWakeupServiceName, Signature: []string{}}, nil
+	case MethodIRemoteAccessGetProcessorId:
+		return binder.MethodMetadata{Code: TransactionIRemoteAccessGetProcessorId, Signature: []string{}}, nil
+	case MethodIRemoteAccessSetRemoteTaskCallback:
+		return binder.MethodMetadata{Code: TransactionIRemoteAccessSetRemoteTaskCallback, Signature: []string{"Landroid/hardware/automotive/remoteaccess/IRemoteTaskCallback;"}}, nil
+	case MethodIRemoteAccessClearRemoteTaskCallback:
+		return binder.MethodMetadata{Code: TransactionIRemoteAccessClearRemoteTaskCallback, Signature: []string{}}, nil
+	case MethodIRemoteAccessNotifyApStateChange:
+		return binder.MethodMetadata{Code: TransactionIRemoteAccessNotifyApStateChange, Signature: []string{"Landroid/hardware/automotive/remoteaccess/ApState;"}}, nil
+	case MethodIRemoteAccessIsTaskScheduleSupported:
+		return binder.MethodMetadata{Code: TransactionIRemoteAccessIsTaskScheduleSupported, Signature: []string{}}, nil
+	case MethodIRemoteAccessGetSupportedTaskTypesForScheduling:
+		return binder.MethodMetadata{Code: TransactionIRemoteAccessGetSupportedTaskTypesForScheduling, Signature: []string{}}, nil
+	case MethodIRemoteAccessScheduleTask:
+		return binder.MethodMetadata{Code: TransactionIRemoteAccessScheduleTask, Signature: []string{"Landroid/hardware/automotive/remoteaccess/ScheduleInfo;"}}, nil
+	case MethodIRemoteAccessUnscheduleTask:
+		return binder.MethodMetadata{Code: TransactionIRemoteAccessUnscheduleTask, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIRemoteAccessUnscheduleAllTasks:
+		return binder.MethodMetadata{Code: TransactionIRemoteAccessUnscheduleAllTasks, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIRemoteAccessIsTaskScheduled:
+		return binder.MethodMetadata{Code: TransactionIRemoteAccessIsTaskScheduled, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIRemoteAccessGetAllPendingScheduledTasks:
+		return binder.MethodMetadata{Code: TransactionIRemoteAccessGetAllPendingScheduledTasks, Signature: []string{"Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *RemoteAccessStub) OnTransaction(

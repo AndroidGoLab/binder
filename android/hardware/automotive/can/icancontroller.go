@@ -52,6 +52,14 @@ var _ ICanController = (*CanControllerProxy)(nil)
 func (p *CanControllerProxy) GetSupportedInterfaceTypes(
 	ctx context.Context,
 ) (_result []InterfaceType, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICanController, MethodICanControllerGetSupportedInterfaceTypes, binder.MethodMetadata{Code: TransactionICanControllerGetSupportedInterfaceTypes, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorICanController+"."+MethodICanControllerGetSupportedInterfaceTypes, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorICanController+"."+MethodICanControllerGetSupportedInterfaceTypes, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -59,13 +67,18 @@ func (p *CanControllerProxy) GetSupportedInterfaceTypes(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICanController)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICanController, MethodICanControllerGetSupportedInterfaceTypes, TransactionICanControllerGetSupportedInterfaceTypes)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICanController, MethodICanControllerGetSupportedInterfaceTypes, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICanController+"."+MethodICanControllerGetSupportedInterfaceTypes, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -111,6 +124,14 @@ func (p *CanControllerProxy) GetInterfaceName(
 	ctx context.Context,
 	busName string,
 ) (_result string, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICanController, MethodICanControllerGetInterfaceName, binder.MethodMetadata{Code: TransactionICanControllerGetInterfaceName, Signature: []string{"Ljava/lang/String;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorICanController+"."+MethodICanControllerGetInterfaceName, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorICanController+"."+MethodICanControllerGetInterfaceName, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -118,19 +139,13 @@ func (p *CanControllerProxy) GetInterfaceName(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICanController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICanController, MethodICanControllerGetInterfaceName)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(busName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICanController+"."+MethodICanControllerGetInterfaceName, _di, _err)
 				}
 			case 0:
@@ -138,13 +153,7 @@ func (p *CanControllerProxy) GetInterfaceName(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICanController, MethodICanControllerGetInterfaceName, TransactionICanControllerGetInterfaceName)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICanController, MethodICanControllerGetInterfaceName, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -176,6 +185,14 @@ func (p *CanControllerProxy) UpBus(
 	ctx context.Context,
 	config BusConfig,
 ) (_result string, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICanController, MethodICanControllerUpBus, binder.MethodMetadata{Code: TransactionICanControllerUpBus, Signature: []string{"Landroid/hardware/automotive/can/BusConfig;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorICanController+"."+MethodICanControllerUpBus, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/automotive/can/BusConfig;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorICanController+"."+MethodICanControllerUpBus, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -183,22 +200,16 @@ func (p *CanControllerProxy) UpBus(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICanController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICanController, MethodICanControllerUpBus)
-	_compiledDescs := []string{
-		"Landroid/hardware/automotive/can/BusConfig;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := config.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICanController+"."+MethodICanControllerUpBus, _di, _err)
 				}
 			case 0:
@@ -209,13 +220,7 @@ func (p *CanControllerProxy) UpBus(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICanController, MethodICanControllerUpBus, TransactionICanControllerUpBus)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICanController, MethodICanControllerUpBus, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -247,6 +252,14 @@ func (p *CanControllerProxy) DownBus(
 	ctx context.Context,
 	name string,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICanController, MethodICanControllerDownBus, binder.MethodMetadata{Code: TransactionICanControllerDownBus, Signature: []string{"Ljava/lang/String;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICanController+"."+MethodICanControllerDownBus, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICanController+"."+MethodICanControllerDownBus, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -254,19 +267,13 @@ func (p *CanControllerProxy) DownBus(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICanController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICanController, MethodICanControllerDownBus)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(name)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICanController+"."+MethodICanControllerDownBus, _di, _err)
 				}
 			case 0:
@@ -274,13 +281,7 @@ func (p *CanControllerProxy) DownBus(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICanController, MethodICanControllerDownBus, TransactionICanControllerDownBus)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICanController, MethodICanControllerDownBus, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -311,9 +312,37 @@ type CanControllerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*CanControllerStub)(nil)
+var _ binder.MethodResolver = (*CanControllerStub)(nil)
 
 func (s *CanControllerStub) Descriptor() string {
 	return DescriptorICanController
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*CanControllerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorICanController {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorICanController, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodICanControllerGetSupportedInterfaceTypes:
+		return binder.MethodMetadata{Code: TransactionICanControllerGetSupportedInterfaceTypes, Signature: []string{}}, nil
+	case MethodICanControllerGetInterfaceName:
+		return binder.MethodMetadata{Code: TransactionICanControllerGetInterfaceName, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodICanControllerUpBus:
+		return binder.MethodMetadata{Code: TransactionICanControllerUpBus, Signature: []string{"Landroid/hardware/automotive/can/BusConfig;"}}, nil
+	case MethodICanControllerDownBus:
+		return binder.MethodMetadata{Code: TransactionICanControllerDownBus, Signature: []string{"Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *CanControllerStub) OnTransaction(

@@ -46,6 +46,14 @@ var _ IInputContentUriToken = (*InputContentUriTokenProxy)(nil)
 func (p *InputContentUriTokenProxy) Take(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputContentUriToken, MethodIInputContentUriTokenTake)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInputContentUriToken+"."+MethodIInputContentUriTokenTake, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInputContentUriToken+"."+MethodIInputContentUriTokenTake, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -53,13 +61,18 @@ func (p *InputContentUriTokenProxy) Take(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputContentUriToken)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputContentUriToken, MethodIInputContentUriTokenTake)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputContentUriToken, MethodIInputContentUriTokenTake, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputContentUriToken+"."+MethodIInputContentUriTokenTake, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -85,6 +98,14 @@ func (p *InputContentUriTokenProxy) Take(
 func (p *InputContentUriTokenProxy) Release(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputContentUriToken, MethodIInputContentUriTokenRelease)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInputContentUriToken+"."+MethodIInputContentUriTokenRelease, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInputContentUriToken+"."+MethodIInputContentUriTokenRelease, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -92,13 +113,18 @@ func (p *InputContentUriTokenProxy) Release(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputContentUriToken)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputContentUriToken, MethodIInputContentUriTokenRelease)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputContentUriToken, MethodIInputContentUriTokenRelease, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputContentUriToken+"."+MethodIInputContentUriTokenRelease, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -129,9 +155,33 @@ type InputContentUriTokenStub struct {
 }
 
 var _ binder.TransactionReceiver = (*InputContentUriTokenStub)(nil)
+var _ binder.MethodResolver = (*InputContentUriTokenStub)(nil)
 
 func (s *InputContentUriTokenStub) Descriptor() string {
 	return DescriptorIInputContentUriToken
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*InputContentUriTokenStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIInputContentUriToken {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIInputContentUriToken, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIInputContentUriTokenTake:
+		return binder.MethodMetadata{Code: TransactionIInputContentUriTokenTake, Signature: []string{}}, nil
+	case MethodIInputContentUriTokenRelease:
+		return binder.MethodMetadata{Code: TransactionIInputContentUriTokenRelease, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *InputContentUriTokenStub) OnTransaction(

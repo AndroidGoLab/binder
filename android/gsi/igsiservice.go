@@ -130,6 +130,14 @@ func (p *GsiServiceProxy) CommitGsiChunkFromStream(
 	stream int32,
 	bytes int64,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGsiService, MethodIGsiServiceCommitGsiChunkFromStream)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGsiService+"."+MethodIGsiServiceCommitGsiChunkFromStream, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/ParcelFileDescriptor;", "J"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceCommitGsiChunkFromStream, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -137,21 +145,14 @@ func (p *GsiServiceProxy) CommitGsiChunkFromStream(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGsiService, MethodIGsiServiceCommitGsiChunkFromStream)
-	_compiledDescs := []string{
-		"Landroid/os/ParcelFileDescriptor;",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteParcelFileDescriptor(stream)
 		_data.WriteInt64(bytes)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGsiService+"."+MethodIGsiServiceCommitGsiChunkFromStream, _di, _err)
 				}
 			case 0:
@@ -161,13 +162,7 @@ func (p *GsiServiceProxy) CommitGsiChunkFromStream(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceCommitGsiChunkFromStream)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceCommitGsiChunkFromStream, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -198,6 +193,14 @@ func (p *GsiServiceProxy) CommitGsiChunkFromStream(
 func (p *GsiServiceProxy) GetInstallProgress(
 	ctx context.Context,
 ) (_result GsiProgress, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGsiService, MethodIGsiServiceGetInstallProgress)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGsiService+"."+MethodIGsiServiceGetInstallProgress, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceGetInstallProgress, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -205,13 +208,18 @@ func (p *GsiServiceProxy) GetInstallProgress(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceGetInstallProgress)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceGetInstallProgress, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGsiService+"."+MethodIGsiServiceGetInstallProgress, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -249,6 +257,14 @@ func (p *GsiServiceProxy) SetGsiAshmem(
 	stream int32,
 	size int64,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGsiService, MethodIGsiServiceSetGsiAshmem)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGsiService+"."+MethodIGsiServiceSetGsiAshmem, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/ParcelFileDescriptor;", "J"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceSetGsiAshmem, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -256,21 +272,14 @@ func (p *GsiServiceProxy) SetGsiAshmem(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGsiService, MethodIGsiServiceSetGsiAshmem)
-	_compiledDescs := []string{
-		"Landroid/os/ParcelFileDescriptor;",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteParcelFileDescriptor(stream)
 		_data.WriteInt64(size)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGsiService+"."+MethodIGsiServiceSetGsiAshmem, _di, _err)
 				}
 			case 0:
@@ -280,13 +289,7 @@ func (p *GsiServiceProxy) SetGsiAshmem(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceSetGsiAshmem)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceSetGsiAshmem, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -318,6 +321,14 @@ func (p *GsiServiceProxy) CommitGsiChunkFromAshmem(
 	ctx context.Context,
 	bytes int64,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGsiService, MethodIGsiServiceCommitGsiChunkFromAshmem)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGsiService+"."+MethodIGsiServiceCommitGsiChunkFromAshmem, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceCommitGsiChunkFromAshmem, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -325,19 +336,13 @@ func (p *GsiServiceProxy) CommitGsiChunkFromAshmem(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGsiService, MethodIGsiServiceCommitGsiChunkFromAshmem)
-	_compiledDescs := []string{
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(bytes)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGsiService+"."+MethodIGsiServiceCommitGsiChunkFromAshmem, _di, _err)
 				}
 			case 0:
@@ -345,13 +350,7 @@ func (p *GsiServiceProxy) CommitGsiChunkFromAshmem(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceCommitGsiChunkFromAshmem)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceCommitGsiChunkFromAshmem, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -384,6 +383,14 @@ func (p *GsiServiceProxy) EnableGsi(
 	oneShot bool,
 	dsuSlot string,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGsiService, MethodIGsiServiceEnableGsi)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGsiService+"."+MethodIGsiServiceEnableGsi, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceEnableGsi, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -391,21 +398,14 @@ func (p *GsiServiceProxy) EnableGsi(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGsiService, MethodIGsiServiceEnableGsi)
-	_compiledDescs := []string{
-		"Z",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(oneShot)
 		_data.WriteString16(dsuSlot)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGsiService+"."+MethodIGsiServiceEnableGsi, _di, _err)
 				}
 			case 0:
@@ -415,13 +415,7 @@ func (p *GsiServiceProxy) EnableGsi(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceEnableGsi)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceEnableGsi, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -455,37 +449,37 @@ func (p *GsiServiceProxy) EnableGsiAsync(
 	dsuSlot string,
 	result IGsiServiceCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGsiService, MethodIGsiServiceEnableGsiAsync)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGsiService+"."+MethodIGsiServiceEnableGsiAsync, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "Ljava/lang/String;", "Landroid/gsi/IGsiServiceCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceEnableGsiAsync, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceEnableGsiAsync, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIGsiService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGsiService, MethodIGsiServiceEnableGsiAsync)
-	_compiledDescs := []string{
-		"Z",
-		"Ljava/lang/String;",
-		"Landroid/gsi/IGsiServiceCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(oneShot)
 		_data.WriteString16(dsuSlot)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(result), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGsiService+"."+MethodIGsiServiceEnableGsiAsync, _di, _err)
 				}
 			case 0:
@@ -499,13 +493,7 @@ func (p *GsiServiceProxy) EnableGsiAsync(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceEnableGsiAsync)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceEnableGsiAsync, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -520,6 +508,14 @@ func (p *GsiServiceProxy) EnableGsiAsync(
 func (p *GsiServiceProxy) IsGsiEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGsiService, MethodIGsiServiceIsGsiEnabled)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGsiService+"."+MethodIGsiServiceIsGsiEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceIsGsiEnabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -527,13 +523,18 @@ func (p *GsiServiceProxy) IsGsiEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceIsGsiEnabled)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceIsGsiEnabled, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGsiService+"."+MethodIGsiServiceIsGsiEnabled, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -564,6 +565,14 @@ func (p *GsiServiceProxy) IsGsiEnabled(
 func (p *GsiServiceProxy) CancelGsiInstall(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGsiService, MethodIGsiServiceCancelGsiInstall)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGsiService+"."+MethodIGsiServiceCancelGsiInstall, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceCancelGsiInstall, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -571,13 +580,18 @@ func (p *GsiServiceProxy) CancelGsiInstall(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceCancelGsiInstall)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceCancelGsiInstall, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGsiService+"."+MethodIGsiServiceCancelGsiInstall, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -608,6 +622,14 @@ func (p *GsiServiceProxy) CancelGsiInstall(
 func (p *GsiServiceProxy) IsGsiInstallInProgress(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGsiService, MethodIGsiServiceIsGsiInstallInProgress)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGsiService+"."+MethodIGsiServiceIsGsiInstallInProgress, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceIsGsiInstallInProgress, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -615,13 +637,18 @@ func (p *GsiServiceProxy) IsGsiInstallInProgress(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceIsGsiInstallInProgress)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceIsGsiInstallInProgress, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGsiService+"."+MethodIGsiServiceIsGsiInstallInProgress, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -652,6 +679,14 @@ func (p *GsiServiceProxy) IsGsiInstallInProgress(
 func (p *GsiServiceProxy) RemoveGsi(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGsiService, MethodIGsiServiceRemoveGsi)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGsiService+"."+MethodIGsiServiceRemoveGsi, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceRemoveGsi, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -659,13 +694,18 @@ func (p *GsiServiceProxy) RemoveGsi(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceRemoveGsi)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceRemoveGsi, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGsiService+"."+MethodIGsiServiceRemoveGsi, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -697,33 +737,35 @@ func (p *GsiServiceProxy) RemoveGsiAsync(
 	ctx context.Context,
 	result IGsiServiceCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGsiService, MethodIGsiServiceRemoveGsiAsync)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGsiService+"."+MethodIGsiServiceRemoveGsiAsync, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/gsi/IGsiServiceCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceRemoveGsiAsync, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceRemoveGsiAsync, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIGsiService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGsiService, MethodIGsiServiceRemoveGsiAsync)
-	_compiledDescs := []string{
-		"Landroid/gsi/IGsiServiceCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(result), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGsiService+"."+MethodIGsiServiceRemoveGsiAsync, _di, _err)
 				}
 			case 0:
@@ -733,13 +775,7 @@ func (p *GsiServiceProxy) RemoveGsiAsync(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceRemoveGsiAsync)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceRemoveGsiAsync, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -754,6 +790,14 @@ func (p *GsiServiceProxy) RemoveGsiAsync(
 func (p *GsiServiceProxy) DisableGsi(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGsiService, MethodIGsiServiceDisableGsi)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGsiService+"."+MethodIGsiServiceDisableGsi, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceDisableGsi, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -761,13 +805,18 @@ func (p *GsiServiceProxy) DisableGsi(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceDisableGsi)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceDisableGsi, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGsiService+"."+MethodIGsiServiceDisableGsi, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -798,6 +847,14 @@ func (p *GsiServiceProxy) DisableGsi(
 func (p *GsiServiceProxy) IsGsiInstalled(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGsiService, MethodIGsiServiceIsGsiInstalled)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGsiService+"."+MethodIGsiServiceIsGsiInstalled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceIsGsiInstalled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -805,13 +862,18 @@ func (p *GsiServiceProxy) IsGsiInstalled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceIsGsiInstalled)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceIsGsiInstalled, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGsiService+"."+MethodIGsiServiceIsGsiInstalled, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -842,6 +904,14 @@ func (p *GsiServiceProxy) IsGsiInstalled(
 func (p *GsiServiceProxy) IsGsiRunning(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGsiService, MethodIGsiServiceIsGsiRunning)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGsiService+"."+MethodIGsiServiceIsGsiRunning, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceIsGsiRunning, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -849,13 +919,18 @@ func (p *GsiServiceProxy) IsGsiRunning(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceIsGsiRunning)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceIsGsiRunning, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGsiService+"."+MethodIGsiServiceIsGsiRunning, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -886,6 +961,14 @@ func (p *GsiServiceProxy) IsGsiRunning(
 func (p *GsiServiceProxy) GetActiveDsuSlot(
 	ctx context.Context,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGsiService, MethodIGsiServiceGetActiveDsuSlot)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGsiService+"."+MethodIGsiServiceGetActiveDsuSlot, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceGetActiveDsuSlot, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -893,13 +976,18 @@ func (p *GsiServiceProxy) GetActiveDsuSlot(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceGetActiveDsuSlot)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceGetActiveDsuSlot, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGsiService+"."+MethodIGsiServiceGetActiveDsuSlot, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -930,6 +1018,14 @@ func (p *GsiServiceProxy) GetActiveDsuSlot(
 func (p *GsiServiceProxy) GetInstalledGsiImageDir(
 	ctx context.Context,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGsiService, MethodIGsiServiceGetInstalledGsiImageDir)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGsiService+"."+MethodIGsiServiceGetInstalledGsiImageDir, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceGetInstalledGsiImageDir, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -937,13 +1033,18 @@ func (p *GsiServiceProxy) GetInstalledGsiImageDir(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceGetInstalledGsiImageDir)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceGetInstalledGsiImageDir, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGsiService+"."+MethodIGsiServiceGetInstalledGsiImageDir, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -974,6 +1075,14 @@ func (p *GsiServiceProxy) GetInstalledGsiImageDir(
 func (p *GsiServiceProxy) GetInstalledDsuSlots(
 	ctx context.Context,
 ) (_result []string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGsiService, MethodIGsiServiceGetInstalledDsuSlots)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGsiService+"."+MethodIGsiServiceGetInstalledDsuSlots, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceGetInstalledDsuSlots, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -981,13 +1090,18 @@ func (p *GsiServiceProxy) GetInstalledDsuSlots(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceGetInstalledDsuSlots)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceGetInstalledDsuSlots, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGsiService+"."+MethodIGsiServiceGetInstalledDsuSlots, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1032,6 +1146,14 @@ func (p *GsiServiceProxy) OpenInstall(
 	ctx context.Context,
 	installDir string,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGsiService, MethodIGsiServiceOpenInstall)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGsiService+"."+MethodIGsiServiceOpenInstall, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceOpenInstall, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1039,19 +1161,13 @@ func (p *GsiServiceProxy) OpenInstall(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGsiService, MethodIGsiServiceOpenInstall)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(installDir)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGsiService+"."+MethodIGsiServiceOpenInstall, _di, _err)
 				}
 			case 0:
@@ -1059,13 +1175,7 @@ func (p *GsiServiceProxy) OpenInstall(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceOpenInstall)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceOpenInstall, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1096,6 +1206,14 @@ func (p *GsiServiceProxy) OpenInstall(
 func (p *GsiServiceProxy) CloseInstall(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGsiService, MethodIGsiServiceCloseInstall)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGsiService+"."+MethodIGsiServiceCloseInstall, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceCloseInstall, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1103,13 +1221,18 @@ func (p *GsiServiceProxy) CloseInstall(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceCloseInstall)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceCloseInstall, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGsiService+"."+MethodIGsiServiceCloseInstall, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1143,6 +1266,14 @@ func (p *GsiServiceProxy) CreatePartition(
 	size int64,
 	readOnly bool,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGsiService, MethodIGsiServiceCreatePartition)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGsiService+"."+MethodIGsiServiceCreatePartition, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "J", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceCreatePartition, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1150,23 +1281,15 @@ func (p *GsiServiceProxy) CreatePartition(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGsiService, MethodIGsiServiceCreatePartition)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"J",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(name)
 		_data.WriteInt64(size)
 		_data.WriteBool(readOnly)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGsiService+"."+MethodIGsiServiceCreatePartition, _di, _err)
 				}
 			case 0:
@@ -1178,13 +1301,7 @@ func (p *GsiServiceProxy) CreatePartition(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceCreatePartition)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceCreatePartition, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1215,6 +1332,14 @@ func (p *GsiServiceProxy) CreatePartition(
 func (p *GsiServiceProxy) ClosePartition(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGsiService, MethodIGsiServiceClosePartition)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGsiService+"."+MethodIGsiServiceClosePartition, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceClosePartition, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1222,13 +1347,18 @@ func (p *GsiServiceProxy) ClosePartition(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceClosePartition)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceClosePartition, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGsiService+"."+MethodIGsiServiceClosePartition, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1260,6 +1390,14 @@ func (p *GsiServiceProxy) ZeroPartition(
 	ctx context.Context,
 	name string,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGsiService, MethodIGsiServiceZeroPartition)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGsiService+"."+MethodIGsiServiceZeroPartition, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceZeroPartition, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1267,19 +1405,13 @@ func (p *GsiServiceProxy) ZeroPartition(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGsiService, MethodIGsiServiceZeroPartition)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(name)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGsiService+"."+MethodIGsiServiceZeroPartition, _di, _err)
 				}
 			case 0:
@@ -1287,13 +1419,7 @@ func (p *GsiServiceProxy) ZeroPartition(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceZeroPartition)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceZeroPartition, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1325,31 +1451,33 @@ func (p *GsiServiceProxy) OpenImageService(
 	ctx context.Context,
 	prefix string,
 ) (_result IImageService, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGsiService, MethodIGsiServiceOpenImageService)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGsiService+"."+MethodIGsiServiceOpenImageService, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceOpenImageService, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGsiService+"."+MethodIGsiServiceOpenImageService, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIGsiService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGsiService, MethodIGsiServiceOpenImageService)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(prefix)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGsiService+"."+MethodIGsiServiceOpenImageService, _di, _err)
 				}
 			case 0:
@@ -1357,13 +1485,7 @@ func (p *GsiServiceProxy) OpenImageService(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceOpenImageService)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceOpenImageService, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1405,6 +1527,14 @@ func (p *GsiServiceProxy) OpenImageService(
 func (p *GsiServiceProxy) DumpDeviceMapperDevices(
 	ctx context.Context,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGsiService, MethodIGsiServiceDumpDeviceMapperDevices)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGsiService+"."+MethodIGsiServiceDumpDeviceMapperDevices, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceDumpDeviceMapperDevices, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1412,13 +1542,18 @@ func (p *GsiServiceProxy) DumpDeviceMapperDevices(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceDumpDeviceMapperDevices)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceDumpDeviceMapperDevices, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGsiService+"."+MethodIGsiServiceDumpDeviceMapperDevices, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1449,6 +1584,14 @@ func (p *GsiServiceProxy) DumpDeviceMapperDevices(
 func (p *GsiServiceProxy) GetAvbPublicKey(
 	ctx context.Context,
 ) (_result int32, _outDst AvbPublicKey, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGsiService, MethodIGsiServiceGetAvbPublicKey)
+	if _err != nil {
+		return _result, _outDst, fmt.Errorf("resolving %s: %w", DescriptorIGsiService+"."+MethodIGsiServiceGetAvbPublicKey, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/gsi/AvbPublicKey;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, _outDst, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceGetAvbPublicKey, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1456,31 +1599,19 @@ func (p *GsiServiceProxy) GetAvbPublicKey(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGsiService, MethodIGsiServiceGetAvbPublicKey)
-	_compiledDescs := []string{
-		"Landroid/gsi/AvbPublicKey;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, _outDst, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGsiService+"."+MethodIGsiServiceGetAvbPublicKey, _di, _err)
 				}
 			case 0:
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceGetAvbPublicKey)
-	if _err != nil {
-		return _result, _outDst, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceGetAvbPublicKey, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1541,6 +1672,14 @@ func (p *GsiServiceProxy) GetAvbPublicKey(
 func (p *GsiServiceProxy) SuggestScratchSize(
 	ctx context.Context,
 ) (_result int64, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGsiService, MethodIGsiServiceSuggestScratchSize)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGsiService+"."+MethodIGsiServiceSuggestScratchSize, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIGsiService+"."+MethodIGsiServiceSuggestScratchSize, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1548,13 +1687,18 @@ func (p *GsiServiceProxy) SuggestScratchSize(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGsiService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGsiService, MethodIGsiServiceSuggestScratchSize)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGsiService, MethodIGsiServiceSuggestScratchSize, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGsiService+"."+MethodIGsiServiceSuggestScratchSize, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1590,9 +1734,81 @@ type GsiServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*GsiServiceStub)(nil)
+var _ binder.MethodResolver = (*GsiServiceStub)(nil)
 
 func (s *GsiServiceStub) Descriptor() string {
 	return DescriptorIGsiService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*GsiServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIGsiService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIGsiService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIGsiServiceCommitGsiChunkFromStream:
+		return binder.MethodMetadata{Code: TransactionIGsiServiceCommitGsiChunkFromStream, Signature: []string{"Landroid/os/ParcelFileDescriptor;", "J"}}, nil
+	case MethodIGsiServiceGetInstallProgress:
+		return binder.MethodMetadata{Code: TransactionIGsiServiceGetInstallProgress, Signature: []string{}}, nil
+	case MethodIGsiServiceSetGsiAshmem:
+		return binder.MethodMetadata{Code: TransactionIGsiServiceSetGsiAshmem, Signature: []string{"Landroid/os/ParcelFileDescriptor;", "J"}}, nil
+	case MethodIGsiServiceCommitGsiChunkFromAshmem:
+		return binder.MethodMetadata{Code: TransactionIGsiServiceCommitGsiChunkFromAshmem, Signature: []string{"J"}}, nil
+	case MethodIGsiServiceEnableGsi:
+		return binder.MethodMetadata{Code: TransactionIGsiServiceEnableGsi, Signature: []string{"Z", "Ljava/lang/String;"}}, nil
+	case MethodIGsiServiceEnableGsiAsync:
+		return binder.MethodMetadata{Code: TransactionIGsiServiceEnableGsiAsync, Signature: []string{"Z", "Ljava/lang/String;", "Landroid/gsi/IGsiServiceCallback;"}}, nil
+	case MethodIGsiServiceIsGsiEnabled:
+		return binder.MethodMetadata{Code: TransactionIGsiServiceIsGsiEnabled, Signature: []string{}}, nil
+	case MethodIGsiServiceCancelGsiInstall:
+		return binder.MethodMetadata{Code: TransactionIGsiServiceCancelGsiInstall, Signature: []string{}}, nil
+	case MethodIGsiServiceIsGsiInstallInProgress:
+		return binder.MethodMetadata{Code: TransactionIGsiServiceIsGsiInstallInProgress, Signature: []string{}}, nil
+	case MethodIGsiServiceRemoveGsi:
+		return binder.MethodMetadata{Code: TransactionIGsiServiceRemoveGsi, Signature: []string{}}, nil
+	case MethodIGsiServiceRemoveGsiAsync:
+		return binder.MethodMetadata{Code: TransactionIGsiServiceRemoveGsiAsync, Signature: []string{"Landroid/gsi/IGsiServiceCallback;"}}, nil
+	case MethodIGsiServiceDisableGsi:
+		return binder.MethodMetadata{Code: TransactionIGsiServiceDisableGsi, Signature: []string{}}, nil
+	case MethodIGsiServiceIsGsiInstalled:
+		return binder.MethodMetadata{Code: TransactionIGsiServiceIsGsiInstalled, Signature: []string{}}, nil
+	case MethodIGsiServiceIsGsiRunning:
+		return binder.MethodMetadata{Code: TransactionIGsiServiceIsGsiRunning, Signature: []string{}}, nil
+	case MethodIGsiServiceGetActiveDsuSlot:
+		return binder.MethodMetadata{Code: TransactionIGsiServiceGetActiveDsuSlot, Signature: []string{}}, nil
+	case MethodIGsiServiceGetInstalledGsiImageDir:
+		return binder.MethodMetadata{Code: TransactionIGsiServiceGetInstalledGsiImageDir, Signature: []string{}}, nil
+	case MethodIGsiServiceGetInstalledDsuSlots:
+		return binder.MethodMetadata{Code: TransactionIGsiServiceGetInstalledDsuSlots, Signature: []string{}}, nil
+	case MethodIGsiServiceOpenInstall:
+		return binder.MethodMetadata{Code: TransactionIGsiServiceOpenInstall, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIGsiServiceCloseInstall:
+		return binder.MethodMetadata{Code: TransactionIGsiServiceCloseInstall, Signature: []string{}}, nil
+	case MethodIGsiServiceCreatePartition:
+		return binder.MethodMetadata{Code: TransactionIGsiServiceCreatePartition, Signature: []string{"Ljava/lang/String;", "J", "Z"}}, nil
+	case MethodIGsiServiceClosePartition:
+		return binder.MethodMetadata{Code: TransactionIGsiServiceClosePartition, Signature: []string{}}, nil
+	case MethodIGsiServiceZeroPartition:
+		return binder.MethodMetadata{Code: TransactionIGsiServiceZeroPartition, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIGsiServiceOpenImageService:
+		return binder.MethodMetadata{Code: TransactionIGsiServiceOpenImageService, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIGsiServiceDumpDeviceMapperDevices:
+		return binder.MethodMetadata{Code: TransactionIGsiServiceDumpDeviceMapperDevices, Signature: []string{}}, nil
+	case MethodIGsiServiceGetAvbPublicKey:
+		return binder.MethodMetadata{Code: TransactionIGsiServiceGetAvbPublicKey, Signature: []string{"Landroid/gsi/AvbPublicKey;"}}, nil
+	case MethodIGsiServiceSuggestScratchSize:
+		return binder.MethodMetadata{Code: TransactionIGsiServiceSuggestScratchSize, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *GsiServiceStub) OnTransaction(

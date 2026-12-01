@@ -89,6 +89,14 @@ var _ IContextHub = (*ContextHubProxy)(nil)
 func (p *ContextHubProxy) GetContextHubs(
 	ctx context.Context,
 ) (_result []ContextHubInfo, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubGetContextHubs, binder.MethodMetadata{Code: TransactionIContextHubGetContextHubs, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIContextHub+"."+MethodIContextHubGetContextHubs, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIContextHub+"."+MethodIContextHubGetContextHubs, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -96,13 +104,18 @@ func (p *ContextHubProxy) GetContextHubs(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContextHub)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubGetContextHubs, TransactionIContextHubGetContextHubs)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHub, MethodIContextHubGetContextHubs, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContextHub+"."+MethodIContextHubGetContextHubs, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -154,6 +167,14 @@ func (p *ContextHubProxy) LoadNanoapp(
 	appBinary NanoappBinary,
 	transactionId int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubLoadNanoapp, binder.MethodMetadata{Code: TransactionIContextHubLoadNanoapp, Signature: []string{"I", "Landroid/hardware/contexthub/NanoappBinary;", "I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIContextHub+"."+MethodIContextHubLoadNanoapp, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/hardware/contexthub/NanoappBinary;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIContextHub+"."+MethodIContextHubLoadNanoapp, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -161,14 +182,7 @@ func (p *ContextHubProxy) LoadNanoapp(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContextHub)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContextHub, MethodIContextHubLoadNanoapp)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/hardware/contexthub/NanoappBinary;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(contextHubId)
 		_data.WriteInt32(1)
 		if _err := appBinary.MarshalParcel(ctx, _data); _err != nil {
@@ -176,11 +190,10 @@ func (p *ContextHubProxy) LoadNanoapp(
 		}
 		_data.WriteInt32(transactionId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContextHub+"."+MethodIContextHubLoadNanoapp, _di, _err)
 				}
 			case 0:
@@ -195,13 +208,7 @@ func (p *ContextHubProxy) LoadNanoapp(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubLoadNanoapp, TransactionIContextHubLoadNanoapp)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHub, MethodIContextHubLoadNanoapp, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -230,6 +237,14 @@ func (p *ContextHubProxy) UnloadNanoapp(
 	appId int64,
 	transactionId int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubUnloadNanoapp, binder.MethodMetadata{Code: TransactionIContextHubUnloadNanoapp, Signature: []string{"I", "J", "I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIContextHub+"."+MethodIContextHubUnloadNanoapp, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "J", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIContextHub+"."+MethodIContextHubUnloadNanoapp, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -237,23 +252,15 @@ func (p *ContextHubProxy) UnloadNanoapp(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContextHub)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContextHub, MethodIContextHubUnloadNanoapp)
-	_compiledDescs := []string{
-		"I",
-		"J",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(contextHubId)
 		_data.WriteInt64(appId)
 		_data.WriteInt32(transactionId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContextHub+"."+MethodIContextHubUnloadNanoapp, _di, _err)
 				}
 			case 0:
@@ -265,13 +272,7 @@ func (p *ContextHubProxy) UnloadNanoapp(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubUnloadNanoapp, TransactionIContextHubUnloadNanoapp)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHub, MethodIContextHubUnloadNanoapp, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -300,6 +301,14 @@ func (p *ContextHubProxy) DisableNanoapp(
 	appId int64,
 	transactionId int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubDisableNanoapp, binder.MethodMetadata{Code: TransactionIContextHubDisableNanoapp, Signature: []string{"I", "J", "I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIContextHub+"."+MethodIContextHubDisableNanoapp, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "J", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIContextHub+"."+MethodIContextHubDisableNanoapp, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -307,23 +316,15 @@ func (p *ContextHubProxy) DisableNanoapp(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContextHub)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContextHub, MethodIContextHubDisableNanoapp)
-	_compiledDescs := []string{
-		"I",
-		"J",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(contextHubId)
 		_data.WriteInt64(appId)
 		_data.WriteInt32(transactionId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContextHub+"."+MethodIContextHubDisableNanoapp, _di, _err)
 				}
 			case 0:
@@ -335,13 +336,7 @@ func (p *ContextHubProxy) DisableNanoapp(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubDisableNanoapp, TransactionIContextHubDisableNanoapp)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHub, MethodIContextHubDisableNanoapp, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -370,6 +365,14 @@ func (p *ContextHubProxy) EnableNanoapp(
 	appId int64,
 	transactionId int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubEnableNanoapp, binder.MethodMetadata{Code: TransactionIContextHubEnableNanoapp, Signature: []string{"I", "J", "I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIContextHub+"."+MethodIContextHubEnableNanoapp, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "J", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIContextHub+"."+MethodIContextHubEnableNanoapp, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -377,23 +380,15 @@ func (p *ContextHubProxy) EnableNanoapp(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContextHub)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContextHub, MethodIContextHubEnableNanoapp)
-	_compiledDescs := []string{
-		"I",
-		"J",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(contextHubId)
 		_data.WriteInt64(appId)
 		_data.WriteInt32(transactionId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContextHub+"."+MethodIContextHubEnableNanoapp, _di, _err)
 				}
 			case 0:
@@ -405,13 +400,7 @@ func (p *ContextHubProxy) EnableNanoapp(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubEnableNanoapp, TransactionIContextHubEnableNanoapp)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHub, MethodIContextHubEnableNanoapp, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -439,6 +428,14 @@ func (p *ContextHubProxy) OnSettingChanged(
 	setting Setting,
 	enabled bool,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubOnSettingChanged, binder.MethodMetadata{Code: TransactionIContextHubOnSettingChanged, Signature: []string{"B", "Z"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIContextHub+"."+MethodIContextHubOnSettingChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"B", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIContextHub+"."+MethodIContextHubOnSettingChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -446,21 +443,14 @@ func (p *ContextHubProxy) OnSettingChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContextHub)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContextHub, MethodIContextHubOnSettingChanged)
-	_compiledDescs := []string{
-		"B",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WritePaddedByte(byte(setting))
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContextHub+"."+MethodIContextHubOnSettingChanged, _di, _err)
 				}
 			case 0:
@@ -470,13 +460,7 @@ func (p *ContextHubProxy) OnSettingChanged(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubOnSettingChanged, TransactionIContextHubOnSettingChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHub, MethodIContextHubOnSettingChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -503,6 +487,14 @@ func (p *ContextHubProxy) QueryNanoapps(
 	ctx context.Context,
 	contextHubId int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubQueryNanoapps, binder.MethodMetadata{Code: TransactionIContextHubQueryNanoapps, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIContextHub+"."+MethodIContextHubQueryNanoapps, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIContextHub+"."+MethodIContextHubQueryNanoapps, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -510,19 +502,13 @@ func (p *ContextHubProxy) QueryNanoapps(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContextHub)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContextHub, MethodIContextHubQueryNanoapps)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(contextHubId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContextHub+"."+MethodIContextHubQueryNanoapps, _di, _err)
 				}
 			case 0:
@@ -530,13 +516,7 @@ func (p *ContextHubProxy) QueryNanoapps(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubQueryNanoapps, TransactionIContextHubQueryNanoapps)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHub, MethodIContextHubQueryNanoapps, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -564,35 +544,36 @@ func (p *ContextHubProxy) RegisterCallback(
 	contextHubId int32,
 	cb IContextHubCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubRegisterCallback, binder.MethodMetadata{Code: TransactionIContextHubRegisterCallback, Signature: []string{"I", "Landroid/hardware/contexthub/IContextHubCallback;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIContextHub+"."+MethodIContextHubRegisterCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/hardware/contexthub/IContextHubCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIContextHub+"."+MethodIContextHubRegisterCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContextHub+"."+MethodIContextHubRegisterCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIContextHub)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContextHub, MethodIContextHubRegisterCallback)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/hardware/contexthub/IContextHubCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(contextHubId)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContextHub+"."+MethodIContextHubRegisterCallback, _di, _err)
 				}
 			case 0:
@@ -604,13 +585,7 @@ func (p *ContextHubProxy) RegisterCallback(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubRegisterCallback, TransactionIContextHubRegisterCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHub, MethodIContextHubRegisterCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -646,6 +621,14 @@ func (p *ContextHubProxy) SendMessageToHub(
 	contextHubId int32,
 	message ContextHubMessage,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubSendMessageToHub, binder.MethodMetadata{Code: TransactionIContextHubSendMessageToHub, Signature: []string{"I", "Landroid/hardware/contexthub/ContextHubMessage;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIContextHub+"."+MethodIContextHubSendMessageToHub, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/hardware/contexthub/ContextHubMessage;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIContextHub+"."+MethodIContextHubSendMessageToHub, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -653,24 +636,17 @@ func (p *ContextHubProxy) SendMessageToHub(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContextHub)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContextHub, MethodIContextHubSendMessageToHub)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/hardware/contexthub/ContextHubMessage;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(contextHubId)
 		_data.WriteInt32(1)
 		if _err := message.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContextHub+"."+MethodIContextHubSendMessageToHub, _di, _err)
 				}
 			case 0:
@@ -683,13 +659,7 @@ func (p *ContextHubProxy) SendMessageToHub(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubSendMessageToHub, TransactionIContextHubSendMessageToHub)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHub, MethodIContextHubSendMessageToHub, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -716,6 +686,14 @@ func (p *ContextHubProxy) OnHostEndpointConnected(
 	ctx context.Context,
 	hostEndpointInfo HostEndpointInfo,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubOnHostEndpointConnected, binder.MethodMetadata{Code: TransactionIContextHubOnHostEndpointConnected, Signature: []string{"Landroid/hardware/contexthub/HostEndpointInfo;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIContextHub+"."+MethodIContextHubOnHostEndpointConnected, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/contexthub/HostEndpointInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIContextHub+"."+MethodIContextHubOnHostEndpointConnected, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -723,22 +701,16 @@ func (p *ContextHubProxy) OnHostEndpointConnected(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContextHub)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContextHub, MethodIContextHubOnHostEndpointConnected)
-	_compiledDescs := []string{
-		"Landroid/hardware/contexthub/HostEndpointInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := hostEndpointInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContextHub+"."+MethodIContextHubOnHostEndpointConnected, _di, _err)
 				}
 			case 0:
@@ -749,13 +721,7 @@ func (p *ContextHubProxy) OnHostEndpointConnected(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubOnHostEndpointConnected, TransactionIContextHubOnHostEndpointConnected)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHub, MethodIContextHubOnHostEndpointConnected, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -782,6 +748,14 @@ func (p *ContextHubProxy) OnHostEndpointDisconnected(
 	ctx context.Context,
 	hostEndpointId uint16,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubOnHostEndpointDisconnected, binder.MethodMetadata{Code: TransactionIContextHubOnHostEndpointDisconnected, Signature: []string{"C"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIContextHub+"."+MethodIContextHubOnHostEndpointDisconnected, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"C"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIContextHub+"."+MethodIContextHubOnHostEndpointDisconnected, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -789,19 +763,13 @@ func (p *ContextHubProxy) OnHostEndpointDisconnected(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContextHub)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContextHub, MethodIContextHubOnHostEndpointDisconnected)
-	_compiledDescs := []string{
-		"C",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(hostEndpointId))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContextHub+"."+MethodIContextHubOnHostEndpointDisconnected, _di, _err)
 				}
 			case 0:
@@ -809,13 +777,7 @@ func (p *ContextHubProxy) OnHostEndpointDisconnected(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubOnHostEndpointDisconnected, TransactionIContextHubOnHostEndpointDisconnected)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHub, MethodIContextHubOnHostEndpointDisconnected, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -842,6 +804,14 @@ func (p *ContextHubProxy) GetPreloadedNanoappIds(
 	ctx context.Context,
 	contextHubId int32,
 ) (_result []int64, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubGetPreloadedNanoappIds, binder.MethodMetadata{Code: TransactionIContextHubGetPreloadedNanoappIds, Signature: []string{"I"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIContextHub+"."+MethodIContextHubGetPreloadedNanoappIds, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIContextHub+"."+MethodIContextHubGetPreloadedNanoappIds, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -849,19 +819,13 @@ func (p *ContextHubProxy) GetPreloadedNanoappIds(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContextHub)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContextHub, MethodIContextHubGetPreloadedNanoappIds)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(contextHubId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContextHub+"."+MethodIContextHubGetPreloadedNanoappIds, _di, _err)
 				}
 			case 0:
@@ -869,13 +833,7 @@ func (p *ContextHubProxy) GetPreloadedNanoappIds(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubGetPreloadedNanoappIds, TransactionIContextHubGetPreloadedNanoappIds)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHub, MethodIContextHubGetPreloadedNanoappIds, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -920,6 +878,14 @@ func (p *ContextHubProxy) OnNanSessionStateChanged(
 	ctx context.Context,
 	update NanSessionStateUpdate,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubOnNanSessionStateChanged, binder.MethodMetadata{Code: TransactionIContextHubOnNanSessionStateChanged, Signature: []string{"Landroid/hardware/contexthub/NanSessionStateUpdate;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIContextHub+"."+MethodIContextHubOnNanSessionStateChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/contexthub/NanSessionStateUpdate;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIContextHub+"."+MethodIContextHubOnNanSessionStateChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -927,22 +893,16 @@ func (p *ContextHubProxy) OnNanSessionStateChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContextHub)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContextHub, MethodIContextHubOnNanSessionStateChanged)
-	_compiledDescs := []string{
-		"Landroid/hardware/contexthub/NanSessionStateUpdate;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := update.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContextHub+"."+MethodIContextHubOnNanSessionStateChanged, _di, _err)
 				}
 			case 0:
@@ -953,13 +913,7 @@ func (p *ContextHubProxy) OnNanSessionStateChanged(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubOnNanSessionStateChanged, TransactionIContextHubOnNanSessionStateChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHub, MethodIContextHubOnNanSessionStateChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -986,6 +940,14 @@ func (p *ContextHubProxy) SetTestMode(
 	ctx context.Context,
 	enable bool,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubSetTestMode, binder.MethodMetadata{Code: TransactionIContextHubSetTestMode, Signature: []string{"Z"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIContextHub+"."+MethodIContextHubSetTestMode, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIContextHub+"."+MethodIContextHubSetTestMode, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -993,19 +955,13 @@ func (p *ContextHubProxy) SetTestMode(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContextHub)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContextHub, MethodIContextHubSetTestMode)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(enable)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContextHub+"."+MethodIContextHubSetTestMode, _di, _err)
 				}
 			case 0:
@@ -1013,13 +969,7 @@ func (p *ContextHubProxy) SetTestMode(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubSetTestMode, TransactionIContextHubSetTestMode)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHub, MethodIContextHubSetTestMode, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1047,6 +997,14 @@ func (p *ContextHubProxy) SendMessageDeliveryStatusToHub(
 	contextHubId int32,
 	messageDeliveryStatus MessageDeliveryStatus,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubSendMessageDeliveryStatusToHub, binder.MethodMetadata{Code: TransactionIContextHubSendMessageDeliveryStatusToHub, Signature: []string{"I", "Landroid/hardware/contexthub/MessageDeliveryStatus;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIContextHub+"."+MethodIContextHubSendMessageDeliveryStatusToHub, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/hardware/contexthub/MessageDeliveryStatus;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIContextHub+"."+MethodIContextHubSendMessageDeliveryStatusToHub, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1054,24 +1012,17 @@ func (p *ContextHubProxy) SendMessageDeliveryStatusToHub(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContextHub)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContextHub, MethodIContextHubSendMessageDeliveryStatusToHub)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/hardware/contexthub/MessageDeliveryStatus;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(contextHubId)
 		_data.WriteInt32(1)
 		if _err := messageDeliveryStatus.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContextHub+"."+MethodIContextHubSendMessageDeliveryStatusToHub, _di, _err)
 				}
 			case 0:
@@ -1084,13 +1035,7 @@ func (p *ContextHubProxy) SendMessageDeliveryStatusToHub(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIContextHub, MethodIContextHubSendMessageDeliveryStatusToHub, TransactionIContextHubSendMessageDeliveryStatusToHub)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHub, MethodIContextHubSendMessageDeliveryStatusToHub, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1121,9 +1066,59 @@ type ContextHubStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ContextHubStub)(nil)
+var _ binder.MethodResolver = (*ContextHubStub)(nil)
 
 func (s *ContextHubStub) Descriptor() string {
 	return DescriptorIContextHub
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ContextHubStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIContextHub {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIContextHub, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIContextHubGetContextHubs:
+		return binder.MethodMetadata{Code: TransactionIContextHubGetContextHubs, Signature: []string{}}, nil
+	case MethodIContextHubLoadNanoapp:
+		return binder.MethodMetadata{Code: TransactionIContextHubLoadNanoapp, Signature: []string{"I", "Landroid/hardware/contexthub/NanoappBinary;", "I"}}, nil
+	case MethodIContextHubUnloadNanoapp:
+		return binder.MethodMetadata{Code: TransactionIContextHubUnloadNanoapp, Signature: []string{"I", "J", "I"}}, nil
+	case MethodIContextHubDisableNanoapp:
+		return binder.MethodMetadata{Code: TransactionIContextHubDisableNanoapp, Signature: []string{"I", "J", "I"}}, nil
+	case MethodIContextHubEnableNanoapp:
+		return binder.MethodMetadata{Code: TransactionIContextHubEnableNanoapp, Signature: []string{"I", "J", "I"}}, nil
+	case MethodIContextHubOnSettingChanged:
+		return binder.MethodMetadata{Code: TransactionIContextHubOnSettingChanged, Signature: []string{"B", "Z"}}, nil
+	case MethodIContextHubQueryNanoapps:
+		return binder.MethodMetadata{Code: TransactionIContextHubQueryNanoapps, Signature: []string{"I"}}, nil
+	case MethodIContextHubRegisterCallback:
+		return binder.MethodMetadata{Code: TransactionIContextHubRegisterCallback, Signature: []string{"I", "Landroid/hardware/contexthub/IContextHubCallback;"}}, nil
+	case MethodIContextHubSendMessageToHub:
+		return binder.MethodMetadata{Code: TransactionIContextHubSendMessageToHub, Signature: []string{"I", "Landroid/hardware/contexthub/ContextHubMessage;"}}, nil
+	case MethodIContextHubOnHostEndpointConnected:
+		return binder.MethodMetadata{Code: TransactionIContextHubOnHostEndpointConnected, Signature: []string{"Landroid/hardware/contexthub/HostEndpointInfo;"}}, nil
+	case MethodIContextHubOnHostEndpointDisconnected:
+		return binder.MethodMetadata{Code: TransactionIContextHubOnHostEndpointDisconnected, Signature: []string{"C"}}, nil
+	case MethodIContextHubGetPreloadedNanoappIds:
+		return binder.MethodMetadata{Code: TransactionIContextHubGetPreloadedNanoappIds, Signature: []string{"I"}}, nil
+	case MethodIContextHubOnNanSessionStateChanged:
+		return binder.MethodMetadata{Code: TransactionIContextHubOnNanSessionStateChanged, Signature: []string{"Landroid/hardware/contexthub/NanSessionStateUpdate;"}}, nil
+	case MethodIContextHubSetTestMode:
+		return binder.MethodMetadata{Code: TransactionIContextHubSetTestMode, Signature: []string{"Z"}}, nil
+	case MethodIContextHubSendMessageDeliveryStatusToHub:
+		return binder.MethodMetadata{Code: TransactionIContextHubSendMessageDeliveryStatusToHub, Signature: []string{"I", "Landroid/hardware/contexthub/MessageDeliveryStatus;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ContextHubStub) OnTransaction(

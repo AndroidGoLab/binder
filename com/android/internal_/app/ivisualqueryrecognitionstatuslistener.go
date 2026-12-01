@@ -46,6 +46,14 @@ var _ IVisualQueryRecognitionStatusListener = (*VisualQueryRecognitionStatusList
 func (p *VisualQueryRecognitionStatusListenerProxy) OnStartPerceiving(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVisualQueryRecognitionStatusListener, MethodIVisualQueryRecognitionStatusListenerOnStartPerceiving)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVisualQueryRecognitionStatusListener+"."+MethodIVisualQueryRecognitionStatusListenerOnStartPerceiving, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVisualQueryRecognitionStatusListener+"."+MethodIVisualQueryRecognitionStatusListenerOnStartPerceiving, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -53,13 +61,18 @@ func (p *VisualQueryRecognitionStatusListenerProxy) OnStartPerceiving(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVisualQueryRecognitionStatusListener)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVisualQueryRecognitionStatusListener, MethodIVisualQueryRecognitionStatusListenerOnStartPerceiving)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVisualQueryRecognitionStatusListener, MethodIVisualQueryRecognitionStatusListenerOnStartPerceiving, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVisualQueryRecognitionStatusListener+"."+MethodIVisualQueryRecognitionStatusListenerOnStartPerceiving, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -74,6 +87,14 @@ func (p *VisualQueryRecognitionStatusListenerProxy) OnStartPerceiving(
 func (p *VisualQueryRecognitionStatusListenerProxy) OnStopPerceiving(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVisualQueryRecognitionStatusListener, MethodIVisualQueryRecognitionStatusListenerOnStopPerceiving)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVisualQueryRecognitionStatusListener+"."+MethodIVisualQueryRecognitionStatusListenerOnStopPerceiving, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVisualQueryRecognitionStatusListener+"."+MethodIVisualQueryRecognitionStatusListenerOnStopPerceiving, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -81,13 +102,18 @@ func (p *VisualQueryRecognitionStatusListenerProxy) OnStopPerceiving(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVisualQueryRecognitionStatusListener)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVisualQueryRecognitionStatusListener, MethodIVisualQueryRecognitionStatusListenerOnStopPerceiving)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVisualQueryRecognitionStatusListener, MethodIVisualQueryRecognitionStatusListenerOnStopPerceiving, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVisualQueryRecognitionStatusListener+"."+MethodIVisualQueryRecognitionStatusListenerOnStopPerceiving, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -107,9 +133,33 @@ type VisualQueryRecognitionStatusListenerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*VisualQueryRecognitionStatusListenerStub)(nil)
+var _ binder.MethodResolver = (*VisualQueryRecognitionStatusListenerStub)(nil)
 
 func (s *VisualQueryRecognitionStatusListenerStub) Descriptor() string {
 	return DescriptorIVisualQueryRecognitionStatusListener
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*VisualQueryRecognitionStatusListenerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIVisualQueryRecognitionStatusListener {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIVisualQueryRecognitionStatusListener, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIVisualQueryRecognitionStatusListenerOnStartPerceiving:
+		return binder.MethodMetadata{Code: TransactionIVisualQueryRecognitionStatusListenerOnStartPerceiving, Signature: []string{}}, nil
+	case MethodIVisualQueryRecognitionStatusListenerOnStopPerceiving:
+		return binder.MethodMetadata{Code: TransactionIVisualQueryRecognitionStatusListenerOnStopPerceiving, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *VisualQueryRecognitionStatusListenerStub) OnTransaction(

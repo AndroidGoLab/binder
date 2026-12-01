@@ -216,6 +216,14 @@ func (p *LockSettingsProxy) SetBoolean(
 	key string,
 	value bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsSetBoolean)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsSetBoolean, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Z", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsSetBoolean, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -224,23 +232,15 @@ func (p *LockSettingsProxy) SetBoolean(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsSetBoolean)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Z",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(key)
 		_data.WriteBool(value)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsSetBoolean, _di, _err)
 				}
 			case 0:
@@ -252,13 +252,7 @@ func (p *LockSettingsProxy) SetBoolean(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsSetBoolean)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsSetBoolean, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -286,6 +280,14 @@ func (p *LockSettingsProxy) SetLong(
 	key string,
 	value int64,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsSetLong)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsSetLong, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "J", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsSetLong, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -294,23 +296,15 @@ func (p *LockSettingsProxy) SetLong(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsSetLong)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"J",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(key)
 		_data.WriteInt64(value)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsSetLong, _di, _err)
 				}
 			case 0:
@@ -322,13 +316,7 @@ func (p *LockSettingsProxy) SetLong(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsSetLong)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsSetLong, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -356,6 +344,14 @@ func (p *LockSettingsProxy) SetString(
 	key string,
 	value string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsSetString)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsSetString, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsSetString, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -364,23 +360,15 @@ func (p *LockSettingsProxy) SetString(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsSetString)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(key)
 		_data.WriteString16(value)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsSetString, _di, _err)
 				}
 			case 0:
@@ -392,13 +380,7 @@ func (p *LockSettingsProxy) SetString(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsSetString)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsSetString, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -426,6 +408,14 @@ func (p *LockSettingsProxy) GetBoolean(
 	key string,
 	defaultValue bool,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsGetBoolean)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsGetBoolean, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Z", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsGetBoolean, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -434,23 +424,15 @@ func (p *LockSettingsProxy) GetBoolean(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsGetBoolean)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Z",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(key)
 		_data.WriteBool(defaultValue)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsGetBoolean, _di, _err)
 				}
 			case 0:
@@ -462,13 +444,7 @@ func (p *LockSettingsProxy) GetBoolean(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsGetBoolean)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsGetBoolean, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -501,6 +477,14 @@ func (p *LockSettingsProxy) GetLong(
 	key string,
 	defaultValue int64,
 ) (_result int64, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsGetLong)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsGetLong, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "J", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsGetLong, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -509,23 +493,15 @@ func (p *LockSettingsProxy) GetLong(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsGetLong)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"J",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(key)
 		_data.WriteInt64(defaultValue)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsGetLong, _di, _err)
 				}
 			case 0:
@@ -537,13 +513,7 @@ func (p *LockSettingsProxy) GetLong(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsGetLong)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsGetLong, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -576,6 +546,14 @@ func (p *LockSettingsProxy) GetString(
 	key string,
 	defaultValue string,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsGetString)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsGetString, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsGetString, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -584,23 +562,15 @@ func (p *LockSettingsProxy) GetString(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsGetString)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(key)
 		_data.WriteString16(defaultValue)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsGetString, _di, _err)
 				}
 			case 0:
@@ -612,13 +582,7 @@ func (p *LockSettingsProxy) GetString(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsGetString)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsGetString, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -651,6 +615,14 @@ func (p *LockSettingsProxy) SetLockCredential(
 	credential LockscreenCredential,
 	savedCredential LockscreenCredential,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsSetLockCredential)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsSetLockCredential, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/widget/LockscreenCredential;", "Lcom/android/internal/widget/LockscreenCredential;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsSetLockCredential, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -659,14 +631,7 @@ func (p *LockSettingsProxy) SetLockCredential(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsSetLockCredential)
-	_compiledDescs := []string{
-		"Lcom/android/internal/widget/LockscreenCredential;",
-		"Lcom/android/internal/widget/LockscreenCredential;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := credential.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -677,11 +642,10 @@ func (p *LockSettingsProxy) SetLockCredential(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsSetLockCredential, _di, _err)
 				}
 			case 0:
@@ -699,13 +663,7 @@ func (p *LockSettingsProxy) SetLockCredential(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsSetLockCredential)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsSetLockCredential, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -736,6 +694,14 @@ func (p *LockSettingsProxy) SetLockCredential(
 func (p *LockSettingsProxy) ResetKeyStore(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsResetKeyStore)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsResetKeyStore, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsResetKeyStore, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -744,19 +710,13 @@ func (p *LockSettingsProxy) ResetKeyStore(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsResetKeyStore)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsResetKeyStore, _di, _err)
 				}
 			case 0:
@@ -764,13 +724,7 @@ func (p *LockSettingsProxy) ResetKeyStore(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsResetKeyStore)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsResetKeyStore, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -798,6 +752,15 @@ func (p *LockSettingsProxy) CheckCredential(
 	credential LockscreenCredential,
 	progressCallback ICheckCredentialProgressCallback,
 ) (_result VerifyCredentialResponse, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsCheckCredential)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsCheckCredential, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/widget/LockscreenCredential;", "I", "Lcom/android/internal/widget/ICheckCredentialProgressCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsCheckCredential, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -805,20 +768,12 @@ func (p *LockSettingsProxy) CheckCredential(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsCheckCredential, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsCheckCredential)
-	_compiledDescs := []string{
-		"Lcom/android/internal/widget/LockscreenCredential;",
-		"I",
-		"Lcom/android/internal/widget/ICheckCredentialProgressCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := credential.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -828,11 +783,10 @@ func (p *LockSettingsProxy) CheckCredential(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsCheckCredential, _di, _err)
 				}
 			case 0:
@@ -849,13 +803,7 @@ func (p *LockSettingsProxy) CheckCredential(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsCheckCredential)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsCheckCredential, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -901,6 +849,14 @@ func (p *LockSettingsProxy) VerifyCredential(
 	credential LockscreenCredential,
 	flags int32,
 ) (_result VerifyCredentialResponse, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsVerifyCredential)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsVerifyCredential, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/widget/LockscreenCredential;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsVerifyCredential, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -909,14 +865,7 @@ func (p *LockSettingsProxy) VerifyCredential(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsVerifyCredential)
-	_compiledDescs := []string{
-		"Lcom/android/internal/widget/LockscreenCredential;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := credential.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -924,11 +873,10 @@ func (p *LockSettingsProxy) VerifyCredential(
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(flags)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsVerifyCredential, _di, _err)
 				}
 			case 0:
@@ -943,13 +891,7 @@ func (p *LockSettingsProxy) VerifyCredential(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsVerifyCredential)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsVerifyCredential, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -987,6 +929,14 @@ func (p *LockSettingsProxy) VerifyTiedProfileChallenge(
 	credential LockscreenCredential,
 	flags int32,
 ) (_result VerifyCredentialResponse, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsVerifyTiedProfileChallenge)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsVerifyTiedProfileChallenge, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/widget/LockscreenCredential;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsVerifyTiedProfileChallenge, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -995,14 +945,7 @@ func (p *LockSettingsProxy) VerifyTiedProfileChallenge(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsVerifyTiedProfileChallenge)
-	_compiledDescs := []string{
-		"Lcom/android/internal/widget/LockscreenCredential;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := credential.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -1010,11 +953,10 @@ func (p *LockSettingsProxy) VerifyTiedProfileChallenge(
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(flags)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsVerifyTiedProfileChallenge, _di, _err)
 				}
 			case 0:
@@ -1029,13 +971,7 @@ func (p *LockSettingsProxy) VerifyTiedProfileChallenge(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsVerifyTiedProfileChallenge)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsVerifyTiedProfileChallenge, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1073,6 +1009,14 @@ func (p *LockSettingsProxy) VerifyGatekeeperPasswordHandle(
 	gatekeeperPasswordHandle int64,
 	challenge int64,
 ) (_result VerifyCredentialResponse, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsVerifyGatekeeperPasswordHandle)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsVerifyGatekeeperPasswordHandle, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "J", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsVerifyGatekeeperPasswordHandle, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1081,23 +1025,15 @@ func (p *LockSettingsProxy) VerifyGatekeeperPasswordHandle(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsVerifyGatekeeperPasswordHandle)
-	_compiledDescs := []string{
-		"J",
-		"J",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(gatekeeperPasswordHandle)
 		_data.WriteInt64(challenge)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsVerifyGatekeeperPasswordHandle, _di, _err)
 				}
 			case 0:
@@ -1109,13 +1045,7 @@ func (p *LockSettingsProxy) VerifyGatekeeperPasswordHandle(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsVerifyGatekeeperPasswordHandle)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsVerifyGatekeeperPasswordHandle, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1152,6 +1082,14 @@ func (p *LockSettingsProxy) RemoveGatekeeperPasswordHandle(
 	ctx context.Context,
 	gatekeeperPasswordHandle int64,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsRemoveGatekeeperPasswordHandle)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsRemoveGatekeeperPasswordHandle, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsRemoveGatekeeperPasswordHandle, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1159,19 +1097,13 @@ func (p *LockSettingsProxy) RemoveGatekeeperPasswordHandle(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsRemoveGatekeeperPasswordHandle)
-	_compiledDescs := []string{
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(gatekeeperPasswordHandle)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsRemoveGatekeeperPasswordHandle, _di, _err)
 				}
 			case 0:
@@ -1179,13 +1111,7 @@ func (p *LockSettingsProxy) RemoveGatekeeperPasswordHandle(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsRemoveGatekeeperPasswordHandle)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsRemoveGatekeeperPasswordHandle, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1211,6 +1137,14 @@ func (p *LockSettingsProxy) RemoveGatekeeperPasswordHandle(
 func (p *LockSettingsProxy) GetCredentialType(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsGetCredentialType)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsGetCredentialType, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsGetCredentialType, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1219,19 +1153,13 @@ func (p *LockSettingsProxy) GetCredentialType(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsGetCredentialType)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsGetCredentialType, _di, _err)
 				}
 			case 0:
@@ -1239,13 +1167,7 @@ func (p *LockSettingsProxy) GetCredentialType(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsGetCredentialType)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsGetCredentialType, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1276,6 +1198,14 @@ func (p *LockSettingsProxy) GetCredentialType(
 func (p *LockSettingsProxy) GetPinLength(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsGetPinLength)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsGetPinLength, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsGetPinLength, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1284,19 +1214,13 @@ func (p *LockSettingsProxy) GetPinLength(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsGetPinLength)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsGetPinLength, _di, _err)
 				}
 			case 0:
@@ -1304,13 +1228,7 @@ func (p *LockSettingsProxy) GetPinLength(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsGetPinLength)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsGetPinLength, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1341,6 +1259,14 @@ func (p *LockSettingsProxy) GetPinLength(
 func (p *LockSettingsProxy) RefreshStoredPinLength(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsRefreshStoredPinLength)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsRefreshStoredPinLength, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsRefreshStoredPinLength, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1349,19 +1275,13 @@ func (p *LockSettingsProxy) RefreshStoredPinLength(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsRefreshStoredPinLength)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsRefreshStoredPinLength, _di, _err)
 				}
 			case 0:
@@ -1369,13 +1289,7 @@ func (p *LockSettingsProxy) RefreshStoredPinLength(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsRefreshStoredPinLength)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsRefreshStoredPinLength, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1407,6 +1321,14 @@ func (p *LockSettingsProxy) GetHashFactor(
 	ctx context.Context,
 	currentCredential LockscreenCredential,
 ) (_result []byte, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsGetHashFactor)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsGetHashFactor, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/widget/LockscreenCredential;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsGetHashFactor, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1415,24 +1337,17 @@ func (p *LockSettingsProxy) GetHashFactor(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsGetHashFactor)
-	_compiledDescs := []string{
-		"Lcom/android/internal/widget/LockscreenCredential;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := currentCredential.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsGetHashFactor, _di, _err)
 				}
 			case 0:
@@ -1445,13 +1360,7 @@ func (p *LockSettingsProxy) GetHashFactor(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsGetHashFactor)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsGetHashFactor, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1484,6 +1393,14 @@ func (p *LockSettingsProxy) SetSeparateProfileChallengeEnabled(
 	enabled bool,
 	managedUserPassword LockscreenCredential,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsSetSeparateProfileChallengeEnabled)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsSetSeparateProfileChallengeEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z", "Lcom/android/internal/widget/LockscreenCredential;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsSetSeparateProfileChallengeEnabled, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1492,14 +1409,7 @@ func (p *LockSettingsProxy) SetSeparateProfileChallengeEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsSetSeparateProfileChallengeEnabled)
-	_compiledDescs := []string{
-		"I",
-		"Z",
-		"Lcom/android/internal/widget/LockscreenCredential;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(enabled)
 		_data.WriteInt32(1)
@@ -1507,11 +1417,10 @@ func (p *LockSettingsProxy) SetSeparateProfileChallengeEnabled(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsSetSeparateProfileChallengeEnabled, _di, _err)
 				}
 			case 0:
@@ -1526,13 +1435,7 @@ func (p *LockSettingsProxy) SetSeparateProfileChallengeEnabled(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsSetSeparateProfileChallengeEnabled)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsSetSeparateProfileChallengeEnabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1558,6 +1461,14 @@ func (p *LockSettingsProxy) SetSeparateProfileChallengeEnabled(
 func (p *LockSettingsProxy) GetSeparateProfileChallengeEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsGetSeparateProfileChallengeEnabled)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsGetSeparateProfileChallengeEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsGetSeparateProfileChallengeEnabled, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1566,19 +1477,13 @@ func (p *LockSettingsProxy) GetSeparateProfileChallengeEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsGetSeparateProfileChallengeEnabled)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsGetSeparateProfileChallengeEnabled, _di, _err)
 				}
 			case 0:
@@ -1586,13 +1491,7 @@ func (p *LockSettingsProxy) GetSeparateProfileChallengeEnabled(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsGetSeparateProfileChallengeEnabled)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsGetSeparateProfileChallengeEnabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1624,33 +1523,35 @@ func (p *LockSettingsProxy) RegisterStrongAuthTracker(
 	ctx context.Context,
 	tracker trust.IStrongAuthTracker,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsRegisterStrongAuthTracker)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsRegisterStrongAuthTracker, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/trust/IStrongAuthTracker;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsRegisterStrongAuthTracker, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsRegisterStrongAuthTracker, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsRegisterStrongAuthTracker)
-	_compiledDescs := []string{
-		"Landroid/app/trust/IStrongAuthTracker;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(tracker), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsRegisterStrongAuthTracker, _di, _err)
 				}
 			case 0:
@@ -1660,13 +1561,7 @@ func (p *LockSettingsProxy) RegisterStrongAuthTracker(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsRegisterStrongAuthTracker)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsRegisterStrongAuthTracker, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1701,33 +1596,35 @@ func (p *LockSettingsProxy) UnregisterStrongAuthTracker(
 	ctx context.Context,
 	tracker trust.IStrongAuthTracker,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsUnregisterStrongAuthTracker)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsUnregisterStrongAuthTracker, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/trust/IStrongAuthTracker;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsUnregisterStrongAuthTracker, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsUnregisterStrongAuthTracker, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsUnregisterStrongAuthTracker)
-	_compiledDescs := []string{
-		"Landroid/app/trust/IStrongAuthTracker;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(tracker), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsUnregisterStrongAuthTracker, _di, _err)
 				}
 			case 0:
@@ -1737,13 +1634,7 @@ func (p *LockSettingsProxy) UnregisterStrongAuthTracker(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsUnregisterStrongAuthTracker)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsUnregisterStrongAuthTracker, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1778,6 +1669,14 @@ func (p *LockSettingsProxy) RequireStrongAuth(
 	ctx context.Context,
 	strongAuthReason int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsRequireStrongAuth)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsRequireStrongAuth, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsRequireStrongAuth, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1786,21 +1685,14 @@ func (p *LockSettingsProxy) RequireStrongAuth(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsRequireStrongAuth)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(strongAuthReason)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsRequireStrongAuth, _di, _err)
 				}
 			case 0:
@@ -1810,13 +1702,7 @@ func (p *LockSettingsProxy) RequireStrongAuth(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsRequireStrongAuth)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsRequireStrongAuth, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1843,6 +1729,14 @@ func (p *LockSettingsProxy) ReportSuccessfulBiometricUnlock(
 	ctx context.Context,
 	isStrongBiometric bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsReportSuccessfulBiometricUnlock)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsReportSuccessfulBiometricUnlock, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsReportSuccessfulBiometricUnlock, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1851,21 +1745,14 @@ func (p *LockSettingsProxy) ReportSuccessfulBiometricUnlock(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsReportSuccessfulBiometricUnlock)
-	_compiledDescs := []string{
-		"Z",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(isStrongBiometric)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsReportSuccessfulBiometricUnlock, _di, _err)
 				}
 			case 0:
@@ -1875,13 +1762,7 @@ func (p *LockSettingsProxy) ReportSuccessfulBiometricUnlock(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsReportSuccessfulBiometricUnlock)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsReportSuccessfulBiometricUnlock, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1907,6 +1788,14 @@ func (p *LockSettingsProxy) ReportSuccessfulBiometricUnlock(
 func (p *LockSettingsProxy) ScheduleNonStrongBiometricIdleTimeout(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsScheduleNonStrongBiometricIdleTimeout)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsScheduleNonStrongBiometricIdleTimeout, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsScheduleNonStrongBiometricIdleTimeout, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1915,19 +1804,13 @@ func (p *LockSettingsProxy) ScheduleNonStrongBiometricIdleTimeout(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsScheduleNonStrongBiometricIdleTimeout)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsScheduleNonStrongBiometricIdleTimeout, _di, _err)
 				}
 			case 0:
@@ -1935,13 +1818,7 @@ func (p *LockSettingsProxy) ScheduleNonStrongBiometricIdleTimeout(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsScheduleNonStrongBiometricIdleTimeout)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsScheduleNonStrongBiometricIdleTimeout, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1967,6 +1844,14 @@ func (p *LockSettingsProxy) ScheduleNonStrongBiometricIdleTimeout(
 func (p *LockSettingsProxy) SystemReady(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsSystemReady)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsSystemReady, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsSystemReady, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1974,13 +1859,18 @@ func (p *LockSettingsProxy) SystemReady(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsSystemReady)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsSystemReady, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsSystemReady, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2006,6 +1896,14 @@ func (p *LockSettingsProxy) SystemReady(
 func (p *LockSettingsProxy) UserPresent(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsUserPresent)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsUserPresent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsUserPresent, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2014,19 +1912,13 @@ func (p *LockSettingsProxy) UserPresent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsUserPresent)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsUserPresent, _di, _err)
 				}
 			case 0:
@@ -2034,13 +1926,7 @@ func (p *LockSettingsProxy) UserPresent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsUserPresent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsUserPresent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2066,6 +1952,14 @@ func (p *LockSettingsProxy) UserPresent(
 func (p *LockSettingsProxy) GetStrongAuthForUser(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsGetStrongAuthForUser)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsGetStrongAuthForUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsGetStrongAuthForUser, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2074,19 +1968,13 @@ func (p *LockSettingsProxy) GetStrongAuthForUser(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsGetStrongAuthForUser)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsGetStrongAuthForUser, _di, _err)
 				}
 			case 0:
@@ -2094,13 +1982,7 @@ func (p *LockSettingsProxy) GetStrongAuthForUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsGetStrongAuthForUser)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsGetStrongAuthForUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2131,6 +2013,14 @@ func (p *LockSettingsProxy) GetStrongAuthForUser(
 func (p *LockSettingsProxy) HasPendingEscrowToken(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsHasPendingEscrowToken)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsHasPendingEscrowToken, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsHasPendingEscrowToken, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2139,19 +2029,13 @@ func (p *LockSettingsProxy) HasPendingEscrowToken(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsHasPendingEscrowToken)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsHasPendingEscrowToken, _di, _err)
 				}
 			case 0:
@@ -2159,13 +2043,7 @@ func (p *LockSettingsProxy) HasPendingEscrowToken(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsHasPendingEscrowToken)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsHasPendingEscrowToken, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2199,6 +2077,14 @@ func (p *LockSettingsProxy) InitRecoveryServiceWithSigFile(
 	recoveryServiceCertFile []byte,
 	recoveryServiceSigFile []byte,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsInitRecoveryServiceWithSigFile)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsInitRecoveryServiceWithSigFile, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "[B", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsInitRecoveryServiceWithSigFile, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2206,23 +2092,15 @@ func (p *LockSettingsProxy) InitRecoveryServiceWithSigFile(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsInitRecoveryServiceWithSigFile)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"[B",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(rootCertificateAlias)
 		_data.WriteByteArray(recoveryServiceCertFile)
 		_data.WriteByteArray(recoveryServiceSigFile)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsInitRecoveryServiceWithSigFile, _di, _err)
 				}
 			case 0:
@@ -2234,13 +2112,7 @@ func (p *LockSettingsProxy) InitRecoveryServiceWithSigFile(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsInitRecoveryServiceWithSigFile)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsInitRecoveryServiceWithSigFile, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2266,6 +2138,14 @@ func (p *LockSettingsProxy) InitRecoveryServiceWithSigFile(
 func (p *LockSettingsProxy) GetKeyChainSnapshot(
 	ctx context.Context,
 ) (_result recovery.KeyChainSnapshot, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsGetKeyChainSnapshot)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsGetKeyChainSnapshot, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsGetKeyChainSnapshot, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2273,13 +2153,18 @@ func (p *LockSettingsProxy) GetKeyChainSnapshot(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsGetKeyChainSnapshot)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsGetKeyChainSnapshot, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsGetKeyChainSnapshot, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2316,6 +2201,14 @@ func (p *LockSettingsProxy) GenerateKey(
 	ctx context.Context,
 	alias string,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsGenerateKey)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsGenerateKey, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsGenerateKey, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2323,19 +2216,13 @@ func (p *LockSettingsProxy) GenerateKey(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsGenerateKey)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(alias)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsGenerateKey, _di, _err)
 				}
 			case 0:
@@ -2343,13 +2230,7 @@ func (p *LockSettingsProxy) GenerateKey(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsGenerateKey)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsGenerateKey, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2382,6 +2263,14 @@ func (p *LockSettingsProxy) GenerateKeyWithMetadata(
 	alias string,
 	metadata []byte,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsGenerateKeyWithMetadata)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsGenerateKeyWithMetadata, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsGenerateKeyWithMetadata, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2389,21 +2278,14 @@ func (p *LockSettingsProxy) GenerateKeyWithMetadata(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsGenerateKeyWithMetadata)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(alias)
 		_data.WriteByteArray(metadata)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsGenerateKeyWithMetadata, _di, _err)
 				}
 			case 0:
@@ -2413,13 +2295,7 @@ func (p *LockSettingsProxy) GenerateKeyWithMetadata(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsGenerateKeyWithMetadata)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsGenerateKeyWithMetadata, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2452,6 +2328,14 @@ func (p *LockSettingsProxy) ImportKey(
 	alias string,
 	keyBytes []byte,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsImportKey)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsImportKey, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsImportKey, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2459,21 +2343,14 @@ func (p *LockSettingsProxy) ImportKey(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsImportKey)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(alias)
 		_data.WriteByteArray(keyBytes)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsImportKey, _di, _err)
 				}
 			case 0:
@@ -2483,13 +2360,7 @@ func (p *LockSettingsProxy) ImportKey(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsImportKey)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsImportKey, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2523,6 +2394,14 @@ func (p *LockSettingsProxy) ImportKeyWithMetadata(
 	keyBytes []byte,
 	metadata []byte,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsImportKeyWithMetadata)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsImportKeyWithMetadata, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "[B", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsImportKeyWithMetadata, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2530,23 +2409,15 @@ func (p *LockSettingsProxy) ImportKeyWithMetadata(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsImportKeyWithMetadata)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"[B",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(alias)
 		_data.WriteByteArray(keyBytes)
 		_data.WriteByteArray(metadata)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsImportKeyWithMetadata, _di, _err)
 				}
 			case 0:
@@ -2558,13 +2429,7 @@ func (p *LockSettingsProxy) ImportKeyWithMetadata(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsImportKeyWithMetadata)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsImportKeyWithMetadata, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2596,6 +2461,14 @@ func (p *LockSettingsProxy) GetKey(
 	ctx context.Context,
 	alias string,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsGetKey)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsGetKey, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsGetKey, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2603,19 +2476,13 @@ func (p *LockSettingsProxy) GetKey(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsGetKey)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(alias)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsGetKey, _di, _err)
 				}
 			case 0:
@@ -2623,13 +2490,7 @@ func (p *LockSettingsProxy) GetKey(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsGetKey)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsGetKey, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2661,6 +2522,14 @@ func (p *LockSettingsProxy) RemoveKey(
 	ctx context.Context,
 	alias string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsRemoveKey)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsRemoveKey, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsRemoveKey, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2668,19 +2537,13 @@ func (p *LockSettingsProxy) RemoveKey(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsRemoveKey)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(alias)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsRemoveKey, _di, _err)
 				}
 			case 0:
@@ -2688,13 +2551,7 @@ func (p *LockSettingsProxy) RemoveKey(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsRemoveKey)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsRemoveKey, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2721,34 +2578,36 @@ func (p *LockSettingsProxy) SetSnapshotCreatedPendingIntent(
 	ctx context.Context,
 	intent app.PendingIntent,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsSetSnapshotCreatedPendingIntent)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsSetSnapshotCreatedPendingIntent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/PendingIntent;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsSetSnapshotCreatedPendingIntent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsSetSnapshotCreatedPendingIntent, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsSetSnapshotCreatedPendingIntent)
-	_compiledDescs := []string{
-		"Landroid/app/PendingIntent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsSetSnapshotCreatedPendingIntent, _di, _err)
 				}
 			case 0:
@@ -2759,13 +2618,7 @@ func (p *LockSettingsProxy) SetSnapshotCreatedPendingIntent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsSetSnapshotCreatedPendingIntent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsSetSnapshotCreatedPendingIntent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2800,6 +2653,14 @@ func (p *LockSettingsProxy) SetServerParams(
 	ctx context.Context,
 	serverParams []byte,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsSetServerParams)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsSetServerParams, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsSetServerParams, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2807,19 +2668,13 @@ func (p *LockSettingsProxy) SetServerParams(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsSetServerParams)
-	_compiledDescs := []string{
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteByteArray(serverParams)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsSetServerParams, _di, _err)
 				}
 			case 0:
@@ -2827,13 +2682,7 @@ func (p *LockSettingsProxy) SetServerParams(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsSetServerParams)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsSetServerParams, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2861,6 +2710,14 @@ func (p *LockSettingsProxy) SetRecoveryStatus(
 	alias string,
 	status int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsSetRecoveryStatus)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsSetRecoveryStatus, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsSetRecoveryStatus, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2868,21 +2725,14 @@ func (p *LockSettingsProxy) SetRecoveryStatus(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsSetRecoveryStatus)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(alias)
 		_data.WriteInt32(status)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsSetRecoveryStatus, _di, _err)
 				}
 			case 0:
@@ -2892,13 +2742,7 @@ func (p *LockSettingsProxy) SetRecoveryStatus(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsSetRecoveryStatus)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsSetRecoveryStatus, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2924,6 +2768,14 @@ func (p *LockSettingsProxy) SetRecoveryStatus(
 func (p *LockSettingsProxy) GetRecoveryStatus(
 	ctx context.Context,
 ) (_result map[any]any, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsGetRecoveryStatus)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsGetRecoveryStatus, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsGetRecoveryStatus, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2931,13 +2783,18 @@ func (p *LockSettingsProxy) GetRecoveryStatus(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsGetRecoveryStatus)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsGetRecoveryStatus, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsGetRecoveryStatus, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2985,6 +2842,14 @@ func (p *LockSettingsProxy) SetRecoverySecretTypes(
 	ctx context.Context,
 	secretTypes []int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsSetRecoverySecretTypes)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsSetRecoverySecretTypes, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsSetRecoverySecretTypes, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2992,12 +2857,7 @@ func (p *LockSettingsProxy) SetRecoverySecretTypes(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsSetRecoverySecretTypes)
-	_compiledDescs := []string{
-		"[I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if secretTypes == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -3007,11 +2867,10 @@ func (p *LockSettingsProxy) SetRecoverySecretTypes(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsSetRecoverySecretTypes, _di, _err)
 				}
 			case 0:
@@ -3026,13 +2885,7 @@ func (p *LockSettingsProxy) SetRecoverySecretTypes(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsSetRecoverySecretTypes)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsSetRecoverySecretTypes, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3058,6 +2911,14 @@ func (p *LockSettingsProxy) SetRecoverySecretTypes(
 func (p *LockSettingsProxy) GetRecoverySecretTypes(
 	ctx context.Context,
 ) (_result []int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsGetRecoverySecretTypes)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsGetRecoverySecretTypes, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsGetRecoverySecretTypes, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3065,13 +2926,18 @@ func (p *LockSettingsProxy) GetRecoverySecretTypes(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsGetRecoverySecretTypes)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsGetRecoverySecretTypes, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsGetRecoverySecretTypes, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3121,6 +2987,14 @@ func (p *LockSettingsProxy) StartRecoverySessionWithCertPath(
 	vaultChallenge []byte,
 	secrets []recovery.KeyChainProtectionParams,
 ) (_result []byte, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsStartRecoverySessionWithCertPath)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsStartRecoverySessionWithCertPath, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Landroid/security/keystore/recovery/RecoveryCertPath;", "[B", "[B", "Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsStartRecoverySessionWithCertPath, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3128,17 +3002,7 @@ func (p *LockSettingsProxy) StartRecoverySessionWithCertPath(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsStartRecoverySessionWithCertPath)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Landroid/security/keystore/recovery/RecoveryCertPath;",
-		"[B",
-		"[B",
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(sessionId)
 		_data.WriteString16(rootCertificateAlias)
 		_data.WriteInt32(1)
@@ -3159,11 +3023,10 @@ func (p *LockSettingsProxy) StartRecoverySessionWithCertPath(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsStartRecoverySessionWithCertPath, _di, _err)
 				}
 			case 0:
@@ -3194,13 +3057,7 @@ func (p *LockSettingsProxy) StartRecoverySessionWithCertPath(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsStartRecoverySessionWithCertPath)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsStartRecoverySessionWithCertPath, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3234,6 +3091,14 @@ func (p *LockSettingsProxy) RecoverKeyChainSnapshot(
 	recoveryKeyBlob []byte,
 	applicationKeys []recovery.WrappedApplicationKey,
 ) (_result map[any]any, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsRecoverKeyChainSnapshot)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsRecoverKeyChainSnapshot, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "[B", "Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsRecoverKeyChainSnapshot, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3241,14 +3106,7 @@ func (p *LockSettingsProxy) RecoverKeyChainSnapshot(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsRecoverKeyChainSnapshot)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"[B",
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(sessionId)
 		_data.WriteByteArray(recoveryKeyBlob)
 		if applicationKeys == nil {
@@ -3263,11 +3121,10 @@ func (p *LockSettingsProxy) RecoverKeyChainSnapshot(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsRecoverKeyChainSnapshot, _di, _err)
 				}
 			case 0:
@@ -3289,13 +3146,7 @@ func (p *LockSettingsProxy) RecoverKeyChainSnapshot(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsRecoverKeyChainSnapshot)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsRecoverKeyChainSnapshot, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3343,6 +3194,14 @@ func (p *LockSettingsProxy) CloseSession(
 	ctx context.Context,
 	sessionId string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsCloseSession)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsCloseSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsCloseSession, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3350,19 +3209,13 @@ func (p *LockSettingsProxy) CloseSession(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsCloseSession)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(sessionId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsCloseSession, _di, _err)
 				}
 			case 0:
@@ -3370,13 +3223,7 @@ func (p *LockSettingsProxy) CloseSession(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsCloseSession)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsCloseSession, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3402,6 +3249,14 @@ func (p *LockSettingsProxy) CloseSession(
 func (p *LockSettingsProxy) StartRemoteLockscreenValidation(
 	ctx context.Context,
 ) (_result app.RemoteLockscreenValidationSession, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsStartRemoteLockscreenValidation)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsStartRemoteLockscreenValidation, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsStartRemoteLockscreenValidation, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3409,13 +3264,18 @@ func (p *LockSettingsProxy) StartRemoteLockscreenValidation(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsStartRemoteLockscreenValidation)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsStartRemoteLockscreenValidation, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsStartRemoteLockscreenValidation, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3452,6 +3312,14 @@ func (p *LockSettingsProxy) ValidateRemoteLockscreen(
 	ctx context.Context,
 	encryptedCredential []byte,
 ) (_result app.RemoteLockscreenValidationResult, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsValidateRemoteLockscreen)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsValidateRemoteLockscreen, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsValidateRemoteLockscreen, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3459,19 +3327,13 @@ func (p *LockSettingsProxy) ValidateRemoteLockscreen(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsValidateRemoteLockscreen)
-	_compiledDescs := []string{
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteByteArray(encryptedCredential)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsValidateRemoteLockscreen, _di, _err)
 				}
 			case 0:
@@ -3479,13 +3341,7 @@ func (p *LockSettingsProxy) ValidateRemoteLockscreen(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsValidateRemoteLockscreen)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsValidateRemoteLockscreen, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3521,6 +3377,14 @@ func (p *LockSettingsProxy) ValidateRemoteLockscreen(
 func (p *LockSettingsProxy) HasSecureLockScreen(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsHasSecureLockScreen)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsHasSecureLockScreen, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsHasSecureLockScreen, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3528,13 +3392,18 @@ func (p *LockSettingsProxy) HasSecureLockScreen(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsHasSecureLockScreen)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsHasSecureLockScreen, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsHasSecureLockScreen, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3565,6 +3434,14 @@ func (p *LockSettingsProxy) HasSecureLockScreen(
 func (p *LockSettingsProxy) TryUnlockWithCachedUnifiedChallenge(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsTryUnlockWithCachedUnifiedChallenge)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsTryUnlockWithCachedUnifiedChallenge, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsTryUnlockWithCachedUnifiedChallenge, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3573,19 +3450,13 @@ func (p *LockSettingsProxy) TryUnlockWithCachedUnifiedChallenge(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsTryUnlockWithCachedUnifiedChallenge)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsTryUnlockWithCachedUnifiedChallenge, _di, _err)
 				}
 			case 0:
@@ -3593,13 +3464,7 @@ func (p *LockSettingsProxy) TryUnlockWithCachedUnifiedChallenge(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsTryUnlockWithCachedUnifiedChallenge)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsTryUnlockWithCachedUnifiedChallenge, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3630,6 +3495,14 @@ func (p *LockSettingsProxy) TryUnlockWithCachedUnifiedChallenge(
 func (p *LockSettingsProxy) RemoveCachedUnifiedChallenge(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsRemoveCachedUnifiedChallenge)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsRemoveCachedUnifiedChallenge, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsRemoveCachedUnifiedChallenge, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3638,19 +3511,13 @@ func (p *LockSettingsProxy) RemoveCachedUnifiedChallenge(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsRemoveCachedUnifiedChallenge)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsRemoveCachedUnifiedChallenge, _di, _err)
 				}
 			case 0:
@@ -3658,13 +3525,7 @@ func (p *LockSettingsProxy) RemoveCachedUnifiedChallenge(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsRemoveCachedUnifiedChallenge)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsRemoveCachedUnifiedChallenge, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3691,33 +3552,35 @@ func (p *LockSettingsProxy) RegisterWeakEscrowTokenRemovedListener(
 	ctx context.Context,
 	listener IWeakEscrowTokenRemovedListener,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsRegisterWeakEscrowTokenRemovedListener)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsRegisterWeakEscrowTokenRemovedListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/widget/IWeakEscrowTokenRemovedListener;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsRegisterWeakEscrowTokenRemovedListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsRegisterWeakEscrowTokenRemovedListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsRegisterWeakEscrowTokenRemovedListener)
-	_compiledDescs := []string{
-		"Lcom/android/internal/widget/IWeakEscrowTokenRemovedListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsRegisterWeakEscrowTokenRemovedListener, _di, _err)
 				}
 			case 0:
@@ -3727,13 +3590,7 @@ func (p *LockSettingsProxy) RegisterWeakEscrowTokenRemovedListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsRegisterWeakEscrowTokenRemovedListener)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsRegisterWeakEscrowTokenRemovedListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3773,33 +3630,35 @@ func (p *LockSettingsProxy) UnregisterWeakEscrowTokenRemovedListener(
 	ctx context.Context,
 	listener IWeakEscrowTokenRemovedListener,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsUnregisterWeakEscrowTokenRemovedListener)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsUnregisterWeakEscrowTokenRemovedListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/widget/IWeakEscrowTokenRemovedListener;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsUnregisterWeakEscrowTokenRemovedListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsUnregisterWeakEscrowTokenRemovedListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsUnregisterWeakEscrowTokenRemovedListener)
-	_compiledDescs := []string{
-		"Lcom/android/internal/widget/IWeakEscrowTokenRemovedListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsUnregisterWeakEscrowTokenRemovedListener, _di, _err)
 				}
 			case 0:
@@ -3809,13 +3668,7 @@ func (p *LockSettingsProxy) UnregisterWeakEscrowTokenRemovedListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsUnregisterWeakEscrowTokenRemovedListener)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsUnregisterWeakEscrowTokenRemovedListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3856,6 +3709,15 @@ func (p *LockSettingsProxy) AddWeakEscrowToken(
 	token []byte,
 	callback IWeakEscrowTokenActivatedListener,
 ) (_result int64, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsAddWeakEscrowToken)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsAddWeakEscrowToken, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "I", "Lcom/android/internal/widget/IWeakEscrowTokenActivatedListener;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsAddWeakEscrowToken, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3863,31 +3725,22 @@ func (p *LockSettingsProxy) AddWeakEscrowToken(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILockSettings+"."+MethodILockSettingsAddWeakEscrowToken, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsAddWeakEscrowToken)
-	_compiledDescs := []string{
-		"[B",
-		"I",
-		"Lcom/android/internal/widget/IWeakEscrowTokenActivatedListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteByteArray(token)
 		_data.WriteInt32(_identity.UserID)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsAddWeakEscrowToken, _di, _err)
 				}
 			case 0:
@@ -3901,13 +3754,7 @@ func (p *LockSettingsProxy) AddWeakEscrowToken(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsAddWeakEscrowToken)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsAddWeakEscrowToken, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3947,6 +3794,14 @@ func (p *LockSettingsProxy) RemoveWeakEscrowToken(
 	ctx context.Context,
 	handle int64,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsRemoveWeakEscrowToken)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsRemoveWeakEscrowToken, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsRemoveWeakEscrowToken, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3955,21 +3810,14 @@ func (p *LockSettingsProxy) RemoveWeakEscrowToken(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsRemoveWeakEscrowToken)
-	_compiledDescs := []string{
-		"J",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(handle)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsRemoveWeakEscrowToken, _di, _err)
 				}
 			case 0:
@@ -3979,13 +3827,7 @@ func (p *LockSettingsProxy) RemoveWeakEscrowToken(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsRemoveWeakEscrowToken)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsRemoveWeakEscrowToken, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4017,6 +3859,14 @@ func (p *LockSettingsProxy) IsWeakEscrowTokenActive(
 	ctx context.Context,
 	handle int64,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsIsWeakEscrowTokenActive)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsIsWeakEscrowTokenActive, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsIsWeakEscrowTokenActive, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -4025,21 +3875,14 @@ func (p *LockSettingsProxy) IsWeakEscrowTokenActive(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsIsWeakEscrowTokenActive)
-	_compiledDescs := []string{
-		"J",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(handle)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsIsWeakEscrowTokenActive, _di, _err)
 				}
 			case 0:
@@ -4049,13 +3892,7 @@ func (p *LockSettingsProxy) IsWeakEscrowTokenActive(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsIsWeakEscrowTokenActive)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsIsWeakEscrowTokenActive, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4088,6 +3925,14 @@ func (p *LockSettingsProxy) IsWeakEscrowTokenValid(
 	handle int64,
 	token []byte,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsIsWeakEscrowTokenValid)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsIsWeakEscrowTokenValid, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "[B", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsIsWeakEscrowTokenValid, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -4096,23 +3941,15 @@ func (p *LockSettingsProxy) IsWeakEscrowTokenValid(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsIsWeakEscrowTokenValid)
-	_compiledDescs := []string{
-		"J",
-		"[B",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(handle)
 		_data.WriteByteArray(token)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsIsWeakEscrowTokenValid, _di, _err)
 				}
 			case 0:
@@ -4124,13 +3961,7 @@ func (p *LockSettingsProxy) IsWeakEscrowTokenValid(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsIsWeakEscrowTokenValid)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsIsWeakEscrowTokenValid, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4161,6 +3992,14 @@ func (p *LockSettingsProxy) IsWeakEscrowTokenValid(
 func (p *LockSettingsProxy) UnlockUserKeyIfUnsecured(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILockSettings, MethodILockSettingsUnlockUserKeyIfUnsecured)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILockSettings+"."+MethodILockSettingsUnlockUserKeyIfUnsecured, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILockSettings+"."+MethodILockSettingsUnlockUserKeyIfUnsecured, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -4169,19 +4008,13 @@ func (p *LockSettingsProxy) UnlockUserKeyIfUnsecured(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsUnlockUserKeyIfUnsecured)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILockSettings+"."+MethodILockSettingsUnlockUserKeyIfUnsecured, _di, _err)
 				}
 			case 0:
@@ -4189,13 +4022,7 @@ func (p *LockSettingsProxy) UnlockUserKeyIfUnsecured(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILockSettings, MethodILockSettingsUnlockUserKeyIfUnsecured)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILockSettings, MethodILockSettingsUnlockUserKeyIfUnsecured, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4226,9 +4053,143 @@ type LockSettingsStub struct {
 }
 
 var _ binder.TransactionReceiver = (*LockSettingsStub)(nil)
+var _ binder.MethodResolver = (*LockSettingsStub)(nil)
 
 func (s *LockSettingsStub) Descriptor() string {
 	return DescriptorILockSettings
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*LockSettingsStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorILockSettings {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorILockSettings, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodILockSettingsSetBoolean:
+		return binder.MethodMetadata{Code: TransactionILockSettingsSetBoolean, Signature: []string{"Ljava/lang/String;", "Z", "I"}}, nil
+	case MethodILockSettingsSetLong:
+		return binder.MethodMetadata{Code: TransactionILockSettingsSetLong, Signature: []string{"Ljava/lang/String;", "J", "I"}}, nil
+	case MethodILockSettingsSetString:
+		return binder.MethodMetadata{Code: TransactionILockSettingsSetString, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "I"}}, nil
+	case MethodILockSettingsGetBoolean:
+		return binder.MethodMetadata{Code: TransactionILockSettingsGetBoolean, Signature: []string{"Ljava/lang/String;", "Z", "I"}}, nil
+	case MethodILockSettingsGetLong:
+		return binder.MethodMetadata{Code: TransactionILockSettingsGetLong, Signature: []string{"Ljava/lang/String;", "J", "I"}}, nil
+	case MethodILockSettingsGetString:
+		return binder.MethodMetadata{Code: TransactionILockSettingsGetString, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "I"}}, nil
+	case MethodILockSettingsSetLockCredential:
+		return binder.MethodMetadata{Code: TransactionILockSettingsSetLockCredential, Signature: []string{"Lcom/android/internal/widget/LockscreenCredential;", "Lcom/android/internal/widget/LockscreenCredential;", "I"}}, nil
+	case MethodILockSettingsResetKeyStore:
+		return binder.MethodMetadata{Code: TransactionILockSettingsResetKeyStore, Signature: []string{"I"}}, nil
+	case MethodILockSettingsCheckCredential:
+		return binder.MethodMetadata{Code: TransactionILockSettingsCheckCredential, Signature: []string{"Lcom/android/internal/widget/LockscreenCredential;", "I", "Lcom/android/internal/widget/ICheckCredentialProgressCallback;"}}, nil
+	case MethodILockSettingsVerifyCredential:
+		return binder.MethodMetadata{Code: TransactionILockSettingsVerifyCredential, Signature: []string{"Lcom/android/internal/widget/LockscreenCredential;", "I", "I"}}, nil
+	case MethodILockSettingsVerifyTiedProfileChallenge:
+		return binder.MethodMetadata{Code: TransactionILockSettingsVerifyTiedProfileChallenge, Signature: []string{"Lcom/android/internal/widget/LockscreenCredential;", "I", "I"}}, nil
+	case MethodILockSettingsVerifyGatekeeperPasswordHandle:
+		return binder.MethodMetadata{Code: TransactionILockSettingsVerifyGatekeeperPasswordHandle, Signature: []string{"J", "J", "I"}}, nil
+	case MethodILockSettingsRemoveGatekeeperPasswordHandle:
+		return binder.MethodMetadata{Code: TransactionILockSettingsRemoveGatekeeperPasswordHandle, Signature: []string{"J"}}, nil
+	case MethodILockSettingsGetCredentialType:
+		return binder.MethodMetadata{Code: TransactionILockSettingsGetCredentialType, Signature: []string{"I"}}, nil
+	case MethodILockSettingsGetPinLength:
+		return binder.MethodMetadata{Code: TransactionILockSettingsGetPinLength, Signature: []string{"I"}}, nil
+	case MethodILockSettingsRefreshStoredPinLength:
+		return binder.MethodMetadata{Code: TransactionILockSettingsRefreshStoredPinLength, Signature: []string{"I"}}, nil
+	case MethodILockSettingsGetHashFactor:
+		return binder.MethodMetadata{Code: TransactionILockSettingsGetHashFactor, Signature: []string{"Lcom/android/internal/widget/LockscreenCredential;", "I"}}, nil
+	case MethodILockSettingsSetSeparateProfileChallengeEnabled:
+		return binder.MethodMetadata{Code: TransactionILockSettingsSetSeparateProfileChallengeEnabled, Signature: []string{"I", "Z", "Lcom/android/internal/widget/LockscreenCredential;"}}, nil
+	case MethodILockSettingsGetSeparateProfileChallengeEnabled:
+		return binder.MethodMetadata{Code: TransactionILockSettingsGetSeparateProfileChallengeEnabled, Signature: []string{"I"}}, nil
+	case MethodILockSettingsRegisterStrongAuthTracker:
+		return binder.MethodMetadata{Code: TransactionILockSettingsRegisterStrongAuthTracker, Signature: []string{"Landroid/app/trust/IStrongAuthTracker;"}}, nil
+	case MethodILockSettingsUnregisterStrongAuthTracker:
+		return binder.MethodMetadata{Code: TransactionILockSettingsUnregisterStrongAuthTracker, Signature: []string{"Landroid/app/trust/IStrongAuthTracker;"}}, nil
+	case MethodILockSettingsRequireStrongAuth:
+		return binder.MethodMetadata{Code: TransactionILockSettingsRequireStrongAuth, Signature: []string{"I", "I"}}, nil
+	case MethodILockSettingsReportSuccessfulBiometricUnlock:
+		return binder.MethodMetadata{Code: TransactionILockSettingsReportSuccessfulBiometricUnlock, Signature: []string{"Z", "I"}}, nil
+	case MethodILockSettingsScheduleNonStrongBiometricIdleTimeout:
+		return binder.MethodMetadata{Code: TransactionILockSettingsScheduleNonStrongBiometricIdleTimeout, Signature: []string{"I"}}, nil
+	case MethodILockSettingsSystemReady:
+		return binder.MethodMetadata{Code: TransactionILockSettingsSystemReady, Signature: []string{}}, nil
+	case MethodILockSettingsUserPresent:
+		return binder.MethodMetadata{Code: TransactionILockSettingsUserPresent, Signature: []string{"I"}}, nil
+	case MethodILockSettingsGetStrongAuthForUser:
+		return binder.MethodMetadata{Code: TransactionILockSettingsGetStrongAuthForUser, Signature: []string{"I"}}, nil
+	case MethodILockSettingsHasPendingEscrowToken:
+		return binder.MethodMetadata{Code: TransactionILockSettingsHasPendingEscrowToken, Signature: []string{"I"}}, nil
+	case MethodILockSettingsInitRecoveryServiceWithSigFile:
+		return binder.MethodMetadata{Code: TransactionILockSettingsInitRecoveryServiceWithSigFile, Signature: []string{"Ljava/lang/String;", "[B", "[B"}}, nil
+	case MethodILockSettingsGetKeyChainSnapshot:
+		return binder.MethodMetadata{Code: TransactionILockSettingsGetKeyChainSnapshot, Signature: []string{}}, nil
+	case MethodILockSettingsGenerateKey:
+		return binder.MethodMetadata{Code: TransactionILockSettingsGenerateKey, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodILockSettingsGenerateKeyWithMetadata:
+		return binder.MethodMetadata{Code: TransactionILockSettingsGenerateKeyWithMetadata, Signature: []string{"Ljava/lang/String;", "[B"}}, nil
+	case MethodILockSettingsImportKey:
+		return binder.MethodMetadata{Code: TransactionILockSettingsImportKey, Signature: []string{"Ljava/lang/String;", "[B"}}, nil
+	case MethodILockSettingsImportKeyWithMetadata:
+		return binder.MethodMetadata{Code: TransactionILockSettingsImportKeyWithMetadata, Signature: []string{"Ljava/lang/String;", "[B", "[B"}}, nil
+	case MethodILockSettingsGetKey:
+		return binder.MethodMetadata{Code: TransactionILockSettingsGetKey, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodILockSettingsRemoveKey:
+		return binder.MethodMetadata{Code: TransactionILockSettingsRemoveKey, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodILockSettingsSetSnapshotCreatedPendingIntent:
+		return binder.MethodMetadata{Code: TransactionILockSettingsSetSnapshotCreatedPendingIntent, Signature: []string{"Landroid/app/PendingIntent;"}}, nil
+	case MethodILockSettingsSetServerParams:
+		return binder.MethodMetadata{Code: TransactionILockSettingsSetServerParams, Signature: []string{"[B"}}, nil
+	case MethodILockSettingsSetRecoveryStatus:
+		return binder.MethodMetadata{Code: TransactionILockSettingsSetRecoveryStatus, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodILockSettingsGetRecoveryStatus:
+		return binder.MethodMetadata{Code: TransactionILockSettingsGetRecoveryStatus, Signature: []string{}}, nil
+	case MethodILockSettingsSetRecoverySecretTypes:
+		return binder.MethodMetadata{Code: TransactionILockSettingsSetRecoverySecretTypes, Signature: []string{"[I"}}, nil
+	case MethodILockSettingsGetRecoverySecretTypes:
+		return binder.MethodMetadata{Code: TransactionILockSettingsGetRecoverySecretTypes, Signature: []string{}}, nil
+	case MethodILockSettingsStartRecoverySessionWithCertPath:
+		return binder.MethodMetadata{Code: TransactionILockSettingsStartRecoverySessionWithCertPath, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "Landroid/security/keystore/recovery/RecoveryCertPath;", "[B", "[B", "Ljava/util/List;"}}, nil
+	case MethodILockSettingsRecoverKeyChainSnapshot:
+		return binder.MethodMetadata{Code: TransactionILockSettingsRecoverKeyChainSnapshot, Signature: []string{"Ljava/lang/String;", "[B", "Ljava/util/List;"}}, nil
+	case MethodILockSettingsCloseSession:
+		return binder.MethodMetadata{Code: TransactionILockSettingsCloseSession, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodILockSettingsStartRemoteLockscreenValidation:
+		return binder.MethodMetadata{Code: TransactionILockSettingsStartRemoteLockscreenValidation, Signature: []string{}}, nil
+	case MethodILockSettingsValidateRemoteLockscreen:
+		return binder.MethodMetadata{Code: TransactionILockSettingsValidateRemoteLockscreen, Signature: []string{"[B"}}, nil
+	case MethodILockSettingsHasSecureLockScreen:
+		return binder.MethodMetadata{Code: TransactionILockSettingsHasSecureLockScreen, Signature: []string{}}, nil
+	case MethodILockSettingsTryUnlockWithCachedUnifiedChallenge:
+		return binder.MethodMetadata{Code: TransactionILockSettingsTryUnlockWithCachedUnifiedChallenge, Signature: []string{"I"}}, nil
+	case MethodILockSettingsRemoveCachedUnifiedChallenge:
+		return binder.MethodMetadata{Code: TransactionILockSettingsRemoveCachedUnifiedChallenge, Signature: []string{"I"}}, nil
+	case MethodILockSettingsRegisterWeakEscrowTokenRemovedListener:
+		return binder.MethodMetadata{Code: TransactionILockSettingsRegisterWeakEscrowTokenRemovedListener, Signature: []string{"Lcom/android/internal/widget/IWeakEscrowTokenRemovedListener;"}}, nil
+	case MethodILockSettingsUnregisterWeakEscrowTokenRemovedListener:
+		return binder.MethodMetadata{Code: TransactionILockSettingsUnregisterWeakEscrowTokenRemovedListener, Signature: []string{"Lcom/android/internal/widget/IWeakEscrowTokenRemovedListener;"}}, nil
+	case MethodILockSettingsAddWeakEscrowToken:
+		return binder.MethodMetadata{Code: TransactionILockSettingsAddWeakEscrowToken, Signature: []string{"[B", "I", "Lcom/android/internal/widget/IWeakEscrowTokenActivatedListener;"}}, nil
+	case MethodILockSettingsRemoveWeakEscrowToken:
+		return binder.MethodMetadata{Code: TransactionILockSettingsRemoveWeakEscrowToken, Signature: []string{"J", "I"}}, nil
+	case MethodILockSettingsIsWeakEscrowTokenActive:
+		return binder.MethodMetadata{Code: TransactionILockSettingsIsWeakEscrowTokenActive, Signature: []string{"J", "I"}}, nil
+	case MethodILockSettingsIsWeakEscrowTokenValid:
+		return binder.MethodMetadata{Code: TransactionILockSettingsIsWeakEscrowTokenValid, Signature: []string{"J", "[B", "I"}}, nil
+	case MethodILockSettingsUnlockUserKeyIfUnsecured:
+		return binder.MethodMetadata{Code: TransactionILockSettingsUnlockUserKeyIfUnsecured, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *LockSettingsStub) OnTransaction(

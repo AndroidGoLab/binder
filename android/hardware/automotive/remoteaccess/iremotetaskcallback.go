@@ -45,6 +45,14 @@ func (p *RemoteTaskCallbackProxy) OnRemoteTaskRequested(
 	clientId string,
 	data []byte,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRemoteTaskCallback, MethodIRemoteTaskCallbackOnRemoteTaskRequested, binder.MethodMetadata{Code: TransactionIRemoteTaskCallbackOnRemoteTaskRequested, Signature: []string{"Ljava/lang/String;", "[B"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteTaskCallback+"."+MethodIRemoteTaskCallbackOnRemoteTaskRequested, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteTaskCallback+"."+MethodIRemoteTaskCallbackOnRemoteTaskRequested, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -52,13 +60,7 @@ func (p *RemoteTaskCallbackProxy) OnRemoteTaskRequested(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteTaskCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteTaskCallback, MethodIRemoteTaskCallbackOnRemoteTaskRequested)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(clientId)
 		if data == nil {
 			_data.WriteInt32(0)
@@ -66,11 +68,10 @@ func (p *RemoteTaskCallbackProxy) OnRemoteTaskRequested(
 			_data.WriteByteArray(data)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteTaskCallback+"."+MethodIRemoteTaskCallbackOnRemoteTaskRequested, _di, _err)
 				}
 			case 0:
@@ -84,13 +85,7 @@ func (p *RemoteTaskCallbackProxy) OnRemoteTaskRequested(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRemoteTaskCallback, MethodIRemoteTaskCallbackOnRemoteTaskRequested, TransactionIRemoteTaskCallbackOnRemoteTaskRequested)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteTaskCallback, MethodIRemoteTaskCallbackOnRemoteTaskRequested, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -110,9 +105,31 @@ type RemoteTaskCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*RemoteTaskCallbackStub)(nil)
+var _ binder.MethodResolver = (*RemoteTaskCallbackStub)(nil)
 
 func (s *RemoteTaskCallbackStub) Descriptor() string {
 	return DescriptorIRemoteTaskCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*RemoteTaskCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIRemoteTaskCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIRemoteTaskCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIRemoteTaskCallbackOnRemoteTaskRequested:
+		return binder.MethodMetadata{Code: TransactionIRemoteTaskCallbackOnRemoteTaskRequested, Signature: []string{"Ljava/lang/String;", "[B"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *RemoteTaskCallbackStub) OnTransaction(

@@ -50,6 +50,14 @@ func (p *CmdReceiverProxy) DoSomeWork(
 	ctx context.Context,
 	durationMs int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICmdReceiver, MethodICmdReceiverDoSomeWork)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICmdReceiver+"."+MethodICmdReceiverDoSomeWork, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICmdReceiver+"."+MethodICmdReceiverDoSomeWork, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -57,19 +65,13 @@ func (p *CmdReceiverProxy) DoSomeWork(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICmdReceiver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICmdReceiver, MethodICmdReceiverDoSomeWork)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(durationMs)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICmdReceiver+"."+MethodICmdReceiverDoSomeWork, _di, _err)
 				}
 			case 0:
@@ -77,13 +79,7 @@ func (p *CmdReceiverProxy) DoSomeWork(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICmdReceiver, MethodICmdReceiverDoSomeWork)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICmdReceiver, MethodICmdReceiverDoSomeWork, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -109,6 +105,14 @@ func (p *CmdReceiverProxy) DoSomeWork(
 func (p *CmdReceiverProxy) ShowApplicationOverlay(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICmdReceiver, MethodICmdReceiverShowApplicationOverlay)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICmdReceiver+"."+MethodICmdReceiverShowApplicationOverlay, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICmdReceiver+"."+MethodICmdReceiverShowApplicationOverlay, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -116,13 +120,18 @@ func (p *CmdReceiverProxy) ShowApplicationOverlay(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICmdReceiver)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICmdReceiver, MethodICmdReceiverShowApplicationOverlay)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICmdReceiver, MethodICmdReceiverShowApplicationOverlay, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICmdReceiver+"."+MethodICmdReceiverShowApplicationOverlay, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -148,6 +157,14 @@ func (p *CmdReceiverProxy) ShowApplicationOverlay(
 func (p *CmdReceiverProxy) FinishHost(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICmdReceiver, MethodICmdReceiverFinishHost)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICmdReceiver+"."+MethodICmdReceiverFinishHost, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICmdReceiver+"."+MethodICmdReceiverFinishHost, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -155,13 +172,18 @@ func (p *CmdReceiverProxy) FinishHost(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICmdReceiver)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICmdReceiver, MethodICmdReceiverFinishHost)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICmdReceiver, MethodICmdReceiverFinishHost, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICmdReceiver+"."+MethodICmdReceiverFinishHost, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -192,9 +214,35 @@ type CmdReceiverStub struct {
 }
 
 var _ binder.TransactionReceiver = (*CmdReceiverStub)(nil)
+var _ binder.MethodResolver = (*CmdReceiverStub)(nil)
 
 func (s *CmdReceiverStub) Descriptor() string {
 	return DescriptorICmdReceiver
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*CmdReceiverStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorICmdReceiver {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorICmdReceiver, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodICmdReceiverDoSomeWork:
+		return binder.MethodMetadata{Code: TransactionICmdReceiverDoSomeWork, Signature: []string{"I"}}, nil
+	case MethodICmdReceiverShowApplicationOverlay:
+		return binder.MethodMetadata{Code: TransactionICmdReceiverShowApplicationOverlay, Signature: []string{}}, nil
+	case MethodICmdReceiverFinishHost:
+		return binder.MethodMetadata{Code: TransactionICmdReceiverFinishHost, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *CmdReceiverStub) OnTransaction(

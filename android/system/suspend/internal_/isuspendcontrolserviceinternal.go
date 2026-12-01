@@ -56,33 +56,35 @@ func (p *SuspendControlServiceInternalProxy) EnableAutosuspend(
 	ctx context.Context,
 	token binder.IBinder,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISuspendControlServiceInternal, MethodISuspendControlServiceInternalEnableAutosuspend)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalEnableAutosuspend, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalEnableAutosuspend, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalEnableAutosuspend, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISuspendControlServiceInternal)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISuspendControlServiceInternal, MethodISuspendControlServiceInternalEnableAutosuspend)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalEnableAutosuspend, _di, _err)
 				}
 			case 0:
@@ -92,13 +94,7 @@ func (p *SuspendControlServiceInternalProxy) EnableAutosuspend(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISuspendControlServiceInternal, MethodISuspendControlServiceInternalEnableAutosuspend)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISuspendControlServiceInternal, MethodISuspendControlServiceInternalEnableAutosuspend, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -137,6 +133,14 @@ func (p *SuspendControlServiceInternalProxy) EnableAutosuspend(
 func (p *SuspendControlServiceInternalProxy) ForceSuspend(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISuspendControlServiceInternal, MethodISuspendControlServiceInternalForceSuspend)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalForceSuspend, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalForceSuspend, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -144,13 +148,18 @@ func (p *SuspendControlServiceInternalProxy) ForceSuspend(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISuspendControlServiceInternal)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISuspendControlServiceInternal, MethodISuspendControlServiceInternalForceSuspend)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISuspendControlServiceInternal, MethodISuspendControlServiceInternalForceSuspend, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalForceSuspend, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -181,6 +190,14 @@ func (p *SuspendControlServiceInternalProxy) ForceSuspend(
 func (p *SuspendControlServiceInternalProxy) GetWakeLockStats(
 	ctx context.Context,
 ) (_result []WakeLockInfo, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISuspendControlServiceInternal, MethodISuspendControlServiceInternalGetWakeLockStats)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalGetWakeLockStats, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalGetWakeLockStats, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -188,13 +205,18 @@ func (p *SuspendControlServiceInternalProxy) GetWakeLockStats(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISuspendControlServiceInternal)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISuspendControlServiceInternal, MethodISuspendControlServiceInternalGetWakeLockStats)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISuspendControlServiceInternal, MethodISuspendControlServiceInternalGetWakeLockStats, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalGetWakeLockStats, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -243,6 +265,14 @@ func (p *SuspendControlServiceInternalProxy) GetWakeLockStats(
 func (p *SuspendControlServiceInternalProxy) GetWakeupStats(
 	ctx context.Context,
 ) (_result []WakeupInfo, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISuspendControlServiceInternal, MethodISuspendControlServiceInternalGetWakeupStats)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalGetWakeupStats, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalGetWakeupStats, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -250,13 +280,18 @@ func (p *SuspendControlServiceInternalProxy) GetWakeupStats(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISuspendControlServiceInternal)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISuspendControlServiceInternal, MethodISuspendControlServiceInternalGetWakeupStats)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISuspendControlServiceInternal, MethodISuspendControlServiceInternalGetWakeupStats, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalGetWakeupStats, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -305,6 +340,14 @@ func (p *SuspendControlServiceInternalProxy) GetWakeupStats(
 func (p *SuspendControlServiceInternalProxy) GetSuspendStats(
 	ctx context.Context,
 ) (_result SuspendInfo, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISuspendControlServiceInternal, MethodISuspendControlServiceInternalGetSuspendStats)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalGetSuspendStats, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalGetSuspendStats, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -312,13 +355,18 @@ func (p *SuspendControlServiceInternalProxy) GetSuspendStats(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISuspendControlServiceInternal)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISuspendControlServiceInternal, MethodISuspendControlServiceInternalGetSuspendStats)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISuspendControlServiceInternal, MethodISuspendControlServiceInternalGetSuspendStats, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISuspendControlServiceInternal+"."+MethodISuspendControlServiceInternalGetSuspendStats, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -359,9 +407,39 @@ type SuspendControlServiceInternalStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SuspendControlServiceInternalStub)(nil)
+var _ binder.MethodResolver = (*SuspendControlServiceInternalStub)(nil)
 
 func (s *SuspendControlServiceInternalStub) Descriptor() string {
 	return DescriptorISuspendControlServiceInternal
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SuspendControlServiceInternalStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISuspendControlServiceInternal {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISuspendControlServiceInternal, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISuspendControlServiceInternalEnableAutosuspend:
+		return binder.MethodMetadata{Code: TransactionISuspendControlServiceInternalEnableAutosuspend, Signature: []string{"Landroid/os/IBinder;"}}, nil
+	case MethodISuspendControlServiceInternalForceSuspend:
+		return binder.MethodMetadata{Code: TransactionISuspendControlServiceInternalForceSuspend, Signature: []string{}}, nil
+	case MethodISuspendControlServiceInternalGetWakeLockStats:
+		return binder.MethodMetadata{Code: TransactionISuspendControlServiceInternalGetWakeLockStats, Signature: []string{}}, nil
+	case MethodISuspendControlServiceInternalGetWakeupStats:
+		return binder.MethodMetadata{Code: TransactionISuspendControlServiceInternalGetWakeupStats, Signature: []string{}}, nil
+	case MethodISuspendControlServiceInternalGetSuspendStats:
+		return binder.MethodMetadata{Code: TransactionISuspendControlServiceInternalGetSuspendStats, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SuspendControlServiceInternalStub) OnTransaction(

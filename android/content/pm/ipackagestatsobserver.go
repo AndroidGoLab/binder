@@ -45,6 +45,14 @@ func (p *PackageStatsObserverProxy) OnGetStatsCompleted(
 	pStats PackageStats,
 	succeeded bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageStatsObserver, MethodIPackageStatsObserverOnGetStatsCompleted)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPackageStatsObserver+"."+MethodIPackageStatsObserverOnGetStatsCompleted, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/pm/PackageStats;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPackageStatsObserver+"."+MethodIPackageStatsObserverOnGetStatsCompleted, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -52,24 +60,17 @@ func (p *PackageStatsObserverProxy) OnGetStatsCompleted(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPackageStatsObserver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageStatsObserver, MethodIPackageStatsObserverOnGetStatsCompleted)
-	_compiledDescs := []string{
-		"Landroid/content/pm/PackageStats;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := pStats.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(succeeded)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageStatsObserver+"."+MethodIPackageStatsObserverOnGetStatsCompleted, _di, _err)
 				}
 			case 0:
@@ -82,13 +83,7 @@ func (p *PackageStatsObserverProxy) OnGetStatsCompleted(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageStatsObserver, MethodIPackageStatsObserverOnGetStatsCompleted)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageStatsObserver, MethodIPackageStatsObserverOnGetStatsCompleted, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -108,9 +103,31 @@ type PackageStatsObserverStub struct {
 }
 
 var _ binder.TransactionReceiver = (*PackageStatsObserverStub)(nil)
+var _ binder.MethodResolver = (*PackageStatsObserverStub)(nil)
 
 func (s *PackageStatsObserverStub) Descriptor() string {
 	return DescriptorIPackageStatsObserver
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*PackageStatsObserverStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIPackageStatsObserver {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIPackageStatsObserver, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIPackageStatsObserverOnGetStatsCompleted:
+		return binder.MethodMetadata{Code: TransactionIPackageStatsObserverOnGetStatsCompleted, Signature: []string{"Landroid/content/pm/PackageStats;", "Z"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *PackageStatsObserverStub) OnTransaction(

@@ -207,3 +207,11 @@ func TestConfigurationRequiresLocaleList(t *testing.T) {
 	require.ErrorIs(t, splitCfg.UnmarshalParcel(splitIn), parcel.ErrIncompleteCodec)
 	require.Equal(t, 16, splitIn.Position())
 }
+
+func (t *vanishedTransport) ResolveMethod(ctx context.Context, descriptor binder.Descriptor, method binder.MethodName) (binder.MethodMetadata, error) {
+	code, err := t.ResolveCode(ctx, string(descriptor), string(method))
+	if err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	return binder.MethodMetadata{Code: code, Signature: t.ResolveMethodSignature(ctx, string(descriptor), string(method))}, nil
+}

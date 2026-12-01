@@ -44,6 +44,14 @@ func (p *KeyguardExitCallbackProxy) OnKeyguardExitResult(
 	ctx context.Context,
 	success bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyguardExitCallback, MethodIKeyguardExitCallbackOnKeyguardExitResult)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIKeyguardExitCallback+"."+MethodIKeyguardExitCallbackOnKeyguardExitResult, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIKeyguardExitCallback+"."+MethodIKeyguardExitCallbackOnKeyguardExitResult, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -51,19 +59,13 @@ func (p *KeyguardExitCallbackProxy) OnKeyguardExitResult(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardExitCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyguardExitCallback, MethodIKeyguardExitCallbackOnKeyguardExitResult)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(success)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyguardExitCallback+"."+MethodIKeyguardExitCallbackOnKeyguardExitResult, _di, _err)
 				}
 			case 0:
@@ -71,13 +73,7 @@ func (p *KeyguardExitCallbackProxy) OnKeyguardExitResult(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardExitCallback, MethodIKeyguardExitCallbackOnKeyguardExitResult)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardExitCallback, MethodIKeyguardExitCallbackOnKeyguardExitResult, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -97,9 +93,31 @@ type KeyguardExitCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*KeyguardExitCallbackStub)(nil)
+var _ binder.MethodResolver = (*KeyguardExitCallbackStub)(nil)
 
 func (s *KeyguardExitCallbackStub) Descriptor() string {
 	return DescriptorIKeyguardExitCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*KeyguardExitCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIKeyguardExitCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIKeyguardExitCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIKeyguardExitCallbackOnKeyguardExitResult:
+		return binder.MethodMetadata{Code: TransactionIKeyguardExitCallbackOnKeyguardExitResult, Signature: []string{"Z"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *KeyguardExitCallbackStub) OnTransaction(

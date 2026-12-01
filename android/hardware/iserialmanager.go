@@ -46,6 +46,14 @@ var _ ISerialManager = (*SerialManagerProxy)(nil)
 func (p *SerialManagerProxy) GetSerialPorts(
 	ctx context.Context,
 ) (_result []string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISerialManager, MethodISerialManagerGetSerialPorts)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISerialManager+"."+MethodISerialManagerGetSerialPorts, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISerialManager+"."+MethodISerialManagerGetSerialPorts, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -53,13 +61,18 @@ func (p *SerialManagerProxy) GetSerialPorts(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISerialManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISerialManager, MethodISerialManagerGetSerialPorts)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISerialManager, MethodISerialManagerGetSerialPorts, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISerialManager+"."+MethodISerialManagerGetSerialPorts, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -104,6 +117,14 @@ func (p *SerialManagerProxy) OpenSerialPort(
 	ctx context.Context,
 	name string,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISerialManager, MethodISerialManagerOpenSerialPort)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISerialManager+"."+MethodISerialManagerOpenSerialPort, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISerialManager+"."+MethodISerialManagerOpenSerialPort, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -111,19 +132,13 @@ func (p *SerialManagerProxy) OpenSerialPort(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISerialManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISerialManager, MethodISerialManagerOpenSerialPort)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(name)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISerialManager+"."+MethodISerialManagerOpenSerialPort, _di, _err)
 				}
 			case 0:
@@ -131,13 +146,7 @@ func (p *SerialManagerProxy) OpenSerialPort(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISerialManager, MethodISerialManagerOpenSerialPort)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISerialManager, MethodISerialManagerOpenSerialPort, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -173,9 +182,33 @@ type SerialManagerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SerialManagerStub)(nil)
+var _ binder.MethodResolver = (*SerialManagerStub)(nil)
 
 func (s *SerialManagerStub) Descriptor() string {
 	return DescriptorISerialManager
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SerialManagerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISerialManager {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISerialManager, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISerialManagerGetSerialPorts:
+		return binder.MethodMetadata{Code: TransactionISerialManagerGetSerialPorts, Signature: []string{}}, nil
+	case MethodISerialManagerOpenSerialPort:
+		return binder.MethodMetadata{Code: TransactionISerialManagerOpenSerialPort, Signature: []string{"Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SerialManagerStub) OnTransaction(

@@ -44,6 +44,14 @@ func (p *AppClipsScreenshotHelperServiceProxy) TakeScreenshot(
 	ctx context.Context,
 	displayId int32,
 ) (_result *ScreenshotHardwareBufferInternal, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppClipsScreenshotHelperService, MethodIAppClipsScreenshotHelperServiceTakeScreenshot)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAppClipsScreenshotHelperService+"."+MethodIAppClipsScreenshotHelperServiceTakeScreenshot, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAppClipsScreenshotHelperService+"."+MethodIAppClipsScreenshotHelperServiceTakeScreenshot, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -51,19 +59,13 @@ func (p *AppClipsScreenshotHelperServiceProxy) TakeScreenshot(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAppClipsScreenshotHelperService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppClipsScreenshotHelperService, MethodIAppClipsScreenshotHelperServiceTakeScreenshot)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(displayId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppClipsScreenshotHelperService+"."+MethodIAppClipsScreenshotHelperServiceTakeScreenshot, _di, _err)
 				}
 			case 0:
@@ -71,13 +73,7 @@ func (p *AppClipsScreenshotHelperServiceProxy) TakeScreenshot(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppClipsScreenshotHelperService, MethodIAppClipsScreenshotHelperServiceTakeScreenshot)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppClipsScreenshotHelperService, MethodIAppClipsScreenshotHelperServiceTakeScreenshot, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -118,9 +114,31 @@ type AppClipsScreenshotHelperServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*AppClipsScreenshotHelperServiceStub)(nil)
+var _ binder.MethodResolver = (*AppClipsScreenshotHelperServiceStub)(nil)
 
 func (s *AppClipsScreenshotHelperServiceStub) Descriptor() string {
 	return DescriptorIAppClipsScreenshotHelperService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*AppClipsScreenshotHelperServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIAppClipsScreenshotHelperService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIAppClipsScreenshotHelperService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIAppClipsScreenshotHelperServiceTakeScreenshot:
+		return binder.MethodMetadata{Code: TransactionIAppClipsScreenshotHelperServiceTakeScreenshot, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *AppClipsScreenshotHelperServiceStub) OnTransaction(

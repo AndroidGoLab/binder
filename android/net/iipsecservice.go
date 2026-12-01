@@ -91,37 +91,37 @@ func (p *IpSecServiceProxy) AllocateSecurityParameterIndex(
 	requestedSpi int32,
 	binder_ binder.IBinder,
 ) (_result IpSecSpiResponse, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIpSecService, MethodIIpSecServiceAllocateSecurityParameterIndex)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceAllocateSecurityParameterIndex, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceAllocateSecurityParameterIndex, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceAllocateSecurityParameterIndex, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIIpSecService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIpSecService, MethodIIpSecServiceAllocateSecurityParameterIndex)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(destinationAddress)
 		_data.WriteInt32(requestedSpi)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder_, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceAllocateSecurityParameterIndex, _di, _err)
 				}
 			case 0:
@@ -135,13 +135,7 @@ func (p *IpSecServiceProxy) AllocateSecurityParameterIndex(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpSecService, MethodIIpSecServiceAllocateSecurityParameterIndex)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIpSecService, MethodIIpSecServiceAllocateSecurityParameterIndex, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -186,6 +180,14 @@ func (p *IpSecServiceProxy) ReleaseSecurityParameterIndex(
 	ctx context.Context,
 	resourceId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIpSecService, MethodIIpSecServiceReleaseSecurityParameterIndex)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceReleaseSecurityParameterIndex, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceReleaseSecurityParameterIndex, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -193,19 +195,13 @@ func (p *IpSecServiceProxy) ReleaseSecurityParameterIndex(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIpSecService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIpSecService, MethodIIpSecServiceReleaseSecurityParameterIndex)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(resourceId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceReleaseSecurityParameterIndex, _di, _err)
 				}
 			case 0:
@@ -213,13 +209,7 @@ func (p *IpSecServiceProxy) ReleaseSecurityParameterIndex(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpSecService, MethodIIpSecServiceReleaseSecurityParameterIndex)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIpSecService, MethodIIpSecServiceReleaseSecurityParameterIndex, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -247,35 +237,36 @@ func (p *IpSecServiceProxy) OpenUdpEncapsulationSocket(
 	port int32,
 	binder_ binder.IBinder,
 ) (_result *IpSecUdpEncapResponse, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIpSecService, MethodIIpSecServiceOpenUdpEncapsulationSocket)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceOpenUdpEncapsulationSocket, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceOpenUdpEncapsulationSocket, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceOpenUdpEncapsulationSocket, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIIpSecService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIpSecService, MethodIIpSecServiceOpenUdpEncapsulationSocket)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(port)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder_, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceOpenUdpEncapsulationSocket, _di, _err)
 				}
 			case 0:
@@ -287,13 +278,7 @@ func (p *IpSecServiceProxy) OpenUdpEncapsulationSocket(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpSecService, MethodIIpSecServiceOpenUdpEncapsulationSocket)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIpSecService, MethodIIpSecServiceOpenUdpEncapsulationSocket, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -338,6 +323,14 @@ func (p *IpSecServiceProxy) CloseUdpEncapsulationSocket(
 	ctx context.Context,
 	resourceId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIpSecService, MethodIIpSecServiceCloseUdpEncapsulationSocket)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceCloseUdpEncapsulationSocket, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceCloseUdpEncapsulationSocket, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -345,19 +338,13 @@ func (p *IpSecServiceProxy) CloseUdpEncapsulationSocket(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIpSecService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIpSecService, MethodIIpSecServiceCloseUdpEncapsulationSocket)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(resourceId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceCloseUdpEncapsulationSocket, _di, _err)
 				}
 			case 0:
@@ -365,13 +352,7 @@ func (p *IpSecServiceProxy) CloseUdpEncapsulationSocket(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpSecService, MethodIIpSecServiceCloseUdpEncapsulationSocket)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIpSecService, MethodIIpSecServiceCloseUdpEncapsulationSocket, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -401,6 +382,15 @@ func (p *IpSecServiceProxy) CreateTunnelInterface(
 	underlyingNetwork Network,
 	binder_ binder.IBinder,
 ) (_result IpSecTunnelInterfaceResponse, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIpSecService, MethodIIpSecServiceCreateTunnelInterface)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceCreateTunnelInterface, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Landroid/net/Network;", "Landroid/os/IBinder;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceCreateTunnelInterface, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -408,22 +398,12 @@ func (p *IpSecServiceProxy) CreateTunnelInterface(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceCreateTunnelInterface, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIIpSecService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIpSecService, MethodIIpSecServiceCreateTunnelInterface)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Landroid/net/Network;",
-		"Landroid/os/IBinder;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(localAddr)
 		_data.WriteString16(remoteAddr)
 		_data.WriteInt32(1)
@@ -435,11 +415,10 @@ func (p *IpSecServiceProxy) CreateTunnelInterface(
 		}
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceCreateTunnelInterface, _di, _err)
 				}
 			case 0:
@@ -460,13 +439,7 @@ func (p *IpSecServiceProxy) CreateTunnelInterface(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpSecService, MethodIIpSecServiceCreateTunnelInterface)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIpSecService, MethodIIpSecServiceCreateTunnelInterface, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -515,6 +488,14 @@ func (p *IpSecServiceProxy) AddAddressToTunnelInterface(
 	if localAddr != nil {
 		return fmt.Errorf("android.net.LinkAddress localAddr: %w", parcel.ErrIncompleteCodec)
 	}
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIpSecService, MethodIIpSecServiceAddAddressToTunnelInterface)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceAddAddressToTunnelInterface, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/net/LinkAddress;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceAddAddressToTunnelInterface, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -523,23 +504,15 @@ func (p *IpSecServiceProxy) AddAddressToTunnelInterface(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIpSecService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIpSecService, MethodIIpSecServiceAddAddressToTunnelInterface)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/net/LinkAddress;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(tunnelResourceId)
 		_data.WriteInt32(0)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceAddAddressToTunnelInterface, _di, _err)
 				}
 			case 0:
@@ -551,13 +524,7 @@ func (p *IpSecServiceProxy) AddAddressToTunnelInterface(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpSecService, MethodIIpSecServiceAddAddressToTunnelInterface)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIpSecService, MethodIIpSecServiceAddAddressToTunnelInterface, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -588,6 +555,14 @@ func (p *IpSecServiceProxy) RemoveAddressFromTunnelInterface(
 	if localAddr != nil {
 		return fmt.Errorf("android.net.LinkAddress localAddr: %w", parcel.ErrIncompleteCodec)
 	}
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIpSecService, MethodIIpSecServiceRemoveAddressFromTunnelInterface)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceRemoveAddressFromTunnelInterface, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/net/LinkAddress;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceRemoveAddressFromTunnelInterface, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -596,23 +571,15 @@ func (p *IpSecServiceProxy) RemoveAddressFromTunnelInterface(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIpSecService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIpSecService, MethodIIpSecServiceRemoveAddressFromTunnelInterface)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/net/LinkAddress;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(tunnelResourceId)
 		_data.WriteInt32(0)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceRemoveAddressFromTunnelInterface, _di, _err)
 				}
 			case 0:
@@ -624,13 +591,7 @@ func (p *IpSecServiceProxy) RemoveAddressFromTunnelInterface(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpSecService, MethodIIpSecServiceRemoveAddressFromTunnelInterface)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIpSecService, MethodIIpSecServiceRemoveAddressFromTunnelInterface, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -658,6 +619,14 @@ func (p *IpSecServiceProxy) SetNetworkForTunnelInterface(
 	tunnelResourceId int32,
 	underlyingNetwork Network,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIpSecService, MethodIIpSecServiceSetNetworkForTunnelInterface)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceSetNetworkForTunnelInterface, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/net/Network;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceSetNetworkForTunnelInterface, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -666,14 +635,7 @@ func (p *IpSecServiceProxy) SetNetworkForTunnelInterface(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIpSecService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIpSecService, MethodIIpSecServiceSetNetworkForTunnelInterface)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/net/Network;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(tunnelResourceId)
 		_data.WriteInt32(1)
 		if _err := underlyingNetwork.MarshalParcel(ctx, _data); _err != nil {
@@ -681,11 +643,10 @@ func (p *IpSecServiceProxy) SetNetworkForTunnelInterface(
 		}
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceSetNetworkForTunnelInterface, _di, _err)
 				}
 			case 0:
@@ -700,13 +661,7 @@ func (p *IpSecServiceProxy) SetNetworkForTunnelInterface(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpSecService, MethodIIpSecServiceSetNetworkForTunnelInterface)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIpSecService, MethodIIpSecServiceSetNetworkForTunnelInterface, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -733,6 +688,14 @@ func (p *IpSecServiceProxy) DeleteTunnelInterface(
 	ctx context.Context,
 	resourceId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIpSecService, MethodIIpSecServiceDeleteTunnelInterface)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceDeleteTunnelInterface, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceDeleteTunnelInterface, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -741,21 +704,14 @@ func (p *IpSecServiceProxy) DeleteTunnelInterface(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIpSecService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIpSecService, MethodIIpSecServiceDeleteTunnelInterface)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(resourceId)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceDeleteTunnelInterface, _di, _err)
 				}
 			case 0:
@@ -765,13 +721,7 @@ func (p *IpSecServiceProxy) DeleteTunnelInterface(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpSecService, MethodIIpSecServiceDeleteTunnelInterface)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIpSecService, MethodIIpSecServiceDeleteTunnelInterface, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -802,6 +752,15 @@ func (p *IpSecServiceProxy) CreateTransform(
 	if c != nil {
 		return _result, fmt.Errorf("android.net.IpSecConfig c: %w", parcel.ErrIncompleteCodec)
 	}
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIpSecService, MethodIIpSecServiceCreateTransform)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceCreateTransform, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/IpSecConfig;", "Landroid/os/IBinder;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceCreateTransform, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -809,31 +768,22 @@ func (p *IpSecServiceProxy) CreateTransform(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIIpSecService+"."+MethodIIpSecServiceCreateTransform, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIIpSecService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIpSecService, MethodIIpSecServiceCreateTransform)
-	_compiledDescs := []string{
-		"Landroid/net/IpSecConfig;",
-		"Landroid/os/IBinder;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(0)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder_, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceCreateTransform, _di, _err)
 				}
 			case 0:
@@ -847,13 +797,7 @@ func (p *IpSecServiceProxy) CreateTransform(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpSecService, MethodIIpSecServiceCreateTransform)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIpSecService, MethodIIpSecServiceCreateTransform, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -900,6 +844,14 @@ func (p *IpSecServiceProxy) MigrateTransform(
 	newSourceAddress string,
 	newDestinationAddress string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIpSecService, MethodIIpSecServiceMigrateTransform)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceMigrateTransform, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceMigrateTransform, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -908,25 +860,16 @@ func (p *IpSecServiceProxy) MigrateTransform(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIpSecService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIpSecService, MethodIIpSecServiceMigrateTransform)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(transformId)
 		_data.WriteString16(newSourceAddress)
 		_data.WriteString16(newDestinationAddress)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceMigrateTransform, _di, _err)
 				}
 			case 0:
@@ -940,13 +883,7 @@ func (p *IpSecServiceProxy) MigrateTransform(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpSecService, MethodIIpSecServiceMigrateTransform)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIpSecService, MethodIIpSecServiceMigrateTransform, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -973,6 +910,14 @@ func (p *IpSecServiceProxy) DeleteTransform(
 	ctx context.Context,
 	transformId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIpSecService, MethodIIpSecServiceDeleteTransform)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceDeleteTransform, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceDeleteTransform, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -980,19 +925,13 @@ func (p *IpSecServiceProxy) DeleteTransform(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIpSecService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIpSecService, MethodIIpSecServiceDeleteTransform)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(transformId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceDeleteTransform, _di, _err)
 				}
 			case 0:
@@ -1000,13 +939,7 @@ func (p *IpSecServiceProxy) DeleteTransform(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpSecService, MethodIIpSecServiceDeleteTransform)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIpSecService, MethodIIpSecServiceDeleteTransform, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1033,6 +966,14 @@ func (p *IpSecServiceProxy) GetTransformState(
 	ctx context.Context,
 	transformId int32,
 ) (_result *IpSecTransformState, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIpSecService, MethodIIpSecServiceGetTransformState)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceGetTransformState, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceGetTransformState, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1040,19 +981,13 @@ func (p *IpSecServiceProxy) GetTransformState(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIpSecService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIpSecService, MethodIIpSecServiceGetTransformState)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(transformId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceGetTransformState, _di, _err)
 				}
 			case 0:
@@ -1060,13 +995,7 @@ func (p *IpSecServiceProxy) GetTransformState(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpSecService, MethodIIpSecServiceGetTransformState)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIpSecService, MethodIIpSecServiceGetTransformState, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1105,6 +1034,14 @@ func (p *IpSecServiceProxy) ApplyTransportModeTransform(
 	direction int32,
 	transformId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIpSecService, MethodIIpSecServiceApplyTransportModeTransform)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceApplyTransportModeTransform, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/ParcelFileDescriptor;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceApplyTransportModeTransform, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1112,23 +1049,15 @@ func (p *IpSecServiceProxy) ApplyTransportModeTransform(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIpSecService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIpSecService, MethodIIpSecServiceApplyTransportModeTransform)
-	_compiledDescs := []string{
-		"Landroid/os/ParcelFileDescriptor;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteParcelFileDescriptor(socket)
 		_data.WriteInt32(direction)
 		_data.WriteInt32(transformId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceApplyTransportModeTransform, _di, _err)
 				}
 			case 0:
@@ -1140,13 +1069,7 @@ func (p *IpSecServiceProxy) ApplyTransportModeTransform(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpSecService, MethodIIpSecServiceApplyTransportModeTransform)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIpSecService, MethodIIpSecServiceApplyTransportModeTransform, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1175,6 +1098,14 @@ func (p *IpSecServiceProxy) ApplyTunnelModeTransform(
 	direction int32,
 	transformResourceId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIpSecService, MethodIIpSecServiceApplyTunnelModeTransform)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceApplyTunnelModeTransform, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceApplyTunnelModeTransform, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1183,25 +1114,16 @@ func (p *IpSecServiceProxy) ApplyTunnelModeTransform(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIpSecService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIpSecService, MethodIIpSecServiceApplyTunnelModeTransform)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(tunnelResourceId)
 		_data.WriteInt32(direction)
 		_data.WriteInt32(transformResourceId)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceApplyTunnelModeTransform, _di, _err)
 				}
 			case 0:
@@ -1215,13 +1137,7 @@ func (p *IpSecServiceProxy) ApplyTunnelModeTransform(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpSecService, MethodIIpSecServiceApplyTunnelModeTransform)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIpSecService, MethodIIpSecServiceApplyTunnelModeTransform, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1248,6 +1164,14 @@ func (p *IpSecServiceProxy) RemoveTransportModeTransforms(
 	ctx context.Context,
 	socket int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIpSecService, MethodIIpSecServiceRemoveTransportModeTransforms)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceRemoveTransportModeTransforms, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/ParcelFileDescriptor;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceRemoveTransportModeTransforms, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1255,19 +1179,13 @@ func (p *IpSecServiceProxy) RemoveTransportModeTransforms(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIpSecService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIpSecService, MethodIIpSecServiceRemoveTransportModeTransforms)
-	_compiledDescs := []string{
-		"Landroid/os/ParcelFileDescriptor;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteParcelFileDescriptor(socket)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIIpSecService+"."+MethodIIpSecServiceRemoveTransportModeTransforms, _di, _err)
 				}
 			case 0:
@@ -1275,13 +1193,7 @@ func (p *IpSecServiceProxy) RemoveTransportModeTransforms(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpSecService, MethodIIpSecServiceRemoveTransportModeTransforms)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIpSecService, MethodIIpSecServiceRemoveTransportModeTransforms, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1312,9 +1224,61 @@ type IpSecServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*IpSecServiceStub)(nil)
+var _ binder.MethodResolver = (*IpSecServiceStub)(nil)
 
 func (s *IpSecServiceStub) Descriptor() string {
 	return DescriptorIIpSecService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*IpSecServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIIpSecService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIIpSecService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIIpSecServiceAllocateSecurityParameterIndex:
+		return binder.MethodMetadata{Code: TransactionIIpSecServiceAllocateSecurityParameterIndex, Signature: []string{"Ljava/lang/String;", "I", "Landroid/os/IBinder;"}}, nil
+	case MethodIIpSecServiceReleaseSecurityParameterIndex:
+		return binder.MethodMetadata{Code: TransactionIIpSecServiceReleaseSecurityParameterIndex, Signature: []string{"I"}}, nil
+	case MethodIIpSecServiceOpenUdpEncapsulationSocket:
+		return binder.MethodMetadata{Code: TransactionIIpSecServiceOpenUdpEncapsulationSocket, Signature: []string{"I", "Landroid/os/IBinder;"}}, nil
+	case MethodIIpSecServiceCloseUdpEncapsulationSocket:
+		return binder.MethodMetadata{Code: TransactionIIpSecServiceCloseUdpEncapsulationSocket, Signature: []string{"I"}}, nil
+	case MethodIIpSecServiceCreateTunnelInterface:
+		return binder.MethodMetadata{Code: TransactionIIpSecServiceCreateTunnelInterface, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "Landroid/net/Network;", "Landroid/os/IBinder;", "Ljava/lang/String;"}}, nil
+	case MethodIIpSecServiceAddAddressToTunnelInterface:
+		return binder.MethodMetadata{Code: TransactionIIpSecServiceAddAddressToTunnelInterface, Signature: []string{"I", "Landroid/net/LinkAddress;", "Ljava/lang/String;"}}, nil
+	case MethodIIpSecServiceRemoveAddressFromTunnelInterface:
+		return binder.MethodMetadata{Code: TransactionIIpSecServiceRemoveAddressFromTunnelInterface, Signature: []string{"I", "Landroid/net/LinkAddress;", "Ljava/lang/String;"}}, nil
+	case MethodIIpSecServiceSetNetworkForTunnelInterface:
+		return binder.MethodMetadata{Code: TransactionIIpSecServiceSetNetworkForTunnelInterface, Signature: []string{"I", "Landroid/net/Network;", "Ljava/lang/String;"}}, nil
+	case MethodIIpSecServiceDeleteTunnelInterface:
+		return binder.MethodMetadata{Code: TransactionIIpSecServiceDeleteTunnelInterface, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodIIpSecServiceCreateTransform:
+		return binder.MethodMetadata{Code: TransactionIIpSecServiceCreateTransform, Signature: []string{"Landroid/net/IpSecConfig;", "Landroid/os/IBinder;", "Ljava/lang/String;"}}, nil
+	case MethodIIpSecServiceMigrateTransform:
+		return binder.MethodMetadata{Code: TransactionIIpSecServiceMigrateTransform, Signature: []string{"I", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIIpSecServiceDeleteTransform:
+		return binder.MethodMetadata{Code: TransactionIIpSecServiceDeleteTransform, Signature: []string{"I"}}, nil
+	case MethodIIpSecServiceGetTransformState:
+		return binder.MethodMetadata{Code: TransactionIIpSecServiceGetTransformState, Signature: []string{"I"}}, nil
+	case MethodIIpSecServiceApplyTransportModeTransform:
+		return binder.MethodMetadata{Code: TransactionIIpSecServiceApplyTransportModeTransform, Signature: []string{"Landroid/os/ParcelFileDescriptor;", "I", "I"}}, nil
+	case MethodIIpSecServiceApplyTunnelModeTransform:
+		return binder.MethodMetadata{Code: TransactionIIpSecServiceApplyTunnelModeTransform, Signature: []string{"I", "I", "I", "Ljava/lang/String;"}}, nil
+	case MethodIIpSecServiceRemoveTransportModeTransforms:
+		return binder.MethodMetadata{Code: TransactionIIpSecServiceRemoveTransportModeTransforms, Signature: []string{"Landroid/os/ParcelFileDescriptor;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *IpSecServiceStub) OnTransaction(

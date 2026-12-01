@@ -48,6 +48,14 @@ func (p *ProcessingUpdateStatusCallbackProxy) OnSuccess(
 	ctx context.Context,
 	statusParams os.PersistableBundle,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIProcessingUpdateStatusCallback, MethodIProcessingUpdateStatusCallbackOnSuccess)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIProcessingUpdateStatusCallback+"."+MethodIProcessingUpdateStatusCallbackOnSuccess, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/PersistableBundle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIProcessingUpdateStatusCallback+"."+MethodIProcessingUpdateStatusCallbackOnSuccess, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -55,22 +63,16 @@ func (p *ProcessingUpdateStatusCallbackProxy) OnSuccess(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIProcessingUpdateStatusCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIProcessingUpdateStatusCallback, MethodIProcessingUpdateStatusCallbackOnSuccess)
-	_compiledDescs := []string{
-		"Landroid/os/PersistableBundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := statusParams.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIProcessingUpdateStatusCallback+"."+MethodIProcessingUpdateStatusCallbackOnSuccess, _di, _err)
 				}
 			case 0:
@@ -81,13 +83,7 @@ func (p *ProcessingUpdateStatusCallbackProxy) OnSuccess(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProcessingUpdateStatusCallback, MethodIProcessingUpdateStatusCallbackOnSuccess)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProcessingUpdateStatusCallback, MethodIProcessingUpdateStatusCallbackOnSuccess, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -115,6 +111,14 @@ func (p *ProcessingUpdateStatusCallbackProxy) OnFailure(
 	errorCode int32,
 	errorMessage string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIProcessingUpdateStatusCallback, MethodIProcessingUpdateStatusCallbackOnFailure)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIProcessingUpdateStatusCallback+"."+MethodIProcessingUpdateStatusCallbackOnFailure, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIProcessingUpdateStatusCallback+"."+MethodIProcessingUpdateStatusCallbackOnFailure, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -122,21 +126,14 @@ func (p *ProcessingUpdateStatusCallbackProxy) OnFailure(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIProcessingUpdateStatusCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIProcessingUpdateStatusCallback, MethodIProcessingUpdateStatusCallbackOnFailure)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(errorCode)
 		_data.WriteString16(errorMessage)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIProcessingUpdateStatusCallback+"."+MethodIProcessingUpdateStatusCallbackOnFailure, _di, _err)
 				}
 			case 0:
@@ -146,13 +143,7 @@ func (p *ProcessingUpdateStatusCallbackProxy) OnFailure(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProcessingUpdateStatusCallback, MethodIProcessingUpdateStatusCallbackOnFailure)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProcessingUpdateStatusCallback, MethodIProcessingUpdateStatusCallbackOnFailure, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -183,9 +174,33 @@ type ProcessingUpdateStatusCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ProcessingUpdateStatusCallbackStub)(nil)
+var _ binder.MethodResolver = (*ProcessingUpdateStatusCallbackStub)(nil)
 
 func (s *ProcessingUpdateStatusCallbackStub) Descriptor() string {
 	return DescriptorIProcessingUpdateStatusCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ProcessingUpdateStatusCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIProcessingUpdateStatusCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIProcessingUpdateStatusCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIProcessingUpdateStatusCallbackOnSuccess:
+		return binder.MethodMetadata{Code: TransactionIProcessingUpdateStatusCallbackOnSuccess, Signature: []string{"Landroid/os/PersistableBundle;"}}, nil
+	case MethodIProcessingUpdateStatusCallbackOnFailure:
+		return binder.MethodMetadata{Code: TransactionIProcessingUpdateStatusCallbackOnFailure, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ProcessingUpdateStatusCallbackStub) OnTransaction(

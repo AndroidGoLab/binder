@@ -49,34 +49,36 @@ func (p *PackageInstallObserver2Proxy) OnUserActionRequired(
 	ctx context.Context,
 	intent content.Intent,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstallObserver2, MethodIPackageInstallObserver2OnUserActionRequired)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallObserver2+"."+MethodIPackageInstallObserver2OnUserActionRequired, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/Intent;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPackageInstallObserver2+"."+MethodIPackageInstallObserver2OnUserActionRequired, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallObserver2+"."+MethodIPackageInstallObserver2OnUserActionRequired, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPackageInstallObserver2)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageInstallObserver2, MethodIPackageInstallObserver2OnUserActionRequired)
-	_compiledDescs := []string{
-		"Landroid/content/Intent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallObserver2+"."+MethodIPackageInstallObserver2OnUserActionRequired, _di, _err)
 				}
 			case 0:
@@ -87,13 +89,7 @@ func (p *PackageInstallObserver2Proxy) OnUserActionRequired(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallObserver2, MethodIPackageInstallObserver2OnUserActionRequired)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallObserver2, MethodIPackageInstallObserver2OnUserActionRequired, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -112,27 +108,27 @@ func (p *PackageInstallObserver2Proxy) OnPackageInstalled(
 	msg string,
 	extras os.Bundle,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPackageInstallObserver2, MethodIPackageInstallObserver2OnPackageInstalled)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPackageInstallObserver2+"."+MethodIPackageInstallObserver2OnPackageInstalled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Ljava/lang/String;", "Landroid/os/Bundle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPackageInstallObserver2+"."+MethodIPackageInstallObserver2OnPackageInstalled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPackageInstallObserver2+"."+MethodIPackageInstallObserver2OnPackageInstalled, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPackageInstallObserver2)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageInstallObserver2, MethodIPackageInstallObserver2OnPackageInstalled)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"Ljava/lang/String;",
-		"Landroid/os/Bundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(basePackageName)
 		_data.WriteInt32(returnCode)
 		_data.WriteString16(msg)
@@ -141,11 +137,10 @@ func (p *PackageInstallObserver2Proxy) OnPackageInstalled(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPackageInstallObserver2+"."+MethodIPackageInstallObserver2OnPackageInstalled, _di, _err)
 				}
 			case 0:
@@ -162,13 +157,7 @@ func (p *PackageInstallObserver2Proxy) OnPackageInstalled(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPackageInstallObserver2, MethodIPackageInstallObserver2OnPackageInstalled)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPackageInstallObserver2, MethodIPackageInstallObserver2OnPackageInstalled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -188,9 +177,33 @@ type PackageInstallObserver2Stub struct {
 }
 
 var _ binder.TransactionReceiver = (*PackageInstallObserver2Stub)(nil)
+var _ binder.MethodResolver = (*PackageInstallObserver2Stub)(nil)
 
 func (s *PackageInstallObserver2Stub) Descriptor() string {
 	return DescriptorIPackageInstallObserver2
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*PackageInstallObserver2Stub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIPackageInstallObserver2 {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIPackageInstallObserver2, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIPackageInstallObserver2OnUserActionRequired:
+		return binder.MethodMetadata{Code: TransactionIPackageInstallObserver2OnUserActionRequired, Signature: []string{"Landroid/content/Intent;"}}, nil
+	case MethodIPackageInstallObserver2OnPackageInstalled:
+		return binder.MethodMetadata{Code: TransactionIPackageInstallObserver2OnPackageInstalled, Signature: []string{"Ljava/lang/String;", "I", "Ljava/lang/String;", "Landroid/os/Bundle;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *PackageInstallObserver2Stub) OnTransaction(

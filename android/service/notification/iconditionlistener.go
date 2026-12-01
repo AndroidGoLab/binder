@@ -44,6 +44,14 @@ func (p *ConditionListenerProxy) OnConditionsReceived(
 	ctx context.Context,
 	conditions []Condition,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIConditionListener, MethodIConditionListenerOnConditionsReceived)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIConditionListener+"."+MethodIConditionListenerOnConditionsReceived, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[Landroid/service/notification/Condition;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIConditionListener+"."+MethodIConditionListenerOnConditionsReceived, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -51,12 +59,7 @@ func (p *ConditionListenerProxy) OnConditionsReceived(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIConditionListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConditionListener, MethodIConditionListenerOnConditionsReceived)
-	_compiledDescs := []string{
-		"[Landroid/service/notification/Condition;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if conditions == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -69,11 +72,10 @@ func (p *ConditionListenerProxy) OnConditionsReceived(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIConditionListener+"."+MethodIConditionListenerOnConditionsReceived, _di, _err)
 				}
 			case 0:
@@ -91,13 +93,7 @@ func (p *ConditionListenerProxy) OnConditionsReceived(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIConditionListener, MethodIConditionListenerOnConditionsReceived)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConditionListener, MethodIConditionListenerOnConditionsReceived, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -117,9 +113,31 @@ type ConditionListenerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ConditionListenerStub)(nil)
+var _ binder.MethodResolver = (*ConditionListenerStub)(nil)
 
 func (s *ConditionListenerStub) Descriptor() string {
 	return DescriptorIConditionListener
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ConditionListenerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIConditionListener {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIConditionListener, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIConditionListenerOnConditionsReceived:
+		return binder.MethodMetadata{Code: TransactionIConditionListenerOnConditionsReceived, Signature: []string{"[Landroid/service/notification/Condition;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ConditionListenerStub) OnTransaction(

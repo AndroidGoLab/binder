@@ -57,6 +57,14 @@ var _ IIncidentReportStatusListener = (*IncidentReportStatusListenerProxy)(nil)
 func (p *IncidentReportStatusListenerProxy) OnReportStarted(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIncidentReportStatusListener, MethodIIncidentReportStatusListenerOnReportStarted)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIIncidentReportStatusListener+"."+MethodIIncidentReportStatusListenerOnReportStarted, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIIncidentReportStatusListener+"."+MethodIIncidentReportStatusListenerOnReportStarted, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -64,13 +72,18 @@ func (p *IncidentReportStatusListenerProxy) OnReportStarted(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIncidentReportStatusListener)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentReportStatusListener, MethodIIncidentReportStatusListenerOnReportStarted)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentReportStatusListener, MethodIIncidentReportStatusListenerOnReportStarted, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncidentReportStatusListener+"."+MethodIIncidentReportStatusListenerOnReportStarted, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -87,6 +100,14 @@ func (p *IncidentReportStatusListenerProxy) OnReportSectionStatus(
 	section int32,
 	status int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIncidentReportStatusListener, MethodIIncidentReportStatusListenerOnReportSectionStatus)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIIncidentReportStatusListener+"."+MethodIIncidentReportStatusListenerOnReportSectionStatus, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIIncidentReportStatusListener+"."+MethodIIncidentReportStatusListenerOnReportSectionStatus, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -94,21 +115,14 @@ func (p *IncidentReportStatusListenerProxy) OnReportSectionStatus(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIncidentReportStatusListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncidentReportStatusListener, MethodIIncidentReportStatusListenerOnReportSectionStatus)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(section)
 		_data.WriteInt32(status)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncidentReportStatusListener+"."+MethodIIncidentReportStatusListenerOnReportSectionStatus, _di, _err)
 				}
 			case 0:
@@ -118,13 +132,7 @@ func (p *IncidentReportStatusListenerProxy) OnReportSectionStatus(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentReportStatusListener, MethodIIncidentReportStatusListenerOnReportSectionStatus)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentReportStatusListener, MethodIIncidentReportStatusListenerOnReportSectionStatus, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -139,6 +147,14 @@ func (p *IncidentReportStatusListenerProxy) OnReportSectionStatus(
 func (p *IncidentReportStatusListenerProxy) OnReportFinished(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIncidentReportStatusListener, MethodIIncidentReportStatusListenerOnReportFinished)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIIncidentReportStatusListener+"."+MethodIIncidentReportStatusListenerOnReportFinished, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIIncidentReportStatusListener+"."+MethodIIncidentReportStatusListenerOnReportFinished, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -146,13 +162,18 @@ func (p *IncidentReportStatusListenerProxy) OnReportFinished(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIncidentReportStatusListener)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentReportStatusListener, MethodIIncidentReportStatusListenerOnReportFinished)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentReportStatusListener, MethodIIncidentReportStatusListenerOnReportFinished, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncidentReportStatusListener+"."+MethodIIncidentReportStatusListenerOnReportFinished, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -167,6 +188,14 @@ func (p *IncidentReportStatusListenerProxy) OnReportFinished(
 func (p *IncidentReportStatusListenerProxy) OnReportFailed(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIncidentReportStatusListener, MethodIIncidentReportStatusListenerOnReportFailed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIIncidentReportStatusListener+"."+MethodIIncidentReportStatusListenerOnReportFailed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIIncidentReportStatusListener+"."+MethodIIncidentReportStatusListenerOnReportFailed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -174,13 +203,18 @@ func (p *IncidentReportStatusListenerProxy) OnReportFailed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIncidentReportStatusListener)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIncidentReportStatusListener, MethodIIncidentReportStatusListenerOnReportFailed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIncidentReportStatusListener, MethodIIncidentReportStatusListenerOnReportFailed, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIIncidentReportStatusListener+"."+MethodIIncidentReportStatusListenerOnReportFailed, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -200,9 +234,37 @@ type IncidentReportStatusListenerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*IncidentReportStatusListenerStub)(nil)
+var _ binder.MethodResolver = (*IncidentReportStatusListenerStub)(nil)
 
 func (s *IncidentReportStatusListenerStub) Descriptor() string {
 	return DescriptorIIncidentReportStatusListener
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*IncidentReportStatusListenerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIIncidentReportStatusListener {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIIncidentReportStatusListener, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIIncidentReportStatusListenerOnReportStarted:
+		return binder.MethodMetadata{Code: TransactionIIncidentReportStatusListenerOnReportStarted, Signature: []string{}}, nil
+	case MethodIIncidentReportStatusListenerOnReportSectionStatus:
+		return binder.MethodMetadata{Code: TransactionIIncidentReportStatusListenerOnReportSectionStatus, Signature: []string{"I", "I"}}, nil
+	case MethodIIncidentReportStatusListenerOnReportFinished:
+		return binder.MethodMetadata{Code: TransactionIIncidentReportStatusListenerOnReportFinished, Signature: []string{}}, nil
+	case MethodIIncidentReportStatusListenerOnReportFailed:
+		return binder.MethodMetadata{Code: TransactionIIncidentReportStatusListenerOnReportFailed, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *IncidentReportStatusListenerStub) OnTransaction(

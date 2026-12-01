@@ -89,26 +89,27 @@ func (p *PreviewExtenderImplProxy) OnInit(
 	cameraId string,
 	cameraCharacteristics impl.CameraMetadataNative,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplOnInit)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnInit, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Ljava/lang/String;", "Landroid/hardware/camera2/impl/CameraMetadataNative;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnInit, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnInit, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPreviewExtenderImpl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplOnInit)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"Ljava/lang/String;",
-		"Landroid/hardware/camera2/impl/CameraMetadataNative;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -118,11 +119,10 @@ func (p *PreviewExtenderImplProxy) OnInit(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnInit, _di, _err)
 				}
 			case 0:
@@ -139,13 +139,7 @@ func (p *PreviewExtenderImplProxy) OnInit(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplOnInit)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplOnInit, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -180,33 +174,35 @@ func (p *PreviewExtenderImplProxy) OnDeInit(
 	ctx context.Context,
 	token binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplOnDeInit)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnDeInit, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnDeInit, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnDeInit, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPreviewExtenderImpl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplOnDeInit)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnDeInit, _di, _err)
 				}
 			case 0:
@@ -216,13 +212,7 @@ func (p *PreviewExtenderImplProxy) OnDeInit(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplOnDeInit)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplOnDeInit, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -256,6 +246,14 @@ func (p *PreviewExtenderImplProxy) OnDeInit(
 func (p *PreviewExtenderImplProxy) OnPresetSession(
 	ctx context.Context,
 ) (_result CaptureStageImpl, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplOnPresetSession)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnPresetSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnPresetSession, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -263,13 +261,18 @@ func (p *PreviewExtenderImplProxy) OnPresetSession(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPreviewExtenderImpl)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplOnPresetSession)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplOnPresetSession, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnPresetSession, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -305,6 +308,14 @@ func (p *PreviewExtenderImplProxy) OnPresetSession(
 func (p *PreviewExtenderImplProxy) OnEnableSession(
 	ctx context.Context,
 ) (_result CaptureStageImpl, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplOnEnableSession)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnEnableSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnEnableSession, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -312,13 +323,18 @@ func (p *PreviewExtenderImplProxy) OnEnableSession(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPreviewExtenderImpl)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplOnEnableSession)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplOnEnableSession, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnEnableSession, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -354,6 +370,14 @@ func (p *PreviewExtenderImplProxy) OnEnableSession(
 func (p *PreviewExtenderImplProxy) OnDisableSession(
 	ctx context.Context,
 ) (_result CaptureStageImpl, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplOnDisableSession)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnDisableSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnDisableSession, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -361,13 +385,18 @@ func (p *PreviewExtenderImplProxy) OnDisableSession(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPreviewExtenderImpl)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplOnDisableSession)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplOnDisableSession, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplOnDisableSession, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -405,6 +434,14 @@ func (p *PreviewExtenderImplProxy) Init(
 	cameraId string,
 	chars impl.CameraMetadataNative,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplInit)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplInit, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/hardware/camera2/impl/CameraMetadataNative;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplInit, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -412,24 +449,17 @@ func (p *PreviewExtenderImplProxy) Init(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPreviewExtenderImpl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplInit)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/hardware/camera2/impl/CameraMetadataNative;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(cameraId)
 		_data.WriteInt32(1)
 		if _err := chars.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplInit, _di, _err)
 				}
 			case 0:
@@ -442,13 +472,7 @@ func (p *PreviewExtenderImplProxy) Init(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplInit)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplInit, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -476,6 +500,14 @@ func (p *PreviewExtenderImplProxy) IsExtensionAvailable(
 	cameraId string,
 	chars impl.CameraMetadataNative,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplIsExtensionAvailable)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplIsExtensionAvailable, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/hardware/camera2/impl/CameraMetadataNative;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplIsExtensionAvailable, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -483,24 +515,17 @@ func (p *PreviewExtenderImplProxy) IsExtensionAvailable(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPreviewExtenderImpl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplIsExtensionAvailable)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/hardware/camera2/impl/CameraMetadataNative;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(cameraId)
 		_data.WriteInt32(1)
 		if _err := chars.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplIsExtensionAvailable, _di, _err)
 				}
 			case 0:
@@ -513,13 +538,7 @@ func (p *PreviewExtenderImplProxy) IsExtensionAvailable(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplIsExtensionAvailable)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplIsExtensionAvailable, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -550,6 +569,14 @@ func (p *PreviewExtenderImplProxy) IsExtensionAvailable(
 func (p *PreviewExtenderImplProxy) GetCaptureStage(
 	ctx context.Context,
 ) (_result CaptureStageImpl, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetCaptureStage)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetCaptureStage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetCaptureStage, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -557,13 +584,18 @@ func (p *PreviewExtenderImplProxy) GetCaptureStage(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPreviewExtenderImpl)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetCaptureStage)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetCaptureStage, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetCaptureStage, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -599,6 +631,14 @@ func (p *PreviewExtenderImplProxy) GetCaptureStage(
 func (p *PreviewExtenderImplProxy) GetSessionType(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetSessionType)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetSessionType, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetSessionType, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -606,13 +646,18 @@ func (p *PreviewExtenderImplProxy) GetSessionType(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPreviewExtenderImpl)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetSessionType)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetSessionType, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetSessionType, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -643,6 +688,14 @@ func (p *PreviewExtenderImplProxy) GetSessionType(
 func (p *PreviewExtenderImplProxy) GetProcessorType(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetProcessorType)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetProcessorType, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetProcessorType, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -650,13 +703,18 @@ func (p *PreviewExtenderImplProxy) GetProcessorType(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPreviewExtenderImpl)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetProcessorType)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetProcessorType, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetProcessorType, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -687,25 +745,38 @@ func (p *PreviewExtenderImplProxy) GetProcessorType(
 func (p *PreviewExtenderImplProxy) GetPreviewImageProcessor(
 	ctx context.Context,
 ) (_result IPreviewImageProcessorImpl, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetPreviewImageProcessor)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetPreviewImageProcessor, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetPreviewImageProcessor, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetPreviewImageProcessor, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPreviewExtenderImpl)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetPreviewImageProcessor)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetPreviewImageProcessor, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetPreviewImageProcessor, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -747,25 +818,38 @@ func (p *PreviewExtenderImplProxy) GetPreviewImageProcessor(
 func (p *PreviewExtenderImplProxy) GetRequestUpdateProcessor(
 	ctx context.Context,
 ) (_result IRequestUpdateProcessorImpl, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetRequestUpdateProcessor)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetRequestUpdateProcessor, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetRequestUpdateProcessor, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetRequestUpdateProcessor, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPreviewExtenderImpl)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetRequestUpdateProcessor)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetRequestUpdateProcessor, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetRequestUpdateProcessor, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -807,6 +891,14 @@ func (p *PreviewExtenderImplProxy) GetRequestUpdateProcessor(
 func (p *PreviewExtenderImplProxy) GetSupportedResolutions(
 	ctx context.Context,
 ) (_result []SizeList, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetSupportedResolutions)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetSupportedResolutions, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetSupportedResolutions, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -814,13 +906,18 @@ func (p *PreviewExtenderImplProxy) GetSupportedResolutions(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPreviewExtenderImpl)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetSupportedResolutions)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPreviewExtenderImpl, MethodIPreviewExtenderImplGetSupportedResolutions, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPreviewExtenderImpl+"."+MethodIPreviewExtenderImplGetSupportedResolutions, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -874,9 +971,55 @@ type PreviewExtenderImplStub struct {
 }
 
 var _ binder.TransactionReceiver = (*PreviewExtenderImplStub)(nil)
+var _ binder.MethodResolver = (*PreviewExtenderImplStub)(nil)
 
 func (s *PreviewExtenderImplStub) Descriptor() string {
 	return DescriptorIPreviewExtenderImpl
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*PreviewExtenderImplStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIPreviewExtenderImpl {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIPreviewExtenderImpl, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIPreviewExtenderImplOnInit:
+		return binder.MethodMetadata{Code: TransactionIPreviewExtenderImplOnInit, Signature: []string{"Landroid/os/IBinder;", "Ljava/lang/String;", "Landroid/hardware/camera2/impl/CameraMetadataNative;"}}, nil
+	case MethodIPreviewExtenderImplOnDeInit:
+		return binder.MethodMetadata{Code: TransactionIPreviewExtenderImplOnDeInit, Signature: []string{"Landroid/os/IBinder;"}}, nil
+	case MethodIPreviewExtenderImplOnPresetSession:
+		return binder.MethodMetadata{Code: TransactionIPreviewExtenderImplOnPresetSession, Signature: []string{}}, nil
+	case MethodIPreviewExtenderImplOnEnableSession:
+		return binder.MethodMetadata{Code: TransactionIPreviewExtenderImplOnEnableSession, Signature: []string{}}, nil
+	case MethodIPreviewExtenderImplOnDisableSession:
+		return binder.MethodMetadata{Code: TransactionIPreviewExtenderImplOnDisableSession, Signature: []string{}}, nil
+	case MethodIPreviewExtenderImplInit:
+		return binder.MethodMetadata{Code: TransactionIPreviewExtenderImplInit, Signature: []string{"Ljava/lang/String;", "Landroid/hardware/camera2/impl/CameraMetadataNative;"}}, nil
+	case MethodIPreviewExtenderImplIsExtensionAvailable:
+		return binder.MethodMetadata{Code: TransactionIPreviewExtenderImplIsExtensionAvailable, Signature: []string{"Ljava/lang/String;", "Landroid/hardware/camera2/impl/CameraMetadataNative;"}}, nil
+	case MethodIPreviewExtenderImplGetCaptureStage:
+		return binder.MethodMetadata{Code: TransactionIPreviewExtenderImplGetCaptureStage, Signature: []string{}}, nil
+	case MethodIPreviewExtenderImplGetSessionType:
+		return binder.MethodMetadata{Code: TransactionIPreviewExtenderImplGetSessionType, Signature: []string{}}, nil
+	case MethodIPreviewExtenderImplGetProcessorType:
+		return binder.MethodMetadata{Code: TransactionIPreviewExtenderImplGetProcessorType, Signature: []string{}}, nil
+	case MethodIPreviewExtenderImplGetPreviewImageProcessor:
+		return binder.MethodMetadata{Code: TransactionIPreviewExtenderImplGetPreviewImageProcessor, Signature: []string{}}, nil
+	case MethodIPreviewExtenderImplGetRequestUpdateProcessor:
+		return binder.MethodMetadata{Code: TransactionIPreviewExtenderImplGetRequestUpdateProcessor, Signature: []string{}}, nil
+	case MethodIPreviewExtenderImplGetSupportedResolutions:
+		return binder.MethodMetadata{Code: TransactionIPreviewExtenderImplGetSupportedResolutions, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *PreviewExtenderImplStub) OnTransaction(

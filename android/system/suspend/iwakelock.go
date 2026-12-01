@@ -43,6 +43,14 @@ var _ IWakeLock = (*WakeLockProxy)(nil)
 func (p *WakeLockProxy) Release(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWakeLock, MethodIWakeLockRelease, binder.MethodMetadata{Code: TransactionIWakeLockRelease, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWakeLock+"."+MethodIWakeLockRelease, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWakeLock+"."+MethodIWakeLockRelease, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -50,13 +58,18 @@ func (p *WakeLockProxy) Release(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWakeLock)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWakeLock, MethodIWakeLockRelease, TransactionIWakeLockRelease)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWakeLock, MethodIWakeLockRelease, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWakeLock+"."+MethodIWakeLockRelease, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -76,9 +89,31 @@ type WakeLockStub struct {
 }
 
 var _ binder.TransactionReceiver = (*WakeLockStub)(nil)
+var _ binder.MethodResolver = (*WakeLockStub)(nil)
 
 func (s *WakeLockStub) Descriptor() string {
 	return DescriptorIWakeLock
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*WakeLockStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIWakeLock {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIWakeLock, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIWakeLockRelease:
+		return binder.MethodMetadata{Code: TransactionIWakeLockRelease, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *WakeLockStub) OnTransaction(

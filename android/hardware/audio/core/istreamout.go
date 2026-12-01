@@ -90,25 +90,38 @@ var _ IStreamOut = (*StreamOutProxy)(nil)
 func (p *StreamOutProxy) GetStreamCommon(
 	ctx context.Context,
 ) (_result IStreamCommon, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutGetStreamCommon, binder.MethodMetadata{Code: TransactionIStreamOutGetStreamCommon, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetStreamCommon, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetStreamCommon, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStreamOut+"."+MethodIStreamOutGetStreamCommon, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIStreamOut)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutGetStreamCommon, TransactionIStreamOutGetStreamCommon)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamOut, MethodIStreamOutGetStreamCommon, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetStreamCommon, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -151,6 +164,14 @@ func (p *StreamOutProxy) UpdateMetadata(
 	ctx context.Context,
 	sourceMetadata common.SourceMetadata,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutUpdateMetadata, binder.MethodMetadata{Code: TransactionIStreamOutUpdateMetadata, Signature: []string{"Landroid/hardware/audio/common/SourceMetadata;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIStreamOut+"."+MethodIStreamOutUpdateMetadata, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/audio/common/SourceMetadata;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutUpdateMetadata, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -158,22 +179,16 @@ func (p *StreamOutProxy) UpdateMetadata(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIStreamOut)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStreamOut, MethodIStreamOutUpdateMetadata)
-	_compiledDescs := []string{
-		"Landroid/hardware/audio/common/SourceMetadata;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := sourceMetadata.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamOut+"."+MethodIStreamOutUpdateMetadata, _di, _err)
 				}
 			case 0:
@@ -184,13 +199,7 @@ func (p *StreamOutProxy) UpdateMetadata(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutUpdateMetadata, TransactionIStreamOutUpdateMetadata)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamOut, MethodIStreamOutUpdateMetadata, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -217,6 +226,14 @@ func (p *StreamOutProxy) UpdateOffloadMetadata(
 	ctx context.Context,
 	offloadMetadata common.AudioOffloadMetadata,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutUpdateOffloadMetadata, binder.MethodMetadata{Code: TransactionIStreamOutUpdateOffloadMetadata, Signature: []string{"Landroid/hardware/audio/common/AudioOffloadMetadata;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIStreamOut+"."+MethodIStreamOutUpdateOffloadMetadata, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/audio/common/AudioOffloadMetadata;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutUpdateOffloadMetadata, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -224,22 +241,16 @@ func (p *StreamOutProxy) UpdateOffloadMetadata(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIStreamOut)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStreamOut, MethodIStreamOutUpdateOffloadMetadata)
-	_compiledDescs := []string{
-		"Landroid/hardware/audio/common/AudioOffloadMetadata;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := offloadMetadata.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamOut+"."+MethodIStreamOutUpdateOffloadMetadata, _di, _err)
 				}
 			case 0:
@@ -250,13 +261,7 @@ func (p *StreamOutProxy) UpdateOffloadMetadata(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutUpdateOffloadMetadata, TransactionIStreamOutUpdateOffloadMetadata)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamOut, MethodIStreamOutUpdateOffloadMetadata, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -282,6 +287,14 @@ func (p *StreamOutProxy) UpdateOffloadMetadata(
 func (p *StreamOutProxy) GetHwVolume(
 	ctx context.Context,
 ) (_result []float32, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutGetHwVolume, binder.MethodMetadata{Code: TransactionIStreamOutGetHwVolume, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetHwVolume, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetHwVolume, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -289,13 +302,18 @@ func (p *StreamOutProxy) GetHwVolume(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIStreamOut)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutGetHwVolume, TransactionIStreamOutGetHwVolume)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamOut, MethodIStreamOutGetHwVolume, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetHwVolume, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -340,6 +358,14 @@ func (p *StreamOutProxy) SetHwVolume(
 	ctx context.Context,
 	channelVolumes []float32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutSetHwVolume, binder.MethodMetadata{Code: TransactionIStreamOutSetHwVolume, Signature: []string{"[F"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIStreamOut+"."+MethodIStreamOutSetHwVolume, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[F"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutSetHwVolume, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -347,12 +373,7 @@ func (p *StreamOutProxy) SetHwVolume(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIStreamOut)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStreamOut, MethodIStreamOutSetHwVolume)
-	_compiledDescs := []string{
-		"[F",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		{
 			_data.WriteInt32(int32(len(channelVolumes)))
 			for _, _item := range channelVolumes {
@@ -360,11 +381,10 @@ func (p *StreamOutProxy) SetHwVolume(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamOut+"."+MethodIStreamOutSetHwVolume, _di, _err)
 				}
 			case 0:
@@ -377,13 +397,7 @@ func (p *StreamOutProxy) SetHwVolume(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutSetHwVolume, TransactionIStreamOutSetHwVolume)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamOut, MethodIStreamOutSetHwVolume, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -409,6 +423,14 @@ func (p *StreamOutProxy) SetHwVolume(
 func (p *StreamOutProxy) GetAudioDescriptionMixLevel(
 	ctx context.Context,
 ) (_result float32, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutGetAudioDescriptionMixLevel, binder.MethodMetadata{Code: TransactionIStreamOutGetAudioDescriptionMixLevel, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetAudioDescriptionMixLevel, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetAudioDescriptionMixLevel, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -416,13 +438,18 @@ func (p *StreamOutProxy) GetAudioDescriptionMixLevel(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIStreamOut)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutGetAudioDescriptionMixLevel, TransactionIStreamOutGetAudioDescriptionMixLevel)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamOut, MethodIStreamOutGetAudioDescriptionMixLevel, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetAudioDescriptionMixLevel, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -454,6 +481,14 @@ func (p *StreamOutProxy) SetAudioDescriptionMixLevel(
 	ctx context.Context,
 	leveldB float32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutSetAudioDescriptionMixLevel, binder.MethodMetadata{Code: TransactionIStreamOutSetAudioDescriptionMixLevel, Signature: []string{"F"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIStreamOut+"."+MethodIStreamOutSetAudioDescriptionMixLevel, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"F"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutSetAudioDescriptionMixLevel, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -461,19 +496,13 @@ func (p *StreamOutProxy) SetAudioDescriptionMixLevel(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIStreamOut)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStreamOut, MethodIStreamOutSetAudioDescriptionMixLevel)
-	_compiledDescs := []string{
-		"F",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteFloat32(leveldB)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamOut+"."+MethodIStreamOutSetAudioDescriptionMixLevel, _di, _err)
 				}
 			case 0:
@@ -481,13 +510,7 @@ func (p *StreamOutProxy) SetAudioDescriptionMixLevel(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutSetAudioDescriptionMixLevel, TransactionIStreamOutSetAudioDescriptionMixLevel)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamOut, MethodIStreamOutSetAudioDescriptionMixLevel, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -513,6 +536,14 @@ func (p *StreamOutProxy) SetAudioDescriptionMixLevel(
 func (p *StreamOutProxy) GetDualMonoMode(
 	ctx context.Context,
 ) (_result audioCommon.AudioDualMonoMode, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutGetDualMonoMode, binder.MethodMetadata{Code: TransactionIStreamOutGetDualMonoMode, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetDualMonoMode, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetDualMonoMode, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -520,13 +551,18 @@ func (p *StreamOutProxy) GetDualMonoMode(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIStreamOut)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutGetDualMonoMode, TransactionIStreamOutGetDualMonoMode)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamOut, MethodIStreamOutGetDualMonoMode, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetDualMonoMode, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -559,6 +595,14 @@ func (p *StreamOutProxy) SetDualMonoMode(
 	ctx context.Context,
 	mode audioCommon.AudioDualMonoMode,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutSetDualMonoMode, binder.MethodMetadata{Code: TransactionIStreamOutSetDualMonoMode, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIStreamOut+"."+MethodIStreamOutSetDualMonoMode, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutSetDualMonoMode, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -566,19 +610,13 @@ func (p *StreamOutProxy) SetDualMonoMode(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIStreamOut)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStreamOut, MethodIStreamOutSetDualMonoMode)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(mode))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamOut+"."+MethodIStreamOutSetDualMonoMode, _di, _err)
 				}
 			case 0:
@@ -586,13 +624,7 @@ func (p *StreamOutProxy) SetDualMonoMode(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutSetDualMonoMode, TransactionIStreamOutSetDualMonoMode)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamOut, MethodIStreamOutSetDualMonoMode, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -618,6 +650,14 @@ func (p *StreamOutProxy) SetDualMonoMode(
 func (p *StreamOutProxy) GetRecommendedLatencyModes(
 	ctx context.Context,
 ) (_result []audioCommon.AudioLatencyMode, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutGetRecommendedLatencyModes, binder.MethodMetadata{Code: TransactionIStreamOutGetRecommendedLatencyModes, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetRecommendedLatencyModes, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetRecommendedLatencyModes, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -625,13 +665,18 @@ func (p *StreamOutProxy) GetRecommendedLatencyModes(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIStreamOut)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutGetRecommendedLatencyModes, TransactionIStreamOutGetRecommendedLatencyModes)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamOut, MethodIStreamOutGetRecommendedLatencyModes, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetRecommendedLatencyModes, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -677,6 +722,14 @@ func (p *StreamOutProxy) SetLatencyMode(
 	ctx context.Context,
 	mode audioCommon.AudioLatencyMode,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutSetLatencyMode, binder.MethodMetadata{Code: TransactionIStreamOutSetLatencyMode, Signature: []string{"B"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIStreamOut+"."+MethodIStreamOutSetLatencyMode, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutSetLatencyMode, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -684,19 +737,13 @@ func (p *StreamOutProxy) SetLatencyMode(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIStreamOut)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStreamOut, MethodIStreamOutSetLatencyMode)
-	_compiledDescs := []string{
-		"B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WritePaddedByte(byte(mode))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamOut+"."+MethodIStreamOutSetLatencyMode, _di, _err)
 				}
 			case 0:
@@ -704,13 +751,7 @@ func (p *StreamOutProxy) SetLatencyMode(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutSetLatencyMode, TransactionIStreamOutSetLatencyMode)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamOut, MethodIStreamOutSetLatencyMode, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -736,6 +777,14 @@ func (p *StreamOutProxy) SetLatencyMode(
 func (p *StreamOutProxy) GetPlaybackRateParameters(
 	ctx context.Context,
 ) (_result audioCommon.AudioPlaybackRate, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutGetPlaybackRateParameters, binder.MethodMetadata{Code: TransactionIStreamOutGetPlaybackRateParameters, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetPlaybackRateParameters, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetPlaybackRateParameters, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -743,13 +792,18 @@ func (p *StreamOutProxy) GetPlaybackRateParameters(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIStreamOut)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutGetPlaybackRateParameters, TransactionIStreamOutGetPlaybackRateParameters)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamOut, MethodIStreamOutGetPlaybackRateParameters, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamOut+"."+MethodIStreamOutGetPlaybackRateParameters, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -786,6 +840,14 @@ func (p *StreamOutProxy) SetPlaybackRateParameters(
 	ctx context.Context,
 	playbackRate audioCommon.AudioPlaybackRate,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutSetPlaybackRateParameters, binder.MethodMetadata{Code: TransactionIStreamOutSetPlaybackRateParameters, Signature: []string{"Landroid/media/audio/common/AudioPlaybackRate;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIStreamOut+"."+MethodIStreamOutSetPlaybackRateParameters, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/audio/common/AudioPlaybackRate;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutSetPlaybackRateParameters, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -793,22 +855,16 @@ func (p *StreamOutProxy) SetPlaybackRateParameters(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIStreamOut)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStreamOut, MethodIStreamOutSetPlaybackRateParameters)
-	_compiledDescs := []string{
-		"Landroid/media/audio/common/AudioPlaybackRate;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := playbackRate.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamOut+"."+MethodIStreamOutSetPlaybackRateParameters, _di, _err)
 				}
 			case 0:
@@ -819,13 +875,7 @@ func (p *StreamOutProxy) SetPlaybackRateParameters(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutSetPlaybackRateParameters, TransactionIStreamOutSetPlaybackRateParameters)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamOut, MethodIStreamOutSetPlaybackRateParameters, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -853,6 +903,14 @@ func (p *StreamOutProxy) SelectPresentation(
 	presentationId int32,
 	programId int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutSelectPresentation, binder.MethodMetadata{Code: TransactionIStreamOutSelectPresentation, Signature: []string{"I", "I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIStreamOut+"."+MethodIStreamOutSelectPresentation, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIStreamOut+"."+MethodIStreamOutSelectPresentation, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -860,21 +918,14 @@ func (p *StreamOutProxy) SelectPresentation(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIStreamOut)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStreamOut, MethodIStreamOutSelectPresentation)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(presentationId)
 		_data.WriteInt32(programId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamOut+"."+MethodIStreamOutSelectPresentation, _di, _err)
 				}
 			case 0:
@@ -884,13 +935,7 @@ func (p *StreamOutProxy) SelectPresentation(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamOut, MethodIStreamOutSelectPresentation, TransactionIStreamOutSelectPresentation)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamOut, MethodIStreamOutSelectPresentation, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -921,9 +966,57 @@ type StreamOutStub struct {
 }
 
 var _ binder.TransactionReceiver = (*StreamOutStub)(nil)
+var _ binder.MethodResolver = (*StreamOutStub)(nil)
 
 func (s *StreamOutStub) Descriptor() string {
 	return DescriptorIStreamOut
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*StreamOutStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIStreamOut {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIStreamOut, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIStreamOutGetStreamCommon:
+		return binder.MethodMetadata{Code: TransactionIStreamOutGetStreamCommon, Signature: []string{}}, nil
+	case MethodIStreamOutUpdateMetadata:
+		return binder.MethodMetadata{Code: TransactionIStreamOutUpdateMetadata, Signature: []string{"Landroid/hardware/audio/common/SourceMetadata;"}}, nil
+	case MethodIStreamOutUpdateOffloadMetadata:
+		return binder.MethodMetadata{Code: TransactionIStreamOutUpdateOffloadMetadata, Signature: []string{"Landroid/hardware/audio/common/AudioOffloadMetadata;"}}, nil
+	case MethodIStreamOutGetHwVolume:
+		return binder.MethodMetadata{Code: TransactionIStreamOutGetHwVolume, Signature: []string{}}, nil
+	case MethodIStreamOutSetHwVolume:
+		return binder.MethodMetadata{Code: TransactionIStreamOutSetHwVolume, Signature: []string{"[F"}}, nil
+	case MethodIStreamOutGetAudioDescriptionMixLevel:
+		return binder.MethodMetadata{Code: TransactionIStreamOutGetAudioDescriptionMixLevel, Signature: []string{}}, nil
+	case MethodIStreamOutSetAudioDescriptionMixLevel:
+		return binder.MethodMetadata{Code: TransactionIStreamOutSetAudioDescriptionMixLevel, Signature: []string{"F"}}, nil
+	case MethodIStreamOutGetDualMonoMode:
+		return binder.MethodMetadata{Code: TransactionIStreamOutGetDualMonoMode, Signature: []string{}}, nil
+	case MethodIStreamOutSetDualMonoMode:
+		return binder.MethodMetadata{Code: TransactionIStreamOutSetDualMonoMode, Signature: []string{"I"}}, nil
+	case MethodIStreamOutGetRecommendedLatencyModes:
+		return binder.MethodMetadata{Code: TransactionIStreamOutGetRecommendedLatencyModes, Signature: []string{}}, nil
+	case MethodIStreamOutSetLatencyMode:
+		return binder.MethodMetadata{Code: TransactionIStreamOutSetLatencyMode, Signature: []string{"B"}}, nil
+	case MethodIStreamOutGetPlaybackRateParameters:
+		return binder.MethodMetadata{Code: TransactionIStreamOutGetPlaybackRateParameters, Signature: []string{}}, nil
+	case MethodIStreamOutSetPlaybackRateParameters:
+		return binder.MethodMetadata{Code: TransactionIStreamOutSetPlaybackRateParameters, Signature: []string{"Landroid/media/audio/common/AudioPlaybackRate;"}}, nil
+	case MethodIStreamOutSelectPresentation:
+		return binder.MethodMetadata{Code: TransactionIStreamOutSelectPresentation, Signature: []string{"I", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *StreamOutStub) OnTransaction(

@@ -53,6 +53,14 @@ func (p *ModelDownloadListenerProxy) OnProgress(
 	ctx context.Context,
 	completedPercent int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIModelDownloadListener, MethodIModelDownloadListenerOnProgress)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIModelDownloadListener+"."+MethodIModelDownloadListenerOnProgress, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIModelDownloadListener+"."+MethodIModelDownloadListenerOnProgress, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -60,19 +68,13 @@ func (p *ModelDownloadListenerProxy) OnProgress(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIModelDownloadListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIModelDownloadListener, MethodIModelDownloadListenerOnProgress)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(completedPercent)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIModelDownloadListener+"."+MethodIModelDownloadListenerOnProgress, _di, _err)
 				}
 			case 0:
@@ -80,13 +82,7 @@ func (p *ModelDownloadListenerProxy) OnProgress(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIModelDownloadListener, MethodIModelDownloadListenerOnProgress)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIModelDownloadListener, MethodIModelDownloadListenerOnProgress, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -101,6 +97,14 @@ func (p *ModelDownloadListenerProxy) OnProgress(
 func (p *ModelDownloadListenerProxy) OnSuccess(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIModelDownloadListener, MethodIModelDownloadListenerOnSuccess)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIModelDownloadListener+"."+MethodIModelDownloadListenerOnSuccess, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIModelDownloadListener+"."+MethodIModelDownloadListenerOnSuccess, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -108,13 +112,18 @@ func (p *ModelDownloadListenerProxy) OnSuccess(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIModelDownloadListener)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIModelDownloadListener, MethodIModelDownloadListenerOnSuccess)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIModelDownloadListener, MethodIModelDownloadListenerOnSuccess, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIModelDownloadListener+"."+MethodIModelDownloadListenerOnSuccess, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -129,6 +138,14 @@ func (p *ModelDownloadListenerProxy) OnSuccess(
 func (p *ModelDownloadListenerProxy) OnScheduled(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIModelDownloadListener, MethodIModelDownloadListenerOnScheduled)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIModelDownloadListener+"."+MethodIModelDownloadListenerOnScheduled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIModelDownloadListener+"."+MethodIModelDownloadListenerOnScheduled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -136,13 +153,18 @@ func (p *ModelDownloadListenerProxy) OnScheduled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIModelDownloadListener)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIModelDownloadListener, MethodIModelDownloadListenerOnScheduled)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIModelDownloadListener, MethodIModelDownloadListenerOnScheduled, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIModelDownloadListener+"."+MethodIModelDownloadListenerOnScheduled, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -158,6 +180,14 @@ func (p *ModelDownloadListenerProxy) OnError(
 	ctx context.Context,
 	error_ int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIModelDownloadListener, MethodIModelDownloadListenerOnError)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIModelDownloadListener+"."+MethodIModelDownloadListenerOnError, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIModelDownloadListener+"."+MethodIModelDownloadListenerOnError, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -165,19 +195,13 @@ func (p *ModelDownloadListenerProxy) OnError(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIModelDownloadListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIModelDownloadListener, MethodIModelDownloadListenerOnError)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(error_)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIModelDownloadListener+"."+MethodIModelDownloadListenerOnError, _di, _err)
 				}
 			case 0:
@@ -185,13 +209,7 @@ func (p *ModelDownloadListenerProxy) OnError(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIModelDownloadListener, MethodIModelDownloadListenerOnError)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIModelDownloadListener, MethodIModelDownloadListenerOnError, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -211,9 +229,37 @@ type ModelDownloadListenerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ModelDownloadListenerStub)(nil)
+var _ binder.MethodResolver = (*ModelDownloadListenerStub)(nil)
 
 func (s *ModelDownloadListenerStub) Descriptor() string {
 	return DescriptorIModelDownloadListener
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ModelDownloadListenerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIModelDownloadListener {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIModelDownloadListener, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIModelDownloadListenerOnProgress:
+		return binder.MethodMetadata{Code: TransactionIModelDownloadListenerOnProgress, Signature: []string{"I"}}, nil
+	case MethodIModelDownloadListenerOnSuccess:
+		return binder.MethodMetadata{Code: TransactionIModelDownloadListenerOnSuccess, Signature: []string{}}, nil
+	case MethodIModelDownloadListenerOnScheduled:
+		return binder.MethodMetadata{Code: TransactionIModelDownloadListenerOnScheduled, Signature: []string{}}, nil
+	case MethodIModelDownloadListenerOnError:
+		return binder.MethodMetadata{Code: TransactionIModelDownloadListenerOnError, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ModelDownloadListenerStub) OnTransaction(

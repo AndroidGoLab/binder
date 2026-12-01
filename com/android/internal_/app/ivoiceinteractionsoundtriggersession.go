@@ -62,6 +62,14 @@ var _ IVoiceInteractionSoundTriggerSession = (*VoiceInteractionSoundTriggerSessi
 func (p *VoiceInteractionSoundTriggerSessionProxy) GetDspModuleProperties(
 	ctx context.Context,
 ) (_result soundtrigger.SoundTriggerModuleProperties, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionGetDspModuleProperties)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionGetDspModuleProperties, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionGetDspModuleProperties, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -69,13 +77,18 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) GetDspModuleProperties(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionSoundTriggerSession)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionGetDspModuleProperties)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionGetDspModuleProperties, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionGetDspModuleProperties, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -116,28 +129,27 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) StartRecognition(
 	recognitionConfig soundtrigger.SoundTriggerRecognitionConfig,
 	runInBatterySaver bool,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionStartRecognition)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionStartRecognition, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Lcom/android/internal/app/IHotwordRecognitionStatusCallback;", "Landroid/hardware/soundtrigger/SoundTrigger$RecognitionConfig;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionStartRecognition, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionStartRecognition, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionSoundTriggerSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionStartRecognition)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-		"Lcom/android/internal/app/IHotwordRecognitionStatusCallback;",
-		"Landroid/hardware/soundtrigger/SoundTrigger$RecognitionConfig;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(keyphraseId)
 		_data.WriteString16(bcp47Locale)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
@@ -149,11 +161,10 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) StartRecognition(
 		}
 		_data.WriteBool(runInBatterySaver)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionStartRecognition, _di, _err)
 				}
 			case 0:
@@ -174,13 +185,7 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) StartRecognition(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionStartRecognition)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionStartRecognition, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -221,35 +226,36 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) StopRecognition(
 	keyphraseId int32,
 	callback IHotwordRecognitionStatusCallback,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionStopRecognition)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionStopRecognition, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Lcom/android/internal/app/IHotwordRecognitionStatusCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionStopRecognition, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionStopRecognition, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionSoundTriggerSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionStopRecognition)
-	_compiledDescs := []string{
-		"I",
-		"Lcom/android/internal/app/IHotwordRecognitionStatusCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(keyphraseId)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionStopRecognition, _di, _err)
 				}
 			case 0:
@@ -261,13 +267,7 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) StopRecognition(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionStopRecognition)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionStopRecognition, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -309,6 +309,14 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) SetParameter(
 	modelParam soundtrigger.ModelParams,
 	value int32,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionSetParameter)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionSetParameter, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionSetParameter, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -316,23 +324,15 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) SetParameter(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionSoundTriggerSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionSetParameter)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(keyphraseId)
 		_data.WriteInt32(int32(modelParam))
 		_data.WriteInt32(value)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionSetParameter, _di, _err)
 				}
 			case 0:
@@ -344,13 +344,7 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) SetParameter(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionSetParameter)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionSetParameter, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -383,6 +377,14 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) GetParameter(
 	keyphraseId int32,
 	modelParam soundtrigger.ModelParams,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionGetParameter)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionGetParameter, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionGetParameter, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -390,21 +392,14 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) GetParameter(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionSoundTriggerSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionGetParameter)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(keyphraseId)
 		_data.WriteInt32(int32(modelParam))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionGetParameter, _di, _err)
 				}
 			case 0:
@@ -414,13 +409,7 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) GetParameter(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionGetParameter)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionGetParameter, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -453,6 +442,14 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) QueryParameter(
 	keyphraseId int32,
 	modelParam soundtrigger.ModelParams,
 ) (_result soundtrigger.SoundTriggerModelParamRange, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionQueryParameter)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionQueryParameter, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionQueryParameter, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -460,21 +457,14 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) QueryParameter(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionSoundTriggerSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionQueryParameter)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(keyphraseId)
 		_data.WriteInt32(int32(modelParam))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionQueryParameter, _di, _err)
 				}
 			case 0:
@@ -484,13 +474,7 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) QueryParameter(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionQueryParameter)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionQueryParameter, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -526,6 +510,14 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) QueryParameter(
 func (p *VoiceInteractionSoundTriggerSessionProxy) Detach(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionDetach)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionDetach, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionDetach, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -533,13 +525,18 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) Detach(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionSoundTriggerSession)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionDetach)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionDetach, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionSoundTriggerSession+"."+MethodIVoiceInteractionSoundTriggerSessionDetach, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -570,9 +567,43 @@ type VoiceInteractionSoundTriggerSessionStub struct {
 }
 
 var _ binder.TransactionReceiver = (*VoiceInteractionSoundTriggerSessionStub)(nil)
+var _ binder.MethodResolver = (*VoiceInteractionSoundTriggerSessionStub)(nil)
 
 func (s *VoiceInteractionSoundTriggerSessionStub) Descriptor() string {
 	return DescriptorIVoiceInteractionSoundTriggerSession
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*VoiceInteractionSoundTriggerSessionStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIVoiceInteractionSoundTriggerSession {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIVoiceInteractionSoundTriggerSession, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIVoiceInteractionSoundTriggerSessionGetDspModuleProperties:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionSoundTriggerSessionGetDspModuleProperties, Signature: []string{}}, nil
+	case MethodIVoiceInteractionSoundTriggerSessionStartRecognition:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionSoundTriggerSessionStartRecognition, Signature: []string{"I", "Ljava/lang/String;", "Lcom/android/internal/app/IHotwordRecognitionStatusCallback;", "Landroid/hardware/soundtrigger/SoundTrigger$RecognitionConfig;", "Z"}}, nil
+	case MethodIVoiceInteractionSoundTriggerSessionStopRecognition:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionSoundTriggerSessionStopRecognition, Signature: []string{"I", "Lcom/android/internal/app/IHotwordRecognitionStatusCallback;"}}, nil
+	case MethodIVoiceInteractionSoundTriggerSessionSetParameter:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionSoundTriggerSessionSetParameter, Signature: []string{"I", "I", "I"}}, nil
+	case MethodIVoiceInteractionSoundTriggerSessionGetParameter:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionSoundTriggerSessionGetParameter, Signature: []string{"I", "I"}}, nil
+	case MethodIVoiceInteractionSoundTriggerSessionQueryParameter:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionSoundTriggerSessionQueryParameter, Signature: []string{"I", "I"}}, nil
+	case MethodIVoiceInteractionSoundTriggerSessionDetach:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionSoundTriggerSessionDetach, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *VoiceInteractionSoundTriggerSessionStub) OnTransaction(

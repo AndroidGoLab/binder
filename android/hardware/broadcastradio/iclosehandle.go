@@ -43,6 +43,14 @@ var _ ICloseHandle = (*CloseHandleProxy)(nil)
 func (p *CloseHandleProxy) Close(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICloseHandle, MethodICloseHandleClose, binder.MethodMetadata{Code: TransactionICloseHandleClose, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICloseHandle+"."+MethodICloseHandleClose, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICloseHandle+"."+MethodICloseHandleClose, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -50,13 +58,18 @@ func (p *CloseHandleProxy) Close(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICloseHandle)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICloseHandle, MethodICloseHandleClose, TransactionICloseHandleClose)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICloseHandle, MethodICloseHandleClose, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICloseHandle+"."+MethodICloseHandleClose, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -87,9 +100,31 @@ type CloseHandleStub struct {
 }
 
 var _ binder.TransactionReceiver = (*CloseHandleStub)(nil)
+var _ binder.MethodResolver = (*CloseHandleStub)(nil)
 
 func (s *CloseHandleStub) Descriptor() string {
 	return DescriptorICloseHandle
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*CloseHandleStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorICloseHandle {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorICloseHandle, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodICloseHandleClose:
+		return binder.MethodMetadata{Code: TransactionICloseHandleClose, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *CloseHandleStub) OnTransaction(

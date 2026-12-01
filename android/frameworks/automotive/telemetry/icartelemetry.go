@@ -50,6 +50,14 @@ func (p *CarTelemetryProxy) Write(
 	ctx context.Context,
 	dataList []CarData,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICarTelemetry, MethodICarTelemetryWrite, binder.MethodMetadata{Code: TransactionICarTelemetryWrite, Signature: []string{"[Landroid/frameworks/automotive/telemetry/CarData;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICarTelemetry+"."+MethodICarTelemetryWrite, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[Landroid/frameworks/automotive/telemetry/CarData;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICarTelemetry+"."+MethodICarTelemetryWrite, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -57,12 +65,7 @@ func (p *CarTelemetryProxy) Write(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICarTelemetry)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarTelemetry, MethodICarTelemetryWrite)
-	_compiledDescs := []string{
-		"[Landroid/frameworks/automotive/telemetry/CarData;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		{
 			_data.WriteInt32(int32(len(dataList)))
 			for _, _item := range dataList {
@@ -73,11 +76,10 @@ func (p *CarTelemetryProxy) Write(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICarTelemetry+"."+MethodICarTelemetryWrite, _di, _err)
 				}
 			case 0:
@@ -93,13 +95,7 @@ func (p *CarTelemetryProxy) Write(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICarTelemetry, MethodICarTelemetryWrite, TransactionICarTelemetryWrite)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarTelemetry, MethodICarTelemetryWrite, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -127,25 +123,27 @@ func (p *CarTelemetryProxy) AddCallback(
 	config CallbackConfig,
 	callback ICarTelemetryCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICarTelemetry, MethodICarTelemetryAddCallback, binder.MethodMetadata{Code: TransactionICarTelemetryAddCallback, Signature: []string{"Landroid/frameworks/automotive/telemetry/CallbackConfig;", "Landroid/frameworks/automotive/telemetry/ICarTelemetryCallback;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICarTelemetry+"."+MethodICarTelemetryAddCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/frameworks/automotive/telemetry/CallbackConfig;", "Landroid/frameworks/automotive/telemetry/ICarTelemetryCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICarTelemetry+"."+MethodICarTelemetryAddCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarTelemetry+"."+MethodICarTelemetryAddCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorICarTelemetry)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarTelemetry, MethodICarTelemetryAddCallback)
-	_compiledDescs := []string{
-		"Landroid/frameworks/automotive/telemetry/CallbackConfig;",
-		"Landroid/frameworks/automotive/telemetry/ICarTelemetryCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := config.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -154,11 +152,10 @@ func (p *CarTelemetryProxy) AddCallback(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICarTelemetry+"."+MethodICarTelemetryAddCallback, _di, _err)
 				}
 			case 0:
@@ -173,13 +170,7 @@ func (p *CarTelemetryProxy) AddCallback(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICarTelemetry, MethodICarTelemetryAddCallback, TransactionICarTelemetryAddCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarTelemetry, MethodICarTelemetryAddCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -214,33 +205,35 @@ func (p *CarTelemetryProxy) RemoveCallback(
 	ctx context.Context,
 	callback ICarTelemetryCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICarTelemetry, MethodICarTelemetryRemoveCallback, binder.MethodMetadata{Code: TransactionICarTelemetryRemoveCallback, Signature: []string{"Landroid/frameworks/automotive/telemetry/ICarTelemetryCallback;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICarTelemetry+"."+MethodICarTelemetryRemoveCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/frameworks/automotive/telemetry/ICarTelemetryCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICarTelemetry+"."+MethodICarTelemetryRemoveCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICarTelemetry+"."+MethodICarTelemetryRemoveCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorICarTelemetry)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarTelemetry, MethodICarTelemetryRemoveCallback)
-	_compiledDescs := []string{
-		"Landroid/frameworks/automotive/telemetry/ICarTelemetryCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICarTelemetry+"."+MethodICarTelemetryRemoveCallback, _di, _err)
 				}
 			case 0:
@@ -250,13 +243,7 @@ func (p *CarTelemetryProxy) RemoveCallback(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICarTelemetry, MethodICarTelemetryRemoveCallback, TransactionICarTelemetryRemoveCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarTelemetry, MethodICarTelemetryRemoveCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -295,9 +282,35 @@ type CarTelemetryStub struct {
 }
 
 var _ binder.TransactionReceiver = (*CarTelemetryStub)(nil)
+var _ binder.MethodResolver = (*CarTelemetryStub)(nil)
 
 func (s *CarTelemetryStub) Descriptor() string {
 	return DescriptorICarTelemetry
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*CarTelemetryStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorICarTelemetry {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorICarTelemetry, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodICarTelemetryWrite:
+		return binder.MethodMetadata{Code: TransactionICarTelemetryWrite, Signature: []string{"[Landroid/frameworks/automotive/telemetry/CarData;"}}, nil
+	case MethodICarTelemetryAddCallback:
+		return binder.MethodMetadata{Code: TransactionICarTelemetryAddCallback, Signature: []string{"Landroid/frameworks/automotive/telemetry/CallbackConfig;", "Landroid/frameworks/automotive/telemetry/ICarTelemetryCallback;"}}, nil
+	case MethodICarTelemetryRemoveCallback:
+		return binder.MethodMetadata{Code: TransactionICarTelemetryRemoveCallback, Signature: []string{"Landroid/frameworks/automotive/telemetry/ICarTelemetryCallback;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *CarTelemetryStub) OnTransaction(

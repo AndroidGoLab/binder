@@ -75,6 +75,14 @@ func (p *FingerprintServiceReceiverProxy) OnEnrollResult(
 	fp Fingerprint,
 	remaining int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnEnrollResult)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnEnrollResult, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/fingerprint/Fingerprint;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnEnrollResult, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -82,24 +90,17 @@ func (p *FingerprintServiceReceiverProxy) OnEnrollResult(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFingerprintServiceReceiver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnEnrollResult)
-	_compiledDescs := []string{
-		"Landroid/hardware/fingerprint/Fingerprint;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := fp.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(remaining)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnEnrollResult, _di, _err)
 				}
 			case 0:
@@ -112,13 +113,7 @@ func (p *FingerprintServiceReceiverProxy) OnEnrollResult(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnEnrollResult)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnEnrollResult, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -135,6 +130,14 @@ func (p *FingerprintServiceReceiverProxy) OnAcquired(
 	acquiredInfo int32,
 	vendorCode int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnAcquired)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnAcquired, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnAcquired, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -142,21 +145,14 @@ func (p *FingerprintServiceReceiverProxy) OnAcquired(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFingerprintServiceReceiver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnAcquired)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(acquiredInfo)
 		_data.WriteInt32(vendorCode)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnAcquired, _di, _err)
 				}
 			case 0:
@@ -166,13 +162,7 @@ func (p *FingerprintServiceReceiverProxy) OnAcquired(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnAcquired)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnAcquired, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -189,6 +179,14 @@ func (p *FingerprintServiceReceiverProxy) OnAuthenticationSucceeded(
 	fp Fingerprint,
 	isStrongBiometric bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnAuthenticationSucceeded)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnAuthenticationSucceeded, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/fingerprint/Fingerprint;", "I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnAuthenticationSucceeded, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -197,14 +195,7 @@ func (p *FingerprintServiceReceiverProxy) OnAuthenticationSucceeded(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFingerprintServiceReceiver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnAuthenticationSucceeded)
-	_compiledDescs := []string{
-		"Landroid/hardware/fingerprint/Fingerprint;",
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := fp.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -212,11 +203,10 @@ func (p *FingerprintServiceReceiverProxy) OnAuthenticationSucceeded(
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(isStrongBiometric)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnAuthenticationSucceeded, _di, _err)
 				}
 			case 0:
@@ -231,13 +221,7 @@ func (p *FingerprintServiceReceiverProxy) OnAuthenticationSucceeded(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnAuthenticationSucceeded)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnAuthenticationSucceeded, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -254,6 +238,14 @@ func (p *FingerprintServiceReceiverProxy) OnFingerprintDetected(
 	sensorId int32,
 	isStrongBiometric bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnFingerprintDetected)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnFingerprintDetected, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnFingerprintDetected, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -262,23 +254,15 @@ func (p *FingerprintServiceReceiverProxy) OnFingerprintDetected(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFingerprintServiceReceiver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnFingerprintDetected)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(sensorId)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(isStrongBiometric)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnFingerprintDetected, _di, _err)
 				}
 			case 0:
@@ -290,13 +274,7 @@ func (p *FingerprintServiceReceiverProxy) OnFingerprintDetected(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnFingerprintDetected)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnFingerprintDetected, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -311,6 +289,14 @@ func (p *FingerprintServiceReceiverProxy) OnFingerprintDetected(
 func (p *FingerprintServiceReceiverProxy) OnAuthenticationFailed(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnAuthenticationFailed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnAuthenticationFailed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnAuthenticationFailed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -318,13 +304,18 @@ func (p *FingerprintServiceReceiverProxy) OnAuthenticationFailed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFingerprintServiceReceiver)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnAuthenticationFailed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnAuthenticationFailed, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnAuthenticationFailed, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -341,6 +332,14 @@ func (p *FingerprintServiceReceiverProxy) OnError(
 	error_ int32,
 	vendorCode int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnError)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnError, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnError, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -348,21 +347,14 @@ func (p *FingerprintServiceReceiverProxy) OnError(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFingerprintServiceReceiver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnError)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(error_)
 		_data.WriteInt32(vendorCode)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnError, _di, _err)
 				}
 			case 0:
@@ -372,13 +364,7 @@ func (p *FingerprintServiceReceiverProxy) OnError(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnError)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnError, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -395,6 +381,14 @@ func (p *FingerprintServiceReceiverProxy) OnRemoved(
 	fp Fingerprint,
 	remaining int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnRemoved)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnRemoved, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/fingerprint/Fingerprint;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnRemoved, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -402,24 +396,17 @@ func (p *FingerprintServiceReceiverProxy) OnRemoved(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFingerprintServiceReceiver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnRemoved)
-	_compiledDescs := []string{
-		"Landroid/hardware/fingerprint/Fingerprint;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := fp.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(remaining)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnRemoved, _di, _err)
 				}
 			case 0:
@@ -432,13 +419,7 @@ func (p *FingerprintServiceReceiverProxy) OnRemoved(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnRemoved)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnRemoved, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -455,6 +436,14 @@ func (p *FingerprintServiceReceiverProxy) OnChallengeGenerated(
 	sensorId int32,
 	challenge int64,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnChallengeGenerated)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnChallengeGenerated, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnChallengeGenerated, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -463,23 +452,15 @@ func (p *FingerprintServiceReceiverProxy) OnChallengeGenerated(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFingerprintServiceReceiver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnChallengeGenerated)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(sensorId)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt64(challenge)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnChallengeGenerated, _di, _err)
 				}
 			case 0:
@@ -491,13 +472,7 @@ func (p *FingerprintServiceReceiverProxy) OnChallengeGenerated(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnChallengeGenerated)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnChallengeGenerated, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -513,6 +488,14 @@ func (p *FingerprintServiceReceiverProxy) OnUdfpsPointerDown(
 	ctx context.Context,
 	sensorId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnUdfpsPointerDown)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnUdfpsPointerDown, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnUdfpsPointerDown, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -520,19 +503,13 @@ func (p *FingerprintServiceReceiverProxy) OnUdfpsPointerDown(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFingerprintServiceReceiver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnUdfpsPointerDown)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(sensorId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnUdfpsPointerDown, _di, _err)
 				}
 			case 0:
@@ -540,13 +517,7 @@ func (p *FingerprintServiceReceiverProxy) OnUdfpsPointerDown(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnUdfpsPointerDown)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnUdfpsPointerDown, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -562,6 +533,14 @@ func (p *FingerprintServiceReceiverProxy) OnUdfpsPointerUp(
 	ctx context.Context,
 	sensorId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnUdfpsPointerUp)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnUdfpsPointerUp, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnUdfpsPointerUp, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -569,19 +548,13 @@ func (p *FingerprintServiceReceiverProxy) OnUdfpsPointerUp(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFingerprintServiceReceiver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnUdfpsPointerUp)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(sensorId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnUdfpsPointerUp, _di, _err)
 				}
 			case 0:
@@ -589,13 +562,7 @@ func (p *FingerprintServiceReceiverProxy) OnUdfpsPointerUp(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnUdfpsPointerUp)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnUdfpsPointerUp, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -610,6 +577,14 @@ func (p *FingerprintServiceReceiverProxy) OnUdfpsPointerUp(
 func (p *FingerprintServiceReceiverProxy) OnUdfpsOverlayShown(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnUdfpsOverlayShown)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnUdfpsOverlayShown, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnUdfpsOverlayShown, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -617,13 +592,18 @@ func (p *FingerprintServiceReceiverProxy) OnUdfpsOverlayShown(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFingerprintServiceReceiver)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnUdfpsOverlayShown)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFingerprintServiceReceiver, MethodIFingerprintServiceReceiverOnUdfpsOverlayShown, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFingerprintServiceReceiver+"."+MethodIFingerprintServiceReceiverOnUdfpsOverlayShown, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -643,9 +623,51 @@ type FingerprintServiceReceiverStub struct {
 }
 
 var _ binder.TransactionReceiver = (*FingerprintServiceReceiverStub)(nil)
+var _ binder.MethodResolver = (*FingerprintServiceReceiverStub)(nil)
 
 func (s *FingerprintServiceReceiverStub) Descriptor() string {
 	return DescriptorIFingerprintServiceReceiver
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*FingerprintServiceReceiverStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIFingerprintServiceReceiver {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIFingerprintServiceReceiver, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIFingerprintServiceReceiverOnEnrollResult:
+		return binder.MethodMetadata{Code: TransactionIFingerprintServiceReceiverOnEnrollResult, Signature: []string{"Landroid/hardware/fingerprint/Fingerprint;", "I"}}, nil
+	case MethodIFingerprintServiceReceiverOnAcquired:
+		return binder.MethodMetadata{Code: TransactionIFingerprintServiceReceiverOnAcquired, Signature: []string{"I", "I"}}, nil
+	case MethodIFingerprintServiceReceiverOnAuthenticationSucceeded:
+		return binder.MethodMetadata{Code: TransactionIFingerprintServiceReceiverOnAuthenticationSucceeded, Signature: []string{"Landroid/hardware/fingerprint/Fingerprint;", "I", "Z"}}, nil
+	case MethodIFingerprintServiceReceiverOnFingerprintDetected:
+		return binder.MethodMetadata{Code: TransactionIFingerprintServiceReceiverOnFingerprintDetected, Signature: []string{"I", "I", "Z"}}, nil
+	case MethodIFingerprintServiceReceiverOnAuthenticationFailed:
+		return binder.MethodMetadata{Code: TransactionIFingerprintServiceReceiverOnAuthenticationFailed, Signature: []string{}}, nil
+	case MethodIFingerprintServiceReceiverOnError:
+		return binder.MethodMetadata{Code: TransactionIFingerprintServiceReceiverOnError, Signature: []string{"I", "I"}}, nil
+	case MethodIFingerprintServiceReceiverOnRemoved:
+		return binder.MethodMetadata{Code: TransactionIFingerprintServiceReceiverOnRemoved, Signature: []string{"Landroid/hardware/fingerprint/Fingerprint;", "I"}}, nil
+	case MethodIFingerprintServiceReceiverOnChallengeGenerated:
+		return binder.MethodMetadata{Code: TransactionIFingerprintServiceReceiverOnChallengeGenerated, Signature: []string{"I", "I", "J"}}, nil
+	case MethodIFingerprintServiceReceiverOnUdfpsPointerDown:
+		return binder.MethodMetadata{Code: TransactionIFingerprintServiceReceiverOnUdfpsPointerDown, Signature: []string{"I"}}, nil
+	case MethodIFingerprintServiceReceiverOnUdfpsPointerUp:
+		return binder.MethodMetadata{Code: TransactionIFingerprintServiceReceiverOnUdfpsPointerUp, Signature: []string{"I"}}, nil
+	case MethodIFingerprintServiceReceiverOnUdfpsOverlayShown:
+		return binder.MethodMetadata{Code: TransactionIFingerprintServiceReceiverOnUdfpsOverlayShown, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *FingerprintServiceReceiverStub) OnTransaction(

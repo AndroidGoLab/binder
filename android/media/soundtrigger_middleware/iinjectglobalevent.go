@@ -49,6 +49,14 @@ var _ IInjectGlobalEvent = (*InjectGlobalEventProxy)(nil)
 func (p *InjectGlobalEventProxy) TriggerRestart(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInjectGlobalEvent, MethodIInjectGlobalEventTriggerRestart)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInjectGlobalEvent+"."+MethodIInjectGlobalEventTriggerRestart, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInjectGlobalEvent+"."+MethodIInjectGlobalEventTriggerRestart, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -56,13 +64,18 @@ func (p *InjectGlobalEventProxy) TriggerRestart(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInjectGlobalEvent)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInjectGlobalEvent, MethodIInjectGlobalEventTriggerRestart)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInjectGlobalEvent, MethodIInjectGlobalEventTriggerRestart, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInjectGlobalEvent+"."+MethodIInjectGlobalEventTriggerRestart, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -79,35 +92,36 @@ func (p *InjectGlobalEventProxy) SetResourceContention(
 	isContended bool,
 	callback IAcknowledgeEvent,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInjectGlobalEvent, MethodIInjectGlobalEventSetResourceContention)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInjectGlobalEvent+"."+MethodIInjectGlobalEventSetResourceContention, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "Landroid/media/soundtrigger_middleware/IAcknowledgeEvent;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInjectGlobalEvent+"."+MethodIInjectGlobalEventSetResourceContention, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInjectGlobalEvent+"."+MethodIInjectGlobalEventSetResourceContention, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIInjectGlobalEvent)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInjectGlobalEvent, MethodIInjectGlobalEventSetResourceContention)
-	_compiledDescs := []string{
-		"Z",
-		"Landroid/media/soundtrigger_middleware/IAcknowledgeEvent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(isContended)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInjectGlobalEvent+"."+MethodIInjectGlobalEventSetResourceContention, _di, _err)
 				}
 			case 0:
@@ -119,13 +133,7 @@ func (p *InjectGlobalEventProxy) SetResourceContention(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInjectGlobalEvent, MethodIInjectGlobalEventSetResourceContention)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInjectGlobalEvent, MethodIInjectGlobalEventSetResourceContention, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -140,6 +148,14 @@ func (p *InjectGlobalEventProxy) SetResourceContention(
 func (p *InjectGlobalEventProxy) TriggerOnResourcesAvailable(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInjectGlobalEvent, MethodIInjectGlobalEventTriggerOnResourcesAvailable)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInjectGlobalEvent+"."+MethodIInjectGlobalEventTriggerOnResourcesAvailable, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInjectGlobalEvent+"."+MethodIInjectGlobalEventTriggerOnResourcesAvailable, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -147,13 +163,18 @@ func (p *InjectGlobalEventProxy) TriggerOnResourcesAvailable(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInjectGlobalEvent)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInjectGlobalEvent, MethodIInjectGlobalEventTriggerOnResourcesAvailable)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInjectGlobalEvent, MethodIInjectGlobalEventTriggerOnResourcesAvailable, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInjectGlobalEvent+"."+MethodIInjectGlobalEventTriggerOnResourcesAvailable, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -173,9 +194,35 @@ type InjectGlobalEventStub struct {
 }
 
 var _ binder.TransactionReceiver = (*InjectGlobalEventStub)(nil)
+var _ binder.MethodResolver = (*InjectGlobalEventStub)(nil)
 
 func (s *InjectGlobalEventStub) Descriptor() string {
 	return DescriptorIInjectGlobalEvent
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*InjectGlobalEventStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIInjectGlobalEvent {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIInjectGlobalEvent, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIInjectGlobalEventTriggerRestart:
+		return binder.MethodMetadata{Code: TransactionIInjectGlobalEventTriggerRestart, Signature: []string{}}, nil
+	case MethodIInjectGlobalEventSetResourceContention:
+		return binder.MethodMetadata{Code: TransactionIInjectGlobalEventSetResourceContention, Signature: []string{"Z", "Landroid/media/soundtrigger_middleware/IAcknowledgeEvent;"}}, nil
+	case MethodIInjectGlobalEventTriggerOnResourcesAvailable:
+		return binder.MethodMetadata{Code: TransactionIInjectGlobalEventTriggerOnResourcesAvailable, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *InjectGlobalEventStub) OnTransaction(

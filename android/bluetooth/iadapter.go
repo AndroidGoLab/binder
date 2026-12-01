@@ -66,6 +66,14 @@ func (p *AdapterProxy) OffToBleOn(
 	quietMode bool,
 	hciInstanceName string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdapter, MethodIAdapterOffToBleOn)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAdapter+"."+MethodIAdapterOffToBleOn, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAdapter+"."+MethodIAdapterOffToBleOn, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -73,21 +81,14 @@ func (p *AdapterProxy) OffToBleOn(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdapter)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAdapter, MethodIAdapterOffToBleOn)
-	_compiledDescs := []string{
-		"Z",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(quietMode)
 		_data.WriteString16(hciInstanceName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdapter+"."+MethodIAdapterOffToBleOn, _di, _err)
 				}
 			case 0:
@@ -97,13 +98,7 @@ func (p *AdapterProxy) OffToBleOn(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdapter, MethodIAdapterOffToBleOn)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdapter, MethodIAdapterOffToBleOn, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -118,6 +113,14 @@ func (p *AdapterProxy) OffToBleOn(
 func (p *AdapterProxy) OnToBleOn(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdapter, MethodIAdapterOnToBleOn)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAdapter+"."+MethodIAdapterOnToBleOn, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAdapter+"."+MethodIAdapterOnToBleOn, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -125,13 +128,18 @@ func (p *AdapterProxy) OnToBleOn(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdapter)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdapter, MethodIAdapterOnToBleOn)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdapter, MethodIAdapterOnToBleOn, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdapter+"."+MethodIAdapterOnToBleOn, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -146,6 +154,14 @@ func (p *AdapterProxy) OnToBleOn(
 func (p *AdapterProxy) BleOnToOn(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdapter, MethodIAdapterBleOnToOn)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAdapter+"."+MethodIAdapterBleOnToOn, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAdapter+"."+MethodIAdapterBleOnToOn, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -153,13 +169,18 @@ func (p *AdapterProxy) BleOnToOn(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdapter)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdapter, MethodIAdapterBleOnToOn)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdapter, MethodIAdapterBleOnToOn, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdapter+"."+MethodIAdapterBleOnToOn, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -174,6 +195,14 @@ func (p *AdapterProxy) BleOnToOn(
 func (p *AdapterProxy) BleOnToOff(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdapter, MethodIAdapterBleOnToOff)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAdapter+"."+MethodIAdapterBleOnToOff, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAdapter+"."+MethodIAdapterBleOnToOff, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -181,13 +210,18 @@ func (p *AdapterProxy) BleOnToOff(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdapter)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdapter, MethodIAdapterBleOnToOff)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdapter, MethodIAdapterBleOnToOff, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdapter+"."+MethodIAdapterBleOnToOff, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -203,33 +237,35 @@ func (p *AdapterProxy) RegisterCallback(
 	ctx context.Context,
 	callback IBluetoothCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdapter, MethodIAdapterRegisterCallback)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAdapter+"."+MethodIAdapterRegisterCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/IBluetoothCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAdapter+"."+MethodIAdapterRegisterCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdapter+"."+MethodIAdapterRegisterCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAdapter)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAdapter, MethodIAdapterRegisterCallback)
-	_compiledDescs := []string{
-		"Landroid/bluetooth/IBluetoothCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdapter+"."+MethodIAdapterRegisterCallback, _di, _err)
 				}
 			case 0:
@@ -239,13 +275,7 @@ func (p *AdapterProxy) RegisterCallback(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdapter, MethodIAdapterRegisterCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdapter, MethodIAdapterRegisterCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -261,33 +291,35 @@ func (p *AdapterProxy) UnregisterCallback(
 	ctx context.Context,
 	callback IBluetoothCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdapter, MethodIAdapterUnregisterCallback)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAdapter+"."+MethodIAdapterUnregisterCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/IBluetoothCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAdapter+"."+MethodIAdapterUnregisterCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdapter+"."+MethodIAdapterUnregisterCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAdapter)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAdapter, MethodIAdapterUnregisterCallback)
-	_compiledDescs := []string{
-		"Landroid/bluetooth/IBluetoothCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdapter+"."+MethodIAdapterUnregisterCallback, _di, _err)
 				}
 			case 0:
@@ -297,13 +329,7 @@ func (p *AdapterProxy) UnregisterCallback(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdapter, MethodIAdapterUnregisterCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdapter, MethodIAdapterUnregisterCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -318,6 +344,14 @@ func (p *AdapterProxy) UnregisterCallback(
 func (p *AdapterProxy) UnregAllGattClient(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdapter, MethodIAdapterUnregAllGattClient)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAdapter+"."+MethodIAdapterUnregAllGattClient, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAdapter+"."+MethodIAdapterUnregAllGattClient, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -325,13 +359,18 @@ func (p *AdapterProxy) UnregAllGattClient(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdapter)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdapter, MethodIAdapterUnregAllGattClient)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdapter, MethodIAdapterUnregAllGattClient, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdapter+"."+MethodIAdapterUnregAllGattClient, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -346,6 +385,14 @@ func (p *AdapterProxy) UnregAllGattClient(
 func (p *AdapterProxy) KillBluetoothProcess(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdapter, MethodIAdapterKillBluetoothProcess)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAdapter+"."+MethodIAdapterKillBluetoothProcess, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAdapter+"."+MethodIAdapterKillBluetoothProcess, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -353,13 +400,18 @@ func (p *AdapterProxy) KillBluetoothProcess(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdapter)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdapter, MethodIAdapterKillBluetoothProcess)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdapter, MethodIAdapterKillBluetoothProcess, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdapter+"."+MethodIAdapterKillBluetoothProcess, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -379,9 +431,45 @@ type AdapterStub struct {
 }
 
 var _ binder.TransactionReceiver = (*AdapterStub)(nil)
+var _ binder.MethodResolver = (*AdapterStub)(nil)
 
 func (s *AdapterStub) Descriptor() string {
 	return DescriptorIAdapter
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*AdapterStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIAdapter {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIAdapter, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIAdapterOffToBleOn:
+		return binder.MethodMetadata{Code: TransactionIAdapterOffToBleOn, Signature: []string{"Z", "Ljava/lang/String;"}}, nil
+	case MethodIAdapterOnToBleOn:
+		return binder.MethodMetadata{Code: TransactionIAdapterOnToBleOn, Signature: []string{}}, nil
+	case MethodIAdapterBleOnToOn:
+		return binder.MethodMetadata{Code: TransactionIAdapterBleOnToOn, Signature: []string{}}, nil
+	case MethodIAdapterBleOnToOff:
+		return binder.MethodMetadata{Code: TransactionIAdapterBleOnToOff, Signature: []string{}}, nil
+	case MethodIAdapterRegisterCallback:
+		return binder.MethodMetadata{Code: TransactionIAdapterRegisterCallback, Signature: []string{"Landroid/bluetooth/IBluetoothCallback;"}}, nil
+	case MethodIAdapterUnregisterCallback:
+		return binder.MethodMetadata{Code: TransactionIAdapterUnregisterCallback, Signature: []string{"Landroid/bluetooth/IBluetoothCallback;"}}, nil
+	case MethodIAdapterUnregAllGattClient:
+		return binder.MethodMetadata{Code: TransactionIAdapterUnregAllGattClient, Signature: []string{}}, nil
+	case MethodIAdapterKillBluetoothProcess:
+		return binder.MethodMetadata{Code: TransactionIAdapterKillBluetoothProcess, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *AdapterStub) OnTransaction(

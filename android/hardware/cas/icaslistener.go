@@ -52,6 +52,14 @@ func (p *CasListenerProxy) OnEvent(
 	arg int32,
 	data []byte,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICasListener, MethodICasListenerOnEvent, binder.MethodMetadata{Code: TransactionICasListenerOnEvent, Signature: []string{"I", "I", "[B"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICasListener+"."+MethodICasListenerOnEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICasListener+"."+MethodICasListenerOnEvent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -59,14 +67,7 @@ func (p *CasListenerProxy) OnEvent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICasListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICasListener, MethodICasListenerOnEvent)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(event)
 		_data.WriteInt32(arg)
 		if data == nil {
@@ -75,11 +76,10 @@ func (p *CasListenerProxy) OnEvent(
 			_data.WriteByteArray(data)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICasListener+"."+MethodICasListenerOnEvent, _di, _err)
 				}
 			case 0:
@@ -95,13 +95,7 @@ func (p *CasListenerProxy) OnEvent(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICasListener, MethodICasListenerOnEvent, TransactionICasListenerOnEvent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICasListener, MethodICasListenerOnEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -131,6 +125,14 @@ func (p *CasListenerProxy) OnSessionEvent(
 	arg int32,
 	data []byte,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICasListener, MethodICasListenerOnSessionEvent, binder.MethodMetadata{Code: TransactionICasListenerOnSessionEvent, Signature: []string{"[B", "I", "I", "[B"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICasListener+"."+MethodICasListenerOnSessionEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "I", "I", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICasListener+"."+MethodICasListenerOnSessionEvent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -138,15 +140,7 @@ func (p *CasListenerProxy) OnSessionEvent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICasListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICasListener, MethodICasListenerOnSessionEvent)
-	_compiledDescs := []string{
-		"[B",
-		"I",
-		"I",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if sessionId == nil {
 			_data.WriteInt32(0)
 		} else {
@@ -160,11 +154,10 @@ func (p *CasListenerProxy) OnSessionEvent(
 			_data.WriteByteArray(data)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICasListener+"."+MethodICasListenerOnSessionEvent, _di, _err)
 				}
 			case 0:
@@ -186,13 +179,7 @@ func (p *CasListenerProxy) OnSessionEvent(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICasListener, MethodICasListenerOnSessionEvent, TransactionICasListenerOnSessionEvent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICasListener, MethodICasListenerOnSessionEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -220,6 +207,14 @@ func (p *CasListenerProxy) OnStatusUpdate(
 	event StatusEvent,
 	number int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICasListener, MethodICasListenerOnStatusUpdate, binder.MethodMetadata{Code: TransactionICasListenerOnStatusUpdate, Signature: []string{"B", "I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICasListener+"."+MethodICasListenerOnStatusUpdate, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"B", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICasListener+"."+MethodICasListenerOnStatusUpdate, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -227,21 +222,14 @@ func (p *CasListenerProxy) OnStatusUpdate(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICasListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICasListener, MethodICasListenerOnStatusUpdate)
-	_compiledDescs := []string{
-		"B",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WritePaddedByte(byte(event))
 		_data.WriteInt32(number)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICasListener+"."+MethodICasListenerOnStatusUpdate, _di, _err)
 				}
 			case 0:
@@ -251,13 +239,7 @@ func (p *CasListenerProxy) OnStatusUpdate(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICasListener, MethodICasListenerOnStatusUpdate, TransactionICasListenerOnStatusUpdate)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICasListener, MethodICasListenerOnStatusUpdate, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -288,9 +270,35 @@ type CasListenerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*CasListenerStub)(nil)
+var _ binder.MethodResolver = (*CasListenerStub)(nil)
 
 func (s *CasListenerStub) Descriptor() string {
 	return DescriptorICasListener
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*CasListenerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorICasListener {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorICasListener, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodICasListenerOnEvent:
+		return binder.MethodMetadata{Code: TransactionICasListenerOnEvent, Signature: []string{"I", "I", "[B"}}, nil
+	case MethodICasListenerOnSessionEvent:
+		return binder.MethodMetadata{Code: TransactionICasListenerOnSessionEvent, Signature: []string{"[B", "I", "I", "[B"}}, nil
+	case MethodICasListenerOnStatusUpdate:
+		return binder.MethodMetadata{Code: TransactionICasListenerOnStatusUpdate, Signature: []string{"B", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *CasListenerStub) OnTransaction(

@@ -44,33 +44,35 @@ func (p *TransportSelectorResultCallbackProxy) OnCompleted(
 	ctx context.Context,
 	cb IWwanSelectorCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITransportSelectorResultCallback, MethodITransportSelectorResultCallbackOnCompleted)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITransportSelectorResultCallback+"."+MethodITransportSelectorResultCallbackOnCompleted, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/telephony/IWwanSelectorCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITransportSelectorResultCallback+"."+MethodITransportSelectorResultCallbackOnCompleted, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITransportSelectorResultCallback+"."+MethodITransportSelectorResultCallbackOnCompleted, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITransportSelectorResultCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITransportSelectorResultCallback, MethodITransportSelectorResultCallbackOnCompleted)
-	_compiledDescs := []string{
-		"Lcom/android/internal/telephony/IWwanSelectorCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITransportSelectorResultCallback+"."+MethodITransportSelectorResultCallbackOnCompleted, _di, _err)
 				}
 			case 0:
@@ -80,13 +82,7 @@ func (p *TransportSelectorResultCallbackProxy) OnCompleted(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITransportSelectorResultCallback, MethodITransportSelectorResultCallbackOnCompleted)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITransportSelectorResultCallback, MethodITransportSelectorResultCallbackOnCompleted, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -106,9 +102,31 @@ type TransportSelectorResultCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*TransportSelectorResultCallbackStub)(nil)
+var _ binder.MethodResolver = (*TransportSelectorResultCallbackStub)(nil)
 
 func (s *TransportSelectorResultCallbackStub) Descriptor() string {
 	return DescriptorITransportSelectorResultCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*TransportSelectorResultCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorITransportSelectorResultCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorITransportSelectorResultCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodITransportSelectorResultCallbackOnCompleted:
+		return binder.MethodMetadata{Code: TransactionITransportSelectorResultCallbackOnCompleted, Signature: []string{"Lcom/android/internal/telephony/IWwanSelectorCallback;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *TransportSelectorResultCallbackStub) OnTransaction(

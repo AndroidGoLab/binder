@@ -91,33 +91,35 @@ func (p *ImsServiceControllerProxy) SetListener(
 	ctx context.Context,
 	l IImsServiceControllerListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsServiceController, MethodIImsServiceControllerSetListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsServiceController+"."+MethodIImsServiceControllerSetListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/ims/aidl/IImsServiceControllerListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsServiceController+"."+MethodIImsServiceControllerSetListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsServiceController+"."+MethodIImsServiceControllerSetListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIImsServiceController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsServiceController, MethodIImsServiceControllerSetListener)
-	_compiledDescs := []string{
-		"Landroid/telephony/ims/aidl/IImsServiceControllerListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(l), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsServiceController+"."+MethodIImsServiceControllerSetListener, _di, _err)
 				}
 			case 0:
@@ -127,13 +129,7 @@ func (p *ImsServiceControllerProxy) SetListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsServiceController, MethodIImsServiceControllerSetListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsServiceController, MethodIImsServiceControllerSetListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -169,33 +165,34 @@ func (p *ImsServiceControllerProxy) CreateMmTelFeature(
 	slotId int32,
 	subId int32,
 ) (_result IImsMmTelFeature, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsServiceController, MethodIImsServiceControllerCreateMmTelFeature)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImsServiceController+"."+MethodIImsServiceControllerCreateMmTelFeature, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImsServiceController+"."+MethodIImsServiceControllerCreateMmTelFeature, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsServiceController+"."+MethodIImsServiceControllerCreateMmTelFeature, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIImsServiceController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsServiceController, MethodIImsServiceControllerCreateMmTelFeature)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(slotId)
 		_data.WriteInt32(subId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsServiceController+"."+MethodIImsServiceControllerCreateMmTelFeature, _di, _err)
 				}
 			case 0:
@@ -205,13 +202,7 @@ func (p *ImsServiceControllerProxy) CreateMmTelFeature(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsServiceController, MethodIImsServiceControllerCreateMmTelFeature)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsServiceController, MethodIImsServiceControllerCreateMmTelFeature, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -254,31 +245,33 @@ func (p *ImsServiceControllerProxy) CreateEmergencyOnlyMmTelFeature(
 	ctx context.Context,
 	slotId int32,
 ) (_result IImsMmTelFeature, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsServiceController, MethodIImsServiceControllerCreateEmergencyOnlyMmTelFeature)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImsServiceController+"."+MethodIImsServiceControllerCreateEmergencyOnlyMmTelFeature, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImsServiceController+"."+MethodIImsServiceControllerCreateEmergencyOnlyMmTelFeature, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsServiceController+"."+MethodIImsServiceControllerCreateEmergencyOnlyMmTelFeature, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIImsServiceController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsServiceController, MethodIImsServiceControllerCreateEmergencyOnlyMmTelFeature)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(slotId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsServiceController+"."+MethodIImsServiceControllerCreateEmergencyOnlyMmTelFeature, _di, _err)
 				}
 			case 0:
@@ -286,13 +279,7 @@ func (p *ImsServiceControllerProxy) CreateEmergencyOnlyMmTelFeature(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsServiceController, MethodIImsServiceControllerCreateEmergencyOnlyMmTelFeature)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsServiceController, MethodIImsServiceControllerCreateEmergencyOnlyMmTelFeature, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -336,33 +323,34 @@ func (p *ImsServiceControllerProxy) CreateRcsFeature(
 	slotId int32,
 	subId int32,
 ) (_result IImsRcsFeature, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsServiceController, MethodIImsServiceControllerCreateRcsFeature)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImsServiceController+"."+MethodIImsServiceControllerCreateRcsFeature, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImsServiceController+"."+MethodIImsServiceControllerCreateRcsFeature, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsServiceController+"."+MethodIImsServiceControllerCreateRcsFeature, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIImsServiceController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsServiceController, MethodIImsServiceControllerCreateRcsFeature)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(slotId)
 		_data.WriteInt32(subId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsServiceController+"."+MethodIImsServiceControllerCreateRcsFeature, _di, _err)
 				}
 			case 0:
@@ -372,13 +360,7 @@ func (p *ImsServiceControllerProxy) CreateRcsFeature(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsServiceController, MethodIImsServiceControllerCreateRcsFeature)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsServiceController, MethodIImsServiceControllerCreateRcsFeature, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -420,6 +402,14 @@ func (p *ImsServiceControllerProxy) CreateRcsFeature(
 func (p *ImsServiceControllerProxy) QuerySupportedImsFeatures(
 	ctx context.Context,
 ) (_result stub.ImsFeatureConfiguration, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsServiceController, MethodIImsServiceControllerQuerySupportedImsFeatures)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImsServiceController+"."+MethodIImsServiceControllerQuerySupportedImsFeatures, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImsServiceController+"."+MethodIImsServiceControllerQuerySupportedImsFeatures, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -427,13 +417,18 @@ func (p *ImsServiceControllerProxy) QuerySupportedImsFeatures(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsServiceController)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsServiceController, MethodIImsServiceControllerQuerySupportedImsFeatures)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsServiceController, MethodIImsServiceControllerQuerySupportedImsFeatures, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsServiceController+"."+MethodIImsServiceControllerQuerySupportedImsFeatures, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -469,6 +464,14 @@ func (p *ImsServiceControllerProxy) QuerySupportedImsFeatures(
 func (p *ImsServiceControllerProxy) GetImsServiceCapabilities(
 	ctx context.Context,
 ) (_result int64, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsServiceController, MethodIImsServiceControllerGetImsServiceCapabilities)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImsServiceController+"."+MethodIImsServiceControllerGetImsServiceCapabilities, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImsServiceController+"."+MethodIImsServiceControllerGetImsServiceCapabilities, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -476,13 +479,18 @@ func (p *ImsServiceControllerProxy) GetImsServiceCapabilities(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsServiceController)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsServiceController, MethodIImsServiceControllerGetImsServiceCapabilities)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsServiceController, MethodIImsServiceControllerGetImsServiceCapabilities, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsServiceController+"."+MethodIImsServiceControllerGetImsServiceCapabilities, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -516,37 +524,37 @@ func (p *ImsServiceControllerProxy) AddFeatureStatusCallback(
 	featureType int32,
 	c internal.IImsFeatureStatusCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsServiceController, MethodIImsServiceControllerAddFeatureStatusCallback)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsServiceController+"."+MethodIImsServiceControllerAddFeatureStatusCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Lcom/android/ims/internal/IImsFeatureStatusCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsServiceController+"."+MethodIImsServiceControllerAddFeatureStatusCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsServiceController+"."+MethodIImsServiceControllerAddFeatureStatusCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIImsServiceController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsServiceController, MethodIImsServiceControllerAddFeatureStatusCallback)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"Lcom/android/ims/internal/IImsFeatureStatusCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(slotId)
 		_data.WriteInt32(featureType)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(c), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsServiceController+"."+MethodIImsServiceControllerAddFeatureStatusCallback, _di, _err)
 				}
 			case 0:
@@ -560,13 +568,7 @@ func (p *ImsServiceControllerProxy) AddFeatureStatusCallback(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsServiceController, MethodIImsServiceControllerAddFeatureStatusCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsServiceController, MethodIImsServiceControllerAddFeatureStatusCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -603,37 +605,37 @@ func (p *ImsServiceControllerProxy) RemoveFeatureStatusCallback(
 	featureType int32,
 	c internal.IImsFeatureStatusCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsServiceController, MethodIImsServiceControllerRemoveFeatureStatusCallback)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsServiceController+"."+MethodIImsServiceControllerRemoveFeatureStatusCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Lcom/android/ims/internal/IImsFeatureStatusCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsServiceController+"."+MethodIImsServiceControllerRemoveFeatureStatusCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsServiceController+"."+MethodIImsServiceControllerRemoveFeatureStatusCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIImsServiceController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsServiceController, MethodIImsServiceControllerRemoveFeatureStatusCallback)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"Lcom/android/ims/internal/IImsFeatureStatusCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(slotId)
 		_data.WriteInt32(featureType)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(c), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsServiceController+"."+MethodIImsServiceControllerRemoveFeatureStatusCallback, _di, _err)
 				}
 			case 0:
@@ -647,13 +649,7 @@ func (p *ImsServiceControllerProxy) RemoveFeatureStatusCallback(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsServiceController, MethodIImsServiceControllerRemoveFeatureStatusCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsServiceController, MethodIImsServiceControllerRemoveFeatureStatusCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -687,6 +683,14 @@ func (p *ImsServiceControllerProxy) RemoveFeatureStatusCallback(
 func (p *ImsServiceControllerProxy) NotifyImsServiceReadyForFeatureCreation(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsServiceController, MethodIImsServiceControllerNotifyImsServiceReadyForFeatureCreation)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsServiceController+"."+MethodIImsServiceControllerNotifyImsServiceReadyForFeatureCreation, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsServiceController+"."+MethodIImsServiceControllerNotifyImsServiceReadyForFeatureCreation, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -694,13 +698,18 @@ func (p *ImsServiceControllerProxy) NotifyImsServiceReadyForFeatureCreation(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsServiceController)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsServiceController, MethodIImsServiceControllerNotifyImsServiceReadyForFeatureCreation)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsServiceController, MethodIImsServiceControllerNotifyImsServiceReadyForFeatureCreation, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsServiceController+"."+MethodIImsServiceControllerNotifyImsServiceReadyForFeatureCreation, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -729,6 +738,14 @@ func (p *ImsServiceControllerProxy) RemoveImsFeature(
 	featureType int32,
 	changeSubId bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsServiceController, MethodIImsServiceControllerRemoveImsFeature)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsServiceController+"."+MethodIImsServiceControllerRemoveImsFeature, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsServiceController+"."+MethodIImsServiceControllerRemoveImsFeature, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -736,23 +753,15 @@ func (p *ImsServiceControllerProxy) RemoveImsFeature(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsServiceController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsServiceController, MethodIImsServiceControllerRemoveImsFeature)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(slotId)
 		_data.WriteInt32(featureType)
 		_data.WriteBool(changeSubId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsServiceController+"."+MethodIImsServiceControllerRemoveImsFeature, _di, _err)
 				}
 			case 0:
@@ -764,13 +773,7 @@ func (p *ImsServiceControllerProxy) RemoveImsFeature(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsServiceController, MethodIImsServiceControllerRemoveImsFeature)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsServiceController, MethodIImsServiceControllerRemoveImsFeature, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -798,33 +801,34 @@ func (p *ImsServiceControllerProxy) GetConfig(
 	slotId int32,
 	subId int32,
 ) (_result IImsConfig, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsServiceController, MethodIImsServiceControllerGetConfig)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImsServiceController+"."+MethodIImsServiceControllerGetConfig, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImsServiceController+"."+MethodIImsServiceControllerGetConfig, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsServiceController+"."+MethodIImsServiceControllerGetConfig, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIImsServiceController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsServiceController, MethodIImsServiceControllerGetConfig)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(slotId)
 		_data.WriteInt32(subId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsServiceController+"."+MethodIImsServiceControllerGetConfig, _di, _err)
 				}
 			case 0:
@@ -834,13 +838,7 @@ func (p *ImsServiceControllerProxy) GetConfig(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsServiceController, MethodIImsServiceControllerGetConfig)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsServiceController, MethodIImsServiceControllerGetConfig, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -884,33 +882,34 @@ func (p *ImsServiceControllerProxy) GetRegistration(
 	slotId int32,
 	subId int32,
 ) (_result IImsRegistration, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsServiceController, MethodIImsServiceControllerGetRegistration)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImsServiceController+"."+MethodIImsServiceControllerGetRegistration, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImsServiceController+"."+MethodIImsServiceControllerGetRegistration, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsServiceController+"."+MethodIImsServiceControllerGetRegistration, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIImsServiceController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsServiceController, MethodIImsServiceControllerGetRegistration)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(slotId)
 		_data.WriteInt32(subId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsServiceController+"."+MethodIImsServiceControllerGetRegistration, _di, _err)
 				}
 			case 0:
@@ -920,13 +919,7 @@ func (p *ImsServiceControllerProxy) GetRegistration(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsServiceController, MethodIImsServiceControllerGetRegistration)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsServiceController, MethodIImsServiceControllerGetRegistration, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -969,31 +962,33 @@ func (p *ImsServiceControllerProxy) GetSipTransport(
 	ctx context.Context,
 	slotId int32,
 ) (_result ISipTransport, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsServiceController, MethodIImsServiceControllerGetSipTransport)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImsServiceController+"."+MethodIImsServiceControllerGetSipTransport, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImsServiceController+"."+MethodIImsServiceControllerGetSipTransport, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsServiceController+"."+MethodIImsServiceControllerGetSipTransport, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIImsServiceController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsServiceController, MethodIImsServiceControllerGetSipTransport)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(slotId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsServiceController+"."+MethodIImsServiceControllerGetSipTransport, _di, _err)
 				}
 			case 0:
@@ -1001,13 +996,7 @@ func (p *ImsServiceControllerProxy) GetSipTransport(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsServiceController, MethodIImsServiceControllerGetSipTransport)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsServiceController, MethodIImsServiceControllerGetSipTransport, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1051,6 +1040,14 @@ func (p *ImsServiceControllerProxy) EnableIms(
 	slotId int32,
 	subId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsServiceController, MethodIImsServiceControllerEnableIms)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsServiceController+"."+MethodIImsServiceControllerEnableIms, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsServiceController+"."+MethodIImsServiceControllerEnableIms, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1058,21 +1055,14 @@ func (p *ImsServiceControllerProxy) EnableIms(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsServiceController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsServiceController, MethodIImsServiceControllerEnableIms)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(slotId)
 		_data.WriteInt32(subId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsServiceController+"."+MethodIImsServiceControllerEnableIms, _di, _err)
 				}
 			case 0:
@@ -1082,13 +1072,7 @@ func (p *ImsServiceControllerProxy) EnableIms(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsServiceController, MethodIImsServiceControllerEnableIms)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsServiceController, MethodIImsServiceControllerEnableIms, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1105,6 +1089,14 @@ func (p *ImsServiceControllerProxy) DisableIms(
 	slotId int32,
 	subId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsServiceController, MethodIImsServiceControllerDisableIms)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsServiceController+"."+MethodIImsServiceControllerDisableIms, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsServiceController+"."+MethodIImsServiceControllerDisableIms, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1112,21 +1104,14 @@ func (p *ImsServiceControllerProxy) DisableIms(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsServiceController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsServiceController, MethodIImsServiceControllerDisableIms)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(slotId)
 		_data.WriteInt32(subId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsServiceController+"."+MethodIImsServiceControllerDisableIms, _di, _err)
 				}
 			case 0:
@@ -1136,13 +1121,7 @@ func (p *ImsServiceControllerProxy) DisableIms(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsServiceController, MethodIImsServiceControllerDisableIms)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsServiceController, MethodIImsServiceControllerDisableIms, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1159,6 +1138,14 @@ func (p *ImsServiceControllerProxy) ResetIms(
 	slotId int32,
 	subId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsServiceController, MethodIImsServiceControllerResetIms)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsServiceController+"."+MethodIImsServiceControllerResetIms, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsServiceController+"."+MethodIImsServiceControllerResetIms, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1166,21 +1153,14 @@ func (p *ImsServiceControllerProxy) ResetIms(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsServiceController)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsServiceController, MethodIImsServiceControllerResetIms)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(slotId)
 		_data.WriteInt32(subId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsServiceController+"."+MethodIImsServiceControllerResetIms, _di, _err)
 				}
 			case 0:
@@ -1190,13 +1170,7 @@ func (p *ImsServiceControllerProxy) ResetIms(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsServiceController, MethodIImsServiceControllerResetIms)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsServiceController, MethodIImsServiceControllerResetIms, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1216,9 +1190,61 @@ type ImsServiceControllerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ImsServiceControllerStub)(nil)
+var _ binder.MethodResolver = (*ImsServiceControllerStub)(nil)
 
 func (s *ImsServiceControllerStub) Descriptor() string {
 	return DescriptorIImsServiceController
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ImsServiceControllerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIImsServiceController {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIImsServiceController, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIImsServiceControllerSetListener:
+		return binder.MethodMetadata{Code: TransactionIImsServiceControllerSetListener, Signature: []string{"Landroid/telephony/ims/aidl/IImsServiceControllerListener;"}}, nil
+	case MethodIImsServiceControllerCreateMmTelFeature:
+		return binder.MethodMetadata{Code: TransactionIImsServiceControllerCreateMmTelFeature, Signature: []string{"I", "I"}}, nil
+	case MethodIImsServiceControllerCreateEmergencyOnlyMmTelFeature:
+		return binder.MethodMetadata{Code: TransactionIImsServiceControllerCreateEmergencyOnlyMmTelFeature, Signature: []string{"I"}}, nil
+	case MethodIImsServiceControllerCreateRcsFeature:
+		return binder.MethodMetadata{Code: TransactionIImsServiceControllerCreateRcsFeature, Signature: []string{"I", "I"}}, nil
+	case MethodIImsServiceControllerQuerySupportedImsFeatures:
+		return binder.MethodMetadata{Code: TransactionIImsServiceControllerQuerySupportedImsFeatures, Signature: []string{}}, nil
+	case MethodIImsServiceControllerGetImsServiceCapabilities:
+		return binder.MethodMetadata{Code: TransactionIImsServiceControllerGetImsServiceCapabilities, Signature: []string{}}, nil
+	case MethodIImsServiceControllerAddFeatureStatusCallback:
+		return binder.MethodMetadata{Code: TransactionIImsServiceControllerAddFeatureStatusCallback, Signature: []string{"I", "I", "Lcom/android/ims/internal/IImsFeatureStatusCallback;"}}, nil
+	case MethodIImsServiceControllerRemoveFeatureStatusCallback:
+		return binder.MethodMetadata{Code: TransactionIImsServiceControllerRemoveFeatureStatusCallback, Signature: []string{"I", "I", "Lcom/android/ims/internal/IImsFeatureStatusCallback;"}}, nil
+	case MethodIImsServiceControllerNotifyImsServiceReadyForFeatureCreation:
+		return binder.MethodMetadata{Code: TransactionIImsServiceControllerNotifyImsServiceReadyForFeatureCreation, Signature: []string{}}, nil
+	case MethodIImsServiceControllerRemoveImsFeature:
+		return binder.MethodMetadata{Code: TransactionIImsServiceControllerRemoveImsFeature, Signature: []string{"I", "I", "Z"}}, nil
+	case MethodIImsServiceControllerGetConfig:
+		return binder.MethodMetadata{Code: TransactionIImsServiceControllerGetConfig, Signature: []string{"I", "I"}}, nil
+	case MethodIImsServiceControllerGetRegistration:
+		return binder.MethodMetadata{Code: TransactionIImsServiceControllerGetRegistration, Signature: []string{"I", "I"}}, nil
+	case MethodIImsServiceControllerGetSipTransport:
+		return binder.MethodMetadata{Code: TransactionIImsServiceControllerGetSipTransport, Signature: []string{"I"}}, nil
+	case MethodIImsServiceControllerEnableIms:
+		return binder.MethodMetadata{Code: TransactionIImsServiceControllerEnableIms, Signature: []string{"I", "I"}}, nil
+	case MethodIImsServiceControllerDisableIms:
+		return binder.MethodMetadata{Code: TransactionIImsServiceControllerDisableIms, Signature: []string{"I", "I"}}, nil
+	case MethodIImsServiceControllerResetIms:
+		return binder.MethodMetadata{Code: TransactionIImsServiceControllerResetIms, Signature: []string{"I", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ImsServiceControllerStub) OnTransaction(

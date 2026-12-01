@@ -59,6 +59,14 @@ func (p *DropBoxManagerServiceProxy) AddData(
 	data []byte,
 	flags int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceAddData)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceAddData, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "[B", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceAddData, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -66,23 +74,15 @@ func (p *DropBoxManagerServiceProxy) AddData(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDropBoxManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceAddData)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"[B",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(tag)
 		_data.WriteByteArray(data)
 		_data.WriteInt32(flags)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceAddData, _di, _err)
 				}
 			case 0:
@@ -94,13 +94,7 @@ func (p *DropBoxManagerServiceProxy) AddData(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceAddData)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceAddData, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -129,6 +123,14 @@ func (p *DropBoxManagerServiceProxy) AddFile(
 	fd int32,
 	flags int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceAddFile)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceAddFile, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/os/ParcelFileDescriptor;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceAddFile, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -136,23 +138,15 @@ func (p *DropBoxManagerServiceProxy) AddFile(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDropBoxManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceAddFile)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/os/ParcelFileDescriptor;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(tag)
 		_data.WriteParcelFileDescriptor(fd)
 		_data.WriteInt32(flags)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceAddFile, _di, _err)
 				}
 			case 0:
@@ -164,13 +158,7 @@ func (p *DropBoxManagerServiceProxy) AddFile(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceAddFile)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceAddFile, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -197,6 +185,14 @@ func (p *DropBoxManagerServiceProxy) IsTagEnabled(
 	ctx context.Context,
 	tag string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceIsTagEnabled)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceIsTagEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceIsTagEnabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -204,19 +200,13 @@ func (p *DropBoxManagerServiceProxy) IsTagEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDropBoxManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceIsTagEnabled)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(tag)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceIsTagEnabled, _di, _err)
 				}
 			case 0:
@@ -224,13 +214,7 @@ func (p *DropBoxManagerServiceProxy) IsTagEnabled(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceIsTagEnabled)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceIsTagEnabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -264,6 +248,14 @@ func (p *DropBoxManagerServiceProxy) GetNextEntry(
 	millis int64,
 	packageName string,
 ) (_result types.DropBoxManagerEntry, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceGetNextEntry)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceGetNextEntry, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "J", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceGetNextEntry, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -271,23 +263,15 @@ func (p *DropBoxManagerServiceProxy) GetNextEntry(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDropBoxManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceGetNextEntry)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"J",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(tag)
 		_data.WriteInt64(millis)
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceGetNextEntry, _di, _err)
 				}
 			case 0:
@@ -299,13 +283,7 @@ func (p *DropBoxManagerServiceProxy) GetNextEntry(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceGetNextEntry)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceGetNextEntry, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -344,6 +322,14 @@ func (p *DropBoxManagerServiceProxy) GetNextEntryWithAttribution(
 	millis int64,
 	packageName string,
 ) (_result types.DropBoxManagerEntry, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceGetNextEntryWithAttribution)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceGetNextEntryWithAttribution, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "J", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceGetNextEntryWithAttribution, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -352,25 +338,16 @@ func (p *DropBoxManagerServiceProxy) GetNextEntryWithAttribution(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDropBoxManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceGetNextEntryWithAttribution)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"J",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(tag)
 		_data.WriteInt64(millis)
 		_data.WriteString16(packageName)
 		_data.WriteString16(_identity.AttributionTag)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDropBoxManagerService+"."+MethodIDropBoxManagerServiceGetNextEntryWithAttribution, _di, _err)
 				}
 			case 0:
@@ -384,13 +361,7 @@ func (p *DropBoxManagerServiceProxy) GetNextEntryWithAttribution(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceGetNextEntryWithAttribution)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDropBoxManagerService, MethodIDropBoxManagerServiceGetNextEntryWithAttribution, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -431,9 +402,39 @@ type DropBoxManagerServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*DropBoxManagerServiceStub)(nil)
+var _ binder.MethodResolver = (*DropBoxManagerServiceStub)(nil)
 
 func (s *DropBoxManagerServiceStub) Descriptor() string {
 	return DescriptorIDropBoxManagerService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*DropBoxManagerServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIDropBoxManagerService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIDropBoxManagerService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIDropBoxManagerServiceAddData:
+		return binder.MethodMetadata{Code: TransactionIDropBoxManagerServiceAddData, Signature: []string{"Ljava/lang/String;", "[B", "I"}}, nil
+	case MethodIDropBoxManagerServiceAddFile:
+		return binder.MethodMetadata{Code: TransactionIDropBoxManagerServiceAddFile, Signature: []string{"Ljava/lang/String;", "Landroid/os/ParcelFileDescriptor;", "I"}}, nil
+	case MethodIDropBoxManagerServiceIsTagEnabled:
+		return binder.MethodMetadata{Code: TransactionIDropBoxManagerServiceIsTagEnabled, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIDropBoxManagerServiceGetNextEntry:
+		return binder.MethodMetadata{Code: TransactionIDropBoxManagerServiceGetNextEntry, Signature: []string{"Ljava/lang/String;", "J", "Ljava/lang/String;"}}, nil
+	case MethodIDropBoxManagerServiceGetNextEntryWithAttribution:
+		return binder.MethodMetadata{Code: TransactionIDropBoxManagerServiceGetNextEntryWithAttribution, Signature: []string{"Ljava/lang/String;", "J", "Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *DropBoxManagerServiceStub) OnTransaction(

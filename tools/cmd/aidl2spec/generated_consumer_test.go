@@ -135,6 +135,10 @@ func (b *localBinder) ResolveCode(_ context.Context, _ string, method string) (b
 		return binder.FirstCallTransaction, nil
 	}
 }
+func (b *localBinder) ResolveMethod(ctx context.Context, descriptor binder.Descriptor, method binder.MethodName) (binder.MethodMetadata, error) {
+ code, err := b.ResolveCode(ctx, string(descriptor), string(method))
+ return binder.MethodMetadata{Code: code}, err
+}
 func (b *localBinder) Transport() binder.VersionAwareTransport { return nil }
 func (b *localBinder) Transact(ctx context.Context, code binder.TransactionCode, _ binder.TransactionFlags, data *parcel.Parcel) (*parcel.Parcel, error) {
 	data.SetPosition(0)

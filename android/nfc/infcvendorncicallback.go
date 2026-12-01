@@ -49,6 +49,14 @@ func (p *NfcVendorNciCallbackProxy) OnVendorResponseReceived(
 	oid int32,
 	payload []byte,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINfcVendorNciCallback, MethodINfcVendorNciCallbackOnVendorResponseReceived)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINfcVendorNciCallback+"."+MethodINfcVendorNciCallbackOnVendorResponseReceived, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINfcVendorNciCallback+"."+MethodINfcVendorNciCallbackOnVendorResponseReceived, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -56,23 +64,15 @@ func (p *NfcVendorNciCallbackProxy) OnVendorResponseReceived(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINfcVendorNciCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcVendorNciCallback, MethodINfcVendorNciCallbackOnVendorResponseReceived)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(gid)
 		_data.WriteInt32(oid)
 		_data.WriteByteArray(payload)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINfcVendorNciCallback+"."+MethodINfcVendorNciCallbackOnVendorResponseReceived, _di, _err)
 				}
 			case 0:
@@ -84,13 +84,7 @@ func (p *NfcVendorNciCallbackProxy) OnVendorResponseReceived(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcVendorNciCallback, MethodINfcVendorNciCallbackOnVendorResponseReceived)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINfcVendorNciCallback, MethodINfcVendorNciCallbackOnVendorResponseReceived, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -108,6 +102,14 @@ func (p *NfcVendorNciCallbackProxy) OnVendorNotificationReceived(
 	oid int32,
 	payload []byte,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINfcVendorNciCallback, MethodINfcVendorNciCallbackOnVendorNotificationReceived)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINfcVendorNciCallback+"."+MethodINfcVendorNciCallbackOnVendorNotificationReceived, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINfcVendorNciCallback+"."+MethodINfcVendorNciCallbackOnVendorNotificationReceived, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -115,23 +117,15 @@ func (p *NfcVendorNciCallbackProxy) OnVendorNotificationReceived(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINfcVendorNciCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcVendorNciCallback, MethodINfcVendorNciCallbackOnVendorNotificationReceived)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(gid)
 		_data.WriteInt32(oid)
 		_data.WriteByteArray(payload)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINfcVendorNciCallback+"."+MethodINfcVendorNciCallbackOnVendorNotificationReceived, _di, _err)
 				}
 			case 0:
@@ -143,13 +137,7 @@ func (p *NfcVendorNciCallbackProxy) OnVendorNotificationReceived(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINfcVendorNciCallback, MethodINfcVendorNciCallbackOnVendorNotificationReceived)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINfcVendorNciCallback, MethodINfcVendorNciCallbackOnVendorNotificationReceived, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -169,9 +157,33 @@ type NfcVendorNciCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*NfcVendorNciCallbackStub)(nil)
+var _ binder.MethodResolver = (*NfcVendorNciCallbackStub)(nil)
 
 func (s *NfcVendorNciCallbackStub) Descriptor() string {
 	return DescriptorINfcVendorNciCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*NfcVendorNciCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorINfcVendorNciCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorINfcVendorNciCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodINfcVendorNciCallbackOnVendorResponseReceived:
+		return binder.MethodMetadata{Code: TransactionINfcVendorNciCallbackOnVendorResponseReceived, Signature: []string{"I", "I", "[B"}}, nil
+	case MethodINfcVendorNciCallbackOnVendorNotificationReceived:
+		return binder.MethodMetadata{Code: TransactionINfcVendorNciCallbackOnVendorNotificationReceived, Signature: []string{"I", "I", "[B"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *NfcVendorNciCallbackStub) OnTransaction(

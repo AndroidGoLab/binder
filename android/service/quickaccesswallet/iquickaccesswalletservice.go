@@ -60,25 +60,27 @@ func (p *QuickAccessWalletServiceProxy) OnWalletCardsRequested(
 	request GetWalletCardsRequest,
 	callback IQuickAccessWalletServiceCallbacks,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIQuickAccessWalletService, MethodIQuickAccessWalletServiceOnWalletCardsRequested)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIQuickAccessWalletService+"."+MethodIQuickAccessWalletServiceOnWalletCardsRequested, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/quickaccesswallet/GetWalletCardsRequest;", "Landroid/service/quickaccesswallet/IQuickAccessWalletServiceCallbacks;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIQuickAccessWalletService+"."+MethodIQuickAccessWalletServiceOnWalletCardsRequested, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQuickAccessWalletService+"."+MethodIQuickAccessWalletServiceOnWalletCardsRequested, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIQuickAccessWalletService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIQuickAccessWalletService, MethodIQuickAccessWalletServiceOnWalletCardsRequested)
-	_compiledDescs := []string{
-		"Landroid/service/quickaccesswallet/GetWalletCardsRequest;",
-		"Landroid/service/quickaccesswallet/IQuickAccessWalletServiceCallbacks;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -87,11 +89,10 @@ func (p *QuickAccessWalletServiceProxy) OnWalletCardsRequested(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIQuickAccessWalletService+"."+MethodIQuickAccessWalletServiceOnWalletCardsRequested, _di, _err)
 				}
 			case 0:
@@ -106,13 +107,7 @@ func (p *QuickAccessWalletServiceProxy) OnWalletCardsRequested(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQuickAccessWalletService, MethodIQuickAccessWalletServiceOnWalletCardsRequested)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQuickAccessWalletService, MethodIQuickAccessWalletServiceOnWalletCardsRequested, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -128,6 +123,14 @@ func (p *QuickAccessWalletServiceProxy) OnWalletCardSelected(
 	ctx context.Context,
 	request SelectWalletCardRequest,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIQuickAccessWalletService, MethodIQuickAccessWalletServiceOnWalletCardSelected)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIQuickAccessWalletService+"."+MethodIQuickAccessWalletServiceOnWalletCardSelected, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/quickaccesswallet/SelectWalletCardRequest;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIQuickAccessWalletService+"."+MethodIQuickAccessWalletServiceOnWalletCardSelected, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -135,22 +138,16 @@ func (p *QuickAccessWalletServiceProxy) OnWalletCardSelected(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIQuickAccessWalletService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIQuickAccessWalletService, MethodIQuickAccessWalletServiceOnWalletCardSelected)
-	_compiledDescs := []string{
-		"Landroid/service/quickaccesswallet/SelectWalletCardRequest;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIQuickAccessWalletService+"."+MethodIQuickAccessWalletServiceOnWalletCardSelected, _di, _err)
 				}
 			case 0:
@@ -161,13 +158,7 @@ func (p *QuickAccessWalletServiceProxy) OnWalletCardSelected(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQuickAccessWalletService, MethodIQuickAccessWalletServiceOnWalletCardSelected)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQuickAccessWalletService, MethodIQuickAccessWalletServiceOnWalletCardSelected, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -182,6 +173,14 @@ func (p *QuickAccessWalletServiceProxy) OnWalletCardSelected(
 func (p *QuickAccessWalletServiceProxy) OnWalletDismissed(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIQuickAccessWalletService, MethodIQuickAccessWalletServiceOnWalletDismissed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIQuickAccessWalletService+"."+MethodIQuickAccessWalletServiceOnWalletDismissed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIQuickAccessWalletService+"."+MethodIQuickAccessWalletServiceOnWalletDismissed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -189,13 +188,18 @@ func (p *QuickAccessWalletServiceProxy) OnWalletDismissed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIQuickAccessWalletService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQuickAccessWalletService, MethodIQuickAccessWalletServiceOnWalletDismissed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQuickAccessWalletService, MethodIQuickAccessWalletServiceOnWalletDismissed, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIQuickAccessWalletService+"."+MethodIQuickAccessWalletServiceOnWalletDismissed, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -212,25 +216,27 @@ func (p *QuickAccessWalletServiceProxy) RegisterWalletServiceEventListener(
 	request WalletServiceEventListenerRequest,
 	callback IQuickAccessWalletServiceCallbacks,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIQuickAccessWalletService, MethodIQuickAccessWalletServiceRegisterWalletServiceEventListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIQuickAccessWalletService+"."+MethodIQuickAccessWalletServiceRegisterWalletServiceEventListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/quickaccesswallet/WalletServiceEventListenerRequest;", "Landroid/service/quickaccesswallet/IQuickAccessWalletServiceCallbacks;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIQuickAccessWalletService+"."+MethodIQuickAccessWalletServiceRegisterWalletServiceEventListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQuickAccessWalletService+"."+MethodIQuickAccessWalletServiceRegisterWalletServiceEventListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIQuickAccessWalletService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIQuickAccessWalletService, MethodIQuickAccessWalletServiceRegisterWalletServiceEventListener)
-	_compiledDescs := []string{
-		"Landroid/service/quickaccesswallet/WalletServiceEventListenerRequest;",
-		"Landroid/service/quickaccesswallet/IQuickAccessWalletServiceCallbacks;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -239,11 +245,10 @@ func (p *QuickAccessWalletServiceProxy) RegisterWalletServiceEventListener(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIQuickAccessWalletService+"."+MethodIQuickAccessWalletServiceRegisterWalletServiceEventListener, _di, _err)
 				}
 			case 0:
@@ -258,13 +263,7 @@ func (p *QuickAccessWalletServiceProxy) RegisterWalletServiceEventListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQuickAccessWalletService, MethodIQuickAccessWalletServiceRegisterWalletServiceEventListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQuickAccessWalletService, MethodIQuickAccessWalletServiceRegisterWalletServiceEventListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -280,6 +279,14 @@ func (p *QuickAccessWalletServiceProxy) UnregisterWalletServiceEventListener(
 	ctx context.Context,
 	request WalletServiceEventListenerRequest,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIQuickAccessWalletService, MethodIQuickAccessWalletServiceUnregisterWalletServiceEventListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIQuickAccessWalletService+"."+MethodIQuickAccessWalletServiceUnregisterWalletServiceEventListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/quickaccesswallet/WalletServiceEventListenerRequest;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIQuickAccessWalletService+"."+MethodIQuickAccessWalletServiceUnregisterWalletServiceEventListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -287,22 +294,16 @@ func (p *QuickAccessWalletServiceProxy) UnregisterWalletServiceEventListener(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIQuickAccessWalletService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIQuickAccessWalletService, MethodIQuickAccessWalletServiceUnregisterWalletServiceEventListener)
-	_compiledDescs := []string{
-		"Landroid/service/quickaccesswallet/WalletServiceEventListenerRequest;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIQuickAccessWalletService+"."+MethodIQuickAccessWalletServiceUnregisterWalletServiceEventListener, _di, _err)
 				}
 			case 0:
@@ -313,13 +314,7 @@ func (p *QuickAccessWalletServiceProxy) UnregisterWalletServiceEventListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQuickAccessWalletService, MethodIQuickAccessWalletServiceUnregisterWalletServiceEventListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQuickAccessWalletService, MethodIQuickAccessWalletServiceUnregisterWalletServiceEventListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -335,33 +330,35 @@ func (p *QuickAccessWalletServiceProxy) OnTargetActivityIntentRequested(
 	ctx context.Context,
 	callbacks IQuickAccessWalletServiceCallbacks,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIQuickAccessWalletService, MethodIQuickAccessWalletServiceOnTargetActivityIntentRequested)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIQuickAccessWalletService+"."+MethodIQuickAccessWalletServiceOnTargetActivityIntentRequested, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/quickaccesswallet/IQuickAccessWalletServiceCallbacks;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIQuickAccessWalletService+"."+MethodIQuickAccessWalletServiceOnTargetActivityIntentRequested, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQuickAccessWalletService+"."+MethodIQuickAccessWalletServiceOnTargetActivityIntentRequested, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIQuickAccessWalletService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIQuickAccessWalletService, MethodIQuickAccessWalletServiceOnTargetActivityIntentRequested)
-	_compiledDescs := []string{
-		"Landroid/service/quickaccesswallet/IQuickAccessWalletServiceCallbacks;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbacks), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIQuickAccessWalletService+"."+MethodIQuickAccessWalletServiceOnTargetActivityIntentRequested, _di, _err)
 				}
 			case 0:
@@ -371,13 +368,7 @@ func (p *QuickAccessWalletServiceProxy) OnTargetActivityIntentRequested(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQuickAccessWalletService, MethodIQuickAccessWalletServiceOnTargetActivityIntentRequested)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQuickAccessWalletService, MethodIQuickAccessWalletServiceOnTargetActivityIntentRequested, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -397,9 +388,41 @@ type QuickAccessWalletServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*QuickAccessWalletServiceStub)(nil)
+var _ binder.MethodResolver = (*QuickAccessWalletServiceStub)(nil)
 
 func (s *QuickAccessWalletServiceStub) Descriptor() string {
 	return DescriptorIQuickAccessWalletService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*QuickAccessWalletServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIQuickAccessWalletService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIQuickAccessWalletService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIQuickAccessWalletServiceOnWalletCardsRequested:
+		return binder.MethodMetadata{Code: TransactionIQuickAccessWalletServiceOnWalletCardsRequested, Signature: []string{"Landroid/service/quickaccesswallet/GetWalletCardsRequest;", "Landroid/service/quickaccesswallet/IQuickAccessWalletServiceCallbacks;"}}, nil
+	case MethodIQuickAccessWalletServiceOnWalletCardSelected:
+		return binder.MethodMetadata{Code: TransactionIQuickAccessWalletServiceOnWalletCardSelected, Signature: []string{"Landroid/service/quickaccesswallet/SelectWalletCardRequest;"}}, nil
+	case MethodIQuickAccessWalletServiceOnWalletDismissed:
+		return binder.MethodMetadata{Code: TransactionIQuickAccessWalletServiceOnWalletDismissed, Signature: []string{}}, nil
+	case MethodIQuickAccessWalletServiceRegisterWalletServiceEventListener:
+		return binder.MethodMetadata{Code: TransactionIQuickAccessWalletServiceRegisterWalletServiceEventListener, Signature: []string{"Landroid/service/quickaccesswallet/WalletServiceEventListenerRequest;", "Landroid/service/quickaccesswallet/IQuickAccessWalletServiceCallbacks;"}}, nil
+	case MethodIQuickAccessWalletServiceUnregisterWalletServiceEventListener:
+		return binder.MethodMetadata{Code: TransactionIQuickAccessWalletServiceUnregisterWalletServiceEventListener, Signature: []string{"Landroid/service/quickaccesswallet/WalletServiceEventListenerRequest;"}}, nil
+	case MethodIQuickAccessWalletServiceOnTargetActivityIntentRequested:
+		return binder.MethodMetadata{Code: TransactionIQuickAccessWalletServiceOnTargetActivityIntentRequested, Signature: []string{"Landroid/service/quickaccesswallet/IQuickAccessWalletServiceCallbacks;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *QuickAccessWalletServiceStub) OnTransaction(

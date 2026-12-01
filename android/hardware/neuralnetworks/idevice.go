@@ -83,27 +83,27 @@ func (p *DeviceProxy) Allocate(
 	inputRoles []BufferRole,
 	outputRoles []BufferRole,
 ) (_result DeviceBuffer, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDevice, MethodIDeviceAllocate, binder.MethodMetadata{Code: TransactionIDeviceAllocate, Signature: []string{"Landroid/hardware/neuralnetworks/BufferDesc;", "[Landroid/hardware/neuralnetworks/IPreparedModelParcel;", "[Landroid/hardware/neuralnetworks/BufferRole;", "[Landroid/hardware/neuralnetworks/BufferRole;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevice+"."+MethodIDeviceAllocate, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/neuralnetworks/BufferDesc;", "[Landroid/hardware/neuralnetworks/IPreparedModelParcel;", "[Landroid/hardware/neuralnetworks/BufferRole;", "[Landroid/hardware/neuralnetworks/BufferRole;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDevice+"."+MethodIDeviceAllocate, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevice+"."+MethodIDeviceAllocate, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIDevice)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDevice, MethodIDeviceAllocate)
-	_compiledDescs := []string{
-		"Landroid/hardware/neuralnetworks/BufferDesc;",
-		"[Landroid/hardware/neuralnetworks/IPreparedModelParcel;",
-		"[Landroid/hardware/neuralnetworks/BufferRole;",
-		"[Landroid/hardware/neuralnetworks/BufferRole;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := desc.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -136,11 +136,10 @@ func (p *DeviceProxy) Allocate(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevice+"."+MethodIDeviceAllocate, _di, _err)
 				}
 			case 0:
@@ -181,13 +180,7 @@ func (p *DeviceProxy) Allocate(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDevice, MethodIDeviceAllocate, TransactionIDeviceAllocate)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevice, MethodIDeviceAllocate, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -231,6 +224,14 @@ func (p *DeviceProxy) Allocate(
 func (p *DeviceProxy) GetCapabilities(
 	ctx context.Context,
 ) (_result Capabilities, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDevice, MethodIDeviceGetCapabilities, binder.MethodMetadata{Code: TransactionIDeviceGetCapabilities, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevice+"."+MethodIDeviceGetCapabilities, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDevice+"."+MethodIDeviceGetCapabilities, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -238,13 +239,18 @@ func (p *DeviceProxy) GetCapabilities(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevice)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDevice, MethodIDeviceGetCapabilities, TransactionIDeviceGetCapabilities)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevice, MethodIDeviceGetCapabilities, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevice+"."+MethodIDeviceGetCapabilities, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -280,6 +286,14 @@ func (p *DeviceProxy) GetCapabilities(
 func (p *DeviceProxy) GetNumberOfCacheFilesNeeded(
 	ctx context.Context,
 ) (_result NumberOfCacheFiles, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDevice, MethodIDeviceGetNumberOfCacheFilesNeeded, binder.MethodMetadata{Code: TransactionIDeviceGetNumberOfCacheFilesNeeded, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevice+"."+MethodIDeviceGetNumberOfCacheFilesNeeded, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDevice+"."+MethodIDeviceGetNumberOfCacheFilesNeeded, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -287,13 +301,18 @@ func (p *DeviceProxy) GetNumberOfCacheFilesNeeded(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevice)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDevice, MethodIDeviceGetNumberOfCacheFilesNeeded, TransactionIDeviceGetNumberOfCacheFilesNeeded)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevice, MethodIDeviceGetNumberOfCacheFilesNeeded, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevice+"."+MethodIDeviceGetNumberOfCacheFilesNeeded, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -329,6 +348,14 @@ func (p *DeviceProxy) GetNumberOfCacheFilesNeeded(
 func (p *DeviceProxy) GetSupportedExtensions(
 	ctx context.Context,
 ) (_result []Extension, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDevice, MethodIDeviceGetSupportedExtensions, binder.MethodMetadata{Code: TransactionIDeviceGetSupportedExtensions, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevice+"."+MethodIDeviceGetSupportedExtensions, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDevice+"."+MethodIDeviceGetSupportedExtensions, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -336,13 +363,18 @@ func (p *DeviceProxy) GetSupportedExtensions(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevice)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDevice, MethodIDeviceGetSupportedExtensions, TransactionIDeviceGetSupportedExtensions)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevice, MethodIDeviceGetSupportedExtensions, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevice+"."+MethodIDeviceGetSupportedExtensions, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -392,6 +424,14 @@ func (p *DeviceProxy) GetSupportedOperations(
 	ctx context.Context,
 	model Model,
 ) (_result []bool, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDevice, MethodIDeviceGetSupportedOperations, binder.MethodMetadata{Code: TransactionIDeviceGetSupportedOperations, Signature: []string{"Landroid/hardware/neuralnetworks/Model;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevice+"."+MethodIDeviceGetSupportedOperations, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/neuralnetworks/Model;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDevice+"."+MethodIDeviceGetSupportedOperations, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -399,22 +439,16 @@ func (p *DeviceProxy) GetSupportedOperations(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevice)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDevice, MethodIDeviceGetSupportedOperations)
-	_compiledDescs := []string{
-		"Landroid/hardware/neuralnetworks/Model;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := model.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevice+"."+MethodIDeviceGetSupportedOperations, _di, _err)
 				}
 			case 0:
@@ -425,13 +459,7 @@ func (p *DeviceProxy) GetSupportedOperations(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDevice, MethodIDeviceGetSupportedOperations, TransactionIDeviceGetSupportedOperations)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevice, MethodIDeviceGetSupportedOperations, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -475,6 +503,14 @@ func (p *DeviceProxy) GetSupportedOperations(
 func (p *DeviceProxy) GetType(
 	ctx context.Context,
 ) (_result DeviceType, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDevice, MethodIDeviceGetType, binder.MethodMetadata{Code: TransactionIDeviceGetType, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevice+"."+MethodIDeviceGetType, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDevice+"."+MethodIDeviceGetType, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -482,13 +518,18 @@ func (p *DeviceProxy) GetType(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevice)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDevice, MethodIDeviceGetType, TransactionIDeviceGetType)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevice, MethodIDeviceGetType, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevice+"."+MethodIDeviceGetType, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -520,6 +561,14 @@ func (p *DeviceProxy) GetType(
 func (p *DeviceProxy) GetVersionString(
 	ctx context.Context,
 ) (_result string, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDevice, MethodIDeviceGetVersionString, binder.MethodMetadata{Code: TransactionIDeviceGetVersionString, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDevice+"."+MethodIDeviceGetVersionString, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDevice+"."+MethodIDeviceGetVersionString, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -527,13 +576,18 @@ func (p *DeviceProxy) GetVersionString(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDevice)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDevice, MethodIDeviceGetVersionString, TransactionIDeviceGetVersionString)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDevice, MethodIDeviceGetVersionString, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevice+"."+MethodIDeviceGetVersionString, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -572,31 +626,27 @@ func (p *DeviceProxy) PrepareModel(
 	token []byte,
 	callback IPreparedModelCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDevice, MethodIDevicePrepareModel, binder.MethodMetadata{Code: TransactionIDevicePrepareModel, Signature: []string{"Landroid/hardware/neuralnetworks/Model;", "I", "I", "J", "[Landroid/os/ParcelFileDescriptor;", "[Landroid/os/ParcelFileDescriptor;", "[B", "Landroid/hardware/neuralnetworks/IPreparedModelCallback;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDevice+"."+MethodIDevicePrepareModel, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/neuralnetworks/Model;", "I", "I", "J", "[Landroid/os/ParcelFileDescriptor;", "[Landroid/os/ParcelFileDescriptor;", "[B", "Landroid/hardware/neuralnetworks/IPreparedModelCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDevice+"."+MethodIDevicePrepareModel, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevice+"."+MethodIDevicePrepareModel, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIDevice)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDevice, MethodIDevicePrepareModel)
-	_compiledDescs := []string{
-		"Landroid/hardware/neuralnetworks/Model;",
-		"I",
-		"I",
-		"J",
-		"[Landroid/os/ParcelFileDescriptor;",
-		"[Landroid/os/ParcelFileDescriptor;",
-		"[B",
-		"Landroid/hardware/neuralnetworks/IPreparedModelCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := model.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -625,11 +675,10 @@ func (p *DeviceProxy) PrepareModel(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevice+"."+MethodIDevicePrepareModel, _di, _err)
 				}
 			case 0:
@@ -670,13 +719,7 @@ func (p *DeviceProxy) PrepareModel(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDevice, MethodIDevicePrepareModel, TransactionIDevicePrepareModel)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevice, MethodIDevicePrepareModel, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -715,28 +758,27 @@ func (p *DeviceProxy) PrepareModelFromCache(
 	token []byte,
 	callback IPreparedModelCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDevice, MethodIDevicePrepareModelFromCache, binder.MethodMetadata{Code: TransactionIDevicePrepareModelFromCache, Signature: []string{"J", "[Landroid/os/ParcelFileDescriptor;", "[Landroid/os/ParcelFileDescriptor;", "[B", "Landroid/hardware/neuralnetworks/IPreparedModelCallback;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDevice+"."+MethodIDevicePrepareModelFromCache, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "[Landroid/os/ParcelFileDescriptor;", "[Landroid/os/ParcelFileDescriptor;", "[B", "Landroid/hardware/neuralnetworks/IPreparedModelCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDevice+"."+MethodIDevicePrepareModelFromCache, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevice+"."+MethodIDevicePrepareModelFromCache, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIDevice)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDevice, MethodIDevicePrepareModelFromCache)
-	_compiledDescs := []string{
-		"J",
-		"[Landroid/os/ParcelFileDescriptor;",
-		"[Landroid/os/ParcelFileDescriptor;",
-		"[B",
-		"Landroid/hardware/neuralnetworks/IPreparedModelCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(deadlineNs)
 		{
 			_data.WriteInt32(int32(len(modelCache)))
@@ -759,11 +801,10 @@ func (p *DeviceProxy) PrepareModelFromCache(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevice+"."+MethodIDevicePrepareModelFromCache, _di, _err)
 				}
 			case 0:
@@ -795,13 +836,7 @@ func (p *DeviceProxy) PrepareModelFromCache(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDevice, MethodIDevicePrepareModelFromCache, TransactionIDevicePrepareModelFromCache)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevice, MethodIDevicePrepareModelFromCache, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -838,26 +873,27 @@ func (p *DeviceProxy) PrepareModelWithConfig(
 	config PrepareModelConfig,
 	callback IPreparedModelCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDevice, MethodIDevicePrepareModelWithConfig, binder.MethodMetadata{Code: TransactionIDevicePrepareModelWithConfig, Signature: []string{"Landroid/hardware/neuralnetworks/Model;", "Landroid/hardware/neuralnetworks/PrepareModelConfig;", "Landroid/hardware/neuralnetworks/IPreparedModelCallback;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDevice+"."+MethodIDevicePrepareModelWithConfig, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/neuralnetworks/Model;", "Landroid/hardware/neuralnetworks/PrepareModelConfig;", "Landroid/hardware/neuralnetworks/IPreparedModelCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDevice+"."+MethodIDevicePrepareModelWithConfig, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDevice+"."+MethodIDevicePrepareModelWithConfig, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIDevice)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDevice, MethodIDevicePrepareModelWithConfig)
-	_compiledDescs := []string{
-		"Landroid/hardware/neuralnetworks/Model;",
-		"Landroid/hardware/neuralnetworks/PrepareModelConfig;",
-		"Landroid/hardware/neuralnetworks/IPreparedModelCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := model.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -870,11 +906,10 @@ func (p *DeviceProxy) PrepareModelWithConfig(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDevice+"."+MethodIDevicePrepareModelWithConfig, _di, _err)
 				}
 			case 0:
@@ -894,13 +929,7 @@ func (p *DeviceProxy) PrepareModelWithConfig(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDevice, MethodIDevicePrepareModelWithConfig, TransactionIDevicePrepareModelWithConfig)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDevice, MethodIDevicePrepareModelWithConfig, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -939,9 +968,49 @@ type DeviceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*DeviceStub)(nil)
+var _ binder.MethodResolver = (*DeviceStub)(nil)
 
 func (s *DeviceStub) Descriptor() string {
 	return DescriptorIDevice
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*DeviceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIDevice {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIDevice, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIDeviceAllocate:
+		return binder.MethodMetadata{Code: TransactionIDeviceAllocate, Signature: []string{"Landroid/hardware/neuralnetworks/BufferDesc;", "[Landroid/hardware/neuralnetworks/IPreparedModelParcel;", "[Landroid/hardware/neuralnetworks/BufferRole;", "[Landroid/hardware/neuralnetworks/BufferRole;"}}, nil
+	case MethodIDeviceGetCapabilities:
+		return binder.MethodMetadata{Code: TransactionIDeviceGetCapabilities, Signature: []string{}}, nil
+	case MethodIDeviceGetNumberOfCacheFilesNeeded:
+		return binder.MethodMetadata{Code: TransactionIDeviceGetNumberOfCacheFilesNeeded, Signature: []string{}}, nil
+	case MethodIDeviceGetSupportedExtensions:
+		return binder.MethodMetadata{Code: TransactionIDeviceGetSupportedExtensions, Signature: []string{}}, nil
+	case MethodIDeviceGetSupportedOperations:
+		return binder.MethodMetadata{Code: TransactionIDeviceGetSupportedOperations, Signature: []string{"Landroid/hardware/neuralnetworks/Model;"}}, nil
+	case MethodIDeviceGetType:
+		return binder.MethodMetadata{Code: TransactionIDeviceGetType, Signature: []string{}}, nil
+	case MethodIDeviceGetVersionString:
+		return binder.MethodMetadata{Code: TransactionIDeviceGetVersionString, Signature: []string{}}, nil
+	case MethodIDevicePrepareModel:
+		return binder.MethodMetadata{Code: TransactionIDevicePrepareModel, Signature: []string{"Landroid/hardware/neuralnetworks/Model;", "I", "I", "J", "[Landroid/os/ParcelFileDescriptor;", "[Landroid/os/ParcelFileDescriptor;", "[B", "Landroid/hardware/neuralnetworks/IPreparedModelCallback;"}}, nil
+	case MethodIDevicePrepareModelFromCache:
+		return binder.MethodMetadata{Code: TransactionIDevicePrepareModelFromCache, Signature: []string{"J", "[Landroid/os/ParcelFileDescriptor;", "[Landroid/os/ParcelFileDescriptor;", "[B", "Landroid/hardware/neuralnetworks/IPreparedModelCallback;"}}, nil
+	case MethodIDevicePrepareModelWithConfig:
+		return binder.MethodMetadata{Code: TransactionIDevicePrepareModelWithConfig, Signature: []string{"Landroid/hardware/neuralnetworks/Model;", "Landroid/hardware/neuralnetworks/PrepareModelConfig;", "Landroid/hardware/neuralnetworks/IPreparedModelCallback;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *DeviceStub) OnTransaction(

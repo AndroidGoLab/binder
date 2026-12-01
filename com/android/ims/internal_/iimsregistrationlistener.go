@@ -78,6 +78,14 @@ var _ IImsRegistrationListener = (*ImsRegistrationListenerProxy)(nil)
 func (p *ImsRegistrationListenerProxy) RegistrationConnected(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationConnected)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationConnected, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationConnected, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -85,13 +93,18 @@ func (p *ImsRegistrationListenerProxy) RegistrationConnected(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsRegistrationListener)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationConnected)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationConnected, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationConnected, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -106,6 +119,14 @@ func (p *ImsRegistrationListenerProxy) RegistrationConnected(
 func (p *ImsRegistrationListenerProxy) RegistrationProgressing(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationProgressing)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationProgressing, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationProgressing, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -113,13 +134,18 @@ func (p *ImsRegistrationListenerProxy) RegistrationProgressing(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsRegistrationListener)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationProgressing)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationProgressing, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationProgressing, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -135,6 +161,14 @@ func (p *ImsRegistrationListenerProxy) RegistrationConnectedWithRadioTech(
 	ctx context.Context,
 	imsRadioTech int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationConnectedWithRadioTech)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationConnectedWithRadioTech, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationConnectedWithRadioTech, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -142,19 +176,13 @@ func (p *ImsRegistrationListenerProxy) RegistrationConnectedWithRadioTech(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsRegistrationListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationConnectedWithRadioTech)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(imsRadioTech)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationConnectedWithRadioTech, _di, _err)
 				}
 			case 0:
@@ -162,13 +190,7 @@ func (p *ImsRegistrationListenerProxy) RegistrationConnectedWithRadioTech(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationConnectedWithRadioTech)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationConnectedWithRadioTech, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -184,6 +206,14 @@ func (p *ImsRegistrationListenerProxy) RegistrationProgressingWithRadioTech(
 	ctx context.Context,
 	imsRadioTech int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationProgressingWithRadioTech)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationProgressingWithRadioTech, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationProgressingWithRadioTech, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -191,19 +221,13 @@ func (p *ImsRegistrationListenerProxy) RegistrationProgressingWithRadioTech(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsRegistrationListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationProgressingWithRadioTech)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(imsRadioTech)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationProgressingWithRadioTech, _di, _err)
 				}
 			case 0:
@@ -211,13 +235,7 @@ func (p *ImsRegistrationListenerProxy) RegistrationProgressingWithRadioTech(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationProgressingWithRadioTech)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationProgressingWithRadioTech, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -233,6 +251,14 @@ func (p *ImsRegistrationListenerProxy) RegistrationDisconnected(
 	ctx context.Context,
 	imsReasonInfo ims.ImsReasonInfo,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationDisconnected)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationDisconnected, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/ims/ImsReasonInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationDisconnected, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -240,22 +266,16 @@ func (p *ImsRegistrationListenerProxy) RegistrationDisconnected(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsRegistrationListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationDisconnected)
-	_compiledDescs := []string{
-		"Landroid/telephony/ims/ImsReasonInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := imsReasonInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationDisconnected, _di, _err)
 				}
 			case 0:
@@ -266,13 +286,7 @@ func (p *ImsRegistrationListenerProxy) RegistrationDisconnected(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationDisconnected)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationDisconnected, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -287,6 +301,14 @@ func (p *ImsRegistrationListenerProxy) RegistrationDisconnected(
 func (p *ImsRegistrationListenerProxy) RegistrationResumed(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationResumed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationResumed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationResumed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -294,13 +316,18 @@ func (p *ImsRegistrationListenerProxy) RegistrationResumed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsRegistrationListener)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationResumed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationResumed, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationResumed, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -315,6 +342,14 @@ func (p *ImsRegistrationListenerProxy) RegistrationResumed(
 func (p *ImsRegistrationListenerProxy) RegistrationSuspended(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationSuspended)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationSuspended, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationSuspended, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -322,13 +357,18 @@ func (p *ImsRegistrationListenerProxy) RegistrationSuspended(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsRegistrationListener)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationSuspended)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationSuspended, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationSuspended, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -345,6 +385,14 @@ func (p *ImsRegistrationListenerProxy) RegistrationServiceCapabilityChanged(
 	serviceClass int32,
 	event int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationServiceCapabilityChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationServiceCapabilityChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationServiceCapabilityChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -352,21 +400,14 @@ func (p *ImsRegistrationListenerProxy) RegistrationServiceCapabilityChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsRegistrationListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationServiceCapabilityChanged)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(serviceClass)
 		_data.WriteInt32(event)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationServiceCapabilityChanged, _di, _err)
 				}
 			case 0:
@@ -376,13 +417,7 @@ func (p *ImsRegistrationListenerProxy) RegistrationServiceCapabilityChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationServiceCapabilityChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationServiceCapabilityChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -400,6 +435,14 @@ func (p *ImsRegistrationListenerProxy) RegistrationFeatureCapabilityChanged(
 	enabledFeatures []int32,
 	disabledFeatures []int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationFeatureCapabilityChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationFeatureCapabilityChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "[I", "[I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationFeatureCapabilityChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -407,14 +450,7 @@ func (p *ImsRegistrationListenerProxy) RegistrationFeatureCapabilityChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsRegistrationListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationFeatureCapabilityChanged)
-	_compiledDescs := []string{
-		"I",
-		"[I",
-		"[I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(serviceClass)
 		if enabledFeatures == nil {
 			_data.WriteInt32(-1)
@@ -433,11 +469,10 @@ func (p *ImsRegistrationListenerProxy) RegistrationFeatureCapabilityChanged(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationFeatureCapabilityChanged, _di, _err)
 				}
 			case 0:
@@ -463,13 +498,7 @@ func (p *ImsRegistrationListenerProxy) RegistrationFeatureCapabilityChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationFeatureCapabilityChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationFeatureCapabilityChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -485,6 +514,14 @@ func (p *ImsRegistrationListenerProxy) VoiceMessageCountUpdate(
 	ctx context.Context,
 	count int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerVoiceMessageCountUpdate)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerVoiceMessageCountUpdate, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerVoiceMessageCountUpdate, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -492,19 +529,13 @@ func (p *ImsRegistrationListenerProxy) VoiceMessageCountUpdate(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsRegistrationListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerVoiceMessageCountUpdate)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(count)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerVoiceMessageCountUpdate, _di, _err)
 				}
 			case 0:
@@ -512,13 +543,7 @@ func (p *ImsRegistrationListenerProxy) VoiceMessageCountUpdate(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerVoiceMessageCountUpdate)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerVoiceMessageCountUpdate, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -534,24 +559,27 @@ func (p *ImsRegistrationListenerProxy) RegistrationAssociatedUriChanged(
 	ctx context.Context,
 	uris []types.Uri,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationAssociatedUriChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationAssociatedUriChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[Landroid/net/Uri;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationAssociatedUriChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationAssociatedUriChanged, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIImsRegistrationListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationAssociatedUriChanged)
-	_compiledDescs := []string{
-		"[Landroid/net/Uri;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if uris == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -564,11 +592,10 @@ func (p *ImsRegistrationListenerProxy) RegistrationAssociatedUriChanged(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationAssociatedUriChanged, _di, _err)
 				}
 			case 0:
@@ -586,13 +613,7 @@ func (p *ImsRegistrationListenerProxy) RegistrationAssociatedUriChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationAssociatedUriChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationAssociatedUriChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -609,6 +630,14 @@ func (p *ImsRegistrationListenerProxy) RegistrationChangeFailed(
 	targetAccessTech int32,
 	imsReasonInfo ims.ImsReasonInfo,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationChangeFailed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationChangeFailed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/telephony/ims/ImsReasonInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationChangeFailed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -616,24 +645,17 @@ func (p *ImsRegistrationListenerProxy) RegistrationChangeFailed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsRegistrationListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationChangeFailed)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/telephony/ims/ImsReasonInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(targetAccessTech)
 		_data.WriteInt32(1)
 		if _err := imsReasonInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsRegistrationListener+"."+MethodIImsRegistrationListenerRegistrationChangeFailed, _di, _err)
 				}
 			case 0:
@@ -646,13 +668,7 @@ func (p *ImsRegistrationListenerProxy) RegistrationChangeFailed(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationChangeFailed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsRegistrationListener, MethodIImsRegistrationListenerRegistrationChangeFailed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -672,9 +688,53 @@ type ImsRegistrationListenerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ImsRegistrationListenerStub)(nil)
+var _ binder.MethodResolver = (*ImsRegistrationListenerStub)(nil)
 
 func (s *ImsRegistrationListenerStub) Descriptor() string {
 	return DescriptorIImsRegistrationListener
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ImsRegistrationListenerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIImsRegistrationListener {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIImsRegistrationListener, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIImsRegistrationListenerRegistrationConnected:
+		return binder.MethodMetadata{Code: TransactionIImsRegistrationListenerRegistrationConnected, Signature: []string{}}, nil
+	case MethodIImsRegistrationListenerRegistrationProgressing:
+		return binder.MethodMetadata{Code: TransactionIImsRegistrationListenerRegistrationProgressing, Signature: []string{}}, nil
+	case MethodIImsRegistrationListenerRegistrationConnectedWithRadioTech:
+		return binder.MethodMetadata{Code: TransactionIImsRegistrationListenerRegistrationConnectedWithRadioTech, Signature: []string{"I"}}, nil
+	case MethodIImsRegistrationListenerRegistrationProgressingWithRadioTech:
+		return binder.MethodMetadata{Code: TransactionIImsRegistrationListenerRegistrationProgressingWithRadioTech, Signature: []string{"I"}}, nil
+	case MethodIImsRegistrationListenerRegistrationDisconnected:
+		return binder.MethodMetadata{Code: TransactionIImsRegistrationListenerRegistrationDisconnected, Signature: []string{"Landroid/telephony/ims/ImsReasonInfo;"}}, nil
+	case MethodIImsRegistrationListenerRegistrationResumed:
+		return binder.MethodMetadata{Code: TransactionIImsRegistrationListenerRegistrationResumed, Signature: []string{}}, nil
+	case MethodIImsRegistrationListenerRegistrationSuspended:
+		return binder.MethodMetadata{Code: TransactionIImsRegistrationListenerRegistrationSuspended, Signature: []string{}}, nil
+	case MethodIImsRegistrationListenerRegistrationServiceCapabilityChanged:
+		return binder.MethodMetadata{Code: TransactionIImsRegistrationListenerRegistrationServiceCapabilityChanged, Signature: []string{"I", "I"}}, nil
+	case MethodIImsRegistrationListenerRegistrationFeatureCapabilityChanged:
+		return binder.MethodMetadata{Code: TransactionIImsRegistrationListenerRegistrationFeatureCapabilityChanged, Signature: []string{"I", "[I", "[I"}}, nil
+	case MethodIImsRegistrationListenerVoiceMessageCountUpdate:
+		return binder.MethodMetadata{Code: TransactionIImsRegistrationListenerVoiceMessageCountUpdate, Signature: []string{"I"}}, nil
+	case MethodIImsRegistrationListenerRegistrationAssociatedUriChanged:
+		return binder.MethodMetadata{Code: TransactionIImsRegistrationListenerRegistrationAssociatedUriChanged, Signature: []string{"[Landroid/net/Uri;"}}, nil
+	case MethodIImsRegistrationListenerRegistrationChangeFailed:
+		return binder.MethodMetadata{Code: TransactionIImsRegistrationListenerRegistrationChangeFailed, Signature: []string{"I", "Landroid/telephony/ims/ImsReasonInfo;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ImsRegistrationListenerStub) OnTransaction(

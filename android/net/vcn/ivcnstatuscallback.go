@@ -47,6 +47,14 @@ func (p *VcnStatusCallbackProxy) OnVcnStatusChanged(
 	ctx context.Context,
 	statusCode int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVcnStatusCallback, MethodIVcnStatusCallbackOnVcnStatusChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVcnStatusCallback+"."+MethodIVcnStatusCallbackOnVcnStatusChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVcnStatusCallback+"."+MethodIVcnStatusCallbackOnVcnStatusChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -54,19 +62,13 @@ func (p *VcnStatusCallbackProxy) OnVcnStatusChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVcnStatusCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVcnStatusCallback, MethodIVcnStatusCallbackOnVcnStatusChanged)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(statusCode)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVcnStatusCallback+"."+MethodIVcnStatusCallbackOnVcnStatusChanged, _di, _err)
 				}
 			case 0:
@@ -74,13 +76,7 @@ func (p *VcnStatusCallbackProxy) OnVcnStatusChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVcnStatusCallback, MethodIVcnStatusCallbackOnVcnStatusChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVcnStatusCallback, MethodIVcnStatusCallbackOnVcnStatusChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -99,6 +95,14 @@ func (p *VcnStatusCallbackProxy) OnGatewayConnectionError(
 	exceptionClass string,
 	exceptionMessage string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVcnStatusCallback, MethodIVcnStatusCallbackOnGatewayConnectionError)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVcnStatusCallback+"."+MethodIVcnStatusCallbackOnGatewayConnectionError, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVcnStatusCallback+"."+MethodIVcnStatusCallbackOnGatewayConnectionError, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -106,25 +110,16 @@ func (p *VcnStatusCallbackProxy) OnGatewayConnectionError(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVcnStatusCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVcnStatusCallback, MethodIVcnStatusCallbackOnGatewayConnectionError)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(gatewayConnectionName)
 		_data.WriteInt32(errorCode)
 		_data.WriteString16(exceptionClass)
 		_data.WriteString16(exceptionMessage)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVcnStatusCallback+"."+MethodIVcnStatusCallbackOnGatewayConnectionError, _di, _err)
 				}
 			case 0:
@@ -138,13 +133,7 @@ func (p *VcnStatusCallbackProxy) OnGatewayConnectionError(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVcnStatusCallback, MethodIVcnStatusCallbackOnGatewayConnectionError)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVcnStatusCallback, MethodIVcnStatusCallbackOnGatewayConnectionError, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -164,9 +153,33 @@ type VcnStatusCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*VcnStatusCallbackStub)(nil)
+var _ binder.MethodResolver = (*VcnStatusCallbackStub)(nil)
 
 func (s *VcnStatusCallbackStub) Descriptor() string {
 	return DescriptorIVcnStatusCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*VcnStatusCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIVcnStatusCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIVcnStatusCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIVcnStatusCallbackOnVcnStatusChanged:
+		return binder.MethodMetadata{Code: TransactionIVcnStatusCallbackOnVcnStatusChanged, Signature: []string{"I"}}, nil
+	case MethodIVcnStatusCallbackOnGatewayConnectionError:
+		return binder.MethodMetadata{Code: TransactionIVcnStatusCallbackOnGatewayConnectionError, Signature: []string{"Ljava/lang/String;", "I", "Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *VcnStatusCallbackStub) OnTransaction(

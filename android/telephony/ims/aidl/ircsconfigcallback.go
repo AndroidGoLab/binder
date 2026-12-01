@@ -56,6 +56,14 @@ func (p *RcsConfigCallbackProxy) OnConfigurationChanged(
 	ctx context.Context,
 	config []byte,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRcsConfigCallback, MethodIRcsConfigCallbackOnConfigurationChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRcsConfigCallback+"."+MethodIRcsConfigCallbackOnConfigurationChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRcsConfigCallback+"."+MethodIRcsConfigCallbackOnConfigurationChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -63,19 +71,13 @@ func (p *RcsConfigCallbackProxy) OnConfigurationChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRcsConfigCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRcsConfigCallback, MethodIRcsConfigCallbackOnConfigurationChanged)
-	_compiledDescs := []string{
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteByteArray(config)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRcsConfigCallback+"."+MethodIRcsConfigCallbackOnConfigurationChanged, _di, _err)
 				}
 			case 0:
@@ -83,13 +85,7 @@ func (p *RcsConfigCallbackProxy) OnConfigurationChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRcsConfigCallback, MethodIRcsConfigCallbackOnConfigurationChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRcsConfigCallback, MethodIRcsConfigCallbackOnConfigurationChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -106,6 +102,14 @@ func (p *RcsConfigCallbackProxy) OnAutoConfigurationErrorReceived(
 	errorCode int32,
 	errorString string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRcsConfigCallback, MethodIRcsConfigCallbackOnAutoConfigurationErrorReceived)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRcsConfigCallback+"."+MethodIRcsConfigCallbackOnAutoConfigurationErrorReceived, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRcsConfigCallback+"."+MethodIRcsConfigCallbackOnAutoConfigurationErrorReceived, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -113,21 +117,14 @@ func (p *RcsConfigCallbackProxy) OnAutoConfigurationErrorReceived(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRcsConfigCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRcsConfigCallback, MethodIRcsConfigCallbackOnAutoConfigurationErrorReceived)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(errorCode)
 		_data.WriteString16(errorString)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRcsConfigCallback+"."+MethodIRcsConfigCallbackOnAutoConfigurationErrorReceived, _di, _err)
 				}
 			case 0:
@@ -137,13 +134,7 @@ func (p *RcsConfigCallbackProxy) OnAutoConfigurationErrorReceived(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRcsConfigCallback, MethodIRcsConfigCallbackOnAutoConfigurationErrorReceived)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRcsConfigCallback, MethodIRcsConfigCallbackOnAutoConfigurationErrorReceived, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -158,6 +149,14 @@ func (p *RcsConfigCallbackProxy) OnAutoConfigurationErrorReceived(
 func (p *RcsConfigCallbackProxy) OnConfigurationReset(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRcsConfigCallback, MethodIRcsConfigCallbackOnConfigurationReset)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRcsConfigCallback+"."+MethodIRcsConfigCallbackOnConfigurationReset, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRcsConfigCallback+"."+MethodIRcsConfigCallbackOnConfigurationReset, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -165,13 +164,18 @@ func (p *RcsConfigCallbackProxy) OnConfigurationReset(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRcsConfigCallback)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRcsConfigCallback, MethodIRcsConfigCallbackOnConfigurationReset)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRcsConfigCallback, MethodIRcsConfigCallbackOnConfigurationReset, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRcsConfigCallback+"."+MethodIRcsConfigCallbackOnConfigurationReset, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -186,6 +190,14 @@ func (p *RcsConfigCallbackProxy) OnConfigurationReset(
 func (p *RcsConfigCallbackProxy) OnRemoved(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRcsConfigCallback, MethodIRcsConfigCallbackOnRemoved)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRcsConfigCallback+"."+MethodIRcsConfigCallbackOnRemoved, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRcsConfigCallback+"."+MethodIRcsConfigCallbackOnRemoved, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -193,13 +205,18 @@ func (p *RcsConfigCallbackProxy) OnRemoved(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRcsConfigCallback)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRcsConfigCallback, MethodIRcsConfigCallbackOnRemoved)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRcsConfigCallback, MethodIRcsConfigCallbackOnRemoved, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRcsConfigCallback+"."+MethodIRcsConfigCallbackOnRemoved, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -215,6 +232,14 @@ func (p *RcsConfigCallbackProxy) OnPreProvisioningReceived(
 	ctx context.Context,
 	config []byte,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRcsConfigCallback, MethodIRcsConfigCallbackOnPreProvisioningReceived)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRcsConfigCallback+"."+MethodIRcsConfigCallbackOnPreProvisioningReceived, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRcsConfigCallback+"."+MethodIRcsConfigCallbackOnPreProvisioningReceived, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -222,19 +247,13 @@ func (p *RcsConfigCallbackProxy) OnPreProvisioningReceived(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRcsConfigCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRcsConfigCallback, MethodIRcsConfigCallbackOnPreProvisioningReceived)
-	_compiledDescs := []string{
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteByteArray(config)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRcsConfigCallback+"."+MethodIRcsConfigCallbackOnPreProvisioningReceived, _di, _err)
 				}
 			case 0:
@@ -242,13 +261,7 @@ func (p *RcsConfigCallbackProxy) OnPreProvisioningReceived(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRcsConfigCallback, MethodIRcsConfigCallbackOnPreProvisioningReceived)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRcsConfigCallback, MethodIRcsConfigCallbackOnPreProvisioningReceived, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -268,9 +281,39 @@ type RcsConfigCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*RcsConfigCallbackStub)(nil)
+var _ binder.MethodResolver = (*RcsConfigCallbackStub)(nil)
 
 func (s *RcsConfigCallbackStub) Descriptor() string {
 	return DescriptorIRcsConfigCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*RcsConfigCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIRcsConfigCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIRcsConfigCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIRcsConfigCallbackOnConfigurationChanged:
+		return binder.MethodMetadata{Code: TransactionIRcsConfigCallbackOnConfigurationChanged, Signature: []string{"[B"}}, nil
+	case MethodIRcsConfigCallbackOnAutoConfigurationErrorReceived:
+		return binder.MethodMetadata{Code: TransactionIRcsConfigCallbackOnAutoConfigurationErrorReceived, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodIRcsConfigCallbackOnConfigurationReset:
+		return binder.MethodMetadata{Code: TransactionIRcsConfigCallbackOnConfigurationReset, Signature: []string{}}, nil
+	case MethodIRcsConfigCallbackOnRemoved:
+		return binder.MethodMetadata{Code: TransactionIRcsConfigCallbackOnRemoved, Signature: []string{}}, nil
+	case MethodIRcsConfigCallbackOnPreProvisioningReceived:
+		return binder.MethodMetadata{Code: TransactionIRcsConfigCallbackOnPreProvisioningReceived, Signature: []string{"[B"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *RcsConfigCallbackStub) OnTransaction(

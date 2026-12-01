@@ -48,35 +48,36 @@ func (p *UpdateLockProxy) AcquireUpdateLock(
 	token binder.IBinder,
 	tag string,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUpdateLock, MethodIUpdateLockAcquireUpdateLock)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUpdateLock+"."+MethodIUpdateLockAcquireUpdateLock, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUpdateLock+"."+MethodIUpdateLockAcquireUpdateLock, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUpdateLock+"."+MethodIUpdateLockAcquireUpdateLock, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUpdateLock)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUpdateLock, MethodIUpdateLockAcquireUpdateLock)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteString16(tag)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUpdateLock+"."+MethodIUpdateLockAcquireUpdateLock, _di, _err)
 				}
 			case 0:
@@ -88,13 +89,7 @@ func (p *UpdateLockProxy) AcquireUpdateLock(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUpdateLock, MethodIUpdateLockAcquireUpdateLock)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUpdateLock, MethodIUpdateLockAcquireUpdateLock, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -129,33 +124,35 @@ func (p *UpdateLockProxy) ReleaseUpdateLock(
 	ctx context.Context,
 	token binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUpdateLock, MethodIUpdateLockReleaseUpdateLock)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUpdateLock+"."+MethodIUpdateLockReleaseUpdateLock, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUpdateLock+"."+MethodIUpdateLockReleaseUpdateLock, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUpdateLock+"."+MethodIUpdateLockReleaseUpdateLock, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUpdateLock)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUpdateLock, MethodIUpdateLockReleaseUpdateLock)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUpdateLock+"."+MethodIUpdateLockReleaseUpdateLock, _di, _err)
 				}
 			case 0:
@@ -165,13 +162,7 @@ func (p *UpdateLockProxy) ReleaseUpdateLock(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUpdateLock, MethodIUpdateLockReleaseUpdateLock)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUpdateLock, MethodIUpdateLockReleaseUpdateLock, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -210,9 +201,33 @@ type UpdateLockStub struct {
 }
 
 var _ binder.TransactionReceiver = (*UpdateLockStub)(nil)
+var _ binder.MethodResolver = (*UpdateLockStub)(nil)
 
 func (s *UpdateLockStub) Descriptor() string {
 	return DescriptorIUpdateLock
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*UpdateLockStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIUpdateLock {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIUpdateLock, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIUpdateLockAcquireUpdateLock:
+		return binder.MethodMetadata{Code: TransactionIUpdateLockAcquireUpdateLock, Signature: []string{"Landroid/os/IBinder;", "Ljava/lang/String;"}}, nil
+	case MethodIUpdateLockReleaseUpdateLock:
+		return binder.MethodMetadata{Code: TransactionIUpdateLockReleaseUpdateLock, Signature: []string{"Landroid/os/IBinder;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *UpdateLockStub) OnTransaction(

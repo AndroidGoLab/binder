@@ -46,6 +46,14 @@ var _ IConsumerIr = (*ConsumerIrProxy)(nil)
 func (p *ConsumerIrProxy) GetCarrierFreqs(
 	ctx context.Context,
 ) (_result []ConsumerIrFreqRange, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIConsumerIr, MethodIConsumerIrGetCarrierFreqs, binder.MethodMetadata{Code: TransactionIConsumerIrGetCarrierFreqs, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIConsumerIr+"."+MethodIConsumerIrGetCarrierFreqs, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIConsumerIr+"."+MethodIConsumerIrGetCarrierFreqs, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -53,13 +61,18 @@ func (p *ConsumerIrProxy) GetCarrierFreqs(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIConsumerIr)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIConsumerIr, MethodIConsumerIrGetCarrierFreqs, TransactionIConsumerIrGetCarrierFreqs)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConsumerIr, MethodIConsumerIrGetCarrierFreqs, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConsumerIr+"."+MethodIConsumerIrGetCarrierFreqs, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -110,6 +123,14 @@ func (p *ConsumerIrProxy) Transmit(
 	carrierFreqHz int32,
 	pattern []int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIConsumerIr, MethodIConsumerIrTransmit, binder.MethodMetadata{Code: TransactionIConsumerIrTransmit, Signature: []string{"I", "[I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIConsumerIr+"."+MethodIConsumerIrTransmit, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "[I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIConsumerIr+"."+MethodIConsumerIrTransmit, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -117,13 +138,7 @@ func (p *ConsumerIrProxy) Transmit(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIConsumerIr)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConsumerIr, MethodIConsumerIrTransmit)
-	_compiledDescs := []string{
-		"I",
-		"[I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(carrierFreqHz)
 		{
 			_data.WriteInt32(int32(len(pattern)))
@@ -132,11 +147,10 @@ func (p *ConsumerIrProxy) Transmit(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIConsumerIr+"."+MethodIConsumerIrTransmit, _di, _err)
 				}
 			case 0:
@@ -151,13 +165,7 @@ func (p *ConsumerIrProxy) Transmit(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIConsumerIr, MethodIConsumerIrTransmit, TransactionIConsumerIrTransmit)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIConsumerIr, MethodIConsumerIrTransmit, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -188,9 +196,33 @@ type ConsumerIrStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ConsumerIrStub)(nil)
+var _ binder.MethodResolver = (*ConsumerIrStub)(nil)
 
 func (s *ConsumerIrStub) Descriptor() string {
 	return DescriptorIConsumerIr
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ConsumerIrStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIConsumerIr {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIConsumerIr, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIConsumerIrGetCarrierFreqs:
+		return binder.MethodMetadata{Code: TransactionIConsumerIrGetCarrierFreqs, Signature: []string{}}, nil
+	case MethodIConsumerIrTransmit:
+		return binder.MethodMetadata{Code: TransactionIConsumerIrTransmit, Signature: []string{"I", "[I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ConsumerIrStub) OnTransaction(

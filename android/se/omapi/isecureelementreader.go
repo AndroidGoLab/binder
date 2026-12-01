@@ -52,6 +52,14 @@ var _ ISecureElementReader = (*SecureElementReaderProxy)(nil)
 func (p *SecureElementReaderProxy) IsSecureElementPresent(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISecureElementReader, MethodISecureElementReaderIsSecureElementPresent, binder.MethodMetadata{Code: TransactionISecureElementReaderIsSecureElementPresent, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISecureElementReader+"."+MethodISecureElementReaderIsSecureElementPresent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISecureElementReader+"."+MethodISecureElementReaderIsSecureElementPresent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -59,13 +67,18 @@ func (p *SecureElementReaderProxy) IsSecureElementPresent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISecureElementReader)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecureElementReader, MethodISecureElementReaderIsSecureElementPresent, TransactionISecureElementReaderIsSecureElementPresent)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementReader, MethodISecureElementReaderIsSecureElementPresent, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISecureElementReader+"."+MethodISecureElementReaderIsSecureElementPresent, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -96,25 +109,38 @@ func (p *SecureElementReaderProxy) IsSecureElementPresent(
 func (p *SecureElementReaderProxy) OpenSession(
 	ctx context.Context,
 ) (_result ISecureElementSession, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISecureElementReader, MethodISecureElementReaderOpenSession, binder.MethodMetadata{Code: TransactionISecureElementReaderOpenSession, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISecureElementReader+"."+MethodISecureElementReaderOpenSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISecureElementReader+"."+MethodISecureElementReaderOpenSession, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementReader+"."+MethodISecureElementReaderOpenSession, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISecureElementReader)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecureElementReader, MethodISecureElementReaderOpenSession, TransactionISecureElementReaderOpenSession)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementReader, MethodISecureElementReaderOpenSession, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISecureElementReader+"."+MethodISecureElementReaderOpenSession, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -156,6 +182,14 @@ func (p *SecureElementReaderProxy) OpenSession(
 func (p *SecureElementReaderProxy) CloseSessions(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISecureElementReader, MethodISecureElementReaderCloseSessions, binder.MethodMetadata{Code: TransactionISecureElementReaderCloseSessions, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISecureElementReader+"."+MethodISecureElementReaderCloseSessions, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISecureElementReader+"."+MethodISecureElementReaderCloseSessions, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -163,13 +197,18 @@ func (p *SecureElementReaderProxy) CloseSessions(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISecureElementReader)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecureElementReader, MethodISecureElementReaderCloseSessions, TransactionISecureElementReaderCloseSessions)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementReader, MethodISecureElementReaderCloseSessions, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISecureElementReader+"."+MethodISecureElementReaderCloseSessions, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -195,6 +234,14 @@ func (p *SecureElementReaderProxy) CloseSessions(
 func (p *SecureElementReaderProxy) Reset(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISecureElementReader, MethodISecureElementReaderReset, binder.MethodMetadata{Code: TransactionISecureElementReaderReset, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISecureElementReader+"."+MethodISecureElementReaderReset, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISecureElementReader+"."+MethodISecureElementReaderReset, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -202,13 +249,18 @@ func (p *SecureElementReaderProxy) Reset(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISecureElementReader)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecureElementReader, MethodISecureElementReaderReset, TransactionISecureElementReaderReset)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementReader, MethodISecureElementReaderReset, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISecureElementReader+"."+MethodISecureElementReaderReset, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -244,9 +296,37 @@ type SecureElementReaderStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SecureElementReaderStub)(nil)
+var _ binder.MethodResolver = (*SecureElementReaderStub)(nil)
 
 func (s *SecureElementReaderStub) Descriptor() string {
 	return DescriptorISecureElementReader
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SecureElementReaderStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISecureElementReader {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISecureElementReader, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISecureElementReaderIsSecureElementPresent:
+		return binder.MethodMetadata{Code: TransactionISecureElementReaderIsSecureElementPresent, Signature: []string{}}, nil
+	case MethodISecureElementReaderOpenSession:
+		return binder.MethodMetadata{Code: TransactionISecureElementReaderOpenSession, Signature: []string{}}, nil
+	case MethodISecureElementReaderCloseSessions:
+		return binder.MethodMetadata{Code: TransactionISecureElementReaderCloseSessions, Signature: []string{}}, nil
+	case MethodISecureElementReaderReset:
+		return binder.MethodMetadata{Code: TransactionISecureElementReaderReset, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SecureElementReaderStub) OnTransaction(

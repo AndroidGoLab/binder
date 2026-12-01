@@ -58,6 +58,14 @@ var _ IProcessStats = (*ProcessStatsProxy)(nil)
 func (p *ProcessStatsProxy) GetCurrentStats(
 	ctx context.Context,
 ) (_result []byte, _outHistoric []int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIProcessStats, MethodIProcessStatsGetCurrentStats)
+	if _err != nil {
+		return _result, _outHistoric, fmt.Errorf("resolving %s: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetCurrentStats, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, _outHistoric, fmt.Errorf("%s: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetCurrentStats, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -65,31 +73,19 @@ func (p *ProcessStatsProxy) GetCurrentStats(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIProcessStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIProcessStats, MethodIProcessStatsGetCurrentStats)
-	_compiledDescs := []string{
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, _outHistoric, fmt.Errorf("%s: device parameter %d: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetCurrentStats, _di, _err)
 				}
 			case 0:
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProcessStats, MethodIProcessStatsGetCurrentStats)
-	if _err != nil {
-		return _result, _outHistoric, fmt.Errorf("resolving %s.%s: %w", DescriptorIProcessStats, MethodIProcessStatsGetCurrentStats, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -165,6 +161,14 @@ func (p *ProcessStatsProxy) GetStatsOverTime(
 	ctx context.Context,
 	minTime int64,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIProcessStats, MethodIProcessStatsGetStatsOverTime)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetStatsOverTime, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetStatsOverTime, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -172,19 +176,13 @@ func (p *ProcessStatsProxy) GetStatsOverTime(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIProcessStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIProcessStats, MethodIProcessStatsGetStatsOverTime)
-	_compiledDescs := []string{
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(minTime)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetStatsOverTime, _di, _err)
 				}
 			case 0:
@@ -192,13 +190,7 @@ func (p *ProcessStatsProxy) GetStatsOverTime(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProcessStats, MethodIProcessStatsGetStatsOverTime)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIProcessStats, MethodIProcessStatsGetStatsOverTime, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -229,6 +221,14 @@ func (p *ProcessStatsProxy) GetStatsOverTime(
 func (p *ProcessStatsProxy) GetCurrentMemoryState(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIProcessStats, MethodIProcessStatsGetCurrentMemoryState)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetCurrentMemoryState, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetCurrentMemoryState, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -236,13 +236,18 @@ func (p *ProcessStatsProxy) GetCurrentMemoryState(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIProcessStats)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProcessStats, MethodIProcessStatsGetCurrentMemoryState)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIProcessStats, MethodIProcessStatsGetCurrentMemoryState, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetCurrentMemoryState, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -276,6 +281,14 @@ func (p *ProcessStatsProxy) GetCommittedStats(
 	section int32,
 	doAggregate bool,
 ) (_result int64, _outCommittedStats []int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIProcessStats, MethodIProcessStatsGetCommittedStats)
+	if _err != nil {
+		return _result, _outCommittedStats, fmt.Errorf("resolving %s: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStats, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "I", "Z", "Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, _outCommittedStats, fmt.Errorf("%s: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStats, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -283,24 +296,15 @@ func (p *ProcessStatsProxy) GetCommittedStats(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIProcessStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIProcessStats, MethodIProcessStatsGetCommittedStats)
-	_compiledDescs := []string{
-		"J",
-		"I",
-		"Z",
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(highWaterMarkMs)
 		_data.WriteInt32(section)
 		_data.WriteBool(doAggregate)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, _outCommittedStats, fmt.Errorf("%s: device parameter %d: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStats, _di, _err)
 				}
 			case 0:
@@ -313,13 +317,7 @@ func (p *ProcessStatsProxy) GetCommittedStats(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProcessStats, MethodIProcessStatsGetCommittedStats)
-	if _err != nil {
-		return _result, _outCommittedStats, fmt.Errorf("resolving %s.%s: %w", DescriptorIProcessStats, MethodIProcessStatsGetCommittedStats, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -397,6 +395,14 @@ func (p *ProcessStatsProxy) GetCommittedStatsMerged(
 	section int32,
 	doAggregate bool,
 ) (_result int64, _outCommittedStats []int32, _outMergedStats ProcessStats, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIProcessStats, MethodIProcessStatsGetCommittedStatsMerged)
+	if _err != nil {
+		return _result, _outCommittedStats, _outMergedStats, fmt.Errorf("resolving %s: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStatsMerged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "I", "Z", "Ljava/util/List;", "Lcom/android/internal/app/procstats/ProcessStats;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, _outCommittedStats, _outMergedStats, fmt.Errorf("%s: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStatsMerged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -404,25 +410,15 @@ func (p *ProcessStatsProxy) GetCommittedStatsMerged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIProcessStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIProcessStats, MethodIProcessStatsGetCommittedStatsMerged)
-	_compiledDescs := []string{
-		"J",
-		"I",
-		"Z",
-		"Ljava/util/List;",
-		"Lcom/android/internal/app/procstats/ProcessStats;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(highWaterMarkMs)
 		_data.WriteInt32(section)
 		_data.WriteBool(doAggregate)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, _outCommittedStats, _outMergedStats, fmt.Errorf("%s: device parameter %d: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetCommittedStatsMerged, _di, _err)
 				}
 			case 0:
@@ -436,13 +432,7 @@ func (p *ProcessStatsProxy) GetCommittedStatsMerged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProcessStats, MethodIProcessStatsGetCommittedStatsMerged)
-	if _err != nil {
-		return _result, _outCommittedStats, _outMergedStats, fmt.Errorf("resolving %s.%s: %w", DescriptorIProcessStats, MethodIProcessStatsGetCommittedStatsMerged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -540,6 +530,14 @@ func (p *ProcessStatsProxy) GetCommittedStatsMerged(
 func (p *ProcessStatsProxy) GetMinAssociationDumpDuration(
 	ctx context.Context,
 ) (_result int64, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIProcessStats, MethodIProcessStatsGetMinAssociationDumpDuration)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetMinAssociationDumpDuration, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetMinAssociationDumpDuration, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -547,13 +545,18 @@ func (p *ProcessStatsProxy) GetMinAssociationDumpDuration(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIProcessStats)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProcessStats, MethodIProcessStatsGetMinAssociationDumpDuration)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIProcessStats, MethodIProcessStatsGetMinAssociationDumpDuration, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIProcessStats+"."+MethodIProcessStatsGetMinAssociationDumpDuration, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -589,9 +592,41 @@ type ProcessStatsStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ProcessStatsStub)(nil)
+var _ binder.MethodResolver = (*ProcessStatsStub)(nil)
 
 func (s *ProcessStatsStub) Descriptor() string {
 	return DescriptorIProcessStats
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ProcessStatsStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIProcessStats {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIProcessStats, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIProcessStatsGetCurrentStats:
+		return binder.MethodMetadata{Code: TransactionIProcessStatsGetCurrentStats, Signature: []string{"Ljava/util/List;"}}, nil
+	case MethodIProcessStatsGetStatsOverTime:
+		return binder.MethodMetadata{Code: TransactionIProcessStatsGetStatsOverTime, Signature: []string{"J"}}, nil
+	case MethodIProcessStatsGetCurrentMemoryState:
+		return binder.MethodMetadata{Code: TransactionIProcessStatsGetCurrentMemoryState, Signature: []string{}}, nil
+	case MethodIProcessStatsGetCommittedStats:
+		return binder.MethodMetadata{Code: TransactionIProcessStatsGetCommittedStats, Signature: []string{"J", "I", "Z", "Ljava/util/List;"}}, nil
+	case MethodIProcessStatsGetCommittedStatsMerged:
+		return binder.MethodMetadata{Code: TransactionIProcessStatsGetCommittedStatsMerged, Signature: []string{"J", "I", "Z", "Ljava/util/List;", "Lcom/android/internal/app/procstats/ProcessStats;"}}, nil
+	case MethodIProcessStatsGetMinAssociationDumpDuration:
+		return binder.MethodMetadata{Code: TransactionIProcessStatsGetMinAssociationDumpDuration, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ProcessStatsStub) OnTransaction(

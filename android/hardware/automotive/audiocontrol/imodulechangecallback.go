@@ -45,6 +45,14 @@ func (p *ModuleChangeCallbackProxy) OnAudioPortsChanged(
 	ctx context.Context,
 	audioPorts []common.AudioPort,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIModuleChangeCallback, MethodIModuleChangeCallbackOnAudioPortsChanged, binder.MethodMetadata{Code: TransactionIModuleChangeCallbackOnAudioPortsChanged, Signature: []string{"[Landroid/media/audio/common/AudioPort;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIModuleChangeCallback+"."+MethodIModuleChangeCallbackOnAudioPortsChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[Landroid/media/audio/common/AudioPort;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIModuleChangeCallback+"."+MethodIModuleChangeCallbackOnAudioPortsChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -52,12 +60,7 @@ func (p *ModuleChangeCallbackProxy) OnAudioPortsChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIModuleChangeCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIModuleChangeCallback, MethodIModuleChangeCallbackOnAudioPortsChanged)
-	_compiledDescs := []string{
-		"[Landroid/media/audio/common/AudioPort;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		{
 			_data.WriteInt32(int32(len(audioPorts)))
 			for _, _item := range audioPorts {
@@ -68,11 +71,10 @@ func (p *ModuleChangeCallbackProxy) OnAudioPortsChanged(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIModuleChangeCallback+"."+MethodIModuleChangeCallbackOnAudioPortsChanged, _di, _err)
 				}
 			case 0:
@@ -88,13 +90,7 @@ func (p *ModuleChangeCallbackProxy) OnAudioPortsChanged(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIModuleChangeCallback, MethodIModuleChangeCallbackOnAudioPortsChanged, TransactionIModuleChangeCallbackOnAudioPortsChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIModuleChangeCallback, MethodIModuleChangeCallbackOnAudioPortsChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -114,9 +110,31 @@ type ModuleChangeCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ModuleChangeCallbackStub)(nil)
+var _ binder.MethodResolver = (*ModuleChangeCallbackStub)(nil)
 
 func (s *ModuleChangeCallbackStub) Descriptor() string {
 	return DescriptorIModuleChangeCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ModuleChangeCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIModuleChangeCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIModuleChangeCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIModuleChangeCallbackOnAudioPortsChanged:
+		return binder.MethodMetadata{Code: TransactionIModuleChangeCallbackOnAudioPortsChanged, Signature: []string{"[Landroid/media/audio/common/AudioPort;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ModuleChangeCallbackStub) OnTransaction(

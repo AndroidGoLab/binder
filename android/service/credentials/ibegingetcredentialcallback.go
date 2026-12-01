@@ -51,6 +51,14 @@ func (p *BeginGetCredentialCallbackProxy) OnSuccess(
 	ctx context.Context,
 	response BeginGetCredentialResponse,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBeginGetCredentialCallback, MethodIBeginGetCredentialCallbackOnSuccess)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBeginGetCredentialCallback+"."+MethodIBeginGetCredentialCallbackOnSuccess, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/credentials/BeginGetCredentialResponse;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBeginGetCredentialCallback+"."+MethodIBeginGetCredentialCallbackOnSuccess, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -58,22 +66,16 @@ func (p *BeginGetCredentialCallbackProxy) OnSuccess(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBeginGetCredentialCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBeginGetCredentialCallback, MethodIBeginGetCredentialCallbackOnSuccess)
-	_compiledDescs := []string{
-		"Landroid/service/credentials/BeginGetCredentialResponse;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := response.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBeginGetCredentialCallback+"."+MethodIBeginGetCredentialCallbackOnSuccess, _di, _err)
 				}
 			case 0:
@@ -84,13 +86,7 @@ func (p *BeginGetCredentialCallbackProxy) OnSuccess(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBeginGetCredentialCallback, MethodIBeginGetCredentialCallbackOnSuccess)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBeginGetCredentialCallback, MethodIBeginGetCredentialCallbackOnSuccess, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -107,33 +103,34 @@ func (p *BeginGetCredentialCallbackProxy) OnFailure(
 	errorType string,
 	message string,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBeginGetCredentialCallback, MethodIBeginGetCredentialCallbackOnFailure)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBeginGetCredentialCallback+"."+MethodIBeginGetCredentialCallbackOnFailure, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/CharSequence;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBeginGetCredentialCallback+"."+MethodIBeginGetCredentialCallbackOnFailure, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBeginGetCredentialCallback+"."+MethodIBeginGetCredentialCallbackOnFailure, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBeginGetCredentialCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBeginGetCredentialCallback, MethodIBeginGetCredentialCallbackOnFailure)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/CharSequence;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(errorType)
 		_data.WriteString16(message)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBeginGetCredentialCallback+"."+MethodIBeginGetCredentialCallbackOnFailure, _di, _err)
 				}
 			case 0:
@@ -143,13 +140,7 @@ func (p *BeginGetCredentialCallbackProxy) OnFailure(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBeginGetCredentialCallback, MethodIBeginGetCredentialCallbackOnFailure)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBeginGetCredentialCallback, MethodIBeginGetCredentialCallbackOnFailure, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -165,33 +156,35 @@ func (p *BeginGetCredentialCallbackProxy) OnCancellable(
 	ctx context.Context,
 	cancellation os.ICancellationSignal,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBeginGetCredentialCallback, MethodIBeginGetCredentialCallbackOnCancellable)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBeginGetCredentialCallback+"."+MethodIBeginGetCredentialCallbackOnCancellable, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/ICancellationSignal;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBeginGetCredentialCallback+"."+MethodIBeginGetCredentialCallbackOnCancellable, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBeginGetCredentialCallback+"."+MethodIBeginGetCredentialCallbackOnCancellable, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBeginGetCredentialCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBeginGetCredentialCallback, MethodIBeginGetCredentialCallbackOnCancellable)
-	_compiledDescs := []string{
-		"Landroid/os/ICancellationSignal;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cancellation), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBeginGetCredentialCallback+"."+MethodIBeginGetCredentialCallbackOnCancellable, _di, _err)
 				}
 			case 0:
@@ -201,13 +194,7 @@ func (p *BeginGetCredentialCallbackProxy) OnCancellable(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBeginGetCredentialCallback, MethodIBeginGetCredentialCallbackOnCancellable)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBeginGetCredentialCallback, MethodIBeginGetCredentialCallbackOnCancellable, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -227,9 +214,35 @@ type BeginGetCredentialCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*BeginGetCredentialCallbackStub)(nil)
+var _ binder.MethodResolver = (*BeginGetCredentialCallbackStub)(nil)
 
 func (s *BeginGetCredentialCallbackStub) Descriptor() string {
 	return DescriptorIBeginGetCredentialCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*BeginGetCredentialCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIBeginGetCredentialCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIBeginGetCredentialCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIBeginGetCredentialCallbackOnSuccess:
+		return binder.MethodMetadata{Code: TransactionIBeginGetCredentialCallbackOnSuccess, Signature: []string{"Landroid/service/credentials/BeginGetCredentialResponse;"}}, nil
+	case MethodIBeginGetCredentialCallbackOnFailure:
+		return binder.MethodMetadata{Code: TransactionIBeginGetCredentialCallbackOnFailure, Signature: []string{"Ljava/lang/String;", "Ljava/lang/CharSequence;"}}, nil
+	case MethodIBeginGetCredentialCallbackOnCancellable:
+		return binder.MethodMetadata{Code: TransactionIBeginGetCredentialCallbackOnCancellable, Signature: []string{"Landroid/os/ICancellationSignal;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *BeginGetCredentialCallbackStub) OnTransaction(

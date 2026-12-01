@@ -47,6 +47,14 @@ func (p *SpatializerHeadTrackingModeCallbackProxy) DispatchSpatializerActualHead
 	ctx context.Context,
 	mode int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISpatializerHeadTrackingModeCallback, MethodISpatializerHeadTrackingModeCallbackDispatchSpatializerActualHeadTrackingModeChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISpatializerHeadTrackingModeCallback+"."+MethodISpatializerHeadTrackingModeCallbackDispatchSpatializerActualHeadTrackingModeChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISpatializerHeadTrackingModeCallback+"."+MethodISpatializerHeadTrackingModeCallbackDispatchSpatializerActualHeadTrackingModeChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -54,19 +62,13 @@ func (p *SpatializerHeadTrackingModeCallbackProxy) DispatchSpatializerActualHead
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISpatializerHeadTrackingModeCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISpatializerHeadTrackingModeCallback, MethodISpatializerHeadTrackingModeCallbackDispatchSpatializerActualHeadTrackingModeChanged)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(mode)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISpatializerHeadTrackingModeCallback+"."+MethodISpatializerHeadTrackingModeCallbackDispatchSpatializerActualHeadTrackingModeChanged, _di, _err)
 				}
 			case 0:
@@ -74,13 +76,7 @@ func (p *SpatializerHeadTrackingModeCallbackProxy) DispatchSpatializerActualHead
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializerHeadTrackingModeCallback, MethodISpatializerHeadTrackingModeCallbackDispatchSpatializerActualHeadTrackingModeChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializerHeadTrackingModeCallback, MethodISpatializerHeadTrackingModeCallbackDispatchSpatializerActualHeadTrackingModeChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -96,6 +92,14 @@ func (p *SpatializerHeadTrackingModeCallbackProxy) DispatchSpatializerDesiredHea
 	ctx context.Context,
 	mode int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISpatializerHeadTrackingModeCallback, MethodISpatializerHeadTrackingModeCallbackDispatchSpatializerDesiredHeadTrackingModeChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISpatializerHeadTrackingModeCallback+"."+MethodISpatializerHeadTrackingModeCallbackDispatchSpatializerDesiredHeadTrackingModeChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISpatializerHeadTrackingModeCallback+"."+MethodISpatializerHeadTrackingModeCallbackDispatchSpatializerDesiredHeadTrackingModeChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -103,19 +107,13 @@ func (p *SpatializerHeadTrackingModeCallbackProxy) DispatchSpatializerDesiredHea
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISpatializerHeadTrackingModeCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISpatializerHeadTrackingModeCallback, MethodISpatializerHeadTrackingModeCallbackDispatchSpatializerDesiredHeadTrackingModeChanged)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(mode)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISpatializerHeadTrackingModeCallback+"."+MethodISpatializerHeadTrackingModeCallbackDispatchSpatializerDesiredHeadTrackingModeChanged, _di, _err)
 				}
 			case 0:
@@ -123,13 +121,7 @@ func (p *SpatializerHeadTrackingModeCallbackProxy) DispatchSpatializerDesiredHea
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializerHeadTrackingModeCallback, MethodISpatializerHeadTrackingModeCallbackDispatchSpatializerDesiredHeadTrackingModeChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializerHeadTrackingModeCallback, MethodISpatializerHeadTrackingModeCallbackDispatchSpatializerDesiredHeadTrackingModeChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -149,9 +141,33 @@ type SpatializerHeadTrackingModeCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SpatializerHeadTrackingModeCallbackStub)(nil)
+var _ binder.MethodResolver = (*SpatializerHeadTrackingModeCallbackStub)(nil)
 
 func (s *SpatializerHeadTrackingModeCallbackStub) Descriptor() string {
 	return DescriptorISpatializerHeadTrackingModeCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SpatializerHeadTrackingModeCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISpatializerHeadTrackingModeCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISpatializerHeadTrackingModeCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISpatializerHeadTrackingModeCallbackDispatchSpatializerActualHeadTrackingModeChanged:
+		return binder.MethodMetadata{Code: TransactionISpatializerHeadTrackingModeCallbackDispatchSpatializerActualHeadTrackingModeChanged, Signature: []string{"I"}}, nil
+	case MethodISpatializerHeadTrackingModeCallbackDispatchSpatializerDesiredHeadTrackingModeChanged:
+		return binder.MethodMetadata{Code: TransactionISpatializerHeadTrackingModeCallbackDispatchSpatializerDesiredHeadTrackingModeChanged, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SpatializerHeadTrackingModeCallbackStub) OnTransaction(

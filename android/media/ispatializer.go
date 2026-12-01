@@ -101,6 +101,14 @@ var _ ISpatializer = (*SpatializerProxy)(nil)
 func (p *SpatializerProxy) Release(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISpatializer, MethodISpatializerRelease)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISpatializer+"."+MethodISpatializerRelease, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerRelease, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -108,13 +116,18 @@ func (p *SpatializerProxy) Release(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISpatializer)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializer, MethodISpatializerRelease)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializer, MethodISpatializerRelease, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISpatializer+"."+MethodISpatializerRelease, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -140,6 +153,14 @@ func (p *SpatializerProxy) Release(
 func (p *SpatializerProxy) GetSupportedLevels(
 	ctx context.Context,
 ) (_result []common.SpatializationLevel, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISpatializer, MethodISpatializerGetSupportedLevels)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISpatializer+"."+MethodISpatializerGetSupportedLevels, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerGetSupportedLevels, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -147,13 +168,18 @@ func (p *SpatializerProxy) GetSupportedLevels(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISpatializer)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializer, MethodISpatializerGetSupportedLevels)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializer, MethodISpatializerGetSupportedLevels, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISpatializer+"."+MethodISpatializerGetSupportedLevels, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -199,6 +225,14 @@ func (p *SpatializerProxy) SetLevel(
 	ctx context.Context,
 	level common.SpatializationLevel,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISpatializer, MethodISpatializerSetLevel)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISpatializer+"."+MethodISpatializerSetLevel, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerSetLevel, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -206,19 +240,13 @@ func (p *SpatializerProxy) SetLevel(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISpatializer)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISpatializer, MethodISpatializerSetLevel)
-	_compiledDescs := []string{
-		"B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WritePaddedByte(byte(level))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISpatializer+"."+MethodISpatializerSetLevel, _di, _err)
 				}
 			case 0:
@@ -226,13 +254,7 @@ func (p *SpatializerProxy) SetLevel(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializer, MethodISpatializerSetLevel)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializer, MethodISpatializerSetLevel, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -258,6 +280,14 @@ func (p *SpatializerProxy) SetLevel(
 func (p *SpatializerProxy) GetLevel(
 	ctx context.Context,
 ) (_result common.SpatializationLevel, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISpatializer, MethodISpatializerGetLevel)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISpatializer+"."+MethodISpatializerGetLevel, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerGetLevel, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -265,13 +295,18 @@ func (p *SpatializerProxy) GetLevel(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISpatializer)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializer, MethodISpatializerGetLevel)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializer, MethodISpatializerGetLevel, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISpatializer+"."+MethodISpatializerGetLevel, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -303,6 +338,14 @@ func (p *SpatializerProxy) GetLevel(
 func (p *SpatializerProxy) IsHeadTrackingSupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISpatializer, MethodISpatializerIsHeadTrackingSupported)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISpatializer+"."+MethodISpatializerIsHeadTrackingSupported, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerIsHeadTrackingSupported, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -310,13 +353,18 @@ func (p *SpatializerProxy) IsHeadTrackingSupported(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISpatializer)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializer, MethodISpatializerIsHeadTrackingSupported)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializer, MethodISpatializerIsHeadTrackingSupported, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISpatializer+"."+MethodISpatializerIsHeadTrackingSupported, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -347,6 +395,14 @@ func (p *SpatializerProxy) IsHeadTrackingSupported(
 func (p *SpatializerProxy) GetSupportedHeadTrackingModes(
 	ctx context.Context,
 ) (_result []common.HeadTrackingMode, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISpatializer, MethodISpatializerGetSupportedHeadTrackingModes)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISpatializer+"."+MethodISpatializerGetSupportedHeadTrackingModes, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerGetSupportedHeadTrackingModes, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -354,13 +410,18 @@ func (p *SpatializerProxy) GetSupportedHeadTrackingModes(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISpatializer)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializer, MethodISpatializerGetSupportedHeadTrackingModes)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializer, MethodISpatializerGetSupportedHeadTrackingModes, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISpatializer+"."+MethodISpatializerGetSupportedHeadTrackingModes, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -406,6 +467,14 @@ func (p *SpatializerProxy) SetDesiredHeadTrackingMode(
 	ctx context.Context,
 	mode common.HeadTrackingMode,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISpatializer, MethodISpatializerSetDesiredHeadTrackingMode)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISpatializer+"."+MethodISpatializerSetDesiredHeadTrackingMode, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerSetDesiredHeadTrackingMode, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -413,19 +482,13 @@ func (p *SpatializerProxy) SetDesiredHeadTrackingMode(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISpatializer)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISpatializer, MethodISpatializerSetDesiredHeadTrackingMode)
-	_compiledDescs := []string{
-		"B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WritePaddedByte(byte(mode))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISpatializer+"."+MethodISpatializerSetDesiredHeadTrackingMode, _di, _err)
 				}
 			case 0:
@@ -433,13 +496,7 @@ func (p *SpatializerProxy) SetDesiredHeadTrackingMode(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializer, MethodISpatializerSetDesiredHeadTrackingMode)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializer, MethodISpatializerSetDesiredHeadTrackingMode, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -465,6 +522,14 @@ func (p *SpatializerProxy) SetDesiredHeadTrackingMode(
 func (p *SpatializerProxy) GetActualHeadTrackingMode(
 	ctx context.Context,
 ) (_result common.HeadTrackingMode, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISpatializer, MethodISpatializerGetActualHeadTrackingMode)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISpatializer+"."+MethodISpatializerGetActualHeadTrackingMode, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerGetActualHeadTrackingMode, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -472,13 +537,18 @@ func (p *SpatializerProxy) GetActualHeadTrackingMode(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISpatializer)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializer, MethodISpatializerGetActualHeadTrackingMode)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializer, MethodISpatializerGetActualHeadTrackingMode, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISpatializer+"."+MethodISpatializerGetActualHeadTrackingMode, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -510,6 +580,14 @@ func (p *SpatializerProxy) GetActualHeadTrackingMode(
 func (p *SpatializerProxy) RecenterHeadTracker(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISpatializer, MethodISpatializerRecenterHeadTracker)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISpatializer+"."+MethodISpatializerRecenterHeadTracker, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerRecenterHeadTracker, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -517,13 +595,18 @@ func (p *SpatializerProxy) RecenterHeadTracker(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISpatializer)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializer, MethodISpatializerRecenterHeadTracker)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializer, MethodISpatializerRecenterHeadTracker, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISpatializer+"."+MethodISpatializerRecenterHeadTracker, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -550,6 +633,14 @@ func (p *SpatializerProxy) SetGlobalTransform(
 	ctx context.Context,
 	screenToStage []float32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISpatializer, MethodISpatializerSetGlobalTransform)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISpatializer+"."+MethodISpatializerSetGlobalTransform, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[F"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerSetGlobalTransform, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -557,12 +648,7 @@ func (p *SpatializerProxy) SetGlobalTransform(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISpatializer)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISpatializer, MethodISpatializerSetGlobalTransform)
-	_compiledDescs := []string{
-		"[F",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		{
 			_data.WriteInt32(int32(len(screenToStage)))
 			for _, _item := range screenToStage {
@@ -570,11 +656,10 @@ func (p *SpatializerProxy) SetGlobalTransform(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISpatializer+"."+MethodISpatializerSetGlobalTransform, _di, _err)
 				}
 			case 0:
@@ -587,13 +672,7 @@ func (p *SpatializerProxy) SetGlobalTransform(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializer, MethodISpatializerSetGlobalTransform)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializer, MethodISpatializerSetGlobalTransform, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -620,6 +699,14 @@ func (p *SpatializerProxy) SetHeadSensor(
 	ctx context.Context,
 	sensorHandle int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISpatializer, MethodISpatializerSetHeadSensor)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISpatializer+"."+MethodISpatializerSetHeadSensor, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerSetHeadSensor, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -627,19 +714,13 @@ func (p *SpatializerProxy) SetHeadSensor(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISpatializer)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISpatializer, MethodISpatializerSetHeadSensor)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(sensorHandle)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISpatializer+"."+MethodISpatializerSetHeadSensor, _di, _err)
 				}
 			case 0:
@@ -647,13 +728,7 @@ func (p *SpatializerProxy) SetHeadSensor(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializer, MethodISpatializerSetHeadSensor)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializer, MethodISpatializerSetHeadSensor, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -680,6 +755,14 @@ func (p *SpatializerProxy) SetScreenSensor(
 	ctx context.Context,
 	sensorHandle int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISpatializer, MethodISpatializerSetScreenSensor)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISpatializer+"."+MethodISpatializerSetScreenSensor, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerSetScreenSensor, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -687,19 +770,13 @@ func (p *SpatializerProxy) SetScreenSensor(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISpatializer)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISpatializer, MethodISpatializerSetScreenSensor)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(sensorHandle)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISpatializer+"."+MethodISpatializerSetScreenSensor, _di, _err)
 				}
 			case 0:
@@ -707,13 +784,7 @@ func (p *SpatializerProxy) SetScreenSensor(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializer, MethodISpatializerSetScreenSensor)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializer, MethodISpatializerSetScreenSensor, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -740,6 +811,14 @@ func (p *SpatializerProxy) SetDisplayOrientation(
 	ctx context.Context,
 	physicalToLogicalAngle float32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISpatializer, MethodISpatializerSetDisplayOrientation)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISpatializer+"."+MethodISpatializerSetDisplayOrientation, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"F"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerSetDisplayOrientation, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -747,19 +826,13 @@ func (p *SpatializerProxy) SetDisplayOrientation(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISpatializer)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISpatializer, MethodISpatializerSetDisplayOrientation)
-	_compiledDescs := []string{
-		"F",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteFloat32(physicalToLogicalAngle)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISpatializer+"."+MethodISpatializerSetDisplayOrientation, _di, _err)
 				}
 			case 0:
@@ -767,13 +840,7 @@ func (p *SpatializerProxy) SetDisplayOrientation(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializer, MethodISpatializerSetDisplayOrientation)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializer, MethodISpatializerSetDisplayOrientation, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -800,6 +867,14 @@ func (p *SpatializerProxy) SetHingeAngle(
 	ctx context.Context,
 	hingeAngle float32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISpatializer, MethodISpatializerSetHingeAngle)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISpatializer+"."+MethodISpatializerSetHingeAngle, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"F"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerSetHingeAngle, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -807,19 +882,13 @@ func (p *SpatializerProxy) SetHingeAngle(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISpatializer)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISpatializer, MethodISpatializerSetHingeAngle)
-	_compiledDescs := []string{
-		"F",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteFloat32(hingeAngle)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISpatializer+"."+MethodISpatializerSetHingeAngle, _di, _err)
 				}
 			case 0:
@@ -827,13 +896,7 @@ func (p *SpatializerProxy) SetHingeAngle(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializer, MethodISpatializerSetHingeAngle)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializer, MethodISpatializerSetHingeAngle, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -860,6 +923,14 @@ func (p *SpatializerProxy) SetFoldState(
 	ctx context.Context,
 	folded bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISpatializer, MethodISpatializerSetFoldState)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISpatializer+"."+MethodISpatializerSetFoldState, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerSetFoldState, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -867,19 +938,13 @@ func (p *SpatializerProxy) SetFoldState(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISpatializer)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISpatializer, MethodISpatializerSetFoldState)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(folded)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISpatializer+"."+MethodISpatializerSetFoldState, _di, _err)
 				}
 			case 0:
@@ -887,13 +952,7 @@ func (p *SpatializerProxy) SetFoldState(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializer, MethodISpatializerSetFoldState)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializer, MethodISpatializerSetFoldState, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -919,6 +978,14 @@ func (p *SpatializerProxy) SetFoldState(
 func (p *SpatializerProxy) GetSupportedModes(
 	ctx context.Context,
 ) (_result []common.SpatializationMode, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISpatializer, MethodISpatializerGetSupportedModes)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISpatializer+"."+MethodISpatializerGetSupportedModes, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerGetSupportedModes, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -926,13 +993,18 @@ func (p *SpatializerProxy) GetSupportedModes(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISpatializer)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializer, MethodISpatializerGetSupportedModes)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializer, MethodISpatializerGetSupportedModes, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISpatializer+"."+MethodISpatializerGetSupportedModes, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -978,33 +1050,35 @@ func (p *SpatializerProxy) RegisterHeadTrackingCallback(
 	ctx context.Context,
 	callback ISpatializerHeadTrackingCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISpatializer, MethodISpatializerRegisterHeadTrackingCallback)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISpatializer+"."+MethodISpatializerRegisterHeadTrackingCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/ISpatializerHeadTrackingCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerRegisterHeadTrackingCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISpatializer+"."+MethodISpatializerRegisterHeadTrackingCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISpatializer)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISpatializer, MethodISpatializerRegisterHeadTrackingCallback)
-	_compiledDescs := []string{
-		"Landroid/media/ISpatializerHeadTrackingCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISpatializer+"."+MethodISpatializerRegisterHeadTrackingCallback, _di, _err)
 				}
 			case 0:
@@ -1014,13 +1088,7 @@ func (p *SpatializerProxy) RegisterHeadTrackingCallback(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializer, MethodISpatializerRegisterHeadTrackingCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializer, MethodISpatializerRegisterHeadTrackingCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1056,6 +1124,14 @@ func (p *SpatializerProxy) SetParameter(
 	key int32,
 	value []byte,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISpatializer, MethodISpatializerSetParameter)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISpatializer+"."+MethodISpatializerSetParameter, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerSetParameter, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1063,13 +1139,7 @@ func (p *SpatializerProxy) SetParameter(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISpatializer)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISpatializer, MethodISpatializerSetParameter)
-	_compiledDescs := []string{
-		"I",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(key)
 		if value == nil {
 			_data.WriteInt32(0)
@@ -1077,11 +1147,10 @@ func (p *SpatializerProxy) SetParameter(
 			_data.WriteByteArray(value)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISpatializer+"."+MethodISpatializerSetParameter, _di, _err)
 				}
 			case 0:
@@ -1095,13 +1164,7 @@ func (p *SpatializerProxy) SetParameter(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializer, MethodISpatializerSetParameter)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializer, MethodISpatializerSetParameter, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1130,6 +1193,14 @@ func (p *SpatializerProxy) GetParameter(
 	value []byte,
 ) (_outValue []byte, _err error) {
 	_outValue = value
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISpatializer, MethodISpatializerGetParameter)
+	if _err != nil {
+		return _outValue, fmt.Errorf("resolving %s: %w", DescriptorISpatializer+"."+MethodISpatializerGetParameter, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return _outValue, fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerGetParameter, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1137,13 +1208,7 @@ func (p *SpatializerProxy) GetParameter(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISpatializer)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISpatializer, MethodISpatializerGetParameter)
-	_compiledDescs := []string{
-		"I",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(key)
 		if _outValue == nil {
 			_data.WriteInt32(0)
@@ -1151,11 +1216,10 @@ func (p *SpatializerProxy) GetParameter(
 			_data.WriteByteArray(_outValue)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _outValue, fmt.Errorf("%s: device parameter %d: %w", DescriptorISpatializer+"."+MethodISpatializerGetParameter, _di, _err)
 				}
 			case 0:
@@ -1169,13 +1233,7 @@ func (p *SpatializerProxy) GetParameter(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializer, MethodISpatializerGetParameter)
-	if _err != nil {
-		return _outValue, fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializer, MethodISpatializerGetParameter, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1217,6 +1275,14 @@ func (p *SpatializerProxy) GetParameter(
 func (p *SpatializerProxy) GetOutput(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISpatializer, MethodISpatializerGetOutput)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISpatializer+"."+MethodISpatializerGetOutput, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISpatializer+"."+MethodISpatializerGetOutput, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1224,13 +1290,18 @@ func (p *SpatializerProxy) GetOutput(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISpatializer)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISpatializer, MethodISpatializerGetOutput)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISpatializer, MethodISpatializerGetOutput, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISpatializer+"."+MethodISpatializerGetOutput, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1266,9 +1337,69 @@ type SpatializerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SpatializerStub)(nil)
+var _ binder.MethodResolver = (*SpatializerStub)(nil)
 
 func (s *SpatializerStub) Descriptor() string {
 	return DescriptorISpatializer
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SpatializerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISpatializer {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISpatializer, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISpatializerRelease:
+		return binder.MethodMetadata{Code: TransactionISpatializerRelease, Signature: []string{}}, nil
+	case MethodISpatializerGetSupportedLevels:
+		return binder.MethodMetadata{Code: TransactionISpatializerGetSupportedLevels, Signature: []string{}}, nil
+	case MethodISpatializerSetLevel:
+		return binder.MethodMetadata{Code: TransactionISpatializerSetLevel, Signature: []string{"B"}}, nil
+	case MethodISpatializerGetLevel:
+		return binder.MethodMetadata{Code: TransactionISpatializerGetLevel, Signature: []string{}}, nil
+	case MethodISpatializerIsHeadTrackingSupported:
+		return binder.MethodMetadata{Code: TransactionISpatializerIsHeadTrackingSupported, Signature: []string{}}, nil
+	case MethodISpatializerGetSupportedHeadTrackingModes:
+		return binder.MethodMetadata{Code: TransactionISpatializerGetSupportedHeadTrackingModes, Signature: []string{}}, nil
+	case MethodISpatializerSetDesiredHeadTrackingMode:
+		return binder.MethodMetadata{Code: TransactionISpatializerSetDesiredHeadTrackingMode, Signature: []string{"B"}}, nil
+	case MethodISpatializerGetActualHeadTrackingMode:
+		return binder.MethodMetadata{Code: TransactionISpatializerGetActualHeadTrackingMode, Signature: []string{}}, nil
+	case MethodISpatializerRecenterHeadTracker:
+		return binder.MethodMetadata{Code: TransactionISpatializerRecenterHeadTracker, Signature: []string{}}, nil
+	case MethodISpatializerSetGlobalTransform:
+		return binder.MethodMetadata{Code: TransactionISpatializerSetGlobalTransform, Signature: []string{"[F"}}, nil
+	case MethodISpatializerSetHeadSensor:
+		return binder.MethodMetadata{Code: TransactionISpatializerSetHeadSensor, Signature: []string{"I"}}, nil
+	case MethodISpatializerSetScreenSensor:
+		return binder.MethodMetadata{Code: TransactionISpatializerSetScreenSensor, Signature: []string{"I"}}, nil
+	case MethodISpatializerSetDisplayOrientation:
+		return binder.MethodMetadata{Code: TransactionISpatializerSetDisplayOrientation, Signature: []string{"F"}}, nil
+	case MethodISpatializerSetHingeAngle:
+		return binder.MethodMetadata{Code: TransactionISpatializerSetHingeAngle, Signature: []string{"F"}}, nil
+	case MethodISpatializerSetFoldState:
+		return binder.MethodMetadata{Code: TransactionISpatializerSetFoldState, Signature: []string{"Z"}}, nil
+	case MethodISpatializerGetSupportedModes:
+		return binder.MethodMetadata{Code: TransactionISpatializerGetSupportedModes, Signature: []string{}}, nil
+	case MethodISpatializerRegisterHeadTrackingCallback:
+		return binder.MethodMetadata{Code: TransactionISpatializerRegisterHeadTrackingCallback, Signature: []string{"Landroid/media/ISpatializerHeadTrackingCallback;"}}, nil
+	case MethodISpatializerSetParameter:
+		return binder.MethodMetadata{Code: TransactionISpatializerSetParameter, Signature: []string{"I", "[B"}}, nil
+	case MethodISpatializerGetParameter:
+		return binder.MethodMetadata{Code: TransactionISpatializerGetParameter, Signature: []string{"I", "[B"}}, nil
+	case MethodISpatializerGetOutput:
+		return binder.MethodMetadata{Code: TransactionISpatializerGetOutput, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SpatializerStub) OnTransaction(

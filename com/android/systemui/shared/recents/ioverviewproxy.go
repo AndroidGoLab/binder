@@ -91,6 +91,14 @@ func (p *OverviewProxyProxy) OnActiveNavBarRegionChanges(
 	ctx context.Context,
 	activeRegion graphics.Region,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOverviewProxy, MethodIOverviewProxyOnActiveNavBarRegionChanges)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnActiveNavBarRegionChanges, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/graphics/Region;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnActiveNavBarRegionChanges, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -98,22 +106,16 @@ func (p *OverviewProxyProxy) OnActiveNavBarRegionChanges(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOverviewProxy)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOverviewProxy, MethodIOverviewProxyOnActiveNavBarRegionChanges)
-	_compiledDescs := []string{
-		"Landroid/graphics/Region;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := activeRegion.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnActiveNavBarRegionChanges, _di, _err)
 				}
 			case 0:
@@ -124,13 +126,7 @@ func (p *OverviewProxyProxy) OnActiveNavBarRegionChanges(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverviewProxy, MethodIOverviewProxyOnActiveNavBarRegionChanges)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOverviewProxy, MethodIOverviewProxyOnActiveNavBarRegionChanges, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -146,34 +142,36 @@ func (p *OverviewProxyProxy) OnInitialize(
 	ctx context.Context,
 	params os.Bundle,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOverviewProxy, MethodIOverviewProxyOnInitialize)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnInitialize, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/Bundle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnInitialize, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnInitialize, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIOverviewProxy)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOverviewProxy, MethodIOverviewProxyOnInitialize)
-	_compiledDescs := []string{
-		"Landroid/os/Bundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := params.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnInitialize, _di, _err)
 				}
 			case 0:
@@ -184,13 +182,7 @@ func (p *OverviewProxyProxy) OnInitialize(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverviewProxy, MethodIOverviewProxyOnInitialize)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOverviewProxy, MethodIOverviewProxyOnInitialize, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -205,6 +197,14 @@ func (p *OverviewProxyProxy) OnInitialize(
 func (p *OverviewProxyProxy) OnOverviewToggle(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOverviewProxy, MethodIOverviewProxyOnOverviewToggle)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnOverviewToggle, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnOverviewToggle, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -212,13 +212,18 @@ func (p *OverviewProxyProxy) OnOverviewToggle(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOverviewProxy)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverviewProxy, MethodIOverviewProxyOnOverviewToggle)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOverviewProxy, MethodIOverviewProxyOnOverviewToggle, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnOverviewToggle, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -234,6 +239,14 @@ func (p *OverviewProxyProxy) OnOverviewShown(
 	ctx context.Context,
 	triggeredFromAltTab bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOverviewProxy, MethodIOverviewProxyOnOverviewShown)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnOverviewShown, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnOverviewShown, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -241,19 +254,13 @@ func (p *OverviewProxyProxy) OnOverviewShown(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOverviewProxy)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOverviewProxy, MethodIOverviewProxyOnOverviewShown)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(triggeredFromAltTab)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnOverviewShown, _di, _err)
 				}
 			case 0:
@@ -261,13 +268,7 @@ func (p *OverviewProxyProxy) OnOverviewShown(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverviewProxy, MethodIOverviewProxyOnOverviewShown)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOverviewProxy, MethodIOverviewProxyOnOverviewShown, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -284,6 +285,14 @@ func (p *OverviewProxyProxy) OnOverviewHidden(
 	triggeredFromAltTab bool,
 	triggeredFromHomeKey bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOverviewProxy, MethodIOverviewProxyOnOverviewHidden)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnOverviewHidden, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnOverviewHidden, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -291,21 +300,14 @@ func (p *OverviewProxyProxy) OnOverviewHidden(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOverviewProxy)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOverviewProxy, MethodIOverviewProxyOnOverviewHidden)
-	_compiledDescs := []string{
-		"Z",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(triggeredFromAltTab)
 		_data.WriteBool(triggeredFromHomeKey)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnOverviewHidden, _di, _err)
 				}
 			case 0:
@@ -315,13 +317,7 @@ func (p *OverviewProxyProxy) OnOverviewHidden(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverviewProxy, MethodIOverviewProxyOnOverviewHidden)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOverviewProxy, MethodIOverviewProxyOnOverviewHidden, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -338,6 +334,14 @@ func (p *OverviewProxyProxy) OnAssistantAvailable(
 	available bool,
 	longPressHomeEnabled bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOverviewProxy, MethodIOverviewProxyOnAssistantAvailable)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnAssistantAvailable, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnAssistantAvailable, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -345,21 +349,14 @@ func (p *OverviewProxyProxy) OnAssistantAvailable(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOverviewProxy)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOverviewProxy, MethodIOverviewProxyOnAssistantAvailable)
-	_compiledDescs := []string{
-		"Z",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(available)
 		_data.WriteBool(longPressHomeEnabled)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnAssistantAvailable, _di, _err)
 				}
 			case 0:
@@ -369,13 +366,7 @@ func (p *OverviewProxyProxy) OnAssistantAvailable(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverviewProxy, MethodIOverviewProxyOnAssistantAvailable)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOverviewProxy, MethodIOverviewProxyOnAssistantAvailable, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -391,6 +382,14 @@ func (p *OverviewProxyProxy) OnAssistantVisibilityChanged(
 	ctx context.Context,
 	visibility float32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOverviewProxy, MethodIOverviewProxyOnAssistantVisibilityChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnAssistantVisibilityChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"F"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnAssistantVisibilityChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -398,19 +397,13 @@ func (p *OverviewProxyProxy) OnAssistantVisibilityChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOverviewProxy)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOverviewProxy, MethodIOverviewProxyOnAssistantVisibilityChanged)
-	_compiledDescs := []string{
-		"F",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteFloat32(visibility)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnAssistantVisibilityChanged, _di, _err)
 				}
 			case 0:
@@ -418,13 +411,7 @@ func (p *OverviewProxyProxy) OnAssistantVisibilityChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverviewProxy, MethodIOverviewProxyOnAssistantVisibilityChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOverviewProxy, MethodIOverviewProxyOnAssistantVisibilityChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -440,6 +427,14 @@ func (p *OverviewProxyProxy) OnAssistantOverrideInvoked(
 	ctx context.Context,
 	invocationType int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOverviewProxy, MethodIOverviewProxyOnAssistantOverrideInvoked)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnAssistantOverrideInvoked, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnAssistantOverrideInvoked, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -447,19 +442,13 @@ func (p *OverviewProxyProxy) OnAssistantOverrideInvoked(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOverviewProxy)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOverviewProxy, MethodIOverviewProxyOnAssistantOverrideInvoked)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(invocationType)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnAssistantOverrideInvoked, _di, _err)
 				}
 			case 0:
@@ -467,13 +456,7 @@ func (p *OverviewProxyProxy) OnAssistantOverrideInvoked(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverviewProxy, MethodIOverviewProxyOnAssistantOverrideInvoked)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOverviewProxy, MethodIOverviewProxyOnAssistantOverrideInvoked, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -489,6 +472,14 @@ func (p *OverviewProxyProxy) OnSystemUiStateChanged(
 	ctx context.Context,
 	stateFlags int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOverviewProxy, MethodIOverviewProxyOnSystemUiStateChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnSystemUiStateChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnSystemUiStateChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -496,19 +487,13 @@ func (p *OverviewProxyProxy) OnSystemUiStateChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOverviewProxy)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOverviewProxy, MethodIOverviewProxyOnSystemUiStateChanged)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(stateFlags)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnSystemUiStateChanged, _di, _err)
 				}
 			case 0:
@@ -516,13 +501,7 @@ func (p *OverviewProxyProxy) OnSystemUiStateChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverviewProxy, MethodIOverviewProxyOnSystemUiStateChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOverviewProxy, MethodIOverviewProxyOnSystemUiStateChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -539,6 +518,14 @@ func (p *OverviewProxyProxy) OnRotationProposal(
 	rotation int32,
 	isValid bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOverviewProxy, MethodIOverviewProxyOnRotationProposal)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnRotationProposal, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnRotationProposal, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -546,21 +533,14 @@ func (p *OverviewProxyProxy) OnRotationProposal(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOverviewProxy)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOverviewProxy, MethodIOverviewProxyOnRotationProposal)
-	_compiledDescs := []string{
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(rotation)
 		_data.WriteBool(isValid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnRotationProposal, _di, _err)
 				}
 			case 0:
@@ -570,13 +550,7 @@ func (p *OverviewProxyProxy) OnRotationProposal(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverviewProxy, MethodIOverviewProxyOnRotationProposal)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOverviewProxy, MethodIOverviewProxyOnRotationProposal, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -595,6 +569,14 @@ func (p *OverviewProxyProxy) Disable(
 	state2 int32,
 	animate bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOverviewProxy, MethodIOverviewProxyDisable)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOverviewProxy+"."+MethodIOverviewProxyDisable, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOverviewProxy+"."+MethodIOverviewProxyDisable, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -602,25 +584,16 @@ func (p *OverviewProxyProxy) Disable(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOverviewProxy)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOverviewProxy, MethodIOverviewProxyDisable)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(displayId)
 		_data.WriteInt32(state1)
 		_data.WriteInt32(state2)
 		_data.WriteBool(animate)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOverviewProxy+"."+MethodIOverviewProxyDisable, _di, _err)
 				}
 			case 0:
@@ -634,13 +607,7 @@ func (p *OverviewProxyProxy) Disable(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverviewProxy, MethodIOverviewProxyDisable)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOverviewProxy, MethodIOverviewProxyDisable, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -657,6 +624,14 @@ func (p *OverviewProxyProxy) OnSystemBarAttributesChanged(
 	displayId int32,
 	behavior int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOverviewProxy, MethodIOverviewProxyOnSystemBarAttributesChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnSystemBarAttributesChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnSystemBarAttributesChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -664,21 +639,14 @@ func (p *OverviewProxyProxy) OnSystemBarAttributesChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOverviewProxy)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOverviewProxy, MethodIOverviewProxyOnSystemBarAttributesChanged)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(displayId)
 		_data.WriteInt32(behavior)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnSystemBarAttributesChanged, _di, _err)
 				}
 			case 0:
@@ -688,13 +656,7 @@ func (p *OverviewProxyProxy) OnSystemBarAttributesChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverviewProxy, MethodIOverviewProxyOnSystemBarAttributesChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOverviewProxy, MethodIOverviewProxyOnSystemBarAttributesChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -710,6 +672,14 @@ func (p *OverviewProxyProxy) OnNavButtonsDarkIntensityChanged(
 	ctx context.Context,
 	darkIntensity float32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOverviewProxy, MethodIOverviewProxyOnNavButtonsDarkIntensityChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnNavButtonsDarkIntensityChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"F"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnNavButtonsDarkIntensityChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -717,19 +687,13 @@ func (p *OverviewProxyProxy) OnNavButtonsDarkIntensityChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOverviewProxy)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOverviewProxy, MethodIOverviewProxyOnNavButtonsDarkIntensityChanged)
-	_compiledDescs := []string{
-		"F",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteFloat32(darkIntensity)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnNavButtonsDarkIntensityChanged, _di, _err)
 				}
 			case 0:
@@ -737,13 +701,7 @@ func (p *OverviewProxyProxy) OnNavButtonsDarkIntensityChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverviewProxy, MethodIOverviewProxyOnNavButtonsDarkIntensityChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOverviewProxy, MethodIOverviewProxyOnNavButtonsDarkIntensityChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -760,6 +718,14 @@ func (p *OverviewProxyProxy) OnNavigationBarLumaSamplingEnabled(
 	displayId int32,
 	enable bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOverviewProxy, MethodIOverviewProxyOnNavigationBarLumaSamplingEnabled)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnNavigationBarLumaSamplingEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnNavigationBarLumaSamplingEnabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -767,21 +733,14 @@ func (p *OverviewProxyProxy) OnNavigationBarLumaSamplingEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOverviewProxy)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOverviewProxy, MethodIOverviewProxyOnNavigationBarLumaSamplingEnabled)
-	_compiledDescs := []string{
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(displayId)
 		_data.WriteBool(enable)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnNavigationBarLumaSamplingEnabled, _di, _err)
 				}
 			case 0:
@@ -791,13 +750,7 @@ func (p *OverviewProxyProxy) OnNavigationBarLumaSamplingEnabled(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverviewProxy, MethodIOverviewProxyOnNavigationBarLumaSamplingEnabled)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOverviewProxy, MethodIOverviewProxyOnNavigationBarLumaSamplingEnabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -813,6 +766,14 @@ func (p *OverviewProxyProxy) EnterStageSplitFromRunningApp(
 	ctx context.Context,
 	leftOrTop bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOverviewProxy, MethodIOverviewProxyEnterStageSplitFromRunningApp)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOverviewProxy+"."+MethodIOverviewProxyEnterStageSplitFromRunningApp, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOverviewProxy+"."+MethodIOverviewProxyEnterStageSplitFromRunningApp, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -820,19 +781,13 @@ func (p *OverviewProxyProxy) EnterStageSplitFromRunningApp(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOverviewProxy)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOverviewProxy, MethodIOverviewProxyEnterStageSplitFromRunningApp)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(leftOrTop)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOverviewProxy+"."+MethodIOverviewProxyEnterStageSplitFromRunningApp, _di, _err)
 				}
 			case 0:
@@ -840,13 +795,7 @@ func (p *OverviewProxyProxy) EnterStageSplitFromRunningApp(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverviewProxy, MethodIOverviewProxyEnterStageSplitFromRunningApp)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOverviewProxy, MethodIOverviewProxyEnterStageSplitFromRunningApp, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -861,6 +810,14 @@ func (p *OverviewProxyProxy) EnterStageSplitFromRunningApp(
 func (p *OverviewProxyProxy) OnTaskbarToggled(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOverviewProxy, MethodIOverviewProxyOnTaskbarToggled)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnTaskbarToggled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnTaskbarToggled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -868,13 +825,18 @@ func (p *OverviewProxyProxy) OnTaskbarToggled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOverviewProxy)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOverviewProxy, MethodIOverviewProxyOnTaskbarToggled)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOverviewProxy, MethodIOverviewProxyOnTaskbarToggled, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOverviewProxy+"."+MethodIOverviewProxyOnTaskbarToggled, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -894,9 +856,61 @@ type OverviewProxyStub struct {
 }
 
 var _ binder.TransactionReceiver = (*OverviewProxyStub)(nil)
+var _ binder.MethodResolver = (*OverviewProxyStub)(nil)
 
 func (s *OverviewProxyStub) Descriptor() string {
 	return DescriptorIOverviewProxy
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*OverviewProxyStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIOverviewProxy {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIOverviewProxy, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIOverviewProxyOnActiveNavBarRegionChanges:
+		return binder.MethodMetadata{Code: TransactionIOverviewProxyOnActiveNavBarRegionChanges, Signature: []string{"Landroid/graphics/Region;"}}, nil
+	case MethodIOverviewProxyOnInitialize:
+		return binder.MethodMetadata{Code: TransactionIOverviewProxyOnInitialize, Signature: []string{"Landroid/os/Bundle;"}}, nil
+	case MethodIOverviewProxyOnOverviewToggle:
+		return binder.MethodMetadata{Code: TransactionIOverviewProxyOnOverviewToggle, Signature: []string{}}, nil
+	case MethodIOverviewProxyOnOverviewShown:
+		return binder.MethodMetadata{Code: TransactionIOverviewProxyOnOverviewShown, Signature: []string{"Z"}}, nil
+	case MethodIOverviewProxyOnOverviewHidden:
+		return binder.MethodMetadata{Code: TransactionIOverviewProxyOnOverviewHidden, Signature: []string{"Z", "Z"}}, nil
+	case MethodIOverviewProxyOnAssistantAvailable:
+		return binder.MethodMetadata{Code: TransactionIOverviewProxyOnAssistantAvailable, Signature: []string{"Z", "Z"}}, nil
+	case MethodIOverviewProxyOnAssistantVisibilityChanged:
+		return binder.MethodMetadata{Code: TransactionIOverviewProxyOnAssistantVisibilityChanged, Signature: []string{"F"}}, nil
+	case MethodIOverviewProxyOnAssistantOverrideInvoked:
+		return binder.MethodMetadata{Code: TransactionIOverviewProxyOnAssistantOverrideInvoked, Signature: []string{"I"}}, nil
+	case MethodIOverviewProxyOnSystemUiStateChanged:
+		return binder.MethodMetadata{Code: TransactionIOverviewProxyOnSystemUiStateChanged, Signature: []string{"I"}}, nil
+	case MethodIOverviewProxyOnRotationProposal:
+		return binder.MethodMetadata{Code: TransactionIOverviewProxyOnRotationProposal, Signature: []string{"I", "Z"}}, nil
+	case MethodIOverviewProxyDisable:
+		return binder.MethodMetadata{Code: TransactionIOverviewProxyDisable, Signature: []string{"I", "I", "I", "Z"}}, nil
+	case MethodIOverviewProxyOnSystemBarAttributesChanged:
+		return binder.MethodMetadata{Code: TransactionIOverviewProxyOnSystemBarAttributesChanged, Signature: []string{"I", "I"}}, nil
+	case MethodIOverviewProxyOnNavButtonsDarkIntensityChanged:
+		return binder.MethodMetadata{Code: TransactionIOverviewProxyOnNavButtonsDarkIntensityChanged, Signature: []string{"F"}}, nil
+	case MethodIOverviewProxyOnNavigationBarLumaSamplingEnabled:
+		return binder.MethodMetadata{Code: TransactionIOverviewProxyOnNavigationBarLumaSamplingEnabled, Signature: []string{"I", "Z"}}, nil
+	case MethodIOverviewProxyEnterStageSplitFromRunningApp:
+		return binder.MethodMetadata{Code: TransactionIOverviewProxyEnterStageSplitFromRunningApp, Signature: []string{"Z"}}, nil
+	case MethodIOverviewProxyOnTaskbarToggled:
+		return binder.MethodMetadata{Code: TransactionIOverviewProxyOnTaskbarToggled, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *OverviewProxyStub) OnTransaction(

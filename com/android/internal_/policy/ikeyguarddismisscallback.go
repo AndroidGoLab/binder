@@ -49,6 +49,14 @@ var _ IKeyguardDismissCallback = (*KeyguardDismissCallbackProxy)(nil)
 func (p *KeyguardDismissCallbackProxy) OnDismissError(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyguardDismissCallback, MethodIKeyguardDismissCallbackOnDismissError)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIKeyguardDismissCallback+"."+MethodIKeyguardDismissCallbackOnDismissError, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIKeyguardDismissCallback+"."+MethodIKeyguardDismissCallbackOnDismissError, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -56,13 +64,18 @@ func (p *KeyguardDismissCallbackProxy) OnDismissError(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardDismissCallback)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardDismissCallback, MethodIKeyguardDismissCallbackOnDismissError)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardDismissCallback, MethodIKeyguardDismissCallbackOnDismissError, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyguardDismissCallback+"."+MethodIKeyguardDismissCallbackOnDismissError, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -77,6 +90,14 @@ func (p *KeyguardDismissCallbackProxy) OnDismissError(
 func (p *KeyguardDismissCallbackProxy) OnDismissSucceeded(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyguardDismissCallback, MethodIKeyguardDismissCallbackOnDismissSucceeded)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIKeyguardDismissCallback+"."+MethodIKeyguardDismissCallbackOnDismissSucceeded, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIKeyguardDismissCallback+"."+MethodIKeyguardDismissCallbackOnDismissSucceeded, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -84,13 +105,18 @@ func (p *KeyguardDismissCallbackProxy) OnDismissSucceeded(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardDismissCallback)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardDismissCallback, MethodIKeyguardDismissCallbackOnDismissSucceeded)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardDismissCallback, MethodIKeyguardDismissCallbackOnDismissSucceeded, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyguardDismissCallback+"."+MethodIKeyguardDismissCallbackOnDismissSucceeded, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -105,6 +131,14 @@ func (p *KeyguardDismissCallbackProxy) OnDismissSucceeded(
 func (p *KeyguardDismissCallbackProxy) OnDismissCancelled(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyguardDismissCallback, MethodIKeyguardDismissCallbackOnDismissCancelled)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIKeyguardDismissCallback+"."+MethodIKeyguardDismissCallbackOnDismissCancelled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIKeyguardDismissCallback+"."+MethodIKeyguardDismissCallbackOnDismissCancelled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -112,13 +146,18 @@ func (p *KeyguardDismissCallbackProxy) OnDismissCancelled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyguardDismissCallback)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyguardDismissCallback, MethodIKeyguardDismissCallbackOnDismissCancelled)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyguardDismissCallback, MethodIKeyguardDismissCallbackOnDismissCancelled, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyguardDismissCallback+"."+MethodIKeyguardDismissCallbackOnDismissCancelled, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -138,9 +177,35 @@ type KeyguardDismissCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*KeyguardDismissCallbackStub)(nil)
+var _ binder.MethodResolver = (*KeyguardDismissCallbackStub)(nil)
 
 func (s *KeyguardDismissCallbackStub) Descriptor() string {
 	return DescriptorIKeyguardDismissCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*KeyguardDismissCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIKeyguardDismissCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIKeyguardDismissCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIKeyguardDismissCallbackOnDismissError:
+		return binder.MethodMetadata{Code: TransactionIKeyguardDismissCallbackOnDismissError, Signature: []string{}}, nil
+	case MethodIKeyguardDismissCallbackOnDismissSucceeded:
+		return binder.MethodMetadata{Code: TransactionIKeyguardDismissCallbackOnDismissSucceeded, Signature: []string{}}, nil
+	case MethodIKeyguardDismissCallbackOnDismissCancelled:
+		return binder.MethodMetadata{Code: TransactionIKeyguardDismissCallbackOnDismissCancelled, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *KeyguardDismissCallbackStub) OnTransaction(

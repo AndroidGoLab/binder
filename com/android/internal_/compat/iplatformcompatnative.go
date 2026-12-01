@@ -54,6 +54,14 @@ func (p *PlatformCompatNativeProxy) ReportChangeByPackageName(
 	changeId int64,
 	packageName string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPlatformCompatNative, MethodIPlatformCompatNativeReportChangeByPackageName)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPlatformCompatNative+"."+MethodIPlatformCompatNativeReportChangeByPackageName, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPlatformCompatNative+"."+MethodIPlatformCompatNativeReportChangeByPackageName, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -62,23 +70,15 @@ func (p *PlatformCompatNativeProxy) ReportChangeByPackageName(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPlatformCompatNative)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlatformCompatNative, MethodIPlatformCompatNativeReportChangeByPackageName)
-	_compiledDescs := []string{
-		"J",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(changeId)
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlatformCompatNative+"."+MethodIPlatformCompatNativeReportChangeByPackageName, _di, _err)
 				}
 			case 0:
@@ -90,13 +90,7 @@ func (p *PlatformCompatNativeProxy) ReportChangeByPackageName(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompatNative, MethodIPlatformCompatNativeReportChangeByPackageName)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompatNative, MethodIPlatformCompatNativeReportChangeByPackageName, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -124,6 +118,14 @@ func (p *PlatformCompatNativeProxy) ReportChangeByUid(
 	changeId int64,
 	uid int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPlatformCompatNative, MethodIPlatformCompatNativeReportChangeByUid)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPlatformCompatNative+"."+MethodIPlatformCompatNativeReportChangeByUid, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPlatformCompatNative+"."+MethodIPlatformCompatNativeReportChangeByUid, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -131,21 +133,14 @@ func (p *PlatformCompatNativeProxy) ReportChangeByUid(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPlatformCompatNative)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlatformCompatNative, MethodIPlatformCompatNativeReportChangeByUid)
-	_compiledDescs := []string{
-		"J",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(changeId)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlatformCompatNative+"."+MethodIPlatformCompatNativeReportChangeByUid, _di, _err)
 				}
 			case 0:
@@ -155,13 +150,7 @@ func (p *PlatformCompatNativeProxy) ReportChangeByUid(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompatNative, MethodIPlatformCompatNativeReportChangeByUid)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompatNative, MethodIPlatformCompatNativeReportChangeByUid, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -189,6 +178,14 @@ func (p *PlatformCompatNativeProxy) IsChangeEnabledByPackageName(
 	changeId int64,
 	packageName string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPlatformCompatNative, MethodIPlatformCompatNativeIsChangeEnabledByPackageName)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPlatformCompatNative+"."+MethodIPlatformCompatNativeIsChangeEnabledByPackageName, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPlatformCompatNative+"."+MethodIPlatformCompatNativeIsChangeEnabledByPackageName, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -197,23 +194,15 @@ func (p *PlatformCompatNativeProxy) IsChangeEnabledByPackageName(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPlatformCompatNative)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlatformCompatNative, MethodIPlatformCompatNativeIsChangeEnabledByPackageName)
-	_compiledDescs := []string{
-		"J",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(changeId)
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlatformCompatNative+"."+MethodIPlatformCompatNativeIsChangeEnabledByPackageName, _di, _err)
 				}
 			case 0:
@@ -225,13 +214,7 @@ func (p *PlatformCompatNativeProxy) IsChangeEnabledByPackageName(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompatNative, MethodIPlatformCompatNativeIsChangeEnabledByPackageName)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompatNative, MethodIPlatformCompatNativeIsChangeEnabledByPackageName, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -264,6 +247,14 @@ func (p *PlatformCompatNativeProxy) IsChangeEnabledByUid(
 	changeId int64,
 	uid int32,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPlatformCompatNative, MethodIPlatformCompatNativeIsChangeEnabledByUid)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPlatformCompatNative+"."+MethodIPlatformCompatNativeIsChangeEnabledByUid, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPlatformCompatNative+"."+MethodIPlatformCompatNativeIsChangeEnabledByUid, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -271,21 +262,14 @@ func (p *PlatformCompatNativeProxy) IsChangeEnabledByUid(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPlatformCompatNative)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlatformCompatNative, MethodIPlatformCompatNativeIsChangeEnabledByUid)
-	_compiledDescs := []string{
-		"J",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(changeId)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlatformCompatNative+"."+MethodIPlatformCompatNativeIsChangeEnabledByUid, _di, _err)
 				}
 			case 0:
@@ -295,13 +279,7 @@ func (p *PlatformCompatNativeProxy) IsChangeEnabledByUid(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlatformCompatNative, MethodIPlatformCompatNativeIsChangeEnabledByUid)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPlatformCompatNative, MethodIPlatformCompatNativeIsChangeEnabledByUid, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -337,9 +315,37 @@ type PlatformCompatNativeStub struct {
 }
 
 var _ binder.TransactionReceiver = (*PlatformCompatNativeStub)(nil)
+var _ binder.MethodResolver = (*PlatformCompatNativeStub)(nil)
 
 func (s *PlatformCompatNativeStub) Descriptor() string {
 	return DescriptorIPlatformCompatNative
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*PlatformCompatNativeStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIPlatformCompatNative {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIPlatformCompatNative, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIPlatformCompatNativeReportChangeByPackageName:
+		return binder.MethodMetadata{Code: TransactionIPlatformCompatNativeReportChangeByPackageName, Signature: []string{"J", "Ljava/lang/String;", "I"}}, nil
+	case MethodIPlatformCompatNativeReportChangeByUid:
+		return binder.MethodMetadata{Code: TransactionIPlatformCompatNativeReportChangeByUid, Signature: []string{"J", "I"}}, nil
+	case MethodIPlatformCompatNativeIsChangeEnabledByPackageName:
+		return binder.MethodMetadata{Code: TransactionIPlatformCompatNativeIsChangeEnabledByPackageName, Signature: []string{"J", "Ljava/lang/String;", "I"}}, nil
+	case MethodIPlatformCompatNativeIsChangeEnabledByUid:
+		return binder.MethodMetadata{Code: TransactionIPlatformCompatNativeIsChangeEnabledByUid, Signature: []string{"J", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *PlatformCompatNativeStub) OnTransaction(

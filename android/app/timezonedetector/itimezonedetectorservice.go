@@ -68,6 +68,14 @@ var _ ITimeZoneDetectorService = (*TimeZoneDetectorServiceProxy)(nil)
 func (p *TimeZoneDetectorServiceProxy) GetCapabilitiesAndConfig(
 	ctx context.Context,
 ) (_result time.TimeZoneCapabilitiesAndConfig, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceGetCapabilitiesAndConfig)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceGetCapabilitiesAndConfig, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceGetCapabilitiesAndConfig, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -75,13 +83,18 @@ func (p *TimeZoneDetectorServiceProxy) GetCapabilitiesAndConfig(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITimeZoneDetectorService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceGetCapabilitiesAndConfig)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceGetCapabilitiesAndConfig, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceGetCapabilitiesAndConfig, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -118,33 +131,35 @@ func (p *TimeZoneDetectorServiceProxy) AddListener(
 	ctx context.Context,
 	listener time.ITimeZoneDetectorListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceAddListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceAddListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/time/ITimeZoneDetectorListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceAddListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceAddListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITimeZoneDetectorService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceAddListener)
-	_compiledDescs := []string{
-		"Landroid/app/time/ITimeZoneDetectorListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceAddListener, _di, _err)
 				}
 			case 0:
@@ -154,13 +169,7 @@ func (p *TimeZoneDetectorServiceProxy) AddListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceAddListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceAddListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -195,33 +204,35 @@ func (p *TimeZoneDetectorServiceProxy) RemoveListener(
 	ctx context.Context,
 	listener time.ITimeZoneDetectorListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceRemoveListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceRemoveListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/time/ITimeZoneDetectorListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceRemoveListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceRemoveListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITimeZoneDetectorService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceRemoveListener)
-	_compiledDescs := []string{
-		"Landroid/app/time/ITimeZoneDetectorListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceRemoveListener, _di, _err)
 				}
 			case 0:
@@ -231,13 +242,7 @@ func (p *TimeZoneDetectorServiceProxy) RemoveListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceRemoveListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceRemoveListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -272,6 +277,14 @@ func (p *TimeZoneDetectorServiceProxy) UpdateConfiguration(
 	ctx context.Context,
 	configuration time.TimeZoneConfiguration,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceUpdateConfiguration)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceUpdateConfiguration, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/time/TimeZoneConfiguration;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceUpdateConfiguration, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -279,22 +292,16 @@ func (p *TimeZoneDetectorServiceProxy) UpdateConfiguration(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITimeZoneDetectorService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceUpdateConfiguration)
-	_compiledDescs := []string{
-		"Landroid/app/time/TimeZoneConfiguration;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := configuration.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceUpdateConfiguration, _di, _err)
 				}
 			case 0:
@@ -305,13 +312,7 @@ func (p *TimeZoneDetectorServiceProxy) UpdateConfiguration(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceUpdateConfiguration)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceUpdateConfiguration, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -342,6 +343,14 @@ func (p *TimeZoneDetectorServiceProxy) UpdateConfiguration(
 func (p *TimeZoneDetectorServiceProxy) GetTimeZoneState(
 	ctx context.Context,
 ) (_result time.TimeZoneState, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceGetTimeZoneState)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceGetTimeZoneState, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceGetTimeZoneState, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -349,13 +358,18 @@ func (p *TimeZoneDetectorServiceProxy) GetTimeZoneState(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITimeZoneDetectorService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceGetTimeZoneState)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceGetTimeZoneState, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceGetTimeZoneState, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -392,6 +406,14 @@ func (p *TimeZoneDetectorServiceProxy) ConfirmTimeZone(
 	ctx context.Context,
 	timeZoneId string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceConfirmTimeZone)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceConfirmTimeZone, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceConfirmTimeZone, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -399,19 +421,13 @@ func (p *TimeZoneDetectorServiceProxy) ConfirmTimeZone(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITimeZoneDetectorService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceConfirmTimeZone)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(timeZoneId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceConfirmTimeZone, _di, _err)
 				}
 			case 0:
@@ -419,13 +435,7 @@ func (p *TimeZoneDetectorServiceProxy) ConfirmTimeZone(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceConfirmTimeZone)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceConfirmTimeZone, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -457,6 +467,14 @@ func (p *TimeZoneDetectorServiceProxy) SetManualTimeZone(
 	ctx context.Context,
 	timeZoneSuggestion ManualTimeZoneSuggestion,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceSetManualTimeZone)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceSetManualTimeZone, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/timezonedetector/ManualTimeZoneSuggestion;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceSetManualTimeZone, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -464,22 +482,16 @@ func (p *TimeZoneDetectorServiceProxy) SetManualTimeZone(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITimeZoneDetectorService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceSetManualTimeZone)
-	_compiledDescs := []string{
-		"Landroid/app/timezonedetector/ManualTimeZoneSuggestion;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := timeZoneSuggestion.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceSetManualTimeZone, _di, _err)
 				}
 			case 0:
@@ -490,13 +502,7 @@ func (p *TimeZoneDetectorServiceProxy) SetManualTimeZone(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceSetManualTimeZone)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceSetManualTimeZone, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -528,6 +534,14 @@ func (p *TimeZoneDetectorServiceProxy) SuggestManualTimeZone(
 	ctx context.Context,
 	timeZoneSuggestion ManualTimeZoneSuggestion,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceSuggestManualTimeZone)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceSuggestManualTimeZone, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/timezonedetector/ManualTimeZoneSuggestion;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceSuggestManualTimeZone, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -535,22 +549,16 @@ func (p *TimeZoneDetectorServiceProxy) SuggestManualTimeZone(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITimeZoneDetectorService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceSuggestManualTimeZone)
-	_compiledDescs := []string{
-		"Landroid/app/timezonedetector/ManualTimeZoneSuggestion;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := timeZoneSuggestion.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceSuggestManualTimeZone, _di, _err)
 				}
 			case 0:
@@ -561,13 +569,7 @@ func (p *TimeZoneDetectorServiceProxy) SuggestManualTimeZone(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceSuggestManualTimeZone)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceSuggestManualTimeZone, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -599,6 +601,14 @@ func (p *TimeZoneDetectorServiceProxy) SuggestTelephonyTimeZone(
 	ctx context.Context,
 	timeZoneSuggestion TelephonyTimeZoneSuggestion,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceSuggestTelephonyTimeZone)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceSuggestTelephonyTimeZone, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/timezonedetector/TelephonyTimeZoneSuggestion;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceSuggestTelephonyTimeZone, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -606,22 +616,16 @@ func (p *TimeZoneDetectorServiceProxy) SuggestTelephonyTimeZone(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITimeZoneDetectorService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceSuggestTelephonyTimeZone)
-	_compiledDescs := []string{
-		"Landroid/app/timezonedetector/TelephonyTimeZoneSuggestion;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := timeZoneSuggestion.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITimeZoneDetectorService+"."+MethodITimeZoneDetectorServiceSuggestTelephonyTimeZone, _di, _err)
 				}
 			case 0:
@@ -632,13 +636,7 @@ func (p *TimeZoneDetectorServiceProxy) SuggestTelephonyTimeZone(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceSuggestTelephonyTimeZone)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceSuggestTelephonyTimeZone, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -669,9 +667,47 @@ type TimeZoneDetectorServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*TimeZoneDetectorServiceStub)(nil)
+var _ binder.MethodResolver = (*TimeZoneDetectorServiceStub)(nil)
 
 func (s *TimeZoneDetectorServiceStub) Descriptor() string {
 	return DescriptorITimeZoneDetectorService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*TimeZoneDetectorServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorITimeZoneDetectorService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorITimeZoneDetectorService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodITimeZoneDetectorServiceGetCapabilitiesAndConfig:
+		return binder.MethodMetadata{Code: TransactionITimeZoneDetectorServiceGetCapabilitiesAndConfig, Signature: []string{}}, nil
+	case MethodITimeZoneDetectorServiceAddListener:
+		return binder.MethodMetadata{Code: TransactionITimeZoneDetectorServiceAddListener, Signature: []string{"Landroid/app/time/ITimeZoneDetectorListener;"}}, nil
+	case MethodITimeZoneDetectorServiceRemoveListener:
+		return binder.MethodMetadata{Code: TransactionITimeZoneDetectorServiceRemoveListener, Signature: []string{"Landroid/app/time/ITimeZoneDetectorListener;"}}, nil
+	case MethodITimeZoneDetectorServiceUpdateConfiguration:
+		return binder.MethodMetadata{Code: TransactionITimeZoneDetectorServiceUpdateConfiguration, Signature: []string{"Landroid/app/time/TimeZoneConfiguration;"}}, nil
+	case MethodITimeZoneDetectorServiceGetTimeZoneState:
+		return binder.MethodMetadata{Code: TransactionITimeZoneDetectorServiceGetTimeZoneState, Signature: []string{}}, nil
+	case MethodITimeZoneDetectorServiceConfirmTimeZone:
+		return binder.MethodMetadata{Code: TransactionITimeZoneDetectorServiceConfirmTimeZone, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodITimeZoneDetectorServiceSetManualTimeZone:
+		return binder.MethodMetadata{Code: TransactionITimeZoneDetectorServiceSetManualTimeZone, Signature: []string{"Landroid/app/timezonedetector/ManualTimeZoneSuggestion;"}}, nil
+	case MethodITimeZoneDetectorServiceSuggestManualTimeZone:
+		return binder.MethodMetadata{Code: TransactionITimeZoneDetectorServiceSuggestManualTimeZone, Signature: []string{"Landroid/app/timezonedetector/ManualTimeZoneSuggestion;"}}, nil
+	case MethodITimeZoneDetectorServiceSuggestTelephonyTimeZone:
+		return binder.MethodMetadata{Code: TransactionITimeZoneDetectorServiceSuggestTelephonyTimeZone, Signature: []string{"Landroid/app/timezonedetector/TelephonyTimeZoneSuggestion;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *TimeZoneDetectorServiceStub) OnTransaction(

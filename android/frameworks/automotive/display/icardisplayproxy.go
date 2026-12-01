@@ -60,6 +60,14 @@ var _ ICarDisplayProxy = (*CarDisplayProxyProxy)(nil)
 func (p *CarDisplayProxyProxy) GetDisplayIdList(
 	ctx context.Context,
 ) (_result []int64, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICarDisplayProxy, MethodICarDisplayProxyGetDisplayIdList, binder.MethodMetadata{Code: TransactionICarDisplayProxyGetDisplayIdList, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetDisplayIdList, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetDisplayIdList, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -67,13 +75,18 @@ func (p *CarDisplayProxyProxy) GetDisplayIdList(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICarDisplayProxy)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICarDisplayProxy, MethodICarDisplayProxyGetDisplayIdList, TransactionICarDisplayProxyGetDisplayIdList)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICarDisplayProxy, MethodICarDisplayProxyGetDisplayIdList, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetDisplayIdList, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -118,6 +131,14 @@ func (p *CarDisplayProxyProxy) GetDisplayInfo(
 	ctx context.Context,
 	id int64,
 ) (_result DisplayDesc, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICarDisplayProxy, MethodICarDisplayProxyGetDisplayInfo, binder.MethodMetadata{Code: TransactionICarDisplayProxyGetDisplayInfo, Signature: []string{"J"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetDisplayInfo, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetDisplayInfo, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -125,19 +146,13 @@ func (p *CarDisplayProxyProxy) GetDisplayInfo(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICarDisplayProxy)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarDisplayProxy, MethodICarDisplayProxyGetDisplayInfo)
-	_compiledDescs := []string{
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(id)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetDisplayInfo, _di, _err)
 				}
 			case 0:
@@ -145,13 +160,7 @@ func (p *CarDisplayProxyProxy) GetDisplayInfo(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICarDisplayProxy, MethodICarDisplayProxyGetDisplayInfo, TransactionICarDisplayProxyGetDisplayInfo)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICarDisplayProxy, MethodICarDisplayProxyGetDisplayInfo, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -188,6 +197,14 @@ func (p *CarDisplayProxyProxy) GetHGraphicBufferProducer(
 	ctx context.Context,
 	id int64,
 ) (_result common.NativeHandle, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICarDisplayProxy, MethodICarDisplayProxyGetHGraphicBufferProducer, binder.MethodMetadata{Code: TransactionICarDisplayProxyGetHGraphicBufferProducer, Signature: []string{"J"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetHGraphicBufferProducer, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetHGraphicBufferProducer, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -195,19 +212,13 @@ func (p *CarDisplayProxyProxy) GetHGraphicBufferProducer(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICarDisplayProxy)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarDisplayProxy, MethodICarDisplayProxyGetHGraphicBufferProducer)
-	_compiledDescs := []string{
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(id)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetHGraphicBufferProducer, _di, _err)
 				}
 			case 0:
@@ -215,13 +226,7 @@ func (p *CarDisplayProxyProxy) GetHGraphicBufferProducer(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICarDisplayProxy, MethodICarDisplayProxyGetHGraphicBufferProducer, TransactionICarDisplayProxyGetHGraphicBufferProducer)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICarDisplayProxy, MethodICarDisplayProxyGetHGraphicBufferProducer, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -258,6 +263,14 @@ func (p *CarDisplayProxyProxy) HideWindow(
 	ctx context.Context,
 	id int64,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICarDisplayProxy, MethodICarDisplayProxyHideWindow, binder.MethodMetadata{Code: TransactionICarDisplayProxyHideWindow, Signature: []string{"J"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyHideWindow, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyHideWindow, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -265,19 +278,13 @@ func (p *CarDisplayProxyProxy) HideWindow(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICarDisplayProxy)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarDisplayProxy, MethodICarDisplayProxyHideWindow)
-	_compiledDescs := []string{
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(id)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyHideWindow, _di, _err)
 				}
 			case 0:
@@ -285,13 +292,7 @@ func (p *CarDisplayProxyProxy) HideWindow(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICarDisplayProxy, MethodICarDisplayProxyHideWindow, TransactionICarDisplayProxyHideWindow)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarDisplayProxy, MethodICarDisplayProxyHideWindow, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -318,6 +319,14 @@ func (p *CarDisplayProxyProxy) ShowWindow(
 	ctx context.Context,
 	id int64,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICarDisplayProxy, MethodICarDisplayProxyShowWindow, binder.MethodMetadata{Code: TransactionICarDisplayProxyShowWindow, Signature: []string{"J"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyShowWindow, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyShowWindow, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -325,19 +334,13 @@ func (p *CarDisplayProxyProxy) ShowWindow(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICarDisplayProxy)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarDisplayProxy, MethodICarDisplayProxyShowWindow)
-	_compiledDescs := []string{
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(id)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyShowWindow, _di, _err)
 				}
 			case 0:
@@ -345,13 +348,7 @@ func (p *CarDisplayProxyProxy) ShowWindow(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICarDisplayProxy, MethodICarDisplayProxyShowWindow, TransactionICarDisplayProxyShowWindow)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarDisplayProxy, MethodICarDisplayProxyShowWindow, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -378,6 +375,14 @@ func (p *CarDisplayProxyProxy) GetSurface(
 	ctx context.Context,
 	id int64,
 ) (_result view.Surface, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICarDisplayProxy, MethodICarDisplayProxyGetSurface, binder.MethodMetadata{Code: TransactionICarDisplayProxyGetSurface, Signature: []string{"J"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetSurface, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetSurface, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -385,19 +390,13 @@ func (p *CarDisplayProxyProxy) GetSurface(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICarDisplayProxy)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarDisplayProxy, MethodICarDisplayProxyGetSurface)
-	_compiledDescs := []string{
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(id)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICarDisplayProxy+"."+MethodICarDisplayProxyGetSurface, _di, _err)
 				}
 			case 0:
@@ -405,13 +404,7 @@ func (p *CarDisplayProxyProxy) GetSurface(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICarDisplayProxy, MethodICarDisplayProxyGetSurface, TransactionICarDisplayProxyGetSurface)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICarDisplayProxy, MethodICarDisplayProxyGetSurface, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -452,9 +445,41 @@ type CarDisplayProxyStub struct {
 }
 
 var _ binder.TransactionReceiver = (*CarDisplayProxyStub)(nil)
+var _ binder.MethodResolver = (*CarDisplayProxyStub)(nil)
 
 func (s *CarDisplayProxyStub) Descriptor() string {
 	return DescriptorICarDisplayProxy
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*CarDisplayProxyStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorICarDisplayProxy {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorICarDisplayProxy, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodICarDisplayProxyGetDisplayIdList:
+		return binder.MethodMetadata{Code: TransactionICarDisplayProxyGetDisplayIdList, Signature: []string{}}, nil
+	case MethodICarDisplayProxyGetDisplayInfo:
+		return binder.MethodMetadata{Code: TransactionICarDisplayProxyGetDisplayInfo, Signature: []string{"J"}}, nil
+	case MethodICarDisplayProxyGetHGraphicBufferProducer:
+		return binder.MethodMetadata{Code: TransactionICarDisplayProxyGetHGraphicBufferProducer, Signature: []string{"J"}}, nil
+	case MethodICarDisplayProxyHideWindow:
+		return binder.MethodMetadata{Code: TransactionICarDisplayProxyHideWindow, Signature: []string{"J"}}, nil
+	case MethodICarDisplayProxyShowWindow:
+		return binder.MethodMetadata{Code: TransactionICarDisplayProxyShowWindow, Signature: []string{"J"}}, nil
+	case MethodICarDisplayProxyGetSurface:
+		return binder.MethodMetadata{Code: TransactionICarDisplayProxyGetSurface, Signature: []string{"J"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *CarDisplayProxyStub) OnTransaction(

@@ -60,26 +60,27 @@ func (p *AppIntegrityManagerProxy) UpdateRuleSet(
 	rules pm.ParceledListSlice,
 	statusReceiver content.IntentSender,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppIntegrityManager, MethodIAppIntegrityManagerUpdateRuleSet)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerUpdateRuleSet, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/content/pm/ParceledListSlice;", "Landroid/content/IntentSender;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerUpdateRuleSet, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerUpdateRuleSet, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAppIntegrityManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppIntegrityManager, MethodIAppIntegrityManagerUpdateRuleSet)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/content/pm/ParceledListSlice;",
-		"Landroid/content/IntentSender;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(version)
 		_data.WriteInt32(1)
 		if _err := rules.MarshalParcel(ctx, _data); _err != nil {
@@ -90,11 +91,10 @@ func (p *AppIntegrityManagerProxy) UpdateRuleSet(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerUpdateRuleSet, _di, _err)
 				}
 			case 0:
@@ -112,13 +112,7 @@ func (p *AppIntegrityManagerProxy) UpdateRuleSet(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppIntegrityManager, MethodIAppIntegrityManagerUpdateRuleSet)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppIntegrityManager, MethodIAppIntegrityManagerUpdateRuleSet, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -152,6 +146,14 @@ func (p *AppIntegrityManagerProxy) UpdateRuleSet(
 func (p *AppIntegrityManagerProxy) GetCurrentRuleSetVersion(
 	ctx context.Context,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppIntegrityManager, MethodIAppIntegrityManagerGetCurrentRuleSetVersion)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerGetCurrentRuleSetVersion, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerGetCurrentRuleSetVersion, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -159,13 +161,18 @@ func (p *AppIntegrityManagerProxy) GetCurrentRuleSetVersion(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAppIntegrityManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppIntegrityManager, MethodIAppIntegrityManagerGetCurrentRuleSetVersion)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppIntegrityManager, MethodIAppIntegrityManagerGetCurrentRuleSetVersion, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerGetCurrentRuleSetVersion, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -196,6 +203,14 @@ func (p *AppIntegrityManagerProxy) GetCurrentRuleSetVersion(
 func (p *AppIntegrityManagerProxy) GetCurrentRuleSetProvider(
 	ctx context.Context,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppIntegrityManager, MethodIAppIntegrityManagerGetCurrentRuleSetProvider)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerGetCurrentRuleSetProvider, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerGetCurrentRuleSetProvider, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -203,13 +218,18 @@ func (p *AppIntegrityManagerProxy) GetCurrentRuleSetProvider(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAppIntegrityManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppIntegrityManager, MethodIAppIntegrityManagerGetCurrentRuleSetProvider)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppIntegrityManager, MethodIAppIntegrityManagerGetCurrentRuleSetProvider, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerGetCurrentRuleSetProvider, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -240,6 +260,14 @@ func (p *AppIntegrityManagerProxy) GetCurrentRuleSetProvider(
 func (p *AppIntegrityManagerProxy) GetCurrentRules(
 	ctx context.Context,
 ) (_result pm.ParceledListSlice, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppIntegrityManager, MethodIAppIntegrityManagerGetCurrentRules)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerGetCurrentRules, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerGetCurrentRules, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -247,13 +275,18 @@ func (p *AppIntegrityManagerProxy) GetCurrentRules(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAppIntegrityManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppIntegrityManager, MethodIAppIntegrityManagerGetCurrentRules)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppIntegrityManager, MethodIAppIntegrityManagerGetCurrentRules, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerGetCurrentRules, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -289,6 +322,14 @@ func (p *AppIntegrityManagerProxy) GetCurrentRules(
 func (p *AppIntegrityManagerProxy) GetWhitelistedRuleProviders(
 	ctx context.Context,
 ) (_result []string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppIntegrityManager, MethodIAppIntegrityManagerGetWhitelistedRuleProviders)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerGetWhitelistedRuleProviders, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerGetWhitelistedRuleProviders, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -296,13 +337,18 @@ func (p *AppIntegrityManagerProxy) GetWhitelistedRuleProviders(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAppIntegrityManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppIntegrityManager, MethodIAppIntegrityManagerGetWhitelistedRuleProviders)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppIntegrityManager, MethodIAppIntegrityManagerGetWhitelistedRuleProviders, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppIntegrityManager+"."+MethodIAppIntegrityManagerGetWhitelistedRuleProviders, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -351,9 +397,39 @@ type AppIntegrityManagerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*AppIntegrityManagerStub)(nil)
+var _ binder.MethodResolver = (*AppIntegrityManagerStub)(nil)
 
 func (s *AppIntegrityManagerStub) Descriptor() string {
 	return DescriptorIAppIntegrityManager
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*AppIntegrityManagerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIAppIntegrityManager {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIAppIntegrityManager, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIAppIntegrityManagerUpdateRuleSet:
+		return binder.MethodMetadata{Code: TransactionIAppIntegrityManagerUpdateRuleSet, Signature: []string{"Ljava/lang/String;", "Landroid/content/pm/ParceledListSlice;", "Landroid/content/IntentSender;"}}, nil
+	case MethodIAppIntegrityManagerGetCurrentRuleSetVersion:
+		return binder.MethodMetadata{Code: TransactionIAppIntegrityManagerGetCurrentRuleSetVersion, Signature: []string{}}, nil
+	case MethodIAppIntegrityManagerGetCurrentRuleSetProvider:
+		return binder.MethodMetadata{Code: TransactionIAppIntegrityManagerGetCurrentRuleSetProvider, Signature: []string{}}, nil
+	case MethodIAppIntegrityManagerGetCurrentRules:
+		return binder.MethodMetadata{Code: TransactionIAppIntegrityManagerGetCurrentRules, Signature: []string{}}, nil
+	case MethodIAppIntegrityManagerGetWhitelistedRuleProviders:
+		return binder.MethodMetadata{Code: TransactionIAppIntegrityManagerGetWhitelistedRuleProviders, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *AppIntegrityManagerStub) OnTransaction(

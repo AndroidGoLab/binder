@@ -74,6 +74,14 @@ var _ ITimeDetectorService = (*TimeDetectorServiceProxy)(nil)
 func (p *TimeDetectorServiceProxy) GetCapabilitiesAndConfig(
 	ctx context.Context,
 ) (_result appTime.TimeCapabilitiesAndConfig, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceGetCapabilitiesAndConfig)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceGetCapabilitiesAndConfig, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceGetCapabilitiesAndConfig, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -81,13 +89,18 @@ func (p *TimeDetectorServiceProxy) GetCapabilitiesAndConfig(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITimeDetectorService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceGetCapabilitiesAndConfig)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITimeDetectorService, MethodITimeDetectorServiceGetCapabilitiesAndConfig, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceGetCapabilitiesAndConfig, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -124,33 +137,35 @@ func (p *TimeDetectorServiceProxy) AddListener(
 	ctx context.Context,
 	listener appTime.ITimeDetectorListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceAddListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceAddListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/time/ITimeDetectorListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceAddListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceAddListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITimeDetectorService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceAddListener)
-	_compiledDescs := []string{
-		"Landroid/app/time/ITimeDetectorListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceAddListener, _di, _err)
 				}
 			case 0:
@@ -160,13 +175,7 @@ func (p *TimeDetectorServiceProxy) AddListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceAddListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITimeDetectorService, MethodITimeDetectorServiceAddListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -201,33 +210,35 @@ func (p *TimeDetectorServiceProxy) RemoveListener(
 	ctx context.Context,
 	listener appTime.ITimeDetectorListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceRemoveListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceRemoveListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/time/ITimeDetectorListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceRemoveListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceRemoveListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITimeDetectorService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceRemoveListener)
-	_compiledDescs := []string{
-		"Landroid/app/time/ITimeDetectorListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceRemoveListener, _di, _err)
 				}
 			case 0:
@@ -237,13 +248,7 @@ func (p *TimeDetectorServiceProxy) RemoveListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceRemoveListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITimeDetectorService, MethodITimeDetectorServiceRemoveListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -278,6 +283,14 @@ func (p *TimeDetectorServiceProxy) UpdateConfiguration(
 	ctx context.Context,
 	timeConfiguration appTime.TimeConfiguration,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceUpdateConfiguration)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceUpdateConfiguration, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/time/TimeConfiguration;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceUpdateConfiguration, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -285,22 +298,16 @@ func (p *TimeDetectorServiceProxy) UpdateConfiguration(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITimeDetectorService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceUpdateConfiguration)
-	_compiledDescs := []string{
-		"Landroid/app/time/TimeConfiguration;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := timeConfiguration.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceUpdateConfiguration, _di, _err)
 				}
 			case 0:
@@ -311,13 +318,7 @@ func (p *TimeDetectorServiceProxy) UpdateConfiguration(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceUpdateConfiguration)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITimeDetectorService, MethodITimeDetectorServiceUpdateConfiguration, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -348,6 +349,14 @@ func (p *TimeDetectorServiceProxy) UpdateConfiguration(
 func (p *TimeDetectorServiceProxy) GetTimeState(
 	ctx context.Context,
 ) (_result appTime.TimeState, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceGetTimeState)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceGetTimeState, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceGetTimeState, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -355,13 +364,18 @@ func (p *TimeDetectorServiceProxy) GetTimeState(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITimeDetectorService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceGetTimeState)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITimeDetectorService, MethodITimeDetectorServiceGetTimeState, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceGetTimeState, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -398,6 +412,14 @@ func (p *TimeDetectorServiceProxy) ConfirmTime(
 	ctx context.Context,
 	time appTime.UnixEpochTime,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceConfirmTime)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceConfirmTime, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/time/UnixEpochTime;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceConfirmTime, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -405,22 +427,16 @@ func (p *TimeDetectorServiceProxy) ConfirmTime(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITimeDetectorService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceConfirmTime)
-	_compiledDescs := []string{
-		"Landroid/app/time/UnixEpochTime;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := time.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceConfirmTime, _di, _err)
 				}
 			case 0:
@@ -431,13 +447,7 @@ func (p *TimeDetectorServiceProxy) ConfirmTime(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceConfirmTime)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITimeDetectorService, MethodITimeDetectorServiceConfirmTime, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -469,6 +479,14 @@ func (p *TimeDetectorServiceProxy) SetManualTime(
 	ctx context.Context,
 	timeZoneSuggestion ManualTimeSuggestion,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceSetManualTime)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceSetManualTime, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/timedetector/ManualTimeSuggestion;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceSetManualTime, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -476,22 +494,16 @@ func (p *TimeDetectorServiceProxy) SetManualTime(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITimeDetectorService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceSetManualTime)
-	_compiledDescs := []string{
-		"Landroid/app/timedetector/ManualTimeSuggestion;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := timeZoneSuggestion.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceSetManualTime, _di, _err)
 				}
 			case 0:
@@ -502,13 +514,7 @@ func (p *TimeDetectorServiceProxy) SetManualTime(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceSetManualTime)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITimeDetectorService, MethodITimeDetectorServiceSetManualTime, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -540,6 +546,14 @@ func (p *TimeDetectorServiceProxy) SuggestExternalTime(
 	ctx context.Context,
 	timeSuggestion appTime.ExternalTimeSuggestion,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceSuggestExternalTime)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceSuggestExternalTime, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/time/ExternalTimeSuggestion;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceSuggestExternalTime, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -547,22 +561,16 @@ func (p *TimeDetectorServiceProxy) SuggestExternalTime(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITimeDetectorService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceSuggestExternalTime)
-	_compiledDescs := []string{
-		"Landroid/app/time/ExternalTimeSuggestion;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := timeSuggestion.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceSuggestExternalTime, _di, _err)
 				}
 			case 0:
@@ -573,13 +581,7 @@ func (p *TimeDetectorServiceProxy) SuggestExternalTime(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceSuggestExternalTime)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITimeDetectorService, MethodITimeDetectorServiceSuggestExternalTime, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -606,6 +608,14 @@ func (p *TimeDetectorServiceProxy) SuggestManualTime(
 	ctx context.Context,
 	timeSuggestion ManualTimeSuggestion,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceSuggestManualTime)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceSuggestManualTime, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/timedetector/ManualTimeSuggestion;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceSuggestManualTime, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -613,22 +623,16 @@ func (p *TimeDetectorServiceProxy) SuggestManualTime(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITimeDetectorService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceSuggestManualTime)
-	_compiledDescs := []string{
-		"Landroid/app/timedetector/ManualTimeSuggestion;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := timeSuggestion.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceSuggestManualTime, _di, _err)
 				}
 			case 0:
@@ -639,13 +643,7 @@ func (p *TimeDetectorServiceProxy) SuggestManualTime(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceSuggestManualTime)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITimeDetectorService, MethodITimeDetectorServiceSuggestManualTime, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -677,6 +675,14 @@ func (p *TimeDetectorServiceProxy) SuggestTelephonyTime(
 	ctx context.Context,
 	timeSuggestion TelephonyTimeSuggestion,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceSuggestTelephonyTime)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceSuggestTelephonyTime, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/timedetector/TelephonyTimeSuggestion;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceSuggestTelephonyTime, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -684,22 +690,16 @@ func (p *TimeDetectorServiceProxy) SuggestTelephonyTime(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITimeDetectorService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceSuggestTelephonyTime)
-	_compiledDescs := []string{
-		"Landroid/app/timedetector/TelephonyTimeSuggestion;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := timeSuggestion.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceSuggestTelephonyTime, _di, _err)
 				}
 			case 0:
@@ -710,13 +710,7 @@ func (p *TimeDetectorServiceProxy) SuggestTelephonyTime(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceSuggestTelephonyTime)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITimeDetectorService, MethodITimeDetectorServiceSuggestTelephonyTime, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -742,6 +736,14 @@ func (p *TimeDetectorServiceProxy) SuggestTelephonyTime(
 func (p *TimeDetectorServiceProxy) LatestNetworkTime(
 	ctx context.Context,
 ) (_result appTime.UnixEpochTime, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceLatestNetworkTime)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceLatestNetworkTime, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceLatestNetworkTime, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -749,13 +751,18 @@ func (p *TimeDetectorServiceProxy) LatestNetworkTime(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITimeDetectorService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITimeDetectorService, MethodITimeDetectorServiceLatestNetworkTime)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITimeDetectorService, MethodITimeDetectorServiceLatestNetworkTime, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITimeDetectorService+"."+MethodITimeDetectorServiceLatestNetworkTime, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -796,9 +803,51 @@ type TimeDetectorServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*TimeDetectorServiceStub)(nil)
+var _ binder.MethodResolver = (*TimeDetectorServiceStub)(nil)
 
 func (s *TimeDetectorServiceStub) Descriptor() string {
 	return DescriptorITimeDetectorService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*TimeDetectorServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorITimeDetectorService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorITimeDetectorService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodITimeDetectorServiceGetCapabilitiesAndConfig:
+		return binder.MethodMetadata{Code: TransactionITimeDetectorServiceGetCapabilitiesAndConfig, Signature: []string{}}, nil
+	case MethodITimeDetectorServiceAddListener:
+		return binder.MethodMetadata{Code: TransactionITimeDetectorServiceAddListener, Signature: []string{"Landroid/app/time/ITimeDetectorListener;"}}, nil
+	case MethodITimeDetectorServiceRemoveListener:
+		return binder.MethodMetadata{Code: TransactionITimeDetectorServiceRemoveListener, Signature: []string{"Landroid/app/time/ITimeDetectorListener;"}}, nil
+	case MethodITimeDetectorServiceUpdateConfiguration:
+		return binder.MethodMetadata{Code: TransactionITimeDetectorServiceUpdateConfiguration, Signature: []string{"Landroid/app/time/TimeConfiguration;"}}, nil
+	case MethodITimeDetectorServiceGetTimeState:
+		return binder.MethodMetadata{Code: TransactionITimeDetectorServiceGetTimeState, Signature: []string{}}, nil
+	case MethodITimeDetectorServiceConfirmTime:
+		return binder.MethodMetadata{Code: TransactionITimeDetectorServiceConfirmTime, Signature: []string{"Landroid/app/time/UnixEpochTime;"}}, nil
+	case MethodITimeDetectorServiceSetManualTime:
+		return binder.MethodMetadata{Code: TransactionITimeDetectorServiceSetManualTime, Signature: []string{"Landroid/app/timedetector/ManualTimeSuggestion;"}}, nil
+	case MethodITimeDetectorServiceSuggestExternalTime:
+		return binder.MethodMetadata{Code: TransactionITimeDetectorServiceSuggestExternalTime, Signature: []string{"Landroid/app/time/ExternalTimeSuggestion;"}}, nil
+	case MethodITimeDetectorServiceSuggestManualTime:
+		return binder.MethodMetadata{Code: TransactionITimeDetectorServiceSuggestManualTime, Signature: []string{"Landroid/app/timedetector/ManualTimeSuggestion;"}}, nil
+	case MethodITimeDetectorServiceSuggestTelephonyTime:
+		return binder.MethodMetadata{Code: TransactionITimeDetectorServiceSuggestTelephonyTime, Signature: []string{"Landroid/app/timedetector/TelephonyTimeSuggestion;"}}, nil
+	case MethodITimeDetectorServiceLatestNetworkTime:
+		return binder.MethodMetadata{Code: TransactionITimeDetectorServiceLatestNetworkTime, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *TimeDetectorServiceStub) OnTransaction(

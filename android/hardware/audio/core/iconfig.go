@@ -47,6 +47,14 @@ var _ IConfig = (*ConfigProxy)(nil)
 func (p *ConfigProxy) GetSurroundSoundConfig(
 	ctx context.Context,
 ) (_result SurroundSoundConfig, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIConfig, MethodIConfigGetSurroundSoundConfig, binder.MethodMetadata{Code: TransactionIConfigGetSurroundSoundConfig, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIConfig+"."+MethodIConfigGetSurroundSoundConfig, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIConfig+"."+MethodIConfigGetSurroundSoundConfig, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -54,13 +62,18 @@ func (p *ConfigProxy) GetSurroundSoundConfig(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIConfig)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIConfig, MethodIConfigGetSurroundSoundConfig, TransactionIConfigGetSurroundSoundConfig)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConfig, MethodIConfigGetSurroundSoundConfig, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConfig+"."+MethodIConfigGetSurroundSoundConfig, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -96,6 +109,14 @@ func (p *ConfigProxy) GetSurroundSoundConfig(
 func (p *ConfigProxy) GetEngineConfig(
 	ctx context.Context,
 ) (_result common.AudioHalEngineConfig, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIConfig, MethodIConfigGetEngineConfig, binder.MethodMetadata{Code: TransactionIConfigGetEngineConfig, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIConfig+"."+MethodIConfigGetEngineConfig, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIConfig+"."+MethodIConfigGetEngineConfig, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -103,13 +124,18 @@ func (p *ConfigProxy) GetEngineConfig(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIConfig)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIConfig, MethodIConfigGetEngineConfig, TransactionIConfigGetEngineConfig)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConfig, MethodIConfigGetEngineConfig, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConfig+"."+MethodIConfigGetEngineConfig, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -150,9 +176,33 @@ type ConfigStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ConfigStub)(nil)
+var _ binder.MethodResolver = (*ConfigStub)(nil)
 
 func (s *ConfigStub) Descriptor() string {
 	return DescriptorIConfig
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ConfigStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIConfig {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIConfig, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIConfigGetSurroundSoundConfig:
+		return binder.MethodMetadata{Code: TransactionIConfigGetSurroundSoundConfig, Signature: []string{}}, nil
+	case MethodIConfigGetEngineConfig:
+		return binder.MethodMetadata{Code: TransactionIConfigGetEngineConfig, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ConfigStub) OnTransaction(

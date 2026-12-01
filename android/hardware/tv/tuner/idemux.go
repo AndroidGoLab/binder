@@ -68,6 +68,14 @@ func (p *DemuxProxy) SetFrontendDataSource(
 	ctx context.Context,
 	frontendId int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDemux, MethodIDemuxSetFrontendDataSource, binder.MethodMetadata{Code: TransactionIDemuxSetFrontendDataSource, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDemux+"."+MethodIDemuxSetFrontendDataSource, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDemux+"."+MethodIDemuxSetFrontendDataSource, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -75,19 +83,13 @@ func (p *DemuxProxy) SetFrontendDataSource(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDemux)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDemux, MethodIDemuxSetFrontendDataSource)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(frontendId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDemux+"."+MethodIDemuxSetFrontendDataSource, _di, _err)
 				}
 			case 0:
@@ -95,13 +97,7 @@ func (p *DemuxProxy) SetFrontendDataSource(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDemux, MethodIDemuxSetFrontendDataSource, TransactionIDemuxSetFrontendDataSource)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDemux, MethodIDemuxSetFrontendDataSource, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -130,26 +126,27 @@ func (p *DemuxProxy) OpenFilter(
 	bufferSize int32,
 	cb IFilterCallback,
 ) (_result IFilter, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDemux, MethodIDemuxOpenFilter, binder.MethodMetadata{Code: TransactionIDemuxOpenFilter, Signature: []string{"Landroid/hardware/tv/tuner/DemuxFilterType;", "I", "Landroid/hardware/tv/tuner/IFilterCallback;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDemux+"."+MethodIDemuxOpenFilter, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/tv/tuner/DemuxFilterType;", "I", "Landroid/hardware/tv/tuner/IFilterCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDemux+"."+MethodIDemuxOpenFilter, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDemux+"."+MethodIDemuxOpenFilter, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIDemux)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDemux, MethodIDemuxOpenFilter)
-	_compiledDescs := []string{
-		"Landroid/hardware/tv/tuner/DemuxFilterType;",
-		"I",
-		"Landroid/hardware/tv/tuner/IFilterCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := type_.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -159,11 +156,10 @@ func (p *DemuxProxy) OpenFilter(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDemux+"."+MethodIDemuxOpenFilter, _di, _err)
 				}
 			case 0:
@@ -180,13 +176,7 @@ func (p *DemuxProxy) OpenFilter(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDemux, MethodIDemuxOpenFilter, TransactionIDemuxOpenFilter)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDemux, MethodIDemuxOpenFilter, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -228,25 +218,38 @@ func (p *DemuxProxy) OpenFilter(
 func (p *DemuxProxy) OpenTimeFilter(
 	ctx context.Context,
 ) (_result ITimeFilter, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDemux, MethodIDemuxOpenTimeFilter, binder.MethodMetadata{Code: TransactionIDemuxOpenTimeFilter, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDemux+"."+MethodIDemuxOpenTimeFilter, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDemux+"."+MethodIDemuxOpenTimeFilter, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDemux+"."+MethodIDemuxOpenTimeFilter, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIDemux)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDemux, MethodIDemuxOpenTimeFilter, TransactionIDemuxOpenTimeFilter)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDemux, MethodIDemuxOpenTimeFilter, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDemux+"."+MethodIDemuxOpenTimeFilter, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -289,33 +292,35 @@ func (p *DemuxProxy) GetAvSyncHwId(
 	ctx context.Context,
 	filter IFilter,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDemux, MethodIDemuxGetAvSyncHwId, binder.MethodMetadata{Code: TransactionIDemuxGetAvSyncHwId, Signature: []string{"Landroid/hardware/tv/tuner/IFilter;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDemux+"."+MethodIDemuxGetAvSyncHwId, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/tv/tuner/IFilter;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDemux+"."+MethodIDemuxGetAvSyncHwId, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDemux+"."+MethodIDemuxGetAvSyncHwId, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIDemux)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDemux, MethodIDemuxGetAvSyncHwId)
-	_compiledDescs := []string{
-		"Landroid/hardware/tv/tuner/IFilter;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(filter), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDemux+"."+MethodIDemuxGetAvSyncHwId, _di, _err)
 				}
 			case 0:
@@ -325,13 +330,7 @@ func (p *DemuxProxy) GetAvSyncHwId(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDemux, MethodIDemuxGetAvSyncHwId, TransactionIDemuxGetAvSyncHwId)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDemux, MethodIDemuxGetAvSyncHwId, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -371,6 +370,14 @@ func (p *DemuxProxy) GetAvSyncTime(
 	ctx context.Context,
 	avSyncHwId int32,
 ) (_result int64, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDemux, MethodIDemuxGetAvSyncTime, binder.MethodMetadata{Code: TransactionIDemuxGetAvSyncTime, Signature: []string{"I"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDemux+"."+MethodIDemuxGetAvSyncTime, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDemux+"."+MethodIDemuxGetAvSyncTime, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -378,19 +385,13 @@ func (p *DemuxProxy) GetAvSyncTime(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDemux)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDemux, MethodIDemuxGetAvSyncTime)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(avSyncHwId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDemux+"."+MethodIDemuxGetAvSyncTime, _di, _err)
 				}
 			case 0:
@@ -398,13 +399,7 @@ func (p *DemuxProxy) GetAvSyncTime(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDemux, MethodIDemuxGetAvSyncTime, TransactionIDemuxGetAvSyncTime)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDemux, MethodIDemuxGetAvSyncTime, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -435,6 +430,14 @@ func (p *DemuxProxy) GetAvSyncTime(
 func (p *DemuxProxy) Close(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDemux, MethodIDemuxClose, binder.MethodMetadata{Code: TransactionIDemuxClose, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDemux+"."+MethodIDemuxClose, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDemux+"."+MethodIDemuxClose, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -442,13 +445,18 @@ func (p *DemuxProxy) Close(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDemux)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDemux, MethodIDemuxClose, TransactionIDemuxClose)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDemux, MethodIDemuxClose, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDemux+"."+MethodIDemuxClose, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -477,37 +485,37 @@ func (p *DemuxProxy) OpenDvr(
 	bufferSize int32,
 	cb IDvrCallback,
 ) (_result IDvr, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDemux, MethodIDemuxOpenDvr, binder.MethodMetadata{Code: TransactionIDemuxOpenDvr, Signature: []string{"B", "I", "Landroid/hardware/tv/tuner/IDvrCallback;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDemux+"."+MethodIDemuxOpenDvr, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"B", "I", "Landroid/hardware/tv/tuner/IDvrCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDemux+"."+MethodIDemuxOpenDvr, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDemux+"."+MethodIDemuxOpenDvr, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIDemux)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDemux, MethodIDemuxOpenDvr)
-	_compiledDescs := []string{
-		"B",
-		"I",
-		"Landroid/hardware/tv/tuner/IDvrCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WritePaddedByte(byte(type_))
 		_data.WriteInt32(bufferSize)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDemux+"."+MethodIDemuxOpenDvr, _di, _err)
 				}
 			case 0:
@@ -521,13 +529,7 @@ func (p *DemuxProxy) OpenDvr(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDemux, MethodIDemuxOpenDvr, TransactionIDemuxOpenDvr)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDemux, MethodIDemuxOpenDvr, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -570,6 +572,14 @@ func (p *DemuxProxy) ConnectCiCam(
 	ctx context.Context,
 	ciCamId int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDemux, MethodIDemuxConnectCiCam, binder.MethodMetadata{Code: TransactionIDemuxConnectCiCam, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDemux+"."+MethodIDemuxConnectCiCam, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDemux+"."+MethodIDemuxConnectCiCam, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -577,19 +587,13 @@ func (p *DemuxProxy) ConnectCiCam(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDemux)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDemux, MethodIDemuxConnectCiCam)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(ciCamId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDemux+"."+MethodIDemuxConnectCiCam, _di, _err)
 				}
 			case 0:
@@ -597,13 +601,7 @@ func (p *DemuxProxy) ConnectCiCam(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDemux, MethodIDemuxConnectCiCam, TransactionIDemuxConnectCiCam)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDemux, MethodIDemuxConnectCiCam, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -629,6 +627,14 @@ func (p *DemuxProxy) ConnectCiCam(
 func (p *DemuxProxy) DisconnectCiCam(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDemux, MethodIDemuxDisconnectCiCam, binder.MethodMetadata{Code: TransactionIDemuxDisconnectCiCam, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDemux+"."+MethodIDemuxDisconnectCiCam, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDemux+"."+MethodIDemuxDisconnectCiCam, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -636,13 +642,18 @@ func (p *DemuxProxy) DisconnectCiCam(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDemux)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDemux, MethodIDemuxDisconnectCiCam, TransactionIDemuxDisconnectCiCam)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDemux, MethodIDemuxDisconnectCiCam, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDemux+"."+MethodIDemuxDisconnectCiCam, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -673,9 +684,47 @@ type DemuxStub struct {
 }
 
 var _ binder.TransactionReceiver = (*DemuxStub)(nil)
+var _ binder.MethodResolver = (*DemuxStub)(nil)
 
 func (s *DemuxStub) Descriptor() string {
 	return DescriptorIDemux
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*DemuxStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIDemux {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIDemux, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIDemuxSetFrontendDataSource:
+		return binder.MethodMetadata{Code: TransactionIDemuxSetFrontendDataSource, Signature: []string{"I"}}, nil
+	case MethodIDemuxOpenFilter:
+		return binder.MethodMetadata{Code: TransactionIDemuxOpenFilter, Signature: []string{"Landroid/hardware/tv/tuner/DemuxFilterType;", "I", "Landroid/hardware/tv/tuner/IFilterCallback;"}}, nil
+	case MethodIDemuxOpenTimeFilter:
+		return binder.MethodMetadata{Code: TransactionIDemuxOpenTimeFilter, Signature: []string{}}, nil
+	case MethodIDemuxGetAvSyncHwId:
+		return binder.MethodMetadata{Code: TransactionIDemuxGetAvSyncHwId, Signature: []string{"Landroid/hardware/tv/tuner/IFilter;"}}, nil
+	case MethodIDemuxGetAvSyncTime:
+		return binder.MethodMetadata{Code: TransactionIDemuxGetAvSyncTime, Signature: []string{"I"}}, nil
+	case MethodIDemuxClose:
+		return binder.MethodMetadata{Code: TransactionIDemuxClose, Signature: []string{}}, nil
+	case MethodIDemuxOpenDvr:
+		return binder.MethodMetadata{Code: TransactionIDemuxOpenDvr, Signature: []string{"B", "I", "Landroid/hardware/tv/tuner/IDvrCallback;"}}, nil
+	case MethodIDemuxConnectCiCam:
+		return binder.MethodMetadata{Code: TransactionIDemuxConnectCiCam, Signature: []string{"I"}}, nil
+	case MethodIDemuxDisconnectCiCam:
+		return binder.MethodMetadata{Code: TransactionIDemuxDisconnectCiCam, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *DemuxStub) OnTransaction(

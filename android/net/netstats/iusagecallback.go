@@ -51,6 +51,14 @@ func (p *UsageCallbackProxy) OnThresholdReached(
 	if request != nil {
 		return fmt.Errorf("android.net.DataUsageRequest request: %w", parcel.ErrIncompleteCodec)
 	}
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsageCallback, MethodIUsageCallbackOnThresholdReached)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsageCallback+"."+MethodIUsageCallbackOnThresholdReached, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/DataUsageRequest;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsageCallback+"."+MethodIUsageCallbackOnThresholdReached, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -58,19 +66,13 @@ func (p *UsageCallbackProxy) OnThresholdReached(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsageCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsageCallback, MethodIUsageCallbackOnThresholdReached)
-	_compiledDescs := []string{
-		"Landroid/net/DataUsageRequest;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(0)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageCallback+"."+MethodIUsageCallbackOnThresholdReached, _di, _err)
 				}
 			case 0:
@@ -78,13 +80,7 @@ func (p *UsageCallbackProxy) OnThresholdReached(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageCallback, MethodIUsageCallbackOnThresholdReached)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageCallback, MethodIUsageCallbackOnThresholdReached, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -103,6 +99,14 @@ func (p *UsageCallbackProxy) OnCallbackReleased(
 	if request != nil {
 		return fmt.Errorf("android.net.DataUsageRequest request: %w", parcel.ErrIncompleteCodec)
 	}
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUsageCallback, MethodIUsageCallbackOnCallbackReleased)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsageCallback+"."+MethodIUsageCallbackOnCallbackReleased, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/DataUsageRequest;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsageCallback+"."+MethodIUsageCallbackOnCallbackReleased, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -110,19 +114,13 @@ func (p *UsageCallbackProxy) OnCallbackReleased(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsageCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsageCallback, MethodIUsageCallbackOnCallbackReleased)
-	_compiledDescs := []string{
-		"Landroid/net/DataUsageRequest;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(0)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsageCallback+"."+MethodIUsageCallbackOnCallbackReleased, _di, _err)
 				}
 			case 0:
@@ -130,13 +128,7 @@ func (p *UsageCallbackProxy) OnCallbackReleased(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUsageCallback, MethodIUsageCallbackOnCallbackReleased)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsageCallback, MethodIUsageCallbackOnCallbackReleased, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -156,9 +148,33 @@ type UsageCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*UsageCallbackStub)(nil)
+var _ binder.MethodResolver = (*UsageCallbackStub)(nil)
 
 func (s *UsageCallbackStub) Descriptor() string {
 	return DescriptorIUsageCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*UsageCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIUsageCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIUsageCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIUsageCallbackOnThresholdReached:
+		return binder.MethodMetadata{Code: TransactionIUsageCallbackOnThresholdReached, Signature: []string{"Landroid/net/DataUsageRequest;"}}, nil
+	case MethodIUsageCallbackOnCallbackReleased:
+		return binder.MethodMetadata{Code: TransactionIUsageCallbackOnCallbackReleased, Signature: []string{"Landroid/net/DataUsageRequest;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *UsageCallbackStub) OnTransaction(

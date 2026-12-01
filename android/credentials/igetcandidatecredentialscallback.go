@@ -47,34 +47,36 @@ func (p *GetCandidateCredentialsCallbackProxy) OnResponse(
 	ctx context.Context,
 	response GetCandidateCredentialsResponse,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGetCandidateCredentialsCallback, MethodIGetCandidateCredentialsCallbackOnResponse)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGetCandidateCredentialsCallback+"."+MethodIGetCandidateCredentialsCallbackOnResponse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/credentials/GetCandidateCredentialsResponse;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGetCandidateCredentialsCallback+"."+MethodIGetCandidateCredentialsCallbackOnResponse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGetCandidateCredentialsCallback+"."+MethodIGetCandidateCredentialsCallbackOnResponse, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIGetCandidateCredentialsCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGetCandidateCredentialsCallback, MethodIGetCandidateCredentialsCallbackOnResponse)
-	_compiledDescs := []string{
-		"Landroid/credentials/GetCandidateCredentialsResponse;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := response.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGetCandidateCredentialsCallback+"."+MethodIGetCandidateCredentialsCallbackOnResponse, _di, _err)
 				}
 			case 0:
@@ -85,13 +87,7 @@ func (p *GetCandidateCredentialsCallbackProxy) OnResponse(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGetCandidateCredentialsCallback, MethodIGetCandidateCredentialsCallbackOnResponse)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGetCandidateCredentialsCallback, MethodIGetCandidateCredentialsCallbackOnResponse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -108,6 +104,14 @@ func (p *GetCandidateCredentialsCallbackProxy) OnError(
 	errorType string,
 	message string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGetCandidateCredentialsCallback, MethodIGetCandidateCredentialsCallbackOnError)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGetCandidateCredentialsCallback+"."+MethodIGetCandidateCredentialsCallbackOnError, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGetCandidateCredentialsCallback+"."+MethodIGetCandidateCredentialsCallbackOnError, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -115,21 +119,14 @@ func (p *GetCandidateCredentialsCallbackProxy) OnError(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGetCandidateCredentialsCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGetCandidateCredentialsCallback, MethodIGetCandidateCredentialsCallbackOnError)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(errorType)
 		_data.WriteString16(message)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGetCandidateCredentialsCallback+"."+MethodIGetCandidateCredentialsCallbackOnError, _di, _err)
 				}
 			case 0:
@@ -139,13 +136,7 @@ func (p *GetCandidateCredentialsCallbackProxy) OnError(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGetCandidateCredentialsCallback, MethodIGetCandidateCredentialsCallbackOnError)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGetCandidateCredentialsCallback, MethodIGetCandidateCredentialsCallbackOnError, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -165,9 +156,33 @@ type GetCandidateCredentialsCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*GetCandidateCredentialsCallbackStub)(nil)
+var _ binder.MethodResolver = (*GetCandidateCredentialsCallbackStub)(nil)
 
 func (s *GetCandidateCredentialsCallbackStub) Descriptor() string {
 	return DescriptorIGetCandidateCredentialsCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*GetCandidateCredentialsCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIGetCandidateCredentialsCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIGetCandidateCredentialsCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIGetCandidateCredentialsCallbackOnResponse:
+		return binder.MethodMetadata{Code: TransactionIGetCandidateCredentialsCallbackOnResponse, Signature: []string{"Landroid/credentials/GetCandidateCredentialsResponse;"}}, nil
+	case MethodIGetCandidateCredentialsCallbackOnError:
+		return binder.MethodMetadata{Code: TransactionIGetCandidateCredentialsCallbackOnError, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *GetCandidateCredentialsCallbackStub) OnTransaction(

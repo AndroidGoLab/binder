@@ -43,25 +43,38 @@ var _ IStatusBarNotificationHolder = (*StatusBarNotificationHolderProxy)(nil)
 func (p *StatusBarNotificationHolderProxy) Get(
 	ctx context.Context,
 ) (_result StatusBarNotification, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIStatusBarNotificationHolder, MethodIStatusBarNotificationHolderGet)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIStatusBarNotificationHolder+"."+MethodIStatusBarNotificationHolderGet, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIStatusBarNotificationHolder+"."+MethodIStatusBarNotificationHolderGet, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIStatusBarNotificationHolder+"."+MethodIStatusBarNotificationHolderGet, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIStatusBarNotificationHolder)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStatusBarNotificationHolder, MethodIStatusBarNotificationHolderGet)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIStatusBarNotificationHolder, MethodIStatusBarNotificationHolderGet, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIStatusBarNotificationHolder+"."+MethodIStatusBarNotificationHolderGet, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -110,9 +123,31 @@ type StatusBarNotificationHolderStub struct {
 }
 
 var _ binder.TransactionReceiver = (*StatusBarNotificationHolderStub)(nil)
+var _ binder.MethodResolver = (*StatusBarNotificationHolderStub)(nil)
 
 func (s *StatusBarNotificationHolderStub) Descriptor() string {
 	return DescriptorIStatusBarNotificationHolder
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*StatusBarNotificationHolderStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIStatusBarNotificationHolder {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIStatusBarNotificationHolder, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIStatusBarNotificationHolderGet:
+		return binder.MethodMetadata{Code: TransactionIStatusBarNotificationHolderGet, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *StatusBarNotificationHolderStub) OnTransaction(

@@ -51,6 +51,14 @@ func (p *InputProcessorProxy) Classify(
 	ctx context.Context,
 	event common.MotionEvent,
 ) (_result common.Classification, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIInputProcessor, MethodIInputProcessorClassify, binder.MethodMetadata{Code: TransactionIInputProcessorClassify, Signature: []string{"Landroid/hardware/input/common/MotionEvent;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputProcessor+"."+MethodIInputProcessorClassify, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/input/common/MotionEvent;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIInputProcessor+"."+MethodIInputProcessorClassify, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -58,22 +66,16 @@ func (p *InputProcessorProxy) Classify(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputProcessor)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputProcessor, MethodIInputProcessorClassify)
-	_compiledDescs := []string{
-		"Landroid/hardware/input/common/MotionEvent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputProcessor+"."+MethodIInputProcessorClassify, _di, _err)
 				}
 			case 0:
@@ -84,13 +86,7 @@ func (p *InputProcessorProxy) Classify(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIInputProcessor, MethodIInputProcessorClassify, TransactionIInputProcessorClassify)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputProcessor, MethodIInputProcessorClassify, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -122,6 +118,14 @@ func (p *InputProcessorProxy) Classify(
 func (p *InputProcessorProxy) Reset(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIInputProcessor, MethodIInputProcessorReset, binder.MethodMetadata{Code: TransactionIInputProcessorReset, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInputProcessor+"."+MethodIInputProcessorReset, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInputProcessor+"."+MethodIInputProcessorReset, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -129,13 +133,18 @@ func (p *InputProcessorProxy) Reset(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputProcessor)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIInputProcessor, MethodIInputProcessorReset, TransactionIInputProcessorReset)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputProcessor, MethodIInputProcessorReset, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputProcessor+"."+MethodIInputProcessorReset, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -162,6 +171,14 @@ func (p *InputProcessorProxy) ResetDevice(
 	ctx context.Context,
 	deviceId int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIInputProcessor, MethodIInputProcessorResetDevice, binder.MethodMetadata{Code: TransactionIInputProcessorResetDevice, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInputProcessor+"."+MethodIInputProcessorResetDevice, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInputProcessor+"."+MethodIInputProcessorResetDevice, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -169,19 +186,13 @@ func (p *InputProcessorProxy) ResetDevice(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputProcessor)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputProcessor, MethodIInputProcessorResetDevice)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(deviceId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputProcessor+"."+MethodIInputProcessorResetDevice, _di, _err)
 				}
 			case 0:
@@ -189,13 +200,7 @@ func (p *InputProcessorProxy) ResetDevice(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIInputProcessor, MethodIInputProcessorResetDevice, TransactionIInputProcessorResetDevice)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputProcessor, MethodIInputProcessorResetDevice, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -226,9 +231,35 @@ type InputProcessorStub struct {
 }
 
 var _ binder.TransactionReceiver = (*InputProcessorStub)(nil)
+var _ binder.MethodResolver = (*InputProcessorStub)(nil)
 
 func (s *InputProcessorStub) Descriptor() string {
 	return DescriptorIInputProcessor
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*InputProcessorStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIInputProcessor {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIInputProcessor, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIInputProcessorClassify:
+		return binder.MethodMetadata{Code: TransactionIInputProcessorClassify, Signature: []string{"Landroid/hardware/input/common/MotionEvent;"}}, nil
+	case MethodIInputProcessorReset:
+		return binder.MethodMetadata{Code: TransactionIInputProcessorReset, Signature: []string{}}, nil
+	case MethodIInputProcessorResetDevice:
+		return binder.MethodMetadata{Code: TransactionIInputProcessorResetDevice, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *InputProcessorStub) OnTransaction(

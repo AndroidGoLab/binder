@@ -49,6 +49,14 @@ func (p *GlobalDragListenerProxy) OnCrossWindowDrop(
 	ctx context.Context,
 	taskInfo types.ActivityManagerRunningTaskInfo,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGlobalDragListener, MethodIGlobalDragListenerOnCrossWindowDrop)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGlobalDragListener+"."+MethodIGlobalDragListenerOnCrossWindowDrop, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/ActivityManager$RunningTaskInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGlobalDragListener+"."+MethodIGlobalDragListenerOnCrossWindowDrop, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -56,22 +64,16 @@ func (p *GlobalDragListenerProxy) OnCrossWindowDrop(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGlobalDragListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGlobalDragListener, MethodIGlobalDragListenerOnCrossWindowDrop)
-	_compiledDescs := []string{
-		"Landroid/app/ActivityManager$RunningTaskInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := taskInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGlobalDragListener+"."+MethodIGlobalDragListenerOnCrossWindowDrop, _di, _err)
 				}
 			case 0:
@@ -82,13 +84,7 @@ func (p *GlobalDragListenerProxy) OnCrossWindowDrop(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGlobalDragListener, MethodIGlobalDragListenerOnCrossWindowDrop)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGlobalDragListener, MethodIGlobalDragListenerOnCrossWindowDrop, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -105,25 +101,27 @@ func (p *GlobalDragListenerProxy) OnUnhandledDrop(
 	event viewTypes.DragEvent,
 	callback IUnhandledDragCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGlobalDragListener, MethodIGlobalDragListenerOnUnhandledDrop)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGlobalDragListener+"."+MethodIGlobalDragListenerOnUnhandledDrop, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/DragEvent;", "Landroid/window/IUnhandledDragCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGlobalDragListener+"."+MethodIGlobalDragListenerOnUnhandledDrop, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGlobalDragListener+"."+MethodIGlobalDragListenerOnUnhandledDrop, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIGlobalDragListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGlobalDragListener, MethodIGlobalDragListenerOnUnhandledDrop)
-	_compiledDescs := []string{
-		"Landroid/view/DragEvent;",
-		"Landroid/window/IUnhandledDragCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -132,11 +130,10 @@ func (p *GlobalDragListenerProxy) OnUnhandledDrop(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGlobalDragListener+"."+MethodIGlobalDragListenerOnUnhandledDrop, _di, _err)
 				}
 			case 0:
@@ -151,13 +148,7 @@ func (p *GlobalDragListenerProxy) OnUnhandledDrop(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGlobalDragListener, MethodIGlobalDragListenerOnUnhandledDrop)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGlobalDragListener, MethodIGlobalDragListenerOnUnhandledDrop, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -177,9 +168,33 @@ type GlobalDragListenerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*GlobalDragListenerStub)(nil)
+var _ binder.MethodResolver = (*GlobalDragListenerStub)(nil)
 
 func (s *GlobalDragListenerStub) Descriptor() string {
 	return DescriptorIGlobalDragListener
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*GlobalDragListenerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIGlobalDragListener {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIGlobalDragListener, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIGlobalDragListenerOnCrossWindowDrop:
+		return binder.MethodMetadata{Code: TransactionIGlobalDragListenerOnCrossWindowDrop, Signature: []string{"Landroid/app/ActivityManager$RunningTaskInfo;"}}, nil
+	case MethodIGlobalDragListenerOnUnhandledDrop:
+		return binder.MethodMetadata{Code: TransactionIGlobalDragListenerOnUnhandledDrop, Signature: []string{"Landroid/view/DragEvent;", "Landroid/window/IUnhandledDragCallback;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *GlobalDragListenerStub) OnTransaction(

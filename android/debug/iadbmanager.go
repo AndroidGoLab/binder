@@ -87,6 +87,14 @@ func (p *AdbManagerProxy) AllowDebugging(
 	alwaysAllow bool,
 	publicKey string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdbManager, MethodIAdbManagerAllowDebugging)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerAllowDebugging, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerAllowDebugging, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -94,21 +102,14 @@ func (p *AdbManagerProxy) AllowDebugging(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdbManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAdbManager, MethodIAdbManagerAllowDebugging)
-	_compiledDescs := []string{
-		"Z",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(alwaysAllow)
 		_data.WriteString16(publicKey)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdbManager+"."+MethodIAdbManagerAllowDebugging, _di, _err)
 				}
 			case 0:
@@ -118,13 +119,7 @@ func (p *AdbManagerProxy) AllowDebugging(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdbManager, MethodIAdbManagerAllowDebugging)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdbManager, MethodIAdbManagerAllowDebugging, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -150,6 +145,14 @@ func (p *AdbManagerProxy) AllowDebugging(
 func (p *AdbManagerProxy) DenyDebugging(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdbManager, MethodIAdbManagerDenyDebugging)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerDenyDebugging, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerDenyDebugging, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -157,13 +160,18 @@ func (p *AdbManagerProxy) DenyDebugging(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdbManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdbManager, MethodIAdbManagerDenyDebugging)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdbManager, MethodIAdbManagerDenyDebugging, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdbManager+"."+MethodIAdbManagerDenyDebugging, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -189,6 +197,14 @@ func (p *AdbManagerProxy) DenyDebugging(
 func (p *AdbManagerProxy) ClearDebuggingKeys(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdbManager, MethodIAdbManagerClearDebuggingKeys)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerClearDebuggingKeys, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerClearDebuggingKeys, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -196,13 +212,18 @@ func (p *AdbManagerProxy) ClearDebuggingKeys(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdbManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdbManager, MethodIAdbManagerClearDebuggingKeys)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdbManager, MethodIAdbManagerClearDebuggingKeys, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdbManager+"."+MethodIAdbManagerClearDebuggingKeys, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -230,6 +251,14 @@ func (p *AdbManagerProxy) AllowWirelessDebugging(
 	alwaysAllow bool,
 	bssid string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdbManager, MethodIAdbManagerAllowWirelessDebugging)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerAllowWirelessDebugging, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerAllowWirelessDebugging, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -237,21 +266,14 @@ func (p *AdbManagerProxy) AllowWirelessDebugging(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdbManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAdbManager, MethodIAdbManagerAllowWirelessDebugging)
-	_compiledDescs := []string{
-		"Z",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(alwaysAllow)
 		_data.WriteString16(bssid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdbManager+"."+MethodIAdbManagerAllowWirelessDebugging, _di, _err)
 				}
 			case 0:
@@ -261,13 +283,7 @@ func (p *AdbManagerProxy) AllowWirelessDebugging(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdbManager, MethodIAdbManagerAllowWirelessDebugging)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdbManager, MethodIAdbManagerAllowWirelessDebugging, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -293,6 +309,14 @@ func (p *AdbManagerProxy) AllowWirelessDebugging(
 func (p *AdbManagerProxy) DenyWirelessDebugging(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdbManager, MethodIAdbManagerDenyWirelessDebugging)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerDenyWirelessDebugging, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerDenyWirelessDebugging, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -300,13 +324,18 @@ func (p *AdbManagerProxy) DenyWirelessDebugging(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdbManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdbManager, MethodIAdbManagerDenyWirelessDebugging)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdbManager, MethodIAdbManagerDenyWirelessDebugging, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdbManager+"."+MethodIAdbManagerDenyWirelessDebugging, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -332,6 +361,14 @@ func (p *AdbManagerProxy) DenyWirelessDebugging(
 func (p *AdbManagerProxy) GetPairedDevices(
 	ctx context.Context,
 ) (_result []FingerprintAndPairDevice, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdbManager, MethodIAdbManagerGetPairedDevices)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerGetPairedDevices, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerGetPairedDevices, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -339,13 +376,18 @@ func (p *AdbManagerProxy) GetPairedDevices(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdbManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdbManager, MethodIAdbManagerGetPairedDevices)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAdbManager, MethodIAdbManagerGetPairedDevices, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdbManager+"."+MethodIAdbManagerGetPairedDevices, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -395,6 +437,14 @@ func (p *AdbManagerProxy) UnpairDevice(
 	ctx context.Context,
 	fingerprint string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdbManager, MethodIAdbManagerUnpairDevice)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerUnpairDevice, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerUnpairDevice, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -402,19 +452,13 @@ func (p *AdbManagerProxy) UnpairDevice(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdbManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAdbManager, MethodIAdbManagerUnpairDevice)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(fingerprint)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdbManager+"."+MethodIAdbManagerUnpairDevice, _di, _err)
 				}
 			case 0:
@@ -422,13 +466,7 @@ func (p *AdbManagerProxy) UnpairDevice(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdbManager, MethodIAdbManagerUnpairDevice)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdbManager, MethodIAdbManagerUnpairDevice, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -454,6 +492,14 @@ func (p *AdbManagerProxy) UnpairDevice(
 func (p *AdbManagerProxy) EnablePairingByPairingCode(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdbManager, MethodIAdbManagerEnablePairingByPairingCode)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerEnablePairingByPairingCode, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerEnablePairingByPairingCode, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -461,13 +507,18 @@ func (p *AdbManagerProxy) EnablePairingByPairingCode(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdbManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdbManager, MethodIAdbManagerEnablePairingByPairingCode)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdbManager, MethodIAdbManagerEnablePairingByPairingCode, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdbManager+"."+MethodIAdbManagerEnablePairingByPairingCode, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -495,6 +546,14 @@ func (p *AdbManagerProxy) EnablePairingByQrCode(
 	serviceName string,
 	password string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdbManager, MethodIAdbManagerEnablePairingByQrCode)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerEnablePairingByQrCode, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerEnablePairingByQrCode, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -502,21 +561,14 @@ func (p *AdbManagerProxy) EnablePairingByQrCode(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdbManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAdbManager, MethodIAdbManagerEnablePairingByQrCode)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(serviceName)
 		_data.WriteString16(password)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdbManager+"."+MethodIAdbManagerEnablePairingByQrCode, _di, _err)
 				}
 			case 0:
@@ -526,13 +578,7 @@ func (p *AdbManagerProxy) EnablePairingByQrCode(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdbManager, MethodIAdbManagerEnablePairingByQrCode)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdbManager, MethodIAdbManagerEnablePairingByQrCode, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -558,6 +604,14 @@ func (p *AdbManagerProxy) EnablePairingByQrCode(
 func (p *AdbManagerProxy) GetAdbWirelessPort(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdbManager, MethodIAdbManagerGetAdbWirelessPort)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerGetAdbWirelessPort, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerGetAdbWirelessPort, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -565,13 +619,18 @@ func (p *AdbManagerProxy) GetAdbWirelessPort(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdbManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdbManager, MethodIAdbManagerGetAdbWirelessPort)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAdbManager, MethodIAdbManagerGetAdbWirelessPort, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdbManager+"."+MethodIAdbManagerGetAdbWirelessPort, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -602,6 +661,14 @@ func (p *AdbManagerProxy) GetAdbWirelessPort(
 func (p *AdbManagerProxy) DisablePairing(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdbManager, MethodIAdbManagerDisablePairing)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerDisablePairing, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerDisablePairing, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -609,13 +676,18 @@ func (p *AdbManagerProxy) DisablePairing(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdbManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdbManager, MethodIAdbManagerDisablePairing)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdbManager, MethodIAdbManagerDisablePairing, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdbManager+"."+MethodIAdbManagerDisablePairing, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -641,6 +713,14 @@ func (p *AdbManagerProxy) DisablePairing(
 func (p *AdbManagerProxy) IsAdbWifiSupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdbManager, MethodIAdbManagerIsAdbWifiSupported)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerIsAdbWifiSupported, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerIsAdbWifiSupported, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -648,13 +728,18 @@ func (p *AdbManagerProxy) IsAdbWifiSupported(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdbManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdbManager, MethodIAdbManagerIsAdbWifiSupported)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAdbManager, MethodIAdbManagerIsAdbWifiSupported, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdbManager+"."+MethodIAdbManagerIsAdbWifiSupported, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -685,6 +770,14 @@ func (p *AdbManagerProxy) IsAdbWifiSupported(
 func (p *AdbManagerProxy) IsAdbWifiQrSupported(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdbManager, MethodIAdbManagerIsAdbWifiQrSupported)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerIsAdbWifiQrSupported, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerIsAdbWifiQrSupported, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -692,13 +785,18 @@ func (p *AdbManagerProxy) IsAdbWifiQrSupported(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAdbManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdbManager, MethodIAdbManagerIsAdbWifiQrSupported)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAdbManager, MethodIAdbManagerIsAdbWifiQrSupported, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdbManager+"."+MethodIAdbManagerIsAdbWifiQrSupported, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -730,33 +828,35 @@ func (p *AdbManagerProxy) RegisterCallback(
 	ctx context.Context,
 	callback IAdbCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdbManager, MethodIAdbManagerRegisterCallback)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerRegisterCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/debug/IAdbCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerRegisterCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerRegisterCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAdbManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAdbManager, MethodIAdbManagerRegisterCallback)
-	_compiledDescs := []string{
-		"Landroid/debug/IAdbCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdbManager+"."+MethodIAdbManagerRegisterCallback, _di, _err)
 				}
 			case 0:
@@ -766,13 +866,7 @@ func (p *AdbManagerProxy) RegisterCallback(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdbManager, MethodIAdbManagerRegisterCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdbManager, MethodIAdbManagerRegisterCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -807,33 +901,35 @@ func (p *AdbManagerProxy) UnregisterCallback(
 	ctx context.Context,
 	callback IAdbCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAdbManager, MethodIAdbManagerUnregisterCallback)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerUnregisterCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/debug/IAdbCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAdbManager+"."+MethodIAdbManagerUnregisterCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAdbManager+"."+MethodIAdbManagerUnregisterCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAdbManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAdbManager, MethodIAdbManagerUnregisterCallback)
-	_compiledDescs := []string{
-		"Landroid/debug/IAdbCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAdbManager+"."+MethodIAdbManagerUnregisterCallback, _di, _err)
 				}
 			case 0:
@@ -843,13 +939,7 @@ func (p *AdbManagerProxy) UnregisterCallback(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAdbManager, MethodIAdbManagerUnregisterCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAdbManager, MethodIAdbManagerUnregisterCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -888,9 +978,59 @@ type AdbManagerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*AdbManagerStub)(nil)
+var _ binder.MethodResolver = (*AdbManagerStub)(nil)
 
 func (s *AdbManagerStub) Descriptor() string {
 	return DescriptorIAdbManager
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*AdbManagerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIAdbManager {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIAdbManager, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIAdbManagerAllowDebugging:
+		return binder.MethodMetadata{Code: TransactionIAdbManagerAllowDebugging, Signature: []string{"Z", "Ljava/lang/String;"}}, nil
+	case MethodIAdbManagerDenyDebugging:
+		return binder.MethodMetadata{Code: TransactionIAdbManagerDenyDebugging, Signature: []string{}}, nil
+	case MethodIAdbManagerClearDebuggingKeys:
+		return binder.MethodMetadata{Code: TransactionIAdbManagerClearDebuggingKeys, Signature: []string{}}, nil
+	case MethodIAdbManagerAllowWirelessDebugging:
+		return binder.MethodMetadata{Code: TransactionIAdbManagerAllowWirelessDebugging, Signature: []string{"Z", "Ljava/lang/String;"}}, nil
+	case MethodIAdbManagerDenyWirelessDebugging:
+		return binder.MethodMetadata{Code: TransactionIAdbManagerDenyWirelessDebugging, Signature: []string{}}, nil
+	case MethodIAdbManagerGetPairedDevices:
+		return binder.MethodMetadata{Code: TransactionIAdbManagerGetPairedDevices, Signature: []string{}}, nil
+	case MethodIAdbManagerUnpairDevice:
+		return binder.MethodMetadata{Code: TransactionIAdbManagerUnpairDevice, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIAdbManagerEnablePairingByPairingCode:
+		return binder.MethodMetadata{Code: TransactionIAdbManagerEnablePairingByPairingCode, Signature: []string{}}, nil
+	case MethodIAdbManagerEnablePairingByQrCode:
+		return binder.MethodMetadata{Code: TransactionIAdbManagerEnablePairingByQrCode, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIAdbManagerGetAdbWirelessPort:
+		return binder.MethodMetadata{Code: TransactionIAdbManagerGetAdbWirelessPort, Signature: []string{}}, nil
+	case MethodIAdbManagerDisablePairing:
+		return binder.MethodMetadata{Code: TransactionIAdbManagerDisablePairing, Signature: []string{}}, nil
+	case MethodIAdbManagerIsAdbWifiSupported:
+		return binder.MethodMetadata{Code: TransactionIAdbManagerIsAdbWifiSupported, Signature: []string{}}, nil
+	case MethodIAdbManagerIsAdbWifiQrSupported:
+		return binder.MethodMetadata{Code: TransactionIAdbManagerIsAdbWifiQrSupported, Signature: []string{}}, nil
+	case MethodIAdbManagerRegisterCallback:
+		return binder.MethodMetadata{Code: TransactionIAdbManagerRegisterCallback, Signature: []string{"Landroid/debug/IAdbCallback;"}}, nil
+	case MethodIAdbManagerUnregisterCallback:
+		return binder.MethodMetadata{Code: TransactionIAdbManagerUnregisterCallback, Signature: []string{"Landroid/debug/IAdbCallback;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *AdbManagerStub) OnTransaction(

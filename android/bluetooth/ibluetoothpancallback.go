@@ -47,6 +47,14 @@ func (p *BluetoothPanCallbackProxy) OnAvailable(
 	ctx context.Context,
 	iface string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothPanCallback, MethodIBluetoothPanCallbackOnAvailable)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBluetoothPanCallback+"."+MethodIBluetoothPanCallbackOnAvailable, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBluetoothPanCallback+"."+MethodIBluetoothPanCallbackOnAvailable, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -54,19 +62,13 @@ func (p *BluetoothPanCallbackProxy) OnAvailable(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothPanCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothPanCallback, MethodIBluetoothPanCallbackOnAvailable)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(iface)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothPanCallback+"."+MethodIBluetoothPanCallbackOnAvailable, _di, _err)
 				}
 			case 0:
@@ -74,13 +76,7 @@ func (p *BluetoothPanCallbackProxy) OnAvailable(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothPanCallback, MethodIBluetoothPanCallbackOnAvailable)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothPanCallback, MethodIBluetoothPanCallbackOnAvailable, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -95,6 +91,14 @@ func (p *BluetoothPanCallbackProxy) OnAvailable(
 func (p *BluetoothPanCallbackProxy) OnUnavailable(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothPanCallback, MethodIBluetoothPanCallbackOnUnavailable)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBluetoothPanCallback+"."+MethodIBluetoothPanCallbackOnUnavailable, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBluetoothPanCallback+"."+MethodIBluetoothPanCallbackOnUnavailable, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -102,13 +106,18 @@ func (p *BluetoothPanCallbackProxy) OnUnavailable(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothPanCallback)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothPanCallback, MethodIBluetoothPanCallbackOnUnavailable)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothPanCallback, MethodIBluetoothPanCallbackOnUnavailable, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothPanCallback+"."+MethodIBluetoothPanCallbackOnUnavailable, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -128,9 +137,33 @@ type BluetoothPanCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*BluetoothPanCallbackStub)(nil)
+var _ binder.MethodResolver = (*BluetoothPanCallbackStub)(nil)
 
 func (s *BluetoothPanCallbackStub) Descriptor() string {
 	return DescriptorIBluetoothPanCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*BluetoothPanCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIBluetoothPanCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIBluetoothPanCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIBluetoothPanCallbackOnAvailable:
+		return binder.MethodMetadata{Code: TransactionIBluetoothPanCallbackOnAvailable, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIBluetoothPanCallbackOnUnavailable:
+		return binder.MethodMetadata{Code: TransactionIBluetoothPanCallbackOnUnavailable, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *BluetoothPanCallbackStub) OnTransaction(

@@ -45,6 +45,14 @@ func (p *ImsExternalCallStateListenerProxy) OnImsExternalCallStateUpdate(
 	ctx context.Context,
 	externalCallDialogs []ims.ImsExternalCallState,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsExternalCallStateListener, MethodIImsExternalCallStateListenerOnImsExternalCallStateUpdate)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsExternalCallStateListener+"."+MethodIImsExternalCallStateListenerOnImsExternalCallStateUpdate, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsExternalCallStateListener+"."+MethodIImsExternalCallStateListenerOnImsExternalCallStateUpdate, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -52,12 +60,7 @@ func (p *ImsExternalCallStateListenerProxy) OnImsExternalCallStateUpdate(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsExternalCallStateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsExternalCallStateListener, MethodIImsExternalCallStateListenerOnImsExternalCallStateUpdate)
-	_compiledDescs := []string{
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if externalCallDialogs == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -70,11 +73,10 @@ func (p *ImsExternalCallStateListenerProxy) OnImsExternalCallStateUpdate(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsExternalCallStateListener+"."+MethodIImsExternalCallStateListenerOnImsExternalCallStateUpdate, _di, _err)
 				}
 			case 0:
@@ -92,13 +94,7 @@ func (p *ImsExternalCallStateListenerProxy) OnImsExternalCallStateUpdate(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsExternalCallStateListener, MethodIImsExternalCallStateListenerOnImsExternalCallStateUpdate)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsExternalCallStateListener, MethodIImsExternalCallStateListenerOnImsExternalCallStateUpdate, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -118,9 +114,31 @@ type ImsExternalCallStateListenerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ImsExternalCallStateListenerStub)(nil)
+var _ binder.MethodResolver = (*ImsExternalCallStateListenerStub)(nil)
 
 func (s *ImsExternalCallStateListenerStub) Descriptor() string {
 	return DescriptorIImsExternalCallStateListener
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ImsExternalCallStateListenerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIImsExternalCallStateListener {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIImsExternalCallStateListener, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIImsExternalCallStateListenerOnImsExternalCallStateUpdate:
+		return binder.MethodMetadata{Code: TransactionIImsExternalCallStateListenerOnImsExternalCallStateUpdate, Signature: []string{"Ljava/util/List;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ImsExternalCallStateListenerStub) OnTransaction(

@@ -49,6 +49,14 @@ func (p *FeatureProvisioningCallbackProxy) OnFeatureProvisioningChanged(
 	tech int32,
 	isProvisioned bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFeatureProvisioningCallback, MethodIFeatureProvisioningCallbackOnFeatureProvisioningChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFeatureProvisioningCallback+"."+MethodIFeatureProvisioningCallbackOnFeatureProvisioningChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFeatureProvisioningCallback+"."+MethodIFeatureProvisioningCallbackOnFeatureProvisioningChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -56,23 +64,15 @@ func (p *FeatureProvisioningCallbackProxy) OnFeatureProvisioningChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFeatureProvisioningCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFeatureProvisioningCallback, MethodIFeatureProvisioningCallbackOnFeatureProvisioningChanged)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(capability)
 		_data.WriteInt32(tech)
 		_data.WriteBool(isProvisioned)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFeatureProvisioningCallback+"."+MethodIFeatureProvisioningCallbackOnFeatureProvisioningChanged, _di, _err)
 				}
 			case 0:
@@ -84,13 +84,7 @@ func (p *FeatureProvisioningCallbackProxy) OnFeatureProvisioningChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFeatureProvisioningCallback, MethodIFeatureProvisioningCallbackOnFeatureProvisioningChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFeatureProvisioningCallback, MethodIFeatureProvisioningCallbackOnFeatureProvisioningChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -108,6 +102,14 @@ func (p *FeatureProvisioningCallbackProxy) OnRcsFeatureProvisioningChanged(
 	tech int32,
 	isProvisioned bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFeatureProvisioningCallback, MethodIFeatureProvisioningCallbackOnRcsFeatureProvisioningChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFeatureProvisioningCallback+"."+MethodIFeatureProvisioningCallbackOnRcsFeatureProvisioningChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFeatureProvisioningCallback+"."+MethodIFeatureProvisioningCallbackOnRcsFeatureProvisioningChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -115,23 +117,15 @@ func (p *FeatureProvisioningCallbackProxy) OnRcsFeatureProvisioningChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFeatureProvisioningCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFeatureProvisioningCallback, MethodIFeatureProvisioningCallbackOnRcsFeatureProvisioningChanged)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(capability)
 		_data.WriteInt32(tech)
 		_data.WriteBool(isProvisioned)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFeatureProvisioningCallback+"."+MethodIFeatureProvisioningCallbackOnRcsFeatureProvisioningChanged, _di, _err)
 				}
 			case 0:
@@ -143,13 +137,7 @@ func (p *FeatureProvisioningCallbackProxy) OnRcsFeatureProvisioningChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFeatureProvisioningCallback, MethodIFeatureProvisioningCallbackOnRcsFeatureProvisioningChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFeatureProvisioningCallback, MethodIFeatureProvisioningCallbackOnRcsFeatureProvisioningChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -169,9 +157,33 @@ type FeatureProvisioningCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*FeatureProvisioningCallbackStub)(nil)
+var _ binder.MethodResolver = (*FeatureProvisioningCallbackStub)(nil)
 
 func (s *FeatureProvisioningCallbackStub) Descriptor() string {
 	return DescriptorIFeatureProvisioningCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*FeatureProvisioningCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIFeatureProvisioningCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIFeatureProvisioningCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIFeatureProvisioningCallbackOnFeatureProvisioningChanged:
+		return binder.MethodMetadata{Code: TransactionIFeatureProvisioningCallbackOnFeatureProvisioningChanged, Signature: []string{"I", "I", "Z"}}, nil
+	case MethodIFeatureProvisioningCallbackOnRcsFeatureProvisioningChanged:
+		return binder.MethodMetadata{Code: TransactionIFeatureProvisioningCallbackOnRcsFeatureProvisioningChanged, Signature: []string{"I", "I", "Z"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *FeatureProvisioningCallbackStub) OnTransaction(

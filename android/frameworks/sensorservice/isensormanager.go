@@ -69,36 +69,37 @@ func (p *SensorManagerProxy) CreateAshmemDirectChannel(
 	mem common.Ashmem,
 	size int64,
 ) (_result IDirectReportChannel, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISensorManager, MethodISensorManagerCreateAshmemDirectChannel, binder.MethodMetadata{Code: TransactionISensorManagerCreateAshmemDirectChannel, Signature: []string{"Landroid/hardware/common/Ashmem;", "J"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISensorManager+"."+MethodISensorManagerCreateAshmemDirectChannel, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/common/Ashmem;", "J"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISensorManager+"."+MethodISensorManagerCreateAshmemDirectChannel, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorManager+"."+MethodISensorManagerCreateAshmemDirectChannel, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISensorManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISensorManager, MethodISensorManagerCreateAshmemDirectChannel)
-	_compiledDescs := []string{
-		"Landroid/hardware/common/Ashmem;",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := mem.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt64(size)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISensorManager+"."+MethodISensorManagerCreateAshmemDirectChannel, _di, _err)
 				}
 			case 0:
@@ -111,13 +112,7 @@ func (p *SensorManagerProxy) CreateAshmemDirectChannel(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISensorManager, MethodISensorManagerCreateAshmemDirectChannel, TransactionISensorManagerCreateAshmemDirectChannel)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISensorManager, MethodISensorManagerCreateAshmemDirectChannel, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -160,33 +155,35 @@ func (p *SensorManagerProxy) CreateEventQueue(
 	ctx context.Context,
 	callback IEventQueueCallback,
 ) (_result IEventQueue, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISensorManager, MethodISensorManagerCreateEventQueue, binder.MethodMetadata{Code: TransactionISensorManagerCreateEventQueue, Signature: []string{"Landroid/frameworks/sensorservice/IEventQueueCallback;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISensorManager+"."+MethodISensorManagerCreateEventQueue, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/frameworks/sensorservice/IEventQueueCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISensorManager+"."+MethodISensorManagerCreateEventQueue, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorManager+"."+MethodISensorManagerCreateEventQueue, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISensorManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISensorManager, MethodISensorManagerCreateEventQueue)
-	_compiledDescs := []string{
-		"Landroid/frameworks/sensorservice/IEventQueueCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISensorManager+"."+MethodISensorManagerCreateEventQueue, _di, _err)
 				}
 			case 0:
@@ -196,13 +193,7 @@ func (p *SensorManagerProxy) CreateEventQueue(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISensorManager, MethodISensorManagerCreateEventQueue, TransactionISensorManagerCreateEventQueue)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISensorManager, MethodISensorManagerCreateEventQueue, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -246,33 +237,34 @@ func (p *SensorManagerProxy) CreateGrallocDirectChannel(
 	buffer int32,
 	size int64,
 ) (_result IDirectReportChannel, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISensorManager, MethodISensorManagerCreateGrallocDirectChannel, binder.MethodMetadata{Code: TransactionISensorManagerCreateGrallocDirectChannel, Signature: []string{"Landroid/os/ParcelFileDescriptor;", "J"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISensorManager+"."+MethodISensorManagerCreateGrallocDirectChannel, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/ParcelFileDescriptor;", "J"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISensorManager+"."+MethodISensorManagerCreateGrallocDirectChannel, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorManager+"."+MethodISensorManagerCreateGrallocDirectChannel, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISensorManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISensorManager, MethodISensorManagerCreateGrallocDirectChannel)
-	_compiledDescs := []string{
-		"Landroid/os/ParcelFileDescriptor;",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteParcelFileDescriptor(buffer)
 		_data.WriteInt64(size)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISensorManager+"."+MethodISensorManagerCreateGrallocDirectChannel, _di, _err)
 				}
 			case 0:
@@ -282,13 +274,7 @@ func (p *SensorManagerProxy) CreateGrallocDirectChannel(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISensorManager, MethodISensorManagerCreateGrallocDirectChannel, TransactionISensorManagerCreateGrallocDirectChannel)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISensorManager, MethodISensorManagerCreateGrallocDirectChannel, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -331,6 +317,14 @@ func (p *SensorManagerProxy) GetDefaultSensor(
 	ctx context.Context,
 	type_ sensors.SensorType,
 ) (_result sensors.SensorInfo, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISensorManager, MethodISensorManagerGetDefaultSensor, binder.MethodMetadata{Code: TransactionISensorManagerGetDefaultSensor, Signature: []string{"I"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISensorManager+"."+MethodISensorManagerGetDefaultSensor, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISensorManager+"."+MethodISensorManagerGetDefaultSensor, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -338,19 +332,13 @@ func (p *SensorManagerProxy) GetDefaultSensor(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISensorManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISensorManager, MethodISensorManagerGetDefaultSensor)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(type_))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISensorManager+"."+MethodISensorManagerGetDefaultSensor, _di, _err)
 				}
 			case 0:
@@ -358,13 +346,7 @@ func (p *SensorManagerProxy) GetDefaultSensor(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISensorManager, MethodISensorManagerGetDefaultSensor, TransactionISensorManagerGetDefaultSensor)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISensorManager, MethodISensorManagerGetDefaultSensor, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -400,6 +382,14 @@ func (p *SensorManagerProxy) GetDefaultSensor(
 func (p *SensorManagerProxy) GetSensorList(
 	ctx context.Context,
 ) (_result []sensors.SensorInfo, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISensorManager, MethodISensorManagerGetSensorList, binder.MethodMetadata{Code: TransactionISensorManagerGetSensorList, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISensorManager+"."+MethodISensorManagerGetSensorList, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISensorManager+"."+MethodISensorManagerGetSensorList, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -407,13 +397,18 @@ func (p *SensorManagerProxy) GetSensorList(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISensorManager)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISensorManager, MethodISensorManagerGetSensorList, TransactionISensorManagerGetSensorList)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISensorManager, MethodISensorManagerGetSensorList, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISensorManager+"."+MethodISensorManagerGetSensorList, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -467,9 +462,39 @@ type SensorManagerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SensorManagerStub)(nil)
+var _ binder.MethodResolver = (*SensorManagerStub)(nil)
 
 func (s *SensorManagerStub) Descriptor() string {
 	return DescriptorISensorManager
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SensorManagerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISensorManager {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISensorManager, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISensorManagerCreateAshmemDirectChannel:
+		return binder.MethodMetadata{Code: TransactionISensorManagerCreateAshmemDirectChannel, Signature: []string{"Landroid/hardware/common/Ashmem;", "J"}}, nil
+	case MethodISensorManagerCreateEventQueue:
+		return binder.MethodMetadata{Code: TransactionISensorManagerCreateEventQueue, Signature: []string{"Landroid/frameworks/sensorservice/IEventQueueCallback;"}}, nil
+	case MethodISensorManagerCreateGrallocDirectChannel:
+		return binder.MethodMetadata{Code: TransactionISensorManagerCreateGrallocDirectChannel, Signature: []string{"Landroid/os/ParcelFileDescriptor;", "J"}}, nil
+	case MethodISensorManagerGetDefaultSensor:
+		return binder.MethodMetadata{Code: TransactionISensorManagerGetDefaultSensor, Signature: []string{"I"}}, nil
+	case MethodISensorManagerGetSensorList:
+		return binder.MethodMetadata{Code: TransactionISensorManagerGetSensorList, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SensorManagerStub) OnTransaction(

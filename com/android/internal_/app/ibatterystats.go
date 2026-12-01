@@ -341,6 +341,14 @@ func (p *BatteryStatsProxy) NoteStartSensor(
 	uid int32,
 	sensor int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStartSensor)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartSensor, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartSensor, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -348,21 +356,14 @@ func (p *BatteryStatsProxy) NoteStartSensor(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStartSensor)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(uid)
 		_data.WriteInt32(sensor)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartSensor, _di, _err)
 				}
 			case 0:
@@ -372,13 +373,7 @@ func (p *BatteryStatsProxy) NoteStartSensor(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStartSensor)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteStartSensor, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -406,6 +401,14 @@ func (p *BatteryStatsProxy) NoteStopSensor(
 	uid int32,
 	sensor int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStopSensor)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopSensor, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopSensor, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -413,21 +416,14 @@ func (p *BatteryStatsProxy) NoteStopSensor(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStopSensor)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(uid)
 		_data.WriteInt32(sensor)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopSensor, _di, _err)
 				}
 			case 0:
@@ -437,13 +433,7 @@ func (p *BatteryStatsProxy) NoteStopSensor(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStopSensor)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteStopSensor, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -470,6 +460,14 @@ func (p *BatteryStatsProxy) NoteStartVideo(
 	ctx context.Context,
 	uid int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStartVideo)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartVideo, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartVideo, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -477,19 +475,13 @@ func (p *BatteryStatsProxy) NoteStartVideo(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStartVideo)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartVideo, _di, _err)
 				}
 			case 0:
@@ -497,13 +489,7 @@ func (p *BatteryStatsProxy) NoteStartVideo(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStartVideo)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteStartVideo, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -530,6 +516,14 @@ func (p *BatteryStatsProxy) NoteStopVideo(
 	ctx context.Context,
 	uid int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStopVideo)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopVideo, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopVideo, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -537,19 +531,13 @@ func (p *BatteryStatsProxy) NoteStopVideo(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStopVideo)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopVideo, _di, _err)
 				}
 			case 0:
@@ -557,13 +545,7 @@ func (p *BatteryStatsProxy) NoteStopVideo(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStopVideo)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteStopVideo, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -590,6 +572,14 @@ func (p *BatteryStatsProxy) NoteStartAudio(
 	ctx context.Context,
 	uid int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStartAudio)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartAudio, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartAudio, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -597,19 +587,13 @@ func (p *BatteryStatsProxy) NoteStartAudio(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStartAudio)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartAudio, _di, _err)
 				}
 			case 0:
@@ -617,13 +601,7 @@ func (p *BatteryStatsProxy) NoteStartAudio(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStartAudio)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteStartAudio, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -639,6 +617,14 @@ func (p *BatteryStatsProxy) NoteStopAudio(
 	ctx context.Context,
 	uid int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStopAudio)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopAudio, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopAudio, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -646,19 +632,13 @@ func (p *BatteryStatsProxy) NoteStopAudio(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStopAudio)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopAudio, _di, _err)
 				}
 			case 0:
@@ -666,13 +646,7 @@ func (p *BatteryStatsProxy) NoteStopAudio(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStopAudio)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteStopAudio, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -687,6 +661,14 @@ func (p *BatteryStatsProxy) NoteStopAudio(
 func (p *BatteryStatsProxy) NoteResetVideo(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteResetVideo)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteResetVideo, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteResetVideo, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -694,13 +676,18 @@ func (p *BatteryStatsProxy) NoteResetVideo(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteResetVideo)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteResetVideo, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteResetVideo, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -726,6 +713,14 @@ func (p *BatteryStatsProxy) NoteResetVideo(
 func (p *BatteryStatsProxy) NoteResetAudio(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteResetAudio)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteResetAudio, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteResetAudio, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -733,13 +728,18 @@ func (p *BatteryStatsProxy) NoteResetAudio(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteResetAudio)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteResetAudio, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteResetAudio, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -755,6 +755,14 @@ func (p *BatteryStatsProxy) NoteFlashlightOn(
 	ctx context.Context,
 	uid int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteFlashlightOn)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFlashlightOn, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFlashlightOn, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -762,19 +770,13 @@ func (p *BatteryStatsProxy) NoteFlashlightOn(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteFlashlightOn)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFlashlightOn, _di, _err)
 				}
 			case 0:
@@ -782,13 +784,7 @@ func (p *BatteryStatsProxy) NoteFlashlightOn(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteFlashlightOn)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteFlashlightOn, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -815,6 +811,14 @@ func (p *BatteryStatsProxy) NoteFlashlightOff(
 	ctx context.Context,
 	uid int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteFlashlightOff)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFlashlightOff, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFlashlightOff, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -822,19 +826,13 @@ func (p *BatteryStatsProxy) NoteFlashlightOff(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteFlashlightOff)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFlashlightOff, _di, _err)
 				}
 			case 0:
@@ -842,13 +840,7 @@ func (p *BatteryStatsProxy) NoteFlashlightOff(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteFlashlightOff)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteFlashlightOff, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -875,6 +867,14 @@ func (p *BatteryStatsProxy) NoteStartCamera(
 	ctx context.Context,
 	uid int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStartCamera)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartCamera, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartCamera, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -882,19 +882,13 @@ func (p *BatteryStatsProxy) NoteStartCamera(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStartCamera)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartCamera, _di, _err)
 				}
 			case 0:
@@ -902,13 +896,7 @@ func (p *BatteryStatsProxy) NoteStartCamera(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStartCamera)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteStartCamera, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -935,6 +923,14 @@ func (p *BatteryStatsProxy) NoteStopCamera(
 	ctx context.Context,
 	uid int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStopCamera)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopCamera, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopCamera, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -942,19 +938,13 @@ func (p *BatteryStatsProxy) NoteStopCamera(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStopCamera)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopCamera, _di, _err)
 				}
 			case 0:
@@ -962,13 +952,7 @@ func (p *BatteryStatsProxy) NoteStopCamera(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStopCamera)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteStopCamera, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -994,6 +978,14 @@ func (p *BatteryStatsProxy) NoteStopCamera(
 func (p *BatteryStatsProxy) NoteResetCamera(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteResetCamera)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteResetCamera, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteResetCamera, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1001,13 +993,18 @@ func (p *BatteryStatsProxy) NoteResetCamera(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteResetCamera)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteResetCamera, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteResetCamera, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1033,6 +1030,14 @@ func (p *BatteryStatsProxy) NoteResetCamera(
 func (p *BatteryStatsProxy) NoteResetFlashlight(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteResetFlashlight)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteResetFlashlight, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteResetFlashlight, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1040,13 +1045,18 @@ func (p *BatteryStatsProxy) NoteResetFlashlight(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteResetFlashlight)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteResetFlashlight, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteResetFlashlight, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1075,6 +1085,14 @@ func (p *BatteryStatsProxy) NoteWakeupSensorEvent(
 	uid int32,
 	handle int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWakeupSensorEvent)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWakeupSensorEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWakeupSensorEvent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1082,23 +1100,15 @@ func (p *BatteryStatsProxy) NoteWakeupSensorEvent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWakeupSensorEvent)
-	_compiledDescs := []string{
-		"J",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(elapsedNanos)
 		_data.WriteInt32(uid)
 		_data.WriteInt32(handle)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWakeupSensorEvent, _di, _err)
 				}
 			case 0:
@@ -1110,13 +1120,7 @@ func (p *BatteryStatsProxy) NoteWakeupSensorEvent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWakeupSensorEvent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWakeupSensorEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1143,6 +1147,14 @@ func (p *BatteryStatsProxy) GetBatteryUsageStats(
 	ctx context.Context,
 	queries []os.BatteryUsageStatsQuery,
 ) (_result []os.BatteryUsageStats, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsGetBatteryUsageStats)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetBatteryUsageStats, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetBatteryUsageStats, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1150,12 +1162,7 @@ func (p *BatteryStatsProxy) GetBatteryUsageStats(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsGetBatteryUsageStats)
-	_compiledDescs := []string{
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if queries == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -1168,11 +1175,10 @@ func (p *BatteryStatsProxy) GetBatteryUsageStats(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetBatteryUsageStats, _di, _err)
 				}
 			case 0:
@@ -1190,13 +1196,7 @@ func (p *BatteryStatsProxy) GetBatteryUsageStats(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsGetBatteryUsageStats)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsGetBatteryUsageStats, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1245,6 +1245,14 @@ func (p *BatteryStatsProxy) GetBatteryUsageStats(
 func (p *BatteryStatsProxy) IsCharging(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsIsCharging)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsIsCharging, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsIsCharging, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1252,13 +1260,18 @@ func (p *BatteryStatsProxy) IsCharging(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsIsCharging)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsIsCharging, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsIsCharging, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1289,6 +1302,14 @@ func (p *BatteryStatsProxy) IsCharging(
 func (p *BatteryStatsProxy) ComputeBatteryTimeRemaining(
 	ctx context.Context,
 ) (_result int64, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsComputeBatteryTimeRemaining)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsComputeBatteryTimeRemaining, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsComputeBatteryTimeRemaining, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1296,13 +1317,18 @@ func (p *BatteryStatsProxy) ComputeBatteryTimeRemaining(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsComputeBatteryTimeRemaining)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsComputeBatteryTimeRemaining, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsComputeBatteryTimeRemaining, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1333,6 +1359,14 @@ func (p *BatteryStatsProxy) ComputeBatteryTimeRemaining(
 func (p *BatteryStatsProxy) ComputeChargeTimeRemaining(
 	ctx context.Context,
 ) (_result int64, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsComputeChargeTimeRemaining)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsComputeChargeTimeRemaining, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsComputeChargeTimeRemaining, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1340,13 +1374,18 @@ func (p *BatteryStatsProxy) ComputeChargeTimeRemaining(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsComputeChargeTimeRemaining)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsComputeChargeTimeRemaining, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsComputeChargeTimeRemaining, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1377,6 +1416,14 @@ func (p *BatteryStatsProxy) ComputeChargeTimeRemaining(
 func (p *BatteryStatsProxy) ComputeBatteryScreenOffRealtimeMs(
 	ctx context.Context,
 ) (_result int64, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsComputeBatteryScreenOffRealtimeMs)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsComputeBatteryScreenOffRealtimeMs, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsComputeBatteryScreenOffRealtimeMs, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1384,13 +1431,18 @@ func (p *BatteryStatsProxy) ComputeBatteryScreenOffRealtimeMs(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsComputeBatteryScreenOffRealtimeMs)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsComputeBatteryScreenOffRealtimeMs, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsComputeBatteryScreenOffRealtimeMs, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1421,6 +1473,14 @@ func (p *BatteryStatsProxy) ComputeBatteryScreenOffRealtimeMs(
 func (p *BatteryStatsProxy) GetScreenOffDischargeMah(
 	ctx context.Context,
 ) (_result int64, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsGetScreenOffDischargeMah)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetScreenOffDischargeMah, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetScreenOffDischargeMah, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1428,13 +1488,18 @@ func (p *BatteryStatsProxy) GetScreenOffDischargeMah(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsGetScreenOffDischargeMah)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsGetScreenOffDischargeMah, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetScreenOffDischargeMah, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1468,6 +1533,14 @@ func (p *BatteryStatsProxy) NoteEvent(
 	name string,
 	uid int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteEvent)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteEvent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1475,23 +1548,15 @@ func (p *BatteryStatsProxy) NoteEvent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteEvent)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(code)
 		_data.WriteString16(name)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteEvent, _di, _err)
 				}
 			case 0:
@@ -1503,13 +1568,7 @@ func (p *BatteryStatsProxy) NoteEvent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteEvent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1537,6 +1596,14 @@ func (p *BatteryStatsProxy) NoteSyncStart(
 	name string,
 	uid int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteSyncStart)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteSyncStart, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteSyncStart, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1544,21 +1611,14 @@ func (p *BatteryStatsProxy) NoteSyncStart(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteSyncStart)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(name)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteSyncStart, _di, _err)
 				}
 			case 0:
@@ -1568,13 +1628,7 @@ func (p *BatteryStatsProxy) NoteSyncStart(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteSyncStart)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteSyncStart, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1602,6 +1656,14 @@ func (p *BatteryStatsProxy) NoteSyncFinish(
 	name string,
 	uid int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteSyncFinish)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteSyncFinish, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteSyncFinish, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1609,21 +1671,14 @@ func (p *BatteryStatsProxy) NoteSyncFinish(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteSyncFinish)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(name)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteSyncFinish, _di, _err)
 				}
 			case 0:
@@ -1633,13 +1688,7 @@ func (p *BatteryStatsProxy) NoteSyncFinish(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteSyncFinish)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteSyncFinish, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1667,6 +1716,14 @@ func (p *BatteryStatsProxy) NoteJobStart(
 	name string,
 	uid int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteJobStart)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteJobStart, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteJobStart, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1674,21 +1731,14 @@ func (p *BatteryStatsProxy) NoteJobStart(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteJobStart)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(name)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteJobStart, _di, _err)
 				}
 			case 0:
@@ -1698,13 +1748,7 @@ func (p *BatteryStatsProxy) NoteJobStart(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteJobStart)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteJobStart, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1733,6 +1777,14 @@ func (p *BatteryStatsProxy) NoteJobFinish(
 	uid int32,
 	stopReason int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteJobFinish)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteJobFinish, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteJobFinish, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1740,23 +1792,15 @@ func (p *BatteryStatsProxy) NoteJobFinish(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteJobFinish)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(name)
 		_data.WriteInt32(uid)
 		_data.WriteInt32(stopReason)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteJobFinish, _di, _err)
 				}
 			case 0:
@@ -1768,13 +1812,7 @@ func (p *BatteryStatsProxy) NoteJobFinish(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteJobFinish)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteJobFinish, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1806,6 +1844,14 @@ func (p *BatteryStatsProxy) NoteStartWakelock(
 	type_ int32,
 	unimportantForLogging bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStartWakelock)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartWakelock, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Ljava/lang/String;", "Ljava/lang/String;", "I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartWakelock, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1813,17 +1859,7 @@ func (p *BatteryStatsProxy) NoteStartWakelock(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStartWakelock)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(uid)
 		_data.WriteInt32(pid)
 		_data.WriteString16(name)
@@ -1831,11 +1867,10 @@ func (p *BatteryStatsProxy) NoteStartWakelock(
 		_data.WriteInt32(type_)
 		_data.WriteBool(unimportantForLogging)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartWakelock, _di, _err)
 				}
 			case 0:
@@ -1853,13 +1888,7 @@ func (p *BatteryStatsProxy) NoteStartWakelock(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStartWakelock)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteStartWakelock, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1890,6 +1919,14 @@ func (p *BatteryStatsProxy) NoteStopWakelock(
 	historyName string,
 	type_ int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStopWakelock)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopWakelock, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Ljava/lang/String;", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopWakelock, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1897,27 +1934,17 @@ func (p *BatteryStatsProxy) NoteStopWakelock(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStopWakelock)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(uid)
 		_data.WriteInt32(pid)
 		_data.WriteString16(name)
 		_data.WriteString16(historyName)
 		_data.WriteInt32(type_)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopWakelock, _di, _err)
 				}
 			case 0:
@@ -1933,13 +1960,7 @@ func (p *BatteryStatsProxy) NoteStopWakelock(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStopWakelock)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteStopWakelock, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1971,6 +1992,14 @@ func (p *BatteryStatsProxy) NoteStartWakelockFromSource(
 	type_ int32,
 	unimportantForLogging bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStartWakelockFromSource)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartWakelockFromSource, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/WorkSource;", "I", "Ljava/lang/String;", "Ljava/lang/String;", "I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartWakelockFromSource, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1978,17 +2007,7 @@ func (p *BatteryStatsProxy) NoteStartWakelockFromSource(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStartWakelockFromSource)
-	_compiledDescs := []string{
-		"Landroid/os/WorkSource;",
-		"I",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -1999,11 +2018,10 @@ func (p *BatteryStatsProxy) NoteStartWakelockFromSource(
 		_data.WriteInt32(type_)
 		_data.WriteBool(unimportantForLogging)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStartWakelockFromSource, _di, _err)
 				}
 			case 0:
@@ -2024,13 +2042,7 @@ func (p *BatteryStatsProxy) NoteStartWakelockFromSource(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStartWakelockFromSource)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteStartWakelockFromSource, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2067,6 +2079,14 @@ func (p *BatteryStatsProxy) NoteChangeWakelockFromSource(
 	newType int32,
 	newUnimportantForLogging bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteChangeWakelockFromSource)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteChangeWakelockFromSource, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/WorkSource;", "I", "Ljava/lang/String;", "Ljava/lang/String;", "I", "Landroid/os/WorkSource;", "I", "Ljava/lang/String;", "Ljava/lang/String;", "I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteChangeWakelockFromSource, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2074,22 +2094,7 @@ func (p *BatteryStatsProxy) NoteChangeWakelockFromSource(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteChangeWakelockFromSource)
-	_compiledDescs := []string{
-		"Landroid/os/WorkSource;",
-		"I",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-		"Landroid/os/WorkSource;",
-		"I",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -2108,11 +2113,10 @@ func (p *BatteryStatsProxy) NoteChangeWakelockFromSource(
 		_data.WriteInt32(newType)
 		_data.WriteBool(newUnimportantForLogging)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteChangeWakelockFromSource, _di, _err)
 				}
 			case 0:
@@ -2146,13 +2150,7 @@ func (p *BatteryStatsProxy) NoteChangeWakelockFromSource(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteChangeWakelockFromSource)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteChangeWakelockFromSource, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2183,6 +2181,14 @@ func (p *BatteryStatsProxy) NoteStopWakelockFromSource(
 	historyName string,
 	type_ int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStopWakelockFromSource)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopWakelockFromSource, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/WorkSource;", "I", "Ljava/lang/String;", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopWakelockFromSource, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2190,16 +2196,7 @@ func (p *BatteryStatsProxy) NoteStopWakelockFromSource(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStopWakelockFromSource)
-	_compiledDescs := []string{
-		"Landroid/os/WorkSource;",
-		"I",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -2209,11 +2206,10 @@ func (p *BatteryStatsProxy) NoteStopWakelockFromSource(
 		_data.WriteString16(historyName)
 		_data.WriteInt32(type_)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteStopWakelockFromSource, _di, _err)
 				}
 			case 0:
@@ -2232,13 +2228,7 @@ func (p *BatteryStatsProxy) NoteStopWakelockFromSource(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteStopWakelockFromSource)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteStopWakelockFromSource, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2267,6 +2257,14 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockStart(
 	historyName string,
 	uid int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteLongPartialWakelockStart)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteLongPartialWakelockStart, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteLongPartialWakelockStart, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2274,23 +2272,15 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockStart(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteLongPartialWakelockStart)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(name)
 		_data.WriteString16(historyName)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteLongPartialWakelockStart, _di, _err)
 				}
 			case 0:
@@ -2302,13 +2292,7 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockStart(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteLongPartialWakelockStart)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteLongPartialWakelockStart, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2337,6 +2321,14 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockStartFromSource(
 	historyName string,
 	workSource os.WorkSource,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteLongPartialWakelockStartFromSource)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteLongPartialWakelockStartFromSource, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Landroid/os/WorkSource;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteLongPartialWakelockStartFromSource, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2344,14 +2336,7 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockStartFromSource(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteLongPartialWakelockStartFromSource)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Landroid/os/WorkSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(name)
 		_data.WriteString16(historyName)
 		_data.WriteInt32(1)
@@ -2359,11 +2344,10 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockStartFromSource(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteLongPartialWakelockStartFromSource, _di, _err)
 				}
 			case 0:
@@ -2378,13 +2362,7 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockStartFromSource(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteLongPartialWakelockStartFromSource)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteLongPartialWakelockStartFromSource, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2413,6 +2391,14 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockFinish(
 	historyName string,
 	uid int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteLongPartialWakelockFinish)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteLongPartialWakelockFinish, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteLongPartialWakelockFinish, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2420,23 +2406,15 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockFinish(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteLongPartialWakelockFinish)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(name)
 		_data.WriteString16(historyName)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteLongPartialWakelockFinish, _di, _err)
 				}
 			case 0:
@@ -2448,13 +2426,7 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockFinish(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteLongPartialWakelockFinish)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteLongPartialWakelockFinish, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2483,6 +2455,14 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockFinishFromSource(
 	historyName string,
 	workSource os.WorkSource,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteLongPartialWakelockFinishFromSource)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteLongPartialWakelockFinishFromSource, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Landroid/os/WorkSource;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteLongPartialWakelockFinishFromSource, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2490,14 +2470,7 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockFinishFromSource(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteLongPartialWakelockFinishFromSource)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Landroid/os/WorkSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(name)
 		_data.WriteString16(historyName)
 		_data.WriteInt32(1)
@@ -2505,11 +2478,10 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockFinishFromSource(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteLongPartialWakelockFinishFromSource, _di, _err)
 				}
 			case 0:
@@ -2524,13 +2496,7 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockFinishFromSource(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteLongPartialWakelockFinishFromSource)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteLongPartialWakelockFinishFromSource, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2558,6 +2524,14 @@ func (p *BatteryStatsProxy) NoteVibratorOn(
 	uid int32,
 	durationMillis int64,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteVibratorOn)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteVibratorOn, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteVibratorOn, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2565,21 +2539,14 @@ func (p *BatteryStatsProxy) NoteVibratorOn(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteVibratorOn)
-	_compiledDescs := []string{
-		"I",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(uid)
 		_data.WriteInt64(durationMillis)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteVibratorOn, _di, _err)
 				}
 			case 0:
@@ -2589,13 +2556,7 @@ func (p *BatteryStatsProxy) NoteVibratorOn(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteVibratorOn)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteVibratorOn, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2622,6 +2583,14 @@ func (p *BatteryStatsProxy) NoteVibratorOff(
 	ctx context.Context,
 	uid int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteVibratorOff)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteVibratorOff, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteVibratorOff, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2629,19 +2598,13 @@ func (p *BatteryStatsProxy) NoteVibratorOff(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteVibratorOff)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteVibratorOff, _di, _err)
 				}
 			case 0:
@@ -2649,13 +2612,7 @@ func (p *BatteryStatsProxy) NoteVibratorOff(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteVibratorOff)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteVibratorOff, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2683,6 +2640,14 @@ func (p *BatteryStatsProxy) NoteGpsChanged(
 	oldSource os.WorkSource,
 	newSource os.WorkSource,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteGpsChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteGpsChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/WorkSource;", "Landroid/os/WorkSource;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteGpsChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2690,13 +2655,7 @@ func (p *BatteryStatsProxy) NoteGpsChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteGpsChanged)
-	_compiledDescs := []string{
-		"Landroid/os/WorkSource;",
-		"Landroid/os/WorkSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := oldSource.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -2706,11 +2665,10 @@ func (p *BatteryStatsProxy) NoteGpsChanged(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteGpsChanged, _di, _err)
 				}
 			case 0:
@@ -2726,13 +2684,7 @@ func (p *BatteryStatsProxy) NoteGpsChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteGpsChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteGpsChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2759,6 +2711,14 @@ func (p *BatteryStatsProxy) NoteGpsSignalQuality(
 	ctx context.Context,
 	signalLevel int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteGpsSignalQuality)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteGpsSignalQuality, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteGpsSignalQuality, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2766,19 +2726,13 @@ func (p *BatteryStatsProxy) NoteGpsSignalQuality(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteGpsSignalQuality)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(signalLevel)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteGpsSignalQuality, _di, _err)
 				}
 			case 0:
@@ -2786,13 +2740,7 @@ func (p *BatteryStatsProxy) NoteGpsSignalQuality(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteGpsSignalQuality)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteGpsSignalQuality, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2819,6 +2767,14 @@ func (p *BatteryStatsProxy) NoteScreenState(
 	ctx context.Context,
 	state int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteScreenState)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteScreenState, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteScreenState, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2826,19 +2782,13 @@ func (p *BatteryStatsProxy) NoteScreenState(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteScreenState)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(state)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteScreenState, _di, _err)
 				}
 			case 0:
@@ -2846,13 +2796,7 @@ func (p *BatteryStatsProxy) NoteScreenState(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteScreenState)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteScreenState, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2879,6 +2823,14 @@ func (p *BatteryStatsProxy) NoteScreenBrightness(
 	ctx context.Context,
 	brightness int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteScreenBrightness)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteScreenBrightness, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteScreenBrightness, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2886,19 +2838,13 @@ func (p *BatteryStatsProxy) NoteScreenBrightness(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteScreenBrightness)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(brightness)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteScreenBrightness, _di, _err)
 				}
 			case 0:
@@ -2906,13 +2852,7 @@ func (p *BatteryStatsProxy) NoteScreenBrightness(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteScreenBrightness)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteScreenBrightness, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2940,6 +2880,14 @@ func (p *BatteryStatsProxy) NoteUserActivity(
 	uid int32,
 	event int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteUserActivity)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteUserActivity, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteUserActivity, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2947,21 +2895,14 @@ func (p *BatteryStatsProxy) NoteUserActivity(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteUserActivity)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(uid)
 		_data.WriteInt32(event)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteUserActivity, _di, _err)
 				}
 			case 0:
@@ -2971,13 +2912,7 @@ func (p *BatteryStatsProxy) NoteUserActivity(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteUserActivity)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteUserActivity, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3005,6 +2940,14 @@ func (p *BatteryStatsProxy) NoteWakeUp(
 	reason string,
 	reasonUid int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWakeUp)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWakeUp, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWakeUp, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3012,21 +2955,14 @@ func (p *BatteryStatsProxy) NoteWakeUp(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWakeUp)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(reason)
 		_data.WriteInt32(reasonUid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWakeUp, _di, _err)
 				}
 			case 0:
@@ -3036,13 +2972,7 @@ func (p *BatteryStatsProxy) NoteWakeUp(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWakeUp)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWakeUp, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3069,6 +2999,14 @@ func (p *BatteryStatsProxy) NoteInteractive(
 	ctx context.Context,
 	interactive bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteInteractive)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteInteractive, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteInteractive, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3076,19 +3014,13 @@ func (p *BatteryStatsProxy) NoteInteractive(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteInteractive)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(interactive)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteInteractive, _di, _err)
 				}
 			case 0:
@@ -3096,13 +3028,7 @@ func (p *BatteryStatsProxy) NoteInteractive(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteInteractive)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteInteractive, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3130,6 +3056,14 @@ func (p *BatteryStatsProxy) NoteConnectivityChanged(
 	type_ int32,
 	extra string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteConnectivityChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteConnectivityChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteConnectivityChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3137,21 +3071,14 @@ func (p *BatteryStatsProxy) NoteConnectivityChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteConnectivityChanged)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(type_)
 		_data.WriteString16(extra)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteConnectivityChanged, _di, _err)
 				}
 			case 0:
@@ -3161,13 +3088,7 @@ func (p *BatteryStatsProxy) NoteConnectivityChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteConnectivityChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteConnectivityChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3196,6 +3117,14 @@ func (p *BatteryStatsProxy) NoteMobileRadioPowerState(
 	timestampNs int64,
 	uid int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteMobileRadioPowerState)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteMobileRadioPowerState, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "J", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteMobileRadioPowerState, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3203,23 +3132,15 @@ func (p *BatteryStatsProxy) NoteMobileRadioPowerState(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteMobileRadioPowerState)
-	_compiledDescs := []string{
-		"I",
-		"J",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(powerState)
 		_data.WriteInt64(timestampNs)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteMobileRadioPowerState, _di, _err)
 				}
 			case 0:
@@ -3231,13 +3152,7 @@ func (p *BatteryStatsProxy) NoteMobileRadioPowerState(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteMobileRadioPowerState)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteMobileRadioPowerState, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3263,6 +3178,14 @@ func (p *BatteryStatsProxy) NoteMobileRadioPowerState(
 func (p *BatteryStatsProxy) NotePhoneOn(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNotePhoneOn)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneOn, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneOn, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3270,13 +3193,18 @@ func (p *BatteryStatsProxy) NotePhoneOn(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNotePhoneOn)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNotePhoneOn, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneOn, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3302,6 +3230,14 @@ func (p *BatteryStatsProxy) NotePhoneOn(
 func (p *BatteryStatsProxy) NotePhoneOff(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNotePhoneOff)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneOff, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneOff, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3309,13 +3245,18 @@ func (p *BatteryStatsProxy) NotePhoneOff(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNotePhoneOff)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNotePhoneOff, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneOff, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3342,6 +3283,14 @@ func (p *BatteryStatsProxy) NotePhoneSignalStrength(
 	ctx context.Context,
 	signalStrength telephony.SignalStrength,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNotePhoneSignalStrength)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneSignalStrength, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/SignalStrength;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneSignalStrength, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3349,22 +3298,16 @@ func (p *BatteryStatsProxy) NotePhoneSignalStrength(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNotePhoneSignalStrength)
-	_compiledDescs := []string{
-		"Landroid/telephony/SignalStrength;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := signalStrength.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneSignalStrength, _di, _err)
 				}
 			case 0:
@@ -3375,13 +3318,7 @@ func (p *BatteryStatsProxy) NotePhoneSignalStrength(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNotePhoneSignalStrength)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNotePhoneSignalStrength, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3412,6 +3349,14 @@ func (p *BatteryStatsProxy) NotePhoneDataConnectionState(
 	nrState int32,
 	nrFrequency int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNotePhoneDataConnectionState)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneDataConnectionState, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z", "I", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneDataConnectionState, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3419,27 +3364,17 @@ func (p *BatteryStatsProxy) NotePhoneDataConnectionState(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNotePhoneDataConnectionState)
-	_compiledDescs := []string{
-		"I",
-		"Z",
-		"I",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(dataType)
 		_data.WriteBool(hasData)
 		_data.WriteInt32(serviceType)
 		_data.WriteInt32(nrState)
 		_data.WriteInt32(nrFrequency)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneDataConnectionState, _di, _err)
 				}
 			case 0:
@@ -3455,13 +3390,7 @@ func (p *BatteryStatsProxy) NotePhoneDataConnectionState(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNotePhoneDataConnectionState)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNotePhoneDataConnectionState, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3488,6 +3417,14 @@ func (p *BatteryStatsProxy) NotePhoneState(
 	ctx context.Context,
 	phoneState int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNotePhoneState)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneState, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneState, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3495,19 +3432,13 @@ func (p *BatteryStatsProxy) NotePhoneState(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNotePhoneState)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(phoneState)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNotePhoneState, _di, _err)
 				}
 			case 0:
@@ -3515,13 +3446,7 @@ func (p *BatteryStatsProxy) NotePhoneState(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNotePhoneState)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNotePhoneState, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3547,6 +3472,14 @@ func (p *BatteryStatsProxy) NotePhoneState(
 func (p *BatteryStatsProxy) NoteWifiOn(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiOn)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiOn, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiOn, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3554,13 +3487,18 @@ func (p *BatteryStatsProxy) NoteWifiOn(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiOn)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiOn, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiOn, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3586,6 +3524,14 @@ func (p *BatteryStatsProxy) NoteWifiOn(
 func (p *BatteryStatsProxy) NoteWifiOff(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiOff)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiOff, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiOff, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3593,13 +3539,18 @@ func (p *BatteryStatsProxy) NoteWifiOff(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiOff)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiOff, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiOff, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3626,6 +3577,14 @@ func (p *BatteryStatsProxy) NoteWifiRunning(
 	ctx context.Context,
 	ws os.WorkSource,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiRunning)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiRunning, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/WorkSource;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiRunning, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3633,22 +3592,16 @@ func (p *BatteryStatsProxy) NoteWifiRunning(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiRunning)
-	_compiledDescs := []string{
-		"Landroid/os/WorkSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiRunning, _di, _err)
 				}
 			case 0:
@@ -3659,13 +3612,7 @@ func (p *BatteryStatsProxy) NoteWifiRunning(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiRunning)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiRunning, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3693,6 +3640,14 @@ func (p *BatteryStatsProxy) NoteWifiRunningChanged(
 	oldWs os.WorkSource,
 	newWs os.WorkSource,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiRunningChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiRunningChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/WorkSource;", "Landroid/os/WorkSource;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiRunningChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3700,13 +3655,7 @@ func (p *BatteryStatsProxy) NoteWifiRunningChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiRunningChanged)
-	_compiledDescs := []string{
-		"Landroid/os/WorkSource;",
-		"Landroid/os/WorkSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := oldWs.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -3716,11 +3665,10 @@ func (p *BatteryStatsProxy) NoteWifiRunningChanged(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiRunningChanged, _di, _err)
 				}
 			case 0:
@@ -3736,13 +3684,7 @@ func (p *BatteryStatsProxy) NoteWifiRunningChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiRunningChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiRunningChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3769,6 +3711,14 @@ func (p *BatteryStatsProxy) NoteWifiStopped(
 	ctx context.Context,
 	ws os.WorkSource,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiStopped)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiStopped, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/WorkSource;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiStopped, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3776,22 +3726,16 @@ func (p *BatteryStatsProxy) NoteWifiStopped(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiStopped)
-	_compiledDescs := []string{
-		"Landroid/os/WorkSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiStopped, _di, _err)
 				}
 			case 0:
@@ -3802,13 +3746,7 @@ func (p *BatteryStatsProxy) NoteWifiStopped(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiStopped)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiStopped, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3836,6 +3774,14 @@ func (p *BatteryStatsProxy) NoteWifiState(
 	wifiState int32,
 	accessPoint string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiState)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiState, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiState, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3843,21 +3789,14 @@ func (p *BatteryStatsProxy) NoteWifiState(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiState)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(wifiState)
 		_data.WriteString16(accessPoint)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiState, _di, _err)
 				}
 			case 0:
@@ -3867,13 +3806,7 @@ func (p *BatteryStatsProxy) NoteWifiState(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiState)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiState, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3901,6 +3834,14 @@ func (p *BatteryStatsProxy) NoteWifiSupplicantStateChanged(
 	supplState int32,
 	failedAuth bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiSupplicantStateChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiSupplicantStateChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiSupplicantStateChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3908,21 +3849,14 @@ func (p *BatteryStatsProxy) NoteWifiSupplicantStateChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiSupplicantStateChanged)
-	_compiledDescs := []string{
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(supplState)
 		_data.WriteBool(failedAuth)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiSupplicantStateChanged, _di, _err)
 				}
 			case 0:
@@ -3932,13 +3866,7 @@ func (p *BatteryStatsProxy) NoteWifiSupplicantStateChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiSupplicantStateChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiSupplicantStateChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3965,6 +3893,14 @@ func (p *BatteryStatsProxy) NoteWifiRssiChanged(
 	ctx context.Context,
 	newRssi int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiRssiChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiRssiChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiRssiChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3972,19 +3908,13 @@ func (p *BatteryStatsProxy) NoteWifiRssiChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiRssiChanged)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(newRssi)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiRssiChanged, _di, _err)
 				}
 			case 0:
@@ -3992,13 +3922,7 @@ func (p *BatteryStatsProxy) NoteWifiRssiChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiRssiChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiRssiChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4025,6 +3949,14 @@ func (p *BatteryStatsProxy) NoteFullWifiLockAcquired(
 	ctx context.Context,
 	uid int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteFullWifiLockAcquired)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFullWifiLockAcquired, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFullWifiLockAcquired, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4032,19 +3964,13 @@ func (p *BatteryStatsProxy) NoteFullWifiLockAcquired(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteFullWifiLockAcquired)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFullWifiLockAcquired, _di, _err)
 				}
 			case 0:
@@ -4052,13 +3978,7 @@ func (p *BatteryStatsProxy) NoteFullWifiLockAcquired(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteFullWifiLockAcquired)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteFullWifiLockAcquired, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4085,6 +4005,14 @@ func (p *BatteryStatsProxy) NoteFullWifiLockReleased(
 	ctx context.Context,
 	uid int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteFullWifiLockReleased)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFullWifiLockReleased, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFullWifiLockReleased, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4092,19 +4020,13 @@ func (p *BatteryStatsProxy) NoteFullWifiLockReleased(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteFullWifiLockReleased)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFullWifiLockReleased, _di, _err)
 				}
 			case 0:
@@ -4112,13 +4034,7 @@ func (p *BatteryStatsProxy) NoteFullWifiLockReleased(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteFullWifiLockReleased)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteFullWifiLockReleased, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4145,6 +4061,14 @@ func (p *BatteryStatsProxy) NoteWifiScanStarted(
 	ctx context.Context,
 	uid int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiScanStarted)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiScanStarted, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiScanStarted, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4152,19 +4076,13 @@ func (p *BatteryStatsProxy) NoteWifiScanStarted(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiScanStarted)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiScanStarted, _di, _err)
 				}
 			case 0:
@@ -4172,13 +4090,7 @@ func (p *BatteryStatsProxy) NoteWifiScanStarted(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiScanStarted)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiScanStarted, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4205,6 +4117,14 @@ func (p *BatteryStatsProxy) NoteWifiScanStopped(
 	ctx context.Context,
 	uid int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiScanStopped)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiScanStopped, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiScanStopped, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4212,19 +4132,13 @@ func (p *BatteryStatsProxy) NoteWifiScanStopped(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiScanStopped)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiScanStopped, _di, _err)
 				}
 			case 0:
@@ -4232,13 +4146,7 @@ func (p *BatteryStatsProxy) NoteWifiScanStopped(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiScanStopped)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiScanStopped, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4265,6 +4173,14 @@ func (p *BatteryStatsProxy) NoteWifiMulticastEnabled(
 	ctx context.Context,
 	uid int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiMulticastEnabled)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiMulticastEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiMulticastEnabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4272,19 +4188,13 @@ func (p *BatteryStatsProxy) NoteWifiMulticastEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiMulticastEnabled)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiMulticastEnabled, _di, _err)
 				}
 			case 0:
@@ -4292,13 +4202,7 @@ func (p *BatteryStatsProxy) NoteWifiMulticastEnabled(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiMulticastEnabled)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiMulticastEnabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4325,6 +4229,14 @@ func (p *BatteryStatsProxy) NoteWifiMulticastDisabled(
 	ctx context.Context,
 	uid int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiMulticastDisabled)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiMulticastDisabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiMulticastDisabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4332,19 +4244,13 @@ func (p *BatteryStatsProxy) NoteWifiMulticastDisabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiMulticastDisabled)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiMulticastDisabled, _di, _err)
 				}
 			case 0:
@@ -4352,13 +4258,7 @@ func (p *BatteryStatsProxy) NoteWifiMulticastDisabled(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiMulticastDisabled)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiMulticastDisabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4385,6 +4285,14 @@ func (p *BatteryStatsProxy) NoteFullWifiLockAcquiredFromSource(
 	ctx context.Context,
 	ws os.WorkSource,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteFullWifiLockAcquiredFromSource)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFullWifiLockAcquiredFromSource, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/WorkSource;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFullWifiLockAcquiredFromSource, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4392,22 +4300,16 @@ func (p *BatteryStatsProxy) NoteFullWifiLockAcquiredFromSource(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteFullWifiLockAcquiredFromSource)
-	_compiledDescs := []string{
-		"Landroid/os/WorkSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFullWifiLockAcquiredFromSource, _di, _err)
 				}
 			case 0:
@@ -4418,13 +4320,7 @@ func (p *BatteryStatsProxy) NoteFullWifiLockAcquiredFromSource(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteFullWifiLockAcquiredFromSource)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteFullWifiLockAcquiredFromSource, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4451,6 +4347,14 @@ func (p *BatteryStatsProxy) NoteFullWifiLockReleasedFromSource(
 	ctx context.Context,
 	ws os.WorkSource,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteFullWifiLockReleasedFromSource)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFullWifiLockReleasedFromSource, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/WorkSource;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFullWifiLockReleasedFromSource, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4458,22 +4362,16 @@ func (p *BatteryStatsProxy) NoteFullWifiLockReleasedFromSource(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteFullWifiLockReleasedFromSource)
-	_compiledDescs := []string{
-		"Landroid/os/WorkSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteFullWifiLockReleasedFromSource, _di, _err)
 				}
 			case 0:
@@ -4484,13 +4382,7 @@ func (p *BatteryStatsProxy) NoteFullWifiLockReleasedFromSource(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteFullWifiLockReleasedFromSource)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteFullWifiLockReleasedFromSource, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4517,6 +4409,14 @@ func (p *BatteryStatsProxy) NoteWifiScanStartedFromSource(
 	ctx context.Context,
 	ws os.WorkSource,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiScanStartedFromSource)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiScanStartedFromSource, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/WorkSource;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiScanStartedFromSource, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4524,22 +4424,16 @@ func (p *BatteryStatsProxy) NoteWifiScanStartedFromSource(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiScanStartedFromSource)
-	_compiledDescs := []string{
-		"Landroid/os/WorkSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiScanStartedFromSource, _di, _err)
 				}
 			case 0:
@@ -4550,13 +4444,7 @@ func (p *BatteryStatsProxy) NoteWifiScanStartedFromSource(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiScanStartedFromSource)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiScanStartedFromSource, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4583,6 +4471,14 @@ func (p *BatteryStatsProxy) NoteWifiScanStoppedFromSource(
 	ctx context.Context,
 	ws os.WorkSource,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiScanStoppedFromSource)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiScanStoppedFromSource, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/WorkSource;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiScanStoppedFromSource, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4590,22 +4486,16 @@ func (p *BatteryStatsProxy) NoteWifiScanStoppedFromSource(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiScanStoppedFromSource)
-	_compiledDescs := []string{
-		"Landroid/os/WorkSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiScanStoppedFromSource, _di, _err)
 				}
 			case 0:
@@ -4616,13 +4506,7 @@ func (p *BatteryStatsProxy) NoteWifiScanStoppedFromSource(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiScanStoppedFromSource)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiScanStoppedFromSource, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4650,6 +4534,14 @@ func (p *BatteryStatsProxy) NoteWifiBatchedScanStartedFromSource(
 	ws os.WorkSource,
 	csph int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiBatchedScanStartedFromSource)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiBatchedScanStartedFromSource, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/WorkSource;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiBatchedScanStartedFromSource, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4657,24 +4549,17 @@ func (p *BatteryStatsProxy) NoteWifiBatchedScanStartedFromSource(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiBatchedScanStartedFromSource)
-	_compiledDescs := []string{
-		"Landroid/os/WorkSource;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(csph)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiBatchedScanStartedFromSource, _di, _err)
 				}
 			case 0:
@@ -4687,13 +4572,7 @@ func (p *BatteryStatsProxy) NoteWifiBatchedScanStartedFromSource(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiBatchedScanStartedFromSource)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiBatchedScanStartedFromSource, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4720,6 +4599,14 @@ func (p *BatteryStatsProxy) NoteWifiBatchedScanStoppedFromSource(
 	ctx context.Context,
 	ws os.WorkSource,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiBatchedScanStoppedFromSource)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiBatchedScanStoppedFromSource, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/WorkSource;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiBatchedScanStoppedFromSource, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4727,22 +4614,16 @@ func (p *BatteryStatsProxy) NoteWifiBatchedScanStoppedFromSource(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiBatchedScanStoppedFromSource)
-	_compiledDescs := []string{
-		"Landroid/os/WorkSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiBatchedScanStoppedFromSource, _di, _err)
 				}
 			case 0:
@@ -4753,13 +4634,7 @@ func (p *BatteryStatsProxy) NoteWifiBatchedScanStoppedFromSource(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiBatchedScanStoppedFromSource)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiBatchedScanStoppedFromSource, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4788,6 +4663,14 @@ func (p *BatteryStatsProxy) NoteWifiRadioPowerState(
 	timestampNs int64,
 	uid int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiRadioPowerState)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiRadioPowerState, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "J", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiRadioPowerState, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4795,23 +4678,15 @@ func (p *BatteryStatsProxy) NoteWifiRadioPowerState(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiRadioPowerState)
-	_compiledDescs := []string{
-		"I",
-		"J",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(powerState)
 		_data.WriteInt64(timestampNs)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiRadioPowerState, _di, _err)
 				}
 			case 0:
@@ -4823,13 +4698,7 @@ func (p *BatteryStatsProxy) NoteWifiRadioPowerState(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiRadioPowerState)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiRadioPowerState, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4857,6 +4726,14 @@ func (p *BatteryStatsProxy) NoteNetworkInterfaceForTransports(
 	iface string,
 	transportTypes []int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteNetworkInterfaceForTransports)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteNetworkInterfaceForTransports, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "[I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteNetworkInterfaceForTransports, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4864,13 +4741,7 @@ func (p *BatteryStatsProxy) NoteNetworkInterfaceForTransports(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteNetworkInterfaceForTransports)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"[I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(iface)
 		if transportTypes == nil {
 			_data.WriteInt32(-1)
@@ -4881,11 +4752,10 @@ func (p *BatteryStatsProxy) NoteNetworkInterfaceForTransports(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteNetworkInterfaceForTransports, _di, _err)
 				}
 			case 0:
@@ -4902,13 +4772,7 @@ func (p *BatteryStatsProxy) NoteNetworkInterfaceForTransports(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteNetworkInterfaceForTransports)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteNetworkInterfaceForTransports, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4934,6 +4798,14 @@ func (p *BatteryStatsProxy) NoteNetworkInterfaceForTransports(
 func (p *BatteryStatsProxy) NoteNetworkStatsEnabled(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteNetworkStatsEnabled)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteNetworkStatsEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteNetworkStatsEnabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4941,13 +4813,18 @@ func (p *BatteryStatsProxy) NoteNetworkStatsEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteNetworkStatsEnabled)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteNetworkStatsEnabled, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteNetworkStatsEnabled, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4976,6 +4853,14 @@ func (p *BatteryStatsProxy) NoteDeviceIdleMode(
 	activeReason string,
 	activeUid int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteDeviceIdleMode)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteDeviceIdleMode, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteDeviceIdleMode, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4983,23 +4868,15 @@ func (p *BatteryStatsProxy) NoteDeviceIdleMode(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteDeviceIdleMode)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(mode)
 		_data.WriteString16(activeReason)
 		_data.WriteInt32(activeUid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteDeviceIdleMode, _di, _err)
 				}
 			case 0:
@@ -5011,13 +4888,7 @@ func (p *BatteryStatsProxy) NoteDeviceIdleMode(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteDeviceIdleMode)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteDeviceIdleMode, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -5052,6 +4923,14 @@ func (p *BatteryStatsProxy) SetBatteryState(
 	chargeFullUAh int32,
 	chargeTimeToFullSeconds int64,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsSetBatteryState)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsSetBatteryState, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "I", "I", "I", "I", "I", "I", "J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsSetBatteryState, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -5059,20 +4938,7 @@ func (p *BatteryStatsProxy) SetBatteryState(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsSetBatteryState)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"I",
-		"I",
-		"I",
-		"I",
-		"I",
-		"I",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(status)
 		_data.WriteInt32(health)
 		_data.WriteInt32(plugType)
@@ -5083,11 +4949,10 @@ func (p *BatteryStatsProxy) SetBatteryState(
 		_data.WriteInt32(chargeFullUAh)
 		_data.WriteInt64(chargeTimeToFullSeconds)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsSetBatteryState, _di, _err)
 				}
 			case 0:
@@ -5111,13 +4976,7 @@ func (p *BatteryStatsProxy) SetBatteryState(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsSetBatteryState)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsSetBatteryState, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -5143,6 +5002,14 @@ func (p *BatteryStatsProxy) SetBatteryState(
 func (p *BatteryStatsProxy) GetAwakeTimeBattery(
 	ctx context.Context,
 ) (_result int64, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsGetAwakeTimeBattery)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetAwakeTimeBattery, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetAwakeTimeBattery, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -5150,13 +5017,18 @@ func (p *BatteryStatsProxy) GetAwakeTimeBattery(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsGetAwakeTimeBattery)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsGetAwakeTimeBattery, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetAwakeTimeBattery, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -5187,6 +5059,14 @@ func (p *BatteryStatsProxy) GetAwakeTimeBattery(
 func (p *BatteryStatsProxy) GetAwakeTimePlugged(
 	ctx context.Context,
 ) (_result int64, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsGetAwakeTimePlugged)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetAwakeTimePlugged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetAwakeTimePlugged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -5194,13 +5074,18 @@ func (p *BatteryStatsProxy) GetAwakeTimePlugged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsGetAwakeTimePlugged)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsGetAwakeTimePlugged, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetAwakeTimePlugged, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -5233,6 +5118,14 @@ func (p *BatteryStatsProxy) NoteBleScanStarted(
 	ws os.WorkSource,
 	isUnoptimized bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteBleScanStarted)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBleScanStarted, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/WorkSource;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBleScanStarted, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -5240,24 +5133,17 @@ func (p *BatteryStatsProxy) NoteBleScanStarted(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteBleScanStarted)
-	_compiledDescs := []string{
-		"Landroid/os/WorkSource;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(isUnoptimized)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBleScanStarted, _di, _err)
 				}
 			case 0:
@@ -5270,13 +5156,7 @@ func (p *BatteryStatsProxy) NoteBleScanStarted(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteBleScanStarted)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteBleScanStarted, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -5304,6 +5184,14 @@ func (p *BatteryStatsProxy) NoteBleScanStopped(
 	ws os.WorkSource,
 	isUnoptimized bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteBleScanStopped)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBleScanStopped, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/WorkSource;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBleScanStopped, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -5311,24 +5199,17 @@ func (p *BatteryStatsProxy) NoteBleScanStopped(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteBleScanStopped)
-	_compiledDescs := []string{
-		"Landroid/os/WorkSource;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(isUnoptimized)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBleScanStopped, _di, _err)
 				}
 			case 0:
@@ -5341,13 +5222,7 @@ func (p *BatteryStatsProxy) NoteBleScanStopped(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteBleScanStopped)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteBleScanStopped, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -5373,6 +5248,14 @@ func (p *BatteryStatsProxy) NoteBleScanStopped(
 func (p *BatteryStatsProxy) NoteBleScanReset(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteBleScanReset)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBleScanReset, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBleScanReset, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -5380,13 +5263,18 @@ func (p *BatteryStatsProxy) NoteBleScanReset(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteBleScanReset)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteBleScanReset, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBleScanReset, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -5414,6 +5302,14 @@ func (p *BatteryStatsProxy) NoteBleScanResults(
 	ws os.WorkSource,
 	numNewResults int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteBleScanResults)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBleScanResults, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/WorkSource;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBleScanResults, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -5421,24 +5317,17 @@ func (p *BatteryStatsProxy) NoteBleScanResults(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteBleScanResults)
-	_compiledDescs := []string{
-		"Landroid/os/WorkSource;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(numNewResults)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBleScanResults, _di, _err)
 				}
 			case 0:
@@ -5451,13 +5340,7 @@ func (p *BatteryStatsProxy) NoteBleScanResults(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteBleScanResults)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteBleScanResults, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -5483,6 +5366,14 @@ func (p *BatteryStatsProxy) NoteBleScanResults(
 func (p *BatteryStatsProxy) GetCellularBatteryStats(
 	ctx context.Context,
 ) (_result connectivity.CellularBatteryStats, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsGetCellularBatteryStats)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetCellularBatteryStats, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetCellularBatteryStats, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -5490,13 +5381,18 @@ func (p *BatteryStatsProxy) GetCellularBatteryStats(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsGetCellularBatteryStats)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsGetCellularBatteryStats, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetCellularBatteryStats, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -5532,6 +5428,14 @@ func (p *BatteryStatsProxy) GetCellularBatteryStats(
 func (p *BatteryStatsProxy) GetWifiBatteryStats(
 	ctx context.Context,
 ) (_result connectivity.WifiBatteryStats, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsGetWifiBatteryStats)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetWifiBatteryStats, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetWifiBatteryStats, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -5539,13 +5443,18 @@ func (p *BatteryStatsProxy) GetWifiBatteryStats(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsGetWifiBatteryStats)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsGetWifiBatteryStats, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetWifiBatteryStats, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -5581,6 +5490,14 @@ func (p *BatteryStatsProxy) GetWifiBatteryStats(
 func (p *BatteryStatsProxy) GetGpsBatteryStats(
 	ctx context.Context,
 ) (_result connectivity.GpsBatteryStats, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsGetGpsBatteryStats)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetGpsBatteryStats, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetGpsBatteryStats, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -5588,13 +5505,18 @@ func (p *BatteryStatsProxy) GetGpsBatteryStats(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsGetGpsBatteryStats)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsGetGpsBatteryStats, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetGpsBatteryStats, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -5630,6 +5552,14 @@ func (p *BatteryStatsProxy) GetGpsBatteryStats(
 func (p *BatteryStatsProxy) GetWakeLockStats(
 	ctx context.Context,
 ) (_result os.WakeLockStats, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsGetWakeLockStats)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetWakeLockStats, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetWakeLockStats, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -5637,13 +5567,18 @@ func (p *BatteryStatsProxy) GetWakeLockStats(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsGetWakeLockStats)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsGetWakeLockStats, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetWakeLockStats, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -5679,6 +5614,14 @@ func (p *BatteryStatsProxy) GetWakeLockStats(
 func (p *BatteryStatsProxy) GetBluetoothBatteryStats(
 	ctx context.Context,
 ) (_result os.BluetoothBatteryStats, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsGetBluetoothBatteryStats)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetBluetoothBatteryStats, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetBluetoothBatteryStats, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -5686,13 +5629,18 @@ func (p *BatteryStatsProxy) GetBluetoothBatteryStats(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsGetBluetoothBatteryStats)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsGetBluetoothBatteryStats, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsGetBluetoothBatteryStats, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -5729,6 +5677,14 @@ func (p *BatteryStatsProxy) TakeUidSnapshot(
 	ctx context.Context,
 	uid int32,
 ) (_result osHealth.HealthStatsParceler, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsTakeUidSnapshot)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsTakeUidSnapshot, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsTakeUidSnapshot, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -5736,19 +5692,13 @@ func (p *BatteryStatsProxy) TakeUidSnapshot(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsTakeUidSnapshot)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsTakeUidSnapshot, _di, _err)
 				}
 			case 0:
@@ -5756,13 +5706,7 @@ func (p *BatteryStatsProxy) TakeUidSnapshot(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsTakeUidSnapshot)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsTakeUidSnapshot, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -5799,6 +5743,14 @@ func (p *BatteryStatsProxy) TakeUidSnapshots(
 	ctx context.Context,
 	uid []int32,
 ) (_result []osHealth.HealthStatsParceler, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsTakeUidSnapshots)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsTakeUidSnapshots, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsTakeUidSnapshots, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -5806,12 +5758,7 @@ func (p *BatteryStatsProxy) TakeUidSnapshots(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsTakeUidSnapshots)
-	_compiledDescs := []string{
-		"[I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if uid == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -5821,11 +5768,10 @@ func (p *BatteryStatsProxy) TakeUidSnapshots(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsTakeUidSnapshots, _di, _err)
 				}
 			case 0:
@@ -5840,13 +5786,7 @@ func (p *BatteryStatsProxy) TakeUidSnapshots(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsTakeUidSnapshots)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsTakeUidSnapshots, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -5896,6 +5836,14 @@ func (p *BatteryStatsProxy) NoteBluetoothControllerActivity(
 	ctx context.Context,
 	info bluetooth.BluetoothActivityEnergyInfo,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteBluetoothControllerActivity)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBluetoothControllerActivity, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothActivityEnergyInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBluetoothControllerActivity, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -5903,22 +5851,16 @@ func (p *BatteryStatsProxy) NoteBluetoothControllerActivity(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteBluetoothControllerActivity)
-	_compiledDescs := []string{
-		"Landroid/bluetooth/BluetoothActivityEnergyInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteBluetoothControllerActivity, _di, _err)
 				}
 			case 0:
@@ -5929,13 +5871,7 @@ func (p *BatteryStatsProxy) NoteBluetoothControllerActivity(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteBluetoothControllerActivity)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteBluetoothControllerActivity, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -5951,6 +5887,14 @@ func (p *BatteryStatsProxy) NoteModemControllerActivity(
 	ctx context.Context,
 	info telephony.ModemActivityInfo,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteModemControllerActivity)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteModemControllerActivity, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/ModemActivityInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteModemControllerActivity, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -5958,22 +5902,16 @@ func (p *BatteryStatsProxy) NoteModemControllerActivity(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteModemControllerActivity)
-	_compiledDescs := []string{
-		"Landroid/telephony/ModemActivityInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteModemControllerActivity, _di, _err)
 				}
 			case 0:
@@ -5984,13 +5922,7 @@ func (p *BatteryStatsProxy) NoteModemControllerActivity(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteModemControllerActivity)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteModemControllerActivity, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -6006,6 +5938,14 @@ func (p *BatteryStatsProxy) NoteWifiControllerActivity(
 	ctx context.Context,
 	info connectivity.WifiActivityEnergyInfo,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiControllerActivity)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiControllerActivity, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/connectivity/WifiActivityEnergyInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiControllerActivity, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -6013,22 +5953,16 @@ func (p *BatteryStatsProxy) NoteWifiControllerActivity(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiControllerActivity)
-	_compiledDescs := []string{
-		"Landroid/os/connectivity/WifiActivityEnergyInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsNoteWifiControllerActivity, _di, _err)
 				}
 			case 0:
@@ -6039,13 +5973,7 @@ func (p *BatteryStatsProxy) NoteWifiControllerActivity(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiControllerActivity)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsNoteWifiControllerActivity, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -6061,6 +5989,14 @@ func (p *BatteryStatsProxy) SetChargingStateUpdateDelayMillis(
 	ctx context.Context,
 	delay int32,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsSetChargingStateUpdateDelayMillis)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsSetChargingStateUpdateDelayMillis, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsSetChargingStateUpdateDelayMillis, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -6068,19 +6004,13 @@ func (p *BatteryStatsProxy) SetChargingStateUpdateDelayMillis(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsSetChargingStateUpdateDelayMillis)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(delay)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsSetChargingStateUpdateDelayMillis, _di, _err)
 				}
 			case 0:
@@ -6088,13 +6018,7 @@ func (p *BatteryStatsProxy) SetChargingStateUpdateDelayMillis(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsSetChargingStateUpdateDelayMillis)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsSetChargingStateUpdateDelayMillis, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -6127,6 +6051,14 @@ func (p *BatteryStatsProxy) SetChargerAcOnline(
 	online bool,
 	forceUpdate bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsSetChargerAcOnline)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsSetChargerAcOnline, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsSetChargerAcOnline, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -6134,21 +6066,14 @@ func (p *BatteryStatsProxy) SetChargerAcOnline(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsSetChargerAcOnline)
-	_compiledDescs := []string{
-		"Z",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(online)
 		_data.WriteBool(forceUpdate)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsSetChargerAcOnline, _di, _err)
 				}
 			case 0:
@@ -6158,13 +6083,7 @@ func (p *BatteryStatsProxy) SetChargerAcOnline(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsSetChargerAcOnline)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsSetChargerAcOnline, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -6192,6 +6111,14 @@ func (p *BatteryStatsProxy) SetBatteryLevel(
 	level int32,
 	forceUpdate bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsSetBatteryLevel)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsSetBatteryLevel, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsSetBatteryLevel, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -6199,21 +6126,14 @@ func (p *BatteryStatsProxy) SetBatteryLevel(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsSetBatteryLevel)
-	_compiledDescs := []string{
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(level)
 		_data.WriteBool(forceUpdate)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsSetBatteryLevel, _di, _err)
 				}
 			case 0:
@@ -6223,13 +6143,7 @@ func (p *BatteryStatsProxy) SetBatteryLevel(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsSetBatteryLevel)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsSetBatteryLevel, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -6256,6 +6170,14 @@ func (p *BatteryStatsProxy) UnplugBattery(
 	ctx context.Context,
 	forceUpdate bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsUnplugBattery)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsUnplugBattery, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsUnplugBattery, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -6263,19 +6185,13 @@ func (p *BatteryStatsProxy) UnplugBattery(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsUnplugBattery)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(forceUpdate)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsUnplugBattery, _di, _err)
 				}
 			case 0:
@@ -6283,13 +6199,7 @@ func (p *BatteryStatsProxy) UnplugBattery(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsUnplugBattery)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsUnplugBattery, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -6316,6 +6226,14 @@ func (p *BatteryStatsProxy) ResetBattery(
 	ctx context.Context,
 	forceUpdate bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsResetBattery)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsResetBattery, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsResetBattery, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -6323,19 +6241,13 @@ func (p *BatteryStatsProxy) ResetBattery(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsResetBattery)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(forceUpdate)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsResetBattery, _di, _err)
 				}
 			case 0:
@@ -6343,13 +6255,7 @@ func (p *BatteryStatsProxy) ResetBattery(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsResetBattery)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsResetBattery, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -6375,6 +6281,14 @@ func (p *BatteryStatsProxy) ResetBattery(
 func (p *BatteryStatsProxy) SuspendBatteryInput(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryStats, MethodIBatteryStatsSuspendBatteryInput)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsSuspendBatteryInput, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsSuspendBatteryInput, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -6382,13 +6296,18 @@ func (p *BatteryStatsProxy) SuspendBatteryInput(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryStats, MethodIBatteryStatsSuspendBatteryInput)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryStats, MethodIBatteryStatsSuspendBatteryInput, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryStats+"."+MethodIBatteryStatsSuspendBatteryInput, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -6419,9 +6338,225 @@ type BatteryStatsStub struct {
 }
 
 var _ binder.TransactionReceiver = (*BatteryStatsStub)(nil)
+var _ binder.MethodResolver = (*BatteryStatsStub)(nil)
 
 func (s *BatteryStatsStub) Descriptor() string {
 	return DescriptorIBatteryStats
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*BatteryStatsStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIBatteryStats {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIBatteryStats, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIBatteryStatsNoteStartSensor:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteStartSensor, Signature: []string{"I", "I"}}, nil
+	case MethodIBatteryStatsNoteStopSensor:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteStopSensor, Signature: []string{"I", "I"}}, nil
+	case MethodIBatteryStatsNoteStartVideo:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteStartVideo, Signature: []string{"I"}}, nil
+	case MethodIBatteryStatsNoteStopVideo:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteStopVideo, Signature: []string{"I"}}, nil
+	case MethodIBatteryStatsNoteStartAudio:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteStartAudio, Signature: []string{"I"}}, nil
+	case MethodIBatteryStatsNoteStopAudio:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteStopAudio, Signature: []string{"I"}}, nil
+	case MethodIBatteryStatsNoteResetVideo:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteResetVideo, Signature: []string{}}, nil
+	case MethodIBatteryStatsNoteResetAudio:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteResetAudio, Signature: []string{}}, nil
+	case MethodIBatteryStatsNoteFlashlightOn:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteFlashlightOn, Signature: []string{"I"}}, nil
+	case MethodIBatteryStatsNoteFlashlightOff:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteFlashlightOff, Signature: []string{"I"}}, nil
+	case MethodIBatteryStatsNoteStartCamera:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteStartCamera, Signature: []string{"I"}}, nil
+	case MethodIBatteryStatsNoteStopCamera:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteStopCamera, Signature: []string{"I"}}, nil
+	case MethodIBatteryStatsNoteResetCamera:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteResetCamera, Signature: []string{}}, nil
+	case MethodIBatteryStatsNoteResetFlashlight:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteResetFlashlight, Signature: []string{}}, nil
+	case MethodIBatteryStatsNoteWakeupSensorEvent:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteWakeupSensorEvent, Signature: []string{"J", "I", "I"}}, nil
+	case MethodIBatteryStatsGetBatteryUsageStats:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsGetBatteryUsageStats, Signature: []string{"Ljava/util/List;"}}, nil
+	case MethodIBatteryStatsIsCharging:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsIsCharging, Signature: []string{}}, nil
+	case MethodIBatteryStatsComputeBatteryTimeRemaining:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsComputeBatteryTimeRemaining, Signature: []string{}}, nil
+	case MethodIBatteryStatsComputeChargeTimeRemaining:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsComputeChargeTimeRemaining, Signature: []string{}}, nil
+	case MethodIBatteryStatsComputeBatteryScreenOffRealtimeMs:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsComputeBatteryScreenOffRealtimeMs, Signature: []string{}}, nil
+	case MethodIBatteryStatsGetScreenOffDischargeMah:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsGetScreenOffDischargeMah, Signature: []string{}}, nil
+	case MethodIBatteryStatsNoteEvent:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteEvent, Signature: []string{"I", "Ljava/lang/String;", "I"}}, nil
+	case MethodIBatteryStatsNoteSyncStart:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteSyncStart, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIBatteryStatsNoteSyncFinish:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteSyncFinish, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIBatteryStatsNoteJobStart:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteJobStart, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIBatteryStatsNoteJobFinish:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteJobFinish, Signature: []string{"Ljava/lang/String;", "I", "I"}}, nil
+	case MethodIBatteryStatsNoteStartWakelock:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteStartWakelock, Signature: []string{"I", "I", "Ljava/lang/String;", "Ljava/lang/String;", "I", "Z"}}, nil
+	case MethodIBatteryStatsNoteStopWakelock:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteStopWakelock, Signature: []string{"I", "I", "Ljava/lang/String;", "Ljava/lang/String;", "I"}}, nil
+	case MethodIBatteryStatsNoteStartWakelockFromSource:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteStartWakelockFromSource, Signature: []string{"Landroid/os/WorkSource;", "I", "Ljava/lang/String;", "Ljava/lang/String;", "I", "Z"}}, nil
+	case MethodIBatteryStatsNoteChangeWakelockFromSource:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteChangeWakelockFromSource, Signature: []string{"Landroid/os/WorkSource;", "I", "Ljava/lang/String;", "Ljava/lang/String;", "I", "Landroid/os/WorkSource;", "I", "Ljava/lang/String;", "Ljava/lang/String;", "I", "Z"}}, nil
+	case MethodIBatteryStatsNoteStopWakelockFromSource:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteStopWakelockFromSource, Signature: []string{"Landroid/os/WorkSource;", "I", "Ljava/lang/String;", "Ljava/lang/String;", "I"}}, nil
+	case MethodIBatteryStatsNoteLongPartialWakelockStart:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteLongPartialWakelockStart, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "I"}}, nil
+	case MethodIBatteryStatsNoteLongPartialWakelockStartFromSource:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteLongPartialWakelockStartFromSource, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "Landroid/os/WorkSource;"}}, nil
+	case MethodIBatteryStatsNoteLongPartialWakelockFinish:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteLongPartialWakelockFinish, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "I"}}, nil
+	case MethodIBatteryStatsNoteLongPartialWakelockFinishFromSource:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteLongPartialWakelockFinishFromSource, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "Landroid/os/WorkSource;"}}, nil
+	case MethodIBatteryStatsNoteVibratorOn:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteVibratorOn, Signature: []string{"I", "J"}}, nil
+	case MethodIBatteryStatsNoteVibratorOff:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteVibratorOff, Signature: []string{"I"}}, nil
+	case MethodIBatteryStatsNoteGpsChanged:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteGpsChanged, Signature: []string{"Landroid/os/WorkSource;", "Landroid/os/WorkSource;"}}, nil
+	case MethodIBatteryStatsNoteGpsSignalQuality:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteGpsSignalQuality, Signature: []string{"I"}}, nil
+	case MethodIBatteryStatsNoteScreenState:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteScreenState, Signature: []string{"I"}}, nil
+	case MethodIBatteryStatsNoteScreenBrightness:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteScreenBrightness, Signature: []string{"I"}}, nil
+	case MethodIBatteryStatsNoteUserActivity:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteUserActivity, Signature: []string{"I", "I"}}, nil
+	case MethodIBatteryStatsNoteWakeUp:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteWakeUp, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIBatteryStatsNoteInteractive:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteInteractive, Signature: []string{"Z"}}, nil
+	case MethodIBatteryStatsNoteConnectivityChanged:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteConnectivityChanged, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodIBatteryStatsNoteMobileRadioPowerState:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteMobileRadioPowerState, Signature: []string{"I", "J", "I"}}, nil
+	case MethodIBatteryStatsNotePhoneOn:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNotePhoneOn, Signature: []string{}}, nil
+	case MethodIBatteryStatsNotePhoneOff:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNotePhoneOff, Signature: []string{}}, nil
+	case MethodIBatteryStatsNotePhoneSignalStrength:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNotePhoneSignalStrength, Signature: []string{"Landroid/telephony/SignalStrength;"}}, nil
+	case MethodIBatteryStatsNotePhoneDataConnectionState:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNotePhoneDataConnectionState, Signature: []string{"I", "Z", "I", "I", "I"}}, nil
+	case MethodIBatteryStatsNotePhoneState:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNotePhoneState, Signature: []string{"I"}}, nil
+	case MethodIBatteryStatsNoteWifiOn:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteWifiOn, Signature: []string{}}, nil
+	case MethodIBatteryStatsNoteWifiOff:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteWifiOff, Signature: []string{}}, nil
+	case MethodIBatteryStatsNoteWifiRunning:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteWifiRunning, Signature: []string{"Landroid/os/WorkSource;"}}, nil
+	case MethodIBatteryStatsNoteWifiRunningChanged:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteWifiRunningChanged, Signature: []string{"Landroid/os/WorkSource;", "Landroid/os/WorkSource;"}}, nil
+	case MethodIBatteryStatsNoteWifiStopped:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteWifiStopped, Signature: []string{"Landroid/os/WorkSource;"}}, nil
+	case MethodIBatteryStatsNoteWifiState:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteWifiState, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodIBatteryStatsNoteWifiSupplicantStateChanged:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteWifiSupplicantStateChanged, Signature: []string{"I", "Z"}}, nil
+	case MethodIBatteryStatsNoteWifiRssiChanged:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteWifiRssiChanged, Signature: []string{"I"}}, nil
+	case MethodIBatteryStatsNoteFullWifiLockAcquired:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteFullWifiLockAcquired, Signature: []string{"I"}}, nil
+	case MethodIBatteryStatsNoteFullWifiLockReleased:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteFullWifiLockReleased, Signature: []string{"I"}}, nil
+	case MethodIBatteryStatsNoteWifiScanStarted:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteWifiScanStarted, Signature: []string{"I"}}, nil
+	case MethodIBatteryStatsNoteWifiScanStopped:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteWifiScanStopped, Signature: []string{"I"}}, nil
+	case MethodIBatteryStatsNoteWifiMulticastEnabled:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteWifiMulticastEnabled, Signature: []string{"I"}}, nil
+	case MethodIBatteryStatsNoteWifiMulticastDisabled:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteWifiMulticastDisabled, Signature: []string{"I"}}, nil
+	case MethodIBatteryStatsNoteFullWifiLockAcquiredFromSource:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteFullWifiLockAcquiredFromSource, Signature: []string{"Landroid/os/WorkSource;"}}, nil
+	case MethodIBatteryStatsNoteFullWifiLockReleasedFromSource:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteFullWifiLockReleasedFromSource, Signature: []string{"Landroid/os/WorkSource;"}}, nil
+	case MethodIBatteryStatsNoteWifiScanStartedFromSource:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteWifiScanStartedFromSource, Signature: []string{"Landroid/os/WorkSource;"}}, nil
+	case MethodIBatteryStatsNoteWifiScanStoppedFromSource:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteWifiScanStoppedFromSource, Signature: []string{"Landroid/os/WorkSource;"}}, nil
+	case MethodIBatteryStatsNoteWifiBatchedScanStartedFromSource:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteWifiBatchedScanStartedFromSource, Signature: []string{"Landroid/os/WorkSource;", "I"}}, nil
+	case MethodIBatteryStatsNoteWifiBatchedScanStoppedFromSource:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteWifiBatchedScanStoppedFromSource, Signature: []string{"Landroid/os/WorkSource;"}}, nil
+	case MethodIBatteryStatsNoteWifiRadioPowerState:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteWifiRadioPowerState, Signature: []string{"I", "J", "I"}}, nil
+	case MethodIBatteryStatsNoteNetworkInterfaceForTransports:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteNetworkInterfaceForTransports, Signature: []string{"Ljava/lang/String;", "[I"}}, nil
+	case MethodIBatteryStatsNoteNetworkStatsEnabled:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteNetworkStatsEnabled, Signature: []string{}}, nil
+	case MethodIBatteryStatsNoteDeviceIdleMode:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteDeviceIdleMode, Signature: []string{"I", "Ljava/lang/String;", "I"}}, nil
+	case MethodIBatteryStatsSetBatteryState:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsSetBatteryState, Signature: []string{"I", "I", "I", "I", "I", "I", "I", "I", "J"}}, nil
+	case MethodIBatteryStatsGetAwakeTimeBattery:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsGetAwakeTimeBattery, Signature: []string{}}, nil
+	case MethodIBatteryStatsGetAwakeTimePlugged:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsGetAwakeTimePlugged, Signature: []string{}}, nil
+	case MethodIBatteryStatsNoteBleScanStarted:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteBleScanStarted, Signature: []string{"Landroid/os/WorkSource;", "Z"}}, nil
+	case MethodIBatteryStatsNoteBleScanStopped:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteBleScanStopped, Signature: []string{"Landroid/os/WorkSource;", "Z"}}, nil
+	case MethodIBatteryStatsNoteBleScanReset:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteBleScanReset, Signature: []string{}}, nil
+	case MethodIBatteryStatsNoteBleScanResults:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteBleScanResults, Signature: []string{"Landroid/os/WorkSource;", "I"}}, nil
+	case MethodIBatteryStatsGetCellularBatteryStats:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsGetCellularBatteryStats, Signature: []string{}}, nil
+	case MethodIBatteryStatsGetWifiBatteryStats:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsGetWifiBatteryStats, Signature: []string{}}, nil
+	case MethodIBatteryStatsGetGpsBatteryStats:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsGetGpsBatteryStats, Signature: []string{}}, nil
+	case MethodIBatteryStatsGetWakeLockStats:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsGetWakeLockStats, Signature: []string{}}, nil
+	case MethodIBatteryStatsGetBluetoothBatteryStats:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsGetBluetoothBatteryStats, Signature: []string{}}, nil
+	case MethodIBatteryStatsTakeUidSnapshot:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsTakeUidSnapshot, Signature: []string{"I"}}, nil
+	case MethodIBatteryStatsTakeUidSnapshots:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsTakeUidSnapshots, Signature: []string{"[I"}}, nil
+	case MethodIBatteryStatsNoteBluetoothControllerActivity:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteBluetoothControllerActivity, Signature: []string{"Landroid/bluetooth/BluetoothActivityEnergyInfo;"}}, nil
+	case MethodIBatteryStatsNoteModemControllerActivity:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteModemControllerActivity, Signature: []string{"Landroid/telephony/ModemActivityInfo;"}}, nil
+	case MethodIBatteryStatsNoteWifiControllerActivity:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsNoteWifiControllerActivity, Signature: []string{"Landroid/os/connectivity/WifiActivityEnergyInfo;"}}, nil
+	case MethodIBatteryStatsSetChargingStateUpdateDelayMillis:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsSetChargingStateUpdateDelayMillis, Signature: []string{"I"}}, nil
+	case MethodIBatteryStatsSetChargerAcOnline:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsSetChargerAcOnline, Signature: []string{"Z", "Z"}}, nil
+	case MethodIBatteryStatsSetBatteryLevel:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsSetBatteryLevel, Signature: []string{"I", "Z"}}, nil
+	case MethodIBatteryStatsUnplugBattery:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsUnplugBattery, Signature: []string{"Z"}}, nil
+	case MethodIBatteryStatsResetBattery:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsResetBattery, Signature: []string{"Z"}}, nil
+	case MethodIBatteryStatsSuspendBatteryInput:
+		return binder.MethodMetadata{Code: TransactionIBatteryStatsSuspendBatteryInput, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *BatteryStatsStub) OnTransaction(

@@ -52,6 +52,14 @@ func (p *BluetoothLmpEventCallbackProxy) OnEventGenerated(
 	lmpEventId LmpEventId,
 	connEventCounter uint16,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBluetoothLmpEventCallback, MethodIBluetoothLmpEventCallbackOnEventGenerated, binder.MethodMetadata{Code: TransactionIBluetoothLmpEventCallbackOnEventGenerated, Signature: []string{"Landroid/hardware/bluetooth/lmp_event/Timestamp;", "B", "[B", "B", "B", "C"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBluetoothLmpEventCallback+"."+MethodIBluetoothLmpEventCallbackOnEventGenerated, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/bluetooth/lmp_event/Timestamp;", "B", "[B", "B", "B", "C"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBluetoothLmpEventCallback+"."+MethodIBluetoothLmpEventCallbackOnEventGenerated, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -59,17 +67,7 @@ func (p *BluetoothLmpEventCallbackProxy) OnEventGenerated(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothLmpEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothLmpEventCallback, MethodIBluetoothLmpEventCallbackOnEventGenerated)
-	_compiledDescs := []string{
-		"Landroid/hardware/bluetooth/lmp_event/Timestamp;",
-		"B",
-		"[B",
-		"B",
-		"B",
-		"C",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := timestamp.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -84,11 +82,10 @@ func (p *BluetoothLmpEventCallbackProxy) OnEventGenerated(
 		_data.WritePaddedByte(byte(lmpEventId))
 		_data.WriteInt32(int32(connEventCounter))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothLmpEventCallback+"."+MethodIBluetoothLmpEventCallbackOnEventGenerated, _di, _err)
 				}
 			case 0:
@@ -113,13 +110,7 @@ func (p *BluetoothLmpEventCallbackProxy) OnEventGenerated(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothLmpEventCallback, MethodIBluetoothLmpEventCallbackOnEventGenerated, TransactionIBluetoothLmpEventCallbackOnEventGenerated)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLmpEventCallback, MethodIBluetoothLmpEventCallbackOnEventGenerated, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -146,6 +137,14 @@ func (p *BluetoothLmpEventCallbackProxy) OnRegistered(
 	ctx context.Context,
 	status bool,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBluetoothLmpEventCallback, MethodIBluetoothLmpEventCallbackOnRegistered, binder.MethodMetadata{Code: TransactionIBluetoothLmpEventCallbackOnRegistered, Signature: []string{"Z"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBluetoothLmpEventCallback+"."+MethodIBluetoothLmpEventCallbackOnRegistered, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBluetoothLmpEventCallback+"."+MethodIBluetoothLmpEventCallbackOnRegistered, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -153,19 +152,13 @@ func (p *BluetoothLmpEventCallbackProxy) OnRegistered(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothLmpEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothLmpEventCallback, MethodIBluetoothLmpEventCallbackOnRegistered)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(status)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothLmpEventCallback+"."+MethodIBluetoothLmpEventCallbackOnRegistered, _di, _err)
 				}
 			case 0:
@@ -173,13 +166,7 @@ func (p *BluetoothLmpEventCallbackProxy) OnRegistered(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothLmpEventCallback, MethodIBluetoothLmpEventCallbackOnRegistered, TransactionIBluetoothLmpEventCallbackOnRegistered)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothLmpEventCallback, MethodIBluetoothLmpEventCallbackOnRegistered, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -210,9 +197,33 @@ type BluetoothLmpEventCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*BluetoothLmpEventCallbackStub)(nil)
+var _ binder.MethodResolver = (*BluetoothLmpEventCallbackStub)(nil)
 
 func (s *BluetoothLmpEventCallbackStub) Descriptor() string {
 	return DescriptorIBluetoothLmpEventCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*BluetoothLmpEventCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIBluetoothLmpEventCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIBluetoothLmpEventCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIBluetoothLmpEventCallbackOnEventGenerated:
+		return binder.MethodMetadata{Code: TransactionIBluetoothLmpEventCallbackOnEventGenerated, Signature: []string{"Landroid/hardware/bluetooth/lmp_event/Timestamp;", "B", "[B", "B", "B", "C"}}, nil
+	case MethodIBluetoothLmpEventCallbackOnRegistered:
+		return binder.MethodMetadata{Code: TransactionIBluetoothLmpEventCallbackOnRegistered, Signature: []string{"Z"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *BluetoothLmpEventCallbackStub) OnTransaction(

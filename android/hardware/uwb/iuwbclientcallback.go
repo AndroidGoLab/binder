@@ -47,6 +47,14 @@ func (p *UwbClientCallbackProxy) OnUciMessage(
 	ctx context.Context,
 	data []byte,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIUwbClientCallback, MethodIUwbClientCallbackOnUciMessage, binder.MethodMetadata{Code: TransactionIUwbClientCallbackOnUciMessage, Signature: []string{"[B"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUwbClientCallback+"."+MethodIUwbClientCallbackOnUciMessage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUwbClientCallback+"."+MethodIUwbClientCallbackOnUciMessage, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -54,23 +62,17 @@ func (p *UwbClientCallbackProxy) OnUciMessage(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUwbClientCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUwbClientCallback, MethodIUwbClientCallbackOnUciMessage)
-	_compiledDescs := []string{
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if data == nil {
 			_data.WriteInt32(0)
 		} else {
 			_data.WriteByteArray(data)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUwbClientCallback+"."+MethodIUwbClientCallbackOnUciMessage, _di, _err)
 				}
 			case 0:
@@ -82,13 +84,7 @@ func (p *UwbClientCallbackProxy) OnUciMessage(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIUwbClientCallback, MethodIUwbClientCallbackOnUciMessage, TransactionIUwbClientCallbackOnUciMessage)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUwbClientCallback, MethodIUwbClientCallbackOnUciMessage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -105,6 +101,14 @@ func (p *UwbClientCallbackProxy) OnHalEvent(
 	event UwbEvent,
 	status UwbStatus,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIUwbClientCallback, MethodIUwbClientCallbackOnHalEvent, binder.MethodMetadata{Code: TransactionIUwbClientCallbackOnHalEvent, Signature: []string{"I", "I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUwbClientCallback+"."+MethodIUwbClientCallbackOnHalEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUwbClientCallback+"."+MethodIUwbClientCallbackOnHalEvent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -112,21 +116,14 @@ func (p *UwbClientCallbackProxy) OnHalEvent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUwbClientCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUwbClientCallback, MethodIUwbClientCallbackOnHalEvent)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(event))
 		_data.WriteInt32(int32(status))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUwbClientCallback+"."+MethodIUwbClientCallbackOnHalEvent, _di, _err)
 				}
 			case 0:
@@ -136,13 +133,7 @@ func (p *UwbClientCallbackProxy) OnHalEvent(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIUwbClientCallback, MethodIUwbClientCallbackOnHalEvent, TransactionIUwbClientCallbackOnHalEvent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUwbClientCallback, MethodIUwbClientCallbackOnHalEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -162,9 +153,33 @@ type UwbClientCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*UwbClientCallbackStub)(nil)
+var _ binder.MethodResolver = (*UwbClientCallbackStub)(nil)
 
 func (s *UwbClientCallbackStub) Descriptor() string {
 	return DescriptorIUwbClientCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*UwbClientCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIUwbClientCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIUwbClientCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIUwbClientCallbackOnUciMessage:
+		return binder.MethodMetadata{Code: TransactionIUwbClientCallbackOnUciMessage, Signature: []string{"[B"}}, nil
+	case MethodIUwbClientCallbackOnHalEvent:
+		return binder.MethodMetadata{Code: TransactionIUwbClientCallbackOnHalEvent, Signature: []string{"I", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *UwbClientCallbackStub) OnTransaction(

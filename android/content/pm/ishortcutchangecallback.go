@@ -50,6 +50,14 @@ func (p *ShortcutChangeCallbackProxy) OnShortcutsAddedOrUpdated(
 	shortcuts []ShortcutInfo,
 	user os.UserHandle,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIShortcutChangeCallback, MethodIShortcutChangeCallbackOnShortcutsAddedOrUpdated)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIShortcutChangeCallback+"."+MethodIShortcutChangeCallbackOnShortcutsAddedOrUpdated, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/util/List;", "Landroid/os/UserHandle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIShortcutChangeCallback+"."+MethodIShortcutChangeCallbackOnShortcutsAddedOrUpdated, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -57,14 +65,7 @@ func (p *ShortcutChangeCallbackProxy) OnShortcutsAddedOrUpdated(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIShortcutChangeCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShortcutChangeCallback, MethodIShortcutChangeCallbackOnShortcutsAddedOrUpdated)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/util/List;",
-		"Landroid/os/UserHandle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		if shortcuts == nil {
 			_data.WriteInt32(-1)
@@ -82,11 +83,10 @@ func (p *ShortcutChangeCallbackProxy) OnShortcutsAddedOrUpdated(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutChangeCallback+"."+MethodIShortcutChangeCallbackOnShortcutsAddedOrUpdated, _di, _err)
 				}
 			case 0:
@@ -111,13 +111,7 @@ func (p *ShortcutChangeCallbackProxy) OnShortcutsAddedOrUpdated(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutChangeCallback, MethodIShortcutChangeCallbackOnShortcutsAddedOrUpdated)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutChangeCallback, MethodIShortcutChangeCallbackOnShortcutsAddedOrUpdated, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -135,6 +129,14 @@ func (p *ShortcutChangeCallbackProxy) OnShortcutsRemoved(
 	shortcuts []ShortcutInfo,
 	user os.UserHandle,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIShortcutChangeCallback, MethodIShortcutChangeCallbackOnShortcutsRemoved)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIShortcutChangeCallback+"."+MethodIShortcutChangeCallbackOnShortcutsRemoved, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/util/List;", "Landroid/os/UserHandle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIShortcutChangeCallback+"."+MethodIShortcutChangeCallbackOnShortcutsRemoved, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -142,14 +144,7 @@ func (p *ShortcutChangeCallbackProxy) OnShortcutsRemoved(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIShortcutChangeCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShortcutChangeCallback, MethodIShortcutChangeCallbackOnShortcutsRemoved)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/util/List;",
-		"Landroid/os/UserHandle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		if shortcuts == nil {
 			_data.WriteInt32(-1)
@@ -167,11 +162,10 @@ func (p *ShortcutChangeCallbackProxy) OnShortcutsRemoved(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutChangeCallback+"."+MethodIShortcutChangeCallbackOnShortcutsRemoved, _di, _err)
 				}
 			case 0:
@@ -196,13 +190,7 @@ func (p *ShortcutChangeCallbackProxy) OnShortcutsRemoved(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutChangeCallback, MethodIShortcutChangeCallbackOnShortcutsRemoved)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutChangeCallback, MethodIShortcutChangeCallbackOnShortcutsRemoved, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -222,9 +210,33 @@ type ShortcutChangeCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ShortcutChangeCallbackStub)(nil)
+var _ binder.MethodResolver = (*ShortcutChangeCallbackStub)(nil)
 
 func (s *ShortcutChangeCallbackStub) Descriptor() string {
 	return DescriptorIShortcutChangeCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ShortcutChangeCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIShortcutChangeCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIShortcutChangeCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIShortcutChangeCallbackOnShortcutsAddedOrUpdated:
+		return binder.MethodMetadata{Code: TransactionIShortcutChangeCallbackOnShortcutsAddedOrUpdated, Signature: []string{"Ljava/lang/String;", "Ljava/util/List;", "Landroid/os/UserHandle;"}}, nil
+	case MethodIShortcutChangeCallbackOnShortcutsRemoved:
+		return binder.MethodMetadata{Code: TransactionIShortcutChangeCallbackOnShortcutsRemoved, Signature: []string{"Ljava/lang/String;", "Ljava/util/List;", "Landroid/os/UserHandle;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ShortcutChangeCallbackStub) OnTransaction(

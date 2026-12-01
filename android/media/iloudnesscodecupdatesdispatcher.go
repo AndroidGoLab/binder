@@ -46,6 +46,14 @@ func (p *LoudnessCodecUpdatesDispatcherProxy) DispatchLoudnessCodecParameterChan
 	sessionId int32,
 	params os.PersistableBundle,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILoudnessCodecUpdatesDispatcher, MethodILoudnessCodecUpdatesDispatcherDispatchLoudnessCodecParameterChange)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILoudnessCodecUpdatesDispatcher+"."+MethodILoudnessCodecUpdatesDispatcherDispatchLoudnessCodecParameterChange, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/os/PersistableBundle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILoudnessCodecUpdatesDispatcher+"."+MethodILoudnessCodecUpdatesDispatcherDispatchLoudnessCodecParameterChange, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -53,24 +61,17 @@ func (p *LoudnessCodecUpdatesDispatcherProxy) DispatchLoudnessCodecParameterChan
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILoudnessCodecUpdatesDispatcher)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILoudnessCodecUpdatesDispatcher, MethodILoudnessCodecUpdatesDispatcherDispatchLoudnessCodecParameterChange)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/os/PersistableBundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(sessionId)
 		_data.WriteInt32(1)
 		if _err := params.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILoudnessCodecUpdatesDispatcher+"."+MethodILoudnessCodecUpdatesDispatcherDispatchLoudnessCodecParameterChange, _di, _err)
 				}
 			case 0:
@@ -83,13 +84,7 @@ func (p *LoudnessCodecUpdatesDispatcherProxy) DispatchLoudnessCodecParameterChan
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILoudnessCodecUpdatesDispatcher, MethodILoudnessCodecUpdatesDispatcherDispatchLoudnessCodecParameterChange)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILoudnessCodecUpdatesDispatcher, MethodILoudnessCodecUpdatesDispatcherDispatchLoudnessCodecParameterChange, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -109,9 +104,31 @@ type LoudnessCodecUpdatesDispatcherStub struct {
 }
 
 var _ binder.TransactionReceiver = (*LoudnessCodecUpdatesDispatcherStub)(nil)
+var _ binder.MethodResolver = (*LoudnessCodecUpdatesDispatcherStub)(nil)
 
 func (s *LoudnessCodecUpdatesDispatcherStub) Descriptor() string {
 	return DescriptorILoudnessCodecUpdatesDispatcher
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*LoudnessCodecUpdatesDispatcherStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorILoudnessCodecUpdatesDispatcher {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorILoudnessCodecUpdatesDispatcher, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodILoudnessCodecUpdatesDispatcherDispatchLoudnessCodecParameterChange:
+		return binder.MethodMetadata{Code: TransactionILoudnessCodecUpdatesDispatcherDispatchLoudnessCodecParameterChange, Signature: []string{"I", "Landroid/os/PersistableBundle;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *LoudnessCodecUpdatesDispatcherStub) OnTransaction(

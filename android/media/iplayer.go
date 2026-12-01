@@ -61,6 +61,14 @@ var _ IPlayer = (*PlayerProxy)(nil)
 func (p *PlayerProxy) Start(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPlayer, MethodIPlayerStart)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPlayer+"."+MethodIPlayerStart, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPlayer+"."+MethodIPlayerStart, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -68,13 +76,18 @@ func (p *PlayerProxy) Start(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPlayer)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlayer, MethodIPlayerStart)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlayer, MethodIPlayerStart, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlayer+"."+MethodIPlayerStart, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -89,6 +102,14 @@ func (p *PlayerProxy) Start(
 func (p *PlayerProxy) Pause(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPlayer, MethodIPlayerPause)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPlayer+"."+MethodIPlayerPause, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPlayer+"."+MethodIPlayerPause, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -96,13 +117,18 @@ func (p *PlayerProxy) Pause(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPlayer)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlayer, MethodIPlayerPause)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlayer, MethodIPlayerPause, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlayer+"."+MethodIPlayerPause, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -117,6 +143,14 @@ func (p *PlayerProxy) Pause(
 func (p *PlayerProxy) Stop(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPlayer, MethodIPlayerStop)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPlayer+"."+MethodIPlayerStop, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPlayer+"."+MethodIPlayerStop, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -124,13 +158,18 @@ func (p *PlayerProxy) Stop(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPlayer)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlayer, MethodIPlayerStop)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlayer, MethodIPlayerStop, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlayer+"."+MethodIPlayerStop, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -146,6 +185,14 @@ func (p *PlayerProxy) SetVolume(
 	ctx context.Context,
 	vol float32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPlayer, MethodIPlayerSetVolume)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPlayer+"."+MethodIPlayerSetVolume, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"F"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPlayer+"."+MethodIPlayerSetVolume, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -153,19 +200,13 @@ func (p *PlayerProxy) SetVolume(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPlayer)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlayer, MethodIPlayerSetVolume)
-	_compiledDescs := []string{
-		"F",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteFloat32(vol)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlayer+"."+MethodIPlayerSetVolume, _di, _err)
 				}
 			case 0:
@@ -173,13 +214,7 @@ func (p *PlayerProxy) SetVolume(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlayer, MethodIPlayerSetVolume)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlayer, MethodIPlayerSetVolume, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -195,6 +230,14 @@ func (p *PlayerProxy) SetPan(
 	ctx context.Context,
 	pan float32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPlayer, MethodIPlayerSetPan)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPlayer+"."+MethodIPlayerSetPan, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"F"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPlayer+"."+MethodIPlayerSetPan, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -202,19 +245,13 @@ func (p *PlayerProxy) SetPan(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPlayer)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlayer, MethodIPlayerSetPan)
-	_compiledDescs := []string{
-		"F",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteFloat32(pan)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlayer+"."+MethodIPlayerSetPan, _di, _err)
 				}
 			case 0:
@@ -222,13 +259,7 @@ func (p *PlayerProxy) SetPan(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlayer, MethodIPlayerSetPan)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlayer, MethodIPlayerSetPan, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -244,6 +275,14 @@ func (p *PlayerProxy) SetStartDelayMs(
 	ctx context.Context,
 	delayMs int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPlayer, MethodIPlayerSetStartDelayMs)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPlayer+"."+MethodIPlayerSetStartDelayMs, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPlayer+"."+MethodIPlayerSetStartDelayMs, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -251,19 +290,13 @@ func (p *PlayerProxy) SetStartDelayMs(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPlayer)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlayer, MethodIPlayerSetStartDelayMs)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(delayMs)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlayer+"."+MethodIPlayerSetStartDelayMs, _di, _err)
 				}
 			case 0:
@@ -271,13 +304,7 @@ func (p *PlayerProxy) SetStartDelayMs(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlayer, MethodIPlayerSetStartDelayMs)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlayer, MethodIPlayerSetStartDelayMs, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -294,6 +321,14 @@ func (p *PlayerProxy) ApplyVolumeShaper(
 	configuration VolumeShaperConfiguration,
 	operation VolumeShaperOperation,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPlayer, MethodIPlayerApplyVolumeShaper)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPlayer+"."+MethodIPlayerApplyVolumeShaper, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/VolumeShaperConfiguration;", "Landroid/media/VolumeShaperOperation;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPlayer+"."+MethodIPlayerApplyVolumeShaper, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -301,13 +336,7 @@ func (p *PlayerProxy) ApplyVolumeShaper(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPlayer)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlayer, MethodIPlayerApplyVolumeShaper)
-	_compiledDescs := []string{
-		"Landroid/media/VolumeShaperConfiguration;",
-		"Landroid/media/VolumeShaperOperation;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := configuration.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -317,11 +346,10 @@ func (p *PlayerProxy) ApplyVolumeShaper(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPlayer+"."+MethodIPlayerApplyVolumeShaper, _di, _err)
 				}
 			case 0:
@@ -337,13 +365,7 @@ func (p *PlayerProxy) ApplyVolumeShaper(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPlayer, MethodIPlayerApplyVolumeShaper)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPlayer, MethodIPlayerApplyVolumeShaper, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -363,9 +385,43 @@ type PlayerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*PlayerStub)(nil)
+var _ binder.MethodResolver = (*PlayerStub)(nil)
 
 func (s *PlayerStub) Descriptor() string {
 	return DescriptorIPlayer
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*PlayerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIPlayer {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIPlayer, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIPlayerStart:
+		return binder.MethodMetadata{Code: TransactionIPlayerStart, Signature: []string{}}, nil
+	case MethodIPlayerPause:
+		return binder.MethodMetadata{Code: TransactionIPlayerPause, Signature: []string{}}, nil
+	case MethodIPlayerStop:
+		return binder.MethodMetadata{Code: TransactionIPlayerStop, Signature: []string{}}, nil
+	case MethodIPlayerSetVolume:
+		return binder.MethodMetadata{Code: TransactionIPlayerSetVolume, Signature: []string{"F"}}, nil
+	case MethodIPlayerSetPan:
+		return binder.MethodMetadata{Code: TransactionIPlayerSetPan, Signature: []string{"F"}}, nil
+	case MethodIPlayerSetStartDelayMs:
+		return binder.MethodMetadata{Code: TransactionIPlayerSetStartDelayMs, Signature: []string{"I"}}, nil
+	case MethodIPlayerApplyVolumeShaper:
+		return binder.MethodMetadata{Code: TransactionIPlayerApplyVolumeShaper, Signature: []string{"Landroid/media/VolumeShaperConfiguration;", "Landroid/media/VolumeShaperOperation;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *PlayerStub) OnTransaction(

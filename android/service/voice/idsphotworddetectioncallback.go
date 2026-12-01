@@ -47,6 +47,14 @@ func (p *DspHotwordDetectionCallbackProxy) OnDetected(
 	ctx context.Context,
 	hotwordDetectedResult HotwordDetectedResult,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDspHotwordDetectionCallback, MethodIDspHotwordDetectionCallbackOnDetected)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDspHotwordDetectionCallback+"."+MethodIDspHotwordDetectionCallbackOnDetected, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/voice/HotwordDetectedResult;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDspHotwordDetectionCallback+"."+MethodIDspHotwordDetectionCallbackOnDetected, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -54,22 +62,16 @@ func (p *DspHotwordDetectionCallbackProxy) OnDetected(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDspHotwordDetectionCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDspHotwordDetectionCallback, MethodIDspHotwordDetectionCallbackOnDetected)
-	_compiledDescs := []string{
-		"Landroid/service/voice/HotwordDetectedResult;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := hotwordDetectedResult.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDspHotwordDetectionCallback+"."+MethodIDspHotwordDetectionCallbackOnDetected, _di, _err)
 				}
 			case 0:
@@ -80,13 +82,7 @@ func (p *DspHotwordDetectionCallbackProxy) OnDetected(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDspHotwordDetectionCallback, MethodIDspHotwordDetectionCallbackOnDetected)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDspHotwordDetectionCallback, MethodIDspHotwordDetectionCallbackOnDetected, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -102,6 +98,14 @@ func (p *DspHotwordDetectionCallbackProxy) OnRejected(
 	ctx context.Context,
 	result HotwordRejectedResult,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDspHotwordDetectionCallback, MethodIDspHotwordDetectionCallbackOnRejected)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDspHotwordDetectionCallback+"."+MethodIDspHotwordDetectionCallbackOnRejected, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/voice/HotwordRejectedResult;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDspHotwordDetectionCallback+"."+MethodIDspHotwordDetectionCallbackOnRejected, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -109,22 +113,16 @@ func (p *DspHotwordDetectionCallbackProxy) OnRejected(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDspHotwordDetectionCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDspHotwordDetectionCallback, MethodIDspHotwordDetectionCallbackOnRejected)
-	_compiledDescs := []string{
-		"Landroid/service/voice/HotwordRejectedResult;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := result.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDspHotwordDetectionCallback+"."+MethodIDspHotwordDetectionCallbackOnRejected, _di, _err)
 				}
 			case 0:
@@ -135,13 +133,7 @@ func (p *DspHotwordDetectionCallbackProxy) OnRejected(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDspHotwordDetectionCallback, MethodIDspHotwordDetectionCallbackOnRejected)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDspHotwordDetectionCallback, MethodIDspHotwordDetectionCallbackOnRejected, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -161,9 +153,33 @@ type DspHotwordDetectionCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*DspHotwordDetectionCallbackStub)(nil)
+var _ binder.MethodResolver = (*DspHotwordDetectionCallbackStub)(nil)
 
 func (s *DspHotwordDetectionCallbackStub) Descriptor() string {
 	return DescriptorIDspHotwordDetectionCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*DspHotwordDetectionCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIDspHotwordDetectionCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIDspHotwordDetectionCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIDspHotwordDetectionCallbackOnDetected:
+		return binder.MethodMetadata{Code: TransactionIDspHotwordDetectionCallbackOnDetected, Signature: []string{"Landroid/service/voice/HotwordDetectedResult;"}}, nil
+	case MethodIDspHotwordDetectionCallbackOnRejected:
+		return binder.MethodMetadata{Code: TransactionIDspHotwordDetectionCallbackOnRejected, Signature: []string{"Landroid/service/voice/HotwordRejectedResult;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *DspHotwordDetectionCallbackStub) OnTransaction(

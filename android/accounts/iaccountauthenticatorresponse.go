@@ -51,34 +51,36 @@ func (p *AccountAuthenticatorResponseProxy) OnResult(
 	ctx context.Context,
 	value os.Bundle,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountAuthenticatorResponse, MethodIAccountAuthenticatorResponseOnResult)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccountAuthenticatorResponse+"."+MethodIAccountAuthenticatorResponseOnResult, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/Bundle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccountAuthenticatorResponse+"."+MethodIAccountAuthenticatorResponseOnResult, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAccountAuthenticatorResponse+"."+MethodIAccountAuthenticatorResponseOnResult, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAccountAuthenticatorResponse)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountAuthenticatorResponse, MethodIAccountAuthenticatorResponseOnResult)
-	_compiledDescs := []string{
-		"Landroid/os/Bundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := value.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountAuthenticatorResponse+"."+MethodIAccountAuthenticatorResponseOnResult, _di, _err)
 				}
 			case 0:
@@ -89,13 +91,7 @@ func (p *AccountAuthenticatorResponseProxy) OnResult(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountAuthenticatorResponse, MethodIAccountAuthenticatorResponseOnResult)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountAuthenticatorResponse, MethodIAccountAuthenticatorResponseOnResult, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -110,6 +106,14 @@ func (p *AccountAuthenticatorResponseProxy) OnResult(
 func (p *AccountAuthenticatorResponseProxy) OnRequestContinued(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountAuthenticatorResponse, MethodIAccountAuthenticatorResponseOnRequestContinued)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccountAuthenticatorResponse+"."+MethodIAccountAuthenticatorResponseOnRequestContinued, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccountAuthenticatorResponse+"."+MethodIAccountAuthenticatorResponseOnRequestContinued, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -117,13 +121,18 @@ func (p *AccountAuthenticatorResponseProxy) OnRequestContinued(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccountAuthenticatorResponse)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountAuthenticatorResponse, MethodIAccountAuthenticatorResponseOnRequestContinued)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountAuthenticatorResponse, MethodIAccountAuthenticatorResponseOnRequestContinued, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountAuthenticatorResponse+"."+MethodIAccountAuthenticatorResponseOnRequestContinued, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -140,6 +149,14 @@ func (p *AccountAuthenticatorResponseProxy) OnError(
 	errorCode int32,
 	errorMessage string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAccountAuthenticatorResponse, MethodIAccountAuthenticatorResponseOnError)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAccountAuthenticatorResponse+"."+MethodIAccountAuthenticatorResponseOnError, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAccountAuthenticatorResponse+"."+MethodIAccountAuthenticatorResponseOnError, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -147,21 +164,14 @@ func (p *AccountAuthenticatorResponseProxy) OnError(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAccountAuthenticatorResponse)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountAuthenticatorResponse, MethodIAccountAuthenticatorResponseOnError)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(errorCode)
 		_data.WriteString16(errorMessage)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAccountAuthenticatorResponse+"."+MethodIAccountAuthenticatorResponseOnError, _di, _err)
 				}
 			case 0:
@@ -171,13 +181,7 @@ func (p *AccountAuthenticatorResponseProxy) OnError(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAccountAuthenticatorResponse, MethodIAccountAuthenticatorResponseOnError)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAccountAuthenticatorResponse, MethodIAccountAuthenticatorResponseOnError, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -197,9 +201,35 @@ type AccountAuthenticatorResponseStub struct {
 }
 
 var _ binder.TransactionReceiver = (*AccountAuthenticatorResponseStub)(nil)
+var _ binder.MethodResolver = (*AccountAuthenticatorResponseStub)(nil)
 
 func (s *AccountAuthenticatorResponseStub) Descriptor() string {
 	return DescriptorIAccountAuthenticatorResponse
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*AccountAuthenticatorResponseStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIAccountAuthenticatorResponse {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIAccountAuthenticatorResponse, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIAccountAuthenticatorResponseOnResult:
+		return binder.MethodMetadata{Code: TransactionIAccountAuthenticatorResponseOnResult, Signature: []string{"Landroid/os/Bundle;"}}, nil
+	case MethodIAccountAuthenticatorResponseOnRequestContinued:
+		return binder.MethodMetadata{Code: TransactionIAccountAuthenticatorResponseOnRequestContinued, Signature: []string{}}, nil
+	case MethodIAccountAuthenticatorResponseOnError:
+		return binder.MethodMetadata{Code: TransactionIAccountAuthenticatorResponseOnError, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *AccountAuthenticatorResponseStub) OnTransaction(

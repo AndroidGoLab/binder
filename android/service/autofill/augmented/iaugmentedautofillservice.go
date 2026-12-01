@@ -57,6 +57,14 @@ func (p *AugmentedAutofillServiceProxy) OnConnected(
 	debug bool,
 	verbose bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAugmentedAutofillService, MethodIAugmentedAutofillServiceOnConnected)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAugmentedAutofillService+"."+MethodIAugmentedAutofillServiceOnConnected, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAugmentedAutofillService+"."+MethodIAugmentedAutofillServiceOnConnected, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -64,21 +72,14 @@ func (p *AugmentedAutofillServiceProxy) OnConnected(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAugmentedAutofillService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAugmentedAutofillService, MethodIAugmentedAutofillServiceOnConnected)
-	_compiledDescs := []string{
-		"Z",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(debug)
 		_data.WriteBool(verbose)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAugmentedAutofillService+"."+MethodIAugmentedAutofillServiceOnConnected, _di, _err)
 				}
 			case 0:
@@ -88,13 +89,7 @@ func (p *AugmentedAutofillServiceProxy) OnConnected(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAugmentedAutofillService, MethodIAugmentedAutofillServiceOnConnected)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAugmentedAutofillService, MethodIAugmentedAutofillServiceOnConnected, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -109,6 +104,14 @@ func (p *AugmentedAutofillServiceProxy) OnConnected(
 func (p *AugmentedAutofillServiceProxy) OnDisconnected(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAugmentedAutofillService, MethodIAugmentedAutofillServiceOnDisconnected)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAugmentedAutofillService+"."+MethodIAugmentedAutofillServiceOnDisconnected, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAugmentedAutofillService+"."+MethodIAugmentedAutofillServiceOnDisconnected, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -116,13 +119,18 @@ func (p *AugmentedAutofillServiceProxy) OnDisconnected(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAugmentedAutofillService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAugmentedAutofillService, MethodIAugmentedAutofillServiceOnDisconnected)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAugmentedAutofillService, MethodIAugmentedAutofillServiceOnDisconnected, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAugmentedAutofillService+"."+MethodIAugmentedAutofillServiceOnDisconnected, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -146,32 +154,27 @@ func (p *AugmentedAutofillServiceProxy) OnFillRequest(
 	inlineSuggestionsRequest inputmethod.InlineSuggestionsRequest,
 	callback IFillCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAugmentedAutofillService, MethodIAugmentedAutofillServiceOnFillRequest)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAugmentedAutofillService+"."+MethodIAugmentedAutofillServiceOnFillRequest, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/os/IBinder;", "I", "Landroid/content/ComponentName;", "Landroid/view/autofill/AutofillId;", "Landroid/view/autofill/AutofillValue;", "J", "Landroid/view/inputmethod/InlineSuggestionsRequest;", "Landroid/service/autofill/augmented/IFillCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAugmentedAutofillService+"."+MethodIAugmentedAutofillServiceOnFillRequest, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAugmentedAutofillService+"."+MethodIAugmentedAutofillServiceOnFillRequest, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAugmentedAutofillService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAugmentedAutofillService, MethodIAugmentedAutofillServiceOnFillRequest)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/os/IBinder;",
-		"I",
-		"Landroid/content/ComponentName;",
-		"Landroid/view/autofill/AutofillId;",
-		"Landroid/view/autofill/AutofillValue;",
-		"J",
-		"Landroid/view/inputmethod/InlineSuggestionsRequest;",
-		"Landroid/service/autofill/augmented/IFillCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(sessionId)
 		if _err := binder.WriteBinderToParcel(ctx, _data, autofillManagerClient, p.Remote.Transport()); _err != nil {
 			return _err
@@ -198,11 +201,10 @@ func (p *AugmentedAutofillServiceProxy) OnFillRequest(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAugmentedAutofillService+"."+MethodIAugmentedAutofillServiceOnFillRequest, _di, _err)
 				}
 			case 0:
@@ -242,13 +244,7 @@ func (p *AugmentedAutofillServiceProxy) OnFillRequest(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAugmentedAutofillService, MethodIAugmentedAutofillServiceOnFillRequest)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAugmentedAutofillService, MethodIAugmentedAutofillServiceOnFillRequest, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -263,6 +259,14 @@ func (p *AugmentedAutofillServiceProxy) OnFillRequest(
 func (p *AugmentedAutofillServiceProxy) OnDestroyAllFillWindowsRequest(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAugmentedAutofillService, MethodIAugmentedAutofillServiceOnDestroyAllFillWindowsRequest)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAugmentedAutofillService+"."+MethodIAugmentedAutofillServiceOnDestroyAllFillWindowsRequest, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAugmentedAutofillService+"."+MethodIAugmentedAutofillServiceOnDestroyAllFillWindowsRequest, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -270,13 +274,18 @@ func (p *AugmentedAutofillServiceProxy) OnDestroyAllFillWindowsRequest(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAugmentedAutofillService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAugmentedAutofillService, MethodIAugmentedAutofillServiceOnDestroyAllFillWindowsRequest)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAugmentedAutofillService, MethodIAugmentedAutofillServiceOnDestroyAllFillWindowsRequest, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAugmentedAutofillService+"."+MethodIAugmentedAutofillServiceOnDestroyAllFillWindowsRequest, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -296,9 +305,37 @@ type AugmentedAutofillServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*AugmentedAutofillServiceStub)(nil)
+var _ binder.MethodResolver = (*AugmentedAutofillServiceStub)(nil)
 
 func (s *AugmentedAutofillServiceStub) Descriptor() string {
 	return DescriptorIAugmentedAutofillService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*AugmentedAutofillServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIAugmentedAutofillService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIAugmentedAutofillService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIAugmentedAutofillServiceOnConnected:
+		return binder.MethodMetadata{Code: TransactionIAugmentedAutofillServiceOnConnected, Signature: []string{"Z", "Z"}}, nil
+	case MethodIAugmentedAutofillServiceOnDisconnected:
+		return binder.MethodMetadata{Code: TransactionIAugmentedAutofillServiceOnDisconnected, Signature: []string{}}, nil
+	case MethodIAugmentedAutofillServiceOnFillRequest:
+		return binder.MethodMetadata{Code: TransactionIAugmentedAutofillServiceOnFillRequest, Signature: []string{"I", "Landroid/os/IBinder;", "I", "Landroid/content/ComponentName;", "Landroid/view/autofill/AutofillId;", "Landroid/view/autofill/AutofillValue;", "J", "Landroid/view/inputmethod/InlineSuggestionsRequest;", "Landroid/service/autofill/augmented/IFillCallback;"}}, nil
+	case MethodIAugmentedAutofillServiceOnDestroyAllFillWindowsRequest:
+		return binder.MethodMetadata{Code: TransactionIAugmentedAutofillServiceOnDestroyAllFillWindowsRequest, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *AugmentedAutofillServiceStub) OnTransaction(

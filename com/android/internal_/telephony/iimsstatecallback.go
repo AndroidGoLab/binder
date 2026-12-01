@@ -47,6 +47,14 @@ func (p *ImsStateCallbackProxy) OnUnavailable(
 	ctx context.Context,
 	reason int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsStateCallback, MethodIImsStateCallbackOnUnavailable)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsStateCallback+"."+MethodIImsStateCallbackOnUnavailable, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsStateCallback+"."+MethodIImsStateCallbackOnUnavailable, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -54,19 +62,13 @@ func (p *ImsStateCallbackProxy) OnUnavailable(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsStateCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsStateCallback, MethodIImsStateCallbackOnUnavailable)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(reason)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsStateCallback+"."+MethodIImsStateCallbackOnUnavailable, _di, _err)
 				}
 			case 0:
@@ -74,13 +76,7 @@ func (p *ImsStateCallbackProxy) OnUnavailable(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsStateCallback, MethodIImsStateCallbackOnUnavailable)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsStateCallback, MethodIImsStateCallbackOnUnavailable, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -95,6 +91,14 @@ func (p *ImsStateCallbackProxy) OnUnavailable(
 func (p *ImsStateCallbackProxy) OnAvailable(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsStateCallback, MethodIImsStateCallbackOnAvailable)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsStateCallback+"."+MethodIImsStateCallbackOnAvailable, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsStateCallback+"."+MethodIImsStateCallbackOnAvailable, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -102,13 +106,18 @@ func (p *ImsStateCallbackProxy) OnAvailable(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsStateCallback)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsStateCallback, MethodIImsStateCallbackOnAvailable)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsStateCallback, MethodIImsStateCallbackOnAvailable, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsStateCallback+"."+MethodIImsStateCallbackOnAvailable, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -128,9 +137,33 @@ type ImsStateCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ImsStateCallbackStub)(nil)
+var _ binder.MethodResolver = (*ImsStateCallbackStub)(nil)
 
 func (s *ImsStateCallbackStub) Descriptor() string {
 	return DescriptorIImsStateCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ImsStateCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIImsStateCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIImsStateCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIImsStateCallbackOnUnavailable:
+		return binder.MethodMetadata{Code: TransactionIImsStateCallbackOnUnavailable, Signature: []string{"I"}}, nil
+	case MethodIImsStateCallbackOnAvailable:
+		return binder.MethodMetadata{Code: TransactionIImsStateCallbackOnAvailable, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ImsStateCallbackStub) OnTransaction(

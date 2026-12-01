@@ -49,6 +49,14 @@ var _ IUnfoldTransitionListener = (*UnfoldTransitionListenerProxy)(nil)
 func (p *UnfoldTransitionListenerProxy) OnTransitionStarted(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUnfoldTransitionListener, MethodIUnfoldTransitionListenerOnTransitionStarted)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUnfoldTransitionListener+"."+MethodIUnfoldTransitionListenerOnTransitionStarted, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUnfoldTransitionListener+"."+MethodIUnfoldTransitionListenerOnTransitionStarted, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -56,13 +64,18 @@ func (p *UnfoldTransitionListenerProxy) OnTransitionStarted(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUnfoldTransitionListener)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUnfoldTransitionListener, MethodIUnfoldTransitionListenerOnTransitionStarted)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUnfoldTransitionListener, MethodIUnfoldTransitionListenerOnTransitionStarted, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUnfoldTransitionListener+"."+MethodIUnfoldTransitionListenerOnTransitionStarted, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -78,6 +91,14 @@ func (p *UnfoldTransitionListenerProxy) OnTransitionProgress(
 	ctx context.Context,
 	progress float32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUnfoldTransitionListener, MethodIUnfoldTransitionListenerOnTransitionProgress)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUnfoldTransitionListener+"."+MethodIUnfoldTransitionListenerOnTransitionProgress, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"F"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUnfoldTransitionListener+"."+MethodIUnfoldTransitionListenerOnTransitionProgress, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -85,19 +106,13 @@ func (p *UnfoldTransitionListenerProxy) OnTransitionProgress(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUnfoldTransitionListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUnfoldTransitionListener, MethodIUnfoldTransitionListenerOnTransitionProgress)
-	_compiledDescs := []string{
-		"F",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteFloat32(progress)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUnfoldTransitionListener+"."+MethodIUnfoldTransitionListenerOnTransitionProgress, _di, _err)
 				}
 			case 0:
@@ -105,13 +120,7 @@ func (p *UnfoldTransitionListenerProxy) OnTransitionProgress(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUnfoldTransitionListener, MethodIUnfoldTransitionListenerOnTransitionProgress)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUnfoldTransitionListener, MethodIUnfoldTransitionListenerOnTransitionProgress, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -126,6 +135,14 @@ func (p *UnfoldTransitionListenerProxy) OnTransitionProgress(
 func (p *UnfoldTransitionListenerProxy) OnTransitionFinished(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUnfoldTransitionListener, MethodIUnfoldTransitionListenerOnTransitionFinished)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUnfoldTransitionListener+"."+MethodIUnfoldTransitionListenerOnTransitionFinished, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUnfoldTransitionListener+"."+MethodIUnfoldTransitionListenerOnTransitionFinished, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -133,13 +150,18 @@ func (p *UnfoldTransitionListenerProxy) OnTransitionFinished(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUnfoldTransitionListener)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUnfoldTransitionListener, MethodIUnfoldTransitionListenerOnTransitionFinished)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUnfoldTransitionListener, MethodIUnfoldTransitionListenerOnTransitionFinished, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUnfoldTransitionListener+"."+MethodIUnfoldTransitionListenerOnTransitionFinished, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -159,9 +181,35 @@ type UnfoldTransitionListenerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*UnfoldTransitionListenerStub)(nil)
+var _ binder.MethodResolver = (*UnfoldTransitionListenerStub)(nil)
 
 func (s *UnfoldTransitionListenerStub) Descriptor() string {
 	return DescriptorIUnfoldTransitionListener
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*UnfoldTransitionListenerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIUnfoldTransitionListener {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIUnfoldTransitionListener, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIUnfoldTransitionListenerOnTransitionStarted:
+		return binder.MethodMetadata{Code: TransactionIUnfoldTransitionListenerOnTransitionStarted, Signature: []string{}}, nil
+	case MethodIUnfoldTransitionListenerOnTransitionProgress:
+		return binder.MethodMetadata{Code: TransactionIUnfoldTransitionListenerOnTransitionProgress, Signature: []string{"F"}}, nil
+	case MethodIUnfoldTransitionListenerOnTransitionFinished:
+		return binder.MethodMetadata{Code: TransactionIUnfoldTransitionListenerOnTransitionFinished, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *UnfoldTransitionListenerStub) OnTransaction(

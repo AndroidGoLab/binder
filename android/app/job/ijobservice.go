@@ -56,34 +56,36 @@ func (p *JobServiceProxy) StartJob(
 	ctx context.Context,
 	jobParams JobParameters,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIJobService, MethodIJobServiceStartJob)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIJobService+"."+MethodIJobServiceStartJob, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/job/JobParameters;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIJobService+"."+MethodIJobServiceStartJob, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobService+"."+MethodIJobServiceStartJob, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIJobService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobService, MethodIJobServiceStartJob)
-	_compiledDescs := []string{
-		"Landroid/app/job/JobParameters;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := jobParams.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIJobService+"."+MethodIJobServiceStartJob, _di, _err)
 				}
 			case 0:
@@ -94,13 +96,7 @@ func (p *JobServiceProxy) StartJob(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobService, MethodIJobServiceStartJob)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIJobService, MethodIJobServiceStartJob, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -116,34 +112,36 @@ func (p *JobServiceProxy) StopJob(
 	ctx context.Context,
 	jobParams JobParameters,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIJobService, MethodIJobServiceStopJob)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIJobService+"."+MethodIJobServiceStopJob, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/job/JobParameters;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIJobService+"."+MethodIJobServiceStopJob, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobService+"."+MethodIJobServiceStopJob, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIJobService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobService, MethodIJobServiceStopJob)
-	_compiledDescs := []string{
-		"Landroid/app/job/JobParameters;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := jobParams.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIJobService+"."+MethodIJobServiceStopJob, _di, _err)
 				}
 			case 0:
@@ -154,13 +152,7 @@ func (p *JobServiceProxy) StopJob(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobService, MethodIJobServiceStopJob)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIJobService, MethodIJobServiceStopJob, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -176,34 +168,36 @@ func (p *JobServiceProxy) OnNetworkChanged(
 	ctx context.Context,
 	jobParams JobParameters,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIJobService, MethodIJobServiceOnNetworkChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIJobService+"."+MethodIJobServiceOnNetworkChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/job/JobParameters;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIJobService+"."+MethodIJobServiceOnNetworkChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobService+"."+MethodIJobServiceOnNetworkChanged, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIJobService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobService, MethodIJobServiceOnNetworkChanged)
-	_compiledDescs := []string{
-		"Landroid/app/job/JobParameters;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := jobParams.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIJobService+"."+MethodIJobServiceOnNetworkChanged, _di, _err)
 				}
 			case 0:
@@ -214,13 +208,7 @@ func (p *JobServiceProxy) OnNetworkChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobService, MethodIJobServiceOnNetworkChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIJobService, MethodIJobServiceOnNetworkChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -237,25 +225,27 @@ func (p *JobServiceProxy) GetTransferredDownloadBytes(
 	jobParams JobParameters,
 	jobWorkItem JobWorkItem,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIJobService, MethodIJobServiceGetTransferredDownloadBytes)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIJobService+"."+MethodIJobServiceGetTransferredDownloadBytes, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/job/JobParameters;", "Landroid/app/job/JobWorkItem;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIJobService+"."+MethodIJobServiceGetTransferredDownloadBytes, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobService+"."+MethodIJobServiceGetTransferredDownloadBytes, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIJobService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobService, MethodIJobServiceGetTransferredDownloadBytes)
-	_compiledDescs := []string{
-		"Landroid/app/job/JobParameters;",
-		"Landroid/app/job/JobWorkItem;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := jobParams.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -265,11 +255,10 @@ func (p *JobServiceProxy) GetTransferredDownloadBytes(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIJobService+"."+MethodIJobServiceGetTransferredDownloadBytes, _di, _err)
 				}
 			case 0:
@@ -285,13 +274,7 @@ func (p *JobServiceProxy) GetTransferredDownloadBytes(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobService, MethodIJobServiceGetTransferredDownloadBytes)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIJobService, MethodIJobServiceGetTransferredDownloadBytes, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -308,25 +291,27 @@ func (p *JobServiceProxy) GetTransferredUploadBytes(
 	jobParams JobParameters,
 	jobWorkItem JobWorkItem,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIJobService, MethodIJobServiceGetTransferredUploadBytes)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIJobService+"."+MethodIJobServiceGetTransferredUploadBytes, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/job/JobParameters;", "Landroid/app/job/JobWorkItem;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIJobService+"."+MethodIJobServiceGetTransferredUploadBytes, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIJobService+"."+MethodIJobServiceGetTransferredUploadBytes, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIJobService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobService, MethodIJobServiceGetTransferredUploadBytes)
-	_compiledDescs := []string{
-		"Landroid/app/job/JobParameters;",
-		"Landroid/app/job/JobWorkItem;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := jobParams.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -336,11 +321,10 @@ func (p *JobServiceProxy) GetTransferredUploadBytes(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIJobService+"."+MethodIJobServiceGetTransferredUploadBytes, _di, _err)
 				}
 			case 0:
@@ -356,13 +340,7 @@ func (p *JobServiceProxy) GetTransferredUploadBytes(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIJobService, MethodIJobServiceGetTransferredUploadBytes)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIJobService, MethodIJobServiceGetTransferredUploadBytes, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -382,9 +360,39 @@ type JobServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*JobServiceStub)(nil)
+var _ binder.MethodResolver = (*JobServiceStub)(nil)
 
 func (s *JobServiceStub) Descriptor() string {
 	return DescriptorIJobService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*JobServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIJobService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIJobService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIJobServiceStartJob:
+		return binder.MethodMetadata{Code: TransactionIJobServiceStartJob, Signature: []string{"Landroid/app/job/JobParameters;"}}, nil
+	case MethodIJobServiceStopJob:
+		return binder.MethodMetadata{Code: TransactionIJobServiceStopJob, Signature: []string{"Landroid/app/job/JobParameters;"}}, nil
+	case MethodIJobServiceOnNetworkChanged:
+		return binder.MethodMetadata{Code: TransactionIJobServiceOnNetworkChanged, Signature: []string{"Landroid/app/job/JobParameters;"}}, nil
+	case MethodIJobServiceGetTransferredDownloadBytes:
+		return binder.MethodMetadata{Code: TransactionIJobServiceGetTransferredDownloadBytes, Signature: []string{"Landroid/app/job/JobParameters;", "Landroid/app/job/JobWorkItem;"}}, nil
+	case MethodIJobServiceGetTransferredUploadBytes:
+		return binder.MethodMetadata{Code: TransactionIJobServiceGetTransferredUploadBytes, Signature: []string{"Landroid/app/job/JobParameters;", "Landroid/app/job/JobWorkItem;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *JobServiceStub) OnTransaction(

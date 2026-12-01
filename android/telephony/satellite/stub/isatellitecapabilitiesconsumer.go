@@ -44,6 +44,14 @@ func (p *SatelliteCapabilitiesConsumerProxy) Accept(
 	ctx context.Context,
 	result SatelliteCapabilities,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISatelliteCapabilitiesConsumer, MethodISatelliteCapabilitiesConsumerAccept)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISatelliteCapabilitiesConsumer+"."+MethodISatelliteCapabilitiesConsumerAccept, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/satellite/stub/SatelliteCapabilities;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISatelliteCapabilitiesConsumer+"."+MethodISatelliteCapabilitiesConsumerAccept, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -51,22 +59,16 @@ func (p *SatelliteCapabilitiesConsumerProxy) Accept(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISatelliteCapabilitiesConsumer)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatelliteCapabilitiesConsumer, MethodISatelliteCapabilitiesConsumerAccept)
-	_compiledDescs := []string{
-		"Landroid/telephony/satellite/stub/SatelliteCapabilities;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := result.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISatelliteCapabilitiesConsumer+"."+MethodISatelliteCapabilitiesConsumerAccept, _di, _err)
 				}
 			case 0:
@@ -77,13 +79,7 @@ func (p *SatelliteCapabilitiesConsumerProxy) Accept(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISatelliteCapabilitiesConsumer, MethodISatelliteCapabilitiesConsumerAccept)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISatelliteCapabilitiesConsumer, MethodISatelliteCapabilitiesConsumerAccept, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -103,9 +99,31 @@ type SatelliteCapabilitiesConsumerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SatelliteCapabilitiesConsumerStub)(nil)
+var _ binder.MethodResolver = (*SatelliteCapabilitiesConsumerStub)(nil)
 
 func (s *SatelliteCapabilitiesConsumerStub) Descriptor() string {
 	return DescriptorISatelliteCapabilitiesConsumer
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SatelliteCapabilitiesConsumerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISatelliteCapabilitiesConsumer {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISatelliteCapabilitiesConsumer, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISatelliteCapabilitiesConsumerAccept:
+		return binder.MethodMetadata{Code: TransactionISatelliteCapabilitiesConsumerAccept, Signature: []string{"Landroid/telephony/satellite/stub/SatelliteCapabilities;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SatelliteCapabilitiesConsumerStub) OnTransaction(

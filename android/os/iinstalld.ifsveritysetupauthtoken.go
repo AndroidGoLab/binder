@@ -39,9 +39,27 @@ type InstalldIFsveritySetupAuthTokenStub struct {
 }
 
 var _ binder.TransactionReceiver = (*InstalldIFsveritySetupAuthTokenStub)(nil)
+var _ binder.MethodResolver = (*InstalldIFsveritySetupAuthTokenStub)(nil)
 
 func (s *InstalldIFsveritySetupAuthTokenStub) Descriptor() string {
 	return DescriptorIInstalldIFsveritySetupAuthToken
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*InstalldIFsveritySetupAuthTokenStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIInstalldIFsveritySetupAuthToken {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIInstalldIFsveritySetupAuthToken, descriptor, binder.ErrUnknownMethod)
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *InstalldIFsveritySetupAuthTokenStub) OnTransaction(

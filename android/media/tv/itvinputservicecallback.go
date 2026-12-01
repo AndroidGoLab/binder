@@ -51,36 +51,37 @@ func (p *TvInputServiceCallbackProxy) AddHardwareInput(
 	deviceId int32,
 	inputInfo TvInputInfo,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvInputServiceCallback, MethodITvInputServiceCallbackAddHardwareInput)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvInputServiceCallback+"."+MethodITvInputServiceCallbackAddHardwareInput, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/media/tv/TvInputInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvInputServiceCallback+"."+MethodITvInputServiceCallbackAddHardwareInput, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputServiceCallback+"."+MethodITvInputServiceCallbackAddHardwareInput, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITvInputServiceCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputServiceCallback, MethodITvInputServiceCallbackAddHardwareInput)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/media/tv/TvInputInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(deviceId)
 		_data.WriteInt32(1)
 		if _err := inputInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInputServiceCallback+"."+MethodITvInputServiceCallbackAddHardwareInput, _di, _err)
 				}
 			case 0:
@@ -93,13 +94,7 @@ func (p *TvInputServiceCallbackProxy) AddHardwareInput(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputServiceCallback, MethodITvInputServiceCallbackAddHardwareInput)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputServiceCallback, MethodITvInputServiceCallbackAddHardwareInput, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -116,36 +111,37 @@ func (p *TvInputServiceCallbackProxy) AddHdmiInput(
 	id int32,
 	inputInfo TvInputInfo,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvInputServiceCallback, MethodITvInputServiceCallbackAddHdmiInput)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvInputServiceCallback+"."+MethodITvInputServiceCallbackAddHdmiInput, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/media/tv/TvInputInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvInputServiceCallback+"."+MethodITvInputServiceCallbackAddHdmiInput, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputServiceCallback+"."+MethodITvInputServiceCallbackAddHdmiInput, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITvInputServiceCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputServiceCallback, MethodITvInputServiceCallbackAddHdmiInput)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/media/tv/TvInputInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(id)
 		_data.WriteInt32(1)
 		if _err := inputInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInputServiceCallback+"."+MethodITvInputServiceCallbackAddHdmiInput, _di, _err)
 				}
 			case 0:
@@ -158,13 +154,7 @@ func (p *TvInputServiceCallbackProxy) AddHdmiInput(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputServiceCallback, MethodITvInputServiceCallbackAddHdmiInput)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputServiceCallback, MethodITvInputServiceCallbackAddHdmiInput, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -180,6 +170,14 @@ func (p *TvInputServiceCallbackProxy) RemoveHardwareInput(
 	ctx context.Context,
 	inputId string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvInputServiceCallback, MethodITvInputServiceCallbackRemoveHardwareInput)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvInputServiceCallback+"."+MethodITvInputServiceCallbackRemoveHardwareInput, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvInputServiceCallback+"."+MethodITvInputServiceCallbackRemoveHardwareInput, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -187,19 +185,13 @@ func (p *TvInputServiceCallbackProxy) RemoveHardwareInput(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITvInputServiceCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputServiceCallback, MethodITvInputServiceCallbackRemoveHardwareInput)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(inputId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInputServiceCallback+"."+MethodITvInputServiceCallbackRemoveHardwareInput, _di, _err)
 				}
 			case 0:
@@ -207,13 +199,7 @@ func (p *TvInputServiceCallbackProxy) RemoveHardwareInput(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputServiceCallback, MethodITvInputServiceCallbackRemoveHardwareInput)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputServiceCallback, MethodITvInputServiceCallbackRemoveHardwareInput, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -233,9 +219,35 @@ type TvInputServiceCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*TvInputServiceCallbackStub)(nil)
+var _ binder.MethodResolver = (*TvInputServiceCallbackStub)(nil)
 
 func (s *TvInputServiceCallbackStub) Descriptor() string {
 	return DescriptorITvInputServiceCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*TvInputServiceCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorITvInputServiceCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorITvInputServiceCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodITvInputServiceCallbackAddHardwareInput:
+		return binder.MethodMetadata{Code: TransactionITvInputServiceCallbackAddHardwareInput, Signature: []string{"I", "Landroid/media/tv/TvInputInfo;"}}, nil
+	case MethodITvInputServiceCallbackAddHdmiInput:
+		return binder.MethodMetadata{Code: TransactionITvInputServiceCallbackAddHdmiInput, Signature: []string{"I", "Landroid/media/tv/TvInputInfo;"}}, nil
+	case MethodITvInputServiceCallbackRemoveHardwareInput:
+		return binder.MethodMetadata{Code: TransactionITvInputServiceCallbackRemoveHardwareInput, Signature: []string{"Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *TvInputServiceCallbackStub) OnTransaction(

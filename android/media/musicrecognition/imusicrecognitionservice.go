@@ -50,26 +50,27 @@ func (p *MusicRecognitionServiceProxy) OnAudioStreamStarted(
 	audioFormat media.AudioFormat,
 	callback IMusicRecognitionServiceCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMusicRecognitionService, MethodIMusicRecognitionServiceOnAudioStreamStarted)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMusicRecognitionService+"."+MethodIMusicRecognitionServiceOnAudioStreamStarted, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/ParcelFileDescriptor;", "Landroid/media/AudioFormat;", "Landroid/media/musicrecognition/IMusicRecognitionServiceCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMusicRecognitionService+"."+MethodIMusicRecognitionServiceOnAudioStreamStarted, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMusicRecognitionService+"."+MethodIMusicRecognitionServiceOnAudioStreamStarted, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIMusicRecognitionService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMusicRecognitionService, MethodIMusicRecognitionServiceOnAudioStreamStarted)
-	_compiledDescs := []string{
-		"Landroid/os/ParcelFileDescriptor;",
-		"Landroid/media/AudioFormat;",
-		"Landroid/media/musicrecognition/IMusicRecognitionServiceCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteParcelFileDescriptor(fd)
 		_data.WriteInt32(1)
 		if _err := audioFormat.MarshalParcel(ctx, _data); _err != nil {
@@ -79,11 +80,10 @@ func (p *MusicRecognitionServiceProxy) OnAudioStreamStarted(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMusicRecognitionService+"."+MethodIMusicRecognitionServiceOnAudioStreamStarted, _di, _err)
 				}
 			case 0:
@@ -100,13 +100,7 @@ func (p *MusicRecognitionServiceProxy) OnAudioStreamStarted(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMusicRecognitionService, MethodIMusicRecognitionServiceOnAudioStreamStarted)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMusicRecognitionService, MethodIMusicRecognitionServiceOnAudioStreamStarted, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -122,33 +116,35 @@ func (p *MusicRecognitionServiceProxy) GetAttributionTag(
 	ctx context.Context,
 	callback IMusicRecognitionAttributionTagCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMusicRecognitionService, MethodIMusicRecognitionServiceGetAttributionTag)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMusicRecognitionService+"."+MethodIMusicRecognitionServiceGetAttributionTag, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/musicrecognition/IMusicRecognitionAttributionTagCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMusicRecognitionService+"."+MethodIMusicRecognitionServiceGetAttributionTag, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMusicRecognitionService+"."+MethodIMusicRecognitionServiceGetAttributionTag, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIMusicRecognitionService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMusicRecognitionService, MethodIMusicRecognitionServiceGetAttributionTag)
-	_compiledDescs := []string{
-		"Landroid/media/musicrecognition/IMusicRecognitionAttributionTagCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMusicRecognitionService+"."+MethodIMusicRecognitionServiceGetAttributionTag, _di, _err)
 				}
 			case 0:
@@ -158,13 +154,7 @@ func (p *MusicRecognitionServiceProxy) GetAttributionTag(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMusicRecognitionService, MethodIMusicRecognitionServiceGetAttributionTag)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMusicRecognitionService, MethodIMusicRecognitionServiceGetAttributionTag, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -184,9 +174,33 @@ type MusicRecognitionServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*MusicRecognitionServiceStub)(nil)
+var _ binder.MethodResolver = (*MusicRecognitionServiceStub)(nil)
 
 func (s *MusicRecognitionServiceStub) Descriptor() string {
 	return DescriptorIMusicRecognitionService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*MusicRecognitionServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIMusicRecognitionService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIMusicRecognitionService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIMusicRecognitionServiceOnAudioStreamStarted:
+		return binder.MethodMetadata{Code: TransactionIMusicRecognitionServiceOnAudioStreamStarted, Signature: []string{"Landroid/os/ParcelFileDescriptor;", "Landroid/media/AudioFormat;", "Landroid/media/musicrecognition/IMusicRecognitionServiceCallback;"}}, nil
+	case MethodIMusicRecognitionServiceGetAttributionTag:
+		return binder.MethodMetadata{Code: TransactionIMusicRecognitionServiceGetAttributionTag, Signature: []string{"Landroid/media/musicrecognition/IMusicRecognitionAttributionTagCallback;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *MusicRecognitionServiceStub) OnTransaction(

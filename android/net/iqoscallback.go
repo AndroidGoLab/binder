@@ -55,6 +55,14 @@ func (p *QosCallbackProxy) OnQosEpsBearerSessionAvailable(
 	session QosSession,
 	attributes data.EpsBearerQosSessionAttributes,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIQosCallback, MethodIQosCallbackOnQosEpsBearerSessionAvailable)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIQosCallback+"."+MethodIQosCallbackOnQosEpsBearerSessionAvailable, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/QosSession;", "Landroid/telephony/data/EpsBearerQosSessionAttributes;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIQosCallback+"."+MethodIQosCallbackOnQosEpsBearerSessionAvailable, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -62,13 +70,7 @@ func (p *QosCallbackProxy) OnQosEpsBearerSessionAvailable(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIQosCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIQosCallback, MethodIQosCallbackOnQosEpsBearerSessionAvailable)
-	_compiledDescs := []string{
-		"Landroid/net/QosSession;",
-		"Landroid/telephony/data/EpsBearerQosSessionAttributes;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := session.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -78,11 +80,10 @@ func (p *QosCallbackProxy) OnQosEpsBearerSessionAvailable(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIQosCallback+"."+MethodIQosCallbackOnQosEpsBearerSessionAvailable, _di, _err)
 				}
 			case 0:
@@ -98,13 +99,7 @@ func (p *QosCallbackProxy) OnQosEpsBearerSessionAvailable(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQosCallback, MethodIQosCallbackOnQosEpsBearerSessionAvailable)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQosCallback, MethodIQosCallbackOnQosEpsBearerSessionAvailable, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -121,6 +116,14 @@ func (p *QosCallbackProxy) OnNrQosSessionAvailable(
 	session QosSession,
 	attributes data.NrQosSessionAttributes,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIQosCallback, MethodIQosCallbackOnNrQosSessionAvailable)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIQosCallback+"."+MethodIQosCallbackOnNrQosSessionAvailable, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/QosSession;", "Landroid/telephony/data/NrQosSessionAttributes;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIQosCallback+"."+MethodIQosCallbackOnNrQosSessionAvailable, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -128,13 +131,7 @@ func (p *QosCallbackProxy) OnNrQosSessionAvailable(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIQosCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIQosCallback, MethodIQosCallbackOnNrQosSessionAvailable)
-	_compiledDescs := []string{
-		"Landroid/net/QosSession;",
-		"Landroid/telephony/data/NrQosSessionAttributes;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := session.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -144,11 +141,10 @@ func (p *QosCallbackProxy) OnNrQosSessionAvailable(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIQosCallback+"."+MethodIQosCallbackOnNrQosSessionAvailable, _di, _err)
 				}
 			case 0:
@@ -164,13 +160,7 @@ func (p *QosCallbackProxy) OnNrQosSessionAvailable(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQosCallback, MethodIQosCallbackOnNrQosSessionAvailable)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQosCallback, MethodIQosCallbackOnNrQosSessionAvailable, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -186,6 +176,14 @@ func (p *QosCallbackProxy) OnQosSessionLost(
 	ctx context.Context,
 	session QosSession,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIQosCallback, MethodIQosCallbackOnQosSessionLost)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIQosCallback+"."+MethodIQosCallbackOnQosSessionLost, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/QosSession;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIQosCallback+"."+MethodIQosCallbackOnQosSessionLost, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -193,22 +191,16 @@ func (p *QosCallbackProxy) OnQosSessionLost(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIQosCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIQosCallback, MethodIQosCallbackOnQosSessionLost)
-	_compiledDescs := []string{
-		"Landroid/net/QosSession;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := session.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIQosCallback+"."+MethodIQosCallbackOnQosSessionLost, _di, _err)
 				}
 			case 0:
@@ -219,13 +211,7 @@ func (p *QosCallbackProxy) OnQosSessionLost(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQosCallback, MethodIQosCallbackOnQosSessionLost)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQosCallback, MethodIQosCallbackOnQosSessionLost, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -241,6 +227,14 @@ func (p *QosCallbackProxy) OnError(
 	ctx context.Context,
 	type_ int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIQosCallback, MethodIQosCallbackOnError)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIQosCallback+"."+MethodIQosCallbackOnError, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIQosCallback+"."+MethodIQosCallbackOnError, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -248,19 +242,13 @@ func (p *QosCallbackProxy) OnError(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIQosCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIQosCallback, MethodIQosCallbackOnError)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(type_)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIQosCallback+"."+MethodIQosCallbackOnError, _di, _err)
 				}
 			case 0:
@@ -268,13 +256,7 @@ func (p *QosCallbackProxy) OnError(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQosCallback, MethodIQosCallbackOnError)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQosCallback, MethodIQosCallbackOnError, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -294,9 +276,37 @@ type QosCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*QosCallbackStub)(nil)
+var _ binder.MethodResolver = (*QosCallbackStub)(nil)
 
 func (s *QosCallbackStub) Descriptor() string {
 	return DescriptorIQosCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*QosCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIQosCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIQosCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIQosCallbackOnQosEpsBearerSessionAvailable:
+		return binder.MethodMetadata{Code: TransactionIQosCallbackOnQosEpsBearerSessionAvailable, Signature: []string{"Landroid/net/QosSession;", "Landroid/telephony/data/EpsBearerQosSessionAttributes;"}}, nil
+	case MethodIQosCallbackOnNrQosSessionAvailable:
+		return binder.MethodMetadata{Code: TransactionIQosCallbackOnNrQosSessionAvailable, Signature: []string{"Landroid/net/QosSession;", "Landroid/telephony/data/NrQosSessionAttributes;"}}, nil
+	case MethodIQosCallbackOnQosSessionLost:
+		return binder.MethodMetadata{Code: TransactionIQosCallbackOnQosSessionLost, Signature: []string{"Landroid/net/QosSession;"}}, nil
+	case MethodIQosCallbackOnError:
+		return binder.MethodMetadata{Code: TransactionIQosCallbackOnError, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *QosCallbackStub) OnTransaction(

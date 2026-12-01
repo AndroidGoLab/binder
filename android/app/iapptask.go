@@ -57,6 +57,14 @@ var _ IAppTask = (*AppTaskProxy)(nil)
 func (p *AppTaskProxy) FinishAndRemoveTask(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppTask, MethodIAppTaskFinishAndRemoveTask)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAppTask+"."+MethodIAppTaskFinishAndRemoveTask, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAppTask+"."+MethodIAppTaskFinishAndRemoveTask, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -64,13 +72,18 @@ func (p *AppTaskProxy) FinishAndRemoveTask(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAppTask)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppTask, MethodIAppTaskFinishAndRemoveTask)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppTask, MethodIAppTaskFinishAndRemoveTask, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppTask+"."+MethodIAppTaskFinishAndRemoveTask, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -96,6 +109,14 @@ func (p *AppTaskProxy) FinishAndRemoveTask(
 func (p *AppTaskProxy) GetTaskInfo(
 	ctx context.Context,
 ) (_result ActivityManagerRecentTaskInfo, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppTask, MethodIAppTaskGetTaskInfo)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAppTask+"."+MethodIAppTaskGetTaskInfo, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAppTask+"."+MethodIAppTaskGetTaskInfo, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -103,13 +124,18 @@ func (p *AppTaskProxy) GetTaskInfo(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAppTask)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppTask, MethodIAppTaskGetTaskInfo)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppTask, MethodIAppTaskGetTaskInfo, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppTask+"."+MethodIAppTaskGetTaskInfo, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -146,6 +172,15 @@ func (p *AppTaskProxy) MoveToFront(
 	ctx context.Context,
 	appThread IApplicationThread,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppTask, MethodIAppTaskMoveToFront)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAppTask+"."+MethodIAppTaskMoveToFront, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/IApplicationThread;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAppTask+"."+MethodIAppTaskMoveToFront, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -153,29 +188,21 @@ func (p *AppTaskProxy) MoveToFront(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppTask+"."+MethodIAppTaskMoveToFront, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAppTask)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppTask, MethodIAppTaskMoveToFront)
-	_compiledDescs := []string{
-		"Landroid/app/IApplicationThread;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(appThread), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppTask+"."+MethodIAppTaskMoveToFront, _di, _err)
 				}
 			case 0:
@@ -187,13 +214,7 @@ func (p *AppTaskProxy) MoveToFront(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppTask, MethodIAppTaskMoveToFront)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppTask, MethodIAppTaskMoveToFront, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -231,6 +252,15 @@ func (p *AppTaskProxy) StartActivity(
 	resolvedType string,
 	options os.Bundle,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppTask, MethodIAppTaskStartActivity)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAppTask+"."+MethodIAppTaskStartActivity, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Ljava/lang/String;", "Ljava/lang/String;", "Landroid/content/Intent;", "Ljava/lang/String;", "Landroid/os/Bundle;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAppTask+"."+MethodIAppTaskStartActivity, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -238,23 +268,12 @@ func (p *AppTaskProxy) StartActivity(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAppTask+"."+MethodIAppTaskStartActivity, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAppTask)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppTask, MethodIAppTaskStartActivity)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Landroid/content/Intent;",
-		"Ljava/lang/String;",
-		"Landroid/os/Bundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, whoThread, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
@@ -270,11 +289,10 @@ func (p *AppTaskProxy) StartActivity(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppTask+"."+MethodIAppTaskStartActivity, _di, _err)
 				}
 			case 0:
@@ -300,13 +318,7 @@ func (p *AppTaskProxy) StartActivity(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppTask, MethodIAppTaskStartActivity)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppTask, MethodIAppTaskStartActivity, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -346,6 +358,14 @@ func (p *AppTaskProxy) SetExcludeFromRecents(
 	ctx context.Context,
 	exclude bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppTask, MethodIAppTaskSetExcludeFromRecents)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAppTask+"."+MethodIAppTaskSetExcludeFromRecents, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAppTask+"."+MethodIAppTaskSetExcludeFromRecents, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -353,19 +373,13 @@ func (p *AppTaskProxy) SetExcludeFromRecents(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAppTask)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppTask, MethodIAppTaskSetExcludeFromRecents)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(exclude)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppTask+"."+MethodIAppTaskSetExcludeFromRecents, _di, _err)
 				}
 			case 0:
@@ -373,13 +387,7 @@ func (p *AppTaskProxy) SetExcludeFromRecents(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppTask, MethodIAppTaskSetExcludeFromRecents)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppTask, MethodIAppTaskSetExcludeFromRecents, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -410,9 +418,39 @@ type AppTaskStub struct {
 }
 
 var _ binder.TransactionReceiver = (*AppTaskStub)(nil)
+var _ binder.MethodResolver = (*AppTaskStub)(nil)
 
 func (s *AppTaskStub) Descriptor() string {
 	return DescriptorIAppTask
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*AppTaskStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIAppTask {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIAppTask, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIAppTaskFinishAndRemoveTask:
+		return binder.MethodMetadata{Code: TransactionIAppTaskFinishAndRemoveTask, Signature: []string{}}, nil
+	case MethodIAppTaskGetTaskInfo:
+		return binder.MethodMetadata{Code: TransactionIAppTaskGetTaskInfo, Signature: []string{}}, nil
+	case MethodIAppTaskMoveToFront:
+		return binder.MethodMetadata{Code: TransactionIAppTaskMoveToFront, Signature: []string{"Landroid/app/IApplicationThread;", "Ljava/lang/String;"}}, nil
+	case MethodIAppTaskStartActivity:
+		return binder.MethodMetadata{Code: TransactionIAppTaskStartActivity, Signature: []string{"Landroid/os/IBinder;", "Ljava/lang/String;", "Ljava/lang/String;", "Landroid/content/Intent;", "Ljava/lang/String;", "Landroid/os/Bundle;"}}, nil
+	case MethodIAppTaskSetExcludeFromRecents:
+		return binder.MethodMetadata{Code: TransactionIAppTaskSetExcludeFromRecents, Signature: []string{"Z"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *AppTaskStub) OnTransaction(

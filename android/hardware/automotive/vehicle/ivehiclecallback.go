@@ -53,6 +53,14 @@ func (p *VehicleCallbackProxy) OnGetValues(
 	ctx context.Context,
 	responses GetValueResults,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIVehicleCallback, MethodIVehicleCallbackOnGetValues, binder.MethodMetadata{Code: TransactionIVehicleCallbackOnGetValues, Signature: []string{"Landroid/hardware/automotive/vehicle/GetValueResults;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVehicleCallback+"."+MethodIVehicleCallbackOnGetValues, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/automotive/vehicle/GetValueResults;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVehicleCallback+"."+MethodIVehicleCallbackOnGetValues, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -60,22 +68,16 @@ func (p *VehicleCallbackProxy) OnGetValues(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVehicleCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVehicleCallback, MethodIVehicleCallbackOnGetValues)
-	_compiledDescs := []string{
-		"Landroid/hardware/automotive/vehicle/GetValueResults;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := responses.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVehicleCallback+"."+MethodIVehicleCallbackOnGetValues, _di, _err)
 				}
 			case 0:
@@ -86,13 +88,7 @@ func (p *VehicleCallbackProxy) OnGetValues(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIVehicleCallback, MethodIVehicleCallbackOnGetValues, TransactionIVehicleCallbackOnGetValues)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVehicleCallback, MethodIVehicleCallbackOnGetValues, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -108,6 +104,14 @@ func (p *VehicleCallbackProxy) OnSetValues(
 	ctx context.Context,
 	responses SetValueResults,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIVehicleCallback, MethodIVehicleCallbackOnSetValues, binder.MethodMetadata{Code: TransactionIVehicleCallbackOnSetValues, Signature: []string{"Landroid/hardware/automotive/vehicle/SetValueResults;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVehicleCallback+"."+MethodIVehicleCallbackOnSetValues, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/automotive/vehicle/SetValueResults;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVehicleCallback+"."+MethodIVehicleCallbackOnSetValues, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -115,22 +119,16 @@ func (p *VehicleCallbackProxy) OnSetValues(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVehicleCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVehicleCallback, MethodIVehicleCallbackOnSetValues)
-	_compiledDescs := []string{
-		"Landroid/hardware/automotive/vehicle/SetValueResults;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := responses.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVehicleCallback+"."+MethodIVehicleCallbackOnSetValues, _di, _err)
 				}
 			case 0:
@@ -141,13 +139,7 @@ func (p *VehicleCallbackProxy) OnSetValues(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIVehicleCallback, MethodIVehicleCallbackOnSetValues, TransactionIVehicleCallbackOnSetValues)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVehicleCallback, MethodIVehicleCallbackOnSetValues, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -164,6 +156,14 @@ func (p *VehicleCallbackProxy) OnPropertyEvent(
 	propValues VehiclePropValues,
 	sharedMemoryFileCount int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIVehicleCallback, MethodIVehicleCallbackOnPropertyEvent, binder.MethodMetadata{Code: TransactionIVehicleCallbackOnPropertyEvent, Signature: []string{"Landroid/hardware/automotive/vehicle/VehiclePropValues;", "I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVehicleCallback+"."+MethodIVehicleCallbackOnPropertyEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/automotive/vehicle/VehiclePropValues;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVehicleCallback+"."+MethodIVehicleCallbackOnPropertyEvent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -171,24 +171,17 @@ func (p *VehicleCallbackProxy) OnPropertyEvent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVehicleCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVehicleCallback, MethodIVehicleCallbackOnPropertyEvent)
-	_compiledDescs := []string{
-		"Landroid/hardware/automotive/vehicle/VehiclePropValues;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := propValues.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(sharedMemoryFileCount)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVehicleCallback+"."+MethodIVehicleCallbackOnPropertyEvent, _di, _err)
 				}
 			case 0:
@@ -201,13 +194,7 @@ func (p *VehicleCallbackProxy) OnPropertyEvent(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIVehicleCallback, MethodIVehicleCallbackOnPropertyEvent, TransactionIVehicleCallbackOnPropertyEvent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVehicleCallback, MethodIVehicleCallbackOnPropertyEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -223,6 +210,14 @@ func (p *VehicleCallbackProxy) OnPropertySetError(
 	ctx context.Context,
 	errors VehiclePropErrors,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIVehicleCallback, MethodIVehicleCallbackOnPropertySetError, binder.MethodMetadata{Code: TransactionIVehicleCallbackOnPropertySetError, Signature: []string{"Landroid/hardware/automotive/vehicle/VehiclePropErrors;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVehicleCallback+"."+MethodIVehicleCallbackOnPropertySetError, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/automotive/vehicle/VehiclePropErrors;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVehicleCallback+"."+MethodIVehicleCallbackOnPropertySetError, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -230,22 +225,16 @@ func (p *VehicleCallbackProxy) OnPropertySetError(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVehicleCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVehicleCallback, MethodIVehicleCallbackOnPropertySetError)
-	_compiledDescs := []string{
-		"Landroid/hardware/automotive/vehicle/VehiclePropErrors;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := errors.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVehicleCallback+"."+MethodIVehicleCallbackOnPropertySetError, _di, _err)
 				}
 			case 0:
@@ -256,13 +245,7 @@ func (p *VehicleCallbackProxy) OnPropertySetError(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIVehicleCallback, MethodIVehicleCallbackOnPropertySetError, TransactionIVehicleCallbackOnPropertySetError)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVehicleCallback, MethodIVehicleCallbackOnPropertySetError, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -282,9 +265,37 @@ type VehicleCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*VehicleCallbackStub)(nil)
+var _ binder.MethodResolver = (*VehicleCallbackStub)(nil)
 
 func (s *VehicleCallbackStub) Descriptor() string {
 	return DescriptorIVehicleCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*VehicleCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIVehicleCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIVehicleCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIVehicleCallbackOnGetValues:
+		return binder.MethodMetadata{Code: TransactionIVehicleCallbackOnGetValues, Signature: []string{"Landroid/hardware/automotive/vehicle/GetValueResults;"}}, nil
+	case MethodIVehicleCallbackOnSetValues:
+		return binder.MethodMetadata{Code: TransactionIVehicleCallbackOnSetValues, Signature: []string{"Landroid/hardware/automotive/vehicle/SetValueResults;"}}, nil
+	case MethodIVehicleCallbackOnPropertyEvent:
+		return binder.MethodMetadata{Code: TransactionIVehicleCallbackOnPropertyEvent, Signature: []string{"Landroid/hardware/automotive/vehicle/VehiclePropValues;", "I"}}, nil
+	case MethodIVehicleCallbackOnPropertySetError:
+		return binder.MethodMetadata{Code: TransactionIVehicleCallbackOnPropertySetError, Signature: []string{"Landroid/hardware/automotive/vehicle/VehiclePropErrors;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *VehicleCallbackStub) OnTransaction(

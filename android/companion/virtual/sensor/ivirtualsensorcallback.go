@@ -57,27 +57,27 @@ func (p *VirtualSensorCallbackProxy) OnConfigurationChanged(
 	samplingPeriodMicros int32,
 	batchReportLatencyMicros int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVirtualSensorCallback, MethodIVirtualSensorCallbackOnConfigurationChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVirtualSensorCallback+"."+MethodIVirtualSensorCallbackOnConfigurationChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/companion/virtual/sensor/VirtualSensor;", "Z", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVirtualSensorCallback+"."+MethodIVirtualSensorCallbackOnConfigurationChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualSensorCallback+"."+MethodIVirtualSensorCallbackOnConfigurationChanged, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVirtualSensorCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualSensorCallback, MethodIVirtualSensorCallbackOnConfigurationChanged)
-	_compiledDescs := []string{
-		"Landroid/companion/virtual/sensor/VirtualSensor;",
-		"Z",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := sensor.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -86,11 +86,10 @@ func (p *VirtualSensorCallbackProxy) OnConfigurationChanged(
 		_data.WriteInt32(samplingPeriodMicros)
 		_data.WriteInt32(batchReportLatencyMicros)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualSensorCallback+"."+MethodIVirtualSensorCallbackOnConfigurationChanged, _di, _err)
 				}
 			case 0:
@@ -107,13 +106,7 @@ func (p *VirtualSensorCallbackProxy) OnConfigurationChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualSensorCallback, MethodIVirtualSensorCallbackOnConfigurationChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualSensorCallback, MethodIVirtualSensorCallbackOnConfigurationChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -130,6 +123,14 @@ func (p *VirtualSensorCallbackProxy) OnDirectChannelCreated(
 	channelHandle int32,
 	sharedMemory os.SharedMemory,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVirtualSensorCallback, MethodIVirtualSensorCallbackOnDirectChannelCreated)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVirtualSensorCallback+"."+MethodIVirtualSensorCallbackOnDirectChannelCreated, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/os/SharedMemory;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVirtualSensorCallback+"."+MethodIVirtualSensorCallbackOnDirectChannelCreated, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -137,24 +138,17 @@ func (p *VirtualSensorCallbackProxy) OnDirectChannelCreated(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVirtualSensorCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualSensorCallback, MethodIVirtualSensorCallbackOnDirectChannelCreated)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/os/SharedMemory;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(channelHandle)
 		_data.WriteInt32(1)
 		if _err := sharedMemory.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualSensorCallback+"."+MethodIVirtualSensorCallbackOnDirectChannelCreated, _di, _err)
 				}
 			case 0:
@@ -167,13 +161,7 @@ func (p *VirtualSensorCallbackProxy) OnDirectChannelCreated(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualSensorCallback, MethodIVirtualSensorCallbackOnDirectChannelCreated)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualSensorCallback, MethodIVirtualSensorCallbackOnDirectChannelCreated, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -189,6 +177,14 @@ func (p *VirtualSensorCallbackProxy) OnDirectChannelDestroyed(
 	ctx context.Context,
 	channelHandle int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVirtualSensorCallback, MethodIVirtualSensorCallbackOnDirectChannelDestroyed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVirtualSensorCallback+"."+MethodIVirtualSensorCallbackOnDirectChannelDestroyed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVirtualSensorCallback+"."+MethodIVirtualSensorCallbackOnDirectChannelDestroyed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -196,19 +192,13 @@ func (p *VirtualSensorCallbackProxy) OnDirectChannelDestroyed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVirtualSensorCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualSensorCallback, MethodIVirtualSensorCallbackOnDirectChannelDestroyed)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(channelHandle)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualSensorCallback+"."+MethodIVirtualSensorCallbackOnDirectChannelDestroyed, _di, _err)
 				}
 			case 0:
@@ -216,13 +206,7 @@ func (p *VirtualSensorCallbackProxy) OnDirectChannelDestroyed(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualSensorCallback, MethodIVirtualSensorCallbackOnDirectChannelDestroyed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualSensorCallback, MethodIVirtualSensorCallbackOnDirectChannelDestroyed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -241,27 +225,27 @@ func (p *VirtualSensorCallbackProxy) OnDirectChannelConfigured(
 	rateLevel int32,
 	reportToken int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVirtualSensorCallback, MethodIVirtualSensorCallbackOnDirectChannelConfigured)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVirtualSensorCallback+"."+MethodIVirtualSensorCallbackOnDirectChannelConfigured, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/companion/virtual/sensor/VirtualSensor;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVirtualSensorCallback+"."+MethodIVirtualSensorCallbackOnDirectChannelConfigured, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualSensorCallback+"."+MethodIVirtualSensorCallbackOnDirectChannelConfigured, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVirtualSensorCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualSensorCallback, MethodIVirtualSensorCallbackOnDirectChannelConfigured)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/companion/virtual/sensor/VirtualSensor;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(channelHandle)
 		_data.WriteInt32(1)
 		if _err := sensor.MarshalParcel(ctx, _data); _err != nil {
@@ -270,11 +254,10 @@ func (p *VirtualSensorCallbackProxy) OnDirectChannelConfigured(
 		_data.WriteInt32(rateLevel)
 		_data.WriteInt32(reportToken)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualSensorCallback+"."+MethodIVirtualSensorCallbackOnDirectChannelConfigured, _di, _err)
 				}
 			case 0:
@@ -291,13 +274,7 @@ func (p *VirtualSensorCallbackProxy) OnDirectChannelConfigured(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualSensorCallback, MethodIVirtualSensorCallbackOnDirectChannelConfigured)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualSensorCallback, MethodIVirtualSensorCallbackOnDirectChannelConfigured, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -317,9 +294,37 @@ type VirtualSensorCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*VirtualSensorCallbackStub)(nil)
+var _ binder.MethodResolver = (*VirtualSensorCallbackStub)(nil)
 
 func (s *VirtualSensorCallbackStub) Descriptor() string {
 	return DescriptorIVirtualSensorCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*VirtualSensorCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIVirtualSensorCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIVirtualSensorCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIVirtualSensorCallbackOnConfigurationChanged:
+		return binder.MethodMetadata{Code: TransactionIVirtualSensorCallbackOnConfigurationChanged, Signature: []string{"Landroid/companion/virtual/sensor/VirtualSensor;", "Z", "I", "I"}}, nil
+	case MethodIVirtualSensorCallbackOnDirectChannelCreated:
+		return binder.MethodMetadata{Code: TransactionIVirtualSensorCallbackOnDirectChannelCreated, Signature: []string{"I", "Landroid/os/SharedMemory;"}}, nil
+	case MethodIVirtualSensorCallbackOnDirectChannelDestroyed:
+		return binder.MethodMetadata{Code: TransactionIVirtualSensorCallbackOnDirectChannelDestroyed, Signature: []string{"I"}}, nil
+	case MethodIVirtualSensorCallbackOnDirectChannelConfigured:
+		return binder.MethodMetadata{Code: TransactionIVirtualSensorCallbackOnDirectChannelConfigured, Signature: []string{"I", "Landroid/companion/virtual/sensor/VirtualSensor;", "I", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *VirtualSensorCallbackStub) OnTransaction(

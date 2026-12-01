@@ -54,25 +54,27 @@ func (p *ControlsSubscriberProxy) OnSubscribe(
 	token binder.IBinder,
 	cs IControlsSubscription,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIControlsSubscriber, MethodIControlsSubscriberOnSubscribe)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIControlsSubscriber+"."+MethodIControlsSubscriberOnSubscribe, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/service/controls/IControlsSubscription;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIControlsSubscriber+"."+MethodIControlsSubscriberOnSubscribe, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIControlsSubscriber+"."+MethodIControlsSubscriberOnSubscribe, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIControlsSubscriber)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIControlsSubscriber, MethodIControlsSubscriberOnSubscribe)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"Landroid/service/controls/IControlsSubscription;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -80,11 +82,10 @@ func (p *ControlsSubscriberProxy) OnSubscribe(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIControlsSubscriber+"."+MethodIControlsSubscriberOnSubscribe, _di, _err)
 				}
 			case 0:
@@ -98,13 +99,7 @@ func (p *ControlsSubscriberProxy) OnSubscribe(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIControlsSubscriber, MethodIControlsSubscriberOnSubscribe)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIControlsSubscriber, MethodIControlsSubscriberOnSubscribe, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -121,25 +116,27 @@ func (p *ControlsSubscriberProxy) OnNext(
 	token binder.IBinder,
 	c Control,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIControlsSubscriber, MethodIControlsSubscriberOnNext)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIControlsSubscriber+"."+MethodIControlsSubscriberOnNext, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/service/controls/Control;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIControlsSubscriber+"."+MethodIControlsSubscriberOnNext, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIControlsSubscriber+"."+MethodIControlsSubscriberOnNext, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIControlsSubscriber)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIControlsSubscriber, MethodIControlsSubscriberOnNext)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"Landroid/service/controls/Control;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -148,11 +145,10 @@ func (p *ControlsSubscriberProxy) OnNext(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIControlsSubscriber+"."+MethodIControlsSubscriberOnNext, _di, _err)
 				}
 			case 0:
@@ -167,13 +163,7 @@ func (p *ControlsSubscriberProxy) OnNext(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIControlsSubscriber, MethodIControlsSubscriberOnNext)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIControlsSubscriber, MethodIControlsSubscriberOnNext, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -190,35 +180,36 @@ func (p *ControlsSubscriberProxy) OnError(
 	token binder.IBinder,
 	s_ string,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIControlsSubscriber, MethodIControlsSubscriberOnError)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIControlsSubscriber+"."+MethodIControlsSubscriberOnError, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIControlsSubscriber+"."+MethodIControlsSubscriberOnError, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIControlsSubscriber+"."+MethodIControlsSubscriberOnError, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIControlsSubscriber)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIControlsSubscriber, MethodIControlsSubscriberOnError)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteString16(s_)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIControlsSubscriber+"."+MethodIControlsSubscriberOnError, _di, _err)
 				}
 			case 0:
@@ -230,13 +221,7 @@ func (p *ControlsSubscriberProxy) OnError(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIControlsSubscriber, MethodIControlsSubscriberOnError)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIControlsSubscriber, MethodIControlsSubscriberOnError, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -252,33 +237,35 @@ func (p *ControlsSubscriberProxy) OnComplete(
 	ctx context.Context,
 	token binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIControlsSubscriber, MethodIControlsSubscriberOnComplete)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIControlsSubscriber+"."+MethodIControlsSubscriberOnComplete, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIControlsSubscriber+"."+MethodIControlsSubscriberOnComplete, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIControlsSubscriber+"."+MethodIControlsSubscriberOnComplete, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIControlsSubscriber)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIControlsSubscriber, MethodIControlsSubscriberOnComplete)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIControlsSubscriber+"."+MethodIControlsSubscriberOnComplete, _di, _err)
 				}
 			case 0:
@@ -288,13 +275,7 @@ func (p *ControlsSubscriberProxy) OnComplete(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIControlsSubscriber, MethodIControlsSubscriberOnComplete)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIControlsSubscriber, MethodIControlsSubscriberOnComplete, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -314,9 +295,37 @@ type ControlsSubscriberStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ControlsSubscriberStub)(nil)
+var _ binder.MethodResolver = (*ControlsSubscriberStub)(nil)
 
 func (s *ControlsSubscriberStub) Descriptor() string {
 	return DescriptorIControlsSubscriber
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ControlsSubscriberStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIControlsSubscriber {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIControlsSubscriber, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIControlsSubscriberOnSubscribe:
+		return binder.MethodMetadata{Code: TransactionIControlsSubscriberOnSubscribe, Signature: []string{"Landroid/os/IBinder;", "Landroid/service/controls/IControlsSubscription;"}}, nil
+	case MethodIControlsSubscriberOnNext:
+		return binder.MethodMetadata{Code: TransactionIControlsSubscriberOnNext, Signature: []string{"Landroid/os/IBinder;", "Landroid/service/controls/Control;"}}, nil
+	case MethodIControlsSubscriberOnError:
+		return binder.MethodMetadata{Code: TransactionIControlsSubscriberOnError, Signature: []string{"Landroid/os/IBinder;", "Ljava/lang/String;"}}, nil
+	case MethodIControlsSubscriberOnComplete:
+		return binder.MethodMetadata{Code: TransactionIControlsSubscriberOnComplete, Signature: []string{"Landroid/os/IBinder;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ControlsSubscriberStub) OnTransaction(

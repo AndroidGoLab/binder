@@ -57,6 +57,14 @@ func (p *ImsSmsListenerProxy) OnSendSmsResult(
 	reason int32,
 	networkErrorCode int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsSmsListener, MethodIImsSmsListenerOnSendSmsResult)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsSmsListener+"."+MethodIImsSmsListenerOnSendSmsResult, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "I", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsSmsListener+"."+MethodIImsSmsListenerOnSendSmsResult, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -64,27 +72,17 @@ func (p *ImsSmsListenerProxy) OnSendSmsResult(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsSmsListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsSmsListener, MethodIImsSmsListenerOnSendSmsResult)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"I",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(token)
 		_data.WriteInt32(messageRef)
 		_data.WriteInt32(status)
 		_data.WriteInt32(reason)
 		_data.WriteInt32(networkErrorCode)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsSmsListener+"."+MethodIImsSmsListenerOnSendSmsResult, _di, _err)
 				}
 			case 0:
@@ -100,13 +98,7 @@ func (p *ImsSmsListenerProxy) OnSendSmsResult(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsSmsListener, MethodIImsSmsListenerOnSendSmsResult)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsSmsListener, MethodIImsSmsListenerOnSendSmsResult, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -124,6 +116,14 @@ func (p *ImsSmsListenerProxy) OnSmsStatusReportReceived(
 	format string,
 	pdu []byte,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsSmsListener, MethodIImsSmsListenerOnSmsStatusReportReceived)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsSmsListener+"."+MethodIImsSmsListenerOnSmsStatusReportReceived, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsSmsListener+"."+MethodIImsSmsListenerOnSmsStatusReportReceived, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -131,23 +131,15 @@ func (p *ImsSmsListenerProxy) OnSmsStatusReportReceived(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsSmsListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsSmsListener, MethodIImsSmsListenerOnSmsStatusReportReceived)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(token)
 		_data.WriteString16(format)
 		_data.WriteByteArray(pdu)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsSmsListener+"."+MethodIImsSmsListenerOnSmsStatusReportReceived, _di, _err)
 				}
 			case 0:
@@ -159,13 +151,7 @@ func (p *ImsSmsListenerProxy) OnSmsStatusReportReceived(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsSmsListener, MethodIImsSmsListenerOnSmsStatusReportReceived)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsSmsListener, MethodIImsSmsListenerOnSmsStatusReportReceived, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -183,6 +169,14 @@ func (p *ImsSmsListenerProxy) OnSmsReceived(
 	format string,
 	pdu []byte,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsSmsListener, MethodIImsSmsListenerOnSmsReceived)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsSmsListener+"."+MethodIImsSmsListenerOnSmsReceived, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsSmsListener+"."+MethodIImsSmsListenerOnSmsReceived, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -190,23 +184,15 @@ func (p *ImsSmsListenerProxy) OnSmsReceived(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsSmsListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsSmsListener, MethodIImsSmsListenerOnSmsReceived)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(token)
 		_data.WriteString16(format)
 		_data.WriteByteArray(pdu)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsSmsListener+"."+MethodIImsSmsListenerOnSmsReceived, _di, _err)
 				}
 			case 0:
@@ -218,13 +204,7 @@ func (p *ImsSmsListenerProxy) OnSmsReceived(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsSmsListener, MethodIImsSmsListenerOnSmsReceived)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsSmsListener, MethodIImsSmsListenerOnSmsReceived, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -242,6 +222,14 @@ func (p *ImsSmsListenerProxy) OnMemoryAvailableResult(
 	status int32,
 	networkErrorCode int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsSmsListener, MethodIImsSmsListenerOnMemoryAvailableResult)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsSmsListener+"."+MethodIImsSmsListenerOnMemoryAvailableResult, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsSmsListener+"."+MethodIImsSmsListenerOnMemoryAvailableResult, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -249,23 +237,15 @@ func (p *ImsSmsListenerProxy) OnMemoryAvailableResult(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsSmsListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsSmsListener, MethodIImsSmsListenerOnMemoryAvailableResult)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(token)
 		_data.WriteInt32(status)
 		_data.WriteInt32(networkErrorCode)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsSmsListener+"."+MethodIImsSmsListenerOnMemoryAvailableResult, _di, _err)
 				}
 			case 0:
@@ -277,13 +257,7 @@ func (p *ImsSmsListenerProxy) OnMemoryAvailableResult(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsSmsListener, MethodIImsSmsListenerOnMemoryAvailableResult)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsSmsListener, MethodIImsSmsListenerOnMemoryAvailableResult, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -303,9 +277,37 @@ type ImsSmsListenerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ImsSmsListenerStub)(nil)
+var _ binder.MethodResolver = (*ImsSmsListenerStub)(nil)
 
 func (s *ImsSmsListenerStub) Descriptor() string {
 	return DescriptorIImsSmsListener
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ImsSmsListenerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIImsSmsListener {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIImsSmsListener, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIImsSmsListenerOnSendSmsResult:
+		return binder.MethodMetadata{Code: TransactionIImsSmsListenerOnSendSmsResult, Signature: []string{"I", "I", "I", "I", "I"}}, nil
+	case MethodIImsSmsListenerOnSmsStatusReportReceived:
+		return binder.MethodMetadata{Code: TransactionIImsSmsListenerOnSmsStatusReportReceived, Signature: []string{"I", "Ljava/lang/String;", "[B"}}, nil
+	case MethodIImsSmsListenerOnSmsReceived:
+		return binder.MethodMetadata{Code: TransactionIImsSmsListenerOnSmsReceived, Signature: []string{"I", "Ljava/lang/String;", "[B"}}, nil
+	case MethodIImsSmsListenerOnMemoryAvailableResult:
+		return binder.MethodMetadata{Code: TransactionIImsSmsListenerOnMemoryAvailableResult, Signature: []string{"I", "I", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ImsSmsListenerStub) OnTransaction(

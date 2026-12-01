@@ -56,6 +56,14 @@ var _ IBinaryTransparencyService = (*BinaryTransparencyServiceProxy)(nil)
 func (p *BinaryTransparencyServiceProxy) GetSignedImageInfo(
 	ctx context.Context,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBinaryTransparencyService, MethodIBinaryTransparencyServiceGetSignedImageInfo)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceGetSignedImageInfo, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceGetSignedImageInfo, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -63,13 +71,18 @@ func (p *BinaryTransparencyServiceProxy) GetSignedImageInfo(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBinaryTransparencyService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBinaryTransparencyService, MethodIBinaryTransparencyServiceGetSignedImageInfo)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBinaryTransparencyService, MethodIBinaryTransparencyServiceGetSignedImageInfo, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceGetSignedImageInfo, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -100,6 +113,14 @@ func (p *BinaryTransparencyServiceProxy) GetSignedImageInfo(
 func (p *BinaryTransparencyServiceProxy) RecordMeasurementsForAllPackages(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBinaryTransparencyService, MethodIBinaryTransparencyServiceRecordMeasurementsForAllPackages)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceRecordMeasurementsForAllPackages, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceRecordMeasurementsForAllPackages, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -107,13 +128,18 @@ func (p *BinaryTransparencyServiceProxy) RecordMeasurementsForAllPackages(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBinaryTransparencyService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBinaryTransparencyService, MethodIBinaryTransparencyServiceRecordMeasurementsForAllPackages)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBinaryTransparencyService, MethodIBinaryTransparencyServiceRecordMeasurementsForAllPackages, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceRecordMeasurementsForAllPackages, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -140,6 +166,14 @@ func (p *BinaryTransparencyServiceProxy) CollectAllApexInfo(
 	ctx context.Context,
 	includeTestOnly bool,
 ) (_result []IBinaryTransparencyServiceApexInfo, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBinaryTransparencyService, MethodIBinaryTransparencyServiceCollectAllApexInfo)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllApexInfo, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllApexInfo, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -147,19 +181,13 @@ func (p *BinaryTransparencyServiceProxy) CollectAllApexInfo(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBinaryTransparencyService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBinaryTransparencyService, MethodIBinaryTransparencyServiceCollectAllApexInfo)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(includeTestOnly)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllApexInfo, _di, _err)
 				}
 			case 0:
@@ -167,13 +195,7 @@ func (p *BinaryTransparencyServiceProxy) CollectAllApexInfo(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBinaryTransparencyService, MethodIBinaryTransparencyServiceCollectAllApexInfo)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBinaryTransparencyService, MethodIBinaryTransparencyServiceCollectAllApexInfo, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -223,34 +245,36 @@ func (p *BinaryTransparencyServiceProxy) CollectAllUpdatedPreloadInfo(
 	ctx context.Context,
 	packagesToSkip types.Bundle,
 ) (_result []IBinaryTransparencyServiceAppInfo, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBinaryTransparencyService, MethodIBinaryTransparencyServiceCollectAllUpdatedPreloadInfo)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllUpdatedPreloadInfo, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/Bundle;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllUpdatedPreloadInfo, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllUpdatedPreloadInfo, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBinaryTransparencyService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBinaryTransparencyService, MethodIBinaryTransparencyServiceCollectAllUpdatedPreloadInfo)
-	_compiledDescs := []string{
-		"Landroid/os/Bundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := packagesToSkip.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllUpdatedPreloadInfo, _di, _err)
 				}
 			case 0:
@@ -261,13 +285,7 @@ func (p *BinaryTransparencyServiceProxy) CollectAllUpdatedPreloadInfo(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBinaryTransparencyService, MethodIBinaryTransparencyServiceCollectAllUpdatedPreloadInfo)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBinaryTransparencyService, MethodIBinaryTransparencyServiceCollectAllUpdatedPreloadInfo, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -325,34 +343,36 @@ func (p *BinaryTransparencyServiceProxy) CollectAllSilentInstalledMbaInfo(
 	ctx context.Context,
 	packagesToSkip types.Bundle,
 ) (_result []IBinaryTransparencyServiceAppInfo, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBinaryTransparencyService, MethodIBinaryTransparencyServiceCollectAllSilentInstalledMbaInfo)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllSilentInstalledMbaInfo, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/Bundle;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllSilentInstalledMbaInfo, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllSilentInstalledMbaInfo, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBinaryTransparencyService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBinaryTransparencyService, MethodIBinaryTransparencyServiceCollectAllSilentInstalledMbaInfo)
-	_compiledDescs := []string{
-		"Landroid/os/Bundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := packagesToSkip.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBinaryTransparencyService+"."+MethodIBinaryTransparencyServiceCollectAllSilentInstalledMbaInfo, _di, _err)
 				}
 			case 0:
@@ -363,13 +383,7 @@ func (p *BinaryTransparencyServiceProxy) CollectAllSilentInstalledMbaInfo(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBinaryTransparencyService, MethodIBinaryTransparencyServiceCollectAllSilentInstalledMbaInfo)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBinaryTransparencyService, MethodIBinaryTransparencyServiceCollectAllSilentInstalledMbaInfo, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -431,9 +445,39 @@ type BinaryTransparencyServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*BinaryTransparencyServiceStub)(nil)
+var _ binder.MethodResolver = (*BinaryTransparencyServiceStub)(nil)
 
 func (s *BinaryTransparencyServiceStub) Descriptor() string {
 	return DescriptorIBinaryTransparencyService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*BinaryTransparencyServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIBinaryTransparencyService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIBinaryTransparencyService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIBinaryTransparencyServiceGetSignedImageInfo:
+		return binder.MethodMetadata{Code: TransactionIBinaryTransparencyServiceGetSignedImageInfo, Signature: []string{}}, nil
+	case MethodIBinaryTransparencyServiceRecordMeasurementsForAllPackages:
+		return binder.MethodMetadata{Code: TransactionIBinaryTransparencyServiceRecordMeasurementsForAllPackages, Signature: []string{}}, nil
+	case MethodIBinaryTransparencyServiceCollectAllApexInfo:
+		return binder.MethodMetadata{Code: TransactionIBinaryTransparencyServiceCollectAllApexInfo, Signature: []string{"Z"}}, nil
+	case MethodIBinaryTransparencyServiceCollectAllUpdatedPreloadInfo:
+		return binder.MethodMetadata{Code: TransactionIBinaryTransparencyServiceCollectAllUpdatedPreloadInfo, Signature: []string{"Landroid/os/Bundle;"}}, nil
+	case MethodIBinaryTransparencyServiceCollectAllSilentInstalledMbaInfo:
+		return binder.MethodMetadata{Code: TransactionIBinaryTransparencyServiceCollectAllSilentInstalledMbaInfo, Signature: []string{"Landroid/os/Bundle;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *BinaryTransparencyServiceStub) OnTransaction(

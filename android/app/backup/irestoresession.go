@@ -57,25 +57,27 @@ func (p *RestoreSessionProxy) GetAvailableRestoreSets(
 	observer IRestoreObserver,
 	monitor IBackupManagerMonitor,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRestoreSession, MethodIRestoreSessionGetAvailableRestoreSets)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRestoreSession+"."+MethodIRestoreSessionGetAvailableRestoreSets, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/backup/IRestoreObserver;", "Landroid/app/backup/IBackupManagerMonitor;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIRestoreSession+"."+MethodIRestoreSessionGetAvailableRestoreSets, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRestoreSession+"."+MethodIRestoreSessionGetAvailableRestoreSets, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRestoreSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRestoreSession, MethodIRestoreSessionGetAvailableRestoreSets)
-	_compiledDescs := []string{
-		"Landroid/app/backup/IRestoreObserver;",
-		"Landroid/app/backup/IBackupManagerMonitor;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
@@ -83,11 +85,10 @@ func (p *RestoreSessionProxy) GetAvailableRestoreSets(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRestoreSession+"."+MethodIRestoreSessionGetAvailableRestoreSets, _di, _err)
 				}
 			case 0:
@@ -101,13 +102,7 @@ func (p *RestoreSessionProxy) GetAvailableRestoreSets(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRestoreSession, MethodIRestoreSessionGetAvailableRestoreSets)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRestoreSession, MethodIRestoreSessionGetAvailableRestoreSets, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -149,26 +144,27 @@ func (p *RestoreSessionProxy) RestoreAll(
 	observer IRestoreObserver,
 	monitor IBackupManagerMonitor,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRestoreSession, MethodIRestoreSessionRestoreAll)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRestoreSession+"."+MethodIRestoreSessionRestoreAll, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "Landroid/app/backup/IRestoreObserver;", "Landroid/app/backup/IBackupManagerMonitor;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIRestoreSession+"."+MethodIRestoreSessionRestoreAll, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRestoreSession+"."+MethodIRestoreSessionRestoreAll, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRestoreSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRestoreSession, MethodIRestoreSessionRestoreAll)
-	_compiledDescs := []string{
-		"J",
-		"Landroid/app/backup/IRestoreObserver;",
-		"Landroid/app/backup/IBackupManagerMonitor;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(token)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
 			return _result, _err
@@ -177,11 +173,10 @@ func (p *RestoreSessionProxy) RestoreAll(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRestoreSession+"."+MethodIRestoreSessionRestoreAll, _di, _err)
 				}
 			case 0:
@@ -197,13 +192,7 @@ func (p *RestoreSessionProxy) RestoreAll(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRestoreSession, MethodIRestoreSessionRestoreAll)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRestoreSession, MethodIRestoreSessionRestoreAll, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -246,27 +235,27 @@ func (p *RestoreSessionProxy) RestorePackages(
 	packages []string,
 	monitor IBackupManagerMonitor,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRestoreSession, MethodIRestoreSessionRestorePackages)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRestoreSession+"."+MethodIRestoreSessionRestorePackages, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "Landroid/app/backup/IRestoreObserver;", "[Ljava/lang/String;", "Landroid/app/backup/IBackupManagerMonitor;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIRestoreSession+"."+MethodIRestoreSessionRestorePackages, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRestoreSession+"."+MethodIRestoreSessionRestorePackages, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRestoreSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRestoreSession, MethodIRestoreSessionRestorePackages)
-	_compiledDescs := []string{
-		"J",
-		"Landroid/app/backup/IRestoreObserver;",
-		"[Ljava/lang/String;",
-		"Landroid/app/backup/IBackupManagerMonitor;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(token)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
 			return _result, _err
@@ -283,11 +272,10 @@ func (p *RestoreSessionProxy) RestorePackages(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRestoreSession+"."+MethodIRestoreSessionRestorePackages, _di, _err)
 				}
 			case 0:
@@ -312,13 +300,7 @@ func (p *RestoreSessionProxy) RestorePackages(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRestoreSession, MethodIRestoreSessionRestorePackages)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRestoreSession, MethodIRestoreSessionRestorePackages, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -360,26 +342,27 @@ func (p *RestoreSessionProxy) RestorePackage(
 	observer IRestoreObserver,
 	monitor IBackupManagerMonitor,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRestoreSession, MethodIRestoreSessionRestorePackage)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRestoreSession+"."+MethodIRestoreSessionRestorePackage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/app/backup/IRestoreObserver;", "Landroid/app/backup/IBackupManagerMonitor;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIRestoreSession+"."+MethodIRestoreSessionRestorePackage, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRestoreSession+"."+MethodIRestoreSessionRestorePackage, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRestoreSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRestoreSession, MethodIRestoreSessionRestorePackage)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/app/backup/IRestoreObserver;",
-		"Landroid/app/backup/IBackupManagerMonitor;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
 			return _result, _err
@@ -388,11 +371,10 @@ func (p *RestoreSessionProxy) RestorePackage(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRestoreSession+"."+MethodIRestoreSessionRestorePackage, _di, _err)
 				}
 			case 0:
@@ -408,13 +390,7 @@ func (p *RestoreSessionProxy) RestorePackage(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRestoreSession, MethodIRestoreSessionRestorePackage)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRestoreSession, MethodIRestoreSessionRestorePackage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -453,6 +429,14 @@ func (p *RestoreSessionProxy) RestorePackage(
 func (p *RestoreSessionProxy) EndRestoreSession(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRestoreSession, MethodIRestoreSessionEndRestoreSession)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRestoreSession+"."+MethodIRestoreSessionEndRestoreSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRestoreSession+"."+MethodIRestoreSessionEndRestoreSession, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -460,13 +444,18 @@ func (p *RestoreSessionProxy) EndRestoreSession(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRestoreSession)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRestoreSession, MethodIRestoreSessionEndRestoreSession)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRestoreSession, MethodIRestoreSessionEndRestoreSession, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRestoreSession+"."+MethodIRestoreSessionEndRestoreSession, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -497,9 +486,39 @@ type RestoreSessionStub struct {
 }
 
 var _ binder.TransactionReceiver = (*RestoreSessionStub)(nil)
+var _ binder.MethodResolver = (*RestoreSessionStub)(nil)
 
 func (s *RestoreSessionStub) Descriptor() string {
 	return DescriptorIRestoreSession
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*RestoreSessionStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIRestoreSession {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIRestoreSession, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIRestoreSessionGetAvailableRestoreSets:
+		return binder.MethodMetadata{Code: TransactionIRestoreSessionGetAvailableRestoreSets, Signature: []string{"Landroid/app/backup/IRestoreObserver;", "Landroid/app/backup/IBackupManagerMonitor;"}}, nil
+	case MethodIRestoreSessionRestoreAll:
+		return binder.MethodMetadata{Code: TransactionIRestoreSessionRestoreAll, Signature: []string{"J", "Landroid/app/backup/IRestoreObserver;", "Landroid/app/backup/IBackupManagerMonitor;"}}, nil
+	case MethodIRestoreSessionRestorePackages:
+		return binder.MethodMetadata{Code: TransactionIRestoreSessionRestorePackages, Signature: []string{"J", "Landroid/app/backup/IRestoreObserver;", "[Ljava/lang/String;", "Landroid/app/backup/IBackupManagerMonitor;"}}, nil
+	case MethodIRestoreSessionRestorePackage:
+		return binder.MethodMetadata{Code: TransactionIRestoreSessionRestorePackage, Signature: []string{"Ljava/lang/String;", "Landroid/app/backup/IRestoreObserver;", "Landroid/app/backup/IBackupManagerMonitor;"}}, nil
+	case MethodIRestoreSessionEndRestoreSession:
+		return binder.MethodMetadata{Code: TransactionIRestoreSessionEndRestoreSession, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *RestoreSessionStub) OnTransaction(

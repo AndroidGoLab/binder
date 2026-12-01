@@ -45,6 +45,14 @@ func (p *SurfacePackageResultCallbackProxy) OnResult(
 	ctx context.Context,
 	result view.SurfaceControlViewHostSurfacePackage,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISurfacePackageResultCallback, MethodISurfacePackageResultCallbackOnResult)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISurfacePackageResultCallback+"."+MethodISurfacePackageResultCallbackOnResult, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/SurfaceControlViewHost$SurfacePackage;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISurfacePackageResultCallback+"."+MethodISurfacePackageResultCallbackOnResult, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -52,22 +60,16 @@ func (p *SurfacePackageResultCallbackProxy) OnResult(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISurfacePackageResultCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISurfacePackageResultCallback, MethodISurfacePackageResultCallbackOnResult)
-	_compiledDescs := []string{
-		"Landroid/view/SurfaceControlViewHost$SurfacePackage;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := result.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfacePackageResultCallback+"."+MethodISurfacePackageResultCallbackOnResult, _di, _err)
 				}
 			case 0:
@@ -78,13 +80,7 @@ func (p *SurfacePackageResultCallbackProxy) OnResult(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfacePackageResultCallback, MethodISurfacePackageResultCallbackOnResult)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfacePackageResultCallback, MethodISurfacePackageResultCallbackOnResult, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -104,9 +100,31 @@ type SurfacePackageResultCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SurfacePackageResultCallbackStub)(nil)
+var _ binder.MethodResolver = (*SurfacePackageResultCallbackStub)(nil)
 
 func (s *SurfacePackageResultCallbackStub) Descriptor() string {
 	return DescriptorISurfacePackageResultCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SurfacePackageResultCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISurfacePackageResultCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISurfacePackageResultCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISurfacePackageResultCallbackOnResult:
+		return binder.MethodMetadata{Code: TransactionISurfacePackageResultCallbackOnResult, Signature: []string{"Landroid/view/SurfaceControlViewHost$SurfacePackage;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SurfacePackageResultCallbackStub) OnTransaction(

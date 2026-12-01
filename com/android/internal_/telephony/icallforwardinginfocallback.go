@@ -48,6 +48,14 @@ func (p *CallForwardingInfoCallbackProxy) OnCallForwardingInfoAvailable(
 	ctx context.Context,
 	info androidTelephony.CallForwardingInfo,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICallForwardingInfoCallback, MethodICallForwardingInfoCallbackOnCallForwardingInfoAvailable)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICallForwardingInfoCallback+"."+MethodICallForwardingInfoCallbackOnCallForwardingInfoAvailable, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/CallForwardingInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICallForwardingInfoCallback+"."+MethodICallForwardingInfoCallbackOnCallForwardingInfoAvailable, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -55,22 +63,16 @@ func (p *CallForwardingInfoCallbackProxy) OnCallForwardingInfoAvailable(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICallForwardingInfoCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICallForwardingInfoCallback, MethodICallForwardingInfoCallbackOnCallForwardingInfoAvailable)
-	_compiledDescs := []string{
-		"Landroid/telephony/CallForwardingInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICallForwardingInfoCallback+"."+MethodICallForwardingInfoCallbackOnCallForwardingInfoAvailable, _di, _err)
 				}
 			case 0:
@@ -81,13 +83,7 @@ func (p *CallForwardingInfoCallbackProxy) OnCallForwardingInfoAvailable(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallForwardingInfoCallback, MethodICallForwardingInfoCallbackOnCallForwardingInfoAvailable)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallForwardingInfoCallback, MethodICallForwardingInfoCallbackOnCallForwardingInfoAvailable, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -103,6 +99,14 @@ func (p *CallForwardingInfoCallbackProxy) OnError(
 	ctx context.Context,
 	error_ int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICallForwardingInfoCallback, MethodICallForwardingInfoCallbackOnError)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICallForwardingInfoCallback+"."+MethodICallForwardingInfoCallbackOnError, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICallForwardingInfoCallback+"."+MethodICallForwardingInfoCallbackOnError, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -110,19 +114,13 @@ func (p *CallForwardingInfoCallbackProxy) OnError(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICallForwardingInfoCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICallForwardingInfoCallback, MethodICallForwardingInfoCallbackOnError)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(error_)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICallForwardingInfoCallback+"."+MethodICallForwardingInfoCallbackOnError, _di, _err)
 				}
 			case 0:
@@ -130,13 +128,7 @@ func (p *CallForwardingInfoCallbackProxy) OnError(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICallForwardingInfoCallback, MethodICallForwardingInfoCallbackOnError)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICallForwardingInfoCallback, MethodICallForwardingInfoCallbackOnError, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -156,9 +148,33 @@ type CallForwardingInfoCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*CallForwardingInfoCallbackStub)(nil)
+var _ binder.MethodResolver = (*CallForwardingInfoCallbackStub)(nil)
 
 func (s *CallForwardingInfoCallbackStub) Descriptor() string {
 	return DescriptorICallForwardingInfoCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*CallForwardingInfoCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorICallForwardingInfoCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorICallForwardingInfoCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodICallForwardingInfoCallbackOnCallForwardingInfoAvailable:
+		return binder.MethodMetadata{Code: TransactionICallForwardingInfoCallbackOnCallForwardingInfoAvailable, Signature: []string{"Landroid/telephony/CallForwardingInfo;"}}, nil
+	case MethodICallForwardingInfoCallbackOnError:
+		return binder.MethodMetadata{Code: TransactionICallForwardingInfoCallbackOnError, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *CallForwardingInfoCallbackStub) OnTransaction(

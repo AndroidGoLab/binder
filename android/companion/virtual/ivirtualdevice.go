@@ -162,6 +162,14 @@ var _ IVirtualDevice = (*VirtualDeviceProxy)(nil)
 func (p *VirtualDeviceProxy) GetAssociationId(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceGetAssociationId)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceGetAssociationId, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceGetAssociationId, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -169,13 +177,18 @@ func (p *VirtualDeviceProxy) GetAssociationId(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVirtualDevice)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceGetAssociationId)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceGetAssociationId, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceGetAssociationId, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -206,6 +219,14 @@ func (p *VirtualDeviceProxy) GetAssociationId(
 func (p *VirtualDeviceProxy) GetDeviceId(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceGetDeviceId)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceGetDeviceId, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceGetDeviceId, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -213,13 +234,18 @@ func (p *VirtualDeviceProxy) GetDeviceId(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVirtualDevice)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceGetDeviceId)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceGetDeviceId, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceGetDeviceId, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -250,6 +276,14 @@ func (p *VirtualDeviceProxy) GetDeviceId(
 func (p *VirtualDeviceProxy) GetPersistentDeviceId(
 	ctx context.Context,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceGetPersistentDeviceId)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceGetPersistentDeviceId, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceGetPersistentDeviceId, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -257,13 +291,18 @@ func (p *VirtualDeviceProxy) GetPersistentDeviceId(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVirtualDevice)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceGetPersistentDeviceId)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceGetPersistentDeviceId, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceGetPersistentDeviceId, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -294,6 +333,14 @@ func (p *VirtualDeviceProxy) GetPersistentDeviceId(
 func (p *VirtualDeviceProxy) GetDisplayIds(
 	ctx context.Context,
 ) (_result []int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceGetDisplayIds)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceGetDisplayIds, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceGetDisplayIds, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -301,13 +348,18 @@ func (p *VirtualDeviceProxy) GetDisplayIds(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVirtualDevice)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceGetDisplayIds)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceGetDisplayIds, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceGetDisplayIds, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -352,6 +404,14 @@ func (p *VirtualDeviceProxy) GetDevicePolicy(
 	ctx context.Context,
 	policyType int32,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceGetDevicePolicy)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceGetDevicePolicy, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceGetDevicePolicy, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -359,19 +419,13 @@ func (p *VirtualDeviceProxy) GetDevicePolicy(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVirtualDevice)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceGetDevicePolicy)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(policyType)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceGetDevicePolicy, _di, _err)
 				}
 			case 0:
@@ -379,13 +433,7 @@ func (p *VirtualDeviceProxy) GetDevicePolicy(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceGetDevicePolicy)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceGetDevicePolicy, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -416,6 +464,14 @@ func (p *VirtualDeviceProxy) GetDevicePolicy(
 func (p *VirtualDeviceProxy) Close(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceClose)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceClose, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceClose, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -423,13 +479,18 @@ func (p *VirtualDeviceProxy) Close(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVirtualDevice)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceClose)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceClose, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceClose, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -457,6 +518,14 @@ func (p *VirtualDeviceProxy) SetDevicePolicy(
 	policyType int32,
 	devicePolicy int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceSetDevicePolicy)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceSetDevicePolicy, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceSetDevicePolicy, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -464,21 +533,14 @@ func (p *VirtualDeviceProxy) SetDevicePolicy(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVirtualDevice)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceSetDevicePolicy)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(policyType)
 		_data.WriteInt32(devicePolicy)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceSetDevicePolicy, _di, _err)
 				}
 			case 0:
@@ -488,13 +550,7 @@ func (p *VirtualDeviceProxy) SetDevicePolicy(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceSetDevicePolicy)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceSetDevicePolicy, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -521,6 +577,14 @@ func (p *VirtualDeviceProxy) AddActivityPolicyExemption(
 	ctx context.Context,
 	exemption content.ComponentName,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceAddActivityPolicyExemption)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceAddActivityPolicyExemption, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceAddActivityPolicyExemption, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -528,22 +592,16 @@ func (p *VirtualDeviceProxy) AddActivityPolicyExemption(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVirtualDevice)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceAddActivityPolicyExemption)
-	_compiledDescs := []string{
-		"Landroid/content/ComponentName;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := exemption.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceAddActivityPolicyExemption, _di, _err)
 				}
 			case 0:
@@ -554,13 +612,7 @@ func (p *VirtualDeviceProxy) AddActivityPolicyExemption(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceAddActivityPolicyExemption)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceAddActivityPolicyExemption, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -587,6 +639,14 @@ func (p *VirtualDeviceProxy) RemoveActivityPolicyExemption(
 	ctx context.Context,
 	exemption content.ComponentName,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceRemoveActivityPolicyExemption)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceRemoveActivityPolicyExemption, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceRemoveActivityPolicyExemption, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -594,22 +654,16 @@ func (p *VirtualDeviceProxy) RemoveActivityPolicyExemption(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVirtualDevice)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceRemoveActivityPolicyExemption)
-	_compiledDescs := []string{
-		"Landroid/content/ComponentName;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := exemption.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceRemoveActivityPolicyExemption, _di, _err)
 				}
 			case 0:
@@ -620,13 +674,7 @@ func (p *VirtualDeviceProxy) RemoveActivityPolicyExemption(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceRemoveActivityPolicyExemption)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceRemoveActivityPolicyExemption, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -655,26 +703,27 @@ func (p *VirtualDeviceProxy) OnAudioSessionStarting(
 	routingCallback audio.IAudioRoutingCallback,
 	configChangedCallback audio.IAudioConfigChangedCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceOnAudioSessionStarting)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceOnAudioSessionStarting, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/companion/virtual/audio/IAudioRoutingCallback;", "Landroid/companion/virtual/audio/IAudioConfigChangedCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceOnAudioSessionStarting, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDevice+"."+MethodIVirtualDeviceOnAudioSessionStarting, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVirtualDevice)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceOnAudioSessionStarting)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/companion/virtual/audio/IAudioRoutingCallback;",
-		"Landroid/companion/virtual/audio/IAudioConfigChangedCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(displayId)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(routingCallback), p.Remote.Transport()); _err != nil {
 			return _err
@@ -683,11 +732,10 @@ func (p *VirtualDeviceProxy) OnAudioSessionStarting(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceOnAudioSessionStarting, _di, _err)
 				}
 			case 0:
@@ -703,13 +751,7 @@ func (p *VirtualDeviceProxy) OnAudioSessionStarting(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceOnAudioSessionStarting)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceOnAudioSessionStarting, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -743,6 +785,14 @@ func (p *VirtualDeviceProxy) OnAudioSessionStarting(
 func (p *VirtualDeviceProxy) OnAudioSessionEnded(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceOnAudioSessionEnded)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceOnAudioSessionEnded, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceOnAudioSessionEnded, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -750,13 +800,18 @@ func (p *VirtualDeviceProxy) OnAudioSessionEnded(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVirtualDevice)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceOnAudioSessionEnded)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceOnAudioSessionEnded, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceOnAudioSessionEnded, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -784,25 +839,27 @@ func (p *VirtualDeviceProxy) CreateVirtualDpad(
 	config input.VirtualDpadConfig,
 	token binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceCreateVirtualDpad)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceCreateVirtualDpad, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/input/VirtualDpadConfig;", "Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceCreateVirtualDpad, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDevice+"."+MethodIVirtualDeviceCreateVirtualDpad, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVirtualDevice)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceCreateVirtualDpad)
-	_compiledDescs := []string{
-		"Landroid/hardware/input/VirtualDpadConfig;",
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := config.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -811,11 +868,10 @@ func (p *VirtualDeviceProxy) CreateVirtualDpad(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceCreateVirtualDpad, _di, _err)
 				}
 			case 0:
@@ -830,13 +886,7 @@ func (p *VirtualDeviceProxy) CreateVirtualDpad(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceCreateVirtualDpad)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceCreateVirtualDpad, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -872,25 +922,27 @@ func (p *VirtualDeviceProxy) CreateVirtualKeyboard(
 	config input.VirtualKeyboardConfig,
 	token binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceCreateVirtualKeyboard)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceCreateVirtualKeyboard, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/input/VirtualKeyboardConfig;", "Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceCreateVirtualKeyboard, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDevice+"."+MethodIVirtualDeviceCreateVirtualKeyboard, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVirtualDevice)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceCreateVirtualKeyboard)
-	_compiledDescs := []string{
-		"Landroid/hardware/input/VirtualKeyboardConfig;",
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := config.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -899,11 +951,10 @@ func (p *VirtualDeviceProxy) CreateVirtualKeyboard(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceCreateVirtualKeyboard, _di, _err)
 				}
 			case 0:
@@ -918,13 +969,7 @@ func (p *VirtualDeviceProxy) CreateVirtualKeyboard(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceCreateVirtualKeyboard)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceCreateVirtualKeyboard, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -960,25 +1005,27 @@ func (p *VirtualDeviceProxy) CreateVirtualMouse(
 	config input.VirtualMouseConfig,
 	token binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceCreateVirtualMouse)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceCreateVirtualMouse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/input/VirtualMouseConfig;", "Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceCreateVirtualMouse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDevice+"."+MethodIVirtualDeviceCreateVirtualMouse, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVirtualDevice)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceCreateVirtualMouse)
-	_compiledDescs := []string{
-		"Landroid/hardware/input/VirtualMouseConfig;",
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := config.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -987,11 +1034,10 @@ func (p *VirtualDeviceProxy) CreateVirtualMouse(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceCreateVirtualMouse, _di, _err)
 				}
 			case 0:
@@ -1006,13 +1052,7 @@ func (p *VirtualDeviceProxy) CreateVirtualMouse(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceCreateVirtualMouse)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceCreateVirtualMouse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1048,25 +1088,27 @@ func (p *VirtualDeviceProxy) CreateVirtualTouchscreen(
 	config input.VirtualTouchscreenConfig,
 	token binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceCreateVirtualTouchscreen)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceCreateVirtualTouchscreen, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/input/VirtualTouchscreenConfig;", "Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceCreateVirtualTouchscreen, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDevice+"."+MethodIVirtualDeviceCreateVirtualTouchscreen, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVirtualDevice)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceCreateVirtualTouchscreen)
-	_compiledDescs := []string{
-		"Landroid/hardware/input/VirtualTouchscreenConfig;",
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := config.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -1075,11 +1117,10 @@ func (p *VirtualDeviceProxy) CreateVirtualTouchscreen(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceCreateVirtualTouchscreen, _di, _err)
 				}
 			case 0:
@@ -1094,13 +1135,7 @@ func (p *VirtualDeviceProxy) CreateVirtualTouchscreen(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceCreateVirtualTouchscreen)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceCreateVirtualTouchscreen, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1136,25 +1171,27 @@ func (p *VirtualDeviceProxy) CreateVirtualNavigationTouchpad(
 	config input.VirtualNavigationTouchpadConfig,
 	token binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceCreateVirtualNavigationTouchpad)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceCreateVirtualNavigationTouchpad, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/input/VirtualNavigationTouchpadConfig;", "Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceCreateVirtualNavigationTouchpad, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDevice+"."+MethodIVirtualDeviceCreateVirtualNavigationTouchpad, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVirtualDevice)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceCreateVirtualNavigationTouchpad)
-	_compiledDescs := []string{
-		"Landroid/hardware/input/VirtualNavigationTouchpadConfig;",
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := config.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -1163,11 +1200,10 @@ func (p *VirtualDeviceProxy) CreateVirtualNavigationTouchpad(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceCreateVirtualNavigationTouchpad, _di, _err)
 				}
 			case 0:
@@ -1182,13 +1218,7 @@ func (p *VirtualDeviceProxy) CreateVirtualNavigationTouchpad(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceCreateVirtualNavigationTouchpad)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceCreateVirtualNavigationTouchpad, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1224,25 +1254,27 @@ func (p *VirtualDeviceProxy) CreateVirtualStylus(
 	config input.VirtualStylusConfig,
 	token binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceCreateVirtualStylus)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceCreateVirtualStylus, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/input/VirtualStylusConfig;", "Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceCreateVirtualStylus, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDevice+"."+MethodIVirtualDeviceCreateVirtualStylus, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVirtualDevice)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceCreateVirtualStylus)
-	_compiledDescs := []string{
-		"Landroid/hardware/input/VirtualStylusConfig;",
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := config.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -1251,11 +1283,10 @@ func (p *VirtualDeviceProxy) CreateVirtualStylus(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceCreateVirtualStylus, _di, _err)
 				}
 			case 0:
@@ -1270,13 +1301,7 @@ func (p *VirtualDeviceProxy) CreateVirtualStylus(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceCreateVirtualStylus)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceCreateVirtualStylus, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1311,33 +1336,35 @@ func (p *VirtualDeviceProxy) UnregisterInputDevice(
 	ctx context.Context,
 	token binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceUnregisterInputDevice)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceUnregisterInputDevice, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceUnregisterInputDevice, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDevice+"."+MethodIVirtualDeviceUnregisterInputDevice, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVirtualDevice)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceUnregisterInputDevice)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceUnregisterInputDevice, _di, _err)
 				}
 			case 0:
@@ -1347,13 +1374,7 @@ func (p *VirtualDeviceProxy) UnregisterInputDevice(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceUnregisterInputDevice)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceUnregisterInputDevice, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1388,33 +1409,35 @@ func (p *VirtualDeviceProxy) GetInputDeviceId(
 	ctx context.Context,
 	token binder.IBinder,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceGetInputDeviceId)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceGetInputDeviceId, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceGetInputDeviceId, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDevice+"."+MethodIVirtualDeviceGetInputDeviceId, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVirtualDevice)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceGetInputDeviceId)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceGetInputDeviceId, _di, _err)
 				}
 			case 0:
@@ -1424,13 +1447,7 @@ func (p *VirtualDeviceProxy) GetInputDeviceId(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceGetInputDeviceId)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceGetInputDeviceId, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1471,25 +1488,27 @@ func (p *VirtualDeviceProxy) SendDpadKeyEvent(
 	token binder.IBinder,
 	event input.VirtualKeyEvent,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceSendDpadKeyEvent)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceSendDpadKeyEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/hardware/input/VirtualKeyEvent;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceSendDpadKeyEvent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDevice+"."+MethodIVirtualDeviceSendDpadKeyEvent, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVirtualDevice)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceSendDpadKeyEvent)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"Landroid/hardware/input/VirtualKeyEvent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
@@ -1498,11 +1517,10 @@ func (p *VirtualDeviceProxy) SendDpadKeyEvent(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceSendDpadKeyEvent, _di, _err)
 				}
 			case 0:
@@ -1517,13 +1535,7 @@ func (p *VirtualDeviceProxy) SendDpadKeyEvent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceSendDpadKeyEvent)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceSendDpadKeyEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1564,25 +1576,27 @@ func (p *VirtualDeviceProxy) SendKeyEvent(
 	token binder.IBinder,
 	event input.VirtualKeyEvent,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceSendKeyEvent)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceSendKeyEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/hardware/input/VirtualKeyEvent;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceSendKeyEvent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDevice+"."+MethodIVirtualDeviceSendKeyEvent, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVirtualDevice)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceSendKeyEvent)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"Landroid/hardware/input/VirtualKeyEvent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
@@ -1591,11 +1605,10 @@ func (p *VirtualDeviceProxy) SendKeyEvent(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceSendKeyEvent, _di, _err)
 				}
 			case 0:
@@ -1610,13 +1623,7 @@ func (p *VirtualDeviceProxy) SendKeyEvent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceSendKeyEvent)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceSendKeyEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1657,25 +1664,27 @@ func (p *VirtualDeviceProxy) SendButtonEvent(
 	token binder.IBinder,
 	event input.VirtualMouseButtonEvent,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceSendButtonEvent)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceSendButtonEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/hardware/input/VirtualMouseButtonEvent;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceSendButtonEvent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDevice+"."+MethodIVirtualDeviceSendButtonEvent, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVirtualDevice)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceSendButtonEvent)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"Landroid/hardware/input/VirtualMouseButtonEvent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
@@ -1684,11 +1693,10 @@ func (p *VirtualDeviceProxy) SendButtonEvent(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceSendButtonEvent, _di, _err)
 				}
 			case 0:
@@ -1703,13 +1711,7 @@ func (p *VirtualDeviceProxy) SendButtonEvent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceSendButtonEvent)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceSendButtonEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1750,25 +1752,27 @@ func (p *VirtualDeviceProxy) SendRelativeEvent(
 	token binder.IBinder,
 	event input.VirtualMouseRelativeEvent,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceSendRelativeEvent)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceSendRelativeEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/hardware/input/VirtualMouseRelativeEvent;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceSendRelativeEvent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDevice+"."+MethodIVirtualDeviceSendRelativeEvent, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVirtualDevice)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceSendRelativeEvent)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"Landroid/hardware/input/VirtualMouseRelativeEvent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
@@ -1777,11 +1781,10 @@ func (p *VirtualDeviceProxy) SendRelativeEvent(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceSendRelativeEvent, _di, _err)
 				}
 			case 0:
@@ -1796,13 +1799,7 @@ func (p *VirtualDeviceProxy) SendRelativeEvent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceSendRelativeEvent)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceSendRelativeEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1843,25 +1840,27 @@ func (p *VirtualDeviceProxy) SendScrollEvent(
 	token binder.IBinder,
 	event input.VirtualMouseScrollEvent,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceSendScrollEvent)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceSendScrollEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/hardware/input/VirtualMouseScrollEvent;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceSendScrollEvent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDevice+"."+MethodIVirtualDeviceSendScrollEvent, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVirtualDevice)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceSendScrollEvent)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"Landroid/hardware/input/VirtualMouseScrollEvent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
@@ -1870,11 +1869,10 @@ func (p *VirtualDeviceProxy) SendScrollEvent(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceSendScrollEvent, _di, _err)
 				}
 			case 0:
@@ -1889,13 +1887,7 @@ func (p *VirtualDeviceProxy) SendScrollEvent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceSendScrollEvent)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceSendScrollEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1936,25 +1928,27 @@ func (p *VirtualDeviceProxy) SendTouchEvent(
 	token binder.IBinder,
 	event input.VirtualTouchEvent,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceSendTouchEvent)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceSendTouchEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/hardware/input/VirtualTouchEvent;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceSendTouchEvent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDevice+"."+MethodIVirtualDeviceSendTouchEvent, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVirtualDevice)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceSendTouchEvent)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"Landroid/hardware/input/VirtualTouchEvent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
@@ -1963,11 +1957,10 @@ func (p *VirtualDeviceProxy) SendTouchEvent(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceSendTouchEvent, _di, _err)
 				}
 			case 0:
@@ -1982,13 +1975,7 @@ func (p *VirtualDeviceProxy) SendTouchEvent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceSendTouchEvent)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceSendTouchEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2029,25 +2016,27 @@ func (p *VirtualDeviceProxy) SendStylusMotionEvent(
 	token binder.IBinder,
 	event input.VirtualStylusMotionEvent,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceSendStylusMotionEvent)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceSendStylusMotionEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/hardware/input/VirtualStylusMotionEvent;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceSendStylusMotionEvent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDevice+"."+MethodIVirtualDeviceSendStylusMotionEvent, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVirtualDevice)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceSendStylusMotionEvent)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"Landroid/hardware/input/VirtualStylusMotionEvent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
@@ -2056,11 +2045,10 @@ func (p *VirtualDeviceProxy) SendStylusMotionEvent(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceSendStylusMotionEvent, _di, _err)
 				}
 			case 0:
@@ -2075,13 +2063,7 @@ func (p *VirtualDeviceProxy) SendStylusMotionEvent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceSendStylusMotionEvent)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceSendStylusMotionEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2122,25 +2104,27 @@ func (p *VirtualDeviceProxy) SendStylusButtonEvent(
 	token binder.IBinder,
 	event input.VirtualStylusButtonEvent,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceSendStylusButtonEvent)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceSendStylusButtonEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/hardware/input/VirtualStylusButtonEvent;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceSendStylusButtonEvent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDevice+"."+MethodIVirtualDeviceSendStylusButtonEvent, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVirtualDevice)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceSendStylusButtonEvent)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"Landroid/hardware/input/VirtualStylusButtonEvent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
@@ -2149,11 +2133,10 @@ func (p *VirtualDeviceProxy) SendStylusButtonEvent(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceSendStylusButtonEvent, _di, _err)
 				}
 			case 0:
@@ -2168,13 +2151,7 @@ func (p *VirtualDeviceProxy) SendStylusButtonEvent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceSendStylusButtonEvent)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceSendStylusButtonEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2213,25 +2190,38 @@ func (p *VirtualDeviceProxy) SendStylusButtonEvent(
 func (p *VirtualDeviceProxy) GetVirtualSensorList(
 	ctx context.Context,
 ) (_result []sensor.VirtualSensor, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceGetVirtualSensorList)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceGetVirtualSensorList, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceGetVirtualSensorList, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDevice+"."+MethodIVirtualDeviceGetVirtualSensorList, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVirtualDevice)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceGetVirtualSensorList)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceGetVirtualSensorList, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceGetVirtualSensorList, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2290,25 +2280,27 @@ func (p *VirtualDeviceProxy) SendSensorEvent(
 	token binder.IBinder,
 	event sensor.VirtualSensorEvent,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceSendSensorEvent)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceSendSensorEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/companion/virtual/sensor/VirtualSensorEvent;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceSendSensorEvent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDevice+"."+MethodIVirtualDeviceSendSensorEvent, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVirtualDevice)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceSendSensorEvent)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"Landroid/companion/virtual/sensor/VirtualSensorEvent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
@@ -2317,11 +2309,10 @@ func (p *VirtualDeviceProxy) SendSensorEvent(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceSendSensorEvent, _di, _err)
 				}
 			case 0:
@@ -2336,13 +2327,7 @@ func (p *VirtualDeviceProxy) SendSensorEvent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceSendSensorEvent)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceSendSensorEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2384,26 +2369,27 @@ func (p *VirtualDeviceProxy) LaunchPendingIntent(
 	pendingIntent app.PendingIntent,
 	resultReceiver os.ResultReceiver,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceLaunchPendingIntent)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceLaunchPendingIntent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/app/PendingIntent;", "Landroid/os/ResultReceiver;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceLaunchPendingIntent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDevice+"."+MethodIVirtualDeviceLaunchPendingIntent, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVirtualDevice)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceLaunchPendingIntent)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/app/PendingIntent;",
-		"Landroid/os/ResultReceiver;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(displayId)
 		_data.WriteInt32(1)
 		if _err := pendingIntent.MarshalParcel(ctx, _data); _err != nil {
@@ -2414,11 +2400,10 @@ func (p *VirtualDeviceProxy) LaunchPendingIntent(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceLaunchPendingIntent, _di, _err)
 				}
 			case 0:
@@ -2436,13 +2421,7 @@ func (p *VirtualDeviceProxy) LaunchPendingIntent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceLaunchPendingIntent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceLaunchPendingIntent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2477,33 +2456,35 @@ func (p *VirtualDeviceProxy) GetCursorPosition(
 	ctx context.Context,
 	token binder.IBinder,
 ) (_result graphics.PointF, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceGetCursorPosition)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceGetCursorPosition, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceGetCursorPosition, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDevice+"."+MethodIVirtualDeviceGetCursorPosition, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVirtualDevice)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceGetCursorPosition)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceGetCursorPosition, _di, _err)
 				}
 			case 0:
@@ -2513,13 +2494,7 @@ func (p *VirtualDeviceProxy) GetCursorPosition(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceGetCursorPosition)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceGetCursorPosition, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2564,6 +2539,14 @@ func (p *VirtualDeviceProxy) SetShowPointerIcon(
 	ctx context.Context,
 	showPointerIcon bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceSetShowPointerIcon)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceSetShowPointerIcon, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceSetShowPointerIcon, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2571,19 +2554,13 @@ func (p *VirtualDeviceProxy) SetShowPointerIcon(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVirtualDevice)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceSetShowPointerIcon)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(showPointerIcon)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceSetShowPointerIcon, _di, _err)
 				}
 			case 0:
@@ -2591,13 +2568,7 @@ func (p *VirtualDeviceProxy) SetShowPointerIcon(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceSetShowPointerIcon)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceSetShowPointerIcon, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2625,6 +2596,14 @@ func (p *VirtualDeviceProxy) SetDisplayImePolicy(
 	displayId int32,
 	policy int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceSetDisplayImePolicy)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceSetDisplayImePolicy, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceSetDisplayImePolicy, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2632,21 +2611,14 @@ func (p *VirtualDeviceProxy) SetDisplayImePolicy(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVirtualDevice)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceSetDisplayImePolicy)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(displayId)
 		_data.WriteInt32(policy)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceSetDisplayImePolicy, _di, _err)
 				}
 			case 0:
@@ -2656,13 +2628,7 @@ func (p *VirtualDeviceProxy) SetDisplayImePolicy(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceSetDisplayImePolicy)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceSetDisplayImePolicy, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2690,25 +2656,27 @@ func (p *VirtualDeviceProxy) RegisterIntentInterceptor(
 	intentInterceptor IVirtualDeviceIntentInterceptor,
 	filter content.IntentFilter,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceRegisterIntentInterceptor)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceRegisterIntentInterceptor, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/companion/virtual/IVirtualDeviceIntentInterceptor;", "Landroid/content/IntentFilter;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceRegisterIntentInterceptor, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDevice+"."+MethodIVirtualDeviceRegisterIntentInterceptor, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVirtualDevice)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceRegisterIntentInterceptor)
-	_compiledDescs := []string{
-		"Landroid/companion/virtual/IVirtualDeviceIntentInterceptor;",
-		"Landroid/content/IntentFilter;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(intentInterceptor), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -2717,11 +2685,10 @@ func (p *VirtualDeviceProxy) RegisterIntentInterceptor(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceRegisterIntentInterceptor, _di, _err)
 				}
 			case 0:
@@ -2736,13 +2703,7 @@ func (p *VirtualDeviceProxy) RegisterIntentInterceptor(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceRegisterIntentInterceptor)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceRegisterIntentInterceptor, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2777,33 +2738,35 @@ func (p *VirtualDeviceProxy) UnregisterIntentInterceptor(
 	ctx context.Context,
 	intentInterceptor IVirtualDeviceIntentInterceptor,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceUnregisterIntentInterceptor)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceUnregisterIntentInterceptor, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/companion/virtual/IVirtualDeviceIntentInterceptor;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceUnregisterIntentInterceptor, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVirtualDevice+"."+MethodIVirtualDeviceUnregisterIntentInterceptor, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVirtualDevice)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceUnregisterIntentInterceptor)
-	_compiledDescs := []string{
-		"Landroid/companion/virtual/IVirtualDeviceIntentInterceptor;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(intentInterceptor), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceUnregisterIntentInterceptor, _di, _err)
 				}
 			case 0:
@@ -2813,13 +2776,7 @@ func (p *VirtualDeviceProxy) UnregisterIntentInterceptor(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceUnregisterIntentInterceptor)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceUnregisterIntentInterceptor, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2854,6 +2811,14 @@ func (p *VirtualDeviceProxy) RegisterVirtualCamera(
 	ctx context.Context,
 	camera virtualCamera.VirtualCameraConfig,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceRegisterVirtualCamera)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceRegisterVirtualCamera, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/companion/virtual/camera/VirtualCameraConfig;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceRegisterVirtualCamera, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2861,22 +2826,16 @@ func (p *VirtualDeviceProxy) RegisterVirtualCamera(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVirtualDevice)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceRegisterVirtualCamera)
-	_compiledDescs := []string{
-		"Landroid/companion/virtual/camera/VirtualCameraConfig;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := camera.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceRegisterVirtualCamera, _di, _err)
 				}
 			case 0:
@@ -2887,13 +2846,7 @@ func (p *VirtualDeviceProxy) RegisterVirtualCamera(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceRegisterVirtualCamera)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceRegisterVirtualCamera, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2920,6 +2873,14 @@ func (p *VirtualDeviceProxy) UnregisterVirtualCamera(
 	ctx context.Context,
 	camera virtualCamera.VirtualCameraConfig,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceUnregisterVirtualCamera)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceUnregisterVirtualCamera, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/companion/virtual/camera/VirtualCameraConfig;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceUnregisterVirtualCamera, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2927,22 +2888,16 @@ func (p *VirtualDeviceProxy) UnregisterVirtualCamera(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVirtualDevice)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceUnregisterVirtualCamera)
-	_compiledDescs := []string{
-		"Landroid/companion/virtual/camera/VirtualCameraConfig;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := camera.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceUnregisterVirtualCamera, _di, _err)
 				}
 			case 0:
@@ -2953,13 +2908,7 @@ func (p *VirtualDeviceProxy) UnregisterVirtualCamera(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceUnregisterVirtualCamera)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceUnregisterVirtualCamera, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2986,6 +2935,14 @@ func (p *VirtualDeviceProxy) GetVirtualCameraId(
 	ctx context.Context,
 	camera virtualCamera.VirtualCameraConfig,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceGetVirtualCameraId)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceGetVirtualCameraId, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/companion/virtual/camera/VirtualCameraConfig;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceGetVirtualCameraId, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2993,22 +2950,16 @@ func (p *VirtualDeviceProxy) GetVirtualCameraId(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVirtualDevice)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceGetVirtualCameraId)
-	_compiledDescs := []string{
-		"Landroid/companion/virtual/camera/VirtualCameraConfig;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := camera.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualDevice+"."+MethodIVirtualDeviceGetVirtualCameraId, _di, _err)
 				}
 			case 0:
@@ -3019,13 +2970,7 @@ func (p *VirtualDeviceProxy) GetVirtualCameraId(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualDevice, MethodIVirtualDeviceGetVirtualCameraId)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualDevice, MethodIVirtualDeviceGetVirtualCameraId, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3061,9 +3006,105 @@ type VirtualDeviceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*VirtualDeviceStub)(nil)
+var _ binder.MethodResolver = (*VirtualDeviceStub)(nil)
 
 func (s *VirtualDeviceStub) Descriptor() string {
 	return DescriptorIVirtualDevice
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*VirtualDeviceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIVirtualDevice {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIVirtualDevice, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIVirtualDeviceGetAssociationId:
+		return binder.MethodMetadata{Code: TransactionIVirtualDeviceGetAssociationId, Signature: []string{}}, nil
+	case MethodIVirtualDeviceGetDeviceId:
+		return binder.MethodMetadata{Code: TransactionIVirtualDeviceGetDeviceId, Signature: []string{}}, nil
+	case MethodIVirtualDeviceGetPersistentDeviceId:
+		return binder.MethodMetadata{Code: TransactionIVirtualDeviceGetPersistentDeviceId, Signature: []string{}}, nil
+	case MethodIVirtualDeviceGetDisplayIds:
+		return binder.MethodMetadata{Code: TransactionIVirtualDeviceGetDisplayIds, Signature: []string{}}, nil
+	case MethodIVirtualDeviceGetDevicePolicy:
+		return binder.MethodMetadata{Code: TransactionIVirtualDeviceGetDevicePolicy, Signature: []string{"I"}}, nil
+	case MethodIVirtualDeviceClose:
+		return binder.MethodMetadata{Code: TransactionIVirtualDeviceClose, Signature: []string{}}, nil
+	case MethodIVirtualDeviceSetDevicePolicy:
+		return binder.MethodMetadata{Code: TransactionIVirtualDeviceSetDevicePolicy, Signature: []string{"I", "I"}}, nil
+	case MethodIVirtualDeviceAddActivityPolicyExemption:
+		return binder.MethodMetadata{Code: TransactionIVirtualDeviceAddActivityPolicyExemption, Signature: []string{"Landroid/content/ComponentName;"}}, nil
+	case MethodIVirtualDeviceRemoveActivityPolicyExemption:
+		return binder.MethodMetadata{Code: TransactionIVirtualDeviceRemoveActivityPolicyExemption, Signature: []string{"Landroid/content/ComponentName;"}}, nil
+	case MethodIVirtualDeviceOnAudioSessionStarting:
+		return binder.MethodMetadata{Code: TransactionIVirtualDeviceOnAudioSessionStarting, Signature: []string{"I", "Landroid/companion/virtual/audio/IAudioRoutingCallback;", "Landroid/companion/virtual/audio/IAudioConfigChangedCallback;"}}, nil
+	case MethodIVirtualDeviceOnAudioSessionEnded:
+		return binder.MethodMetadata{Code: TransactionIVirtualDeviceOnAudioSessionEnded, Signature: []string{}}, nil
+	case MethodIVirtualDeviceCreateVirtualDpad:
+		return binder.MethodMetadata{Code: TransactionIVirtualDeviceCreateVirtualDpad, Signature: []string{"Landroid/hardware/input/VirtualDpadConfig;", "Landroid/os/IBinder;"}}, nil
+	case MethodIVirtualDeviceCreateVirtualKeyboard:
+		return binder.MethodMetadata{Code: TransactionIVirtualDeviceCreateVirtualKeyboard, Signature: []string{"Landroid/hardware/input/VirtualKeyboardConfig;", "Landroid/os/IBinder;"}}, nil
+	case MethodIVirtualDeviceCreateVirtualMouse:
+		return binder.MethodMetadata{Code: TransactionIVirtualDeviceCreateVirtualMouse, Signature: []string{"Landroid/hardware/input/VirtualMouseConfig;", "Landroid/os/IBinder;"}}, nil
+	case MethodIVirtualDeviceCreateVirtualTouchscreen:
+		return binder.MethodMetadata{Code: TransactionIVirtualDeviceCreateVirtualTouchscreen, Signature: []string{"Landroid/hardware/input/VirtualTouchscreenConfig;", "Landroid/os/IBinder;"}}, nil
+	case MethodIVirtualDeviceCreateVirtualNavigationTouchpad:
+		return binder.MethodMetadata{Code: TransactionIVirtualDeviceCreateVirtualNavigationTouchpad, Signature: []string{"Landroid/hardware/input/VirtualNavigationTouchpadConfig;", "Landroid/os/IBinder;"}}, nil
+	case MethodIVirtualDeviceCreateVirtualStylus:
+		return binder.MethodMetadata{Code: TransactionIVirtualDeviceCreateVirtualStylus, Signature: []string{"Landroid/hardware/input/VirtualStylusConfig;", "Landroid/os/IBinder;"}}, nil
+	case MethodIVirtualDeviceUnregisterInputDevice:
+		return binder.MethodMetadata{Code: TransactionIVirtualDeviceUnregisterInputDevice, Signature: []string{"Landroid/os/IBinder;"}}, nil
+	case MethodIVirtualDeviceGetInputDeviceId:
+		return binder.MethodMetadata{Code: TransactionIVirtualDeviceGetInputDeviceId, Signature: []string{"Landroid/os/IBinder;"}}, nil
+	case MethodIVirtualDeviceSendDpadKeyEvent:
+		return binder.MethodMetadata{Code: TransactionIVirtualDeviceSendDpadKeyEvent, Signature: []string{"Landroid/os/IBinder;", "Landroid/hardware/input/VirtualKeyEvent;"}}, nil
+	case MethodIVirtualDeviceSendKeyEvent:
+		return binder.MethodMetadata{Code: TransactionIVirtualDeviceSendKeyEvent, Signature: []string{"Landroid/os/IBinder;", "Landroid/hardware/input/VirtualKeyEvent;"}}, nil
+	case MethodIVirtualDeviceSendButtonEvent:
+		return binder.MethodMetadata{Code: TransactionIVirtualDeviceSendButtonEvent, Signature: []string{"Landroid/os/IBinder;", "Landroid/hardware/input/VirtualMouseButtonEvent;"}}, nil
+	case MethodIVirtualDeviceSendRelativeEvent:
+		return binder.MethodMetadata{Code: TransactionIVirtualDeviceSendRelativeEvent, Signature: []string{"Landroid/os/IBinder;", "Landroid/hardware/input/VirtualMouseRelativeEvent;"}}, nil
+	case MethodIVirtualDeviceSendScrollEvent:
+		return binder.MethodMetadata{Code: TransactionIVirtualDeviceSendScrollEvent, Signature: []string{"Landroid/os/IBinder;", "Landroid/hardware/input/VirtualMouseScrollEvent;"}}, nil
+	case MethodIVirtualDeviceSendTouchEvent:
+		return binder.MethodMetadata{Code: TransactionIVirtualDeviceSendTouchEvent, Signature: []string{"Landroid/os/IBinder;", "Landroid/hardware/input/VirtualTouchEvent;"}}, nil
+	case MethodIVirtualDeviceSendStylusMotionEvent:
+		return binder.MethodMetadata{Code: TransactionIVirtualDeviceSendStylusMotionEvent, Signature: []string{"Landroid/os/IBinder;", "Landroid/hardware/input/VirtualStylusMotionEvent;"}}, nil
+	case MethodIVirtualDeviceSendStylusButtonEvent:
+		return binder.MethodMetadata{Code: TransactionIVirtualDeviceSendStylusButtonEvent, Signature: []string{"Landroid/os/IBinder;", "Landroid/hardware/input/VirtualStylusButtonEvent;"}}, nil
+	case MethodIVirtualDeviceGetVirtualSensorList:
+		return binder.MethodMetadata{Code: TransactionIVirtualDeviceGetVirtualSensorList, Signature: []string{}}, nil
+	case MethodIVirtualDeviceSendSensorEvent:
+		return binder.MethodMetadata{Code: TransactionIVirtualDeviceSendSensorEvent, Signature: []string{"Landroid/os/IBinder;", "Landroid/companion/virtual/sensor/VirtualSensorEvent;"}}, nil
+	case MethodIVirtualDeviceLaunchPendingIntent:
+		return binder.MethodMetadata{Code: TransactionIVirtualDeviceLaunchPendingIntent, Signature: []string{"I", "Landroid/app/PendingIntent;", "Landroid/os/ResultReceiver;"}}, nil
+	case MethodIVirtualDeviceGetCursorPosition:
+		return binder.MethodMetadata{Code: TransactionIVirtualDeviceGetCursorPosition, Signature: []string{"Landroid/os/IBinder;"}}, nil
+	case MethodIVirtualDeviceSetShowPointerIcon:
+		return binder.MethodMetadata{Code: TransactionIVirtualDeviceSetShowPointerIcon, Signature: []string{"Z"}}, nil
+	case MethodIVirtualDeviceSetDisplayImePolicy:
+		return binder.MethodMetadata{Code: TransactionIVirtualDeviceSetDisplayImePolicy, Signature: []string{"I", "I"}}, nil
+	case MethodIVirtualDeviceRegisterIntentInterceptor:
+		return binder.MethodMetadata{Code: TransactionIVirtualDeviceRegisterIntentInterceptor, Signature: []string{"Landroid/companion/virtual/IVirtualDeviceIntentInterceptor;", "Landroid/content/IntentFilter;"}}, nil
+	case MethodIVirtualDeviceUnregisterIntentInterceptor:
+		return binder.MethodMetadata{Code: TransactionIVirtualDeviceUnregisterIntentInterceptor, Signature: []string{"Landroid/companion/virtual/IVirtualDeviceIntentInterceptor;"}}, nil
+	case MethodIVirtualDeviceRegisterVirtualCamera:
+		return binder.MethodMetadata{Code: TransactionIVirtualDeviceRegisterVirtualCamera, Signature: []string{"Landroid/companion/virtual/camera/VirtualCameraConfig;"}}, nil
+	case MethodIVirtualDeviceUnregisterVirtualCamera:
+		return binder.MethodMetadata{Code: TransactionIVirtualDeviceUnregisterVirtualCamera, Signature: []string{"Landroid/companion/virtual/camera/VirtualCameraConfig;"}}, nil
+	case MethodIVirtualDeviceGetVirtualCameraId:
+		return binder.MethodMetadata{Code: TransactionIVirtualDeviceGetVirtualCameraId, Signature: []string{"Landroid/companion/virtual/camera/VirtualCameraConfig;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *VirtualDeviceStub) OnTransaction(

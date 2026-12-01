@@ -53,33 +53,35 @@ func (p *InterfaceEventCallbackProxy) OnClientInterfaceReady(
 	ctx context.Context,
 	network_interface IClientInterface,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInterfaceEventCallback, MethodIInterfaceEventCallbackOnClientInterfaceReady)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInterfaceEventCallback+"."+MethodIInterfaceEventCallbackOnClientInterfaceReady, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/wifi/nl80211/IClientInterface;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInterfaceEventCallback+"."+MethodIInterfaceEventCallbackOnClientInterfaceReady, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInterfaceEventCallback+"."+MethodIInterfaceEventCallbackOnClientInterfaceReady, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIInterfaceEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInterfaceEventCallback, MethodIInterfaceEventCallbackOnClientInterfaceReady)
-	_compiledDescs := []string{
-		"Landroid/net/wifi/nl80211/IClientInterface;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(network_interface), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInterfaceEventCallback+"."+MethodIInterfaceEventCallbackOnClientInterfaceReady, _di, _err)
 				}
 			case 0:
@@ -89,13 +91,7 @@ func (p *InterfaceEventCallbackProxy) OnClientInterfaceReady(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInterfaceEventCallback, MethodIInterfaceEventCallbackOnClientInterfaceReady)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInterfaceEventCallback, MethodIInterfaceEventCallbackOnClientInterfaceReady, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -111,33 +107,35 @@ func (p *InterfaceEventCallbackProxy) OnApInterfaceReady(
 	ctx context.Context,
 	network_interface IApInterface,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInterfaceEventCallback, MethodIInterfaceEventCallbackOnApInterfaceReady)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInterfaceEventCallback+"."+MethodIInterfaceEventCallbackOnApInterfaceReady, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/wifi/nl80211/IApInterface;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInterfaceEventCallback+"."+MethodIInterfaceEventCallbackOnApInterfaceReady, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInterfaceEventCallback+"."+MethodIInterfaceEventCallbackOnApInterfaceReady, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIInterfaceEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInterfaceEventCallback, MethodIInterfaceEventCallbackOnApInterfaceReady)
-	_compiledDescs := []string{
-		"Landroid/net/wifi/nl80211/IApInterface;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(network_interface), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInterfaceEventCallback+"."+MethodIInterfaceEventCallbackOnApInterfaceReady, _di, _err)
 				}
 			case 0:
@@ -147,13 +145,7 @@ func (p *InterfaceEventCallbackProxy) OnApInterfaceReady(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInterfaceEventCallback, MethodIInterfaceEventCallbackOnApInterfaceReady)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInterfaceEventCallback, MethodIInterfaceEventCallbackOnApInterfaceReady, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -169,33 +161,35 @@ func (p *InterfaceEventCallbackProxy) OnClientTorndownEvent(
 	ctx context.Context,
 	network_interface IClientInterface,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInterfaceEventCallback, MethodIInterfaceEventCallbackOnClientTorndownEvent)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInterfaceEventCallback+"."+MethodIInterfaceEventCallbackOnClientTorndownEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/wifi/nl80211/IClientInterface;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInterfaceEventCallback+"."+MethodIInterfaceEventCallbackOnClientTorndownEvent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInterfaceEventCallback+"."+MethodIInterfaceEventCallbackOnClientTorndownEvent, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIInterfaceEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInterfaceEventCallback, MethodIInterfaceEventCallbackOnClientTorndownEvent)
-	_compiledDescs := []string{
-		"Landroid/net/wifi/nl80211/IClientInterface;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(network_interface), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInterfaceEventCallback+"."+MethodIInterfaceEventCallbackOnClientTorndownEvent, _di, _err)
 				}
 			case 0:
@@ -205,13 +199,7 @@ func (p *InterfaceEventCallbackProxy) OnClientTorndownEvent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInterfaceEventCallback, MethodIInterfaceEventCallbackOnClientTorndownEvent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInterfaceEventCallback, MethodIInterfaceEventCallbackOnClientTorndownEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -227,33 +215,35 @@ func (p *InterfaceEventCallbackProxy) OnApTorndownEvent(
 	ctx context.Context,
 	network_interface IApInterface,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInterfaceEventCallback, MethodIInterfaceEventCallbackOnApTorndownEvent)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInterfaceEventCallback+"."+MethodIInterfaceEventCallbackOnApTorndownEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/wifi/nl80211/IApInterface;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInterfaceEventCallback+"."+MethodIInterfaceEventCallbackOnApTorndownEvent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInterfaceEventCallback+"."+MethodIInterfaceEventCallbackOnApTorndownEvent, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIInterfaceEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInterfaceEventCallback, MethodIInterfaceEventCallbackOnApTorndownEvent)
-	_compiledDescs := []string{
-		"Landroid/net/wifi/nl80211/IApInterface;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(network_interface), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInterfaceEventCallback+"."+MethodIInterfaceEventCallbackOnApTorndownEvent, _di, _err)
 				}
 			case 0:
@@ -263,13 +253,7 @@ func (p *InterfaceEventCallbackProxy) OnApTorndownEvent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInterfaceEventCallback, MethodIInterfaceEventCallbackOnApTorndownEvent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInterfaceEventCallback, MethodIInterfaceEventCallbackOnApTorndownEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -289,9 +273,37 @@ type InterfaceEventCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*InterfaceEventCallbackStub)(nil)
+var _ binder.MethodResolver = (*InterfaceEventCallbackStub)(nil)
 
 func (s *InterfaceEventCallbackStub) Descriptor() string {
 	return DescriptorIInterfaceEventCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*InterfaceEventCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIInterfaceEventCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIInterfaceEventCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIInterfaceEventCallbackOnClientInterfaceReady:
+		return binder.MethodMetadata{Code: TransactionIInterfaceEventCallbackOnClientInterfaceReady, Signature: []string{"Landroid/net/wifi/nl80211/IClientInterface;"}}, nil
+	case MethodIInterfaceEventCallbackOnApInterfaceReady:
+		return binder.MethodMetadata{Code: TransactionIInterfaceEventCallbackOnApInterfaceReady, Signature: []string{"Landroid/net/wifi/nl80211/IApInterface;"}}, nil
+	case MethodIInterfaceEventCallbackOnClientTorndownEvent:
+		return binder.MethodMetadata{Code: TransactionIInterfaceEventCallbackOnClientTorndownEvent, Signature: []string{"Landroid/net/wifi/nl80211/IClientInterface;"}}, nil
+	case MethodIInterfaceEventCallbackOnApTorndownEvent:
+		return binder.MethodMetadata{Code: TransactionIInterfaceEventCallbackOnApTorndownEvent, Signature: []string{"Landroid/net/wifi/nl80211/IApInterface;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *InterfaceEventCallbackStub) OnTransaction(

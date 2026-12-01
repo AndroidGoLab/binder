@@ -45,6 +45,14 @@ func (p *BufferOwnerProxy) OnBufferReleased(
 	bufferId int64,
 	releaseFence *int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBufferOwner, MethodIBufferOwnerOnBufferReleased)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBufferOwner+"."+MethodIBufferOwnerOnBufferReleased, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "Landroid/os/ParcelFileDescriptor;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBufferOwner+"."+MethodIBufferOwnerOnBufferReleased, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -52,13 +60,7 @@ func (p *BufferOwnerProxy) OnBufferReleased(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBufferOwner)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBufferOwner, MethodIBufferOwnerOnBufferReleased)
-	_compiledDescs := []string{
-		"J",
-		"Landroid/os/ParcelFileDescriptor;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(bufferId)
 		if releaseFence != nil {
 			_data.WriteParcelFileDescriptor((*releaseFence))
@@ -66,11 +68,10 @@ func (p *BufferOwnerProxy) OnBufferReleased(
 			_data.WriteInt32(-1)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBufferOwner+"."+MethodIBufferOwnerOnBufferReleased, _di, _err)
 				}
 			case 0:
@@ -84,13 +85,7 @@ func (p *BufferOwnerProxy) OnBufferReleased(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBufferOwner, MethodIBufferOwnerOnBufferReleased)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBufferOwner, MethodIBufferOwnerOnBufferReleased, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -110,9 +105,31 @@ type BufferOwnerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*BufferOwnerStub)(nil)
+var _ binder.MethodResolver = (*BufferOwnerStub)(nil)
 
 func (s *BufferOwnerStub) Descriptor() string {
 	return DescriptorIBufferOwner
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*BufferOwnerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIBufferOwner {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIBufferOwner, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIBufferOwnerOnBufferReleased:
+		return binder.MethodMetadata{Code: TransactionIBufferOwnerOnBufferReleased, Signature: []string{"J", "Landroid/os/ParcelFileDescriptor;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *BufferOwnerStub) OnTransaction(

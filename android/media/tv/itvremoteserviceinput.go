@@ -84,28 +84,27 @@ func (p *TvRemoteServiceInputProxy) OpenInputBridge(
 	height int32,
 	maxPointers int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputOpenInputBridge)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputOpenInputBridge, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Ljava/lang/String;", "I", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputOpenInputBridge, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputOpenInputBridge, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITvRemoteServiceInput)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputOpenInputBridge)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"Ljava/lang/String;",
-		"I",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -114,11 +113,10 @@ func (p *TvRemoteServiceInputProxy) OpenInputBridge(
 		_data.WriteInt32(height)
 		_data.WriteInt32(maxPointers)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputOpenInputBridge, _di, _err)
 				}
 			case 0:
@@ -136,13 +134,7 @@ func (p *TvRemoteServiceInputProxy) OpenInputBridge(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputOpenInputBridge)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputOpenInputBridge, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -158,33 +150,35 @@ func (p *TvRemoteServiceInputProxy) CloseInputBridge(
 	ctx context.Context,
 	token binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputCloseInputBridge)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputCloseInputBridge, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputCloseInputBridge, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputCloseInputBridge, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITvRemoteServiceInput)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputCloseInputBridge)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputCloseInputBridge, _di, _err)
 				}
 			case 0:
@@ -194,13 +188,7 @@ func (p *TvRemoteServiceInputProxy) CloseInputBridge(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputCloseInputBridge)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputCloseInputBridge, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -216,33 +204,35 @@ func (p *TvRemoteServiceInputProxy) ClearInputBridge(
 	ctx context.Context,
 	token binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputClearInputBridge)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputClearInputBridge, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputClearInputBridge, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputClearInputBridge, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITvRemoteServiceInput)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputClearInputBridge)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputClearInputBridge, _di, _err)
 				}
 			case 0:
@@ -252,13 +242,7 @@ func (p *TvRemoteServiceInputProxy) ClearInputBridge(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputClearInputBridge)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputClearInputBridge, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -275,35 +259,36 @@ func (p *TvRemoteServiceInputProxy) SendTimestamp(
 	token binder.IBinder,
 	timestamp int64,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendTimestamp)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendTimestamp, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendTimestamp, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendTimestamp, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITvRemoteServiceInput)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendTimestamp)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt64(timestamp)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendTimestamp, _di, _err)
 				}
 			case 0:
@@ -315,13 +300,7 @@ func (p *TvRemoteServiceInputProxy) SendTimestamp(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendTimestamp)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendTimestamp, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -338,35 +317,36 @@ func (p *TvRemoteServiceInputProxy) SendKeyDown(
 	token binder.IBinder,
 	keyCode int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendKeyDown)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendKeyDown, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendKeyDown, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendKeyDown, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITvRemoteServiceInput)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendKeyDown)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(keyCode)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendKeyDown, _di, _err)
 				}
 			case 0:
@@ -378,13 +358,7 @@ func (p *TvRemoteServiceInputProxy) SendKeyDown(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendKeyDown)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendKeyDown, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -401,35 +375,36 @@ func (p *TvRemoteServiceInputProxy) SendKeyUp(
 	token binder.IBinder,
 	keyCode int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendKeyUp)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendKeyUp, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendKeyUp, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendKeyUp, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITvRemoteServiceInput)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendKeyUp)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(keyCode)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendKeyUp, _di, _err)
 				}
 			case 0:
@@ -441,13 +416,7 @@ func (p *TvRemoteServiceInputProxy) SendKeyUp(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendKeyUp)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendKeyUp, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -466,27 +435,27 @@ func (p *TvRemoteServiceInputProxy) SendPointerDown(
 	x int32,
 	y int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendPointerDown)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendPointerDown, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendPointerDown, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendPointerDown, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITvRemoteServiceInput)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendPointerDown)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"I",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -494,11 +463,10 @@ func (p *TvRemoteServiceInputProxy) SendPointerDown(
 		_data.WriteInt32(x)
 		_data.WriteInt32(y)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendPointerDown, _di, _err)
 				}
 			case 0:
@@ -514,13 +482,7 @@ func (p *TvRemoteServiceInputProxy) SendPointerDown(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendPointerDown)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendPointerDown, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -537,35 +499,36 @@ func (p *TvRemoteServiceInputProxy) SendPointerUp(
 	token binder.IBinder,
 	pointerId int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendPointerUp)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendPointerUp, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendPointerUp, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendPointerUp, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITvRemoteServiceInput)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendPointerUp)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(pointerId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendPointerUp, _di, _err)
 				}
 			case 0:
@@ -577,13 +540,7 @@ func (p *TvRemoteServiceInputProxy) SendPointerUp(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendPointerUp)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendPointerUp, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -599,33 +556,35 @@ func (p *TvRemoteServiceInputProxy) SendPointerSync(
 	ctx context.Context,
 	token binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendPointerSync)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendPointerSync, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendPointerSync, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendPointerSync, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITvRemoteServiceInput)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendPointerSync)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendPointerSync, _di, _err)
 				}
 			case 0:
@@ -635,13 +594,7 @@ func (p *TvRemoteServiceInputProxy) SendPointerSync(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendPointerSync)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendPointerSync, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -658,35 +611,36 @@ func (p *TvRemoteServiceInputProxy) OpenGamepadBridge(
 	token binder.IBinder,
 	name string,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputOpenGamepadBridge)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputOpenGamepadBridge, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputOpenGamepadBridge, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputOpenGamepadBridge, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITvRemoteServiceInput)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputOpenGamepadBridge)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteString16(name)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputOpenGamepadBridge, _di, _err)
 				}
 			case 0:
@@ -698,13 +652,7 @@ func (p *TvRemoteServiceInputProxy) OpenGamepadBridge(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputOpenGamepadBridge)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputOpenGamepadBridge, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -721,35 +669,36 @@ func (p *TvRemoteServiceInputProxy) SendGamepadKeyDown(
 	token binder.IBinder,
 	keyCode int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendGamepadKeyDown)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendGamepadKeyDown, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendGamepadKeyDown, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendGamepadKeyDown, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITvRemoteServiceInput)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendGamepadKeyDown)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(keyCode)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendGamepadKeyDown, _di, _err)
 				}
 			case 0:
@@ -761,13 +710,7 @@ func (p *TvRemoteServiceInputProxy) SendGamepadKeyDown(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendGamepadKeyDown)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendGamepadKeyDown, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -784,35 +727,36 @@ func (p *TvRemoteServiceInputProxy) SendGamepadKeyUp(
 	token binder.IBinder,
 	keyCode int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendGamepadKeyUp)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendGamepadKeyUp, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendGamepadKeyUp, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendGamepadKeyUp, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITvRemoteServiceInput)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendGamepadKeyUp)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(keyCode)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendGamepadKeyUp, _di, _err)
 				}
 			case 0:
@@ -824,13 +768,7 @@ func (p *TvRemoteServiceInputProxy) SendGamepadKeyUp(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendGamepadKeyUp)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendGamepadKeyUp, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -848,37 +786,37 @@ func (p *TvRemoteServiceInputProxy) SendGamepadAxisValue(
 	axis int32,
 	value float32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendGamepadAxisValue)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendGamepadAxisValue, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I", "F"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendGamepadAxisValue, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendGamepadAxisValue, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITvRemoteServiceInput)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendGamepadAxisValue)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"I",
-		"F",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(axis)
 		_data.WriteFloat32(value)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvRemoteServiceInput+"."+MethodITvRemoteServiceInputSendGamepadAxisValue, _di, _err)
 				}
 			case 0:
@@ -892,13 +830,7 @@ func (p *TvRemoteServiceInputProxy) SendGamepadAxisValue(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendGamepadAxisValue)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvRemoteServiceInput, MethodITvRemoteServiceInputSendGamepadAxisValue, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -918,9 +850,55 @@ type TvRemoteServiceInputStub struct {
 }
 
 var _ binder.TransactionReceiver = (*TvRemoteServiceInputStub)(nil)
+var _ binder.MethodResolver = (*TvRemoteServiceInputStub)(nil)
 
 func (s *TvRemoteServiceInputStub) Descriptor() string {
 	return DescriptorITvRemoteServiceInput
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*TvRemoteServiceInputStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorITvRemoteServiceInput {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorITvRemoteServiceInput, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodITvRemoteServiceInputOpenInputBridge:
+		return binder.MethodMetadata{Code: TransactionITvRemoteServiceInputOpenInputBridge, Signature: []string{"Landroid/os/IBinder;", "Ljava/lang/String;", "I", "I", "I"}}, nil
+	case MethodITvRemoteServiceInputCloseInputBridge:
+		return binder.MethodMetadata{Code: TransactionITvRemoteServiceInputCloseInputBridge, Signature: []string{"Landroid/os/IBinder;"}}, nil
+	case MethodITvRemoteServiceInputClearInputBridge:
+		return binder.MethodMetadata{Code: TransactionITvRemoteServiceInputClearInputBridge, Signature: []string{"Landroid/os/IBinder;"}}, nil
+	case MethodITvRemoteServiceInputSendTimestamp:
+		return binder.MethodMetadata{Code: TransactionITvRemoteServiceInputSendTimestamp, Signature: []string{"Landroid/os/IBinder;", "J"}}, nil
+	case MethodITvRemoteServiceInputSendKeyDown:
+		return binder.MethodMetadata{Code: TransactionITvRemoteServiceInputSendKeyDown, Signature: []string{"Landroid/os/IBinder;", "I"}}, nil
+	case MethodITvRemoteServiceInputSendKeyUp:
+		return binder.MethodMetadata{Code: TransactionITvRemoteServiceInputSendKeyUp, Signature: []string{"Landroid/os/IBinder;", "I"}}, nil
+	case MethodITvRemoteServiceInputSendPointerDown:
+		return binder.MethodMetadata{Code: TransactionITvRemoteServiceInputSendPointerDown, Signature: []string{"Landroid/os/IBinder;", "I", "I", "I"}}, nil
+	case MethodITvRemoteServiceInputSendPointerUp:
+		return binder.MethodMetadata{Code: TransactionITvRemoteServiceInputSendPointerUp, Signature: []string{"Landroid/os/IBinder;", "I"}}, nil
+	case MethodITvRemoteServiceInputSendPointerSync:
+		return binder.MethodMetadata{Code: TransactionITvRemoteServiceInputSendPointerSync, Signature: []string{"Landroid/os/IBinder;"}}, nil
+	case MethodITvRemoteServiceInputOpenGamepadBridge:
+		return binder.MethodMetadata{Code: TransactionITvRemoteServiceInputOpenGamepadBridge, Signature: []string{"Landroid/os/IBinder;", "Ljava/lang/String;"}}, nil
+	case MethodITvRemoteServiceInputSendGamepadKeyDown:
+		return binder.MethodMetadata{Code: TransactionITvRemoteServiceInputSendGamepadKeyDown, Signature: []string{"Landroid/os/IBinder;", "I"}}, nil
+	case MethodITvRemoteServiceInputSendGamepadKeyUp:
+		return binder.MethodMetadata{Code: TransactionITvRemoteServiceInputSendGamepadKeyUp, Signature: []string{"Landroid/os/IBinder;", "I"}}, nil
+	case MethodITvRemoteServiceInputSendGamepadAxisValue:
+		return binder.MethodMetadata{Code: TransactionITvRemoteServiceInputSendGamepadAxisValue, Signature: []string{"Landroid/os/IBinder;", "I", "F"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *TvRemoteServiceInputStub) OnTransaction(

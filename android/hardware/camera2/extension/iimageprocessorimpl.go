@@ -46,6 +46,14 @@ func (p *ImageProcessorImplProxy) OnNextImageAvailable(
 	image ParcelImage,
 	physicalCameraId string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImageProcessorImpl, MethodIImageProcessorImplOnNextImageAvailable)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImageProcessorImpl+"."+MethodIImageProcessorImplOnNextImageAvailable, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/camera2/extension/OutputConfigId;", "Landroid/hardware/camera2/extension/ParcelImage;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImageProcessorImpl+"."+MethodIImageProcessorImplOnNextImageAvailable, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -53,14 +61,7 @@ func (p *ImageProcessorImplProxy) OnNextImageAvailable(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImageProcessorImpl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImageProcessorImpl, MethodIImageProcessorImplOnNextImageAvailable)
-	_compiledDescs := []string{
-		"Landroid/hardware/camera2/extension/OutputConfigId;",
-		"Landroid/hardware/camera2/extension/ParcelImage;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := outputConfigId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -71,11 +72,10 @@ func (p *ImageProcessorImplProxy) OnNextImageAvailable(
 		}
 		_data.WriteString16(physicalCameraId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageProcessorImpl+"."+MethodIImageProcessorImplOnNextImageAvailable, _di, _err)
 				}
 			case 0:
@@ -93,13 +93,7 @@ func (p *ImageProcessorImplProxy) OnNextImageAvailable(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageProcessorImpl, MethodIImageProcessorImplOnNextImageAvailable)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImageProcessorImpl, MethodIImageProcessorImplOnNextImageAvailable, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -130,9 +124,31 @@ type ImageProcessorImplStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ImageProcessorImplStub)(nil)
+var _ binder.MethodResolver = (*ImageProcessorImplStub)(nil)
 
 func (s *ImageProcessorImplStub) Descriptor() string {
 	return DescriptorIImageProcessorImpl
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ImageProcessorImplStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIImageProcessorImpl {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIImageProcessorImpl, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIImageProcessorImplOnNextImageAvailable:
+		return binder.MethodMetadata{Code: TransactionIImageProcessorImplOnNextImageAvailable, Signature: []string{"Landroid/hardware/camera2/extension/OutputConfigId;", "Landroid/hardware/camera2/extension/ParcelImage;", "Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ImageProcessorImplStub) OnTransaction(

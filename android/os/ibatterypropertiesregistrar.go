@@ -47,32 +47,33 @@ func (p *BatteryPropertiesRegistrarProxy) GetProperty(
 	ctx context.Context,
 	id int32,
 ) (_result int32, _outProp BatteryProperty, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryPropertiesRegistrar, MethodIBatteryPropertiesRegistrarGetProperty)
+	if _err != nil {
+		return _result, _outProp, fmt.Errorf("resolving %s: %w", DescriptorIBatteryPropertiesRegistrar+"."+MethodIBatteryPropertiesRegistrarGetProperty, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/os/BatteryProperty;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, _outProp, fmt.Errorf("%s: %w", DescriptorIBatteryPropertiesRegistrar+"."+MethodIBatteryPropertiesRegistrarGetProperty, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBatteryPropertiesRegistrar+"."+MethodIBatteryPropertiesRegistrarGetProperty, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBatteryPropertiesRegistrar)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryPropertiesRegistrar, MethodIBatteryPropertiesRegistrarGetProperty)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/os/BatteryProperty;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(id)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, _outProp, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryPropertiesRegistrar+"."+MethodIBatteryPropertiesRegistrarGetProperty, _di, _err)
 				}
 			case 0:
@@ -81,13 +82,7 @@ func (p *BatteryPropertiesRegistrarProxy) GetProperty(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryPropertiesRegistrar, MethodIBatteryPropertiesRegistrarGetProperty)
-	if _err != nil {
-		return _result, _outProp, fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryPropertiesRegistrar, MethodIBatteryPropertiesRegistrarGetProperty, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -156,6 +151,14 @@ func (p *BatteryPropertiesRegistrarProxy) GetProperty(
 func (p *BatteryPropertiesRegistrarProxy) ScheduleUpdate(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBatteryPropertiesRegistrar, MethodIBatteryPropertiesRegistrarScheduleUpdate)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBatteryPropertiesRegistrar+"."+MethodIBatteryPropertiesRegistrarScheduleUpdate, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBatteryPropertiesRegistrar+"."+MethodIBatteryPropertiesRegistrarScheduleUpdate, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -163,13 +166,18 @@ func (p *BatteryPropertiesRegistrarProxy) ScheduleUpdate(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBatteryPropertiesRegistrar)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBatteryPropertiesRegistrar, MethodIBatteryPropertiesRegistrarScheduleUpdate)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBatteryPropertiesRegistrar, MethodIBatteryPropertiesRegistrarScheduleUpdate, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBatteryPropertiesRegistrar+"."+MethodIBatteryPropertiesRegistrarScheduleUpdate, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -189,9 +197,33 @@ type BatteryPropertiesRegistrarStub struct {
 }
 
 var _ binder.TransactionReceiver = (*BatteryPropertiesRegistrarStub)(nil)
+var _ binder.MethodResolver = (*BatteryPropertiesRegistrarStub)(nil)
 
 func (s *BatteryPropertiesRegistrarStub) Descriptor() string {
 	return DescriptorIBatteryPropertiesRegistrar
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*BatteryPropertiesRegistrarStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIBatteryPropertiesRegistrar {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIBatteryPropertiesRegistrar, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIBatteryPropertiesRegistrarGetProperty:
+		return binder.MethodMetadata{Code: TransactionIBatteryPropertiesRegistrarGetProperty, Signature: []string{"I", "Landroid/os/BatteryProperty;"}}, nil
+	case MethodIBatteryPropertiesRegistrarScheduleUpdate:
+		return binder.MethodMetadata{Code: TransactionIBatteryPropertiesRegistrarScheduleUpdate, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *BatteryPropertiesRegistrarStub) OnTransaction(

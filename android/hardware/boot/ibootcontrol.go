@@ -78,6 +78,14 @@ var _ IBootControl = (*BootControlProxy)(nil)
 func (p *BootControlProxy) GetActiveBootSlot(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlGetActiveBootSlot, binder.MethodMetadata{Code: TransactionIBootControlGetActiveBootSlot, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBootControl+"."+MethodIBootControlGetActiveBootSlot, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBootControl+"."+MethodIBootControlGetActiveBootSlot, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -85,13 +93,18 @@ func (p *BootControlProxy) GetActiveBootSlot(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBootControl)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlGetActiveBootSlot, TransactionIBootControlGetActiveBootSlot)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBootControl, MethodIBootControlGetActiveBootSlot, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBootControl+"."+MethodIBootControlGetActiveBootSlot, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -122,6 +135,14 @@ func (p *BootControlProxy) GetActiveBootSlot(
 func (p *BootControlProxy) GetCurrentSlot(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlGetCurrentSlot, binder.MethodMetadata{Code: TransactionIBootControlGetCurrentSlot, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBootControl+"."+MethodIBootControlGetCurrentSlot, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBootControl+"."+MethodIBootControlGetCurrentSlot, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -129,13 +150,18 @@ func (p *BootControlProxy) GetCurrentSlot(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBootControl)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlGetCurrentSlot, TransactionIBootControlGetCurrentSlot)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBootControl, MethodIBootControlGetCurrentSlot, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBootControl+"."+MethodIBootControlGetCurrentSlot, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -166,6 +192,14 @@ func (p *BootControlProxy) GetCurrentSlot(
 func (p *BootControlProxy) GetNumberSlots(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlGetNumberSlots, binder.MethodMetadata{Code: TransactionIBootControlGetNumberSlots, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBootControl+"."+MethodIBootControlGetNumberSlots, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBootControl+"."+MethodIBootControlGetNumberSlots, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -173,13 +207,18 @@ func (p *BootControlProxy) GetNumberSlots(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBootControl)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlGetNumberSlots, TransactionIBootControlGetNumberSlots)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBootControl, MethodIBootControlGetNumberSlots, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBootControl+"."+MethodIBootControlGetNumberSlots, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -210,6 +249,14 @@ func (p *BootControlProxy) GetNumberSlots(
 func (p *BootControlProxy) GetSnapshotMergeStatus(
 	ctx context.Context,
 ) (_result MergeStatus, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlGetSnapshotMergeStatus, binder.MethodMetadata{Code: TransactionIBootControlGetSnapshotMergeStatus, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBootControl+"."+MethodIBootControlGetSnapshotMergeStatus, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBootControl+"."+MethodIBootControlGetSnapshotMergeStatus, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -217,13 +264,18 @@ func (p *BootControlProxy) GetSnapshotMergeStatus(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBootControl)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlGetSnapshotMergeStatus, TransactionIBootControlGetSnapshotMergeStatus)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBootControl, MethodIBootControlGetSnapshotMergeStatus, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBootControl+"."+MethodIBootControlGetSnapshotMergeStatus, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -256,6 +308,14 @@ func (p *BootControlProxy) GetSuffix(
 	ctx context.Context,
 	slot int32,
 ) (_result string, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlGetSuffix, binder.MethodMetadata{Code: TransactionIBootControlGetSuffix, Signature: []string{"I"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBootControl+"."+MethodIBootControlGetSuffix, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBootControl+"."+MethodIBootControlGetSuffix, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -263,19 +323,13 @@ func (p *BootControlProxy) GetSuffix(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBootControl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBootControl, MethodIBootControlGetSuffix)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(slot)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBootControl+"."+MethodIBootControlGetSuffix, _di, _err)
 				}
 			case 0:
@@ -283,13 +337,7 @@ func (p *BootControlProxy) GetSuffix(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlGetSuffix, TransactionIBootControlGetSuffix)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBootControl, MethodIBootControlGetSuffix, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -321,6 +369,14 @@ func (p *BootControlProxy) IsSlotBootable(
 	ctx context.Context,
 	slot int32,
 ) (_result bool, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlIsSlotBootable, binder.MethodMetadata{Code: TransactionIBootControlIsSlotBootable, Signature: []string{"I"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBootControl+"."+MethodIBootControlIsSlotBootable, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBootControl+"."+MethodIBootControlIsSlotBootable, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -328,19 +384,13 @@ func (p *BootControlProxy) IsSlotBootable(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBootControl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBootControl, MethodIBootControlIsSlotBootable)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(slot)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBootControl+"."+MethodIBootControlIsSlotBootable, _di, _err)
 				}
 			case 0:
@@ -348,13 +398,7 @@ func (p *BootControlProxy) IsSlotBootable(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlIsSlotBootable, TransactionIBootControlIsSlotBootable)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBootControl, MethodIBootControlIsSlotBootable, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -386,6 +430,14 @@ func (p *BootControlProxy) IsSlotMarkedSuccessful(
 	ctx context.Context,
 	slot int32,
 ) (_result bool, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlIsSlotMarkedSuccessful, binder.MethodMetadata{Code: TransactionIBootControlIsSlotMarkedSuccessful, Signature: []string{"I"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBootControl+"."+MethodIBootControlIsSlotMarkedSuccessful, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBootControl+"."+MethodIBootControlIsSlotMarkedSuccessful, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -393,19 +445,13 @@ func (p *BootControlProxy) IsSlotMarkedSuccessful(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBootControl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBootControl, MethodIBootControlIsSlotMarkedSuccessful)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(slot)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBootControl+"."+MethodIBootControlIsSlotMarkedSuccessful, _di, _err)
 				}
 			case 0:
@@ -413,13 +459,7 @@ func (p *BootControlProxy) IsSlotMarkedSuccessful(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlIsSlotMarkedSuccessful, TransactionIBootControlIsSlotMarkedSuccessful)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBootControl, MethodIBootControlIsSlotMarkedSuccessful, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -450,6 +490,14 @@ func (p *BootControlProxy) IsSlotMarkedSuccessful(
 func (p *BootControlProxy) MarkBootSuccessful(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlMarkBootSuccessful, binder.MethodMetadata{Code: TransactionIBootControlMarkBootSuccessful, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBootControl+"."+MethodIBootControlMarkBootSuccessful, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBootControl+"."+MethodIBootControlMarkBootSuccessful, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -457,13 +505,18 @@ func (p *BootControlProxy) MarkBootSuccessful(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBootControl)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlMarkBootSuccessful, TransactionIBootControlMarkBootSuccessful)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBootControl, MethodIBootControlMarkBootSuccessful, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBootControl+"."+MethodIBootControlMarkBootSuccessful, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -490,6 +543,14 @@ func (p *BootControlProxy) SetActiveBootSlot(
 	ctx context.Context,
 	slot int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlSetActiveBootSlot, binder.MethodMetadata{Code: TransactionIBootControlSetActiveBootSlot, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBootControl+"."+MethodIBootControlSetActiveBootSlot, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBootControl+"."+MethodIBootControlSetActiveBootSlot, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -497,19 +558,13 @@ func (p *BootControlProxy) SetActiveBootSlot(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBootControl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBootControl, MethodIBootControlSetActiveBootSlot)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(slot)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBootControl+"."+MethodIBootControlSetActiveBootSlot, _di, _err)
 				}
 			case 0:
@@ -517,13 +572,7 @@ func (p *BootControlProxy) SetActiveBootSlot(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlSetActiveBootSlot, TransactionIBootControlSetActiveBootSlot)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBootControl, MethodIBootControlSetActiveBootSlot, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -550,6 +599,14 @@ func (p *BootControlProxy) SetSlotAsUnbootable(
 	ctx context.Context,
 	slot int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlSetSlotAsUnbootable, binder.MethodMetadata{Code: TransactionIBootControlSetSlotAsUnbootable, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBootControl+"."+MethodIBootControlSetSlotAsUnbootable, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBootControl+"."+MethodIBootControlSetSlotAsUnbootable, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -557,19 +614,13 @@ func (p *BootControlProxy) SetSlotAsUnbootable(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBootControl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBootControl, MethodIBootControlSetSlotAsUnbootable)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(slot)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBootControl+"."+MethodIBootControlSetSlotAsUnbootable, _di, _err)
 				}
 			case 0:
@@ -577,13 +628,7 @@ func (p *BootControlProxy) SetSlotAsUnbootable(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlSetSlotAsUnbootable, TransactionIBootControlSetSlotAsUnbootable)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBootControl, MethodIBootControlSetSlotAsUnbootable, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -610,6 +655,14 @@ func (p *BootControlProxy) SetSnapshotMergeStatus(
 	ctx context.Context,
 	status MergeStatus,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlSetSnapshotMergeStatus, binder.MethodMetadata{Code: TransactionIBootControlSetSnapshotMergeStatus, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBootControl+"."+MethodIBootControlSetSnapshotMergeStatus, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBootControl+"."+MethodIBootControlSetSnapshotMergeStatus, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -617,19 +670,13 @@ func (p *BootControlProxy) SetSnapshotMergeStatus(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBootControl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBootControl, MethodIBootControlSetSnapshotMergeStatus)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(status))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBootControl+"."+MethodIBootControlSetSnapshotMergeStatus, _di, _err)
 				}
 			case 0:
@@ -637,13 +684,7 @@ func (p *BootControlProxy) SetSnapshotMergeStatus(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBootControl, MethodIBootControlSetSnapshotMergeStatus, TransactionIBootControlSetSnapshotMergeStatus)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBootControl, MethodIBootControlSetSnapshotMergeStatus, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -674,9 +715,51 @@ type BootControlStub struct {
 }
 
 var _ binder.TransactionReceiver = (*BootControlStub)(nil)
+var _ binder.MethodResolver = (*BootControlStub)(nil)
 
 func (s *BootControlStub) Descriptor() string {
 	return DescriptorIBootControl
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*BootControlStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIBootControl {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIBootControl, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIBootControlGetActiveBootSlot:
+		return binder.MethodMetadata{Code: TransactionIBootControlGetActiveBootSlot, Signature: []string{}}, nil
+	case MethodIBootControlGetCurrentSlot:
+		return binder.MethodMetadata{Code: TransactionIBootControlGetCurrentSlot, Signature: []string{}}, nil
+	case MethodIBootControlGetNumberSlots:
+		return binder.MethodMetadata{Code: TransactionIBootControlGetNumberSlots, Signature: []string{}}, nil
+	case MethodIBootControlGetSnapshotMergeStatus:
+		return binder.MethodMetadata{Code: TransactionIBootControlGetSnapshotMergeStatus, Signature: []string{}}, nil
+	case MethodIBootControlGetSuffix:
+		return binder.MethodMetadata{Code: TransactionIBootControlGetSuffix, Signature: []string{"I"}}, nil
+	case MethodIBootControlIsSlotBootable:
+		return binder.MethodMetadata{Code: TransactionIBootControlIsSlotBootable, Signature: []string{"I"}}, nil
+	case MethodIBootControlIsSlotMarkedSuccessful:
+		return binder.MethodMetadata{Code: TransactionIBootControlIsSlotMarkedSuccessful, Signature: []string{"I"}}, nil
+	case MethodIBootControlMarkBootSuccessful:
+		return binder.MethodMetadata{Code: TransactionIBootControlMarkBootSuccessful, Signature: []string{}}, nil
+	case MethodIBootControlSetActiveBootSlot:
+		return binder.MethodMetadata{Code: TransactionIBootControlSetActiveBootSlot, Signature: []string{"I"}}, nil
+	case MethodIBootControlSetSlotAsUnbootable:
+		return binder.MethodMetadata{Code: TransactionIBootControlSetSlotAsUnbootable, Signature: []string{"I"}}, nil
+	case MethodIBootControlSetSnapshotMergeStatus:
+		return binder.MethodMetadata{Code: TransactionIBootControlSetSnapshotMergeStatus, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *BootControlStub) OnTransaction(

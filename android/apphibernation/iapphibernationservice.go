@@ -62,6 +62,14 @@ func (p *AppHibernationServiceProxy) IsHibernatingForUser(
 	ctx context.Context,
 	packageName string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppHibernationService, MethodIAppHibernationServiceIsHibernatingForUser)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceIsHibernatingForUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceIsHibernatingForUser, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -70,21 +78,14 @@ func (p *AppHibernationServiceProxy) IsHibernatingForUser(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAppHibernationService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppHibernationService, MethodIAppHibernationServiceIsHibernatingForUser)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceIsHibernatingForUser, _di, _err)
 				}
 			case 0:
@@ -94,13 +95,7 @@ func (p *AppHibernationServiceProxy) IsHibernatingForUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppHibernationService, MethodIAppHibernationServiceIsHibernatingForUser)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppHibernationService, MethodIAppHibernationServiceIsHibernatingForUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -133,6 +128,14 @@ func (p *AppHibernationServiceProxy) SetHibernatingForUser(
 	packageName string,
 	isHibernating bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppHibernationService, MethodIAppHibernationServiceSetHibernatingForUser)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceSetHibernatingForUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceSetHibernatingForUser, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -141,23 +144,15 @@ func (p *AppHibernationServiceProxy) SetHibernatingForUser(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAppHibernationService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppHibernationService, MethodIAppHibernationServiceSetHibernatingForUser)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(isHibernating)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceSetHibernatingForUser, _di, _err)
 				}
 			case 0:
@@ -169,13 +164,7 @@ func (p *AppHibernationServiceProxy) SetHibernatingForUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppHibernationService, MethodIAppHibernationServiceSetHibernatingForUser)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppHibernationService, MethodIAppHibernationServiceSetHibernatingForUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -202,6 +191,14 @@ func (p *AppHibernationServiceProxy) IsHibernatingGlobally(
 	ctx context.Context,
 	packageName string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppHibernationService, MethodIAppHibernationServiceIsHibernatingGlobally)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceIsHibernatingGlobally, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceIsHibernatingGlobally, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -209,19 +206,13 @@ func (p *AppHibernationServiceProxy) IsHibernatingGlobally(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAppHibernationService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppHibernationService, MethodIAppHibernationServiceIsHibernatingGlobally)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceIsHibernatingGlobally, _di, _err)
 				}
 			case 0:
@@ -229,13 +220,7 @@ func (p *AppHibernationServiceProxy) IsHibernatingGlobally(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppHibernationService, MethodIAppHibernationServiceIsHibernatingGlobally)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppHibernationService, MethodIAppHibernationServiceIsHibernatingGlobally, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -268,6 +253,14 @@ func (p *AppHibernationServiceProxy) SetHibernatingGlobally(
 	packageName string,
 	isHibernating bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppHibernationService, MethodIAppHibernationServiceSetHibernatingGlobally)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceSetHibernatingGlobally, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceSetHibernatingGlobally, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -275,21 +268,14 @@ func (p *AppHibernationServiceProxy) SetHibernatingGlobally(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAppHibernationService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppHibernationService, MethodIAppHibernationServiceSetHibernatingGlobally)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteBool(isHibernating)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceSetHibernatingGlobally, _di, _err)
 				}
 			case 0:
@@ -299,13 +285,7 @@ func (p *AppHibernationServiceProxy) SetHibernatingGlobally(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppHibernationService, MethodIAppHibernationServiceSetHibernatingGlobally)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppHibernationService, MethodIAppHibernationServiceSetHibernatingGlobally, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -331,6 +311,14 @@ func (p *AppHibernationServiceProxy) SetHibernatingGlobally(
 func (p *AppHibernationServiceProxy) GetHibernatingPackagesForUser(
 	ctx context.Context,
 ) (_result []string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppHibernationService, MethodIAppHibernationServiceGetHibernatingPackagesForUser)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceGetHibernatingPackagesForUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceGetHibernatingPackagesForUser, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -339,19 +327,13 @@ func (p *AppHibernationServiceProxy) GetHibernatingPackagesForUser(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAppHibernationService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppHibernationService, MethodIAppHibernationServiceGetHibernatingPackagesForUser)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceGetHibernatingPackagesForUser, _di, _err)
 				}
 			case 0:
@@ -359,13 +341,7 @@ func (p *AppHibernationServiceProxy) GetHibernatingPackagesForUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppHibernationService, MethodIAppHibernationServiceGetHibernatingPackagesForUser)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppHibernationService, MethodIAppHibernationServiceGetHibernatingPackagesForUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -410,6 +386,14 @@ func (p *AppHibernationServiceProxy) GetHibernationStatsForUser(
 	ctx context.Context,
 	packageNames []string,
 ) (_result map[string]HibernationStats, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppHibernationService, MethodIAppHibernationServiceGetHibernationStatsForUser)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceGetHibernationStatsForUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceGetHibernationStatsForUser, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -418,13 +402,7 @@ func (p *AppHibernationServiceProxy) GetHibernationStatsForUser(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAppHibernationService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppHibernationService, MethodIAppHibernationServiceGetHibernationStatsForUser)
-	_compiledDescs := []string{
-		"Ljava/util/List;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if packageNames == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -435,11 +413,10 @@ func (p *AppHibernationServiceProxy) GetHibernationStatsForUser(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceGetHibernationStatsForUser, _di, _err)
 				}
 			case 0:
@@ -456,13 +433,7 @@ func (p *AppHibernationServiceProxy) GetHibernationStatsForUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppHibernationService, MethodIAppHibernationServiceGetHibernationStatsForUser)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppHibernationService, MethodIAppHibernationServiceGetHibernationStatsForUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -512,6 +483,14 @@ func (p *AppHibernationServiceProxy) GetHibernationStatsForUser(
 func (p *AppHibernationServiceProxy) IsOatArtifactDeletionEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppHibernationService, MethodIAppHibernationServiceIsOatArtifactDeletionEnabled)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceIsOatArtifactDeletionEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceIsOatArtifactDeletionEnabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -519,13 +498,18 @@ func (p *AppHibernationServiceProxy) IsOatArtifactDeletionEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAppHibernationService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppHibernationService, MethodIAppHibernationServiceIsOatArtifactDeletionEnabled)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAppHibernationService, MethodIAppHibernationServiceIsOatArtifactDeletionEnabled, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppHibernationService+"."+MethodIAppHibernationServiceIsOatArtifactDeletionEnabled, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -561,9 +545,43 @@ type AppHibernationServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*AppHibernationServiceStub)(nil)
+var _ binder.MethodResolver = (*AppHibernationServiceStub)(nil)
 
 func (s *AppHibernationServiceStub) Descriptor() string {
 	return DescriptorIAppHibernationService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*AppHibernationServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIAppHibernationService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIAppHibernationService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIAppHibernationServiceIsHibernatingForUser:
+		return binder.MethodMetadata{Code: TransactionIAppHibernationServiceIsHibernatingForUser, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIAppHibernationServiceSetHibernatingForUser:
+		return binder.MethodMetadata{Code: TransactionIAppHibernationServiceSetHibernatingForUser, Signature: []string{"Ljava/lang/String;", "I", "Z"}}, nil
+	case MethodIAppHibernationServiceIsHibernatingGlobally:
+		return binder.MethodMetadata{Code: TransactionIAppHibernationServiceIsHibernatingGlobally, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIAppHibernationServiceSetHibernatingGlobally:
+		return binder.MethodMetadata{Code: TransactionIAppHibernationServiceSetHibernatingGlobally, Signature: []string{"Ljava/lang/String;", "Z"}}, nil
+	case MethodIAppHibernationServiceGetHibernatingPackagesForUser:
+		return binder.MethodMetadata{Code: TransactionIAppHibernationServiceGetHibernatingPackagesForUser, Signature: []string{"I"}}, nil
+	case MethodIAppHibernationServiceGetHibernationStatsForUser:
+		return binder.MethodMetadata{Code: TransactionIAppHibernationServiceGetHibernationStatsForUser, Signature: []string{"Ljava/util/List;", "I"}}, nil
+	case MethodIAppHibernationServiceIsOatArtifactDeletionEnabled:
+		return binder.MethodMetadata{Code: TransactionIAppHibernationServiceIsOatArtifactDeletionEnabled, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *AppHibernationServiceStub) OnTransaction(

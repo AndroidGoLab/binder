@@ -58,6 +58,14 @@ var _ IIvnAndroidDevice = (*IvnAndroidDeviceProxy)(nil)
 func (p *IvnAndroidDeviceProxy) GetMyDeviceId(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetMyDeviceId, binder.MethodMetadata{Code: TransactionIIvnAndroidDeviceGetMyDeviceId, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetMyDeviceId, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetMyDeviceId, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -65,13 +73,18 @@ func (p *IvnAndroidDeviceProxy) GetMyDeviceId(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIvnAndroidDevice)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetMyDeviceId, TransactionIIvnAndroidDeviceGetMyDeviceId)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetMyDeviceId, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetMyDeviceId, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -102,6 +115,14 @@ func (p *IvnAndroidDeviceProxy) GetMyDeviceId(
 func (p *IvnAndroidDeviceProxy) GetOtherDeviceIds(
 	ctx context.Context,
 ) (_result []int32, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetOtherDeviceIds, binder.MethodMetadata{Code: TransactionIIvnAndroidDeviceGetOtherDeviceIds, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetOtherDeviceIds, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetOtherDeviceIds, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -109,13 +130,18 @@ func (p *IvnAndroidDeviceProxy) GetOtherDeviceIds(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIvnAndroidDevice)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetOtherDeviceIds, TransactionIIvnAndroidDeviceGetOtherDeviceIds)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetOtherDeviceIds, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetOtherDeviceIds, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -160,6 +186,14 @@ func (p *IvnAndroidDeviceProxy) GetDeviceIdForOccupantZone(
 	ctx context.Context,
 	zoneId int32,
 ) (_result int32, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetDeviceIdForOccupantZone, binder.MethodMetadata{Code: TransactionIIvnAndroidDeviceGetDeviceIdForOccupantZone, Signature: []string{"I"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetDeviceIdForOccupantZone, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetDeviceIdForOccupantZone, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -167,19 +201,13 @@ func (p *IvnAndroidDeviceProxy) GetDeviceIdForOccupantZone(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIvnAndroidDevice)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetDeviceIdForOccupantZone)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(zoneId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetDeviceIdForOccupantZone, _di, _err)
 				}
 			case 0:
@@ -187,13 +215,7 @@ func (p *IvnAndroidDeviceProxy) GetDeviceIdForOccupantZone(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetDeviceIdForOccupantZone, TransactionIIvnAndroidDeviceGetDeviceIdForOccupantZone)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetDeviceIdForOccupantZone, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -225,6 +247,14 @@ func (p *IvnAndroidDeviceProxy) GetOccupantZonesForDevice(
 	ctx context.Context,
 	androidDeviceId int32,
 ) (_result []OccupantZoneInfo, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetOccupantZonesForDevice, binder.MethodMetadata{Code: TransactionIIvnAndroidDeviceGetOccupantZonesForDevice, Signature: []string{"I"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetOccupantZonesForDevice, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetOccupantZonesForDevice, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -232,19 +262,13 @@ func (p *IvnAndroidDeviceProxy) GetOccupantZonesForDevice(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIvnAndroidDevice)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetOccupantZonesForDevice)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(androidDeviceId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetOccupantZonesForDevice, _di, _err)
 				}
 			case 0:
@@ -252,13 +276,7 @@ func (p *IvnAndroidDeviceProxy) GetOccupantZonesForDevice(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetOccupantZonesForDevice, TransactionIIvnAndroidDeviceGetOccupantZonesForDevice)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetOccupantZonesForDevice, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -307,6 +325,14 @@ func (p *IvnAndroidDeviceProxy) GetOccupantZonesForDevice(
 func (p *IvnAndroidDeviceProxy) GetMyEndpointInfo(
 	ctx context.Context,
 ) (_result EndpointInfo, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetMyEndpointInfo, binder.MethodMetadata{Code: TransactionIIvnAndroidDeviceGetMyEndpointInfo, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetMyEndpointInfo, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetMyEndpointInfo, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -314,13 +340,18 @@ func (p *IvnAndroidDeviceProxy) GetMyEndpointInfo(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIvnAndroidDevice)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetMyEndpointInfo, TransactionIIvnAndroidDeviceGetMyEndpointInfo)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetMyEndpointInfo, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetMyEndpointInfo, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -357,6 +388,14 @@ func (p *IvnAndroidDeviceProxy) GetEndpointInfoForDevice(
 	ctx context.Context,
 	androidDeviceId int32,
 ) (_result EndpointInfo, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetEndpointInfoForDevice, binder.MethodMetadata{Code: TransactionIIvnAndroidDeviceGetEndpointInfoForDevice, Signature: []string{"I"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetEndpointInfoForDevice, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetEndpointInfoForDevice, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -364,19 +403,13 @@ func (p *IvnAndroidDeviceProxy) GetEndpointInfoForDevice(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIvnAndroidDevice)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetEndpointInfoForDevice)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(androidDeviceId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIvnAndroidDevice+"."+MethodIIvnAndroidDeviceGetEndpointInfoForDevice, _di, _err)
 				}
 			case 0:
@@ -384,13 +417,7 @@ func (p *IvnAndroidDeviceProxy) GetEndpointInfoForDevice(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetEndpointInfoForDevice, TransactionIIvnAndroidDeviceGetEndpointInfoForDevice)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIvnAndroidDevice, MethodIIvnAndroidDeviceGetEndpointInfoForDevice, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -431,9 +458,41 @@ type IvnAndroidDeviceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*IvnAndroidDeviceStub)(nil)
+var _ binder.MethodResolver = (*IvnAndroidDeviceStub)(nil)
 
 func (s *IvnAndroidDeviceStub) Descriptor() string {
 	return DescriptorIIvnAndroidDevice
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*IvnAndroidDeviceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIIvnAndroidDevice {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIIvnAndroidDevice, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIIvnAndroidDeviceGetMyDeviceId:
+		return binder.MethodMetadata{Code: TransactionIIvnAndroidDeviceGetMyDeviceId, Signature: []string{}}, nil
+	case MethodIIvnAndroidDeviceGetOtherDeviceIds:
+		return binder.MethodMetadata{Code: TransactionIIvnAndroidDeviceGetOtherDeviceIds, Signature: []string{}}, nil
+	case MethodIIvnAndroidDeviceGetDeviceIdForOccupantZone:
+		return binder.MethodMetadata{Code: TransactionIIvnAndroidDeviceGetDeviceIdForOccupantZone, Signature: []string{"I"}}, nil
+	case MethodIIvnAndroidDeviceGetOccupantZonesForDevice:
+		return binder.MethodMetadata{Code: TransactionIIvnAndroidDeviceGetOccupantZonesForDevice, Signature: []string{"I"}}, nil
+	case MethodIIvnAndroidDeviceGetMyEndpointInfo:
+		return binder.MethodMetadata{Code: TransactionIIvnAndroidDeviceGetMyEndpointInfo, Signature: []string{}}, nil
+	case MethodIIvnAndroidDeviceGetEndpointInfoForDevice:
+		return binder.MethodMetadata{Code: TransactionIIvnAndroidDeviceGetEndpointInfoForDevice, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *IvnAndroidDeviceStub) OnTransaction(

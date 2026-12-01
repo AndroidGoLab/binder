@@ -47,6 +47,14 @@ func (p *MeasurementCorrectionsInterfaceProxy) SetCorrections(
 	ctx context.Context,
 	corrections MeasurementCorrections,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIMeasurementCorrectionsInterface, MethodIMeasurementCorrectionsInterfaceSetCorrections, binder.MethodMetadata{Code: TransactionIMeasurementCorrectionsInterfaceSetCorrections, Signature: []string{"Landroid/hardware/gnss/measurement_corrections/MeasurementCorrections;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMeasurementCorrectionsInterface+"."+MethodIMeasurementCorrectionsInterfaceSetCorrections, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/gnss/measurement_corrections/MeasurementCorrections;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMeasurementCorrectionsInterface+"."+MethodIMeasurementCorrectionsInterfaceSetCorrections, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -54,22 +62,16 @@ func (p *MeasurementCorrectionsInterfaceProxy) SetCorrections(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMeasurementCorrectionsInterface)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMeasurementCorrectionsInterface, MethodIMeasurementCorrectionsInterfaceSetCorrections)
-	_compiledDescs := []string{
-		"Landroid/hardware/gnss/measurement_corrections/MeasurementCorrections;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := corrections.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMeasurementCorrectionsInterface+"."+MethodIMeasurementCorrectionsInterfaceSetCorrections, _di, _err)
 				}
 			case 0:
@@ -80,13 +82,7 @@ func (p *MeasurementCorrectionsInterfaceProxy) SetCorrections(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIMeasurementCorrectionsInterface, MethodIMeasurementCorrectionsInterfaceSetCorrections, TransactionIMeasurementCorrectionsInterfaceSetCorrections)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMeasurementCorrectionsInterface, MethodIMeasurementCorrectionsInterfaceSetCorrections, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -113,33 +109,35 @@ func (p *MeasurementCorrectionsInterfaceProxy) SetCallback(
 	ctx context.Context,
 	callback IMeasurementCorrectionsCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIMeasurementCorrectionsInterface, MethodIMeasurementCorrectionsInterfaceSetCallback, binder.MethodMetadata{Code: TransactionIMeasurementCorrectionsInterfaceSetCallback, Signature: []string{"Landroid/hardware/gnss/measurement_corrections/IMeasurementCorrectionsCallback;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMeasurementCorrectionsInterface+"."+MethodIMeasurementCorrectionsInterfaceSetCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/gnss/measurement_corrections/IMeasurementCorrectionsCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMeasurementCorrectionsInterface+"."+MethodIMeasurementCorrectionsInterfaceSetCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMeasurementCorrectionsInterface+"."+MethodIMeasurementCorrectionsInterfaceSetCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIMeasurementCorrectionsInterface)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMeasurementCorrectionsInterface, MethodIMeasurementCorrectionsInterfaceSetCallback)
-	_compiledDescs := []string{
-		"Landroid/hardware/gnss/measurement_corrections/IMeasurementCorrectionsCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMeasurementCorrectionsInterface+"."+MethodIMeasurementCorrectionsInterfaceSetCallback, _di, _err)
 				}
 			case 0:
@@ -149,13 +147,7 @@ func (p *MeasurementCorrectionsInterfaceProxy) SetCallback(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIMeasurementCorrectionsInterface, MethodIMeasurementCorrectionsInterfaceSetCallback, TransactionIMeasurementCorrectionsInterfaceSetCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMeasurementCorrectionsInterface, MethodIMeasurementCorrectionsInterfaceSetCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -194,9 +186,33 @@ type MeasurementCorrectionsInterfaceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*MeasurementCorrectionsInterfaceStub)(nil)
+var _ binder.MethodResolver = (*MeasurementCorrectionsInterfaceStub)(nil)
 
 func (s *MeasurementCorrectionsInterfaceStub) Descriptor() string {
 	return DescriptorIMeasurementCorrectionsInterface
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*MeasurementCorrectionsInterfaceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIMeasurementCorrectionsInterface {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIMeasurementCorrectionsInterface, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIMeasurementCorrectionsInterfaceSetCorrections:
+		return binder.MethodMetadata{Code: TransactionIMeasurementCorrectionsInterfaceSetCorrections, Signature: []string{"Landroid/hardware/gnss/measurement_corrections/MeasurementCorrections;"}}, nil
+	case MethodIMeasurementCorrectionsInterfaceSetCallback:
+		return binder.MethodMetadata{Code: TransactionIMeasurementCorrectionsInterfaceSetCallback, Signature: []string{"Landroid/hardware/gnss/measurement_corrections/IMeasurementCorrectionsCallback;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *MeasurementCorrectionsInterfaceStub) OnTransaction(

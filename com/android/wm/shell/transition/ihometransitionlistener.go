@@ -44,6 +44,14 @@ func (p *HomeTransitionListenerProxy) OnHomeVisibilityChanged(
 	ctx context.Context,
 	isVisible bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIHomeTransitionListener, MethodIHomeTransitionListenerOnHomeVisibilityChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIHomeTransitionListener+"."+MethodIHomeTransitionListenerOnHomeVisibilityChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIHomeTransitionListener+"."+MethodIHomeTransitionListenerOnHomeVisibilityChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -51,19 +59,13 @@ func (p *HomeTransitionListenerProxy) OnHomeVisibilityChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHomeTransitionListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHomeTransitionListener, MethodIHomeTransitionListenerOnHomeVisibilityChanged)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(isVisible)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHomeTransitionListener+"."+MethodIHomeTransitionListenerOnHomeVisibilityChanged, _di, _err)
 				}
 			case 0:
@@ -71,13 +73,7 @@ func (p *HomeTransitionListenerProxy) OnHomeVisibilityChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHomeTransitionListener, MethodIHomeTransitionListenerOnHomeVisibilityChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHomeTransitionListener, MethodIHomeTransitionListenerOnHomeVisibilityChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -97,9 +93,31 @@ type HomeTransitionListenerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*HomeTransitionListenerStub)(nil)
+var _ binder.MethodResolver = (*HomeTransitionListenerStub)(nil)
 
 func (s *HomeTransitionListenerStub) Descriptor() string {
 	return DescriptorIHomeTransitionListener
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*HomeTransitionListenerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIHomeTransitionListener {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIHomeTransitionListener, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIHomeTransitionListenerOnHomeVisibilityChanged:
+		return binder.MethodMetadata{Code: TransactionIHomeTransitionListenerOnHomeVisibilityChanged, Signature: []string{"Z"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *HomeTransitionListenerStub) OnTransaction(

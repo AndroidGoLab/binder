@@ -71,35 +71,36 @@ func (p *ImsUtListenerProxy) UtConfigurationUpdated(
 	ut IImsUt,
 	id int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationUpdated)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsUtListener+"."+MethodIImsUtListenerUtConfigurationUpdated, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/ims/internal/IImsUt;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsUtListener+"."+MethodIImsUtListenerUtConfigurationUpdated, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsUtListener+"."+MethodIImsUtListenerUtConfigurationUpdated, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIImsUtListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationUpdated)
-	_compiledDescs := []string{
-		"Lcom/android/ims/internal/IImsUt;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(ut), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(id)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsUtListener+"."+MethodIImsUtListenerUtConfigurationUpdated, _di, _err)
 				}
 			case 0:
@@ -111,13 +112,7 @@ func (p *ImsUtListenerProxy) UtConfigurationUpdated(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationUpdated)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationUpdated, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -135,26 +130,27 @@ func (p *ImsUtListenerProxy) UtConfigurationUpdateFailed(
 	id int32,
 	error_ ims.ImsReasonInfo,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationUpdateFailed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsUtListener+"."+MethodIImsUtListenerUtConfigurationUpdateFailed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/ims/internal/IImsUt;", "I", "Landroid/telephony/ims/ImsReasonInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsUtListener+"."+MethodIImsUtListenerUtConfigurationUpdateFailed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsUtListener+"."+MethodIImsUtListenerUtConfigurationUpdateFailed, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIImsUtListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationUpdateFailed)
-	_compiledDescs := []string{
-		"Lcom/android/ims/internal/IImsUt;",
-		"I",
-		"Landroid/telephony/ims/ImsReasonInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(ut), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -164,11 +160,10 @@ func (p *ImsUtListenerProxy) UtConfigurationUpdateFailed(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsUtListener+"."+MethodIImsUtListenerUtConfigurationUpdateFailed, _di, _err)
 				}
 			case 0:
@@ -185,13 +180,7 @@ func (p *ImsUtListenerProxy) UtConfigurationUpdateFailed(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationUpdateFailed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationUpdateFailed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -209,26 +198,27 @@ func (p *ImsUtListenerProxy) UtConfigurationQueried(
 	id int32,
 	ssInfo types.Bundle,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationQueried)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsUtListener+"."+MethodIImsUtListenerUtConfigurationQueried, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/ims/internal/IImsUt;", "I", "Landroid/os/Bundle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsUtListener+"."+MethodIImsUtListenerUtConfigurationQueried, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsUtListener+"."+MethodIImsUtListenerUtConfigurationQueried, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIImsUtListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationQueried)
-	_compiledDescs := []string{
-		"Lcom/android/ims/internal/IImsUt;",
-		"I",
-		"Landroid/os/Bundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(ut), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -238,11 +228,10 @@ func (p *ImsUtListenerProxy) UtConfigurationQueried(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsUtListener+"."+MethodIImsUtListenerUtConfigurationQueried, _di, _err)
 				}
 			case 0:
@@ -259,13 +248,7 @@ func (p *ImsUtListenerProxy) UtConfigurationQueried(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationQueried)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationQueried, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -283,26 +266,27 @@ func (p *ImsUtListenerProxy) UtConfigurationQueryFailed(
 	id int32,
 	error_ ims.ImsReasonInfo,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationQueryFailed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsUtListener+"."+MethodIImsUtListenerUtConfigurationQueryFailed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/ims/internal/IImsUt;", "I", "Landroid/telephony/ims/ImsReasonInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsUtListener+"."+MethodIImsUtListenerUtConfigurationQueryFailed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsUtListener+"."+MethodIImsUtListenerUtConfigurationQueryFailed, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIImsUtListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationQueryFailed)
-	_compiledDescs := []string{
-		"Lcom/android/ims/internal/IImsUt;",
-		"I",
-		"Landroid/telephony/ims/ImsReasonInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(ut), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -312,11 +296,10 @@ func (p *ImsUtListenerProxy) UtConfigurationQueryFailed(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsUtListener+"."+MethodIImsUtListenerUtConfigurationQueryFailed, _di, _err)
 				}
 			case 0:
@@ -333,13 +316,7 @@ func (p *ImsUtListenerProxy) UtConfigurationQueryFailed(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationQueryFailed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationQueryFailed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -356,6 +333,14 @@ func (p *ImsUtListenerProxy) LineIdentificationSupplementaryServiceResponse(
 	id int32,
 	config ims.ImsSsInfo,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsUtListener, MethodIImsUtListenerLineIdentificationSupplementaryServiceResponse)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsUtListener+"."+MethodIImsUtListenerLineIdentificationSupplementaryServiceResponse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/telephony/ims/ImsSsInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsUtListener+"."+MethodIImsUtListenerLineIdentificationSupplementaryServiceResponse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -363,24 +348,17 @@ func (p *ImsUtListenerProxy) LineIdentificationSupplementaryServiceResponse(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsUtListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsUtListener, MethodIImsUtListenerLineIdentificationSupplementaryServiceResponse)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/telephony/ims/ImsSsInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(id)
 		_data.WriteInt32(1)
 		if _err := config.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsUtListener+"."+MethodIImsUtListenerLineIdentificationSupplementaryServiceResponse, _di, _err)
 				}
 			case 0:
@@ -393,13 +371,7 @@ func (p *ImsUtListenerProxy) LineIdentificationSupplementaryServiceResponse(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUtListener, MethodIImsUtListenerLineIdentificationSupplementaryServiceResponse)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUtListener, MethodIImsUtListenerLineIdentificationSupplementaryServiceResponse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -417,26 +389,27 @@ func (p *ImsUtListenerProxy) UtConfigurationCallBarringQueried(
 	id int32,
 	cbInfo []ims.ImsSsInfo,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationCallBarringQueried)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsUtListener+"."+MethodIImsUtListenerUtConfigurationCallBarringQueried, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/ims/internal/IImsUt;", "I", "[Landroid/telephony/ims/ImsSsInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsUtListener+"."+MethodIImsUtListenerUtConfigurationCallBarringQueried, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsUtListener+"."+MethodIImsUtListenerUtConfigurationCallBarringQueried, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIImsUtListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationCallBarringQueried)
-	_compiledDescs := []string{
-		"Lcom/android/ims/internal/IImsUt;",
-		"I",
-		"[Landroid/telephony/ims/ImsSsInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(ut), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -453,11 +426,10 @@ func (p *ImsUtListenerProxy) UtConfigurationCallBarringQueried(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsUtListener+"."+MethodIImsUtListenerUtConfigurationCallBarringQueried, _di, _err)
 				}
 			case 0:
@@ -481,13 +453,7 @@ func (p *ImsUtListenerProxy) UtConfigurationCallBarringQueried(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationCallBarringQueried)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationCallBarringQueried, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -505,26 +471,27 @@ func (p *ImsUtListenerProxy) UtConfigurationCallForwardQueried(
 	id int32,
 	cfInfo []ims.ImsCallForwardInfo,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationCallForwardQueried)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsUtListener+"."+MethodIImsUtListenerUtConfigurationCallForwardQueried, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/ims/internal/IImsUt;", "I", "[Landroid/telephony/ims/ImsCallForwardInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsUtListener+"."+MethodIImsUtListenerUtConfigurationCallForwardQueried, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsUtListener+"."+MethodIImsUtListenerUtConfigurationCallForwardQueried, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIImsUtListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationCallForwardQueried)
-	_compiledDescs := []string{
-		"Lcom/android/ims/internal/IImsUt;",
-		"I",
-		"[Landroid/telephony/ims/ImsCallForwardInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(ut), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -541,11 +508,10 @@ func (p *ImsUtListenerProxy) UtConfigurationCallForwardQueried(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsUtListener+"."+MethodIImsUtListenerUtConfigurationCallForwardQueried, _di, _err)
 				}
 			case 0:
@@ -569,13 +535,7 @@ func (p *ImsUtListenerProxy) UtConfigurationCallForwardQueried(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationCallForwardQueried)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationCallForwardQueried, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -593,26 +553,27 @@ func (p *ImsUtListenerProxy) UtConfigurationCallWaitingQueried(
 	id int32,
 	cwInfo []ims.ImsSsInfo,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationCallWaitingQueried)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsUtListener+"."+MethodIImsUtListenerUtConfigurationCallWaitingQueried, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/ims/internal/IImsUt;", "I", "[Landroid/telephony/ims/ImsSsInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsUtListener+"."+MethodIImsUtListenerUtConfigurationCallWaitingQueried, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsUtListener+"."+MethodIImsUtListenerUtConfigurationCallWaitingQueried, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIImsUtListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationCallWaitingQueried)
-	_compiledDescs := []string{
-		"Lcom/android/ims/internal/IImsUt;",
-		"I",
-		"[Landroid/telephony/ims/ImsSsInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(ut), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -629,11 +590,10 @@ func (p *ImsUtListenerProxy) UtConfigurationCallWaitingQueried(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsUtListener+"."+MethodIImsUtListenerUtConfigurationCallWaitingQueried, _di, _err)
 				}
 			case 0:
@@ -657,13 +617,7 @@ func (p *ImsUtListenerProxy) UtConfigurationCallWaitingQueried(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationCallWaitingQueried)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationCallWaitingQueried, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -679,6 +633,14 @@ func (p *ImsUtListenerProxy) OnSupplementaryServiceIndication(
 	ctx context.Context,
 	ssData ims.ImsSsData,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsUtListener, MethodIImsUtListenerOnSupplementaryServiceIndication)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsUtListener+"."+MethodIImsUtListenerOnSupplementaryServiceIndication, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/ims/ImsSsData;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsUtListener+"."+MethodIImsUtListenerOnSupplementaryServiceIndication, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -686,22 +648,16 @@ func (p *ImsUtListenerProxy) OnSupplementaryServiceIndication(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsUtListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsUtListener, MethodIImsUtListenerOnSupplementaryServiceIndication)
-	_compiledDescs := []string{
-		"Landroid/telephony/ims/ImsSsData;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := ssData.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsUtListener+"."+MethodIImsUtListenerOnSupplementaryServiceIndication, _di, _err)
 				}
 			case 0:
@@ -712,13 +668,7 @@ func (p *ImsUtListenerProxy) OnSupplementaryServiceIndication(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUtListener, MethodIImsUtListenerOnSupplementaryServiceIndication)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUtListener, MethodIImsUtListenerOnSupplementaryServiceIndication, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -738,9 +688,47 @@ type ImsUtListenerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ImsUtListenerStub)(nil)
+var _ binder.MethodResolver = (*ImsUtListenerStub)(nil)
 
 func (s *ImsUtListenerStub) Descriptor() string {
 	return DescriptorIImsUtListener
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ImsUtListenerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIImsUtListener {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIImsUtListener, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIImsUtListenerUtConfigurationUpdated:
+		return binder.MethodMetadata{Code: TransactionIImsUtListenerUtConfigurationUpdated, Signature: []string{"Lcom/android/ims/internal/IImsUt;", "I"}}, nil
+	case MethodIImsUtListenerUtConfigurationUpdateFailed:
+		return binder.MethodMetadata{Code: TransactionIImsUtListenerUtConfigurationUpdateFailed, Signature: []string{"Lcom/android/ims/internal/IImsUt;", "I", "Landroid/telephony/ims/ImsReasonInfo;"}}, nil
+	case MethodIImsUtListenerUtConfigurationQueried:
+		return binder.MethodMetadata{Code: TransactionIImsUtListenerUtConfigurationQueried, Signature: []string{"Lcom/android/ims/internal/IImsUt;", "I", "Landroid/os/Bundle;"}}, nil
+	case MethodIImsUtListenerUtConfigurationQueryFailed:
+		return binder.MethodMetadata{Code: TransactionIImsUtListenerUtConfigurationQueryFailed, Signature: []string{"Lcom/android/ims/internal/IImsUt;", "I", "Landroid/telephony/ims/ImsReasonInfo;"}}, nil
+	case MethodIImsUtListenerLineIdentificationSupplementaryServiceResponse:
+		return binder.MethodMetadata{Code: TransactionIImsUtListenerLineIdentificationSupplementaryServiceResponse, Signature: []string{"I", "Landroid/telephony/ims/ImsSsInfo;"}}, nil
+	case MethodIImsUtListenerUtConfigurationCallBarringQueried:
+		return binder.MethodMetadata{Code: TransactionIImsUtListenerUtConfigurationCallBarringQueried, Signature: []string{"Lcom/android/ims/internal/IImsUt;", "I", "[Landroid/telephony/ims/ImsSsInfo;"}}, nil
+	case MethodIImsUtListenerUtConfigurationCallForwardQueried:
+		return binder.MethodMetadata{Code: TransactionIImsUtListenerUtConfigurationCallForwardQueried, Signature: []string{"Lcom/android/ims/internal/IImsUt;", "I", "[Landroid/telephony/ims/ImsCallForwardInfo;"}}, nil
+	case MethodIImsUtListenerUtConfigurationCallWaitingQueried:
+		return binder.MethodMetadata{Code: TransactionIImsUtListenerUtConfigurationCallWaitingQueried, Signature: []string{"Lcom/android/ims/internal/IImsUt;", "I", "[Landroid/telephony/ims/ImsSsInfo;"}}, nil
+	case MethodIImsUtListenerOnSupplementaryServiceIndication:
+		return binder.MethodMetadata{Code: TransactionIImsUtListenerOnSupplementaryServiceIndication, Signature: []string{"Landroid/telephony/ims/ImsSsData;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ImsUtListenerStub) OnTransaction(

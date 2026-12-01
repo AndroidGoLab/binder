@@ -66,26 +66,27 @@ func (p *KeystoreSecurityLevelProxy) CreateOperation(
 	operationParameters []keymint.KeyParameter,
 	forced bool,
 ) (_result CreateOperationResponse, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelCreateOperation, binder.MethodMetadata{Code: TransactionIKeystoreSecurityLevelCreateOperation, Signature: []string{"Landroid/system/keystore2/KeyDescriptor;", "[Landroid/hardware/security/keymint/KeyParameter;", "Z"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelCreateOperation, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/system/keystore2/KeyDescriptor;", "[Landroid/hardware/security/keymint/KeyParameter;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelCreateOperation, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelCreateOperation, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIKeystoreSecurityLevel)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelCreateOperation)
-	_compiledDescs := []string{
-		"Landroid/system/keystore2/KeyDescriptor;",
-		"[Landroid/hardware/security/keymint/KeyParameter;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := key.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -101,11 +102,10 @@ func (p *KeystoreSecurityLevelProxy) CreateOperation(
 		}
 		_data.WriteBool(forced)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelCreateOperation, _di, _err)
 				}
 			case 0:
@@ -128,13 +128,7 @@ func (p *KeystoreSecurityLevelProxy) CreateOperation(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelCreateOperation, TransactionIKeystoreSecurityLevelCreateOperation)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelCreateOperation, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -183,6 +177,14 @@ func (p *KeystoreSecurityLevelProxy) GenerateKey(
 	flags int32,
 	entropy []byte,
 ) (_result KeyMetadata, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelGenerateKey, binder.MethodMetadata{Code: TransactionIKeystoreSecurityLevelGenerateKey, Signature: []string{"Landroid/system/keystore2/KeyDescriptor;", "Landroid/system/keystore2/KeyDescriptor;", "[Landroid/hardware/security/keymint/KeyParameter;", "I", "[B"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelGenerateKey, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/system/keystore2/KeyDescriptor;", "Landroid/system/keystore2/KeyDescriptor;", "[Landroid/hardware/security/keymint/KeyParameter;", "I", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelGenerateKey, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -190,16 +192,7 @@ func (p *KeystoreSecurityLevelProxy) GenerateKey(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeystoreSecurityLevel)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelGenerateKey)
-	_compiledDescs := []string{
-		"Landroid/system/keystore2/KeyDescriptor;",
-		"Landroid/system/keystore2/KeyDescriptor;",
-		"[Landroid/hardware/security/keymint/KeyParameter;",
-		"I",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := key.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -228,11 +221,10 @@ func (p *KeystoreSecurityLevelProxy) GenerateKey(
 			_data.WriteByteArray(entropy)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelGenerateKey, _di, _err)
 				}
 			case 0:
@@ -270,13 +262,7 @@ func (p *KeystoreSecurityLevelProxy) GenerateKey(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelGenerateKey, TransactionIKeystoreSecurityLevelGenerateKey)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelGenerateKey, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -317,6 +303,14 @@ func (p *KeystoreSecurityLevelProxy) ImportKey(
 	flags int32,
 	keyData []byte,
 ) (_result KeyMetadata, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelImportKey, binder.MethodMetadata{Code: TransactionIKeystoreSecurityLevelImportKey, Signature: []string{"Landroid/system/keystore2/KeyDescriptor;", "Landroid/system/keystore2/KeyDescriptor;", "[Landroid/hardware/security/keymint/KeyParameter;", "I", "[B"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelImportKey, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/system/keystore2/KeyDescriptor;", "Landroid/system/keystore2/KeyDescriptor;", "[Landroid/hardware/security/keymint/KeyParameter;", "I", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelImportKey, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -324,16 +318,7 @@ func (p *KeystoreSecurityLevelProxy) ImportKey(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeystoreSecurityLevel)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelImportKey)
-	_compiledDescs := []string{
-		"Landroid/system/keystore2/KeyDescriptor;",
-		"Landroid/system/keystore2/KeyDescriptor;",
-		"[Landroid/hardware/security/keymint/KeyParameter;",
-		"I",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := key.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -362,11 +347,10 @@ func (p *KeystoreSecurityLevelProxy) ImportKey(
 			_data.WriteByteArray(keyData)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelImportKey, _di, _err)
 				}
 			case 0:
@@ -404,13 +388,7 @@ func (p *KeystoreSecurityLevelProxy) ImportKey(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelImportKey, TransactionIKeystoreSecurityLevelImportKey)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelImportKey, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -451,6 +429,14 @@ func (p *KeystoreSecurityLevelProxy) ImportWrappedKey(
 	params []keymint.KeyParameter,
 	authenticators []AuthenticatorSpec,
 ) (_result KeyMetadata, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelImportWrappedKey, binder.MethodMetadata{Code: TransactionIKeystoreSecurityLevelImportWrappedKey, Signature: []string{"Landroid/system/keystore2/KeyDescriptor;", "Landroid/system/keystore2/KeyDescriptor;", "[B", "[Landroid/hardware/security/keymint/KeyParameter;", "[Landroid/system/keystore2/AuthenticatorSpec;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelImportWrappedKey, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/system/keystore2/KeyDescriptor;", "Landroid/system/keystore2/KeyDescriptor;", "[B", "[Landroid/hardware/security/keymint/KeyParameter;", "[Landroid/system/keystore2/AuthenticatorSpec;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelImportWrappedKey, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -458,16 +444,7 @@ func (p *KeystoreSecurityLevelProxy) ImportWrappedKey(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeystoreSecurityLevel)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelImportWrappedKey)
-	_compiledDescs := []string{
-		"Landroid/system/keystore2/KeyDescriptor;",
-		"Landroid/system/keystore2/KeyDescriptor;",
-		"[B",
-		"[Landroid/hardware/security/keymint/KeyParameter;",
-		"[Landroid/system/keystore2/AuthenticatorSpec;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := key.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -496,11 +473,10 @@ func (p *KeystoreSecurityLevelProxy) ImportWrappedKey(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelImportWrappedKey, _di, _err)
 				}
 			case 0:
@@ -538,13 +514,7 @@ func (p *KeystoreSecurityLevelProxy) ImportWrappedKey(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelImportWrappedKey, TransactionIKeystoreSecurityLevelImportWrappedKey)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelImportWrappedKey, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -581,6 +551,14 @@ func (p *KeystoreSecurityLevelProxy) ConvertStorageKeyToEphemeral(
 	ctx context.Context,
 	storageKey KeyDescriptor,
 ) (_result EphemeralStorageKeyResponse, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelConvertStorageKeyToEphemeral, binder.MethodMetadata{Code: TransactionIKeystoreSecurityLevelConvertStorageKeyToEphemeral, Signature: []string{"Landroid/system/keystore2/KeyDescriptor;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelConvertStorageKeyToEphemeral, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/system/keystore2/KeyDescriptor;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelConvertStorageKeyToEphemeral, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -588,22 +566,16 @@ func (p *KeystoreSecurityLevelProxy) ConvertStorageKeyToEphemeral(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeystoreSecurityLevel)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelConvertStorageKeyToEphemeral)
-	_compiledDescs := []string{
-		"Landroid/system/keystore2/KeyDescriptor;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := storageKey.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelConvertStorageKeyToEphemeral, _di, _err)
 				}
 			case 0:
@@ -614,13 +586,7 @@ func (p *KeystoreSecurityLevelProxy) ConvertStorageKeyToEphemeral(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelConvertStorageKeyToEphemeral, TransactionIKeystoreSecurityLevelConvertStorageKeyToEphemeral)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelConvertStorageKeyToEphemeral, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -657,6 +623,14 @@ func (p *KeystoreSecurityLevelProxy) DeleteKey(
 	ctx context.Context,
 	key KeyDescriptor,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelDeleteKey, binder.MethodMetadata{Code: TransactionIKeystoreSecurityLevelDeleteKey, Signature: []string{"Landroid/system/keystore2/KeyDescriptor;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelDeleteKey, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/system/keystore2/KeyDescriptor;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelDeleteKey, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -664,22 +638,16 @@ func (p *KeystoreSecurityLevelProxy) DeleteKey(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeystoreSecurityLevel)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelDeleteKey)
-	_compiledDescs := []string{
-		"Landroid/system/keystore2/KeyDescriptor;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := key.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeystoreSecurityLevel+"."+MethodIKeystoreSecurityLevelDeleteKey, _di, _err)
 				}
 			case 0:
@@ -690,13 +658,7 @@ func (p *KeystoreSecurityLevelProxy) DeleteKey(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelDeleteKey, TransactionIKeystoreSecurityLevelDeleteKey)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeystoreSecurityLevel, MethodIKeystoreSecurityLevelDeleteKey, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -727,9 +689,41 @@ type KeystoreSecurityLevelStub struct {
 }
 
 var _ binder.TransactionReceiver = (*KeystoreSecurityLevelStub)(nil)
+var _ binder.MethodResolver = (*KeystoreSecurityLevelStub)(nil)
 
 func (s *KeystoreSecurityLevelStub) Descriptor() string {
 	return DescriptorIKeystoreSecurityLevel
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*KeystoreSecurityLevelStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIKeystoreSecurityLevel {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIKeystoreSecurityLevel, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIKeystoreSecurityLevelCreateOperation:
+		return binder.MethodMetadata{Code: TransactionIKeystoreSecurityLevelCreateOperation, Signature: []string{"Landroid/system/keystore2/KeyDescriptor;", "[Landroid/hardware/security/keymint/KeyParameter;", "Z"}}, nil
+	case MethodIKeystoreSecurityLevelGenerateKey:
+		return binder.MethodMetadata{Code: TransactionIKeystoreSecurityLevelGenerateKey, Signature: []string{"Landroid/system/keystore2/KeyDescriptor;", "Landroid/system/keystore2/KeyDescriptor;", "[Landroid/hardware/security/keymint/KeyParameter;", "I", "[B"}}, nil
+	case MethodIKeystoreSecurityLevelImportKey:
+		return binder.MethodMetadata{Code: TransactionIKeystoreSecurityLevelImportKey, Signature: []string{"Landroid/system/keystore2/KeyDescriptor;", "Landroid/system/keystore2/KeyDescriptor;", "[Landroid/hardware/security/keymint/KeyParameter;", "I", "[B"}}, nil
+	case MethodIKeystoreSecurityLevelImportWrappedKey:
+		return binder.MethodMetadata{Code: TransactionIKeystoreSecurityLevelImportWrappedKey, Signature: []string{"Landroid/system/keystore2/KeyDescriptor;", "Landroid/system/keystore2/KeyDescriptor;", "[B", "[Landroid/hardware/security/keymint/KeyParameter;", "[Landroid/system/keystore2/AuthenticatorSpec;"}}, nil
+	case MethodIKeystoreSecurityLevelConvertStorageKeyToEphemeral:
+		return binder.MethodMetadata{Code: TransactionIKeystoreSecurityLevelConvertStorageKeyToEphemeral, Signature: []string{"Landroid/system/keystore2/KeyDescriptor;"}}, nil
+	case MethodIKeystoreSecurityLevelDeleteKey:
+		return binder.MethodMetadata{Code: TransactionIKeystoreSecurityLevelDeleteKey, Signature: []string{"Landroid/system/keystore2/KeyDescriptor;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *KeystoreSecurityLevelStub) OnTransaction(

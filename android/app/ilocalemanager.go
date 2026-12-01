@@ -59,6 +59,14 @@ func (p *LocaleManagerProxy) SetApplicationLocales(
 	locales os.LocaleList,
 	fromDelegate bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILocaleManager, MethodILocaleManagerSetApplicationLocales)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILocaleManager+"."+MethodILocaleManagerSetApplicationLocales, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Landroid/os/LocaleList;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILocaleManager+"."+MethodILocaleManagerSetApplicationLocales, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -67,15 +75,7 @@ func (p *LocaleManagerProxy) SetApplicationLocales(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILocaleManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocaleManager, MethodILocaleManagerSetApplicationLocales)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"Landroid/os/LocaleList;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
@@ -84,11 +84,10 @@ func (p *LocaleManagerProxy) SetApplicationLocales(
 		}
 		_data.WriteBool(fromDelegate)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILocaleManager+"."+MethodILocaleManagerSetApplicationLocales, _di, _err)
 				}
 			case 0:
@@ -105,13 +104,7 @@ func (p *LocaleManagerProxy) SetApplicationLocales(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocaleManager, MethodILocaleManagerSetApplicationLocales)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocaleManager, MethodILocaleManagerSetApplicationLocales, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -138,6 +131,14 @@ func (p *LocaleManagerProxy) GetApplicationLocales(
 	ctx context.Context,
 	packageName string,
 ) (_result os.LocaleList, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILocaleManager, MethodILocaleManagerGetApplicationLocales)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILocaleManager+"."+MethodILocaleManagerGetApplicationLocales, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILocaleManager+"."+MethodILocaleManagerGetApplicationLocales, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -146,21 +147,14 @@ func (p *LocaleManagerProxy) GetApplicationLocales(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILocaleManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocaleManager, MethodILocaleManagerGetApplicationLocales)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILocaleManager+"."+MethodILocaleManagerGetApplicationLocales, _di, _err)
 				}
 			case 0:
@@ -170,13 +164,7 @@ func (p *LocaleManagerProxy) GetApplicationLocales(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocaleManager, MethodILocaleManagerGetApplicationLocales)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILocaleManager, MethodILocaleManagerGetApplicationLocales, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -212,6 +200,14 @@ func (p *LocaleManagerProxy) GetApplicationLocales(
 func (p *LocaleManagerProxy) GetSystemLocales(
 	ctx context.Context,
 ) (_result os.LocaleList, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILocaleManager, MethodILocaleManagerGetSystemLocales)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILocaleManager+"."+MethodILocaleManagerGetSystemLocales, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILocaleManager+"."+MethodILocaleManagerGetSystemLocales, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -219,13 +215,18 @@ func (p *LocaleManagerProxy) GetSystemLocales(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILocaleManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocaleManager, MethodILocaleManagerGetSystemLocales)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILocaleManager, MethodILocaleManagerGetSystemLocales, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILocaleManager+"."+MethodILocaleManagerGetSystemLocales, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -263,6 +264,14 @@ func (p *LocaleManagerProxy) SetOverrideLocaleConfig(
 	packageName string,
 	localeConfig LocaleConfig,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILocaleManager, MethodILocaleManagerSetOverrideLocaleConfig)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILocaleManager+"."+MethodILocaleManagerSetOverrideLocaleConfig, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Landroid/app/LocaleConfig;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILocaleManager+"."+MethodILocaleManagerSetOverrideLocaleConfig, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -271,14 +280,7 @@ func (p *LocaleManagerProxy) SetOverrideLocaleConfig(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILocaleManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocaleManager, MethodILocaleManagerSetOverrideLocaleConfig)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"Landroid/app/LocaleConfig;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
@@ -286,11 +288,10 @@ func (p *LocaleManagerProxy) SetOverrideLocaleConfig(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILocaleManager+"."+MethodILocaleManagerSetOverrideLocaleConfig, _di, _err)
 				}
 			case 0:
@@ -305,13 +306,7 @@ func (p *LocaleManagerProxy) SetOverrideLocaleConfig(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocaleManager, MethodILocaleManagerSetOverrideLocaleConfig)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocaleManager, MethodILocaleManagerSetOverrideLocaleConfig, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -338,6 +333,14 @@ func (p *LocaleManagerProxy) GetOverrideLocaleConfig(
 	ctx context.Context,
 	packageName string,
 ) (_result LocaleConfig, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILocaleManager, MethodILocaleManagerGetOverrideLocaleConfig)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILocaleManager+"."+MethodILocaleManagerGetOverrideLocaleConfig, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILocaleManager+"."+MethodILocaleManagerGetOverrideLocaleConfig, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -346,21 +349,14 @@ func (p *LocaleManagerProxy) GetOverrideLocaleConfig(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILocaleManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocaleManager, MethodILocaleManagerGetOverrideLocaleConfig)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILocaleManager+"."+MethodILocaleManagerGetOverrideLocaleConfig, _di, _err)
 				}
 			case 0:
@@ -370,13 +366,7 @@ func (p *LocaleManagerProxy) GetOverrideLocaleConfig(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocaleManager, MethodILocaleManagerGetOverrideLocaleConfig)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILocaleManager, MethodILocaleManagerGetOverrideLocaleConfig, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -417,9 +407,39 @@ type LocaleManagerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*LocaleManagerStub)(nil)
+var _ binder.MethodResolver = (*LocaleManagerStub)(nil)
 
 func (s *LocaleManagerStub) Descriptor() string {
 	return DescriptorILocaleManager
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*LocaleManagerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorILocaleManager {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorILocaleManager, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodILocaleManagerSetApplicationLocales:
+		return binder.MethodMetadata{Code: TransactionILocaleManagerSetApplicationLocales, Signature: []string{"Ljava/lang/String;", "I", "Landroid/os/LocaleList;", "Z"}}, nil
+	case MethodILocaleManagerGetApplicationLocales:
+		return binder.MethodMetadata{Code: TransactionILocaleManagerGetApplicationLocales, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodILocaleManagerGetSystemLocales:
+		return binder.MethodMetadata{Code: TransactionILocaleManagerGetSystemLocales, Signature: []string{}}, nil
+	case MethodILocaleManagerSetOverrideLocaleConfig:
+		return binder.MethodMetadata{Code: TransactionILocaleManagerSetOverrideLocaleConfig, Signature: []string{"Ljava/lang/String;", "I", "Landroid/app/LocaleConfig;"}}, nil
+	case MethodILocaleManagerGetOverrideLocaleConfig:
+		return binder.MethodMetadata{Code: TransactionILocaleManagerGetOverrideLocaleConfig, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *LocaleManagerStub) OnTransaction(

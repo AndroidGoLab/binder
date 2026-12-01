@@ -44,6 +44,14 @@ func (p *LocationCallbackProxy) OnLocation(
 	ctx context.Context,
 	location *Location,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILocationCallback, MethodILocationCallbackOnLocation)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILocationCallback+"."+MethodILocationCallbackOnLocation, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/location/Location;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILocationCallback+"."+MethodILocationCallbackOnLocation, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -51,12 +59,7 @@ func (p *LocationCallbackProxy) OnLocation(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILocationCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationCallback, MethodILocationCallbackOnLocation)
-	_compiledDescs := []string{
-		"Landroid/location/Location;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if location != nil {
 			_data.WriteInt32(1)
 			if _err := (*location).MarshalParcel(ctx, _data); _err != nil {
@@ -66,11 +69,10 @@ func (p *LocationCallbackProxy) OnLocation(
 			_data.WriteInt32(0)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILocationCallback+"."+MethodILocationCallbackOnLocation, _di, _err)
 				}
 			case 0:
@@ -85,13 +87,7 @@ func (p *LocationCallbackProxy) OnLocation(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationCallback, MethodILocationCallbackOnLocation)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationCallback, MethodILocationCallbackOnLocation, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -111,9 +107,31 @@ type LocationCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*LocationCallbackStub)(nil)
+var _ binder.MethodResolver = (*LocationCallbackStub)(nil)
 
 func (s *LocationCallbackStub) Descriptor() string {
 	return DescriptorILocationCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*LocationCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorILocationCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorILocationCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodILocationCallbackOnLocation:
+		return binder.MethodMetadata{Code: TransactionILocationCallbackOnLocation, Signature: []string{"Landroid/location/Location;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *LocationCallbackStub) OnTransaction(

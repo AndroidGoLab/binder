@@ -61,26 +61,27 @@ func (p *SearchUiManagerProxy) CreateSearchSession(
 	sessionId SearchSessionId,
 	token binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISearchUiManager, MethodISearchUiManagerCreateSearchSession)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISearchUiManager+"."+MethodISearchUiManagerCreateSearchSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/search/SearchContext;", "Landroid/app/search/SearchSessionId;", "Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISearchUiManager+"."+MethodISearchUiManagerCreateSearchSession, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchUiManager+"."+MethodISearchUiManagerCreateSearchSession, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISearchUiManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISearchUiManager, MethodISearchUiManagerCreateSearchSession)
-	_compiledDescs := []string{
-		"Landroid/app/search/SearchContext;",
-		"Landroid/app/search/SearchSessionId;",
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := context_.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -93,11 +94,10 @@ func (p *SearchUiManagerProxy) CreateSearchSession(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISearchUiManager+"."+MethodISearchUiManagerCreateSearchSession, _di, _err)
 				}
 			case 0:
@@ -117,13 +117,7 @@ func (p *SearchUiManagerProxy) CreateSearchSession(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISearchUiManager, MethodISearchUiManagerCreateSearchSession)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISearchUiManager, MethodISearchUiManagerCreateSearchSession, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -160,26 +154,27 @@ func (p *SearchUiManagerProxy) Query(
 	input Query,
 	callback ISearchCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISearchUiManager, MethodISearchUiManagerQuery)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISearchUiManager+"."+MethodISearchUiManagerQuery, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/search/SearchSessionId;", "Landroid/app/search/Query;", "Landroid/app/search/ISearchCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISearchUiManager+"."+MethodISearchUiManagerQuery, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchUiManager+"."+MethodISearchUiManagerQuery, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISearchUiManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISearchUiManager, MethodISearchUiManagerQuery)
-	_compiledDescs := []string{
-		"Landroid/app/search/SearchSessionId;",
-		"Landroid/app/search/Query;",
-		"Landroid/app/search/ISearchCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -192,11 +187,10 @@ func (p *SearchUiManagerProxy) Query(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISearchUiManager+"."+MethodISearchUiManagerQuery, _di, _err)
 				}
 			case 0:
@@ -216,13 +210,7 @@ func (p *SearchUiManagerProxy) Query(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISearchUiManager, MethodISearchUiManagerQuery)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISearchUiManager, MethodISearchUiManagerQuery, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -259,6 +247,14 @@ func (p *SearchUiManagerProxy) NotifyEvent(
 	input Query,
 	event SearchTargetEvent,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISearchUiManager, MethodISearchUiManagerNotifyEvent)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISearchUiManager+"."+MethodISearchUiManagerNotifyEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/search/SearchSessionId;", "Landroid/app/search/Query;", "Landroid/app/search/SearchTargetEvent;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISearchUiManager+"."+MethodISearchUiManagerNotifyEvent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -266,14 +262,7 @@ func (p *SearchUiManagerProxy) NotifyEvent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISearchUiManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISearchUiManager, MethodISearchUiManagerNotifyEvent)
-	_compiledDescs := []string{
-		"Landroid/app/search/SearchSessionId;",
-		"Landroid/app/search/Query;",
-		"Landroid/app/search/SearchTargetEvent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -287,11 +276,10 @@ func (p *SearchUiManagerProxy) NotifyEvent(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISearchUiManager+"."+MethodISearchUiManagerNotifyEvent, _di, _err)
 				}
 			case 0:
@@ -312,13 +300,7 @@ func (p *SearchUiManagerProxy) NotifyEvent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISearchUiManager, MethodISearchUiManagerNotifyEvent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISearchUiManager, MethodISearchUiManagerNotifyEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -346,25 +328,27 @@ func (p *SearchUiManagerProxy) RegisterEmptyQueryResultUpdateCallback(
 	sessionId SearchSessionId,
 	callback ISearchCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISearchUiManager, MethodISearchUiManagerRegisterEmptyQueryResultUpdateCallback)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISearchUiManager+"."+MethodISearchUiManagerRegisterEmptyQueryResultUpdateCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/search/SearchSessionId;", "Landroid/app/search/ISearchCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISearchUiManager+"."+MethodISearchUiManagerRegisterEmptyQueryResultUpdateCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchUiManager+"."+MethodISearchUiManagerRegisterEmptyQueryResultUpdateCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISearchUiManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISearchUiManager, MethodISearchUiManagerRegisterEmptyQueryResultUpdateCallback)
-	_compiledDescs := []string{
-		"Landroid/app/search/SearchSessionId;",
-		"Landroid/app/search/ISearchCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -373,11 +357,10 @@ func (p *SearchUiManagerProxy) RegisterEmptyQueryResultUpdateCallback(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISearchUiManager+"."+MethodISearchUiManagerRegisterEmptyQueryResultUpdateCallback, _di, _err)
 				}
 			case 0:
@@ -392,13 +375,7 @@ func (p *SearchUiManagerProxy) RegisterEmptyQueryResultUpdateCallback(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISearchUiManager, MethodISearchUiManagerRegisterEmptyQueryResultUpdateCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISearchUiManager, MethodISearchUiManagerRegisterEmptyQueryResultUpdateCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -434,25 +411,27 @@ func (p *SearchUiManagerProxy) UnregisterEmptyQueryResultUpdateCallback(
 	sessionId SearchSessionId,
 	callback ISearchCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISearchUiManager, MethodISearchUiManagerUnregisterEmptyQueryResultUpdateCallback)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISearchUiManager+"."+MethodISearchUiManagerUnregisterEmptyQueryResultUpdateCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/search/SearchSessionId;", "Landroid/app/search/ISearchCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISearchUiManager+"."+MethodISearchUiManagerUnregisterEmptyQueryResultUpdateCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISearchUiManager+"."+MethodISearchUiManagerUnregisterEmptyQueryResultUpdateCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISearchUiManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISearchUiManager, MethodISearchUiManagerUnregisterEmptyQueryResultUpdateCallback)
-	_compiledDescs := []string{
-		"Landroid/app/search/SearchSessionId;",
-		"Landroid/app/search/ISearchCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -461,11 +440,10 @@ func (p *SearchUiManagerProxy) UnregisterEmptyQueryResultUpdateCallback(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISearchUiManager+"."+MethodISearchUiManagerUnregisterEmptyQueryResultUpdateCallback, _di, _err)
 				}
 			case 0:
@@ -480,13 +458,7 @@ func (p *SearchUiManagerProxy) UnregisterEmptyQueryResultUpdateCallback(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISearchUiManager, MethodISearchUiManagerUnregisterEmptyQueryResultUpdateCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISearchUiManager, MethodISearchUiManagerUnregisterEmptyQueryResultUpdateCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -521,6 +493,14 @@ func (p *SearchUiManagerProxy) DestroySearchSession(
 	ctx context.Context,
 	sessionId SearchSessionId,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISearchUiManager, MethodISearchUiManagerDestroySearchSession)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISearchUiManager+"."+MethodISearchUiManagerDestroySearchSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/search/SearchSessionId;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISearchUiManager+"."+MethodISearchUiManagerDestroySearchSession, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -528,22 +508,16 @@ func (p *SearchUiManagerProxy) DestroySearchSession(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISearchUiManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISearchUiManager, MethodISearchUiManagerDestroySearchSession)
-	_compiledDescs := []string{
-		"Landroid/app/search/SearchSessionId;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISearchUiManager+"."+MethodISearchUiManagerDestroySearchSession, _di, _err)
 				}
 			case 0:
@@ -554,13 +528,7 @@ func (p *SearchUiManagerProxy) DestroySearchSession(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISearchUiManager, MethodISearchUiManagerDestroySearchSession)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISearchUiManager, MethodISearchUiManagerDestroySearchSession, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -591,9 +559,41 @@ type SearchUiManagerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SearchUiManagerStub)(nil)
+var _ binder.MethodResolver = (*SearchUiManagerStub)(nil)
 
 func (s *SearchUiManagerStub) Descriptor() string {
 	return DescriptorISearchUiManager
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SearchUiManagerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISearchUiManager {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISearchUiManager, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISearchUiManagerCreateSearchSession:
+		return binder.MethodMetadata{Code: TransactionISearchUiManagerCreateSearchSession, Signature: []string{"Landroid/app/search/SearchContext;", "Landroid/app/search/SearchSessionId;", "Landroid/os/IBinder;"}}, nil
+	case MethodISearchUiManagerQuery:
+		return binder.MethodMetadata{Code: TransactionISearchUiManagerQuery, Signature: []string{"Landroid/app/search/SearchSessionId;", "Landroid/app/search/Query;", "Landroid/app/search/ISearchCallback;"}}, nil
+	case MethodISearchUiManagerNotifyEvent:
+		return binder.MethodMetadata{Code: TransactionISearchUiManagerNotifyEvent, Signature: []string{"Landroid/app/search/SearchSessionId;", "Landroid/app/search/Query;", "Landroid/app/search/SearchTargetEvent;"}}, nil
+	case MethodISearchUiManagerRegisterEmptyQueryResultUpdateCallback:
+		return binder.MethodMetadata{Code: TransactionISearchUiManagerRegisterEmptyQueryResultUpdateCallback, Signature: []string{"Landroid/app/search/SearchSessionId;", "Landroid/app/search/ISearchCallback;"}}, nil
+	case MethodISearchUiManagerUnregisterEmptyQueryResultUpdateCallback:
+		return binder.MethodMetadata{Code: TransactionISearchUiManagerUnregisterEmptyQueryResultUpdateCallback, Signature: []string{"Landroid/app/search/SearchSessionId;", "Landroid/app/search/ISearchCallback;"}}, nil
+	case MethodISearchUiManagerDestroySearchSession:
+		return binder.MethodMetadata{Code: TransactionISearchUiManagerDestroySearchSession, Signature: []string{"Landroid/app/search/SearchSessionId;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SearchUiManagerStub) OnTransaction(

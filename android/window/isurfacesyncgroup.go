@@ -48,35 +48,36 @@ func (p *SurfaceSyncGroupProxy) OnAddedToSyncGroup(
 	parentSyncGroupToken binder.IBinder,
 	parentSyncGroupMerge bool,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISurfaceSyncGroup, MethodISurfaceSyncGroupOnAddedToSyncGroup)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceSyncGroup+"."+MethodISurfaceSyncGroupOnAddedToSyncGroup, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceSyncGroup+"."+MethodISurfaceSyncGroupOnAddedToSyncGroup, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceSyncGroup+"."+MethodISurfaceSyncGroupOnAddedToSyncGroup, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISurfaceSyncGroup)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISurfaceSyncGroup, MethodISurfaceSyncGroupOnAddedToSyncGroup)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, parentSyncGroupToken, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 		_data.WriteBool(parentSyncGroupMerge)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceSyncGroup+"."+MethodISurfaceSyncGroupOnAddedToSyncGroup, _di, _err)
 				}
 			case 0:
@@ -88,13 +89,7 @@ func (p *SurfaceSyncGroupProxy) OnAddedToSyncGroup(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceSyncGroup, MethodISurfaceSyncGroupOnAddedToSyncGroup)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceSyncGroup, MethodISurfaceSyncGroupOnAddedToSyncGroup, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -135,35 +130,36 @@ func (p *SurfaceSyncGroupProxy) AddToSync(
 	surfaceSyncGroup ISurfaceSyncGroup,
 	parentSyncGroupMerge bool,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISurfaceSyncGroup, MethodISurfaceSyncGroupAddToSync)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceSyncGroup+"."+MethodISurfaceSyncGroupAddToSync, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/window/ISurfaceSyncGroup;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceSyncGroup+"."+MethodISurfaceSyncGroupAddToSync, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceSyncGroup+"."+MethodISurfaceSyncGroupAddToSync, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISurfaceSyncGroup)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISurfaceSyncGroup, MethodISurfaceSyncGroupAddToSync)
-	_compiledDescs := []string{
-		"Landroid/window/ISurfaceSyncGroup;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(surfaceSyncGroup), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 		_data.WriteBool(parentSyncGroupMerge)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceSyncGroup+"."+MethodISurfaceSyncGroupAddToSync, _di, _err)
 				}
 			case 0:
@@ -175,13 +171,7 @@ func (p *SurfaceSyncGroupProxy) AddToSync(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceSyncGroup, MethodISurfaceSyncGroupAddToSync)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceSyncGroup, MethodISurfaceSyncGroupAddToSync, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -225,9 +215,33 @@ type SurfaceSyncGroupStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SurfaceSyncGroupStub)(nil)
+var _ binder.MethodResolver = (*SurfaceSyncGroupStub)(nil)
 
 func (s *SurfaceSyncGroupStub) Descriptor() string {
 	return DescriptorISurfaceSyncGroup
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SurfaceSyncGroupStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISurfaceSyncGroup {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISurfaceSyncGroup, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISurfaceSyncGroupOnAddedToSyncGroup:
+		return binder.MethodMetadata{Code: TransactionISurfaceSyncGroupOnAddedToSyncGroup, Signature: []string{"Landroid/os/IBinder;", "Z"}}, nil
+	case MethodISurfaceSyncGroupAddToSync:
+		return binder.MethodMetadata{Code: TransactionISurfaceSyncGroupAddToSync, Signature: []string{"Landroid/window/ISurfaceSyncGroup;", "Z"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SurfaceSyncGroupStub) OnTransaction(

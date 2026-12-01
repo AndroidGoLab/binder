@@ -66,33 +66,35 @@ func (p *TvAdSessionCallbackProxy) OnSessionCreated(
 	ctx context.Context,
 	session ITvAdSession,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvAdSessionCallback, MethodITvAdSessionCallbackOnSessionCreated)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvAdSessionCallback+"."+MethodITvAdSessionCallbackOnSessionCreated, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/tv/ad/ITvAdSession;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvAdSessionCallback+"."+MethodITvAdSessionCallbackOnSessionCreated, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvAdSessionCallback+"."+MethodITvAdSessionCallbackOnSessionCreated, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITvAdSessionCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvAdSessionCallback, MethodITvAdSessionCallbackOnSessionCreated)
-	_compiledDescs := []string{
-		"Landroid/media/tv/ad/ITvAdSession;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(session), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvAdSessionCallback+"."+MethodITvAdSessionCallbackOnSessionCreated, _di, _err)
 				}
 			case 0:
@@ -102,13 +104,7 @@ func (p *TvAdSessionCallbackProxy) OnSessionCreated(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdSessionCallback, MethodITvAdSessionCallbackOnSessionCreated)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdSessionCallback, MethodITvAdSessionCallbackOnSessionCreated, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -127,6 +123,14 @@ func (p *TvAdSessionCallbackProxy) OnLayoutSurface(
 	right int32,
 	bottom int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvAdSessionCallback, MethodITvAdSessionCallbackOnLayoutSurface)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvAdSessionCallback+"."+MethodITvAdSessionCallbackOnLayoutSurface, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvAdSessionCallback+"."+MethodITvAdSessionCallbackOnLayoutSurface, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -134,25 +138,16 @@ func (p *TvAdSessionCallbackProxy) OnLayoutSurface(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITvAdSessionCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvAdSessionCallback, MethodITvAdSessionCallbackOnLayoutSurface)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(left)
 		_data.WriteInt32(top)
 		_data.WriteInt32(right)
 		_data.WriteInt32(bottom)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvAdSessionCallback+"."+MethodITvAdSessionCallbackOnLayoutSurface, _di, _err)
 				}
 			case 0:
@@ -166,13 +161,7 @@ func (p *TvAdSessionCallbackProxy) OnLayoutSurface(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdSessionCallback, MethodITvAdSessionCallbackOnLayoutSurface)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdSessionCallback, MethodITvAdSessionCallbackOnLayoutSurface, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -187,6 +176,14 @@ func (p *TvAdSessionCallbackProxy) OnLayoutSurface(
 func (p *TvAdSessionCallbackProxy) OnRequestCurrentVideoBounds(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvAdSessionCallback, MethodITvAdSessionCallbackOnRequestCurrentVideoBounds)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvAdSessionCallback+"."+MethodITvAdSessionCallbackOnRequestCurrentVideoBounds, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvAdSessionCallback+"."+MethodITvAdSessionCallbackOnRequestCurrentVideoBounds, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -194,13 +191,18 @@ func (p *TvAdSessionCallbackProxy) OnRequestCurrentVideoBounds(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITvAdSessionCallback)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdSessionCallback, MethodITvAdSessionCallbackOnRequestCurrentVideoBounds)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdSessionCallback, MethodITvAdSessionCallbackOnRequestCurrentVideoBounds, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvAdSessionCallback+"."+MethodITvAdSessionCallbackOnRequestCurrentVideoBounds, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -215,6 +217,14 @@ func (p *TvAdSessionCallbackProxy) OnRequestCurrentVideoBounds(
 func (p *TvAdSessionCallbackProxy) OnRequestCurrentChannelUri(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvAdSessionCallback, MethodITvAdSessionCallbackOnRequestCurrentChannelUri)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvAdSessionCallback+"."+MethodITvAdSessionCallbackOnRequestCurrentChannelUri, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvAdSessionCallback+"."+MethodITvAdSessionCallbackOnRequestCurrentChannelUri, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -222,13 +232,18 @@ func (p *TvAdSessionCallbackProxy) OnRequestCurrentChannelUri(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITvAdSessionCallback)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdSessionCallback, MethodITvAdSessionCallbackOnRequestCurrentChannelUri)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdSessionCallback, MethodITvAdSessionCallbackOnRequestCurrentChannelUri, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvAdSessionCallback+"."+MethodITvAdSessionCallbackOnRequestCurrentChannelUri, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -243,6 +258,14 @@ func (p *TvAdSessionCallbackProxy) OnRequestCurrentChannelUri(
 func (p *TvAdSessionCallbackProxy) OnRequestTrackInfoList(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvAdSessionCallback, MethodITvAdSessionCallbackOnRequestTrackInfoList)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvAdSessionCallback+"."+MethodITvAdSessionCallbackOnRequestTrackInfoList, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvAdSessionCallback+"."+MethodITvAdSessionCallbackOnRequestTrackInfoList, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -250,13 +273,18 @@ func (p *TvAdSessionCallbackProxy) OnRequestTrackInfoList(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITvAdSessionCallback)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdSessionCallback, MethodITvAdSessionCallbackOnRequestTrackInfoList)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdSessionCallback, MethodITvAdSessionCallbackOnRequestTrackInfoList, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvAdSessionCallback+"."+MethodITvAdSessionCallbackOnRequestTrackInfoList, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -271,6 +299,14 @@ func (p *TvAdSessionCallbackProxy) OnRequestTrackInfoList(
 func (p *TvAdSessionCallbackProxy) OnRequestCurrentTvInputId(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvAdSessionCallback, MethodITvAdSessionCallbackOnRequestCurrentTvInputId)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvAdSessionCallback+"."+MethodITvAdSessionCallbackOnRequestCurrentTvInputId, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvAdSessionCallback+"."+MethodITvAdSessionCallbackOnRequestCurrentTvInputId, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -278,13 +314,18 @@ func (p *TvAdSessionCallbackProxy) OnRequestCurrentTvInputId(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITvAdSessionCallback)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdSessionCallback, MethodITvAdSessionCallbackOnRequestCurrentTvInputId)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdSessionCallback, MethodITvAdSessionCallbackOnRequestCurrentTvInputId, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvAdSessionCallback+"."+MethodITvAdSessionCallbackOnRequestCurrentTvInputId, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -303,6 +344,14 @@ func (p *TvAdSessionCallbackProxy) OnRequestSigning(
 	alias string,
 	data []byte,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvAdSessionCallback, MethodITvAdSessionCallbackOnRequestSigning)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvAdSessionCallback+"."+MethodITvAdSessionCallbackOnRequestSigning, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvAdSessionCallback+"."+MethodITvAdSessionCallbackOnRequestSigning, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -310,25 +359,16 @@ func (p *TvAdSessionCallbackProxy) OnRequestSigning(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITvAdSessionCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvAdSessionCallback, MethodITvAdSessionCallbackOnRequestSigning)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(id)
 		_data.WriteString16(algorithm)
 		_data.WriteString16(alias)
 		_data.WriteByteArray(data)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvAdSessionCallback+"."+MethodITvAdSessionCallbackOnRequestSigning, _di, _err)
 				}
 			case 0:
@@ -342,13 +382,7 @@ func (p *TvAdSessionCallbackProxy) OnRequestSigning(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdSessionCallback, MethodITvAdSessionCallbackOnRequestSigning)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdSessionCallback, MethodITvAdSessionCallbackOnRequestSigning, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -365,36 +399,37 @@ func (p *TvAdSessionCallbackProxy) OnTvAdSessionData(
 	type_ string,
 	data os.Bundle,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvAdSessionCallback, MethodITvAdSessionCallbackOnTvAdSessionData)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvAdSessionCallback+"."+MethodITvAdSessionCallbackOnTvAdSessionData, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/os/Bundle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvAdSessionCallback+"."+MethodITvAdSessionCallbackOnTvAdSessionData, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvAdSessionCallback+"."+MethodITvAdSessionCallbackOnTvAdSessionData, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITvAdSessionCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvAdSessionCallback, MethodITvAdSessionCallbackOnTvAdSessionData)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/os/Bundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(type_)
 		_data.WriteInt32(1)
 		if _err := data.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvAdSessionCallback+"."+MethodITvAdSessionCallbackOnTvAdSessionData, _di, _err)
 				}
 			case 0:
@@ -407,13 +442,7 @@ func (p *TvAdSessionCallbackProxy) OnTvAdSessionData(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvAdSessionCallback, MethodITvAdSessionCallbackOnTvAdSessionData)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvAdSessionCallback, MethodITvAdSessionCallbackOnTvAdSessionData, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -433,9 +462,45 @@ type TvAdSessionCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*TvAdSessionCallbackStub)(nil)
+var _ binder.MethodResolver = (*TvAdSessionCallbackStub)(nil)
 
 func (s *TvAdSessionCallbackStub) Descriptor() string {
 	return DescriptorITvAdSessionCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*TvAdSessionCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorITvAdSessionCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorITvAdSessionCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodITvAdSessionCallbackOnSessionCreated:
+		return binder.MethodMetadata{Code: TransactionITvAdSessionCallbackOnSessionCreated, Signature: []string{"Landroid/media/tv/ad/ITvAdSession;"}}, nil
+	case MethodITvAdSessionCallbackOnLayoutSurface:
+		return binder.MethodMetadata{Code: TransactionITvAdSessionCallbackOnLayoutSurface, Signature: []string{"I", "I", "I", "I"}}, nil
+	case MethodITvAdSessionCallbackOnRequestCurrentVideoBounds:
+		return binder.MethodMetadata{Code: TransactionITvAdSessionCallbackOnRequestCurrentVideoBounds, Signature: []string{}}, nil
+	case MethodITvAdSessionCallbackOnRequestCurrentChannelUri:
+		return binder.MethodMetadata{Code: TransactionITvAdSessionCallbackOnRequestCurrentChannelUri, Signature: []string{}}, nil
+	case MethodITvAdSessionCallbackOnRequestTrackInfoList:
+		return binder.MethodMetadata{Code: TransactionITvAdSessionCallbackOnRequestTrackInfoList, Signature: []string{}}, nil
+	case MethodITvAdSessionCallbackOnRequestCurrentTvInputId:
+		return binder.MethodMetadata{Code: TransactionITvAdSessionCallbackOnRequestCurrentTvInputId, Signature: []string{}}, nil
+	case MethodITvAdSessionCallbackOnRequestSigning:
+		return binder.MethodMetadata{Code: TransactionITvAdSessionCallbackOnRequestSigning, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "[B"}}, nil
+	case MethodITvAdSessionCallbackOnTvAdSessionData:
+		return binder.MethodMetadata{Code: TransactionITvAdSessionCallbackOnTvAdSessionData, Signature: []string{"Ljava/lang/String;", "Landroid/os/Bundle;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *TvAdSessionCallbackStub) OnTransaction(

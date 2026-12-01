@@ -53,6 +53,14 @@ func (p *KeystoreOperationProxy) UpdateAad(
 	ctx context.Context,
 	aadInput []byte,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIKeystoreOperation, MethodIKeystoreOperationUpdateAad, binder.MethodMetadata{Code: TransactionIKeystoreOperationUpdateAad, Signature: []string{"[B"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIKeystoreOperation+"."+MethodIKeystoreOperationUpdateAad, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIKeystoreOperation+"."+MethodIKeystoreOperationUpdateAad, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -60,23 +68,17 @@ func (p *KeystoreOperationProxy) UpdateAad(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeystoreOperation)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeystoreOperation, MethodIKeystoreOperationUpdateAad)
-	_compiledDescs := []string{
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if aadInput == nil {
 			_data.WriteInt32(0)
 		} else {
 			_data.WriteByteArray(aadInput)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeystoreOperation+"."+MethodIKeystoreOperationUpdateAad, _di, _err)
 				}
 			case 0:
@@ -88,13 +90,7 @@ func (p *KeystoreOperationProxy) UpdateAad(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeystoreOperation, MethodIKeystoreOperationUpdateAad, TransactionIKeystoreOperationUpdateAad)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeystoreOperation, MethodIKeystoreOperationUpdateAad, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -121,6 +117,14 @@ func (p *KeystoreOperationProxy) Update(
 	ctx context.Context,
 	input []byte,
 ) (_result []byte, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIKeystoreOperation, MethodIKeystoreOperationUpdate, binder.MethodMetadata{Code: TransactionIKeystoreOperationUpdate, Signature: []string{"[B"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeystoreOperation+"."+MethodIKeystoreOperationUpdate, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIKeystoreOperation+"."+MethodIKeystoreOperationUpdate, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -128,23 +132,17 @@ func (p *KeystoreOperationProxy) Update(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeystoreOperation)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeystoreOperation, MethodIKeystoreOperationUpdate)
-	_compiledDescs := []string{
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if input == nil {
 			_data.WriteInt32(0)
 		} else {
 			_data.WriteByteArray(input)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeystoreOperation+"."+MethodIKeystoreOperationUpdate, _di, _err)
 				}
 			case 0:
@@ -156,13 +154,7 @@ func (p *KeystoreOperationProxy) Update(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeystoreOperation, MethodIKeystoreOperationUpdate, TransactionIKeystoreOperationUpdate)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeystoreOperation, MethodIKeystoreOperationUpdate, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -195,6 +187,14 @@ func (p *KeystoreOperationProxy) Finish(
 	input []byte,
 	signature []byte,
 ) (_result []byte, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIKeystoreOperation, MethodIKeystoreOperationFinish, binder.MethodMetadata{Code: TransactionIKeystoreOperationFinish, Signature: []string{"[B", "[B"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeystoreOperation+"."+MethodIKeystoreOperationFinish, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIKeystoreOperation+"."+MethodIKeystoreOperationFinish, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -202,21 +202,14 @@ func (p *KeystoreOperationProxy) Finish(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeystoreOperation)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeystoreOperation, MethodIKeystoreOperationFinish)
-	_compiledDescs := []string{
-		"[B",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteByteArray(input)
 		_data.WriteByteArray(signature)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeystoreOperation+"."+MethodIKeystoreOperationFinish, _di, _err)
 				}
 			case 0:
@@ -226,13 +219,7 @@ func (p *KeystoreOperationProxy) Finish(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeystoreOperation, MethodIKeystoreOperationFinish, TransactionIKeystoreOperationFinish)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeystoreOperation, MethodIKeystoreOperationFinish, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -263,6 +250,14 @@ func (p *KeystoreOperationProxy) Finish(
 func (p *KeystoreOperationProxy) Abort(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIKeystoreOperation, MethodIKeystoreOperationAbort, binder.MethodMetadata{Code: TransactionIKeystoreOperationAbort, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIKeystoreOperation+"."+MethodIKeystoreOperationAbort, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIKeystoreOperation+"."+MethodIKeystoreOperationAbort, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -270,13 +265,18 @@ func (p *KeystoreOperationProxy) Abort(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeystoreOperation)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeystoreOperation, MethodIKeystoreOperationAbort, TransactionIKeystoreOperationAbort)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeystoreOperation, MethodIKeystoreOperationAbort, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeystoreOperation+"."+MethodIKeystoreOperationAbort, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -307,9 +307,37 @@ type KeystoreOperationStub struct {
 }
 
 var _ binder.TransactionReceiver = (*KeystoreOperationStub)(nil)
+var _ binder.MethodResolver = (*KeystoreOperationStub)(nil)
 
 func (s *KeystoreOperationStub) Descriptor() string {
 	return DescriptorIKeystoreOperation
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*KeystoreOperationStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIKeystoreOperation {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIKeystoreOperation, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIKeystoreOperationUpdateAad:
+		return binder.MethodMetadata{Code: TransactionIKeystoreOperationUpdateAad, Signature: []string{"[B"}}, nil
+	case MethodIKeystoreOperationUpdate:
+		return binder.MethodMetadata{Code: TransactionIKeystoreOperationUpdate, Signature: []string{"[B"}}, nil
+	case MethodIKeystoreOperationFinish:
+		return binder.MethodMetadata{Code: TransactionIKeystoreOperationFinish, Signature: []string{"[B", "[B"}}, nil
+	case MethodIKeystoreOperationAbort:
+		return binder.MethodMetadata{Code: TransactionIKeystoreOperationAbort, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *KeystoreOperationStub) OnTransaction(

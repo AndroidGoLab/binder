@@ -45,25 +45,27 @@ func (p *RotationResolverServiceProxy) ResolveRotation(
 	callback IRotationResolverCallback,
 	request RotationResolutionRequest,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRotationResolverService, MethodIRotationResolverServiceResolveRotation)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRotationResolverService+"."+MethodIRotationResolverServiceResolveRotation, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/rotationresolver/IRotationResolverCallback;", "Landroid/service/rotationresolver/RotationResolutionRequest;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRotationResolverService+"."+MethodIRotationResolverServiceResolveRotation, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRotationResolverService+"."+MethodIRotationResolverServiceResolveRotation, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRotationResolverService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRotationResolverService, MethodIRotationResolverServiceResolveRotation)
-	_compiledDescs := []string{
-		"Landroid/service/rotationresolver/IRotationResolverCallback;",
-		"Landroid/service/rotationresolver/RotationResolutionRequest;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -72,11 +74,10 @@ func (p *RotationResolverServiceProxy) ResolveRotation(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRotationResolverService+"."+MethodIRotationResolverServiceResolveRotation, _di, _err)
 				}
 			case 0:
@@ -91,13 +92,7 @@ func (p *RotationResolverServiceProxy) ResolveRotation(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRotationResolverService, MethodIRotationResolverServiceResolveRotation)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRotationResolverService, MethodIRotationResolverServiceResolveRotation, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -117,9 +112,31 @@ type RotationResolverServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*RotationResolverServiceStub)(nil)
+var _ binder.MethodResolver = (*RotationResolverServiceStub)(nil)
 
 func (s *RotationResolverServiceStub) Descriptor() string {
 	return DescriptorIRotationResolverService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*RotationResolverServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIRotationResolverService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIRotationResolverService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIRotationResolverServiceResolveRotation:
+		return binder.MethodMetadata{Code: TransactionIRotationResolverServiceResolveRotation, Signature: []string{"Landroid/service/rotationresolver/IRotationResolverCallback;", "Landroid/service/rotationresolver/RotationResolutionRequest;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *RotationResolverServiceStub) OnTransaction(

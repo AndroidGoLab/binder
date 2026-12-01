@@ -75,35 +75,36 @@ func (p *GraphicBufferSourceProxy) Configure(
 	omxNode IOMXNode,
 	dataSpace int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceConfigure)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceConfigure, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/IOMXNode;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceConfigure, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceConfigure, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIGraphicBufferSource)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceConfigure)
-	_compiledDescs := []string{
-		"Landroid/IOMXNode;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(omxNode), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(dataSpace)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceConfigure, _di, _err)
 				}
 			case 0:
@@ -115,13 +116,7 @@ func (p *GraphicBufferSourceProxy) Configure(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceConfigure)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceConfigure, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -157,6 +152,14 @@ func (p *GraphicBufferSourceProxy) SetSuspend(
 	suspend bool,
 	suspendTimeUs int64,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetSuspend)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetSuspend, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetSuspend, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -164,21 +167,14 @@ func (p *GraphicBufferSourceProxy) SetSuspend(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGraphicBufferSource)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetSuspend)
-	_compiledDescs := []string{
-		"Z",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(suspend)
 		_data.WriteInt64(suspendTimeUs)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetSuspend, _di, _err)
 				}
 			case 0:
@@ -188,13 +184,7 @@ func (p *GraphicBufferSourceProxy) SetSuspend(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetSuspend)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetSuspend, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -221,6 +211,14 @@ func (p *GraphicBufferSourceProxy) SetRepeatPreviousFrameDelayUs(
 	ctx context.Context,
 	repeatAfterUs int64,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetRepeatPreviousFrameDelayUs)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetRepeatPreviousFrameDelayUs, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetRepeatPreviousFrameDelayUs, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -228,19 +226,13 @@ func (p *GraphicBufferSourceProxy) SetRepeatPreviousFrameDelayUs(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGraphicBufferSource)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetRepeatPreviousFrameDelayUs)
-	_compiledDescs := []string{
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(repeatAfterUs)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetRepeatPreviousFrameDelayUs, _di, _err)
 				}
 			case 0:
@@ -248,13 +240,7 @@ func (p *GraphicBufferSourceProxy) SetRepeatPreviousFrameDelayUs(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetRepeatPreviousFrameDelayUs)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetRepeatPreviousFrameDelayUs, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -281,6 +267,14 @@ func (p *GraphicBufferSourceProxy) SetMaxFps(
 	ctx context.Context,
 	maxFps float32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetMaxFps)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetMaxFps, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"F"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetMaxFps, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -288,19 +282,13 @@ func (p *GraphicBufferSourceProxy) SetMaxFps(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGraphicBufferSource)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetMaxFps)
-	_compiledDescs := []string{
-		"F",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteFloat32(maxFps)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetMaxFps, _di, _err)
 				}
 			case 0:
@@ -308,13 +296,7 @@ func (p *GraphicBufferSourceProxy) SetMaxFps(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetMaxFps)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetMaxFps, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -342,6 +324,14 @@ func (p *GraphicBufferSourceProxy) SetTimeLapseConfig(
 	fps float64,
 	captureFps float64,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetTimeLapseConfig)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetTimeLapseConfig, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"D", "D"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetTimeLapseConfig, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -349,21 +339,14 @@ func (p *GraphicBufferSourceProxy) SetTimeLapseConfig(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGraphicBufferSource)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetTimeLapseConfig)
-	_compiledDescs := []string{
-		"D",
-		"D",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteFloat64(fps)
 		_data.WriteFloat64(captureFps)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetTimeLapseConfig, _di, _err)
 				}
 			case 0:
@@ -373,13 +356,7 @@ func (p *GraphicBufferSourceProxy) SetTimeLapseConfig(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetTimeLapseConfig)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetTimeLapseConfig, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -406,6 +383,14 @@ func (p *GraphicBufferSourceProxy) SetStartTimeUs(
 	ctx context.Context,
 	startTimeUs int64,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetStartTimeUs)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetStartTimeUs, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetStartTimeUs, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -413,19 +398,13 @@ func (p *GraphicBufferSourceProxy) SetStartTimeUs(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGraphicBufferSource)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetStartTimeUs)
-	_compiledDescs := []string{
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(startTimeUs)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetStartTimeUs, _di, _err)
 				}
 			case 0:
@@ -433,13 +412,7 @@ func (p *GraphicBufferSourceProxy) SetStartTimeUs(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetStartTimeUs)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetStartTimeUs, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -466,6 +439,14 @@ func (p *GraphicBufferSourceProxy) SetStopTimeUs(
 	ctx context.Context,
 	stopTimeUs int64,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetStopTimeUs)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetStopTimeUs, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetStopTimeUs, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -473,19 +454,13 @@ func (p *GraphicBufferSourceProxy) SetStopTimeUs(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGraphicBufferSource)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetStopTimeUs)
-	_compiledDescs := []string{
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(stopTimeUs)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetStopTimeUs, _di, _err)
 				}
 			case 0:
@@ -493,13 +468,7 @@ func (p *GraphicBufferSourceProxy) SetStopTimeUs(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetStopTimeUs)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetStopTimeUs, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -525,6 +494,14 @@ func (p *GraphicBufferSourceProxy) SetStopTimeUs(
 func (p *GraphicBufferSourceProxy) GetStopTimeOffsetUs(
 	ctx context.Context,
 ) (_result int64, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceGetStopTimeOffsetUs)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceGetStopTimeOffsetUs, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceGetStopTimeOffsetUs, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -532,13 +509,18 @@ func (p *GraphicBufferSourceProxy) GetStopTimeOffsetUs(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGraphicBufferSource)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceGetStopTimeOffsetUs)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceGetStopTimeOffsetUs, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceGetStopTimeOffsetUs, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -570,6 +552,14 @@ func (p *GraphicBufferSourceProxy) SetColorAspects(
 	ctx context.Context,
 	aspects int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetColorAspects)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetColorAspects, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetColorAspects, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -577,19 +567,13 @@ func (p *GraphicBufferSourceProxy) SetColorAspects(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGraphicBufferSource)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetColorAspects)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(aspects)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetColorAspects, _di, _err)
 				}
 			case 0:
@@ -597,13 +581,7 @@ func (p *GraphicBufferSourceProxy) SetColorAspects(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetColorAspects)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetColorAspects, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -630,6 +608,14 @@ func (p *GraphicBufferSourceProxy) SetTimeOffsetUs(
 	ctx context.Context,
 	timeOffsetsUs int64,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetTimeOffsetUs)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetTimeOffsetUs, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetTimeOffsetUs, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -637,19 +623,13 @@ func (p *GraphicBufferSourceProxy) SetTimeOffsetUs(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGraphicBufferSource)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetTimeOffsetUs)
-	_compiledDescs := []string{
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(timeOffsetsUs)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSetTimeOffsetUs, _di, _err)
 				}
 			case 0:
@@ -657,13 +637,7 @@ func (p *GraphicBufferSourceProxy) SetTimeOffsetUs(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetTimeOffsetUs)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSetTimeOffsetUs, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -689,6 +663,14 @@ func (p *GraphicBufferSourceProxy) SetTimeOffsetUs(
 func (p *GraphicBufferSourceProxy) SignalEndOfInputStream(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSignalEndOfInputStream)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSignalEndOfInputStream, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSignalEndOfInputStream, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -696,13 +678,18 @@ func (p *GraphicBufferSourceProxy) SignalEndOfInputStream(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGraphicBufferSource)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSignalEndOfInputStream)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceSignalEndOfInputStream, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGraphicBufferSource+"."+MethodIGraphicBufferSourceSignalEndOfInputStream, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -733,9 +720,51 @@ type GraphicBufferSourceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*GraphicBufferSourceStub)(nil)
+var _ binder.MethodResolver = (*GraphicBufferSourceStub)(nil)
 
 func (s *GraphicBufferSourceStub) Descriptor() string {
 	return DescriptorIGraphicBufferSource
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*GraphicBufferSourceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIGraphicBufferSource {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIGraphicBufferSource, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIGraphicBufferSourceConfigure:
+		return binder.MethodMetadata{Code: TransactionIGraphicBufferSourceConfigure, Signature: []string{"Landroid/IOMXNode;", "I"}}, nil
+	case MethodIGraphicBufferSourceSetSuspend:
+		return binder.MethodMetadata{Code: TransactionIGraphicBufferSourceSetSuspend, Signature: []string{"Z", "J"}}, nil
+	case MethodIGraphicBufferSourceSetRepeatPreviousFrameDelayUs:
+		return binder.MethodMetadata{Code: TransactionIGraphicBufferSourceSetRepeatPreviousFrameDelayUs, Signature: []string{"J"}}, nil
+	case MethodIGraphicBufferSourceSetMaxFps:
+		return binder.MethodMetadata{Code: TransactionIGraphicBufferSourceSetMaxFps, Signature: []string{"F"}}, nil
+	case MethodIGraphicBufferSourceSetTimeLapseConfig:
+		return binder.MethodMetadata{Code: TransactionIGraphicBufferSourceSetTimeLapseConfig, Signature: []string{"D", "D"}}, nil
+	case MethodIGraphicBufferSourceSetStartTimeUs:
+		return binder.MethodMetadata{Code: TransactionIGraphicBufferSourceSetStartTimeUs, Signature: []string{"J"}}, nil
+	case MethodIGraphicBufferSourceSetStopTimeUs:
+		return binder.MethodMetadata{Code: TransactionIGraphicBufferSourceSetStopTimeUs, Signature: []string{"J"}}, nil
+	case MethodIGraphicBufferSourceGetStopTimeOffsetUs:
+		return binder.MethodMetadata{Code: TransactionIGraphicBufferSourceGetStopTimeOffsetUs, Signature: []string{}}, nil
+	case MethodIGraphicBufferSourceSetColorAspects:
+		return binder.MethodMetadata{Code: TransactionIGraphicBufferSourceSetColorAspects, Signature: []string{"I"}}, nil
+	case MethodIGraphicBufferSourceSetTimeOffsetUs:
+		return binder.MethodMetadata{Code: TransactionIGraphicBufferSourceSetTimeOffsetUs, Signature: []string{"J"}}, nil
+	case MethodIGraphicBufferSourceSignalEndOfInputStream:
+		return binder.MethodMetadata{Code: TransactionIGraphicBufferSourceSignalEndOfInputStream, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *GraphicBufferSourceStub) OnTransaction(

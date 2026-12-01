@@ -65,6 +65,14 @@ func (p *RecognitionStatusCallbackProxy) OnKeyphraseDetected(
 	ctx context.Context,
 	recognitionEvent SoundTriggerKeyphraseRecognitionEvent,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRecognitionStatusCallback, MethodIRecognitionStatusCallbackOnKeyphraseDetected)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRecognitionStatusCallback+"."+MethodIRecognitionStatusCallbackOnKeyphraseDetected, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/soundtrigger/SoundTrigger$KeyphraseRecognitionEvent;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRecognitionStatusCallback+"."+MethodIRecognitionStatusCallbackOnKeyphraseDetected, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -72,22 +80,16 @@ func (p *RecognitionStatusCallbackProxy) OnKeyphraseDetected(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRecognitionStatusCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecognitionStatusCallback, MethodIRecognitionStatusCallbackOnKeyphraseDetected)
-	_compiledDescs := []string{
-		"Landroid/hardware/soundtrigger/SoundTrigger$KeyphraseRecognitionEvent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := recognitionEvent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecognitionStatusCallback+"."+MethodIRecognitionStatusCallbackOnKeyphraseDetected, _di, _err)
 				}
 			case 0:
@@ -98,13 +100,7 @@ func (p *RecognitionStatusCallbackProxy) OnKeyphraseDetected(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionStatusCallback, MethodIRecognitionStatusCallbackOnKeyphraseDetected)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionStatusCallback, MethodIRecognitionStatusCallbackOnKeyphraseDetected, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -120,6 +116,14 @@ func (p *RecognitionStatusCallbackProxy) OnGenericSoundTriggerDetected(
 	ctx context.Context,
 	recognitionEvent SoundTriggerGenericRecognitionEvent,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRecognitionStatusCallback, MethodIRecognitionStatusCallbackOnGenericSoundTriggerDetected)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRecognitionStatusCallback+"."+MethodIRecognitionStatusCallbackOnGenericSoundTriggerDetected, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/soundtrigger/SoundTrigger$GenericRecognitionEvent;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRecognitionStatusCallback+"."+MethodIRecognitionStatusCallbackOnGenericSoundTriggerDetected, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -127,22 +131,16 @@ func (p *RecognitionStatusCallbackProxy) OnGenericSoundTriggerDetected(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRecognitionStatusCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecognitionStatusCallback, MethodIRecognitionStatusCallbackOnGenericSoundTriggerDetected)
-	_compiledDescs := []string{
-		"Landroid/hardware/soundtrigger/SoundTrigger$GenericRecognitionEvent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := recognitionEvent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecognitionStatusCallback+"."+MethodIRecognitionStatusCallbackOnGenericSoundTriggerDetected, _di, _err)
 				}
 			case 0:
@@ -153,13 +151,7 @@ func (p *RecognitionStatusCallbackProxy) OnGenericSoundTriggerDetected(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionStatusCallback, MethodIRecognitionStatusCallbackOnGenericSoundTriggerDetected)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionStatusCallback, MethodIRecognitionStatusCallbackOnGenericSoundTriggerDetected, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -174,6 +166,14 @@ func (p *RecognitionStatusCallbackProxy) OnGenericSoundTriggerDetected(
 func (p *RecognitionStatusCallbackProxy) OnRecognitionPaused(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRecognitionStatusCallback, MethodIRecognitionStatusCallbackOnRecognitionPaused)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRecognitionStatusCallback+"."+MethodIRecognitionStatusCallbackOnRecognitionPaused, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRecognitionStatusCallback+"."+MethodIRecognitionStatusCallbackOnRecognitionPaused, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -181,13 +181,18 @@ func (p *RecognitionStatusCallbackProxy) OnRecognitionPaused(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRecognitionStatusCallback)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionStatusCallback, MethodIRecognitionStatusCallbackOnRecognitionPaused)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionStatusCallback, MethodIRecognitionStatusCallbackOnRecognitionPaused, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecognitionStatusCallback+"."+MethodIRecognitionStatusCallbackOnRecognitionPaused, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -202,6 +207,14 @@ func (p *RecognitionStatusCallbackProxy) OnRecognitionPaused(
 func (p *RecognitionStatusCallbackProxy) OnRecognitionResumed(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRecognitionStatusCallback, MethodIRecognitionStatusCallbackOnRecognitionResumed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRecognitionStatusCallback+"."+MethodIRecognitionStatusCallbackOnRecognitionResumed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRecognitionStatusCallback+"."+MethodIRecognitionStatusCallbackOnRecognitionResumed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -209,13 +222,18 @@ func (p *RecognitionStatusCallbackProxy) OnRecognitionResumed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRecognitionStatusCallback)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionStatusCallback, MethodIRecognitionStatusCallbackOnRecognitionResumed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionStatusCallback, MethodIRecognitionStatusCallbackOnRecognitionResumed, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecognitionStatusCallback+"."+MethodIRecognitionStatusCallbackOnRecognitionResumed, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -230,6 +248,14 @@ func (p *RecognitionStatusCallbackProxy) OnRecognitionResumed(
 func (p *RecognitionStatusCallbackProxy) OnPreempted(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRecognitionStatusCallback, MethodIRecognitionStatusCallbackOnPreempted)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRecognitionStatusCallback+"."+MethodIRecognitionStatusCallbackOnPreempted, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRecognitionStatusCallback+"."+MethodIRecognitionStatusCallbackOnPreempted, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -237,13 +263,18 @@ func (p *RecognitionStatusCallbackProxy) OnPreempted(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRecognitionStatusCallback)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionStatusCallback, MethodIRecognitionStatusCallbackOnPreempted)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionStatusCallback, MethodIRecognitionStatusCallbackOnPreempted, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecognitionStatusCallback+"."+MethodIRecognitionStatusCallbackOnPreempted, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -258,6 +289,14 @@ func (p *RecognitionStatusCallbackProxy) OnPreempted(
 func (p *RecognitionStatusCallbackProxy) OnModuleDied(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRecognitionStatusCallback, MethodIRecognitionStatusCallbackOnModuleDied)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRecognitionStatusCallback+"."+MethodIRecognitionStatusCallbackOnModuleDied, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRecognitionStatusCallback+"."+MethodIRecognitionStatusCallbackOnModuleDied, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -265,13 +304,18 @@ func (p *RecognitionStatusCallbackProxy) OnModuleDied(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRecognitionStatusCallback)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionStatusCallback, MethodIRecognitionStatusCallbackOnModuleDied)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionStatusCallback, MethodIRecognitionStatusCallbackOnModuleDied, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecognitionStatusCallback+"."+MethodIRecognitionStatusCallbackOnModuleDied, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -287,6 +331,14 @@ func (p *RecognitionStatusCallbackProxy) OnResumeFailed(
 	ctx context.Context,
 	status int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRecognitionStatusCallback, MethodIRecognitionStatusCallbackOnResumeFailed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRecognitionStatusCallback+"."+MethodIRecognitionStatusCallbackOnResumeFailed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRecognitionStatusCallback+"."+MethodIRecognitionStatusCallbackOnResumeFailed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -294,19 +346,13 @@ func (p *RecognitionStatusCallbackProxy) OnResumeFailed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRecognitionStatusCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecognitionStatusCallback, MethodIRecognitionStatusCallbackOnResumeFailed)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(status)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecognitionStatusCallback+"."+MethodIRecognitionStatusCallbackOnResumeFailed, _di, _err)
 				}
 			case 0:
@@ -314,13 +360,7 @@ func (p *RecognitionStatusCallbackProxy) OnResumeFailed(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionStatusCallback, MethodIRecognitionStatusCallbackOnResumeFailed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionStatusCallback, MethodIRecognitionStatusCallbackOnResumeFailed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -336,6 +376,14 @@ func (p *RecognitionStatusCallbackProxy) OnPauseFailed(
 	ctx context.Context,
 	status int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRecognitionStatusCallback, MethodIRecognitionStatusCallbackOnPauseFailed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRecognitionStatusCallback+"."+MethodIRecognitionStatusCallbackOnPauseFailed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRecognitionStatusCallback+"."+MethodIRecognitionStatusCallbackOnPauseFailed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -343,19 +391,13 @@ func (p *RecognitionStatusCallbackProxy) OnPauseFailed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRecognitionStatusCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecognitionStatusCallback, MethodIRecognitionStatusCallbackOnPauseFailed)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(status)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecognitionStatusCallback+"."+MethodIRecognitionStatusCallbackOnPauseFailed, _di, _err)
 				}
 			case 0:
@@ -363,13 +405,7 @@ func (p *RecognitionStatusCallbackProxy) OnPauseFailed(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecognitionStatusCallback, MethodIRecognitionStatusCallbackOnPauseFailed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecognitionStatusCallback, MethodIRecognitionStatusCallbackOnPauseFailed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -389,9 +425,45 @@ type RecognitionStatusCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*RecognitionStatusCallbackStub)(nil)
+var _ binder.MethodResolver = (*RecognitionStatusCallbackStub)(nil)
 
 func (s *RecognitionStatusCallbackStub) Descriptor() string {
 	return DescriptorIRecognitionStatusCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*RecognitionStatusCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIRecognitionStatusCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIRecognitionStatusCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIRecognitionStatusCallbackOnKeyphraseDetected:
+		return binder.MethodMetadata{Code: TransactionIRecognitionStatusCallbackOnKeyphraseDetected, Signature: []string{"Landroid/hardware/soundtrigger/SoundTrigger$KeyphraseRecognitionEvent;"}}, nil
+	case MethodIRecognitionStatusCallbackOnGenericSoundTriggerDetected:
+		return binder.MethodMetadata{Code: TransactionIRecognitionStatusCallbackOnGenericSoundTriggerDetected, Signature: []string{"Landroid/hardware/soundtrigger/SoundTrigger$GenericRecognitionEvent;"}}, nil
+	case MethodIRecognitionStatusCallbackOnRecognitionPaused:
+		return binder.MethodMetadata{Code: TransactionIRecognitionStatusCallbackOnRecognitionPaused, Signature: []string{}}, nil
+	case MethodIRecognitionStatusCallbackOnRecognitionResumed:
+		return binder.MethodMetadata{Code: TransactionIRecognitionStatusCallbackOnRecognitionResumed, Signature: []string{}}, nil
+	case MethodIRecognitionStatusCallbackOnPreempted:
+		return binder.MethodMetadata{Code: TransactionIRecognitionStatusCallbackOnPreempted, Signature: []string{}}, nil
+	case MethodIRecognitionStatusCallbackOnModuleDied:
+		return binder.MethodMetadata{Code: TransactionIRecognitionStatusCallbackOnModuleDied, Signature: []string{}}, nil
+	case MethodIRecognitionStatusCallbackOnResumeFailed:
+		return binder.MethodMetadata{Code: TransactionIRecognitionStatusCallbackOnResumeFailed, Signature: []string{"I"}}, nil
+	case MethodIRecognitionStatusCallbackOnPauseFailed:
+		return binder.MethodMetadata{Code: TransactionIRecognitionStatusCallbackOnPauseFailed, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *RecognitionStatusCallbackStub) OnTransaction(

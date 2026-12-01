@@ -19,16 +19,64 @@ type captureReply struct {
 	err    error
 }
 
-// captureListener coordinates callback delivery and abandonment.
+// captureState tracks availability of the operation's single callback.
 //
-// Example: a late callback closes its result after cancellation.
-type captureListener struct {
-	mu        sync.Mutex
-	abandoned bool
-	completed bool
-	result    chan captureReply
-	profile   binder.SurfaceComposerCapture
+// Example: a canceled Wait leaves a pending operation unchanged.
+type captureState uint8
+
+const (
+	// capturePending is waiting for the first callback or Close.
+	//
+	// Example: Wait blocks while the compositor renders.
+	capturePending captureState = iota
+	// captureReady has a callback result or error available for Wait.
+	//
+	// Example: a callback can arrive before Begin returns.
+	captureReady
+	// captureConsumed means that Wait transferred the only callback.
+	//
+	// Example: Close leaves the transferred result untouched.
+	captureConsumed
+	// captureClosed rejects callbacks and new waits.
+	//
+	// Example: a retry of Close can finish unregistering the listener.
+	captureClosed
+)
+
+// CaptureOperation owns one registered by-ID capture until Close. It must not be copied.
+//
+// Example: retry Wait with another context without submitting another capture.
+type CaptureOperation struct {
+	mu      sync.Mutex
+	state   captureState
+	ready   chan struct{}
+	reply   captureReply
+	profile binder.SurfaceComposerCapture
+	stub    *binder.StubBinder
 }
+
+// captureListener exposes the operation's callback without publishing its lifecycle methods.
+//
+// Example: register the listener with the endpoint's Binder transport.
+type captureListener struct{ *CaptureOperation }
+
+// CaptureCleanupError retains the operation when one-shot capture could not close it.
+//
+// Example: use errors.As to retry Operation.Close separately from a returned frame.
+type CaptureCleanupError struct {
+	Operation *CaptureOperation
+	Err       error
+}
+
+// Error describes the failed cleanup.
+//
+// Example: log the failure without discarding the operation.
+func (e *CaptureCleanupError) Error() string { return fmt.Sprintf("closing capture: %v", e.Err) }
+
+// Unwrap exposes the cleanup cause.
+//
+// Example: match a context deadline with errors.Is.
+func (e *CaptureCleanupError) Unwrap() error { return e.Err }
 
 // captureContractDiagnostic explains why a transport has no verified capture profile.
 //
@@ -54,16 +102,25 @@ func (c *captureListener) OnTransaction(
 	p *parcel.Parcel,
 ) (*parcel.Parcel, error) {
 	result, err := decodeCaptureReply(code, p, c.profile)
-	reply := captureReply{result: result, err: err}
+	if !c.deliver(captureReply{result: result, err: err}) {
+		closeLateCapture(ctx, result)
+	}
+	return nil, nil
+}
+
+// deliver accepts the first callback and never replaces an accepted one.
+//
+// Example: a rejected callback leaves ownership with the callback receiver.
+func (c *CaptureOperation) deliver(reply captureReply) bool {
 	c.mu.Lock()
 	defer c.mu.Unlock()
-	if c.abandoned || c.completed {
-		closeLateCapture(ctx, reply.result)
-		return nil, nil
+	if c.state != capturePending {
+		return false
 	}
-	c.completed = true
-	c.result <- reply
-	return nil, nil
+	c.reply = reply
+	c.state = captureReady
+	close(c.ready)
+	return true
 }
 
 // closeLateCapture reports cleanup failures for an abandoned callback.
@@ -119,27 +176,65 @@ func decodeCaptureReply(
 	return result, nil
 }
 
-// abandon rejects later callbacks and closes any queued result.
+// Wait takes ownership of the callback result once. Context cancellation does
+// not abandon the capture, so the caller may wait again with a fresh context.
 //
-// Example: release a result racing with context cancellation.
-func (c *captureListener) abandon() error {
+// Example: wait within a UI deadline and still take the frame later.
+func (c *CaptureOperation) Wait(ctx context.Context) (*ScreenCaptureResults, error) {
+	select {
+	case <-c.ready:
+	case <-ctx.Done():
+		return nil, ctx.Err()
+	}
 	c.mu.Lock()
 	defer c.mu.Unlock()
-	c.abandoned = true
-	select {
-	case reply := <-c.result:
-		if reply.result != nil {
-			return reply.result.Close()
-		}
-	default:
+	if err := ctx.Err(); err != nil {
+		return nil, err
 	}
+	switch c.state {
+	case captureReady:
+		reply := c.reply
+		c.reply = captureReply{}
+		c.state = captureConsumed
+		return reply.result, reply.err
+	case captureConsumed:
+		return nil, errors.New("capture callback already consumed")
+	default:
+		return nil, errors.New("capture operation is closed")
+	}
+}
+
+// Close abandons an unclaimed callback and unregisters the listener. It does
+// not close a transferred frame. Retry if context interrupts unregistering.
+//
+// Example: close the operation even if submission reached Binder but returned an error.
+func (c *CaptureOperation) Close(ctx context.Context) error {
+	replyErr := c.closeUnclaimed()
+	return errors.Join(replyErr, c.stub.Release(ctx))
+}
+
+// closeUnclaimed makes the operation terminal before cleaning up its retained reply.
+//
+// Example: release a result racing with Close without letting a waiter take it.
+func (c *CaptureOperation) closeUnclaimed() error {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	if c.state == capturePending {
+		close(c.ready)
+	}
+	c.state = captureClosed
+	if c.reply.result != nil {
+		if err := c.reply.result.Close(); err != nil {
+			return err
+		}
+	}
+	c.reply = captureReply{}
 	return nil
 }
 
-// CaptureDisplayByIdSync submits a capture and waits for its result. The caller
-// owns the returned result and must close it; CopyRGBA waits for its fence.
-// Android 14 r35 honors pixel format, scale, dataspace, and seamless-transition
-// hint in args; its by-ID implementation ignores the other capture fields.
+// CaptureDisplayByIdSync submits, waits and closes a one-shot capture. Any
+// returned result belongs to the caller, including when cleanup returns an
+// error. Use BeginCaptureDisplayByID to control the wait and cleanup separately.
 //
 // Example: capture a physical display and defer the result's Close.
 func (p *SurfaceComposerProxy) CaptureDisplayByIdSync(
@@ -147,13 +242,41 @@ func (p *SurfaceComposerProxy) CaptureDisplayByIdSync(
 	id int64,
 	args CaptureArgs,
 ) (*ScreenCaptureResults, error) {
+	op, err := p.BeginCaptureDisplayByID(ctx, id, args)
+	if op == nil {
+		return nil, err
+	}
+	var result *ScreenCaptureResults
+	if err == nil {
+		result, err = op.Wait(ctx)
+	}
+	if closeErr := op.Close(context.WithoutCancel(ctx)); closeErr != nil {
+		err = errors.Join(err, &CaptureCleanupError{Operation: op, Err: closeErr})
+	}
+	return result, err
+}
+
+// BeginCaptureDisplayByID submits a capture with the endpoint's exact by-ID
+// contract. A non-nil operation must be closed even if submission failed.
+// Android 14 r35 honors pixel format, scale, dataspace, and seamless-transition
+// hint in args; it ignores the other capture fields.
+//
+// Example: keep the operation available if a transaction fails after callback registration.
+func (p *SurfaceComposerProxy) BeginCaptureDisplayByID(
+	ctx context.Context,
+	id int64,
+	args CaptureArgs,
+) (*CaptureOperation, error) {
 	if err := ctx.Err(); err != nil {
 		return nil, err
 	}
-	if p == nil || p.Remote == nil || p.Remote.Transport() == nil {
-		return nil, errors.New("capture requires a transport")
+	if p == nil || p.Remote == nil {
+		return nil, errors.New("capture requires an endpoint")
 	}
 	t := p.Remote.Transport()
+	if t == nil {
+		return nil, errors.New("capture requires a transport")
+	}
 	caps := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	code := caps.SurfaceComposerCapture.CaptureDisplayByIDCode()
 	if code == 0 {
@@ -168,24 +291,22 @@ func (p *SurfaceComposerProxy) CaptureDisplayByIdSync(
 	if !ok || !unregister.CanUnregisterReceiver() {
 		return nil, errors.New("transport cannot unregister capture listener")
 	}
-	listener := &captureListener{result: make(chan captureReply, 1), profile: caps.SurfaceComposerCapture}
-	stub := binder.NewStubBinder(listener)
-	stub.RegisterWithTransport(context.Background(), t)
-	if err := p.submitCaptureByID(ctx, code, id, args, stub, caps); err != nil {
-		return nil, errors.Join(err, listener.abandon(), stub.Release(context.Background()))
+	op := &CaptureOperation{ready: make(chan struct{}), profile: caps.SurfaceComposerCapture}
+	op.stub = binder.NewStubBinder(&captureListener{op})
+	if op.stub.RegisterWithTransport(ctx, t) == 0 {
+		return nil, errors.New("could not register capture listener")
 	}
-	select {
-	case reply := <-listener.result:
-		if err := stub.Release(context.Background()); err != nil {
-			if reply.result != nil {
-				err = errors.Join(err, reply.result.Close())
-			}
-			return nil, errors.Join(reply.err, err)
-		}
-		return reply.result, reply.err
-	case <-ctx.Done():
-		return nil, errors.Join(ctx.Err(), listener.abandon(), stub.Release(context.Background()))
+	return op, p.submitCaptureByID(ctx, code, id, args, op.stub, t, caps)
+}
+
+// validateRawCaptureByID requires the matching flat request and callback layouts.
+//
+// Example: reject a structured profile before a generated proxy binds its listener.
+func validateRawCaptureByID(profile binder.SurfaceComposerCapture) error {
+	if profile != binder.SurfaceComposerCaptureAndroid14R35 {
+		return fmt.Errorf("SurfaceComposer capture profile %d requires the profile-aware by-ID operation", profile)
 	}
+	return nil
 }
 
 // submitCaptureByID sends the verified request independent of compiled layer
@@ -198,12 +319,13 @@ func (p *SurfaceComposerProxy) submitCaptureByID(
 	id int64,
 	args CaptureArgs,
 	listener *binder.StubBinder,
+	transport binder.VersionAwareTransport,
 	caps binder.ProtocolCapabilities,
 ) (resultErr error) {
 	data := parcel.New()
 	defer func() { resultErr = errors.Join(resultErr, data.Recycle()) }()
 	data.SetTargetAPILevel(caps.APILevel)
-	transport := p.Remote.Transport()
+	data.SetWireFeatures(caps.WireFeatures)
 	data.SetBinderSerializationContext(binder.NewBinderSerializationContext(transport))
 	data.WriteInterfaceToken(DescriptorISurfaceComposer)
 	data.WriteInt64(id)

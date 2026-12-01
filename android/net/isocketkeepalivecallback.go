@@ -58,6 +58,14 @@ var _ ISocketKeepaliveCallback = (*SocketKeepaliveCallbackProxy)(nil)
 func (p *SocketKeepaliveCallbackProxy) OnStarted(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnStarted)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnStarted, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnStarted, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -65,13 +73,18 @@ func (p *SocketKeepaliveCallbackProxy) OnStarted(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISocketKeepaliveCallback)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnStarted)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnStarted, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnStarted, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -86,6 +99,14 @@ func (p *SocketKeepaliveCallbackProxy) OnStarted(
 func (p *SocketKeepaliveCallbackProxy) OnStopped(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnStopped)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnStopped, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnStopped, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -93,13 +114,18 @@ func (p *SocketKeepaliveCallbackProxy) OnStopped(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISocketKeepaliveCallback)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnStopped)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnStopped, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnStopped, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -115,6 +141,14 @@ func (p *SocketKeepaliveCallbackProxy) OnError(
 	ctx context.Context,
 	error_ int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnError)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnError, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnError, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -122,19 +156,13 @@ func (p *SocketKeepaliveCallbackProxy) OnError(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISocketKeepaliveCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnError)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(error_)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnError, _di, _err)
 				}
 			case 0:
@@ -142,13 +170,7 @@ func (p *SocketKeepaliveCallbackProxy) OnError(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnError)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnError, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -163,6 +185,14 @@ func (p *SocketKeepaliveCallbackProxy) OnError(
 func (p *SocketKeepaliveCallbackProxy) OnDataReceived(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnDataReceived)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnDataReceived, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnDataReceived, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -170,13 +200,18 @@ func (p *SocketKeepaliveCallbackProxy) OnDataReceived(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISocketKeepaliveCallback)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnDataReceived)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnDataReceived, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnDataReceived, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -191,6 +226,14 @@ func (p *SocketKeepaliveCallbackProxy) OnDataReceived(
 func (p *SocketKeepaliveCallbackProxy) OnPaused(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnPaused)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnPaused, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnPaused, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -198,13 +241,18 @@ func (p *SocketKeepaliveCallbackProxy) OnPaused(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISocketKeepaliveCallback)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnPaused)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnPaused, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnPaused, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -219,6 +267,14 @@ func (p *SocketKeepaliveCallbackProxy) OnPaused(
 func (p *SocketKeepaliveCallbackProxy) OnResumed(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnResumed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnResumed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnResumed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -226,13 +282,18 @@ func (p *SocketKeepaliveCallbackProxy) OnResumed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISocketKeepaliveCallback)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnResumed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISocketKeepaliveCallback, MethodISocketKeepaliveCallbackOnResumed, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISocketKeepaliveCallback+"."+MethodISocketKeepaliveCallbackOnResumed, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -252,9 +313,41 @@ type SocketKeepaliveCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SocketKeepaliveCallbackStub)(nil)
+var _ binder.MethodResolver = (*SocketKeepaliveCallbackStub)(nil)
 
 func (s *SocketKeepaliveCallbackStub) Descriptor() string {
 	return DescriptorISocketKeepaliveCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SocketKeepaliveCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISocketKeepaliveCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISocketKeepaliveCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISocketKeepaliveCallbackOnStarted:
+		return binder.MethodMetadata{Code: TransactionISocketKeepaliveCallbackOnStarted, Signature: []string{}}, nil
+	case MethodISocketKeepaliveCallbackOnStopped:
+		return binder.MethodMetadata{Code: TransactionISocketKeepaliveCallbackOnStopped, Signature: []string{}}, nil
+	case MethodISocketKeepaliveCallbackOnError:
+		return binder.MethodMetadata{Code: TransactionISocketKeepaliveCallbackOnError, Signature: []string{"I"}}, nil
+	case MethodISocketKeepaliveCallbackOnDataReceived:
+		return binder.MethodMetadata{Code: TransactionISocketKeepaliveCallbackOnDataReceived, Signature: []string{}}, nil
+	case MethodISocketKeepaliveCallbackOnPaused:
+		return binder.MethodMetadata{Code: TransactionISocketKeepaliveCallbackOnPaused, Signature: []string{}}, nil
+	case MethodISocketKeepaliveCallbackOnResumed:
+		return binder.MethodMetadata{Code: TransactionISocketKeepaliveCallbackOnResumed, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SocketKeepaliveCallbackStub) OnTransaction(

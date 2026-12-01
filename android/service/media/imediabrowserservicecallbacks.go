@@ -58,26 +58,27 @@ func (p *MediaBrowserServiceCallbacksProxy) OnConnect(
 	session mediaSession.MediaSessionToken,
 	extras os.Bundle,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaBrowserServiceCallbacks, MethodIMediaBrowserServiceCallbacksOnConnect)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMediaBrowserServiceCallbacks+"."+MethodIMediaBrowserServiceCallbacksOnConnect, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/media/session/MediaSession$Token;", "Landroid/os/Bundle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMediaBrowserServiceCallbacks+"."+MethodIMediaBrowserServiceCallbacksOnConnect, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaBrowserServiceCallbacks+"."+MethodIMediaBrowserServiceCallbacksOnConnect, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIMediaBrowserServiceCallbacks)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaBrowserServiceCallbacks, MethodIMediaBrowserServiceCallbacksOnConnect)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/media/session/MediaSession$Token;",
-		"Landroid/os/Bundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(root)
 		_data.WriteInt32(1)
 		if _err := session.MarshalParcel(ctx, _data); _err != nil {
@@ -88,11 +89,10 @@ func (p *MediaBrowserServiceCallbacksProxy) OnConnect(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaBrowserServiceCallbacks+"."+MethodIMediaBrowserServiceCallbacksOnConnect, _di, _err)
 				}
 			case 0:
@@ -110,13 +110,7 @@ func (p *MediaBrowserServiceCallbacksProxy) OnConnect(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaBrowserServiceCallbacks, MethodIMediaBrowserServiceCallbacksOnConnect)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaBrowserServiceCallbacks, MethodIMediaBrowserServiceCallbacksOnConnect, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -131,6 +125,14 @@ func (p *MediaBrowserServiceCallbacksProxy) OnConnect(
 func (p *MediaBrowserServiceCallbacksProxy) OnConnectFailed(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaBrowserServiceCallbacks, MethodIMediaBrowserServiceCallbacksOnConnectFailed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMediaBrowserServiceCallbacks+"."+MethodIMediaBrowserServiceCallbacksOnConnectFailed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMediaBrowserServiceCallbacks+"."+MethodIMediaBrowserServiceCallbacksOnConnectFailed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -138,13 +140,18 @@ func (p *MediaBrowserServiceCallbacksProxy) OnConnectFailed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaBrowserServiceCallbacks)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaBrowserServiceCallbacks, MethodIMediaBrowserServiceCallbacksOnConnectFailed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaBrowserServiceCallbacks, MethodIMediaBrowserServiceCallbacksOnConnectFailed, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaBrowserServiceCallbacks+"."+MethodIMediaBrowserServiceCallbacksOnConnectFailed, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -162,26 +169,27 @@ func (p *MediaBrowserServiceCallbacksProxy) OnLoadChildren(
 	list pm.ParceledListSlice,
 	options os.Bundle,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaBrowserServiceCallbacks, MethodIMediaBrowserServiceCallbacksOnLoadChildren)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMediaBrowserServiceCallbacks+"."+MethodIMediaBrowserServiceCallbacksOnLoadChildren, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/content/pm/ParceledListSlice;", "Landroid/os/Bundle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMediaBrowserServiceCallbacks+"."+MethodIMediaBrowserServiceCallbacksOnLoadChildren, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaBrowserServiceCallbacks+"."+MethodIMediaBrowserServiceCallbacksOnLoadChildren, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIMediaBrowserServiceCallbacks)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaBrowserServiceCallbacks, MethodIMediaBrowserServiceCallbacksOnLoadChildren)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/content/pm/ParceledListSlice;",
-		"Landroid/os/Bundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(mediaId)
 		_data.WriteInt32(1)
 		if _err := list.MarshalParcel(ctx, _data); _err != nil {
@@ -192,11 +200,10 @@ func (p *MediaBrowserServiceCallbacksProxy) OnLoadChildren(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaBrowserServiceCallbacks+"."+MethodIMediaBrowserServiceCallbacksOnLoadChildren, _di, _err)
 				}
 			case 0:
@@ -214,13 +221,7 @@ func (p *MediaBrowserServiceCallbacksProxy) OnLoadChildren(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaBrowserServiceCallbacks, MethodIMediaBrowserServiceCallbacksOnLoadChildren)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaBrowserServiceCallbacks, MethodIMediaBrowserServiceCallbacksOnLoadChildren, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -235,6 +236,14 @@ func (p *MediaBrowserServiceCallbacksProxy) OnLoadChildren(
 func (p *MediaBrowserServiceCallbacksProxy) OnDisconnect(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaBrowserServiceCallbacks, MethodIMediaBrowserServiceCallbacksOnDisconnect)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMediaBrowserServiceCallbacks+"."+MethodIMediaBrowserServiceCallbacksOnDisconnect, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMediaBrowserServiceCallbacks+"."+MethodIMediaBrowserServiceCallbacksOnDisconnect, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -242,13 +251,18 @@ func (p *MediaBrowserServiceCallbacksProxy) OnDisconnect(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaBrowserServiceCallbacks)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaBrowserServiceCallbacks, MethodIMediaBrowserServiceCallbacksOnDisconnect)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaBrowserServiceCallbacks, MethodIMediaBrowserServiceCallbacksOnDisconnect, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaBrowserServiceCallbacks+"."+MethodIMediaBrowserServiceCallbacksOnDisconnect, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -268,9 +282,37 @@ type MediaBrowserServiceCallbacksStub struct {
 }
 
 var _ binder.TransactionReceiver = (*MediaBrowserServiceCallbacksStub)(nil)
+var _ binder.MethodResolver = (*MediaBrowserServiceCallbacksStub)(nil)
 
 func (s *MediaBrowserServiceCallbacksStub) Descriptor() string {
 	return DescriptorIMediaBrowserServiceCallbacks
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*MediaBrowserServiceCallbacksStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIMediaBrowserServiceCallbacks {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIMediaBrowserServiceCallbacks, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIMediaBrowserServiceCallbacksOnConnect:
+		return binder.MethodMetadata{Code: TransactionIMediaBrowserServiceCallbacksOnConnect, Signature: []string{"Ljava/lang/String;", "Landroid/media/session/MediaSession$Token;", "Landroid/os/Bundle;"}}, nil
+	case MethodIMediaBrowserServiceCallbacksOnConnectFailed:
+		return binder.MethodMetadata{Code: TransactionIMediaBrowserServiceCallbacksOnConnectFailed, Signature: []string{}}, nil
+	case MethodIMediaBrowserServiceCallbacksOnLoadChildren:
+		return binder.MethodMetadata{Code: TransactionIMediaBrowserServiceCallbacksOnLoadChildren, Signature: []string{"Ljava/lang/String;", "Landroid/content/pm/ParceledListSlice;", "Landroid/os/Bundle;"}}, nil
+	case MethodIMediaBrowserServiceCallbacksOnDisconnect:
+		return binder.MethodMetadata{Code: TransactionIMediaBrowserServiceCallbacksOnDisconnect, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *MediaBrowserServiceCallbacksStub) OnTransaction(

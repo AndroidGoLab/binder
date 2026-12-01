@@ -77,6 +77,14 @@ func (p *HdmiCecProxy) AddLogicalAddress(
 	ctx context.Context,
 	addr CecLogicalAddress,
 ) (_result Result, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIHdmiCec, MethodIHdmiCecAddLogicalAddress, binder.MethodMetadata{Code: TransactionIHdmiCecAddLogicalAddress, Signature: []string{"B"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecAddLogicalAddress, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"B"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecAddLogicalAddress, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -84,19 +92,13 @@ func (p *HdmiCecProxy) AddLogicalAddress(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHdmiCec)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHdmiCec, MethodIHdmiCecAddLogicalAddress)
-	_compiledDescs := []string{
-		"B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WritePaddedByte(byte(addr))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecAddLogicalAddress, _di, _err)
 				}
 			case 0:
@@ -104,13 +106,7 @@ func (p *HdmiCecProxy) AddLogicalAddress(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHdmiCec, MethodIHdmiCecAddLogicalAddress, TransactionIHdmiCecAddLogicalAddress)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiCec, MethodIHdmiCecAddLogicalAddress, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -142,6 +138,14 @@ func (p *HdmiCecProxy) AddLogicalAddress(
 func (p *HdmiCecProxy) ClearLogicalAddress(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIHdmiCec, MethodIHdmiCecClearLogicalAddress, binder.MethodMetadata{Code: TransactionIHdmiCecClearLogicalAddress, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecClearLogicalAddress, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecClearLogicalAddress, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -149,13 +153,18 @@ func (p *HdmiCecProxy) ClearLogicalAddress(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHdmiCec)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHdmiCec, MethodIHdmiCecClearLogicalAddress, TransactionIHdmiCecClearLogicalAddress)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiCec, MethodIHdmiCecClearLogicalAddress, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecClearLogicalAddress, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -183,6 +192,14 @@ func (p *HdmiCecProxy) EnableAudioReturnChannel(
 	portId int32,
 	enable bool,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIHdmiCec, MethodIHdmiCecEnableAudioReturnChannel, binder.MethodMetadata{Code: TransactionIHdmiCecEnableAudioReturnChannel, Signature: []string{"I", "Z"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecEnableAudioReturnChannel, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecEnableAudioReturnChannel, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -190,21 +207,14 @@ func (p *HdmiCecProxy) EnableAudioReturnChannel(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHdmiCec)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHdmiCec, MethodIHdmiCecEnableAudioReturnChannel)
-	_compiledDescs := []string{
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(portId)
 		_data.WriteBool(enable)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecEnableAudioReturnChannel, _di, _err)
 				}
 			case 0:
@@ -214,13 +224,7 @@ func (p *HdmiCecProxy) EnableAudioReturnChannel(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHdmiCec, MethodIHdmiCecEnableAudioReturnChannel, TransactionIHdmiCecEnableAudioReturnChannel)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiCec, MethodIHdmiCecEnableAudioReturnChannel, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -246,6 +250,14 @@ func (p *HdmiCecProxy) EnableAudioReturnChannel(
 func (p *HdmiCecProxy) GetCecVersion(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIHdmiCec, MethodIHdmiCecGetCecVersion, binder.MethodMetadata{Code: TransactionIHdmiCecGetCecVersion, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecGetCecVersion, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecGetCecVersion, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -253,13 +265,18 @@ func (p *HdmiCecProxy) GetCecVersion(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHdmiCec)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHdmiCec, MethodIHdmiCecGetCecVersion, TransactionIHdmiCecGetCecVersion)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiCec, MethodIHdmiCecGetCecVersion, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecGetCecVersion, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -290,6 +307,14 @@ func (p *HdmiCecProxy) GetCecVersion(
 func (p *HdmiCecProxy) GetPhysicalAddress(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIHdmiCec, MethodIHdmiCecGetPhysicalAddress, binder.MethodMetadata{Code: TransactionIHdmiCecGetPhysicalAddress, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecGetPhysicalAddress, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecGetPhysicalAddress, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -297,13 +322,18 @@ func (p *HdmiCecProxy) GetPhysicalAddress(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHdmiCec)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHdmiCec, MethodIHdmiCecGetPhysicalAddress, TransactionIHdmiCecGetPhysicalAddress)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiCec, MethodIHdmiCecGetPhysicalAddress, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecGetPhysicalAddress, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -334,6 +364,14 @@ func (p *HdmiCecProxy) GetPhysicalAddress(
 func (p *HdmiCecProxy) GetVendorId(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIHdmiCec, MethodIHdmiCecGetVendorId, binder.MethodMetadata{Code: TransactionIHdmiCecGetVendorId, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecGetVendorId, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecGetVendorId, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -341,13 +379,18 @@ func (p *HdmiCecProxy) GetVendorId(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHdmiCec)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHdmiCec, MethodIHdmiCecGetVendorId, TransactionIHdmiCecGetVendorId)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiCec, MethodIHdmiCecGetVendorId, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecGetVendorId, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -379,6 +422,14 @@ func (p *HdmiCecProxy) SendMessage(
 	ctx context.Context,
 	message CecMessage,
 ) (_result SendMessageResult, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIHdmiCec, MethodIHdmiCecSendMessage, binder.MethodMetadata{Code: TransactionIHdmiCecSendMessage, Signature: []string{"Landroid/hardware/tv/hdmi/cec/CecMessage;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecSendMessage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/tv/hdmi/cec/CecMessage;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecSendMessage, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -386,22 +437,16 @@ func (p *HdmiCecProxy) SendMessage(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHdmiCec)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHdmiCec, MethodIHdmiCecSendMessage)
-	_compiledDescs := []string{
-		"Landroid/hardware/tv/hdmi/cec/CecMessage;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := message.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecSendMessage, _di, _err)
 				}
 			case 0:
@@ -412,13 +457,7 @@ func (p *HdmiCecProxy) SendMessage(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHdmiCec, MethodIHdmiCecSendMessage, TransactionIHdmiCecSendMessage)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiCec, MethodIHdmiCecSendMessage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -451,33 +490,35 @@ func (p *HdmiCecProxy) SetCallback(
 	ctx context.Context,
 	callback IHdmiCecCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIHdmiCec, MethodIHdmiCecSetCallback, binder.MethodMetadata{Code: TransactionIHdmiCecSetCallback, Signature: []string{"Landroid/hardware/tv/hdmi/cec/IHdmiCecCallback;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecSetCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/tv/hdmi/cec/IHdmiCecCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecSetCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHdmiCec+"."+MethodIHdmiCecSetCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIHdmiCec)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHdmiCec, MethodIHdmiCecSetCallback)
-	_compiledDescs := []string{
-		"Landroid/hardware/tv/hdmi/cec/IHdmiCecCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecSetCallback, _di, _err)
 				}
 			case 0:
@@ -487,13 +528,7 @@ func (p *HdmiCecProxy) SetCallback(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHdmiCec, MethodIHdmiCecSetCallback, TransactionIHdmiCecSetCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiCec, MethodIHdmiCecSetCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -528,6 +563,14 @@ func (p *HdmiCecProxy) SetLanguage(
 	ctx context.Context,
 	language string,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIHdmiCec, MethodIHdmiCecSetLanguage, binder.MethodMetadata{Code: TransactionIHdmiCecSetLanguage, Signature: []string{"Ljava/lang/String;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecSetLanguage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecSetLanguage, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -535,19 +578,13 @@ func (p *HdmiCecProxy) SetLanguage(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHdmiCec)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHdmiCec, MethodIHdmiCecSetLanguage)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(language)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecSetLanguage, _di, _err)
 				}
 			case 0:
@@ -555,13 +592,7 @@ func (p *HdmiCecProxy) SetLanguage(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHdmiCec, MethodIHdmiCecSetLanguage, TransactionIHdmiCecSetLanguage)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiCec, MethodIHdmiCecSetLanguage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -588,6 +619,14 @@ func (p *HdmiCecProxy) EnableWakeupByOtp(
 	ctx context.Context,
 	value bool,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIHdmiCec, MethodIHdmiCecEnableWakeupByOtp, binder.MethodMetadata{Code: TransactionIHdmiCecEnableWakeupByOtp, Signature: []string{"Z"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecEnableWakeupByOtp, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecEnableWakeupByOtp, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -595,19 +634,13 @@ func (p *HdmiCecProxy) EnableWakeupByOtp(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHdmiCec)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHdmiCec, MethodIHdmiCecEnableWakeupByOtp)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(value)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecEnableWakeupByOtp, _di, _err)
 				}
 			case 0:
@@ -615,13 +648,7 @@ func (p *HdmiCecProxy) EnableWakeupByOtp(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHdmiCec, MethodIHdmiCecEnableWakeupByOtp, TransactionIHdmiCecEnableWakeupByOtp)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiCec, MethodIHdmiCecEnableWakeupByOtp, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -648,6 +675,14 @@ func (p *HdmiCecProxy) EnableCec(
 	ctx context.Context,
 	value bool,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIHdmiCec, MethodIHdmiCecEnableCec, binder.MethodMetadata{Code: TransactionIHdmiCecEnableCec, Signature: []string{"Z"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecEnableCec, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecEnableCec, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -655,19 +690,13 @@ func (p *HdmiCecProxy) EnableCec(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHdmiCec)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHdmiCec, MethodIHdmiCecEnableCec)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(value)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecEnableCec, _di, _err)
 				}
 			case 0:
@@ -675,13 +704,7 @@ func (p *HdmiCecProxy) EnableCec(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHdmiCec, MethodIHdmiCecEnableCec, TransactionIHdmiCecEnableCec)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiCec, MethodIHdmiCecEnableCec, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -708,6 +731,14 @@ func (p *HdmiCecProxy) EnableSystemCecControl(
 	ctx context.Context,
 	value bool,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIHdmiCec, MethodIHdmiCecEnableSystemCecControl, binder.MethodMetadata{Code: TransactionIHdmiCecEnableSystemCecControl, Signature: []string{"Z"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecEnableSystemCecControl, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecEnableSystemCecControl, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -715,19 +746,13 @@ func (p *HdmiCecProxy) EnableSystemCecControl(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHdmiCec)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHdmiCec, MethodIHdmiCecEnableSystemCecControl)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(value)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHdmiCec+"."+MethodIHdmiCecEnableSystemCecControl, _di, _err)
 				}
 			case 0:
@@ -735,13 +760,7 @@ func (p *HdmiCecProxy) EnableSystemCecControl(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHdmiCec, MethodIHdmiCecEnableSystemCecControl, TransactionIHdmiCecEnableSystemCecControl)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdmiCec, MethodIHdmiCecEnableSystemCecControl, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -772,9 +791,53 @@ type HdmiCecStub struct {
 }
 
 var _ binder.TransactionReceiver = (*HdmiCecStub)(nil)
+var _ binder.MethodResolver = (*HdmiCecStub)(nil)
 
 func (s *HdmiCecStub) Descriptor() string {
 	return DescriptorIHdmiCec
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*HdmiCecStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIHdmiCec {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIHdmiCec, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIHdmiCecAddLogicalAddress:
+		return binder.MethodMetadata{Code: TransactionIHdmiCecAddLogicalAddress, Signature: []string{"B"}}, nil
+	case MethodIHdmiCecClearLogicalAddress:
+		return binder.MethodMetadata{Code: TransactionIHdmiCecClearLogicalAddress, Signature: []string{}}, nil
+	case MethodIHdmiCecEnableAudioReturnChannel:
+		return binder.MethodMetadata{Code: TransactionIHdmiCecEnableAudioReturnChannel, Signature: []string{"I", "Z"}}, nil
+	case MethodIHdmiCecGetCecVersion:
+		return binder.MethodMetadata{Code: TransactionIHdmiCecGetCecVersion, Signature: []string{}}, nil
+	case MethodIHdmiCecGetPhysicalAddress:
+		return binder.MethodMetadata{Code: TransactionIHdmiCecGetPhysicalAddress, Signature: []string{}}, nil
+	case MethodIHdmiCecGetVendorId:
+		return binder.MethodMetadata{Code: TransactionIHdmiCecGetVendorId, Signature: []string{}}, nil
+	case MethodIHdmiCecSendMessage:
+		return binder.MethodMetadata{Code: TransactionIHdmiCecSendMessage, Signature: []string{"Landroid/hardware/tv/hdmi/cec/CecMessage;"}}, nil
+	case MethodIHdmiCecSetCallback:
+		return binder.MethodMetadata{Code: TransactionIHdmiCecSetCallback, Signature: []string{"Landroid/hardware/tv/hdmi/cec/IHdmiCecCallback;"}}, nil
+	case MethodIHdmiCecSetLanguage:
+		return binder.MethodMetadata{Code: TransactionIHdmiCecSetLanguage, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIHdmiCecEnableWakeupByOtp:
+		return binder.MethodMetadata{Code: TransactionIHdmiCecEnableWakeupByOtp, Signature: []string{"Z"}}, nil
+	case MethodIHdmiCecEnableCec:
+		return binder.MethodMetadata{Code: TransactionIHdmiCecEnableCec, Signature: []string{"Z"}}, nil
+	case MethodIHdmiCecEnableSystemCecControl:
+		return binder.MethodMetadata{Code: TransactionIHdmiCecEnableSystemCecControl, Signature: []string{"Z"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *HdmiCecStub) OnTransaction(

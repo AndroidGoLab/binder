@@ -58,6 +58,14 @@ var _ IPowerStats = (*PowerStatsProxy)(nil)
 func (p *PowerStatsProxy) GetPowerEntityInfo(
 	ctx context.Context,
 ) (_result []PowerEntity, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIPowerStats, MethodIPowerStatsGetPowerEntityInfo, binder.MethodMetadata{Code: TransactionIPowerStatsGetPowerEntityInfo, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetPowerEntityInfo, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetPowerEntityInfo, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -65,13 +73,18 @@ func (p *PowerStatsProxy) GetPowerEntityInfo(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPowerStats)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPowerStats, MethodIPowerStatsGetPowerEntityInfo, TransactionIPowerStatsGetPowerEntityInfo)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerStats, MethodIPowerStatsGetPowerEntityInfo, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetPowerEntityInfo, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -121,6 +134,14 @@ func (p *PowerStatsProxy) GetStateResidency(
 	ctx context.Context,
 	powerEntityIds []int32,
 ) (_result []StateResidencyResult, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIPowerStats, MethodIPowerStatsGetStateResidency, binder.MethodMetadata{Code: TransactionIPowerStatsGetStateResidency, Signature: []string{"[I"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetStateResidency, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetStateResidency, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -128,12 +149,7 @@ func (p *PowerStatsProxy) GetStateResidency(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPowerStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPowerStats, MethodIPowerStatsGetStateResidency)
-	_compiledDescs := []string{
-		"[I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		{
 			_data.WriteInt32(int32(len(powerEntityIds)))
 			for _, _item := range powerEntityIds {
@@ -141,11 +157,10 @@ func (p *PowerStatsProxy) GetStateResidency(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetStateResidency, _di, _err)
 				}
 			case 0:
@@ -158,13 +173,7 @@ func (p *PowerStatsProxy) GetStateResidency(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPowerStats, MethodIPowerStatsGetStateResidency, TransactionIPowerStatsGetStateResidency)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerStats, MethodIPowerStatsGetStateResidency, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -213,6 +222,14 @@ func (p *PowerStatsProxy) GetStateResidency(
 func (p *PowerStatsProxy) GetEnergyConsumerInfo(
 	ctx context.Context,
 ) (_result []EnergyConsumer, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIPowerStats, MethodIPowerStatsGetEnergyConsumerInfo, binder.MethodMetadata{Code: TransactionIPowerStatsGetEnergyConsumerInfo, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyConsumerInfo, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyConsumerInfo, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -220,13 +237,18 @@ func (p *PowerStatsProxy) GetEnergyConsumerInfo(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPowerStats)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPowerStats, MethodIPowerStatsGetEnergyConsumerInfo, TransactionIPowerStatsGetEnergyConsumerInfo)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerStats, MethodIPowerStatsGetEnergyConsumerInfo, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyConsumerInfo, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -276,6 +298,14 @@ func (p *PowerStatsProxy) GetEnergyConsumed(
 	ctx context.Context,
 	energyConsumerIds []int32,
 ) (_result []EnergyConsumerResult, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIPowerStats, MethodIPowerStatsGetEnergyConsumed, binder.MethodMetadata{Code: TransactionIPowerStatsGetEnergyConsumed, Signature: []string{"[I"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyConsumed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyConsumed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -283,12 +313,7 @@ func (p *PowerStatsProxy) GetEnergyConsumed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPowerStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPowerStats, MethodIPowerStatsGetEnergyConsumed)
-	_compiledDescs := []string{
-		"[I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		{
 			_data.WriteInt32(int32(len(energyConsumerIds)))
 			for _, _item := range energyConsumerIds {
@@ -296,11 +321,10 @@ func (p *PowerStatsProxy) GetEnergyConsumed(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyConsumed, _di, _err)
 				}
 			case 0:
@@ -313,13 +337,7 @@ func (p *PowerStatsProxy) GetEnergyConsumed(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPowerStats, MethodIPowerStatsGetEnergyConsumed, TransactionIPowerStatsGetEnergyConsumed)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerStats, MethodIPowerStatsGetEnergyConsumed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -368,6 +386,14 @@ func (p *PowerStatsProxy) GetEnergyConsumed(
 func (p *PowerStatsProxy) GetEnergyMeterInfo(
 	ctx context.Context,
 ) (_result []Channel, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIPowerStats, MethodIPowerStatsGetEnergyMeterInfo, binder.MethodMetadata{Code: TransactionIPowerStatsGetEnergyMeterInfo, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyMeterInfo, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyMeterInfo, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -375,13 +401,18 @@ func (p *PowerStatsProxy) GetEnergyMeterInfo(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPowerStats)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPowerStats, MethodIPowerStatsGetEnergyMeterInfo, TransactionIPowerStatsGetEnergyMeterInfo)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerStats, MethodIPowerStatsGetEnergyMeterInfo, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPowerStats+"."+MethodIPowerStatsGetEnergyMeterInfo, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -431,6 +462,14 @@ func (p *PowerStatsProxy) ReadEnergyMeter(
 	ctx context.Context,
 	channelIds []int32,
 ) (_result []EnergyMeasurement, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIPowerStats, MethodIPowerStatsReadEnergyMeter, binder.MethodMetadata{Code: TransactionIPowerStatsReadEnergyMeter, Signature: []string{"[I"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPowerStats+"."+MethodIPowerStatsReadEnergyMeter, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPowerStats+"."+MethodIPowerStatsReadEnergyMeter, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -438,12 +477,7 @@ func (p *PowerStatsProxy) ReadEnergyMeter(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPowerStats)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPowerStats, MethodIPowerStatsReadEnergyMeter)
-	_compiledDescs := []string{
-		"[I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		{
 			_data.WriteInt32(int32(len(channelIds)))
 			for _, _item := range channelIds {
@@ -451,11 +485,10 @@ func (p *PowerStatsProxy) ReadEnergyMeter(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPowerStats+"."+MethodIPowerStatsReadEnergyMeter, _di, _err)
 				}
 			case 0:
@@ -468,13 +501,7 @@ func (p *PowerStatsProxy) ReadEnergyMeter(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIPowerStats, MethodIPowerStatsReadEnergyMeter, TransactionIPowerStatsReadEnergyMeter)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPowerStats, MethodIPowerStatsReadEnergyMeter, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -528,9 +555,41 @@ type PowerStatsStub struct {
 }
 
 var _ binder.TransactionReceiver = (*PowerStatsStub)(nil)
+var _ binder.MethodResolver = (*PowerStatsStub)(nil)
 
 func (s *PowerStatsStub) Descriptor() string {
 	return DescriptorIPowerStats
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*PowerStatsStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIPowerStats {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIPowerStats, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIPowerStatsGetPowerEntityInfo:
+		return binder.MethodMetadata{Code: TransactionIPowerStatsGetPowerEntityInfo, Signature: []string{}}, nil
+	case MethodIPowerStatsGetStateResidency:
+		return binder.MethodMetadata{Code: TransactionIPowerStatsGetStateResidency, Signature: []string{"[I"}}, nil
+	case MethodIPowerStatsGetEnergyConsumerInfo:
+		return binder.MethodMetadata{Code: TransactionIPowerStatsGetEnergyConsumerInfo, Signature: []string{}}, nil
+	case MethodIPowerStatsGetEnergyConsumed:
+		return binder.MethodMetadata{Code: TransactionIPowerStatsGetEnergyConsumed, Signature: []string{"[I"}}, nil
+	case MethodIPowerStatsGetEnergyMeterInfo:
+		return binder.MethodMetadata{Code: TransactionIPowerStatsGetEnergyMeterInfo, Signature: []string{}}, nil
+	case MethodIPowerStatsReadEnergyMeter:
+		return binder.MethodMetadata{Code: TransactionIPowerStatsReadEnergyMeter, Signature: []string{"[I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *PowerStatsStub) OnTransaction(

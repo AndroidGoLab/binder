@@ -46,9 +46,27 @@ type DeviceProductInfoConstantsStub struct {
 }
 
 var _ binder.TransactionReceiver = (*DeviceProductInfoConstantsStub)(nil)
+var _ binder.MethodResolver = (*DeviceProductInfoConstantsStub)(nil)
 
 func (s *DeviceProductInfoConstantsStub) Descriptor() string {
 	return DescriptorIDeviceProductInfoConstants
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*DeviceProductInfoConstantsStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIDeviceProductInfoConstants {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIDeviceProductInfoConstants, descriptor, binder.ErrUnknownMethod)
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *DeviceProductInfoConstantsStub) OnTransaction(

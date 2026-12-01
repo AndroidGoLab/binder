@@ -47,6 +47,14 @@ func (p *AppOpsCallbackProxy) OpChanged(
 	packageName string,
 	persistentDeviceId string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppOpsCallback, MethodIAppOpsCallbackOpChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAppOpsCallback+"."+MethodIAppOpsCallbackOpChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAppOpsCallback+"."+MethodIAppOpsCallbackOpChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -54,25 +62,16 @@ func (p *AppOpsCallbackProxy) OpChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAppOpsCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppOpsCallback, MethodIAppOpsCallbackOpChanged)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(op)
 		_data.WriteInt32(uid)
 		_data.WriteString16(packageName)
 		_data.WriteString16(persistentDeviceId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppOpsCallback+"."+MethodIAppOpsCallbackOpChanged, _di, _err)
 				}
 			case 0:
@@ -86,13 +85,7 @@ func (p *AppOpsCallbackProxy) OpChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppOpsCallback, MethodIAppOpsCallbackOpChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppOpsCallback, MethodIAppOpsCallbackOpChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -112,9 +105,31 @@ type AppOpsCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*AppOpsCallbackStub)(nil)
+var _ binder.MethodResolver = (*AppOpsCallbackStub)(nil)
 
 func (s *AppOpsCallbackStub) Descriptor() string {
 	return DescriptorIAppOpsCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*AppOpsCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIAppOpsCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIAppOpsCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIAppOpsCallbackOpChanged:
+		return binder.MethodMetadata{Code: TransactionIAppOpsCallbackOpChanged, Signature: []string{"I", "I", "Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *AppOpsCallbackStub) OnTransaction(

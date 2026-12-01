@@ -51,35 +51,36 @@ func (p *RegistrationProxy) GetKey(
 	keyId int32,
 	callback IGetKeyCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRegistration, MethodIRegistrationGetKey)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRegistration+"."+MethodIRegistrationGetKey, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/security/rkp/IGetKeyCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRegistration+"."+MethodIRegistrationGetKey, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRegistration+"."+MethodIRegistrationGetKey, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRegistration)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRegistration, MethodIRegistrationGetKey)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/security/rkp/IGetKeyCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(keyId)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRegistration+"."+MethodIRegistrationGetKey, _di, _err)
 				}
 			case 0:
@@ -91,13 +92,7 @@ func (p *RegistrationProxy) GetKey(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRegistration, MethodIRegistrationGetKey)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRegistration, MethodIRegistrationGetKey, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -113,33 +108,35 @@ func (p *RegistrationProxy) CancelGetKey(
 	ctx context.Context,
 	callback IGetKeyCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRegistration, MethodIRegistrationCancelGetKey)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRegistration+"."+MethodIRegistrationCancelGetKey, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/security/rkp/IGetKeyCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRegistration+"."+MethodIRegistrationCancelGetKey, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRegistration+"."+MethodIRegistrationCancelGetKey, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRegistration)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRegistration, MethodIRegistrationCancelGetKey)
-	_compiledDescs := []string{
-		"Landroid/security/rkp/IGetKeyCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRegistration+"."+MethodIRegistrationCancelGetKey, _di, _err)
 				}
 			case 0:
@@ -149,13 +146,7 @@ func (p *RegistrationProxy) CancelGetKey(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRegistration, MethodIRegistrationCancelGetKey)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRegistration, MethodIRegistrationCancelGetKey, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -173,37 +164,37 @@ func (p *RegistrationProxy) StoreUpgradedKeyAsync(
 	newKeyBlob []byte,
 	callback IStoreUpgradedKeyCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRegistration, MethodIRegistrationStoreUpgradedKeyAsync)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRegistration+"."+MethodIRegistrationStoreUpgradedKeyAsync, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "[B", "Landroid/security/rkp/IStoreUpgradedKeyCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRegistration+"."+MethodIRegistrationStoreUpgradedKeyAsync, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRegistration+"."+MethodIRegistrationStoreUpgradedKeyAsync, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRegistration)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRegistration, MethodIRegistrationStoreUpgradedKeyAsync)
-	_compiledDescs := []string{
-		"[B",
-		"[B",
-		"Landroid/security/rkp/IStoreUpgradedKeyCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteByteArray(oldKeyBlob)
 		_data.WriteByteArray(newKeyBlob)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRegistration+"."+MethodIRegistrationStoreUpgradedKeyAsync, _di, _err)
 				}
 			case 0:
@@ -217,13 +208,7 @@ func (p *RegistrationProxy) StoreUpgradedKeyAsync(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRegistration, MethodIRegistrationStoreUpgradedKeyAsync)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRegistration, MethodIRegistrationStoreUpgradedKeyAsync, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -243,9 +228,35 @@ type RegistrationStub struct {
 }
 
 var _ binder.TransactionReceiver = (*RegistrationStub)(nil)
+var _ binder.MethodResolver = (*RegistrationStub)(nil)
 
 func (s *RegistrationStub) Descriptor() string {
 	return DescriptorIRegistration
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*RegistrationStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIRegistration {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIRegistration, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIRegistrationGetKey:
+		return binder.MethodMetadata{Code: TransactionIRegistrationGetKey, Signature: []string{"I", "Landroid/security/rkp/IGetKeyCallback;"}}, nil
+	case MethodIRegistrationCancelGetKey:
+		return binder.MethodMetadata{Code: TransactionIRegistrationCancelGetKey, Signature: []string{"Landroid/security/rkp/IGetKeyCallback;"}}, nil
+	case MethodIRegistrationStoreUpgradedKeyAsync:
+		return binder.MethodMetadata{Code: TransactionIRegistrationStoreUpgradedKeyAsync, Signature: []string{"[B", "[B", "Landroid/security/rkp/IStoreUpgradedKeyCallback;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *RegistrationStub) OnTransaction(

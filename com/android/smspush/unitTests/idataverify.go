@@ -47,6 +47,14 @@ func (p *DataVerifyProxy) VerifyData(
 	ctx context.Context,
 	pdu []byte,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDataVerify, MethodIDataVerifyVerifyData)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDataVerify+"."+MethodIDataVerifyVerifyData, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDataVerify+"."+MethodIDataVerifyVerifyData, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -54,19 +62,13 @@ func (p *DataVerifyProxy) VerifyData(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDataVerify)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDataVerify, MethodIDataVerifyVerifyData)
-	_compiledDescs := []string{
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteByteArray(pdu)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDataVerify+"."+MethodIDataVerifyVerifyData, _di, _err)
 				}
 			case 0:
@@ -74,13 +76,7 @@ func (p *DataVerifyProxy) VerifyData(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataVerify, MethodIDataVerifyVerifyData)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDataVerify, MethodIDataVerifyVerifyData, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -111,6 +107,14 @@ func (p *DataVerifyProxy) VerifyData(
 func (p *DataVerifyProxy) ResetData(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDataVerify, MethodIDataVerifyResetData)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDataVerify+"."+MethodIDataVerifyResetData, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDataVerify+"."+MethodIDataVerifyResetData, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -118,13 +122,18 @@ func (p *DataVerifyProxy) ResetData(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDataVerify)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataVerify, MethodIDataVerifyResetData)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataVerify, MethodIDataVerifyResetData, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDataVerify+"."+MethodIDataVerifyResetData, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -155,9 +164,33 @@ type DataVerifyStub struct {
 }
 
 var _ binder.TransactionReceiver = (*DataVerifyStub)(nil)
+var _ binder.MethodResolver = (*DataVerifyStub)(nil)
 
 func (s *DataVerifyStub) Descriptor() string {
 	return DescriptorIDataVerify
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*DataVerifyStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIDataVerify {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIDataVerify, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIDataVerifyVerifyData:
+		return binder.MethodMetadata{Code: TransactionIDataVerifyVerifyData, Signature: []string{"[B"}}, nil
+	case MethodIDataVerifyResetData:
+		return binder.MethodMetadata{Code: TransactionIDataVerifyResetData, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *DataVerifyStub) OnTransaction(

@@ -66,33 +66,35 @@ func (p *BubblesProxy) RegisterBubbleListener(
 	ctx context.Context,
 	listener IBubblesListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBubbles, MethodIBubblesRegisterBubbleListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBubbles+"."+MethodIBubblesRegisterBubbleListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/wm/shell/bubbles/IBubblesListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBubbles+"."+MethodIBubblesRegisterBubbleListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBubbles+"."+MethodIBubblesRegisterBubbleListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBubbles)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBubbles, MethodIBubblesRegisterBubbleListener)
-	_compiledDescs := []string{
-		"Lcom/android/wm/shell/bubbles/IBubblesListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBubbles+"."+MethodIBubblesRegisterBubbleListener, _di, _err)
 				}
 			case 0:
@@ -102,13 +104,7 @@ func (p *BubblesProxy) RegisterBubbleListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBubbles, MethodIBubblesRegisterBubbleListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBubbles, MethodIBubblesRegisterBubbleListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -124,33 +120,35 @@ func (p *BubblesProxy) UnregisterBubbleListener(
 	ctx context.Context,
 	listener IBubblesListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBubbles, MethodIBubblesUnregisterBubbleListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBubbles+"."+MethodIBubblesUnregisterBubbleListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/wm/shell/bubbles/IBubblesListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBubbles+"."+MethodIBubblesUnregisterBubbleListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBubbles+"."+MethodIBubblesUnregisterBubbleListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBubbles)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBubbles, MethodIBubblesUnregisterBubbleListener)
-	_compiledDescs := []string{
-		"Lcom/android/wm/shell/bubbles/IBubblesListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBubbles+"."+MethodIBubblesUnregisterBubbleListener, _di, _err)
 				}
 			case 0:
@@ -160,13 +158,7 @@ func (p *BubblesProxy) UnregisterBubbleListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBubbles, MethodIBubblesUnregisterBubbleListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBubbles, MethodIBubblesUnregisterBubbleListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -183,6 +175,14 @@ func (p *BubblesProxy) ShowBubble(
 	key string,
 	bubbleBarBounds graphics.Rect,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBubbles, MethodIBubblesShowBubble)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBubbles+"."+MethodIBubblesShowBubble, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/graphics/Rect;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBubbles+"."+MethodIBubblesShowBubble, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -190,24 +190,17 @@ func (p *BubblesProxy) ShowBubble(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBubbles)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBubbles, MethodIBubblesShowBubble)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/graphics/Rect;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(key)
 		_data.WriteInt32(1)
 		if _err := bubbleBarBounds.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBubbles+"."+MethodIBubblesShowBubble, _di, _err)
 				}
 			case 0:
@@ -220,13 +213,7 @@ func (p *BubblesProxy) ShowBubble(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBubbles, MethodIBubblesShowBubble)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBubbles, MethodIBubblesShowBubble, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -242,6 +229,14 @@ func (p *BubblesProxy) RemoveBubble(
 	ctx context.Context,
 	key string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBubbles, MethodIBubblesRemoveBubble)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBubbles+"."+MethodIBubblesRemoveBubble, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBubbles+"."+MethodIBubblesRemoveBubble, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -249,19 +244,13 @@ func (p *BubblesProxy) RemoveBubble(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBubbles)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBubbles, MethodIBubblesRemoveBubble)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(key)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBubbles+"."+MethodIBubblesRemoveBubble, _di, _err)
 				}
 			case 0:
@@ -269,13 +258,7 @@ func (p *BubblesProxy) RemoveBubble(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBubbles, MethodIBubblesRemoveBubble)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBubbles, MethodIBubblesRemoveBubble, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -290,6 +273,14 @@ func (p *BubblesProxy) RemoveBubble(
 func (p *BubblesProxy) RemoveAllBubbles(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBubbles, MethodIBubblesRemoveAllBubbles)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBubbles+"."+MethodIBubblesRemoveAllBubbles, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBubbles+"."+MethodIBubblesRemoveAllBubbles, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -297,13 +288,18 @@ func (p *BubblesProxy) RemoveAllBubbles(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBubbles)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBubbles, MethodIBubblesRemoveAllBubbles)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBubbles, MethodIBubblesRemoveAllBubbles, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBubbles+"."+MethodIBubblesRemoveAllBubbles, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -318,6 +314,14 @@ func (p *BubblesProxy) RemoveAllBubbles(
 func (p *BubblesProxy) CollapseBubbles(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBubbles, MethodIBubblesCollapseBubbles)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBubbles+"."+MethodIBubblesCollapseBubbles, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBubbles+"."+MethodIBubblesCollapseBubbles, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -325,13 +329,18 @@ func (p *BubblesProxy) CollapseBubbles(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBubbles)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBubbles, MethodIBubblesCollapseBubbles)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBubbles, MethodIBubblesCollapseBubbles, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBubbles+"."+MethodIBubblesCollapseBubbles, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -348,6 +357,14 @@ func (p *BubblesProxy) OnBubbleDrag(
 	key string,
 	isBeingDragged bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBubbles, MethodIBubblesOnBubbleDrag)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBubbles+"."+MethodIBubblesOnBubbleDrag, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBubbles+"."+MethodIBubblesOnBubbleDrag, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -355,21 +372,14 @@ func (p *BubblesProxy) OnBubbleDrag(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBubbles)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBubbles, MethodIBubblesOnBubbleDrag)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(key)
 		_data.WriteBool(isBeingDragged)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBubbles+"."+MethodIBubblesOnBubbleDrag, _di, _err)
 				}
 			case 0:
@@ -379,13 +389,7 @@ func (p *BubblesProxy) OnBubbleDrag(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBubbles, MethodIBubblesOnBubbleDrag)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBubbles, MethodIBubblesOnBubbleDrag, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -402,6 +406,14 @@ func (p *BubblesProxy) ShowUserEducation(
 	positionX int32,
 	positionY int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBubbles, MethodIBubblesShowUserEducation)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBubbles+"."+MethodIBubblesShowUserEducation, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBubbles+"."+MethodIBubblesShowUserEducation, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -409,21 +421,14 @@ func (p *BubblesProxy) ShowUserEducation(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBubbles)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBubbles, MethodIBubblesShowUserEducation)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(positionX)
 		_data.WriteInt32(positionY)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBubbles+"."+MethodIBubblesShowUserEducation, _di, _err)
 				}
 			case 0:
@@ -433,13 +438,7 @@ func (p *BubblesProxy) ShowUserEducation(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBubbles, MethodIBubblesShowUserEducation)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBubbles, MethodIBubblesShowUserEducation, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -459,9 +458,45 @@ type BubblesStub struct {
 }
 
 var _ binder.TransactionReceiver = (*BubblesStub)(nil)
+var _ binder.MethodResolver = (*BubblesStub)(nil)
 
 func (s *BubblesStub) Descriptor() string {
 	return DescriptorIBubbles
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*BubblesStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIBubbles {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIBubbles, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIBubblesRegisterBubbleListener:
+		return binder.MethodMetadata{Code: TransactionIBubblesRegisterBubbleListener, Signature: []string{"Lcom/android/wm/shell/bubbles/IBubblesListener;"}}, nil
+	case MethodIBubblesUnregisterBubbleListener:
+		return binder.MethodMetadata{Code: TransactionIBubblesUnregisterBubbleListener, Signature: []string{"Lcom/android/wm/shell/bubbles/IBubblesListener;"}}, nil
+	case MethodIBubblesShowBubble:
+		return binder.MethodMetadata{Code: TransactionIBubblesShowBubble, Signature: []string{"Ljava/lang/String;", "Landroid/graphics/Rect;"}}, nil
+	case MethodIBubblesRemoveBubble:
+		return binder.MethodMetadata{Code: TransactionIBubblesRemoveBubble, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIBubblesRemoveAllBubbles:
+		return binder.MethodMetadata{Code: TransactionIBubblesRemoveAllBubbles, Signature: []string{}}, nil
+	case MethodIBubblesCollapseBubbles:
+		return binder.MethodMetadata{Code: TransactionIBubblesCollapseBubbles, Signature: []string{}}, nil
+	case MethodIBubblesOnBubbleDrag:
+		return binder.MethodMetadata{Code: TransactionIBubblesOnBubbleDrag, Signature: []string{"Ljava/lang/String;", "Z"}}, nil
+	case MethodIBubblesShowUserEducation:
+		return binder.MethodMetadata{Code: TransactionIBubblesShowUserEducation, Signature: []string{"I", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *BubblesStub) OnTransaction(

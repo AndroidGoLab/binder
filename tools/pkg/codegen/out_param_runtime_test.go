@@ -58,6 +58,8 @@ func TestOutParamsRoundTrip(t *testing.T) {
 		// One in a device may extend with parameters we don't compile.
 		MethodName: "scalar", ReturnType: &parser.TypeSpecifier{Name: "void"},
 		Params: []*parser.ParamDecl{{ParamName: "x", Type: &parser.TypeSpecifier{Name: "int"}, Direction: parser.DirectionIn}},
+	}, {
+		MethodName: "empty", ReturnType: &parser.TypeSpecifier{Name: "void"},
 	}}}
 	src, err := GenerateInterface(decl, "example", "example.IList")
 	require.NoError(t, err)
@@ -101,6 +103,9 @@ func (*listTransport) ResolveCode(context.Context, string, string) (binder.Trans
 }
 
 func (t *listTransport) ResolveMethodSignature(context.Context, string, string) []string { return t.sig }
+func (t *listTransport) ResolveMethod(context.Context, binder.Descriptor, binder.MethodName) (binder.MethodMetadata, error) {
+	return binder.MethodMetadata{Code: binder.FirstCallTransaction, Signature: t.sig}, nil
+}
 
 func (t *listTransport) Transact(_ context.Context, _ uint32, _ binder.TransactionCode, _ binder.TransactionFlags, data *parcel.Parcel) (*parcel.Parcel, error) {
 	t.request = append([]byte(nil), data.Data()...)
@@ -297,7 +302,7 @@ func TestProxyDeviceOnlySlots(t *testing.T) {
 		t.Fatalf("matching signature request %x, want %x", same.request, matching.request)
 	}
 
-	extra := &listTransport{sig: []string{"I", "I"}, reply: parcel.New()}
+	extra := &listTransport{sig: []string{"I", "Z"}, reply: parcel.New()}
 	binder.WriteStatus(extra.reply, nil)
 	if err := NewListProxy(binder.NewProxyBinder(extra, binder.CallerIdentity{}, 1)).Scalar(ctx, 3); err != nil {
 		t.Fatal(err)
@@ -317,11 +322,43 @@ func TestProxyDeviceOnlySlots(t *testing.T) {
 	if parcelable.request != nil {
 		t.Fatal("request sent despite the signature mismatch")
 	}
+	ambiguous := &listTransport{sig: []string{"I", "I"}}
+	err = NewListProxy(binder.NewProxyBinder(ambiguous, binder.CallerIdentity{}, 1)).Scalar(ctx, 3)
+	if !errors.Is(err, binder.ErrSignatureMismatch) || ambiguous.request != nil {
+		t.Fatalf("ambiguous device slots sent request %x, err=%v", ambiguous.request, err)
+	}
+}
+
+func TestProxyKnownEmptyAndUnknownSignatures(t *testing.T) {
+	ctx := t.Context()
+	unknown := &listTransport{reply: parcel.New()}
+	binder.WriteStatus(unknown.reply, nil)
+	if err := NewListProxy(binder.NewProxyBinder(unknown, binder.CallerIdentity{}, 1)).Scalar(ctx, 3); err != nil {
+		t.Fatal(err)
+	}
+	knownEmpty := &listTransport{sig: []string{}, reply: parcel.New()}
+	binder.WriteStatus(knownEmpty.reply, nil)
+	if err := NewListProxy(binder.NewProxyBinder(knownEmpty, binder.CallerIdentity{}, 1)).Scalar(ctx, 3); err != nil {
+		t.Fatal(err)
+	}
+	if len(unknown.request) != 4+len(knownEmpty.request) || lastInt32(unknown.request) != 3 {
+		t.Fatalf("unknown request %x, known-empty request %x", unknown.request, knownEmpty.request)
+	}
+	expanded := &listTransport{sig: []string{"Z"}, reply: parcel.New()}
+	binder.WriteStatus(expanded.reply, nil)
+	if err := NewListProxy(binder.NewProxyBinder(expanded, binder.CallerIdentity{}, 1)).Empty(ctx); err != nil {
+		t.Fatal(err)
+	}
+	if len(expanded.request) != len(knownEmpty.request)+4 || lastInt32(expanded.request) != 0 {
+		t.Fatalf("expanded zero-argument request %x; empty baseline %x", expanded.request, knownEmpty.request)
+	}
 }
 
 // listImpl fills the out array to the requested length.
 type listImpl struct{ gotLen int }
 
+
+func (*listImpl) Empty(context.Context) error { return nil }
 func (*listImpl) Read(context.Context, []int32) error { return nil }
 
 func (*listImpl) ReadNullable(context.Context, []int32) error { return nil }

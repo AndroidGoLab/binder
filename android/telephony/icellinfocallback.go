@@ -47,6 +47,14 @@ func (p *CellInfoCallbackProxy) OnCellInfo(
 	ctx context.Context,
 	state []CellInfo,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICellInfoCallback, MethodICellInfoCallbackOnCellInfo)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICellInfoCallback+"."+MethodICellInfoCallbackOnCellInfo, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICellInfoCallback+"."+MethodICellInfoCallbackOnCellInfo, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -54,12 +62,7 @@ func (p *CellInfoCallbackProxy) OnCellInfo(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICellInfoCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICellInfoCallback, MethodICellInfoCallbackOnCellInfo)
-	_compiledDescs := []string{
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if state == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -72,11 +75,10 @@ func (p *CellInfoCallbackProxy) OnCellInfo(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICellInfoCallback+"."+MethodICellInfoCallbackOnCellInfo, _di, _err)
 				}
 			case 0:
@@ -94,13 +96,7 @@ func (p *CellInfoCallbackProxy) OnCellInfo(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICellInfoCallback, MethodICellInfoCallbackOnCellInfo)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICellInfoCallback, MethodICellInfoCallbackOnCellInfo, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -118,6 +114,14 @@ func (p *CellInfoCallbackProxy) OnError(
 	exceptionName string,
 	message string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICellInfoCallback, MethodICellInfoCallbackOnError)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICellInfoCallback+"."+MethodICellInfoCallbackOnError, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICellInfoCallback+"."+MethodICellInfoCallbackOnError, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -125,23 +129,15 @@ func (p *CellInfoCallbackProxy) OnError(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICellInfoCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICellInfoCallback, MethodICellInfoCallbackOnError)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(errorCode)
 		_data.WriteString16(exceptionName)
 		_data.WriteString16(message)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICellInfoCallback+"."+MethodICellInfoCallbackOnError, _di, _err)
 				}
 			case 0:
@@ -153,13 +149,7 @@ func (p *CellInfoCallbackProxy) OnError(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICellInfoCallback, MethodICellInfoCallbackOnError)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICellInfoCallback, MethodICellInfoCallbackOnError, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -179,9 +169,33 @@ type CellInfoCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*CellInfoCallbackStub)(nil)
+var _ binder.MethodResolver = (*CellInfoCallbackStub)(nil)
 
 func (s *CellInfoCallbackStub) Descriptor() string {
 	return DescriptorICellInfoCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*CellInfoCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorICellInfoCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorICellInfoCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodICellInfoCallbackOnCellInfo:
+		return binder.MethodMetadata{Code: TransactionICellInfoCallbackOnCellInfo, Signature: []string{"Ljava/util/List;"}}, nil
+	case MethodICellInfoCallbackOnError:
+		return binder.MethodMetadata{Code: TransactionICellInfoCallbackOnError, Signature: []string{"I", "Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *CellInfoCallbackStub) OnTransaction(

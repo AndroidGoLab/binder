@@ -51,6 +51,14 @@ func (p *FieldClassificationServiceProxy) OnConnected(
 	debug bool,
 	verbose bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFieldClassificationService, MethodIFieldClassificationServiceOnConnected)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFieldClassificationService+"."+MethodIFieldClassificationServiceOnConnected, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFieldClassificationService+"."+MethodIFieldClassificationServiceOnConnected, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -58,21 +66,14 @@ func (p *FieldClassificationServiceProxy) OnConnected(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFieldClassificationService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFieldClassificationService, MethodIFieldClassificationServiceOnConnected)
-	_compiledDescs := []string{
-		"Z",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(debug)
 		_data.WriteBool(verbose)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFieldClassificationService+"."+MethodIFieldClassificationServiceOnConnected, _di, _err)
 				}
 			case 0:
@@ -82,13 +83,7 @@ func (p *FieldClassificationServiceProxy) OnConnected(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFieldClassificationService, MethodIFieldClassificationServiceOnConnected)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFieldClassificationService, MethodIFieldClassificationServiceOnConnected, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -103,6 +98,14 @@ func (p *FieldClassificationServiceProxy) OnConnected(
 func (p *FieldClassificationServiceProxy) OnDisconnected(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFieldClassificationService, MethodIFieldClassificationServiceOnDisconnected)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFieldClassificationService+"."+MethodIFieldClassificationServiceOnDisconnected, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFieldClassificationService+"."+MethodIFieldClassificationServiceOnDisconnected, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -110,13 +113,18 @@ func (p *FieldClassificationServiceProxy) OnDisconnected(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFieldClassificationService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFieldClassificationService, MethodIFieldClassificationServiceOnDisconnected)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFieldClassificationService, MethodIFieldClassificationServiceOnDisconnected, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFieldClassificationService+"."+MethodIFieldClassificationServiceOnDisconnected, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -133,25 +141,27 @@ func (p *FieldClassificationServiceProxy) OnFieldClassificationRequest(
 	request FieldClassificationRequest,
 	callback IFieldClassificationCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFieldClassificationService, MethodIFieldClassificationServiceOnFieldClassificationRequest)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFieldClassificationService+"."+MethodIFieldClassificationServiceOnFieldClassificationRequest, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/assist/classification/FieldClassificationRequest;", "Landroid/service/assist/classification/IFieldClassificationCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFieldClassificationService+"."+MethodIFieldClassificationServiceOnFieldClassificationRequest, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFieldClassificationService+"."+MethodIFieldClassificationServiceOnFieldClassificationRequest, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFieldClassificationService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFieldClassificationService, MethodIFieldClassificationServiceOnFieldClassificationRequest)
-	_compiledDescs := []string{
-		"Landroid/service/assist/classification/FieldClassificationRequest;",
-		"Landroid/service/assist/classification/IFieldClassificationCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -160,11 +170,10 @@ func (p *FieldClassificationServiceProxy) OnFieldClassificationRequest(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFieldClassificationService+"."+MethodIFieldClassificationServiceOnFieldClassificationRequest, _di, _err)
 				}
 			case 0:
@@ -179,13 +188,7 @@ func (p *FieldClassificationServiceProxy) OnFieldClassificationRequest(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFieldClassificationService, MethodIFieldClassificationServiceOnFieldClassificationRequest)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFieldClassificationService, MethodIFieldClassificationServiceOnFieldClassificationRequest, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -205,9 +208,35 @@ type FieldClassificationServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*FieldClassificationServiceStub)(nil)
+var _ binder.MethodResolver = (*FieldClassificationServiceStub)(nil)
 
 func (s *FieldClassificationServiceStub) Descriptor() string {
 	return DescriptorIFieldClassificationService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*FieldClassificationServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIFieldClassificationService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIFieldClassificationService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIFieldClassificationServiceOnConnected:
+		return binder.MethodMetadata{Code: TransactionIFieldClassificationServiceOnConnected, Signature: []string{"Z", "Z"}}, nil
+	case MethodIFieldClassificationServiceOnDisconnected:
+		return binder.MethodMetadata{Code: TransactionIFieldClassificationServiceOnDisconnected, Signature: []string{}}, nil
+	case MethodIFieldClassificationServiceOnFieldClassificationRequest:
+		return binder.MethodMetadata{Code: TransactionIFieldClassificationServiceOnFieldClassificationRequest, Signature: []string{"Landroid/service/assist/classification/FieldClassificationRequest;", "Landroid/service/assist/classification/IFieldClassificationCallback;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *FieldClassificationServiceStub) OnTransaction(

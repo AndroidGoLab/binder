@@ -46,6 +46,14 @@ var _ ISetEnabledProvidersCallback = (*SetEnabledProvidersCallbackProxy)(nil)
 func (p *SetEnabledProvidersCallbackProxy) OnResponse(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISetEnabledProvidersCallback, MethodISetEnabledProvidersCallbackOnResponse)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISetEnabledProvidersCallback+"."+MethodISetEnabledProvidersCallbackOnResponse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISetEnabledProvidersCallback+"."+MethodISetEnabledProvidersCallbackOnResponse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -53,13 +61,18 @@ func (p *SetEnabledProvidersCallbackProxy) OnResponse(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISetEnabledProvidersCallback)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISetEnabledProvidersCallback, MethodISetEnabledProvidersCallbackOnResponse)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISetEnabledProvidersCallback, MethodISetEnabledProvidersCallbackOnResponse, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISetEnabledProvidersCallback+"."+MethodISetEnabledProvidersCallbackOnResponse, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -76,6 +89,14 @@ func (p *SetEnabledProvidersCallbackProxy) OnError(
 	errorType string,
 	message string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISetEnabledProvidersCallback, MethodISetEnabledProvidersCallbackOnError)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISetEnabledProvidersCallback+"."+MethodISetEnabledProvidersCallbackOnError, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISetEnabledProvidersCallback+"."+MethodISetEnabledProvidersCallbackOnError, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -83,21 +104,14 @@ func (p *SetEnabledProvidersCallbackProxy) OnError(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISetEnabledProvidersCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISetEnabledProvidersCallback, MethodISetEnabledProvidersCallbackOnError)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(errorType)
 		_data.WriteString16(message)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISetEnabledProvidersCallback+"."+MethodISetEnabledProvidersCallbackOnError, _di, _err)
 				}
 			case 0:
@@ -107,13 +121,7 @@ func (p *SetEnabledProvidersCallbackProxy) OnError(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISetEnabledProvidersCallback, MethodISetEnabledProvidersCallbackOnError)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISetEnabledProvidersCallback, MethodISetEnabledProvidersCallbackOnError, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -133,9 +141,33 @@ type SetEnabledProvidersCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SetEnabledProvidersCallbackStub)(nil)
+var _ binder.MethodResolver = (*SetEnabledProvidersCallbackStub)(nil)
 
 func (s *SetEnabledProvidersCallbackStub) Descriptor() string {
 	return DescriptorISetEnabledProvidersCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SetEnabledProvidersCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISetEnabledProvidersCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISetEnabledProvidersCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISetEnabledProvidersCallbackOnResponse:
+		return binder.MethodMetadata{Code: TransactionISetEnabledProvidersCallbackOnResponse, Signature: []string{}}, nil
+	case MethodISetEnabledProvidersCallbackOnError:
+		return binder.MethodMetadata{Code: TransactionISetEnabledProvidersCallbackOnError, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SetEnabledProvidersCallbackStub) OnTransaction(

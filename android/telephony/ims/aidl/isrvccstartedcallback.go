@@ -45,6 +45,14 @@ func (p *SrvccStartedCallbackProxy) OnSrvccCallNotified(
 	ctx context.Context,
 	profiles []ims.SrvccCall,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISrvccStartedCallback, MethodISrvccStartedCallbackOnSrvccCallNotified)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISrvccStartedCallback+"."+MethodISrvccStartedCallbackOnSrvccCallNotified, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISrvccStartedCallback+"."+MethodISrvccStartedCallbackOnSrvccCallNotified, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -52,12 +60,7 @@ func (p *SrvccStartedCallbackProxy) OnSrvccCallNotified(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISrvccStartedCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISrvccStartedCallback, MethodISrvccStartedCallbackOnSrvccCallNotified)
-	_compiledDescs := []string{
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if profiles == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -70,11 +73,10 @@ func (p *SrvccStartedCallbackProxy) OnSrvccCallNotified(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISrvccStartedCallback+"."+MethodISrvccStartedCallbackOnSrvccCallNotified, _di, _err)
 				}
 			case 0:
@@ -92,13 +94,7 @@ func (p *SrvccStartedCallbackProxy) OnSrvccCallNotified(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISrvccStartedCallback, MethodISrvccStartedCallbackOnSrvccCallNotified)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISrvccStartedCallback, MethodISrvccStartedCallbackOnSrvccCallNotified, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -118,9 +114,31 @@ type SrvccStartedCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SrvccStartedCallbackStub)(nil)
+var _ binder.MethodResolver = (*SrvccStartedCallbackStub)(nil)
 
 func (s *SrvccStartedCallbackStub) Descriptor() string {
 	return DescriptorISrvccStartedCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SrvccStartedCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISrvccStartedCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISrvccStartedCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISrvccStartedCallbackOnSrvccCallNotified:
+		return binder.MethodMetadata{Code: TransactionISrvccStartedCallbackOnSrvccCallNotified, Signature: []string{"Ljava/util/List;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SrvccStartedCallbackStub) OnTransaction(

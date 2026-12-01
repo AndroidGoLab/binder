@@ -45,6 +45,15 @@ func (p *UserRestrictionsListenerProxy) OnUserRestrictionsChanged(
 	newRestrictions Bundle,
 	prevRestrictions Bundle,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUserRestrictionsListener, MethodIUserRestrictionsListenerOnUserRestrictionsChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUserRestrictionsListener+"."+MethodIUserRestrictionsListenerOnUserRestrictionsChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/os/Bundle;", "Landroid/os/Bundle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUserRestrictionsListener+"."+MethodIUserRestrictionsListenerOnUserRestrictionsChanged, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -52,20 +61,12 @@ func (p *UserRestrictionsListenerProxy) OnUserRestrictionsChanged(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUserRestrictionsListener+"."+MethodIUserRestrictionsListenerOnUserRestrictionsChanged, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUserRestrictionsListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserRestrictionsListener, MethodIUserRestrictionsListenerOnUserRestrictionsChanged)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/os/Bundle;",
-		"Landroid/os/Bundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
 		if _err := newRestrictions.MarshalParcel(ctx, _data); _err != nil {
@@ -76,11 +77,10 @@ func (p *UserRestrictionsListenerProxy) OnUserRestrictionsChanged(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUserRestrictionsListener+"."+MethodIUserRestrictionsListenerOnUserRestrictionsChanged, _di, _err)
 				}
 			case 0:
@@ -98,13 +98,7 @@ func (p *UserRestrictionsListenerProxy) OnUserRestrictionsChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUserRestrictionsListener, MethodIUserRestrictionsListenerOnUserRestrictionsChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUserRestrictionsListener, MethodIUserRestrictionsListenerOnUserRestrictionsChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -124,9 +118,31 @@ type UserRestrictionsListenerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*UserRestrictionsListenerStub)(nil)
+var _ binder.MethodResolver = (*UserRestrictionsListenerStub)(nil)
 
 func (s *UserRestrictionsListenerStub) Descriptor() string {
 	return DescriptorIUserRestrictionsListener
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*UserRestrictionsListenerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIUserRestrictionsListener {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIUserRestrictionsListener, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIUserRestrictionsListenerOnUserRestrictionsChanged:
+		return binder.MethodMetadata{Code: TransactionIUserRestrictionsListenerOnUserRestrictionsChanged, Signature: []string{"I", "Landroid/os/Bundle;", "Landroid/os/Bundle;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *UserRestrictionsListenerStub) OnTransaction(

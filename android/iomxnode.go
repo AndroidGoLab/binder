@@ -39,9 +39,27 @@ type OMXNodeStub struct {
 }
 
 var _ binder.TransactionReceiver = (*OMXNodeStub)(nil)
+var _ binder.MethodResolver = (*OMXNodeStub)(nil)
 
 func (s *OMXNodeStub) Descriptor() string {
 	return DescriptorIOMXNode
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*OMXNodeStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIOMXNode {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIOMXNode, descriptor, binder.ErrUnknownMethod)
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *OMXNodeStub) OnTransaction(

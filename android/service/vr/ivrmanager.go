@@ -75,33 +75,35 @@ func (p *VrManagerProxy) RegisterListener(
 	ctx context.Context,
 	cb IVrStateCallbacks,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVrManager, MethodIVrManagerRegisterListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVrManager+"."+MethodIVrManagerRegisterListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/vr/IVrStateCallbacks;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVrManager+"."+MethodIVrManagerRegisterListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerRegisterListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVrManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVrManager, MethodIVrManagerRegisterListener)
-	_compiledDescs := []string{
-		"Landroid/service/vr/IVrStateCallbacks;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVrManager+"."+MethodIVrManagerRegisterListener, _di, _err)
 				}
 			case 0:
@@ -111,13 +113,7 @@ func (p *VrManagerProxy) RegisterListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVrManager, MethodIVrManagerRegisterListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVrManager, MethodIVrManagerRegisterListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -152,33 +148,35 @@ func (p *VrManagerProxy) UnregisterListener(
 	ctx context.Context,
 	cb IVrStateCallbacks,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVrManager, MethodIVrManagerUnregisterListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVrManager+"."+MethodIVrManagerUnregisterListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/vr/IVrStateCallbacks;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVrManager+"."+MethodIVrManagerUnregisterListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerUnregisterListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVrManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVrManager, MethodIVrManagerUnregisterListener)
-	_compiledDescs := []string{
-		"Landroid/service/vr/IVrStateCallbacks;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVrManager+"."+MethodIVrManagerUnregisterListener, _di, _err)
 				}
 			case 0:
@@ -188,13 +186,7 @@ func (p *VrManagerProxy) UnregisterListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVrManager, MethodIVrManagerUnregisterListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVrManager, MethodIVrManagerUnregisterListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -229,33 +221,35 @@ func (p *VrManagerProxy) RegisterPersistentVrStateListener(
 	ctx context.Context,
 	cb IPersistentVrStateCallbacks,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVrManager, MethodIVrManagerRegisterPersistentVrStateListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVrManager+"."+MethodIVrManagerRegisterPersistentVrStateListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/vr/IPersistentVrStateCallbacks;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVrManager+"."+MethodIVrManagerRegisterPersistentVrStateListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerRegisterPersistentVrStateListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVrManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVrManager, MethodIVrManagerRegisterPersistentVrStateListener)
-	_compiledDescs := []string{
-		"Landroid/service/vr/IPersistentVrStateCallbacks;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVrManager+"."+MethodIVrManagerRegisterPersistentVrStateListener, _di, _err)
 				}
 			case 0:
@@ -265,13 +259,7 @@ func (p *VrManagerProxy) RegisterPersistentVrStateListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVrManager, MethodIVrManagerRegisterPersistentVrStateListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVrManager, MethodIVrManagerRegisterPersistentVrStateListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -306,33 +294,35 @@ func (p *VrManagerProxy) UnregisterPersistentVrStateListener(
 	ctx context.Context,
 	cb IPersistentVrStateCallbacks,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVrManager, MethodIVrManagerUnregisterPersistentVrStateListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVrManager+"."+MethodIVrManagerUnregisterPersistentVrStateListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/vr/IPersistentVrStateCallbacks;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVrManager+"."+MethodIVrManagerUnregisterPersistentVrStateListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVrManager+"."+MethodIVrManagerUnregisterPersistentVrStateListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVrManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVrManager, MethodIVrManagerUnregisterPersistentVrStateListener)
-	_compiledDescs := []string{
-		"Landroid/service/vr/IPersistentVrStateCallbacks;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVrManager+"."+MethodIVrManagerUnregisterPersistentVrStateListener, _di, _err)
 				}
 			case 0:
@@ -342,13 +332,7 @@ func (p *VrManagerProxy) UnregisterPersistentVrStateListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVrManager, MethodIVrManagerUnregisterPersistentVrStateListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVrManager, MethodIVrManagerUnregisterPersistentVrStateListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -382,6 +366,14 @@ func (p *VrManagerProxy) UnregisterPersistentVrStateListener(
 func (p *VrManagerProxy) GetVrModeState(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVrManager, MethodIVrManagerGetVrModeState)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVrManager+"."+MethodIVrManagerGetVrModeState, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVrManager+"."+MethodIVrManagerGetVrModeState, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -389,13 +381,18 @@ func (p *VrManagerProxy) GetVrModeState(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVrManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVrManager, MethodIVrManagerGetVrModeState)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVrManager, MethodIVrManagerGetVrModeState, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVrManager+"."+MethodIVrManagerGetVrModeState, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -426,6 +423,14 @@ func (p *VrManagerProxy) GetVrModeState(
 func (p *VrManagerProxy) GetPersistentVrModeEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVrManager, MethodIVrManagerGetPersistentVrModeEnabled)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVrManager+"."+MethodIVrManagerGetPersistentVrModeEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVrManager+"."+MethodIVrManagerGetPersistentVrModeEnabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -433,13 +438,18 @@ func (p *VrManagerProxy) GetPersistentVrModeEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVrManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVrManager, MethodIVrManagerGetPersistentVrModeEnabled)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVrManager, MethodIVrManagerGetPersistentVrModeEnabled, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVrManager+"."+MethodIVrManagerGetPersistentVrModeEnabled, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -471,6 +481,14 @@ func (p *VrManagerProxy) SetPersistentVrModeEnabled(
 	ctx context.Context,
 	enabled bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVrManager, MethodIVrManagerSetPersistentVrModeEnabled)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVrManager+"."+MethodIVrManagerSetPersistentVrModeEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVrManager+"."+MethodIVrManagerSetPersistentVrModeEnabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -478,19 +496,13 @@ func (p *VrManagerProxy) SetPersistentVrModeEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVrManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVrManager, MethodIVrManagerSetPersistentVrModeEnabled)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVrManager+"."+MethodIVrManagerSetPersistentVrModeEnabled, _di, _err)
 				}
 			case 0:
@@ -498,13 +510,7 @@ func (p *VrManagerProxy) SetPersistentVrModeEnabled(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVrManager, MethodIVrManagerSetPersistentVrModeEnabled)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVrManager, MethodIVrManagerSetPersistentVrModeEnabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -531,6 +537,14 @@ func (p *VrManagerProxy) SetVr2dDisplayProperties(
 	ctx context.Context,
 	vr2dDisplayProperties app.Vr2dDisplayProperties,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVrManager, MethodIVrManagerSetVr2dDisplayProperties)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVrManager+"."+MethodIVrManagerSetVr2dDisplayProperties, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/Vr2dDisplayProperties;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVrManager+"."+MethodIVrManagerSetVr2dDisplayProperties, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -538,22 +552,16 @@ func (p *VrManagerProxy) SetVr2dDisplayProperties(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVrManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVrManager, MethodIVrManagerSetVr2dDisplayProperties)
-	_compiledDescs := []string{
-		"Landroid/app/Vr2dDisplayProperties;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := vr2dDisplayProperties.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVrManager+"."+MethodIVrManagerSetVr2dDisplayProperties, _di, _err)
 				}
 			case 0:
@@ -564,13 +572,7 @@ func (p *VrManagerProxy) SetVr2dDisplayProperties(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVrManager, MethodIVrManagerSetVr2dDisplayProperties)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVrManager, MethodIVrManagerSetVr2dDisplayProperties, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -596,6 +598,14 @@ func (p *VrManagerProxy) SetVr2dDisplayProperties(
 func (p *VrManagerProxy) GetVr2dDisplayId(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVrManager, MethodIVrManagerGetVr2dDisplayId)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVrManager+"."+MethodIVrManagerGetVr2dDisplayId, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVrManager+"."+MethodIVrManagerGetVr2dDisplayId, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -603,13 +613,18 @@ func (p *VrManagerProxy) GetVr2dDisplayId(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVrManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVrManager, MethodIVrManagerGetVr2dDisplayId)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVrManager, MethodIVrManagerGetVr2dDisplayId, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVrManager+"."+MethodIVrManagerGetVr2dDisplayId, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -641,6 +656,14 @@ func (p *VrManagerProxy) SetAndBindCompositor(
 	ctx context.Context,
 	componentName string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVrManager, MethodIVrManagerSetAndBindCompositor)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVrManager+"."+MethodIVrManagerSetAndBindCompositor, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVrManager+"."+MethodIVrManagerSetAndBindCompositor, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -648,19 +671,13 @@ func (p *VrManagerProxy) SetAndBindCompositor(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVrManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVrManager, MethodIVrManagerSetAndBindCompositor)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(componentName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVrManager+"."+MethodIVrManagerSetAndBindCompositor, _di, _err)
 				}
 			case 0:
@@ -668,13 +685,7 @@ func (p *VrManagerProxy) SetAndBindCompositor(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVrManager, MethodIVrManagerSetAndBindCompositor)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVrManager, MethodIVrManagerSetAndBindCompositor, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -701,6 +712,14 @@ func (p *VrManagerProxy) SetStandbyEnabled(
 	ctx context.Context,
 	standby bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVrManager, MethodIVrManagerSetStandbyEnabled)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVrManager+"."+MethodIVrManagerSetStandbyEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVrManager+"."+MethodIVrManagerSetStandbyEnabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -708,19 +727,13 @@ func (p *VrManagerProxy) SetStandbyEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVrManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVrManager, MethodIVrManagerSetStandbyEnabled)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(standby)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVrManager+"."+MethodIVrManagerSetStandbyEnabled, _di, _err)
 				}
 			case 0:
@@ -728,13 +741,7 @@ func (p *VrManagerProxy) SetStandbyEnabled(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVrManager, MethodIVrManagerSetStandbyEnabled)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVrManager, MethodIVrManagerSetStandbyEnabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -765,9 +772,51 @@ type VrManagerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*VrManagerStub)(nil)
+var _ binder.MethodResolver = (*VrManagerStub)(nil)
 
 func (s *VrManagerStub) Descriptor() string {
 	return DescriptorIVrManager
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*VrManagerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIVrManager {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIVrManager, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIVrManagerRegisterListener:
+		return binder.MethodMetadata{Code: TransactionIVrManagerRegisterListener, Signature: []string{"Landroid/service/vr/IVrStateCallbacks;"}}, nil
+	case MethodIVrManagerUnregisterListener:
+		return binder.MethodMetadata{Code: TransactionIVrManagerUnregisterListener, Signature: []string{"Landroid/service/vr/IVrStateCallbacks;"}}, nil
+	case MethodIVrManagerRegisterPersistentVrStateListener:
+		return binder.MethodMetadata{Code: TransactionIVrManagerRegisterPersistentVrStateListener, Signature: []string{"Landroid/service/vr/IPersistentVrStateCallbacks;"}}, nil
+	case MethodIVrManagerUnregisterPersistentVrStateListener:
+		return binder.MethodMetadata{Code: TransactionIVrManagerUnregisterPersistentVrStateListener, Signature: []string{"Landroid/service/vr/IPersistentVrStateCallbacks;"}}, nil
+	case MethodIVrManagerGetVrModeState:
+		return binder.MethodMetadata{Code: TransactionIVrManagerGetVrModeState, Signature: []string{}}, nil
+	case MethodIVrManagerGetPersistentVrModeEnabled:
+		return binder.MethodMetadata{Code: TransactionIVrManagerGetPersistentVrModeEnabled, Signature: []string{}}, nil
+	case MethodIVrManagerSetPersistentVrModeEnabled:
+		return binder.MethodMetadata{Code: TransactionIVrManagerSetPersistentVrModeEnabled, Signature: []string{"Z"}}, nil
+	case MethodIVrManagerSetVr2dDisplayProperties:
+		return binder.MethodMetadata{Code: TransactionIVrManagerSetVr2dDisplayProperties, Signature: []string{"Landroid/app/Vr2dDisplayProperties;"}}, nil
+	case MethodIVrManagerGetVr2dDisplayId:
+		return binder.MethodMetadata{Code: TransactionIVrManagerGetVr2dDisplayId, Signature: []string{}}, nil
+	case MethodIVrManagerSetAndBindCompositor:
+		return binder.MethodMetadata{Code: TransactionIVrManagerSetAndBindCompositor, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIVrManagerSetStandbyEnabled:
+		return binder.MethodMetadata{Code: TransactionIVrManagerSetStandbyEnabled, Signature: []string{"Z"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *VrManagerStub) OnTransaction(

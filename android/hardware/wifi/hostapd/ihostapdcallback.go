@@ -50,6 +50,14 @@ func (p *HostapdCallbackProxy) OnApInstanceInfoChanged(
 	ctx context.Context,
 	apInfo ApInfo,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIHostapdCallback, MethodIHostapdCallbackOnApInstanceInfoChanged, binder.MethodMetadata{Code: TransactionIHostapdCallbackOnApInstanceInfoChanged, Signature: []string{"Landroid/hardware/wifi/hostapd/ApInfo;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIHostapdCallback+"."+MethodIHostapdCallbackOnApInstanceInfoChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/wifi/hostapd/ApInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIHostapdCallback+"."+MethodIHostapdCallbackOnApInstanceInfoChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -57,22 +65,16 @@ func (p *HostapdCallbackProxy) OnApInstanceInfoChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHostapdCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHostapdCallback, MethodIHostapdCallbackOnApInstanceInfoChanged)
-	_compiledDescs := []string{
-		"Landroid/hardware/wifi/hostapd/ApInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := apInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHostapdCallback+"."+MethodIHostapdCallbackOnApInstanceInfoChanged, _di, _err)
 				}
 			case 0:
@@ -83,13 +85,7 @@ func (p *HostapdCallbackProxy) OnApInstanceInfoChanged(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHostapdCallback, MethodIHostapdCallbackOnApInstanceInfoChanged, TransactionIHostapdCallbackOnApInstanceInfoChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHostapdCallback, MethodIHostapdCallbackOnApInstanceInfoChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -105,6 +101,14 @@ func (p *HostapdCallbackProxy) OnConnectedClientsChanged(
 	ctx context.Context,
 	clientInfo ClientInfo,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIHostapdCallback, MethodIHostapdCallbackOnConnectedClientsChanged, binder.MethodMetadata{Code: TransactionIHostapdCallbackOnConnectedClientsChanged, Signature: []string{"Landroid/hardware/wifi/hostapd/ClientInfo;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIHostapdCallback+"."+MethodIHostapdCallbackOnConnectedClientsChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/wifi/hostapd/ClientInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIHostapdCallback+"."+MethodIHostapdCallbackOnConnectedClientsChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -112,22 +116,16 @@ func (p *HostapdCallbackProxy) OnConnectedClientsChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHostapdCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHostapdCallback, MethodIHostapdCallbackOnConnectedClientsChanged)
-	_compiledDescs := []string{
-		"Landroid/hardware/wifi/hostapd/ClientInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := clientInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHostapdCallback+"."+MethodIHostapdCallbackOnConnectedClientsChanged, _di, _err)
 				}
 			case 0:
@@ -138,13 +136,7 @@ func (p *HostapdCallbackProxy) OnConnectedClientsChanged(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHostapdCallback, MethodIHostapdCallbackOnConnectedClientsChanged, TransactionIHostapdCallbackOnConnectedClientsChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHostapdCallback, MethodIHostapdCallbackOnConnectedClientsChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -161,6 +153,14 @@ func (p *HostapdCallbackProxy) OnFailure(
 	ifaceName string,
 	instanceName string,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIHostapdCallback, MethodIHostapdCallbackOnFailure, binder.MethodMetadata{Code: TransactionIHostapdCallbackOnFailure, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIHostapdCallback+"."+MethodIHostapdCallbackOnFailure, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIHostapdCallback+"."+MethodIHostapdCallbackOnFailure, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -168,21 +168,14 @@ func (p *HostapdCallbackProxy) OnFailure(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHostapdCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHostapdCallback, MethodIHostapdCallbackOnFailure)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(ifaceName)
 		_data.WriteString16(instanceName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHostapdCallback+"."+MethodIHostapdCallbackOnFailure, _di, _err)
 				}
 			case 0:
@@ -192,13 +185,7 @@ func (p *HostapdCallbackProxy) OnFailure(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHostapdCallback, MethodIHostapdCallbackOnFailure, TransactionIHostapdCallbackOnFailure)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHostapdCallback, MethodIHostapdCallbackOnFailure, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -218,9 +205,35 @@ type HostapdCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*HostapdCallbackStub)(nil)
+var _ binder.MethodResolver = (*HostapdCallbackStub)(nil)
 
 func (s *HostapdCallbackStub) Descriptor() string {
 	return DescriptorIHostapdCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*HostapdCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIHostapdCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIHostapdCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIHostapdCallbackOnApInstanceInfoChanged:
+		return binder.MethodMetadata{Code: TransactionIHostapdCallbackOnApInstanceInfoChanged, Signature: []string{"Landroid/hardware/wifi/hostapd/ApInfo;"}}, nil
+	case MethodIHostapdCallbackOnConnectedClientsChanged:
+		return binder.MethodMetadata{Code: TransactionIHostapdCallbackOnConnectedClientsChanged, Signature: []string{"Landroid/hardware/wifi/hostapd/ClientInfo;"}}, nil
+	case MethodIHostapdCallbackOnFailure:
+		return binder.MethodMetadata{Code: TransactionIHostapdCallbackOnFailure, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *HostapdCallbackStub) OnTransaction(

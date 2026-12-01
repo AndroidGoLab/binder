@@ -62,35 +62,36 @@ func (p *MbmsStreamingServiceProxy) Initialize(
 	callback mbms.IMbmsStreamingSessionCallback,
 	subId int32,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceInitialize)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceInitialize, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/mbms/IMbmsStreamingSessionCallback;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceInitialize, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceInitialize, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIMbmsStreamingService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceInitialize)
-	_compiledDescs := []string{
-		"Landroid/telephony/mbms/IMbmsStreamingSessionCallback;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(subId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceInitialize, _di, _err)
 				}
 			case 0:
@@ -102,13 +103,7 @@ func (p *MbmsStreamingServiceProxy) Initialize(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceInitialize)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceInitialize, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -149,6 +144,14 @@ func (p *MbmsStreamingServiceProxy) RequestUpdateStreamingServices(
 	subId int32,
 	serviceClasses []string,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceRequestUpdateStreamingServices)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceRequestUpdateStreamingServices, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceRequestUpdateStreamingServices, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -156,13 +159,7 @@ func (p *MbmsStreamingServiceProxy) RequestUpdateStreamingServices(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMbmsStreamingService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceRequestUpdateStreamingServices)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(subId)
 		if serviceClasses == nil {
 			_data.WriteInt32(-1)
@@ -173,11 +170,10 @@ func (p *MbmsStreamingServiceProxy) RequestUpdateStreamingServices(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceRequestUpdateStreamingServices, _di, _err)
 				}
 			case 0:
@@ -194,13 +190,7 @@ func (p *MbmsStreamingServiceProxy) RequestUpdateStreamingServices(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceRequestUpdateStreamingServices)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceRequestUpdateStreamingServices, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -234,37 +224,37 @@ func (p *MbmsStreamingServiceProxy) StartStreaming(
 	serviceId string,
 	callback mbms.IStreamingServiceCallback,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceStartStreaming)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceStartStreaming, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Landroid/telephony/mbms/IStreamingServiceCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceStartStreaming, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceStartStreaming, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIMbmsStreamingService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceStartStreaming)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-		"Landroid/telephony/mbms/IStreamingServiceCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(subId)
 		_data.WriteString16(serviceId)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceStartStreaming, _di, _err)
 				}
 			case 0:
@@ -278,13 +268,7 @@ func (p *MbmsStreamingServiceProxy) StartStreaming(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceStartStreaming)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceStartStreaming, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -325,33 +309,34 @@ func (p *MbmsStreamingServiceProxy) GetPlaybackUri(
 	subId int32,
 	serviceId string,
 ) (_result net.Uri, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceGetPlaybackUri)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceGetPlaybackUri, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceGetPlaybackUri, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceGetPlaybackUri, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIMbmsStreamingService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceGetPlaybackUri)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(subId)
 		_data.WriteString16(serviceId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceGetPlaybackUri, _di, _err)
 				}
 			case 0:
@@ -361,13 +346,7 @@ func (p *MbmsStreamingServiceProxy) GetPlaybackUri(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceGetPlaybackUri)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceGetPlaybackUri, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -413,6 +392,14 @@ func (p *MbmsStreamingServiceProxy) StopStreaming(
 	subId int32,
 	serviceId string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceStopStreaming)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceStopStreaming, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceStopStreaming, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -420,21 +407,14 @@ func (p *MbmsStreamingServiceProxy) StopStreaming(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMbmsStreamingService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceStopStreaming)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(subId)
 		_data.WriteString16(serviceId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceStopStreaming, _di, _err)
 				}
 			case 0:
@@ -444,13 +424,7 @@ func (p *MbmsStreamingServiceProxy) StopStreaming(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceStopStreaming)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceStopStreaming, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -477,6 +451,14 @@ func (p *MbmsStreamingServiceProxy) Dispose(
 	ctx context.Context,
 	subId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceDispose)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceDispose, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceDispose, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -484,19 +466,13 @@ func (p *MbmsStreamingServiceProxy) Dispose(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMbmsStreamingService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceDispose)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(subId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMbmsStreamingService+"."+MethodIMbmsStreamingServiceDispose, _di, _err)
 				}
 			case 0:
@@ -504,13 +480,7 @@ func (p *MbmsStreamingServiceProxy) Dispose(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceDispose)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsStreamingService, MethodIMbmsStreamingServiceDispose, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -541,9 +511,41 @@ type MbmsStreamingServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*MbmsStreamingServiceStub)(nil)
+var _ binder.MethodResolver = (*MbmsStreamingServiceStub)(nil)
 
 func (s *MbmsStreamingServiceStub) Descriptor() string {
 	return DescriptorIMbmsStreamingService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*MbmsStreamingServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIMbmsStreamingService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIMbmsStreamingService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIMbmsStreamingServiceInitialize:
+		return binder.MethodMetadata{Code: TransactionIMbmsStreamingServiceInitialize, Signature: []string{"Landroid/telephony/mbms/IMbmsStreamingSessionCallback;", "I"}}, nil
+	case MethodIMbmsStreamingServiceRequestUpdateStreamingServices:
+		return binder.MethodMetadata{Code: TransactionIMbmsStreamingServiceRequestUpdateStreamingServices, Signature: []string{"I", "Ljava/util/List;"}}, nil
+	case MethodIMbmsStreamingServiceStartStreaming:
+		return binder.MethodMetadata{Code: TransactionIMbmsStreamingServiceStartStreaming, Signature: []string{"I", "Ljava/lang/String;", "Landroid/telephony/mbms/IStreamingServiceCallback;"}}, nil
+	case MethodIMbmsStreamingServiceGetPlaybackUri:
+		return binder.MethodMetadata{Code: TransactionIMbmsStreamingServiceGetPlaybackUri, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodIMbmsStreamingServiceStopStreaming:
+		return binder.MethodMetadata{Code: TransactionIMbmsStreamingServiceStopStreaming, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodIMbmsStreamingServiceDispose:
+		return binder.MethodMetadata{Code: TransactionIMbmsStreamingServiceDispose, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *MbmsStreamingServiceStub) OnTransaction(

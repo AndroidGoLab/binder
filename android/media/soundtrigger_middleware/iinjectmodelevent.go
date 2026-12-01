@@ -43,6 +43,14 @@ var _ IInjectModelEvent = (*InjectModelEventProxy)(nil)
 func (p *InjectModelEventProxy) TriggerUnloadModel(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInjectModelEvent, MethodIInjectModelEventTriggerUnloadModel)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInjectModelEvent+"."+MethodIInjectModelEventTriggerUnloadModel, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInjectModelEvent+"."+MethodIInjectModelEventTriggerUnloadModel, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -50,13 +58,18 @@ func (p *InjectModelEventProxy) TriggerUnloadModel(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInjectModelEvent)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInjectModelEvent, MethodIInjectModelEventTriggerUnloadModel)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInjectModelEvent, MethodIInjectModelEventTriggerUnloadModel, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInjectModelEvent+"."+MethodIInjectModelEventTriggerUnloadModel, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -76,9 +89,31 @@ type InjectModelEventStub struct {
 }
 
 var _ binder.TransactionReceiver = (*InjectModelEventStub)(nil)
+var _ binder.MethodResolver = (*InjectModelEventStub)(nil)
 
 func (s *InjectModelEventStub) Descriptor() string {
 	return DescriptorIInjectModelEvent
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*InjectModelEventStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIInjectModelEvent {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIInjectModelEvent, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIInjectModelEventTriggerUnloadModel:
+		return binder.MethodMetadata{Code: TransactionIInjectModelEventTriggerUnloadModel, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *InjectModelEventStub) OnTransaction(

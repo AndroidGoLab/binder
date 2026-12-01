@@ -51,6 +51,14 @@ func (p *MediaCommunicationServiceCallbackProxy) OnSession2Created(
 	if token != nil {
 		return fmt.Errorf("android.media.Session2Token token: %w", parcel.ErrIncompleteCodec)
 	}
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaCommunicationServiceCallback, MethodIMediaCommunicationServiceCallbackOnSession2Created)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMediaCommunicationServiceCallback+"."+MethodIMediaCommunicationServiceCallbackOnSession2Created, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/Session2Token;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMediaCommunicationServiceCallback+"."+MethodIMediaCommunicationServiceCallbackOnSession2Created, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -58,21 +66,14 @@ func (p *MediaCommunicationServiceCallbackProxy) OnSession2Created(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaCommunicationServiceCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaCommunicationServiceCallback, MethodIMediaCommunicationServiceCallbackOnSession2Created)
-	_compiledDescs := []string{
-		"Landroid/media/Session2Token;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(0)
 		_data.WriteInt32(pid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaCommunicationServiceCallback+"."+MethodIMediaCommunicationServiceCallbackOnSession2Created, _di, _err)
 				}
 			case 0:
@@ -82,13 +83,7 @@ func (p *MediaCommunicationServiceCallbackProxy) OnSession2Created(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaCommunicationServiceCallback, MethodIMediaCommunicationServiceCallbackOnSession2Created)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaCommunicationServiceCallback, MethodIMediaCommunicationServiceCallbackOnSession2Created, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -104,6 +99,14 @@ func (p *MediaCommunicationServiceCallbackProxy) OnSession2Changed(
 	ctx context.Context,
 	tokens MediaParceledListSlice,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaCommunicationServiceCallback, MethodIMediaCommunicationServiceCallbackOnSession2Changed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMediaCommunicationServiceCallback+"."+MethodIMediaCommunicationServiceCallbackOnSession2Changed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/MediaParceledListSlice;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMediaCommunicationServiceCallback+"."+MethodIMediaCommunicationServiceCallbackOnSession2Changed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -111,22 +114,16 @@ func (p *MediaCommunicationServiceCallbackProxy) OnSession2Changed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaCommunicationServiceCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaCommunicationServiceCallback, MethodIMediaCommunicationServiceCallbackOnSession2Changed)
-	_compiledDescs := []string{
-		"Landroid/media/MediaParceledListSlice;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := tokens.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaCommunicationServiceCallback+"."+MethodIMediaCommunicationServiceCallbackOnSession2Changed, _di, _err)
 				}
 			case 0:
@@ -137,13 +134,7 @@ func (p *MediaCommunicationServiceCallbackProxy) OnSession2Changed(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaCommunicationServiceCallback, MethodIMediaCommunicationServiceCallbackOnSession2Changed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaCommunicationServiceCallback, MethodIMediaCommunicationServiceCallbackOnSession2Changed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -163,9 +154,33 @@ type MediaCommunicationServiceCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*MediaCommunicationServiceCallbackStub)(nil)
+var _ binder.MethodResolver = (*MediaCommunicationServiceCallbackStub)(nil)
 
 func (s *MediaCommunicationServiceCallbackStub) Descriptor() string {
 	return DescriptorIMediaCommunicationServiceCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*MediaCommunicationServiceCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIMediaCommunicationServiceCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIMediaCommunicationServiceCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIMediaCommunicationServiceCallbackOnSession2Created:
+		return binder.MethodMetadata{Code: TransactionIMediaCommunicationServiceCallbackOnSession2Created, Signature: []string{"Landroid/media/Session2Token;", "I"}}, nil
+	case MethodIMediaCommunicationServiceCallbackOnSession2Changed:
+		return binder.MethodMetadata{Code: TransactionIMediaCommunicationServiceCallbackOnSession2Changed, Signature: []string{"Landroid/media/MediaParceledListSlice;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *MediaCommunicationServiceCallbackStub) OnTransaction(

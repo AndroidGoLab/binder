@@ -59,6 +59,14 @@ func (p *SurfaceControlViewHostProxy) OnConfigurationChanged(
 	ctx context.Context,
 	newConfig res.Configuration,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISurfaceControlViewHost, MethodISurfaceControlViewHostOnConfigurationChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostOnConfigurationChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/res/Configuration;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostOnConfigurationChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -66,22 +74,16 @@ func (p *SurfaceControlViewHostProxy) OnConfigurationChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISurfaceControlViewHost)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISurfaceControlViewHost, MethodISurfaceControlViewHostOnConfigurationChanged)
-	_compiledDescs := []string{
-		"Landroid/content/res/Configuration;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := newConfig.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostOnConfigurationChanged, _di, _err)
 				}
 			case 0:
@@ -92,13 +94,7 @@ func (p *SurfaceControlViewHostProxy) OnConfigurationChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceControlViewHost, MethodISurfaceControlViewHostOnConfigurationChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceControlViewHost, MethodISurfaceControlViewHostOnConfigurationChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -113,6 +109,14 @@ func (p *SurfaceControlViewHostProxy) OnConfigurationChanged(
 func (p *SurfaceControlViewHostProxy) OnDispatchDetachedFromWindow(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISurfaceControlViewHost, MethodISurfaceControlViewHostOnDispatchDetachedFromWindow)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostOnDispatchDetachedFromWindow, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostOnDispatchDetachedFromWindow, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -120,13 +124,18 @@ func (p *SurfaceControlViewHostProxy) OnDispatchDetachedFromWindow(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISurfaceControlViewHost)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceControlViewHost, MethodISurfaceControlViewHostOnDispatchDetachedFromWindow)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceControlViewHost, MethodISurfaceControlViewHostOnDispatchDetachedFromWindow, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostOnDispatchDetachedFromWindow, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -143,6 +152,14 @@ func (p *SurfaceControlViewHostProxy) OnInsetsChanged(
 	state InsetsState,
 	insetFrame graphics.Rect,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISurfaceControlViewHost, MethodISurfaceControlViewHostOnInsetsChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostOnInsetsChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/InsetsState;", "Landroid/graphics/Rect;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostOnInsetsChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -150,13 +167,7 @@ func (p *SurfaceControlViewHostProxy) OnInsetsChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISurfaceControlViewHost)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISurfaceControlViewHost, MethodISurfaceControlViewHostOnInsetsChanged)
-	_compiledDescs := []string{
-		"Landroid/view/InsetsState;",
-		"Landroid/graphics/Rect;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := state.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -166,11 +177,10 @@ func (p *SurfaceControlViewHostProxy) OnInsetsChanged(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostOnInsetsChanged, _di, _err)
 				}
 			case 0:
@@ -186,13 +196,7 @@ func (p *SurfaceControlViewHostProxy) OnInsetsChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceControlViewHost, MethodISurfaceControlViewHostOnInsetsChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceControlViewHost, MethodISurfaceControlViewHostOnInsetsChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -207,25 +211,38 @@ func (p *SurfaceControlViewHostProxy) OnInsetsChanged(
 func (p *SurfaceControlViewHostProxy) GetSurfaceSyncGroup(
 	ctx context.Context,
 ) (_result window.ISurfaceSyncGroup, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISurfaceControlViewHost, MethodISurfaceControlViewHostGetSurfaceSyncGroup)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostGetSurfaceSyncGroup, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostGetSurfaceSyncGroup, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostGetSurfaceSyncGroup, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISurfaceControlViewHost)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceControlViewHost, MethodISurfaceControlViewHostGetSurfaceSyncGroup)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceControlViewHost, MethodISurfaceControlViewHostGetSurfaceSyncGroup, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostGetSurfaceSyncGroup, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -268,33 +285,35 @@ func (p *SurfaceControlViewHostProxy) AttachParentInterface(
 	ctx context.Context,
 	parentInterface ISurfaceControlViewHostParent,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISurfaceControlViewHost, MethodISurfaceControlViewHostAttachParentInterface)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostAttachParentInterface, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/ISurfaceControlViewHostParent;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostAttachParentInterface, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostAttachParentInterface, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISurfaceControlViewHost)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISurfaceControlViewHost, MethodISurfaceControlViewHostAttachParentInterface)
-	_compiledDescs := []string{
-		"Landroid/view/ISurfaceControlViewHostParent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(parentInterface), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISurfaceControlViewHost+"."+MethodISurfaceControlViewHostAttachParentInterface, _di, _err)
 				}
 			case 0:
@@ -304,13 +323,7 @@ func (p *SurfaceControlViewHostProxy) AttachParentInterface(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISurfaceControlViewHost, MethodISurfaceControlViewHostAttachParentInterface)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISurfaceControlViewHost, MethodISurfaceControlViewHostAttachParentInterface, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -330,9 +343,39 @@ type SurfaceControlViewHostStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SurfaceControlViewHostStub)(nil)
+var _ binder.MethodResolver = (*SurfaceControlViewHostStub)(nil)
 
 func (s *SurfaceControlViewHostStub) Descriptor() string {
 	return DescriptorISurfaceControlViewHost
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SurfaceControlViewHostStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISurfaceControlViewHost {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISurfaceControlViewHost, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISurfaceControlViewHostOnConfigurationChanged:
+		return binder.MethodMetadata{Code: TransactionISurfaceControlViewHostOnConfigurationChanged, Signature: []string{"Landroid/content/res/Configuration;"}}, nil
+	case MethodISurfaceControlViewHostOnDispatchDetachedFromWindow:
+		return binder.MethodMetadata{Code: TransactionISurfaceControlViewHostOnDispatchDetachedFromWindow, Signature: []string{}}, nil
+	case MethodISurfaceControlViewHostOnInsetsChanged:
+		return binder.MethodMetadata{Code: TransactionISurfaceControlViewHostOnInsetsChanged, Signature: []string{"Landroid/view/InsetsState;", "Landroid/graphics/Rect;"}}, nil
+	case MethodISurfaceControlViewHostGetSurfaceSyncGroup:
+		return binder.MethodMetadata{Code: TransactionISurfaceControlViewHostGetSurfaceSyncGroup, Signature: []string{}}, nil
+	case MethodISurfaceControlViewHostAttachParentInterface:
+		return binder.MethodMetadata{Code: TransactionISurfaceControlViewHostAttachParentInterface, Signature: []string{"Landroid/view/ISurfaceControlViewHostParent;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SurfaceControlViewHostStub) OnTransaction(

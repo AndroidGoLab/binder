@@ -44,6 +44,14 @@ func (p *LongConsumerProxy) Accept(
 	ctx context.Context,
 	result int64,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILongConsumer, MethodILongConsumerAccept)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILongConsumer+"."+MethodILongConsumerAccept, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILongConsumer+"."+MethodILongConsumerAccept, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -51,19 +59,13 @@ func (p *LongConsumerProxy) Accept(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILongConsumer)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILongConsumer, MethodILongConsumerAccept)
-	_compiledDescs := []string{
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(result)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILongConsumer+"."+MethodILongConsumerAccept, _di, _err)
 				}
 			case 0:
@@ -71,13 +73,7 @@ func (p *LongConsumerProxy) Accept(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILongConsumer, MethodILongConsumerAccept)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILongConsumer, MethodILongConsumerAccept, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -97,9 +93,31 @@ type LongConsumerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*LongConsumerStub)(nil)
+var _ binder.MethodResolver = (*LongConsumerStub)(nil)
 
 func (s *LongConsumerStub) Descriptor() string {
 	return DescriptorILongConsumer
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*LongConsumerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorILongConsumer {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorILongConsumer, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodILongConsumerAccept:
+		return binder.MethodMetadata{Code: TransactionILongConsumerAccept, Signature: []string{"J"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *LongConsumerStub) OnTransaction(

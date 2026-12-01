@@ -45,6 +45,14 @@ func (p *ParcelFileDescriptorFactoryProxy) Open(
 	name string,
 	mode int32,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIParcelFileDescriptorFactory, MethodIParcelFileDescriptorFactoryOpen)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIParcelFileDescriptorFactory+"."+MethodIParcelFileDescriptorFactoryOpen, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIParcelFileDescriptorFactory+"."+MethodIParcelFileDescriptorFactoryOpen, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -52,21 +60,14 @@ func (p *ParcelFileDescriptorFactoryProxy) Open(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIParcelFileDescriptorFactory)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIParcelFileDescriptorFactory, MethodIParcelFileDescriptorFactoryOpen)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(name)
 		_data.WriteInt32(mode)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIParcelFileDescriptorFactory+"."+MethodIParcelFileDescriptorFactoryOpen, _di, _err)
 				}
 			case 0:
@@ -76,13 +77,7 @@ func (p *ParcelFileDescriptorFactoryProxy) Open(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIParcelFileDescriptorFactory, MethodIParcelFileDescriptorFactoryOpen)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIParcelFileDescriptorFactory, MethodIParcelFileDescriptorFactoryOpen, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -118,9 +113,31 @@ type ParcelFileDescriptorFactoryStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ParcelFileDescriptorFactoryStub)(nil)
+var _ binder.MethodResolver = (*ParcelFileDescriptorFactoryStub)(nil)
 
 func (s *ParcelFileDescriptorFactoryStub) Descriptor() string {
 	return DescriptorIParcelFileDescriptorFactory
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ParcelFileDescriptorFactoryStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIParcelFileDescriptorFactory {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIParcelFileDescriptorFactory, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIParcelFileDescriptorFactoryOpen:
+		return binder.MethodMetadata{Code: TransactionIParcelFileDescriptorFactoryOpen, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ParcelFileDescriptorFactoryStub) OnTransaction(

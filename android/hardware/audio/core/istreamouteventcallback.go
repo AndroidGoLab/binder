@@ -48,6 +48,14 @@ func (p *StreamOutEventCallbackProxy) OnCodecFormatChanged(
 	ctx context.Context,
 	audioMetadata []byte,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIStreamOutEventCallback, MethodIStreamOutEventCallbackOnCodecFormatChanged, binder.MethodMetadata{Code: TransactionIStreamOutEventCallbackOnCodecFormatChanged, Signature: []string{"[B"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIStreamOutEventCallback+"."+MethodIStreamOutEventCallbackOnCodecFormatChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIStreamOutEventCallback+"."+MethodIStreamOutEventCallbackOnCodecFormatChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -55,23 +63,17 @@ func (p *StreamOutEventCallbackProxy) OnCodecFormatChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIStreamOutEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStreamOutEventCallback, MethodIStreamOutEventCallbackOnCodecFormatChanged)
-	_compiledDescs := []string{
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if audioMetadata == nil {
 			_data.WriteInt32(0)
 		} else {
 			_data.WriteByteArray(audioMetadata)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamOutEventCallback+"."+MethodIStreamOutEventCallbackOnCodecFormatChanged, _di, _err)
 				}
 			case 0:
@@ -83,13 +85,7 @@ func (p *StreamOutEventCallbackProxy) OnCodecFormatChanged(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamOutEventCallback, MethodIStreamOutEventCallbackOnCodecFormatChanged, TransactionIStreamOutEventCallbackOnCodecFormatChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamOutEventCallback, MethodIStreamOutEventCallbackOnCodecFormatChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -105,6 +101,14 @@ func (p *StreamOutEventCallbackProxy) OnRecommendedLatencyModeChanged(
 	ctx context.Context,
 	modes []common.AudioLatencyMode,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIStreamOutEventCallback, MethodIStreamOutEventCallbackOnRecommendedLatencyModeChanged, binder.MethodMetadata{Code: TransactionIStreamOutEventCallbackOnRecommendedLatencyModeChanged, Signature: []string{"[B"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIStreamOutEventCallback+"."+MethodIStreamOutEventCallbackOnRecommendedLatencyModeChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIStreamOutEventCallback+"."+MethodIStreamOutEventCallbackOnRecommendedLatencyModeChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -112,12 +116,7 @@ func (p *StreamOutEventCallbackProxy) OnRecommendedLatencyModeChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIStreamOutEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStreamOutEventCallback, MethodIStreamOutEventCallbackOnRecommendedLatencyModeChanged)
-	_compiledDescs := []string{
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		{
 			_data.WriteInt32(int32(len(modes)))
 			for _, _item := range modes {
@@ -125,11 +124,10 @@ func (p *StreamOutEventCallbackProxy) OnRecommendedLatencyModeChanged(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIStreamOutEventCallback+"."+MethodIStreamOutEventCallbackOnRecommendedLatencyModeChanged, _di, _err)
 				}
 			case 0:
@@ -142,13 +140,7 @@ func (p *StreamOutEventCallbackProxy) OnRecommendedLatencyModeChanged(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIStreamOutEventCallback, MethodIStreamOutEventCallbackOnRecommendedLatencyModeChanged, TransactionIStreamOutEventCallbackOnRecommendedLatencyModeChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIStreamOutEventCallback, MethodIStreamOutEventCallbackOnRecommendedLatencyModeChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -168,9 +160,33 @@ type StreamOutEventCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*StreamOutEventCallbackStub)(nil)
+var _ binder.MethodResolver = (*StreamOutEventCallbackStub)(nil)
 
 func (s *StreamOutEventCallbackStub) Descriptor() string {
 	return DescriptorIStreamOutEventCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*StreamOutEventCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIStreamOutEventCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIStreamOutEventCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIStreamOutEventCallbackOnCodecFormatChanged:
+		return binder.MethodMetadata{Code: TransactionIStreamOutEventCallbackOnCodecFormatChanged, Signature: []string{"[B"}}, nil
+	case MethodIStreamOutEventCallbackOnRecommendedLatencyModeChanged:
+		return binder.MethodMetadata{Code: TransactionIStreamOutEventCallbackOnRecommendedLatencyModeChanged, Signature: []string{"[B"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *StreamOutEventCallbackStub) OnTransaction(

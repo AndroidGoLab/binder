@@ -71,33 +71,35 @@ func (p *NfcProxy) Open(
 	ctx context.Context,
 	clientCallback INfcClientCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorINfc, MethodINfcOpen, binder.MethodMetadata{Code: TransactionINfcOpen, Signature: []string{"Landroid/hardware/nfc/INfcClientCallback;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINfc+"."+MethodINfcOpen, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/nfc/INfcClientCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINfc+"."+MethodINfcOpen, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINfc+"."+MethodINfcOpen, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorINfc)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfc, MethodINfcOpen)
-	_compiledDescs := []string{
-		"Landroid/hardware/nfc/INfcClientCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(clientCallback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINfc+"."+MethodINfcOpen, _di, _err)
 				}
 			case 0:
@@ -107,13 +109,7 @@ func (p *NfcProxy) Open(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorINfc, MethodINfcOpen, TransactionINfcOpen)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINfc, MethodINfcOpen, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -148,6 +144,14 @@ func (p *NfcProxy) Close(
 	ctx context.Context,
 	type_ NfcCloseType,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorINfc, MethodINfcClose, binder.MethodMetadata{Code: TransactionINfcClose, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINfc+"."+MethodINfcClose, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINfc+"."+MethodINfcClose, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -155,19 +159,13 @@ func (p *NfcProxy) Close(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINfc)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfc, MethodINfcClose)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(type_))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINfc+"."+MethodINfcClose, _di, _err)
 				}
 			case 0:
@@ -175,13 +173,7 @@ func (p *NfcProxy) Close(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorINfc, MethodINfcClose, TransactionINfcClose)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINfc, MethodINfcClose, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -207,6 +199,14 @@ func (p *NfcProxy) Close(
 func (p *NfcProxy) CoreInitialized(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorINfc, MethodINfcCoreInitialized, binder.MethodMetadata{Code: TransactionINfcCoreInitialized, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINfc+"."+MethodINfcCoreInitialized, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINfc+"."+MethodINfcCoreInitialized, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -214,13 +214,18 @@ func (p *NfcProxy) CoreInitialized(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINfc)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorINfc, MethodINfcCoreInitialized, TransactionINfcCoreInitialized)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINfc, MethodINfcCoreInitialized, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINfc+"."+MethodINfcCoreInitialized, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -246,6 +251,14 @@ func (p *NfcProxy) CoreInitialized(
 func (p *NfcProxy) FactoryReset(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorINfc, MethodINfcFactoryReset, binder.MethodMetadata{Code: TransactionINfcFactoryReset, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINfc+"."+MethodINfcFactoryReset, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINfc+"."+MethodINfcFactoryReset, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -253,13 +266,18 @@ func (p *NfcProxy) FactoryReset(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINfc)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorINfc, MethodINfcFactoryReset, TransactionINfcFactoryReset)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINfc, MethodINfcFactoryReset, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINfc+"."+MethodINfcFactoryReset, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -285,6 +303,14 @@ func (p *NfcProxy) FactoryReset(
 func (p *NfcProxy) GetConfig(
 	ctx context.Context,
 ) (_result NfcConfig, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorINfc, MethodINfcGetConfig, binder.MethodMetadata{Code: TransactionINfcGetConfig, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorINfc+"."+MethodINfcGetConfig, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorINfc+"."+MethodINfcGetConfig, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -292,13 +318,18 @@ func (p *NfcProxy) GetConfig(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINfc)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorINfc, MethodINfcGetConfig, TransactionINfcGetConfig)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfc, MethodINfcGetConfig, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINfc+"."+MethodINfcGetConfig, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -334,6 +365,14 @@ func (p *NfcProxy) GetConfig(
 func (p *NfcProxy) PowerCycle(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorINfc, MethodINfcPowerCycle, binder.MethodMetadata{Code: TransactionINfcPowerCycle, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINfc+"."+MethodINfcPowerCycle, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINfc+"."+MethodINfcPowerCycle, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -341,13 +380,18 @@ func (p *NfcProxy) PowerCycle(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINfc)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorINfc, MethodINfcPowerCycle, TransactionINfcPowerCycle)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINfc, MethodINfcPowerCycle, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINfc+"."+MethodINfcPowerCycle, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -373,6 +417,14 @@ func (p *NfcProxy) PowerCycle(
 func (p *NfcProxy) PreDiscover(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorINfc, MethodINfcPreDiscover, binder.MethodMetadata{Code: TransactionINfcPreDiscover, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINfc+"."+MethodINfcPreDiscover, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINfc+"."+MethodINfcPreDiscover, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -380,13 +432,18 @@ func (p *NfcProxy) PreDiscover(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINfc)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorINfc, MethodINfcPreDiscover, TransactionINfcPreDiscover)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINfc, MethodINfcPreDiscover, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINfc+"."+MethodINfcPreDiscover, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -413,6 +470,14 @@ func (p *NfcProxy) Write(
 	ctx context.Context,
 	data []byte,
 ) (_result int32, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorINfc, MethodINfcWrite, binder.MethodMetadata{Code: TransactionINfcWrite, Signature: []string{"[B"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorINfc+"."+MethodINfcWrite, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorINfc+"."+MethodINfcWrite, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -420,23 +485,17 @@ func (p *NfcProxy) Write(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINfc)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfc, MethodINfcWrite)
-	_compiledDescs := []string{
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if data == nil {
 			_data.WriteInt32(0)
 		} else {
 			_data.WriteByteArray(data)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINfc+"."+MethodINfcWrite, _di, _err)
 				}
 			case 0:
@@ -448,13 +507,7 @@ func (p *NfcProxy) Write(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorINfc, MethodINfcWrite, TransactionINfcWrite)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfc, MethodINfcWrite, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -486,6 +539,14 @@ func (p *NfcProxy) SetEnableVerboseLogging(
 	ctx context.Context,
 	enable bool,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorINfc, MethodINfcSetEnableVerboseLogging, binder.MethodMetadata{Code: TransactionINfcSetEnableVerboseLogging, Signature: []string{"Z"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINfc+"."+MethodINfcSetEnableVerboseLogging, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINfc+"."+MethodINfcSetEnableVerboseLogging, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -493,19 +554,13 @@ func (p *NfcProxy) SetEnableVerboseLogging(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINfc)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfc, MethodINfcSetEnableVerboseLogging)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(enable)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINfc+"."+MethodINfcSetEnableVerboseLogging, _di, _err)
 				}
 			case 0:
@@ -513,13 +568,7 @@ func (p *NfcProxy) SetEnableVerboseLogging(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorINfc, MethodINfcSetEnableVerboseLogging, TransactionINfcSetEnableVerboseLogging)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINfc, MethodINfcSetEnableVerboseLogging, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -545,6 +594,14 @@ func (p *NfcProxy) SetEnableVerboseLogging(
 func (p *NfcProxy) IsVerboseLoggingEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorINfc, MethodINfcIsVerboseLoggingEnabled, binder.MethodMetadata{Code: TransactionINfcIsVerboseLoggingEnabled, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorINfc+"."+MethodINfcIsVerboseLoggingEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorINfc+"."+MethodINfcIsVerboseLoggingEnabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -552,13 +609,18 @@ func (p *NfcProxy) IsVerboseLoggingEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINfc)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorINfc, MethodINfcIsVerboseLoggingEnabled, TransactionINfcIsVerboseLoggingEnabled)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINfc, MethodINfcIsVerboseLoggingEnabled, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINfc+"."+MethodINfcIsVerboseLoggingEnabled, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -594,9 +656,49 @@ type NfcStub struct {
 }
 
 var _ binder.TransactionReceiver = (*NfcStub)(nil)
+var _ binder.MethodResolver = (*NfcStub)(nil)
 
 func (s *NfcStub) Descriptor() string {
 	return DescriptorINfc
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*NfcStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorINfc {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorINfc, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodINfcOpen:
+		return binder.MethodMetadata{Code: TransactionINfcOpen, Signature: []string{"Landroid/hardware/nfc/INfcClientCallback;"}}, nil
+	case MethodINfcClose:
+		return binder.MethodMetadata{Code: TransactionINfcClose, Signature: []string{"I"}}, nil
+	case MethodINfcCoreInitialized:
+		return binder.MethodMetadata{Code: TransactionINfcCoreInitialized, Signature: []string{}}, nil
+	case MethodINfcFactoryReset:
+		return binder.MethodMetadata{Code: TransactionINfcFactoryReset, Signature: []string{}}, nil
+	case MethodINfcGetConfig:
+		return binder.MethodMetadata{Code: TransactionINfcGetConfig, Signature: []string{}}, nil
+	case MethodINfcPowerCycle:
+		return binder.MethodMetadata{Code: TransactionINfcPowerCycle, Signature: []string{}}, nil
+	case MethodINfcPreDiscover:
+		return binder.MethodMetadata{Code: TransactionINfcPreDiscover, Signature: []string{}}, nil
+	case MethodINfcWrite:
+		return binder.MethodMetadata{Code: TransactionINfcWrite, Signature: []string{"[B"}}, nil
+	case MethodINfcSetEnableVerboseLogging:
+		return binder.MethodMetadata{Code: TransactionINfcSetEnableVerboseLogging, Signature: []string{"Z"}}, nil
+	case MethodINfcIsVerboseLoggingEnabled:
+		return binder.MethodMetadata{Code: TransactionINfcIsVerboseLoggingEnabled, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *NfcStub) OnTransaction(

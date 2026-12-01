@@ -60,33 +60,34 @@ func (p *MediaHTTPConnectionProxy) Connect(
 	uri string,
 	headers string,
 ) (_result binder.IBinder, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionConnect)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionConnect, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionConnect, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionConnect, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIMediaHTTPConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionConnect)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(uri)
 		_data.WriteString16(headers)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionConnect, _di, _err)
 				}
 			case 0:
@@ -96,13 +97,7 @@ func (p *MediaHTTPConnectionProxy) Connect(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionConnect)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionConnect, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -142,6 +137,14 @@ func (p *MediaHTTPConnectionProxy) Connect(
 func (p *MediaHTTPConnectionProxy) Disconnect(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionDisconnect)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionDisconnect, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionDisconnect, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -149,13 +152,18 @@ func (p *MediaHTTPConnectionProxy) Disconnect(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaHTTPConnection)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionDisconnect)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionDisconnect, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionDisconnect, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -183,6 +191,14 @@ func (p *MediaHTTPConnectionProxy) ReadAt(
 	offset int64,
 	size int32,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionReadAt)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionReadAt, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionReadAt, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -190,21 +206,14 @@ func (p *MediaHTTPConnectionProxy) ReadAt(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaHTTPConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionReadAt)
-	_compiledDescs := []string{
-		"J",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(offset)
 		_data.WriteInt32(size)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionReadAt, _di, _err)
 				}
 			case 0:
@@ -214,13 +223,7 @@ func (p *MediaHTTPConnectionProxy) ReadAt(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionReadAt)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionReadAt, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -251,6 +254,14 @@ func (p *MediaHTTPConnectionProxy) ReadAt(
 func (p *MediaHTTPConnectionProxy) GetSize(
 	ctx context.Context,
 ) (_result int64, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionGetSize)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionGetSize, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionGetSize, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -258,13 +269,18 @@ func (p *MediaHTTPConnectionProxy) GetSize(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaHTTPConnection)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionGetSize)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionGetSize, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionGetSize, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -295,6 +311,14 @@ func (p *MediaHTTPConnectionProxy) GetSize(
 func (p *MediaHTTPConnectionProxy) GetMIMEType(
 	ctx context.Context,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionGetMIMEType)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionGetMIMEType, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionGetMIMEType, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -302,13 +326,18 @@ func (p *MediaHTTPConnectionProxy) GetMIMEType(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaHTTPConnection)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionGetMIMEType)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionGetMIMEType, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionGetMIMEType, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -339,6 +368,14 @@ func (p *MediaHTTPConnectionProxy) GetMIMEType(
 func (p *MediaHTTPConnectionProxy) GetUri(
 	ctx context.Context,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionGetUri)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionGetUri, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionGetUri, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -346,13 +383,18 @@ func (p *MediaHTTPConnectionProxy) GetUri(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaHTTPConnection)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionGetUri)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaHTTPConnection, MethodIMediaHTTPConnectionGetUri, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaHTTPConnection+"."+MethodIMediaHTTPConnectionGetUri, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -388,9 +430,41 @@ type MediaHTTPConnectionStub struct {
 }
 
 var _ binder.TransactionReceiver = (*MediaHTTPConnectionStub)(nil)
+var _ binder.MethodResolver = (*MediaHTTPConnectionStub)(nil)
 
 func (s *MediaHTTPConnectionStub) Descriptor() string {
 	return DescriptorIMediaHTTPConnection
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*MediaHTTPConnectionStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIMediaHTTPConnection {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIMediaHTTPConnection, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIMediaHTTPConnectionConnect:
+		return binder.MethodMetadata{Code: TransactionIMediaHTTPConnectionConnect, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIMediaHTTPConnectionDisconnect:
+		return binder.MethodMetadata{Code: TransactionIMediaHTTPConnectionDisconnect, Signature: []string{}}, nil
+	case MethodIMediaHTTPConnectionReadAt:
+		return binder.MethodMetadata{Code: TransactionIMediaHTTPConnectionReadAt, Signature: []string{"J", "I"}}, nil
+	case MethodIMediaHTTPConnectionGetSize:
+		return binder.MethodMetadata{Code: TransactionIMediaHTTPConnectionGetSize, Signature: []string{}}, nil
+	case MethodIMediaHTTPConnectionGetMIMEType:
+		return binder.MethodMetadata{Code: TransactionIMediaHTTPConnectionGetMIMEType, Signature: []string{}}, nil
+	case MethodIMediaHTTPConnectionGetUri:
+		return binder.MethodMetadata{Code: TransactionIMediaHTTPConnectionGetUri, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *MediaHTTPConnectionStub) OnTransaction(

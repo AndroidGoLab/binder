@@ -44,6 +44,14 @@ func (p *CinematicEffectListenerProxy) OnCinematicEffectGenerated(
 	ctx context.Context,
 	response CinematicEffectResponse,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICinematicEffectListener, MethodICinematicEffectListenerOnCinematicEffectGenerated)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICinematicEffectListener+"."+MethodICinematicEffectListenerOnCinematicEffectGenerated, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/wallpapereffectsgeneration/CinematicEffectResponse;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICinematicEffectListener+"."+MethodICinematicEffectListenerOnCinematicEffectGenerated, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -51,22 +59,16 @@ func (p *CinematicEffectListenerProxy) OnCinematicEffectGenerated(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICinematicEffectListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICinematicEffectListener, MethodICinematicEffectListenerOnCinematicEffectGenerated)
-	_compiledDescs := []string{
-		"Landroid/app/wallpapereffectsgeneration/CinematicEffectResponse;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := response.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICinematicEffectListener+"."+MethodICinematicEffectListenerOnCinematicEffectGenerated, _di, _err)
 				}
 			case 0:
@@ -77,13 +79,7 @@ func (p *CinematicEffectListenerProxy) OnCinematicEffectGenerated(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICinematicEffectListener, MethodICinematicEffectListenerOnCinematicEffectGenerated)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICinematicEffectListener, MethodICinematicEffectListenerOnCinematicEffectGenerated, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -103,9 +99,31 @@ type CinematicEffectListenerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*CinematicEffectListenerStub)(nil)
+var _ binder.MethodResolver = (*CinematicEffectListenerStub)(nil)
 
 func (s *CinematicEffectListenerStub) Descriptor() string {
 	return DescriptorICinematicEffectListener
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*CinematicEffectListenerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorICinematicEffectListener {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorICinematicEffectListener, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodICinematicEffectListenerOnCinematicEffectGenerated:
+		return binder.MethodMetadata{Code: TransactionICinematicEffectListenerOnCinematicEffectGenerated, Signature: []string{"Landroid/app/wallpapereffectsgeneration/CinematicEffectResponse;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *CinematicEffectListenerStub) OnTransaction(

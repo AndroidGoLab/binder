@@ -56,27 +56,27 @@ func (p *UsbGadgetProxy) SetCurrentUsbFunctions(
 	timeoutMs int64,
 	transactionId int64,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIUsbGadget, MethodIUsbGadgetSetCurrentUsbFunctions, binder.MethodMetadata{Code: TransactionIUsbGadgetSetCurrentUsbFunctions, Signature: []string{"J", "Landroid/hardware/usb/gadget/IUsbGadgetCallback;", "J", "J"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsbGadget+"."+MethodIUsbGadgetSetCurrentUsbFunctions, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "Landroid/hardware/usb/gadget/IUsbGadgetCallback;", "J", "J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsbGadget+"."+MethodIUsbGadgetSetCurrentUsbFunctions, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbGadget+"."+MethodIUsbGadgetSetCurrentUsbFunctions, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUsbGadget)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbGadget, MethodIUsbGadgetSetCurrentUsbFunctions)
-	_compiledDescs := []string{
-		"J",
-		"Landroid/hardware/usb/gadget/IUsbGadgetCallback;",
-		"J",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(functions)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
@@ -84,11 +84,10 @@ func (p *UsbGadgetProxy) SetCurrentUsbFunctions(
 		_data.WriteInt64(timeoutMs)
 		_data.WriteInt64(transactionId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbGadget+"."+MethodIUsbGadgetSetCurrentUsbFunctions, _di, _err)
 				}
 			case 0:
@@ -104,13 +103,7 @@ func (p *UsbGadgetProxy) SetCurrentUsbFunctions(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIUsbGadget, MethodIUsbGadgetSetCurrentUsbFunctions, TransactionIUsbGadgetSetCurrentUsbFunctions)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbGadget, MethodIUsbGadgetSetCurrentUsbFunctions, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -127,35 +120,36 @@ func (p *UsbGadgetProxy) GetCurrentUsbFunctions(
 	callback IUsbGadgetCallback,
 	transactionId int64,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIUsbGadget, MethodIUsbGadgetGetCurrentUsbFunctions, binder.MethodMetadata{Code: TransactionIUsbGadgetGetCurrentUsbFunctions, Signature: []string{"Landroid/hardware/usb/gadget/IUsbGadgetCallback;", "J"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsbGadget+"."+MethodIUsbGadgetGetCurrentUsbFunctions, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/usb/gadget/IUsbGadgetCallback;", "J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsbGadget+"."+MethodIUsbGadgetGetCurrentUsbFunctions, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbGadget+"."+MethodIUsbGadgetGetCurrentUsbFunctions, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUsbGadget)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbGadget, MethodIUsbGadgetGetCurrentUsbFunctions)
-	_compiledDescs := []string{
-		"Landroid/hardware/usb/gadget/IUsbGadgetCallback;",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt64(transactionId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbGadget+"."+MethodIUsbGadgetGetCurrentUsbFunctions, _di, _err)
 				}
 			case 0:
@@ -167,13 +161,7 @@ func (p *UsbGadgetProxy) GetCurrentUsbFunctions(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIUsbGadget, MethodIUsbGadgetGetCurrentUsbFunctions, TransactionIUsbGadgetGetCurrentUsbFunctions)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbGadget, MethodIUsbGadgetGetCurrentUsbFunctions, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -190,35 +178,36 @@ func (p *UsbGadgetProxy) GetUsbSpeed(
 	callback IUsbGadgetCallback,
 	transactionId int64,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIUsbGadget, MethodIUsbGadgetGetUsbSpeed, binder.MethodMetadata{Code: TransactionIUsbGadgetGetUsbSpeed, Signature: []string{"Landroid/hardware/usb/gadget/IUsbGadgetCallback;", "J"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsbGadget+"."+MethodIUsbGadgetGetUsbSpeed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/usb/gadget/IUsbGadgetCallback;", "J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsbGadget+"."+MethodIUsbGadgetGetUsbSpeed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbGadget+"."+MethodIUsbGadgetGetUsbSpeed, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUsbGadget)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbGadget, MethodIUsbGadgetGetUsbSpeed)
-	_compiledDescs := []string{
-		"Landroid/hardware/usb/gadget/IUsbGadgetCallback;",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt64(transactionId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbGadget+"."+MethodIUsbGadgetGetUsbSpeed, _di, _err)
 				}
 			case 0:
@@ -230,13 +219,7 @@ func (p *UsbGadgetProxy) GetUsbSpeed(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIUsbGadget, MethodIUsbGadgetGetUsbSpeed, TransactionIUsbGadgetGetUsbSpeed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbGadget, MethodIUsbGadgetGetUsbSpeed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -253,35 +236,36 @@ func (p *UsbGadgetProxy) Reset(
 	callback IUsbGadgetCallback,
 	transactionId int64,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIUsbGadget, MethodIUsbGadgetReset, binder.MethodMetadata{Code: TransactionIUsbGadgetReset, Signature: []string{"Landroid/hardware/usb/gadget/IUsbGadgetCallback;", "J"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsbGadget+"."+MethodIUsbGadgetReset, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/usb/gadget/IUsbGadgetCallback;", "J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsbGadget+"."+MethodIUsbGadgetReset, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUsbGadget+"."+MethodIUsbGadgetReset, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUsbGadget)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbGadget, MethodIUsbGadgetReset)
-	_compiledDescs := []string{
-		"Landroid/hardware/usb/gadget/IUsbGadgetCallback;",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt64(transactionId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbGadget+"."+MethodIUsbGadgetReset, _di, _err)
 				}
 			case 0:
@@ -293,13 +277,7 @@ func (p *UsbGadgetProxy) Reset(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIUsbGadget, MethodIUsbGadgetReset, TransactionIUsbGadgetReset)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbGadget, MethodIUsbGadgetReset, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -319,9 +297,37 @@ type UsbGadgetStub struct {
 }
 
 var _ binder.TransactionReceiver = (*UsbGadgetStub)(nil)
+var _ binder.MethodResolver = (*UsbGadgetStub)(nil)
 
 func (s *UsbGadgetStub) Descriptor() string {
 	return DescriptorIUsbGadget
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*UsbGadgetStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIUsbGadget {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIUsbGadget, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIUsbGadgetSetCurrentUsbFunctions:
+		return binder.MethodMetadata{Code: TransactionIUsbGadgetSetCurrentUsbFunctions, Signature: []string{"J", "Landroid/hardware/usb/gadget/IUsbGadgetCallback;", "J", "J"}}, nil
+	case MethodIUsbGadgetGetCurrentUsbFunctions:
+		return binder.MethodMetadata{Code: TransactionIUsbGadgetGetCurrentUsbFunctions, Signature: []string{"Landroid/hardware/usb/gadget/IUsbGadgetCallback;", "J"}}, nil
+	case MethodIUsbGadgetGetUsbSpeed:
+		return binder.MethodMetadata{Code: TransactionIUsbGadgetGetUsbSpeed, Signature: []string{"Landroid/hardware/usb/gadget/IUsbGadgetCallback;", "J"}}, nil
+	case MethodIUsbGadgetReset:
+		return binder.MethodMetadata{Code: TransactionIUsbGadgetReset, Signature: []string{"Landroid/hardware/usb/gadget/IUsbGadgetCallback;", "J"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *UsbGadgetStub) OnTransaction(

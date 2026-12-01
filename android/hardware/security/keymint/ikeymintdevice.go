@@ -96,6 +96,14 @@ var _ IKeyMintDevice = (*KeyMintDeviceProxy)(nil)
 func (p *KeyMintDeviceProxy) GetHardwareInfo(
 	ctx context.Context,
 ) (_result KeyMintHardwareInfo, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceGetHardwareInfo, binder.MethodMetadata{Code: TransactionIKeyMintDeviceGetHardwareInfo, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGetHardwareInfo, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGetHardwareInfo, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -103,13 +111,18 @@ func (p *KeyMintDeviceProxy) GetHardwareInfo(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceGetHardwareInfo, TransactionIKeyMintDeviceGetHardwareInfo)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintDevice, MethodIKeyMintDeviceGetHardwareInfo, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGetHardwareInfo, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -146,6 +159,14 @@ func (p *KeyMintDeviceProxy) AddRngEntropy(
 	ctx context.Context,
 	data []byte,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceAddRngEntropy, binder.MethodMetadata{Code: TransactionIKeyMintDeviceAddRngEntropy, Signature: []string{"[B"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceAddRngEntropy, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceAddRngEntropy, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -153,23 +174,17 @@ func (p *KeyMintDeviceProxy) AddRngEntropy(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyMintDevice, MethodIKeyMintDeviceAddRngEntropy)
-	_compiledDescs := []string{
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if data == nil {
 			_data.WriteInt32(0)
 		} else {
 			_data.WriteByteArray(data)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceAddRngEntropy, _di, _err)
 				}
 			case 0:
@@ -181,13 +196,7 @@ func (p *KeyMintDeviceProxy) AddRngEntropy(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceAddRngEntropy, TransactionIKeyMintDeviceAddRngEntropy)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintDevice, MethodIKeyMintDeviceAddRngEntropy, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -215,6 +224,14 @@ func (p *KeyMintDeviceProxy) GenerateKey(
 	keyParams []KeyParameter,
 	attestationKey *AttestationKey,
 ) (_result KeyCreationResult, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceGenerateKey, binder.MethodMetadata{Code: TransactionIKeyMintDeviceGenerateKey, Signature: []string{"[Landroid/hardware/security/keymint/KeyParameter;", "Landroid/hardware/security/keymint/AttestationKey;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGenerateKey, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[Landroid/hardware/security/keymint/KeyParameter;", "Landroid/hardware/security/keymint/AttestationKey;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGenerateKey, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -222,13 +239,7 @@ func (p *KeyMintDeviceProxy) GenerateKey(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyMintDevice, MethodIKeyMintDeviceGenerateKey)
-	_compiledDescs := []string{
-		"[Landroid/hardware/security/keymint/KeyParameter;",
-		"Landroid/hardware/security/keymint/AttestationKey;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		{
 			_data.WriteInt32(int32(len(keyParams)))
 			for _, _item := range keyParams {
@@ -247,11 +258,10 @@ func (p *KeyMintDeviceProxy) GenerateKey(
 			_data.WriteInt32(0)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGenerateKey, _di, _err)
 				}
 			case 0:
@@ -276,13 +286,7 @@ func (p *KeyMintDeviceProxy) GenerateKey(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceGenerateKey, TransactionIKeyMintDeviceGenerateKey)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintDevice, MethodIKeyMintDeviceGenerateKey, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -322,6 +326,14 @@ func (p *KeyMintDeviceProxy) ImportKey(
 	keyData []byte,
 	attestationKey *AttestationKey,
 ) (_result KeyCreationResult, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceImportKey, binder.MethodMetadata{Code: TransactionIKeyMintDeviceImportKey, Signature: []string{"[Landroid/hardware/security/keymint/KeyParameter;", "I", "[B", "Landroid/hardware/security/keymint/AttestationKey;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceImportKey, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[Landroid/hardware/security/keymint/KeyParameter;", "I", "[B", "Landroid/hardware/security/keymint/AttestationKey;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceImportKey, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -329,15 +341,7 @@ func (p *KeyMintDeviceProxy) ImportKey(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyMintDevice, MethodIKeyMintDeviceImportKey)
-	_compiledDescs := []string{
-		"[Landroid/hardware/security/keymint/KeyParameter;",
-		"I",
-		"[B",
-		"Landroid/hardware/security/keymint/AttestationKey;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		{
 			_data.WriteInt32(int32(len(keyParams)))
 			for _, _item := range keyParams {
@@ -362,11 +366,10 @@ func (p *KeyMintDeviceProxy) ImportKey(
 			_data.WriteInt32(0)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceImportKey, _di, _err)
 				}
 			case 0:
@@ -399,13 +402,7 @@ func (p *KeyMintDeviceProxy) ImportKey(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceImportKey, TransactionIKeyMintDeviceImportKey)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintDevice, MethodIKeyMintDeviceImportKey, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -447,6 +444,14 @@ func (p *KeyMintDeviceProxy) ImportWrappedKey(
 	passwordSid int64,
 	biometricSid int64,
 ) (_result KeyCreationResult, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceImportWrappedKey, binder.MethodMetadata{Code: TransactionIKeyMintDeviceImportWrappedKey, Signature: []string{"[B", "[B", "[B", "[Landroid/hardware/security/keymint/KeyParameter;", "J", "J"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceImportWrappedKey, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "[B", "[B", "[Landroid/hardware/security/keymint/KeyParameter;", "J", "J"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceImportWrappedKey, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -454,17 +459,7 @@ func (p *KeyMintDeviceProxy) ImportWrappedKey(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyMintDevice, MethodIKeyMintDeviceImportWrappedKey)
-	_compiledDescs := []string{
-		"[B",
-		"[B",
-		"[B",
-		"[Landroid/hardware/security/keymint/KeyParameter;",
-		"J",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if wrappedKeyData == nil {
 			_data.WriteInt32(0)
 		} else {
@@ -492,11 +487,10 @@ func (p *KeyMintDeviceProxy) ImportWrappedKey(
 		_data.WriteInt64(passwordSid)
 		_data.WriteInt64(biometricSid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceImportWrappedKey, _di, _err)
 				}
 			case 0:
@@ -534,13 +528,7 @@ func (p *KeyMintDeviceProxy) ImportWrappedKey(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceImportWrappedKey, TransactionIKeyMintDeviceImportWrappedKey)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintDevice, MethodIKeyMintDeviceImportWrappedKey, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -578,6 +566,14 @@ func (p *KeyMintDeviceProxy) UpgradeKey(
 	keyBlobToUpgrade []byte,
 	upgradeParams []KeyParameter,
 ) (_result []byte, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceUpgradeKey, binder.MethodMetadata{Code: TransactionIKeyMintDeviceUpgradeKey, Signature: []string{"[B", "[Landroid/hardware/security/keymint/KeyParameter;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceUpgradeKey, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "[Landroid/hardware/security/keymint/KeyParameter;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceUpgradeKey, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -585,13 +581,7 @@ func (p *KeyMintDeviceProxy) UpgradeKey(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyMintDevice, MethodIKeyMintDeviceUpgradeKey)
-	_compiledDescs := []string{
-		"[B",
-		"[Landroid/hardware/security/keymint/KeyParameter;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if keyBlobToUpgrade == nil {
 			_data.WriteInt32(0)
 		} else {
@@ -607,11 +597,10 @@ func (p *KeyMintDeviceProxy) UpgradeKey(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceUpgradeKey, _di, _err)
 				}
 			case 0:
@@ -633,13 +622,7 @@ func (p *KeyMintDeviceProxy) UpgradeKey(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceUpgradeKey, TransactionIKeyMintDeviceUpgradeKey)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintDevice, MethodIKeyMintDeviceUpgradeKey, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -671,6 +654,14 @@ func (p *KeyMintDeviceProxy) DeleteKey(
 	ctx context.Context,
 	keyBlob []byte,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceDeleteKey, binder.MethodMetadata{Code: TransactionIKeyMintDeviceDeleteKey, Signature: []string{"[B"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceDeleteKey, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceDeleteKey, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -678,23 +669,17 @@ func (p *KeyMintDeviceProxy) DeleteKey(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyMintDevice, MethodIKeyMintDeviceDeleteKey)
-	_compiledDescs := []string{
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if keyBlob == nil {
 			_data.WriteInt32(0)
 		} else {
 			_data.WriteByteArray(keyBlob)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceDeleteKey, _di, _err)
 				}
 			case 0:
@@ -706,13 +691,7 @@ func (p *KeyMintDeviceProxy) DeleteKey(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceDeleteKey, TransactionIKeyMintDeviceDeleteKey)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintDevice, MethodIKeyMintDeviceDeleteKey, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -738,6 +717,14 @@ func (p *KeyMintDeviceProxy) DeleteKey(
 func (p *KeyMintDeviceProxy) DeleteAllKeys(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceDeleteAllKeys, binder.MethodMetadata{Code: TransactionIKeyMintDeviceDeleteAllKeys, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceDeleteAllKeys, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceDeleteAllKeys, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -745,13 +732,18 @@ func (p *KeyMintDeviceProxy) DeleteAllKeys(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceDeleteAllKeys, TransactionIKeyMintDeviceDeleteAllKeys)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintDevice, MethodIKeyMintDeviceDeleteAllKeys, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceDeleteAllKeys, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -777,6 +769,14 @@ func (p *KeyMintDeviceProxy) DeleteAllKeys(
 func (p *KeyMintDeviceProxy) DestroyAttestationIds(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceDestroyAttestationIds, binder.MethodMetadata{Code: TransactionIKeyMintDeviceDestroyAttestationIds, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceDestroyAttestationIds, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceDestroyAttestationIds, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -784,13 +784,18 @@ func (p *KeyMintDeviceProxy) DestroyAttestationIds(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceDestroyAttestationIds, TransactionIKeyMintDeviceDestroyAttestationIds)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintDevice, MethodIKeyMintDeviceDestroyAttestationIds, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceDestroyAttestationIds, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -820,27 +825,27 @@ func (p *KeyMintDeviceProxy) Begin(
 	params []KeyParameter,
 	authToken *HardwareAuthToken,
 ) (_result BeginResult, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceBegin, binder.MethodMetadata{Code: TransactionIKeyMintDeviceBegin, Signature: []string{"I", "[B", "[Landroid/hardware/security/keymint/KeyParameter;", "Landroid/hardware/security/keymint/HardwareAuthToken;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceBegin, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "[B", "[Landroid/hardware/security/keymint/KeyParameter;", "Landroid/hardware/security/keymint/HardwareAuthToken;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceBegin, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceBegin, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyMintDevice, MethodIKeyMintDeviceBegin)
-	_compiledDescs := []string{
-		"I",
-		"[B",
-		"[Landroid/hardware/security/keymint/KeyParameter;",
-		"Landroid/hardware/security/keymint/HardwareAuthToken;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(purpose))
 		if keyBlob == nil {
 			_data.WriteInt32(0)
@@ -865,11 +870,10 @@ func (p *KeyMintDeviceProxy) Begin(
 			_data.WriteInt32(0)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceBegin, _di, _err)
 				}
 			case 0:
@@ -902,13 +906,7 @@ func (p *KeyMintDeviceProxy) Begin(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceBegin, TransactionIKeyMintDeviceBegin)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintDevice, MethodIKeyMintDeviceBegin, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -954,6 +952,14 @@ func (p *KeyMintDeviceProxy) DeviceLocked(
 	passwordOnly bool,
 	timestampToken *secureclock.TimeStampToken,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceDeviceLocked, binder.MethodMetadata{Code: TransactionIKeyMintDeviceDeviceLocked, Signature: []string{"Z", "Landroid/hardware/security/secureclock/TimeStampToken;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceDeviceLocked, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "Landroid/hardware/security/secureclock/TimeStampToken;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceDeviceLocked, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -961,13 +967,7 @@ func (p *KeyMintDeviceProxy) DeviceLocked(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyMintDevice, MethodIKeyMintDeviceDeviceLocked)
-	_compiledDescs := []string{
-		"Z",
-		"Landroid/hardware/security/secureclock/TimeStampToken;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(passwordOnly)
 		if timestampToken != nil {
 			_data.WriteInt32(1)
@@ -978,11 +978,10 @@ func (p *KeyMintDeviceProxy) DeviceLocked(
 			_data.WriteInt32(0)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceDeviceLocked, _di, _err)
 				}
 			case 0:
@@ -999,13 +998,7 @@ func (p *KeyMintDeviceProxy) DeviceLocked(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceDeviceLocked, TransactionIKeyMintDeviceDeviceLocked)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintDevice, MethodIKeyMintDeviceDeviceLocked, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1031,6 +1024,14 @@ func (p *KeyMintDeviceProxy) DeviceLocked(
 func (p *KeyMintDeviceProxy) EarlyBootEnded(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceEarlyBootEnded, binder.MethodMetadata{Code: TransactionIKeyMintDeviceEarlyBootEnded, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceEarlyBootEnded, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceEarlyBootEnded, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1038,13 +1039,18 @@ func (p *KeyMintDeviceProxy) EarlyBootEnded(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceEarlyBootEnded, TransactionIKeyMintDeviceEarlyBootEnded)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintDevice, MethodIKeyMintDeviceEarlyBootEnded, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceEarlyBootEnded, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1071,6 +1077,14 @@ func (p *KeyMintDeviceProxy) ConvertStorageKeyToEphemeral(
 	ctx context.Context,
 	storageKeyBlob []byte,
 ) (_result []byte, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceConvertStorageKeyToEphemeral, binder.MethodMetadata{Code: TransactionIKeyMintDeviceConvertStorageKeyToEphemeral, Signature: []string{"[B"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceConvertStorageKeyToEphemeral, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceConvertStorageKeyToEphemeral, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1078,23 +1092,17 @@ func (p *KeyMintDeviceProxy) ConvertStorageKeyToEphemeral(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyMintDevice, MethodIKeyMintDeviceConvertStorageKeyToEphemeral)
-	_compiledDescs := []string{
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if storageKeyBlob == nil {
 			_data.WriteInt32(0)
 		} else {
 			_data.WriteByteArray(storageKeyBlob)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceConvertStorageKeyToEphemeral, _di, _err)
 				}
 			case 0:
@@ -1106,13 +1114,7 @@ func (p *KeyMintDeviceProxy) ConvertStorageKeyToEphemeral(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceConvertStorageKeyToEphemeral, TransactionIKeyMintDeviceConvertStorageKeyToEphemeral)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintDevice, MethodIKeyMintDeviceConvertStorageKeyToEphemeral, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1146,6 +1148,14 @@ func (p *KeyMintDeviceProxy) GetKeyCharacteristics(
 	appId []byte,
 	appData []byte,
 ) (_result []KeyCharacteristics, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceGetKeyCharacteristics, binder.MethodMetadata{Code: TransactionIKeyMintDeviceGetKeyCharacteristics, Signature: []string{"[B", "[B", "[B"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGetKeyCharacteristics, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "[B", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGetKeyCharacteristics, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1153,14 +1163,7 @@ func (p *KeyMintDeviceProxy) GetKeyCharacteristics(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyMintDevice, MethodIKeyMintDeviceGetKeyCharacteristics)
-	_compiledDescs := []string{
-		"[B",
-		"[B",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if keyBlob == nil {
 			_data.WriteInt32(0)
 		} else {
@@ -1177,11 +1180,10 @@ func (p *KeyMintDeviceProxy) GetKeyCharacteristics(
 			_data.WriteByteArray(appData)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGetKeyCharacteristics, _di, _err)
 				}
 			case 0:
@@ -1205,13 +1207,7 @@ func (p *KeyMintDeviceProxy) GetKeyCharacteristics(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceGetKeyCharacteristics, TransactionIKeyMintDeviceGetKeyCharacteristics)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintDevice, MethodIKeyMintDeviceGetKeyCharacteristics, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1260,6 +1256,14 @@ func (p *KeyMintDeviceProxy) GetKeyCharacteristics(
 func (p *KeyMintDeviceProxy) GetRootOfTrustChallenge(
 	ctx context.Context,
 ) (_result []byte, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceGetRootOfTrustChallenge, binder.MethodMetadata{Code: TransactionIKeyMintDeviceGetRootOfTrustChallenge, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGetRootOfTrustChallenge, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGetRootOfTrustChallenge, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1267,13 +1271,18 @@ func (p *KeyMintDeviceProxy) GetRootOfTrustChallenge(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceGetRootOfTrustChallenge, TransactionIKeyMintDeviceGetRootOfTrustChallenge)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintDevice, MethodIKeyMintDeviceGetRootOfTrustChallenge, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGetRootOfTrustChallenge, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1305,6 +1314,14 @@ func (p *KeyMintDeviceProxy) GetRootOfTrust(
 	ctx context.Context,
 	challenge []byte,
 ) (_result []byte, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceGetRootOfTrust, binder.MethodMetadata{Code: TransactionIKeyMintDeviceGetRootOfTrust, Signature: []string{"[B"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGetRootOfTrust, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGetRootOfTrust, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1312,23 +1329,17 @@ func (p *KeyMintDeviceProxy) GetRootOfTrust(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyMintDevice, MethodIKeyMintDeviceGetRootOfTrust)
-	_compiledDescs := []string{
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if challenge == nil {
 			_data.WriteInt32(0)
 		} else {
 			_data.WriteByteArray(challenge)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceGetRootOfTrust, _di, _err)
 				}
 			case 0:
@@ -1340,13 +1351,7 @@ func (p *KeyMintDeviceProxy) GetRootOfTrust(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceGetRootOfTrust, TransactionIKeyMintDeviceGetRootOfTrust)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintDevice, MethodIKeyMintDeviceGetRootOfTrust, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1378,6 +1383,14 @@ func (p *KeyMintDeviceProxy) SendRootOfTrust(
 	ctx context.Context,
 	rootOfTrust []byte,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceSendRootOfTrust, binder.MethodMetadata{Code: TransactionIKeyMintDeviceSendRootOfTrust, Signature: []string{"[B"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceSendRootOfTrust, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceSendRootOfTrust, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1385,23 +1398,17 @@ func (p *KeyMintDeviceProxy) SendRootOfTrust(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyMintDevice, MethodIKeyMintDeviceSendRootOfTrust)
-	_compiledDescs := []string{
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if rootOfTrust == nil {
 			_data.WriteInt32(0)
 		} else {
 			_data.WriteByteArray(rootOfTrust)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyMintDevice+"."+MethodIKeyMintDeviceSendRootOfTrust, _di, _err)
 				}
 			case 0:
@@ -1413,13 +1420,7 @@ func (p *KeyMintDeviceProxy) SendRootOfTrust(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeyMintDevice, MethodIKeyMintDeviceSendRootOfTrust, TransactionIKeyMintDeviceSendRootOfTrust)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyMintDevice, MethodIKeyMintDeviceSendRootOfTrust, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1450,9 +1451,63 @@ type KeyMintDeviceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*KeyMintDeviceStub)(nil)
+var _ binder.MethodResolver = (*KeyMintDeviceStub)(nil)
 
 func (s *KeyMintDeviceStub) Descriptor() string {
 	return DescriptorIKeyMintDevice
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*KeyMintDeviceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIKeyMintDevice {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIKeyMintDevice, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIKeyMintDeviceGetHardwareInfo:
+		return binder.MethodMetadata{Code: TransactionIKeyMintDeviceGetHardwareInfo, Signature: []string{}}, nil
+	case MethodIKeyMintDeviceAddRngEntropy:
+		return binder.MethodMetadata{Code: TransactionIKeyMintDeviceAddRngEntropy, Signature: []string{"[B"}}, nil
+	case MethodIKeyMintDeviceGenerateKey:
+		return binder.MethodMetadata{Code: TransactionIKeyMintDeviceGenerateKey, Signature: []string{"[Landroid/hardware/security/keymint/KeyParameter;", "Landroid/hardware/security/keymint/AttestationKey;"}}, nil
+	case MethodIKeyMintDeviceImportKey:
+		return binder.MethodMetadata{Code: TransactionIKeyMintDeviceImportKey, Signature: []string{"[Landroid/hardware/security/keymint/KeyParameter;", "I", "[B", "Landroid/hardware/security/keymint/AttestationKey;"}}, nil
+	case MethodIKeyMintDeviceImportWrappedKey:
+		return binder.MethodMetadata{Code: TransactionIKeyMintDeviceImportWrappedKey, Signature: []string{"[B", "[B", "[B", "[Landroid/hardware/security/keymint/KeyParameter;", "J", "J"}}, nil
+	case MethodIKeyMintDeviceUpgradeKey:
+		return binder.MethodMetadata{Code: TransactionIKeyMintDeviceUpgradeKey, Signature: []string{"[B", "[Landroid/hardware/security/keymint/KeyParameter;"}}, nil
+	case MethodIKeyMintDeviceDeleteKey:
+		return binder.MethodMetadata{Code: TransactionIKeyMintDeviceDeleteKey, Signature: []string{"[B"}}, nil
+	case MethodIKeyMintDeviceDeleteAllKeys:
+		return binder.MethodMetadata{Code: TransactionIKeyMintDeviceDeleteAllKeys, Signature: []string{}}, nil
+	case MethodIKeyMintDeviceDestroyAttestationIds:
+		return binder.MethodMetadata{Code: TransactionIKeyMintDeviceDestroyAttestationIds, Signature: []string{}}, nil
+	case MethodIKeyMintDeviceBegin:
+		return binder.MethodMetadata{Code: TransactionIKeyMintDeviceBegin, Signature: []string{"I", "[B", "[Landroid/hardware/security/keymint/KeyParameter;", "Landroid/hardware/security/keymint/HardwareAuthToken;"}}, nil
+	case MethodIKeyMintDeviceDeviceLocked:
+		return binder.MethodMetadata{Code: TransactionIKeyMintDeviceDeviceLocked, Signature: []string{"Z", "Landroid/hardware/security/secureclock/TimeStampToken;"}}, nil
+	case MethodIKeyMintDeviceEarlyBootEnded:
+		return binder.MethodMetadata{Code: TransactionIKeyMintDeviceEarlyBootEnded, Signature: []string{}}, nil
+	case MethodIKeyMintDeviceConvertStorageKeyToEphemeral:
+		return binder.MethodMetadata{Code: TransactionIKeyMintDeviceConvertStorageKeyToEphemeral, Signature: []string{"[B"}}, nil
+	case MethodIKeyMintDeviceGetKeyCharacteristics:
+		return binder.MethodMetadata{Code: TransactionIKeyMintDeviceGetKeyCharacteristics, Signature: []string{"[B", "[B", "[B"}}, nil
+	case MethodIKeyMintDeviceGetRootOfTrustChallenge:
+		return binder.MethodMetadata{Code: TransactionIKeyMintDeviceGetRootOfTrustChallenge, Signature: []string{}}, nil
+	case MethodIKeyMintDeviceGetRootOfTrust:
+		return binder.MethodMetadata{Code: TransactionIKeyMintDeviceGetRootOfTrust, Signature: []string{"[B"}}, nil
+	case MethodIKeyMintDeviceSendRootOfTrust:
+		return binder.MethodMetadata{Code: TransactionIKeyMintDeviceSendRootOfTrust, Signature: []string{"[B"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *KeyMintDeviceStub) OnTransaction(

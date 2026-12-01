@@ -54,35 +54,36 @@ func (p *QualifiedNetworksServiceProxy) CreateNetworkAvailabilityProvider(
 	slotId int32,
 	callback IQualifiedNetworksServiceCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIQualifiedNetworksService, MethodIQualifiedNetworksServiceCreateNetworkAvailabilityProvider)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIQualifiedNetworksService+"."+MethodIQualifiedNetworksServiceCreateNetworkAvailabilityProvider, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/telephony/data/IQualifiedNetworksServiceCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIQualifiedNetworksService+"."+MethodIQualifiedNetworksServiceCreateNetworkAvailabilityProvider, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQualifiedNetworksService+"."+MethodIQualifiedNetworksServiceCreateNetworkAvailabilityProvider, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIQualifiedNetworksService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIQualifiedNetworksService, MethodIQualifiedNetworksServiceCreateNetworkAvailabilityProvider)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/telephony/data/IQualifiedNetworksServiceCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(slotId)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIQualifiedNetworksService+"."+MethodIQualifiedNetworksServiceCreateNetworkAvailabilityProvider, _di, _err)
 				}
 			case 0:
@@ -94,13 +95,7 @@ func (p *QualifiedNetworksServiceProxy) CreateNetworkAvailabilityProvider(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQualifiedNetworksService, MethodIQualifiedNetworksServiceCreateNetworkAvailabilityProvider)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQualifiedNetworksService, MethodIQualifiedNetworksServiceCreateNetworkAvailabilityProvider, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -116,6 +111,14 @@ func (p *QualifiedNetworksServiceProxy) RemoveNetworkAvailabilityProvider(
 	ctx context.Context,
 	slotId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIQualifiedNetworksService, MethodIQualifiedNetworksServiceRemoveNetworkAvailabilityProvider)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIQualifiedNetworksService+"."+MethodIQualifiedNetworksServiceRemoveNetworkAvailabilityProvider, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIQualifiedNetworksService+"."+MethodIQualifiedNetworksServiceRemoveNetworkAvailabilityProvider, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -123,19 +126,13 @@ func (p *QualifiedNetworksServiceProxy) RemoveNetworkAvailabilityProvider(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIQualifiedNetworksService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIQualifiedNetworksService, MethodIQualifiedNetworksServiceRemoveNetworkAvailabilityProvider)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(slotId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIQualifiedNetworksService+"."+MethodIQualifiedNetworksServiceRemoveNetworkAvailabilityProvider, _di, _err)
 				}
 			case 0:
@@ -143,13 +140,7 @@ func (p *QualifiedNetworksServiceProxy) RemoveNetworkAvailabilityProvider(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQualifiedNetworksService, MethodIQualifiedNetworksServiceRemoveNetworkAvailabilityProvider)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQualifiedNetworksService, MethodIQualifiedNetworksServiceRemoveNetworkAvailabilityProvider, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -166,6 +157,14 @@ func (p *QualifiedNetworksServiceProxy) ReportThrottleStatusChanged(
 	slotId int32,
 	statuses []ThrottleStatus,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIQualifiedNetworksService, MethodIQualifiedNetworksServiceReportThrottleStatusChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIQualifiedNetworksService+"."+MethodIQualifiedNetworksServiceReportThrottleStatusChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIQualifiedNetworksService+"."+MethodIQualifiedNetworksServiceReportThrottleStatusChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -173,13 +172,7 @@ func (p *QualifiedNetworksServiceProxy) ReportThrottleStatusChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIQualifiedNetworksService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIQualifiedNetworksService, MethodIQualifiedNetworksServiceReportThrottleStatusChanged)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(slotId)
 		if statuses == nil {
 			_data.WriteInt32(-1)
@@ -193,11 +186,10 @@ func (p *QualifiedNetworksServiceProxy) ReportThrottleStatusChanged(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIQualifiedNetworksService+"."+MethodIQualifiedNetworksServiceReportThrottleStatusChanged, _di, _err)
 				}
 			case 0:
@@ -217,13 +209,7 @@ func (p *QualifiedNetworksServiceProxy) ReportThrottleStatusChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQualifiedNetworksService, MethodIQualifiedNetworksServiceReportThrottleStatusChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQualifiedNetworksService, MethodIQualifiedNetworksServiceReportThrottleStatusChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -240,6 +226,14 @@ func (p *QualifiedNetworksServiceProxy) ReportEmergencyDataNetworkPreferredTrans
 	slotId int32,
 	transportType int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIQualifiedNetworksService, MethodIQualifiedNetworksServiceReportEmergencyDataNetworkPreferredTransportChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIQualifiedNetworksService+"."+MethodIQualifiedNetworksServiceReportEmergencyDataNetworkPreferredTransportChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIQualifiedNetworksService+"."+MethodIQualifiedNetworksServiceReportEmergencyDataNetworkPreferredTransportChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -247,21 +241,14 @@ func (p *QualifiedNetworksServiceProxy) ReportEmergencyDataNetworkPreferredTrans
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIQualifiedNetworksService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIQualifiedNetworksService, MethodIQualifiedNetworksServiceReportEmergencyDataNetworkPreferredTransportChanged)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(slotId)
 		_data.WriteInt32(transportType)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIQualifiedNetworksService+"."+MethodIQualifiedNetworksServiceReportEmergencyDataNetworkPreferredTransportChanged, _di, _err)
 				}
 			case 0:
@@ -271,13 +258,7 @@ func (p *QualifiedNetworksServiceProxy) ReportEmergencyDataNetworkPreferredTrans
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQualifiedNetworksService, MethodIQualifiedNetworksServiceReportEmergencyDataNetworkPreferredTransportChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQualifiedNetworksService, MethodIQualifiedNetworksServiceReportEmergencyDataNetworkPreferredTransportChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -297,9 +278,37 @@ type QualifiedNetworksServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*QualifiedNetworksServiceStub)(nil)
+var _ binder.MethodResolver = (*QualifiedNetworksServiceStub)(nil)
 
 func (s *QualifiedNetworksServiceStub) Descriptor() string {
 	return DescriptorIQualifiedNetworksService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*QualifiedNetworksServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIQualifiedNetworksService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIQualifiedNetworksService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIQualifiedNetworksServiceCreateNetworkAvailabilityProvider:
+		return binder.MethodMetadata{Code: TransactionIQualifiedNetworksServiceCreateNetworkAvailabilityProvider, Signature: []string{"I", "Landroid/telephony/data/IQualifiedNetworksServiceCallback;"}}, nil
+	case MethodIQualifiedNetworksServiceRemoveNetworkAvailabilityProvider:
+		return binder.MethodMetadata{Code: TransactionIQualifiedNetworksServiceRemoveNetworkAvailabilityProvider, Signature: []string{"I"}}, nil
+	case MethodIQualifiedNetworksServiceReportThrottleStatusChanged:
+		return binder.MethodMetadata{Code: TransactionIQualifiedNetworksServiceReportThrottleStatusChanged, Signature: []string{"I", "Ljava/util/List;"}}, nil
+	case MethodIQualifiedNetworksServiceReportEmergencyDataNetworkPreferredTransportChanged:
+		return binder.MethodMetadata{Code: TransactionIQualifiedNetworksServiceReportEmergencyDataNetworkPreferredTransportChanged, Signature: []string{"I", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *QualifiedNetworksServiceStub) OnTransaction(

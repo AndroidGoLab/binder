@@ -59,6 +59,14 @@ func (p *TranscodingClientProxy) SubmitRequest(
 	ctx context.Context,
 	request TranscodingRequestParcel,
 ) (_result bool, _outSession TranscodingSessionParcel, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITranscodingClient, MethodITranscodingClientSubmitRequest)
+	if _err != nil {
+		return _result, _outSession, fmt.Errorf("resolving %s: %w", DescriptorITranscodingClient+"."+MethodITranscodingClientSubmitRequest, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/TranscodingRequestParcel;", "Landroid/media/TranscodingSessionParcel;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, _outSession, fmt.Errorf("%s: %w", DescriptorITranscodingClient+"."+MethodITranscodingClientSubmitRequest, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -66,23 +74,16 @@ func (p *TranscodingClientProxy) SubmitRequest(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITranscodingClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITranscodingClient, MethodITranscodingClientSubmitRequest)
-	_compiledDescs := []string{
-		"Landroid/media/TranscodingRequestParcel;",
-		"Landroid/media/TranscodingSessionParcel;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _outSession, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, _outSession, fmt.Errorf("%s: device parameter %d: %w", DescriptorITranscodingClient+"."+MethodITranscodingClientSubmitRequest, _di, _err)
 				}
 			case 0:
@@ -94,13 +95,7 @@ func (p *TranscodingClientProxy) SubmitRequest(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranscodingClient, MethodITranscodingClientSubmitRequest)
-	if _err != nil {
-		return _result, _outSession, fmt.Errorf("resolving %s.%s: %w", DescriptorITranscodingClient, MethodITranscodingClientSubmitRequest, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -162,6 +157,14 @@ func (p *TranscodingClientProxy) CancelSession(
 	ctx context.Context,
 	sessionId int32,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITranscodingClient, MethodITranscodingClientCancelSession)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorITranscodingClient+"."+MethodITranscodingClientCancelSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorITranscodingClient+"."+MethodITranscodingClientCancelSession, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -169,19 +172,13 @@ func (p *TranscodingClientProxy) CancelSession(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITranscodingClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITranscodingClient, MethodITranscodingClientCancelSession)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(sessionId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITranscodingClient+"."+MethodITranscodingClientCancelSession, _di, _err)
 				}
 			case 0:
@@ -189,13 +186,7 @@ func (p *TranscodingClientProxy) CancelSession(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranscodingClient, MethodITranscodingClientCancelSession)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITranscodingClient, MethodITranscodingClientCancelSession, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -227,6 +218,14 @@ func (p *TranscodingClientProxy) GetSessionWithId(
 	ctx context.Context,
 	sessionId int32,
 ) (_result bool, _outSession TranscodingSessionParcel, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITranscodingClient, MethodITranscodingClientGetSessionWithId)
+	if _err != nil {
+		return _result, _outSession, fmt.Errorf("resolving %s: %w", DescriptorITranscodingClient+"."+MethodITranscodingClientGetSessionWithId, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/media/TranscodingSessionParcel;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, _outSession, fmt.Errorf("%s: %w", DescriptorITranscodingClient+"."+MethodITranscodingClientGetSessionWithId, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -234,20 +233,13 @@ func (p *TranscodingClientProxy) GetSessionWithId(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITranscodingClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITranscodingClient, MethodITranscodingClientGetSessionWithId)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/media/TranscodingSessionParcel;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(sessionId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, _outSession, fmt.Errorf("%s: device parameter %d: %w", DescriptorITranscodingClient+"."+MethodITranscodingClientGetSessionWithId, _di, _err)
 				}
 			case 0:
@@ -256,13 +248,7 @@ func (p *TranscodingClientProxy) GetSessionWithId(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranscodingClient, MethodITranscodingClientGetSessionWithId)
-	if _err != nil {
-		return _result, _outSession, fmt.Errorf("resolving %s.%s: %w", DescriptorITranscodingClient, MethodITranscodingClientGetSessionWithId, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -325,6 +311,14 @@ func (p *TranscodingClientProxy) AddClientUid(
 	sessionId int32,
 	clientUid int32,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITranscodingClient, MethodITranscodingClientAddClientUid)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorITranscodingClient+"."+MethodITranscodingClientAddClientUid, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorITranscodingClient+"."+MethodITranscodingClientAddClientUid, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -332,21 +326,14 @@ func (p *TranscodingClientProxy) AddClientUid(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITranscodingClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITranscodingClient, MethodITranscodingClientAddClientUid)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(sessionId)
 		_data.WriteInt32(clientUid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITranscodingClient+"."+MethodITranscodingClientAddClientUid, _di, _err)
 				}
 			case 0:
@@ -356,13 +343,7 @@ func (p *TranscodingClientProxy) AddClientUid(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranscodingClient, MethodITranscodingClientAddClientUid)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITranscodingClient, MethodITranscodingClientAddClientUid, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -394,6 +375,14 @@ func (p *TranscodingClientProxy) GetClientUids(
 	ctx context.Context,
 	sessionId int32,
 ) (_result []int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITranscodingClient, MethodITranscodingClientGetClientUids)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorITranscodingClient+"."+MethodITranscodingClientGetClientUids, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorITranscodingClient+"."+MethodITranscodingClientGetClientUids, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -401,19 +390,13 @@ func (p *TranscodingClientProxy) GetClientUids(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITranscodingClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITranscodingClient, MethodITranscodingClientGetClientUids)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(sessionId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITranscodingClient+"."+MethodITranscodingClientGetClientUids, _di, _err)
 				}
 			case 0:
@@ -421,13 +404,7 @@ func (p *TranscodingClientProxy) GetClientUids(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranscodingClient, MethodITranscodingClientGetClientUids)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITranscodingClient, MethodITranscodingClientGetClientUids, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -471,6 +448,14 @@ func (p *TranscodingClientProxy) GetClientUids(
 func (p *TranscodingClientProxy) Unregister(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITranscodingClient, MethodITranscodingClientUnregister)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITranscodingClient+"."+MethodITranscodingClientUnregister, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITranscodingClient+"."+MethodITranscodingClientUnregister, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -478,13 +463,18 @@ func (p *TranscodingClientProxy) Unregister(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITranscodingClient)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITranscodingClient, MethodITranscodingClientUnregister)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITranscodingClient, MethodITranscodingClientUnregister, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITranscodingClient+"."+MethodITranscodingClientUnregister, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -515,9 +505,41 @@ type TranscodingClientStub struct {
 }
 
 var _ binder.TransactionReceiver = (*TranscodingClientStub)(nil)
+var _ binder.MethodResolver = (*TranscodingClientStub)(nil)
 
 func (s *TranscodingClientStub) Descriptor() string {
 	return DescriptorITranscodingClient
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*TranscodingClientStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorITranscodingClient {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorITranscodingClient, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodITranscodingClientSubmitRequest:
+		return binder.MethodMetadata{Code: TransactionITranscodingClientSubmitRequest, Signature: []string{"Landroid/media/TranscodingRequestParcel;", "Landroid/media/TranscodingSessionParcel;"}}, nil
+	case MethodITranscodingClientCancelSession:
+		return binder.MethodMetadata{Code: TransactionITranscodingClientCancelSession, Signature: []string{"I"}}, nil
+	case MethodITranscodingClientGetSessionWithId:
+		return binder.MethodMetadata{Code: TransactionITranscodingClientGetSessionWithId, Signature: []string{"I", "Landroid/media/TranscodingSessionParcel;"}}, nil
+	case MethodITranscodingClientAddClientUid:
+		return binder.MethodMetadata{Code: TransactionITranscodingClientAddClientUid, Signature: []string{"I", "I"}}, nil
+	case MethodITranscodingClientGetClientUids:
+		return binder.MethodMetadata{Code: TransactionITranscodingClientGetClientUids, Signature: []string{"I"}}, nil
+	case MethodITranscodingClientUnregister:
+		return binder.MethodMetadata{Code: TransactionITranscodingClientUnregister, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *TranscodingClientStub) OnTransaction(

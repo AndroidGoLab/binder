@@ -46,6 +46,14 @@ func (p *DirectReportChannelProxy) Configure(
 	sensorHandle int32,
 	rate sensors.ISensorsRateLevel,
 ) (_result int32, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDirectReportChannel, MethodIDirectReportChannelConfigure, binder.MethodMetadata{Code: TransactionIDirectReportChannelConfigure, Signature: []string{"I", "I"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDirectReportChannel+"."+MethodIDirectReportChannelConfigure, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDirectReportChannel+"."+MethodIDirectReportChannelConfigure, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -53,21 +61,14 @@ func (p *DirectReportChannelProxy) Configure(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDirectReportChannel)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDirectReportChannel, MethodIDirectReportChannelConfigure)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(sensorHandle)
 		_data.WriteInt32(int32(rate))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDirectReportChannel+"."+MethodIDirectReportChannelConfigure, _di, _err)
 				}
 			case 0:
@@ -77,13 +78,7 @@ func (p *DirectReportChannelProxy) Configure(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDirectReportChannel, MethodIDirectReportChannelConfigure, TransactionIDirectReportChannelConfigure)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDirectReportChannel, MethodIDirectReportChannelConfigure, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -119,9 +114,31 @@ type DirectReportChannelStub struct {
 }
 
 var _ binder.TransactionReceiver = (*DirectReportChannelStub)(nil)
+var _ binder.MethodResolver = (*DirectReportChannelStub)(nil)
 
 func (s *DirectReportChannelStub) Descriptor() string {
 	return DescriptorIDirectReportChannel
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*DirectReportChannelStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIDirectReportChannel {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIDirectReportChannel, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIDirectReportChannelConfigure:
+		return binder.MethodMetadata{Code: TransactionIDirectReportChannelConfigure, Signature: []string{"I", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *DirectReportChannelStub) OnTransaction(

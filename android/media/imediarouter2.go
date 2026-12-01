@@ -61,25 +61,27 @@ func (p *MediaRouter2Proxy) NotifyRouterRegistered(
 	currentRoutes []MediaRoute2Info,
 	currentSystemSessionInfo RoutingSessionInfo,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaRouter2, MethodIMediaRouter2NotifyRouterRegistered)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMediaRouter2+"."+MethodIMediaRouter2NotifyRouterRegistered, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;", "Landroid/media/RoutingSessionInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMediaRouter2+"."+MethodIMediaRouter2NotifyRouterRegistered, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouter2+"."+MethodIMediaRouter2NotifyRouterRegistered, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIMediaRouter2)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouter2, MethodIMediaRouter2NotifyRouterRegistered)
-	_compiledDescs := []string{
-		"Ljava/util/List;",
-		"Landroid/media/RoutingSessionInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if currentRoutes == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -96,11 +98,10 @@ func (p *MediaRouter2Proxy) NotifyRouterRegistered(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaRouter2+"."+MethodIMediaRouter2NotifyRouterRegistered, _di, _err)
 				}
 			case 0:
@@ -123,13 +124,7 @@ func (p *MediaRouter2Proxy) NotifyRouterRegistered(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouter2, MethodIMediaRouter2NotifyRouterRegistered)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouter2, MethodIMediaRouter2NotifyRouterRegistered, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -145,24 +140,27 @@ func (p *MediaRouter2Proxy) NotifyRoutesUpdated(
 	ctx context.Context,
 	routes []MediaRoute2Info,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaRouter2, MethodIMediaRouter2NotifyRoutesUpdated)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMediaRouter2+"."+MethodIMediaRouter2NotifyRoutesUpdated, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMediaRouter2+"."+MethodIMediaRouter2NotifyRoutesUpdated, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouter2+"."+MethodIMediaRouter2NotifyRoutesUpdated, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIMediaRouter2)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouter2, MethodIMediaRouter2NotifyRoutesUpdated)
-	_compiledDescs := []string{
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if routes == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -175,11 +173,10 @@ func (p *MediaRouter2Proxy) NotifyRoutesUpdated(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaRouter2+"."+MethodIMediaRouter2NotifyRoutesUpdated, _di, _err)
 				}
 			case 0:
@@ -197,13 +194,7 @@ func (p *MediaRouter2Proxy) NotifyRoutesUpdated(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouter2, MethodIMediaRouter2NotifyRoutesUpdated)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouter2, MethodIMediaRouter2NotifyRoutesUpdated, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -220,6 +211,14 @@ func (p *MediaRouter2Proxy) NotifySessionCreated(
 	requestId int32,
 	sessionInfo *RoutingSessionInfo,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaRouter2, MethodIMediaRouter2NotifySessionCreated)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMediaRouter2+"."+MethodIMediaRouter2NotifySessionCreated, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/media/RoutingSessionInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMediaRouter2+"."+MethodIMediaRouter2NotifySessionCreated, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -227,13 +226,7 @@ func (p *MediaRouter2Proxy) NotifySessionCreated(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaRouter2)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouter2, MethodIMediaRouter2NotifySessionCreated)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/media/RoutingSessionInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(requestId)
 		if sessionInfo != nil {
 			_data.WriteInt32(1)
@@ -244,11 +237,10 @@ func (p *MediaRouter2Proxy) NotifySessionCreated(
 			_data.WriteInt32(0)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaRouter2+"."+MethodIMediaRouter2NotifySessionCreated, _di, _err)
 				}
 			case 0:
@@ -265,13 +257,7 @@ func (p *MediaRouter2Proxy) NotifySessionCreated(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouter2, MethodIMediaRouter2NotifySessionCreated)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouter2, MethodIMediaRouter2NotifySessionCreated, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -287,6 +273,14 @@ func (p *MediaRouter2Proxy) NotifySessionInfoChanged(
 	ctx context.Context,
 	sessionInfo RoutingSessionInfo,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaRouter2, MethodIMediaRouter2NotifySessionInfoChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMediaRouter2+"."+MethodIMediaRouter2NotifySessionInfoChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/RoutingSessionInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMediaRouter2+"."+MethodIMediaRouter2NotifySessionInfoChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -294,22 +288,16 @@ func (p *MediaRouter2Proxy) NotifySessionInfoChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaRouter2)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouter2, MethodIMediaRouter2NotifySessionInfoChanged)
-	_compiledDescs := []string{
-		"Landroid/media/RoutingSessionInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaRouter2+"."+MethodIMediaRouter2NotifySessionInfoChanged, _di, _err)
 				}
 			case 0:
@@ -320,13 +308,7 @@ func (p *MediaRouter2Proxy) NotifySessionInfoChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouter2, MethodIMediaRouter2NotifySessionInfoChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouter2, MethodIMediaRouter2NotifySessionInfoChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -342,6 +324,14 @@ func (p *MediaRouter2Proxy) NotifySessionReleased(
 	ctx context.Context,
 	sessionInfo RoutingSessionInfo,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaRouter2, MethodIMediaRouter2NotifySessionReleased)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMediaRouter2+"."+MethodIMediaRouter2NotifySessionReleased, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/RoutingSessionInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMediaRouter2+"."+MethodIMediaRouter2NotifySessionReleased, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -349,22 +339,16 @@ func (p *MediaRouter2Proxy) NotifySessionReleased(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaRouter2)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouter2, MethodIMediaRouter2NotifySessionReleased)
-	_compiledDescs := []string{
-		"Landroid/media/RoutingSessionInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaRouter2+"."+MethodIMediaRouter2NotifySessionReleased, _di, _err)
 				}
 			case 0:
@@ -375,13 +359,7 @@ func (p *MediaRouter2Proxy) NotifySessionReleased(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouter2, MethodIMediaRouter2NotifySessionReleased)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouter2, MethodIMediaRouter2NotifySessionReleased, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -401,28 +379,27 @@ func (p *MediaRouter2Proxy) RequestCreateSessionByManager(
 	transferInitiatorUserHandle os.UserHandle,
 	transferInitiatorPackageName string,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaRouter2, MethodIMediaRouter2RequestCreateSessionByManager)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMediaRouter2+"."+MethodIMediaRouter2RequestCreateSessionByManager, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "Landroid/media/RoutingSessionInfo;", "Landroid/media/MediaRoute2Info;", "Landroid/os/UserHandle;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMediaRouter2+"."+MethodIMediaRouter2RequestCreateSessionByManager, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMediaRouter2+"."+MethodIMediaRouter2RequestCreateSessionByManager, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIMediaRouter2)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouter2, MethodIMediaRouter2RequestCreateSessionByManager)
-	_compiledDescs := []string{
-		"J",
-		"Landroid/media/RoutingSessionInfo;",
-		"Landroid/media/MediaRoute2Info;",
-		"Landroid/os/UserHandle;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(uniqueRequestId)
 		_data.WriteInt32(1)
 		if _err := oldSession.MarshalParcel(ctx, _data); _err != nil {
@@ -438,11 +415,10 @@ func (p *MediaRouter2Proxy) RequestCreateSessionByManager(
 		}
 		_data.WriteString16(transferInitiatorPackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaRouter2+"."+MethodIMediaRouter2RequestCreateSessionByManager, _di, _err)
 				}
 			case 0:
@@ -467,13 +443,7 @@ func (p *MediaRouter2Proxy) RequestCreateSessionByManager(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaRouter2, MethodIMediaRouter2RequestCreateSessionByManager)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaRouter2, MethodIMediaRouter2RequestCreateSessionByManager, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -493,9 +463,41 @@ type MediaRouter2Stub struct {
 }
 
 var _ binder.TransactionReceiver = (*MediaRouter2Stub)(nil)
+var _ binder.MethodResolver = (*MediaRouter2Stub)(nil)
 
 func (s *MediaRouter2Stub) Descriptor() string {
 	return DescriptorIMediaRouter2
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*MediaRouter2Stub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIMediaRouter2 {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIMediaRouter2, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIMediaRouter2NotifyRouterRegistered:
+		return binder.MethodMetadata{Code: TransactionIMediaRouter2NotifyRouterRegistered, Signature: []string{"Ljava/util/List;", "Landroid/media/RoutingSessionInfo;"}}, nil
+	case MethodIMediaRouter2NotifyRoutesUpdated:
+		return binder.MethodMetadata{Code: TransactionIMediaRouter2NotifyRoutesUpdated, Signature: []string{"Ljava/util/List;"}}, nil
+	case MethodIMediaRouter2NotifySessionCreated:
+		return binder.MethodMetadata{Code: TransactionIMediaRouter2NotifySessionCreated, Signature: []string{"I", "Landroid/media/RoutingSessionInfo;"}}, nil
+	case MethodIMediaRouter2NotifySessionInfoChanged:
+		return binder.MethodMetadata{Code: TransactionIMediaRouter2NotifySessionInfoChanged, Signature: []string{"Landroid/media/RoutingSessionInfo;"}}, nil
+	case MethodIMediaRouter2NotifySessionReleased:
+		return binder.MethodMetadata{Code: TransactionIMediaRouter2NotifySessionReleased, Signature: []string{"Landroid/media/RoutingSessionInfo;"}}, nil
+	case MethodIMediaRouter2RequestCreateSessionByManager:
+		return binder.MethodMetadata{Code: TransactionIMediaRouter2RequestCreateSessionByManager, Signature: []string{"J", "Landroid/media/RoutingSessionInfo;", "Landroid/media/MediaRoute2Info;", "Landroid/os/UserHandle;", "Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *MediaRouter2Stub) OnTransaction(

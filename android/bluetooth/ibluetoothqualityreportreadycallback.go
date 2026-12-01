@@ -46,6 +46,14 @@ func (p *BluetoothQualityReportReadyCallbackProxy) OnBluetoothQualityReportReady
 	bluetoothQualityReport BluetoothQualityReport,
 	status int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothQualityReportReadyCallback, MethodIBluetoothQualityReportReadyCallbackOnBluetoothQualityReportReady)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBluetoothQualityReportReadyCallback+"."+MethodIBluetoothQualityReportReadyCallbackOnBluetoothQualityReportReady, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;", "Landroid/bluetooth/BluetoothQualityReport;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBluetoothQualityReportReadyCallback+"."+MethodIBluetoothQualityReportReadyCallbackOnBluetoothQualityReportReady, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -53,14 +61,7 @@ func (p *BluetoothQualityReportReadyCallbackProxy) OnBluetoothQualityReportReady
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothQualityReportReadyCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothQualityReportReadyCallback, MethodIBluetoothQualityReportReadyCallbackOnBluetoothQualityReportReady)
-	_compiledDescs := []string{
-		"Landroid/bluetooth/BluetoothDevice;",
-		"Landroid/bluetooth/BluetoothQualityReport;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -71,11 +72,10 @@ func (p *BluetoothQualityReportReadyCallbackProxy) OnBluetoothQualityReportReady
 		}
 		_data.WriteInt32(status)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothQualityReportReadyCallback+"."+MethodIBluetoothQualityReportReadyCallbackOnBluetoothQualityReportReady, _di, _err)
 				}
 			case 0:
@@ -93,13 +93,7 @@ func (p *BluetoothQualityReportReadyCallbackProxy) OnBluetoothQualityReportReady
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothQualityReportReadyCallback, MethodIBluetoothQualityReportReadyCallbackOnBluetoothQualityReportReady)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothQualityReportReadyCallback, MethodIBluetoothQualityReportReadyCallbackOnBluetoothQualityReportReady, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -119,9 +113,31 @@ type BluetoothQualityReportReadyCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*BluetoothQualityReportReadyCallbackStub)(nil)
+var _ binder.MethodResolver = (*BluetoothQualityReportReadyCallbackStub)(nil)
 
 func (s *BluetoothQualityReportReadyCallbackStub) Descriptor() string {
 	return DescriptorIBluetoothQualityReportReadyCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*BluetoothQualityReportReadyCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIBluetoothQualityReportReadyCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIBluetoothQualityReportReadyCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIBluetoothQualityReportReadyCallbackOnBluetoothQualityReportReady:
+		return binder.MethodMetadata{Code: TransactionIBluetoothQualityReportReadyCallbackOnBluetoothQualityReportReady, Signature: []string{"Landroid/bluetooth/BluetoothDevice;", "Landroid/bluetooth/BluetoothQualityReport;", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *BluetoothQualityReportReadyCallbackStub) OnTransaction(

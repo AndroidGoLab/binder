@@ -43,6 +43,14 @@ var _ IFencedExecutionCallback = (*FencedExecutionCallbackProxy)(nil)
 func (p *FencedExecutionCallbackProxy) GetExecutionInfo(
 	ctx context.Context,
 ) (_result ErrorStatus, _outTimingLaunched Timing, _outTimingFenced Timing, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIFencedExecutionCallback, MethodIFencedExecutionCallbackGetExecutionInfo, binder.MethodMetadata{Code: TransactionIFencedExecutionCallbackGetExecutionInfo, Signature: []string{"Landroid/hardware/neuralnetworks/Timing;", "Landroid/hardware/neuralnetworks/Timing;"}})
+	if _err != nil {
+		return _result, _outTimingLaunched, _outTimingFenced, fmt.Errorf("resolving %s: %w", DescriptorIFencedExecutionCallback+"."+MethodIFencedExecutionCallbackGetExecutionInfo, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/neuralnetworks/Timing;", "Landroid/hardware/neuralnetworks/Timing;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, _outTimingLaunched, _outTimingFenced, fmt.Errorf("%s: %w", DescriptorIFencedExecutionCallback+"."+MethodIFencedExecutionCallbackGetExecutionInfo, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -50,19 +58,12 @@ func (p *FencedExecutionCallbackProxy) GetExecutionInfo(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFencedExecutionCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFencedExecutionCallback, MethodIFencedExecutionCallbackGetExecutionInfo)
-	_compiledDescs := []string{
-		"Landroid/hardware/neuralnetworks/Timing;",
-		"Landroid/hardware/neuralnetworks/Timing;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, _outTimingLaunched, _outTimingFenced, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFencedExecutionCallback+"."+MethodIFencedExecutionCallbackGetExecutionInfo, _di, _err)
 				}
 			case 0:
@@ -70,13 +71,7 @@ func (p *FencedExecutionCallbackProxy) GetExecutionInfo(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIFencedExecutionCallback, MethodIFencedExecutionCallbackGetExecutionInfo, TransactionIFencedExecutionCallbackGetExecutionInfo)
-	if _err != nil {
-		return _result, _outTimingLaunched, _outTimingFenced, fmt.Errorf("resolving %s.%s: %w", DescriptorIFencedExecutionCallback, MethodIFencedExecutionCallbackGetExecutionInfo, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -166,9 +161,31 @@ type FencedExecutionCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*FencedExecutionCallbackStub)(nil)
+var _ binder.MethodResolver = (*FencedExecutionCallbackStub)(nil)
 
 func (s *FencedExecutionCallbackStub) Descriptor() string {
 	return DescriptorIFencedExecutionCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*FencedExecutionCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIFencedExecutionCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIFencedExecutionCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIFencedExecutionCallbackGetExecutionInfo:
+		return binder.MethodMetadata{Code: TransactionIFencedExecutionCallbackGetExecutionInfo, Signature: []string{"Landroid/hardware/neuralnetworks/Timing;", "Landroid/hardware/neuralnetworks/Timing;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *FencedExecutionCallbackStub) OnTransaction(

@@ -82,6 +82,14 @@ var _ IProtected = (*ProtectedProxy)(nil)
 func (p *ProtectedProxy) ProtectedByInternet(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIProtected, MethodIProtectedProtectedByInternet)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIProtected+"."+MethodIProtectedProtectedByInternet, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIProtected+"."+MethodIProtectedProtectedByInternet, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -89,13 +97,18 @@ func (p *ProtectedProxy) ProtectedByInternet(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIProtected)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProtected, MethodIProtectedProtectedByInternet)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProtected, MethodIProtectedProtectedByInternet, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIProtected+"."+MethodIProtectedProtectedByInternet, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -121,6 +134,14 @@ func (p *ProtectedProxy) ProtectedByInternet(
 func (p *ProtectedProxy) ProtectedByVibrate(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIProtected, MethodIProtectedProtectedByVibrate)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIProtected+"."+MethodIProtectedProtectedByVibrate, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIProtected+"."+MethodIProtectedProtectedByVibrate, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -128,13 +149,18 @@ func (p *ProtectedProxy) ProtectedByVibrate(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIProtected)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProtected, MethodIProtectedProtectedByVibrate)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProtected, MethodIProtectedProtectedByVibrate, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIProtected+"."+MethodIProtectedProtectedByVibrate, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -160,6 +186,14 @@ func (p *ProtectedProxy) ProtectedByVibrate(
 func (p *ProtectedProxy) ProtectedByInternetAndVibrateImplicitly(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIProtected, MethodIProtectedProtectedByInternetAndVibrateImplicitly)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIProtected+"."+MethodIProtectedProtectedByInternetAndVibrateImplicitly, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIProtected+"."+MethodIProtectedProtectedByInternetAndVibrateImplicitly, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -167,13 +201,18 @@ func (p *ProtectedProxy) ProtectedByInternetAndVibrateImplicitly(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIProtected)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProtected, MethodIProtectedProtectedByInternetAndVibrateImplicitly)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProtected, MethodIProtectedProtectedByInternetAndVibrateImplicitly, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIProtected+"."+MethodIProtectedProtectedByInternetAndVibrateImplicitly, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -199,6 +238,14 @@ func (p *ProtectedProxy) ProtectedByInternetAndVibrateImplicitly(
 func (p *ProtectedProxy) ProtectedByInternetAndAccessNetworkStateImplicitly(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIProtected, MethodIProtectedProtectedByInternetAndAccessNetworkStateImplicitly)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIProtected+"."+MethodIProtectedProtectedByInternetAndAccessNetworkStateImplicitly, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIProtected+"."+MethodIProtectedProtectedByInternetAndAccessNetworkStateImplicitly, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -206,13 +253,18 @@ func (p *ProtectedProxy) ProtectedByInternetAndAccessNetworkStateImplicitly(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIProtected)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProtected, MethodIProtectedProtectedByInternetAndAccessNetworkStateImplicitly)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProtected, MethodIProtectedProtectedByInternetAndAccessNetworkStateImplicitly, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIProtected+"."+MethodIProtectedProtectedByInternetAndAccessNetworkStateImplicitly, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -238,6 +290,14 @@ func (p *ProtectedProxy) ProtectedByInternetAndAccessNetworkStateImplicitly(
 func (p *ProtectedProxy) ProtectedByInternetAndReadSyncSettingsImplicitly(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIProtected, MethodIProtectedProtectedByInternetAndReadSyncSettingsImplicitly)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIProtected+"."+MethodIProtectedProtectedByInternetAndReadSyncSettingsImplicitly, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIProtected+"."+MethodIProtectedProtectedByInternetAndReadSyncSettingsImplicitly, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -245,13 +305,18 @@ func (p *ProtectedProxy) ProtectedByInternetAndReadSyncSettingsImplicitly(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIProtected)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProtected, MethodIProtectedProtectedByInternetAndReadSyncSettingsImplicitly)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProtected, MethodIProtectedProtectedByInternetAndReadSyncSettingsImplicitly, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIProtected+"."+MethodIProtectedProtectedByInternetAndReadSyncSettingsImplicitly, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -277,6 +342,14 @@ func (p *ProtectedProxy) ProtectedByInternetAndReadSyncSettingsImplicitly(
 func (p *ProtectedProxy) ProtectedByTurnScreenOn(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIProtected, MethodIProtectedProtectedByTurnScreenOn)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIProtected+"."+MethodIProtectedProtectedByTurnScreenOn, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIProtected+"."+MethodIProtectedProtectedByTurnScreenOn, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -284,13 +357,18 @@ func (p *ProtectedProxy) ProtectedByTurnScreenOn(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIProtected)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProtected, MethodIProtectedProtectedByTurnScreenOn)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProtected, MethodIProtectedProtectedByTurnScreenOn, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIProtected+"."+MethodIProtectedProtectedByTurnScreenOn, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -316,6 +394,14 @@ func (p *ProtectedProxy) ProtectedByTurnScreenOn(
 func (p *ProtectedProxy) ProtectedByReadContacts(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIProtected, MethodIProtectedProtectedByReadContacts)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIProtected+"."+MethodIProtectedProtectedByReadContacts, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIProtected+"."+MethodIProtectedProtectedByReadContacts, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -323,13 +409,18 @@ func (p *ProtectedProxy) ProtectedByReadContacts(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIProtected)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProtected, MethodIProtectedProtectedByReadContacts)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProtected, MethodIProtectedProtectedByReadContacts, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIProtected+"."+MethodIProtectedProtectedByReadContacts, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -355,6 +446,14 @@ func (p *ProtectedProxy) ProtectedByReadContacts(
 func (p *ProtectedProxy) ProtectedByReadCalendar(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIProtected, MethodIProtectedProtectedByReadCalendar)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIProtected+"."+MethodIProtectedProtectedByReadCalendar, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIProtected+"."+MethodIProtectedProtectedByReadCalendar, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -362,13 +461,18 @@ func (p *ProtectedProxy) ProtectedByReadCalendar(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIProtected)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProtected, MethodIProtectedProtectedByReadCalendar)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProtected, MethodIProtectedProtectedByReadCalendar, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIProtected+"."+MethodIProtectedProtectedByReadCalendar, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -394,6 +498,14 @@ func (p *ProtectedProxy) ProtectedByReadCalendar(
 func (p *ProtectedProxy) ProtectedByInternetAndVibrate(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIProtected, MethodIProtectedProtectedByInternetAndVibrate)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIProtected+"."+MethodIProtectedProtectedByInternetAndVibrate, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIProtected+"."+MethodIProtectedProtectedByInternetAndVibrate, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -401,13 +513,18 @@ func (p *ProtectedProxy) ProtectedByInternetAndVibrate(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIProtected)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProtected, MethodIProtectedProtectedByInternetAndVibrate)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProtected, MethodIProtectedProtectedByInternetAndVibrate, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIProtected+"."+MethodIProtectedProtectedByInternetAndVibrate, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -433,6 +550,14 @@ func (p *ProtectedProxy) ProtectedByInternetAndVibrate(
 func (p *ProtectedProxy) ProtectedByInternetAndReadSyncSettings(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIProtected, MethodIProtectedProtectedByInternetAndReadSyncSettings)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIProtected+"."+MethodIProtectedProtectedByInternetAndReadSyncSettings, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIProtected+"."+MethodIProtectedProtectedByInternetAndReadSyncSettings, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -440,13 +565,18 @@ func (p *ProtectedProxy) ProtectedByInternetAndReadSyncSettings(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIProtected)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProtected, MethodIProtectedProtectedByInternetAndReadSyncSettings)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProtected, MethodIProtectedProtectedByInternetAndReadSyncSettings, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIProtected+"."+MethodIProtectedProtectedByInternetAndReadSyncSettings, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -472,6 +602,14 @@ func (p *ProtectedProxy) ProtectedByInternetAndReadSyncSettings(
 func (p *ProtectedProxy) ProtectedByAccessWifiStateOrVibrate(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIProtected, MethodIProtectedProtectedByAccessWifiStateOrVibrate)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIProtected+"."+MethodIProtectedProtectedByAccessWifiStateOrVibrate, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIProtected+"."+MethodIProtectedProtectedByAccessWifiStateOrVibrate, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -479,13 +617,18 @@ func (p *ProtectedProxy) ProtectedByAccessWifiStateOrVibrate(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIProtected)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProtected, MethodIProtectedProtectedByAccessWifiStateOrVibrate)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProtected, MethodIProtectedProtectedByAccessWifiStateOrVibrate, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIProtected+"."+MethodIProtectedProtectedByAccessWifiStateOrVibrate, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -511,6 +654,14 @@ func (p *ProtectedProxy) ProtectedByAccessWifiStateOrVibrate(
 func (p *ProtectedProxy) ProtectedByInternetOrVibrate(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIProtected, MethodIProtectedProtectedByInternetOrVibrate)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIProtected+"."+MethodIProtectedProtectedByInternetOrVibrate, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIProtected+"."+MethodIProtectedProtectedByInternetOrVibrate, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -518,13 +669,18 @@ func (p *ProtectedProxy) ProtectedByInternetOrVibrate(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIProtected)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProtected, MethodIProtectedProtectedByInternetOrVibrate)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProtected, MethodIProtectedProtectedByInternetOrVibrate, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIProtected+"."+MethodIProtectedProtectedByInternetOrVibrate, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -550,6 +706,14 @@ func (p *ProtectedProxy) ProtectedByInternetOrVibrate(
 func (p *ProtectedProxy) NotProtected(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIProtected, MethodIProtectedNotProtected)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIProtected+"."+MethodIProtectedNotProtected, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIProtected+"."+MethodIProtectedNotProtected, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -557,13 +721,18 @@ func (p *ProtectedProxy) NotProtected(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIProtected)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProtected, MethodIProtectedNotProtected)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProtected, MethodIProtectedNotProtected, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIProtected+"."+MethodIProtectedNotProtected, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -589,6 +758,14 @@ func (p *ProtectedProxy) NotProtected(
 func (p *ProtectedProxy) ManuallyProtected(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIProtected, MethodIProtectedManuallyProtected)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIProtected+"."+MethodIProtectedManuallyProtected, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIProtected+"."+MethodIProtectedManuallyProtected, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -596,13 +773,18 @@ func (p *ProtectedProxy) ManuallyProtected(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIProtected)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIProtected, MethodIProtectedManuallyProtected)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIProtected, MethodIProtectedManuallyProtected, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIProtected+"."+MethodIProtectedManuallyProtected, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -633,9 +815,57 @@ type ProtectedStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ProtectedStub)(nil)
+var _ binder.MethodResolver = (*ProtectedStub)(nil)
 
 func (s *ProtectedStub) Descriptor() string {
 	return DescriptorIProtected
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ProtectedStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIProtected {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIProtected, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIProtectedProtectedByInternet:
+		return binder.MethodMetadata{Code: TransactionIProtectedProtectedByInternet, Signature: []string{}}, nil
+	case MethodIProtectedProtectedByVibrate:
+		return binder.MethodMetadata{Code: TransactionIProtectedProtectedByVibrate, Signature: []string{}}, nil
+	case MethodIProtectedProtectedByInternetAndVibrateImplicitly:
+		return binder.MethodMetadata{Code: TransactionIProtectedProtectedByInternetAndVibrateImplicitly, Signature: []string{}}, nil
+	case MethodIProtectedProtectedByInternetAndAccessNetworkStateImplicitly:
+		return binder.MethodMetadata{Code: TransactionIProtectedProtectedByInternetAndAccessNetworkStateImplicitly, Signature: []string{}}, nil
+	case MethodIProtectedProtectedByInternetAndReadSyncSettingsImplicitly:
+		return binder.MethodMetadata{Code: TransactionIProtectedProtectedByInternetAndReadSyncSettingsImplicitly, Signature: []string{}}, nil
+	case MethodIProtectedProtectedByTurnScreenOn:
+		return binder.MethodMetadata{Code: TransactionIProtectedProtectedByTurnScreenOn, Signature: []string{}}, nil
+	case MethodIProtectedProtectedByReadContacts:
+		return binder.MethodMetadata{Code: TransactionIProtectedProtectedByReadContacts, Signature: []string{}}, nil
+	case MethodIProtectedProtectedByReadCalendar:
+		return binder.MethodMetadata{Code: TransactionIProtectedProtectedByReadCalendar, Signature: []string{}}, nil
+	case MethodIProtectedProtectedByInternetAndVibrate:
+		return binder.MethodMetadata{Code: TransactionIProtectedProtectedByInternetAndVibrate, Signature: []string{}}, nil
+	case MethodIProtectedProtectedByInternetAndReadSyncSettings:
+		return binder.MethodMetadata{Code: TransactionIProtectedProtectedByInternetAndReadSyncSettings, Signature: []string{}}, nil
+	case MethodIProtectedProtectedByAccessWifiStateOrVibrate:
+		return binder.MethodMetadata{Code: TransactionIProtectedProtectedByAccessWifiStateOrVibrate, Signature: []string{}}, nil
+	case MethodIProtectedProtectedByInternetOrVibrate:
+		return binder.MethodMetadata{Code: TransactionIProtectedProtectedByInternetOrVibrate, Signature: []string{}}, nil
+	case MethodIProtectedNotProtected:
+		return binder.MethodMetadata{Code: TransactionIProtectedNotProtected, Signature: []string{}}, nil
+	case MethodIProtectedManuallyProtected:
+		return binder.MethodMetadata{Code: TransactionIProtectedManuallyProtected, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ProtectedStub) OnTransaction(

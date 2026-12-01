@@ -51,25 +51,27 @@ func (p *TextToSpeechSessionCallbackProxy) OnConnected(
 	session ITextToSpeechSession,
 	serviceBinder binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITextToSpeechSessionCallback, MethodITextToSpeechSessionCallbackOnConnected)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITextToSpeechSessionCallback+"."+MethodITextToSpeechSessionCallbackOnConnected, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/speech/tts/ITextToSpeechSession;", "Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITextToSpeechSessionCallback+"."+MethodITextToSpeechSessionCallbackOnConnected, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextToSpeechSessionCallback+"."+MethodITextToSpeechSessionCallbackOnConnected, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITextToSpeechSessionCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextToSpeechSessionCallback, MethodITextToSpeechSessionCallbackOnConnected)
-	_compiledDescs := []string{
-		"Landroid/speech/tts/ITextToSpeechSession;",
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(session), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -77,11 +79,10 @@ func (p *TextToSpeechSessionCallbackProxy) OnConnected(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITextToSpeechSessionCallback+"."+MethodITextToSpeechSessionCallbackOnConnected, _di, _err)
 				}
 			case 0:
@@ -95,13 +96,7 @@ func (p *TextToSpeechSessionCallbackProxy) OnConnected(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextToSpeechSessionCallback, MethodITextToSpeechSessionCallbackOnConnected)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextToSpeechSessionCallback, MethodITextToSpeechSessionCallbackOnConnected, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -116,6 +111,14 @@ func (p *TextToSpeechSessionCallbackProxy) OnConnected(
 func (p *TextToSpeechSessionCallbackProxy) OnDisconnected(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITextToSpeechSessionCallback, MethodITextToSpeechSessionCallbackOnDisconnected)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITextToSpeechSessionCallback+"."+MethodITextToSpeechSessionCallbackOnDisconnected, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITextToSpeechSessionCallback+"."+MethodITextToSpeechSessionCallbackOnDisconnected, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -123,13 +126,18 @@ func (p *TextToSpeechSessionCallbackProxy) OnDisconnected(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITextToSpeechSessionCallback)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextToSpeechSessionCallback, MethodITextToSpeechSessionCallbackOnDisconnected)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextToSpeechSessionCallback, MethodITextToSpeechSessionCallbackOnDisconnected, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITextToSpeechSessionCallback+"."+MethodITextToSpeechSessionCallbackOnDisconnected, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -145,6 +153,14 @@ func (p *TextToSpeechSessionCallbackProxy) OnError(
 	ctx context.Context,
 	errorInfo string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITextToSpeechSessionCallback, MethodITextToSpeechSessionCallbackOnError)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITextToSpeechSessionCallback+"."+MethodITextToSpeechSessionCallbackOnError, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITextToSpeechSessionCallback+"."+MethodITextToSpeechSessionCallbackOnError, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -152,19 +168,13 @@ func (p *TextToSpeechSessionCallbackProxy) OnError(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITextToSpeechSessionCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextToSpeechSessionCallback, MethodITextToSpeechSessionCallbackOnError)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(errorInfo)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITextToSpeechSessionCallback+"."+MethodITextToSpeechSessionCallbackOnError, _di, _err)
 				}
 			case 0:
@@ -172,13 +182,7 @@ func (p *TextToSpeechSessionCallbackProxy) OnError(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextToSpeechSessionCallback, MethodITextToSpeechSessionCallbackOnError)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextToSpeechSessionCallback, MethodITextToSpeechSessionCallbackOnError, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -198,9 +202,35 @@ type TextToSpeechSessionCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*TextToSpeechSessionCallbackStub)(nil)
+var _ binder.MethodResolver = (*TextToSpeechSessionCallbackStub)(nil)
 
 func (s *TextToSpeechSessionCallbackStub) Descriptor() string {
 	return DescriptorITextToSpeechSessionCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*TextToSpeechSessionCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorITextToSpeechSessionCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorITextToSpeechSessionCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodITextToSpeechSessionCallbackOnConnected:
+		return binder.MethodMetadata{Code: TransactionITextToSpeechSessionCallbackOnConnected, Signature: []string{"Landroid/speech/tts/ITextToSpeechSession;", "Landroid/os/IBinder;"}}, nil
+	case MethodITextToSpeechSessionCallbackOnDisconnected:
+		return binder.MethodMetadata{Code: TransactionITextToSpeechSessionCallbackOnDisconnected, Signature: []string{}}, nil
+	case MethodITextToSpeechSessionCallbackOnError:
+		return binder.MethodMetadata{Code: TransactionITextToSpeechSessionCallbackOnError, Signature: []string{"Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *TextToSpeechSessionCallbackStub) OnTransaction(

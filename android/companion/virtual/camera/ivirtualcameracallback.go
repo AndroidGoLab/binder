@@ -55,6 +55,14 @@ func (p *VirtualCameraCallbackProxy) OnStreamConfigured(
 	height int32,
 	format int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVirtualCameraCallback, MethodIVirtualCameraCallbackOnStreamConfigured)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVirtualCameraCallback+"."+MethodIVirtualCameraCallbackOnStreamConfigured, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/view/Surface;", "I", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVirtualCameraCallback+"."+MethodIVirtualCameraCallbackOnStreamConfigured, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -62,16 +70,7 @@ func (p *VirtualCameraCallbackProxy) OnStreamConfigured(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVirtualCameraCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualCameraCallback, MethodIVirtualCameraCallbackOnStreamConfigured)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/view/Surface;",
-		"I",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(streamId)
 		_data.WriteInt32(1)
 		if _err := surface.MarshalParcel(ctx, _data); _err != nil {
@@ -81,11 +80,10 @@ func (p *VirtualCameraCallbackProxy) OnStreamConfigured(
 		_data.WriteInt32(height)
 		_data.WriteInt32(format)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualCameraCallback+"."+MethodIVirtualCameraCallbackOnStreamConfigured, _di, _err)
 				}
 			case 0:
@@ -104,13 +102,7 @@ func (p *VirtualCameraCallbackProxy) OnStreamConfigured(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualCameraCallback, MethodIVirtualCameraCallbackOnStreamConfigured)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualCameraCallback, MethodIVirtualCameraCallbackOnStreamConfigured, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -127,6 +119,14 @@ func (p *VirtualCameraCallbackProxy) OnProcessCaptureRequest(
 	streamId int32,
 	frameId int64,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVirtualCameraCallback, MethodIVirtualCameraCallbackOnProcessCaptureRequest)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVirtualCameraCallback+"."+MethodIVirtualCameraCallbackOnProcessCaptureRequest, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVirtualCameraCallback+"."+MethodIVirtualCameraCallbackOnProcessCaptureRequest, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -134,21 +134,14 @@ func (p *VirtualCameraCallbackProxy) OnProcessCaptureRequest(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVirtualCameraCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualCameraCallback, MethodIVirtualCameraCallbackOnProcessCaptureRequest)
-	_compiledDescs := []string{
-		"I",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(streamId)
 		_data.WriteInt64(frameId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualCameraCallback+"."+MethodIVirtualCameraCallbackOnProcessCaptureRequest, _di, _err)
 				}
 			case 0:
@@ -158,13 +151,7 @@ func (p *VirtualCameraCallbackProxy) OnProcessCaptureRequest(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualCameraCallback, MethodIVirtualCameraCallbackOnProcessCaptureRequest)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualCameraCallback, MethodIVirtualCameraCallbackOnProcessCaptureRequest, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -180,6 +167,14 @@ func (p *VirtualCameraCallbackProxy) OnStreamClosed(
 	ctx context.Context,
 	streamId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVirtualCameraCallback, MethodIVirtualCameraCallbackOnStreamClosed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVirtualCameraCallback+"."+MethodIVirtualCameraCallbackOnStreamClosed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVirtualCameraCallback+"."+MethodIVirtualCameraCallbackOnStreamClosed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -187,19 +182,13 @@ func (p *VirtualCameraCallbackProxy) OnStreamClosed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVirtualCameraCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualCameraCallback, MethodIVirtualCameraCallbackOnStreamClosed)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(streamId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVirtualCameraCallback+"."+MethodIVirtualCameraCallbackOnStreamClosed, _di, _err)
 				}
 			case 0:
@@ -207,13 +196,7 @@ func (p *VirtualCameraCallbackProxy) OnStreamClosed(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVirtualCameraCallback, MethodIVirtualCameraCallbackOnStreamClosed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVirtualCameraCallback, MethodIVirtualCameraCallbackOnStreamClosed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -233,9 +216,35 @@ type VirtualCameraCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*VirtualCameraCallbackStub)(nil)
+var _ binder.MethodResolver = (*VirtualCameraCallbackStub)(nil)
 
 func (s *VirtualCameraCallbackStub) Descriptor() string {
 	return DescriptorIVirtualCameraCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*VirtualCameraCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIVirtualCameraCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIVirtualCameraCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIVirtualCameraCallbackOnStreamConfigured:
+		return binder.MethodMetadata{Code: TransactionIVirtualCameraCallbackOnStreamConfigured, Signature: []string{"I", "Landroid/view/Surface;", "I", "I", "I"}}, nil
+	case MethodIVirtualCameraCallbackOnProcessCaptureRequest:
+		return binder.MethodMetadata{Code: TransactionIVirtualCameraCallbackOnProcessCaptureRequest, Signature: []string{"I", "J"}}, nil
+	case MethodIVirtualCameraCallbackOnStreamClosed:
+		return binder.MethodMetadata{Code: TransactionIVirtualCameraCallbackOnStreamClosed, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *VirtualCameraCallbackStub) OnTransaction(

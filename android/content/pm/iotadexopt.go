@@ -58,6 +58,14 @@ var _ IOtaDexopt = (*OtaDexoptProxy)(nil)
 func (p *OtaDexoptProxy) Prepare(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOtaDexopt, MethodIOtaDexoptPrepare)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOtaDexopt+"."+MethodIOtaDexoptPrepare, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOtaDexopt+"."+MethodIOtaDexoptPrepare, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -65,13 +73,18 @@ func (p *OtaDexoptProxy) Prepare(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOtaDexopt)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOtaDexopt, MethodIOtaDexoptPrepare)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOtaDexopt, MethodIOtaDexoptPrepare, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOtaDexopt+"."+MethodIOtaDexoptPrepare, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -97,6 +110,14 @@ func (p *OtaDexoptProxy) Prepare(
 func (p *OtaDexoptProxy) Cleanup(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOtaDexopt, MethodIOtaDexoptCleanup)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOtaDexopt+"."+MethodIOtaDexoptCleanup, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOtaDexopt+"."+MethodIOtaDexoptCleanup, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -104,13 +125,18 @@ func (p *OtaDexoptProxy) Cleanup(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOtaDexopt)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOtaDexopt, MethodIOtaDexoptCleanup)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOtaDexopt, MethodIOtaDexoptCleanup, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOtaDexopt+"."+MethodIOtaDexoptCleanup, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -136,6 +162,14 @@ func (p *OtaDexoptProxy) Cleanup(
 func (p *OtaDexoptProxy) IsDone(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOtaDexopt, MethodIOtaDexoptIsDone)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOtaDexopt+"."+MethodIOtaDexoptIsDone, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIOtaDexopt+"."+MethodIOtaDexoptIsDone, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -143,13 +177,18 @@ func (p *OtaDexoptProxy) IsDone(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOtaDexopt)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOtaDexopt, MethodIOtaDexoptIsDone)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOtaDexopt, MethodIOtaDexoptIsDone, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOtaDexopt+"."+MethodIOtaDexoptIsDone, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -180,6 +219,14 @@ func (p *OtaDexoptProxy) IsDone(
 func (p *OtaDexoptProxy) GetProgress(
 	ctx context.Context,
 ) (_result float32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOtaDexopt, MethodIOtaDexoptGetProgress)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOtaDexopt+"."+MethodIOtaDexoptGetProgress, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIOtaDexopt+"."+MethodIOtaDexoptGetProgress, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -187,13 +234,18 @@ func (p *OtaDexoptProxy) GetProgress(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOtaDexopt)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOtaDexopt, MethodIOtaDexoptGetProgress)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOtaDexopt, MethodIOtaDexoptGetProgress, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOtaDexopt+"."+MethodIOtaDexoptGetProgress, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -224,6 +276,14 @@ func (p *OtaDexoptProxy) GetProgress(
 func (p *OtaDexoptProxy) DexoptNextPackage(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOtaDexopt, MethodIOtaDexoptDexoptNextPackage)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOtaDexopt+"."+MethodIOtaDexoptDexoptNextPackage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOtaDexopt+"."+MethodIOtaDexoptDexoptNextPackage, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -231,13 +291,18 @@ func (p *OtaDexoptProxy) DexoptNextPackage(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOtaDexopt)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOtaDexopt, MethodIOtaDexoptDexoptNextPackage)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOtaDexopt, MethodIOtaDexoptDexoptNextPackage, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOtaDexopt+"."+MethodIOtaDexoptDexoptNextPackage, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -263,6 +328,14 @@ func (p *OtaDexoptProxy) DexoptNextPackage(
 func (p *OtaDexoptProxy) NextDexoptCommand(
 	ctx context.Context,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOtaDexopt, MethodIOtaDexoptNextDexoptCommand)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOtaDexopt+"."+MethodIOtaDexoptNextDexoptCommand, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIOtaDexopt+"."+MethodIOtaDexoptNextDexoptCommand, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -270,13 +343,18 @@ func (p *OtaDexoptProxy) NextDexoptCommand(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOtaDexopt)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOtaDexopt, MethodIOtaDexoptNextDexoptCommand)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOtaDexopt, MethodIOtaDexoptNextDexoptCommand, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOtaDexopt+"."+MethodIOtaDexoptNextDexoptCommand, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -312,9 +390,41 @@ type OtaDexoptStub struct {
 }
 
 var _ binder.TransactionReceiver = (*OtaDexoptStub)(nil)
+var _ binder.MethodResolver = (*OtaDexoptStub)(nil)
 
 func (s *OtaDexoptStub) Descriptor() string {
 	return DescriptorIOtaDexopt
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*OtaDexoptStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIOtaDexopt {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIOtaDexopt, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIOtaDexoptPrepare:
+		return binder.MethodMetadata{Code: TransactionIOtaDexoptPrepare, Signature: []string{}}, nil
+	case MethodIOtaDexoptCleanup:
+		return binder.MethodMetadata{Code: TransactionIOtaDexoptCleanup, Signature: []string{}}, nil
+	case MethodIOtaDexoptIsDone:
+		return binder.MethodMetadata{Code: TransactionIOtaDexoptIsDone, Signature: []string{}}, nil
+	case MethodIOtaDexoptGetProgress:
+		return binder.MethodMetadata{Code: TransactionIOtaDexoptGetProgress, Signature: []string{}}, nil
+	case MethodIOtaDexoptDexoptNextPackage:
+		return binder.MethodMetadata{Code: TransactionIOtaDexoptDexoptNextPackage, Signature: []string{}}, nil
+	case MethodIOtaDexoptNextDexoptCommand:
+		return binder.MethodMetadata{Code: TransactionIOtaDexoptNextDexoptCommand, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *OtaDexoptStub) OnTransaction(

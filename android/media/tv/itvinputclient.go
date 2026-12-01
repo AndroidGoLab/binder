@@ -138,27 +138,27 @@ func (p *TvInputClientProxy) OnSessionCreated(
 	channel view.InputChannel,
 	seq int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvInputClient, MethodITvInputClientOnSessionCreated)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnSessionCreated, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/os/IBinder;", "Landroid/view/InputChannel;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnSessionCreated, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnSessionCreated, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnSessionCreated)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/os/IBinder;",
-		"Landroid/view/InputChannel;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(inputId)
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
@@ -169,11 +169,10 @@ func (p *TvInputClientProxy) OnSessionCreated(
 		}
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnSessionCreated, _di, _err)
 				}
 			case 0:
@@ -192,13 +191,7 @@ func (p *TvInputClientProxy) OnSessionCreated(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnSessionCreated)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnSessionCreated, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -214,6 +207,14 @@ func (p *TvInputClientProxy) OnSessionReleased(
 	ctx context.Context,
 	seq int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvInputClient, MethodITvInputClientOnSessionReleased)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnSessionReleased, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnSessionReleased, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -221,19 +222,13 @@ func (p *TvInputClientProxy) OnSessionReleased(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnSessionReleased)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnSessionReleased, _di, _err)
 				}
 			case 0:
@@ -241,13 +236,7 @@ func (p *TvInputClientProxy) OnSessionReleased(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnSessionReleased)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnSessionReleased, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -265,26 +254,27 @@ func (p *TvInputClientProxy) OnSessionEvent(
 	args os.Bundle,
 	seq int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvInputClient, MethodITvInputClientOnSessionEvent)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnSessionEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/os/Bundle;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnSessionEvent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnSessionEvent, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnSessionEvent)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/os/Bundle;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(name)
 		_data.WriteInt32(1)
 		if _err := args.MarshalParcel(ctx, _data); _err != nil {
@@ -292,11 +282,10 @@ func (p *TvInputClientProxy) OnSessionEvent(
 		}
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnSessionEvent, _di, _err)
 				}
 			case 0:
@@ -311,13 +300,7 @@ func (p *TvInputClientProxy) OnSessionEvent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnSessionEvent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnSessionEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -334,36 +317,37 @@ func (p *TvInputClientProxy) OnChannelRetuned(
 	channelUri net.Uri,
 	seq int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvInputClient, MethodITvInputClientOnChannelRetuned)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnChannelRetuned, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/Uri;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnChannelRetuned, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnChannelRetuned, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnChannelRetuned)
-	_compiledDescs := []string{
-		"Landroid/net/Uri;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := channelUri.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnChannelRetuned, _di, _err)
 				}
 			case 0:
@@ -376,13 +360,7 @@ func (p *TvInputClientProxy) OnChannelRetuned(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnChannelRetuned)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnChannelRetuned, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -399,6 +377,14 @@ func (p *TvInputClientProxy) OnAudioPresentationsChanged(
 	AudioPresentations []media.AudioPresentation,
 	seq int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvInputClient, MethodITvInputClientOnAudioPresentationsChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnAudioPresentationsChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnAudioPresentationsChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -406,13 +392,7 @@ func (p *TvInputClientProxy) OnAudioPresentationsChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnAudioPresentationsChanged)
-	_compiledDescs := []string{
-		"Ljava/util/List;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if AudioPresentations == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -426,11 +406,10 @@ func (p *TvInputClientProxy) OnAudioPresentationsChanged(
 		}
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnAudioPresentationsChanged, _di, _err)
 				}
 			case 0:
@@ -450,13 +429,7 @@ func (p *TvInputClientProxy) OnAudioPresentationsChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnAudioPresentationsChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnAudioPresentationsChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -474,6 +447,14 @@ func (p *TvInputClientProxy) OnAudioPresentationSelected(
 	programId int32,
 	seq int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvInputClient, MethodITvInputClientOnAudioPresentationSelected)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnAudioPresentationSelected, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnAudioPresentationSelected, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -481,23 +462,15 @@ func (p *TvInputClientProxy) OnAudioPresentationSelected(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnAudioPresentationSelected)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(presentationId)
 		_data.WriteInt32(programId)
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnAudioPresentationSelected, _di, _err)
 				}
 			case 0:
@@ -509,13 +482,7 @@ func (p *TvInputClientProxy) OnAudioPresentationSelected(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnAudioPresentationSelected)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnAudioPresentationSelected, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -532,6 +499,14 @@ func (p *TvInputClientProxy) OnTracksChanged(
 	tracks []TvTrackInfo,
 	seq int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvInputClient, MethodITvInputClientOnTracksChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnTracksChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnTracksChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -539,13 +514,7 @@ func (p *TvInputClientProxy) OnTracksChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnTracksChanged)
-	_compiledDescs := []string{
-		"Ljava/util/List;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if tracks == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -559,11 +528,10 @@ func (p *TvInputClientProxy) OnTracksChanged(
 		}
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnTracksChanged, _di, _err)
 				}
 			case 0:
@@ -583,13 +551,7 @@ func (p *TvInputClientProxy) OnTracksChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnTracksChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnTracksChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -607,6 +569,14 @@ func (p *TvInputClientProxy) OnTrackSelected(
 	trackId string,
 	seq int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvInputClient, MethodITvInputClientOnTrackSelected)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnTrackSelected, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnTrackSelected, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -614,23 +584,15 @@ func (p *TvInputClientProxy) OnTrackSelected(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnTrackSelected)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(type_)
 		_data.WriteString16(trackId)
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnTrackSelected, _di, _err)
 				}
 			case 0:
@@ -642,13 +604,7 @@ func (p *TvInputClientProxy) OnTrackSelected(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnTrackSelected)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnTrackSelected, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -664,6 +620,14 @@ func (p *TvInputClientProxy) OnVideoAvailable(
 	ctx context.Context,
 	seq int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvInputClient, MethodITvInputClientOnVideoAvailable)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnVideoAvailable, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnVideoAvailable, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -671,19 +635,13 @@ func (p *TvInputClientProxy) OnVideoAvailable(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnVideoAvailable)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnVideoAvailable, _di, _err)
 				}
 			case 0:
@@ -691,13 +649,7 @@ func (p *TvInputClientProxy) OnVideoAvailable(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnVideoAvailable)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnVideoAvailable, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -714,6 +666,14 @@ func (p *TvInputClientProxy) OnVideoUnavailable(
 	reason int32,
 	seq int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvInputClient, MethodITvInputClientOnVideoUnavailable)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnVideoUnavailable, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnVideoUnavailable, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -721,21 +681,14 @@ func (p *TvInputClientProxy) OnVideoUnavailable(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnVideoUnavailable)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(reason)
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnVideoUnavailable, _di, _err)
 				}
 			case 0:
@@ -745,13 +698,7 @@ func (p *TvInputClientProxy) OnVideoUnavailable(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnVideoUnavailable)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnVideoUnavailable, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -768,6 +715,14 @@ func (p *TvInputClientProxy) OnVideoFreezeUpdated(
 	isFrozen bool,
 	seq int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvInputClient, MethodITvInputClientOnVideoFreezeUpdated)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnVideoFreezeUpdated, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnVideoFreezeUpdated, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -775,21 +730,14 @@ func (p *TvInputClientProxy) OnVideoFreezeUpdated(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnVideoFreezeUpdated)
-	_compiledDescs := []string{
-		"Z",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(isFrozen)
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnVideoFreezeUpdated, _di, _err)
 				}
 			case 0:
@@ -799,13 +747,7 @@ func (p *TvInputClientProxy) OnVideoFreezeUpdated(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnVideoFreezeUpdated)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnVideoFreezeUpdated, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -821,6 +763,14 @@ func (p *TvInputClientProxy) OnContentAllowed(
 	ctx context.Context,
 	seq int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvInputClient, MethodITvInputClientOnContentAllowed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnContentAllowed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnContentAllowed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -828,19 +778,13 @@ func (p *TvInputClientProxy) OnContentAllowed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnContentAllowed)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnContentAllowed, _di, _err)
 				}
 			case 0:
@@ -848,13 +792,7 @@ func (p *TvInputClientProxy) OnContentAllowed(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnContentAllowed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnContentAllowed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -871,6 +809,14 @@ func (p *TvInputClientProxy) OnContentBlocked(
 	rating string,
 	seq int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvInputClient, MethodITvInputClientOnContentBlocked)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnContentBlocked, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnContentBlocked, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -878,21 +824,14 @@ func (p *TvInputClientProxy) OnContentBlocked(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnContentBlocked)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(rating)
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnContentBlocked, _di, _err)
 				}
 			case 0:
@@ -902,13 +841,7 @@ func (p *TvInputClientProxy) OnContentBlocked(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnContentBlocked)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnContentBlocked, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -928,6 +861,14 @@ func (p *TvInputClientProxy) OnLayoutSurface(
 	bottom int32,
 	seq int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvInputClient, MethodITvInputClientOnLayoutSurface)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnLayoutSurface, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "I", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnLayoutSurface, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -935,27 +876,17 @@ func (p *TvInputClientProxy) OnLayoutSurface(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnLayoutSurface)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"I",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(left)
 		_data.WriteInt32(top)
 		_data.WriteInt32(right)
 		_data.WriteInt32(bottom)
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnLayoutSurface, _di, _err)
 				}
 			case 0:
@@ -971,13 +902,7 @@ func (p *TvInputClientProxy) OnLayoutSurface(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnLayoutSurface)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnLayoutSurface, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -994,6 +919,14 @@ func (p *TvInputClientProxy) OnTimeShiftStatusChanged(
 	status int32,
 	seq int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvInputClient, MethodITvInputClientOnTimeShiftStatusChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnTimeShiftStatusChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnTimeShiftStatusChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1001,21 +934,14 @@ func (p *TvInputClientProxy) OnTimeShiftStatusChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnTimeShiftStatusChanged)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(status)
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnTimeShiftStatusChanged, _di, _err)
 				}
 			case 0:
@@ -1025,13 +951,7 @@ func (p *TvInputClientProxy) OnTimeShiftStatusChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnTimeShiftStatusChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnTimeShiftStatusChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1048,6 +968,14 @@ func (p *TvInputClientProxy) OnTimeShiftStartPositionChanged(
 	timeMs int64,
 	seq int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvInputClient, MethodITvInputClientOnTimeShiftStartPositionChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnTimeShiftStartPositionChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnTimeShiftStartPositionChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1055,21 +983,14 @@ func (p *TvInputClientProxy) OnTimeShiftStartPositionChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnTimeShiftStartPositionChanged)
-	_compiledDescs := []string{
-		"J",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(timeMs)
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnTimeShiftStartPositionChanged, _di, _err)
 				}
 			case 0:
@@ -1079,13 +1000,7 @@ func (p *TvInputClientProxy) OnTimeShiftStartPositionChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnTimeShiftStartPositionChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnTimeShiftStartPositionChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1102,6 +1017,14 @@ func (p *TvInputClientProxy) OnTimeShiftCurrentPositionChanged(
 	timeMs int64,
 	seq int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvInputClient, MethodITvInputClientOnTimeShiftCurrentPositionChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnTimeShiftCurrentPositionChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnTimeShiftCurrentPositionChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1109,21 +1032,14 @@ func (p *TvInputClientProxy) OnTimeShiftCurrentPositionChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnTimeShiftCurrentPositionChanged)
-	_compiledDescs := []string{
-		"J",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(timeMs)
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnTimeShiftCurrentPositionChanged, _di, _err)
 				}
 			case 0:
@@ -1133,13 +1049,7 @@ func (p *TvInputClientProxy) OnTimeShiftCurrentPositionChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnTimeShiftCurrentPositionChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnTimeShiftCurrentPositionChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1156,6 +1066,14 @@ func (p *TvInputClientProxy) OnAitInfoUpdated(
 	aitInfo AitInfo,
 	seq int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvInputClient, MethodITvInputClientOnAitInfoUpdated)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnAitInfoUpdated, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/tv/AitInfo;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnAitInfoUpdated, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1163,24 +1081,17 @@ func (p *TvInputClientProxy) OnAitInfoUpdated(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnAitInfoUpdated)
-	_compiledDescs := []string{
-		"Landroid/media/tv/AitInfo;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := aitInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnAitInfoUpdated, _di, _err)
 				}
 			case 0:
@@ -1193,13 +1104,7 @@ func (p *TvInputClientProxy) OnAitInfoUpdated(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnAitInfoUpdated)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnAitInfoUpdated, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1216,6 +1121,14 @@ func (p *TvInputClientProxy) OnSignalStrength(
 	stength int32,
 	seq int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvInputClient, MethodITvInputClientOnSignalStrength)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnSignalStrength, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnSignalStrength, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1223,21 +1136,14 @@ func (p *TvInputClientProxy) OnSignalStrength(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnSignalStrength)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(stength)
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnSignalStrength, _di, _err)
 				}
 			case 0:
@@ -1247,13 +1153,7 @@ func (p *TvInputClientProxy) OnSignalStrength(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnSignalStrength)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnSignalStrength, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1270,6 +1170,14 @@ func (p *TvInputClientProxy) OnCueingMessageAvailability(
 	available bool,
 	seq int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvInputClient, MethodITvInputClientOnCueingMessageAvailability)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnCueingMessageAvailability, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnCueingMessageAvailability, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1277,21 +1185,14 @@ func (p *TvInputClientProxy) OnCueingMessageAvailability(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnCueingMessageAvailability)
-	_compiledDescs := []string{
-		"Z",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(available)
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnCueingMessageAvailability, _di, _err)
 				}
 			case 0:
@@ -1301,13 +1202,7 @@ func (p *TvInputClientProxy) OnCueingMessageAvailability(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnCueingMessageAvailability)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnCueingMessageAvailability, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1324,6 +1219,14 @@ func (p *TvInputClientProxy) OnTimeShiftMode(
 	mode int32,
 	seq int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvInputClient, MethodITvInputClientOnTimeShiftMode)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnTimeShiftMode, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnTimeShiftMode, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1331,21 +1234,14 @@ func (p *TvInputClientProxy) OnTimeShiftMode(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnTimeShiftMode)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(mode)
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnTimeShiftMode, _di, _err)
 				}
 			case 0:
@@ -1355,13 +1251,7 @@ func (p *TvInputClientProxy) OnTimeShiftMode(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnTimeShiftMode)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnTimeShiftMode, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1378,6 +1268,14 @@ func (p *TvInputClientProxy) OnAvailableSpeeds(
 	speeds []float32,
 	seq int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvInputClient, MethodITvInputClientOnAvailableSpeeds)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnAvailableSpeeds, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[F", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnAvailableSpeeds, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1385,13 +1283,7 @@ func (p *TvInputClientProxy) OnAvailableSpeeds(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnAvailableSpeeds)
-	_compiledDescs := []string{
-		"[F",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if speeds == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -1402,11 +1294,10 @@ func (p *TvInputClientProxy) OnAvailableSpeeds(
 		}
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnAvailableSpeeds, _di, _err)
 				}
 			case 0:
@@ -1423,13 +1314,7 @@ func (p *TvInputClientProxy) OnAvailableSpeeds(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnAvailableSpeeds)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnAvailableSpeeds, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1447,26 +1332,27 @@ func (p *TvInputClientProxy) OnTvMessage(
 	data os.Bundle,
 	seq int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvInputClient, MethodITvInputClientOnTvMessage)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnTvMessage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/os/Bundle;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnTvMessage, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnTvMessage, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnTvMessage)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/os/Bundle;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(type_)
 		_data.WriteInt32(1)
 		if _err := data.MarshalParcel(ctx, _data); _err != nil {
@@ -1474,11 +1360,10 @@ func (p *TvInputClientProxy) OnTvMessage(
 		}
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnTvMessage, _di, _err)
 				}
 			case 0:
@@ -1493,13 +1378,7 @@ func (p *TvInputClientProxy) OnTvMessage(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnTvMessage)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnTvMessage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1516,36 +1395,37 @@ func (p *TvInputClientProxy) OnTuned(
 	channelUri net.Uri,
 	seq int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvInputClient, MethodITvInputClientOnTuned)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnTuned, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/Uri;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnTuned, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnTuned, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnTuned)
-	_compiledDescs := []string{
-		"Landroid/net/Uri;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := channelUri.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnTuned, _di, _err)
 				}
 			case 0:
@@ -1558,13 +1438,7 @@ func (p *TvInputClientProxy) OnTuned(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnTuned)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnTuned, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1581,36 +1455,37 @@ func (p *TvInputClientProxy) OnRecordingStopped(
 	recordedProgramUri net.Uri,
 	seq int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvInputClient, MethodITvInputClientOnRecordingStopped)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnRecordingStopped, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/Uri;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnRecordingStopped, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnRecordingStopped, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnRecordingStopped)
-	_compiledDescs := []string{
-		"Landroid/net/Uri;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := recordedProgramUri.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnRecordingStopped, _di, _err)
 				}
 			case 0:
@@ -1623,13 +1498,7 @@ func (p *TvInputClientProxy) OnRecordingStopped(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnRecordingStopped)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnRecordingStopped, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1646,6 +1515,14 @@ func (p *TvInputClientProxy) OnError(
 	error_ int32,
 	seq int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvInputClient, MethodITvInputClientOnError)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnError, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnError, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1653,21 +1530,14 @@ func (p *TvInputClientProxy) OnError(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnError)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(error_)
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnError, _di, _err)
 				}
 			case 0:
@@ -1677,13 +1547,7 @@ func (p *TvInputClientProxy) OnError(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnError)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnError, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1700,6 +1564,14 @@ func (p *TvInputClientProxy) OnBroadcastInfoResponse(
 	response BroadcastInfoResponse,
 	seq int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvInputClient, MethodITvInputClientOnBroadcastInfoResponse)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnBroadcastInfoResponse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/tv/BroadcastInfoResponse;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnBroadcastInfoResponse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1707,24 +1579,17 @@ func (p *TvInputClientProxy) OnBroadcastInfoResponse(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnBroadcastInfoResponse)
-	_compiledDescs := []string{
-		"Landroid/media/tv/BroadcastInfoResponse;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := response.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnBroadcastInfoResponse, _di, _err)
 				}
 			case 0:
@@ -1737,13 +1602,7 @@ func (p *TvInputClientProxy) OnBroadcastInfoResponse(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnBroadcastInfoResponse)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnBroadcastInfoResponse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1760,6 +1619,14 @@ func (p *TvInputClientProxy) OnAdResponse(
 	response AdResponse,
 	seq int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvInputClient, MethodITvInputClientOnAdResponse)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnAdResponse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/tv/AdResponse;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnAdResponse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1767,24 +1634,17 @@ func (p *TvInputClientProxy) OnAdResponse(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnAdResponse)
-	_compiledDescs := []string{
-		"Landroid/media/tv/AdResponse;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := response.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnAdResponse, _di, _err)
 				}
 			case 0:
@@ -1797,13 +1657,7 @@ func (p *TvInputClientProxy) OnAdResponse(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnAdResponse)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnAdResponse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1820,6 +1674,14 @@ func (p *TvInputClientProxy) OnAdBufferConsumed(
 	buffer AdBuffer,
 	seq int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvInputClient, MethodITvInputClientOnAdBufferConsumed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnAdBufferConsumed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/tv/AdBuffer;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnAdBufferConsumed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1827,24 +1689,17 @@ func (p *TvInputClientProxy) OnAdBufferConsumed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnAdBufferConsumed)
-	_compiledDescs := []string{
-		"Landroid/media/tv/AdBuffer;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := buffer.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnAdBufferConsumed, _di, _err)
 				}
 			case 0:
@@ -1857,13 +1712,7 @@ func (p *TvInputClientProxy) OnAdBufferConsumed(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnAdBufferConsumed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnAdBufferConsumed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1881,26 +1730,27 @@ func (p *TvInputClientProxy) OnTvInputSessionData(
 	data os.Bundle,
 	seq int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITvInputClient, MethodITvInputClientOnTvInputSessionData)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnTvInputSessionData, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/os/Bundle;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnTvInputSessionData, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITvInputClient+"."+MethodITvInputClientOnTvInputSessionData, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITvInputClient)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputClient, MethodITvInputClientOnTvInputSessionData)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/os/Bundle;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(type_)
 		_data.WriteInt32(1)
 		if _err := data.MarshalParcel(ctx, _data); _err != nil {
@@ -1908,11 +1758,10 @@ func (p *TvInputClientProxy) OnTvInputSessionData(
 		}
 		_data.WriteInt32(seq)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITvInputClient+"."+MethodITvInputClientOnTvInputSessionData, _di, _err)
 				}
 			case 0:
@@ -1927,13 +1776,7 @@ func (p *TvInputClientProxy) OnTvInputSessionData(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITvInputClient, MethodITvInputClientOnTvInputSessionData)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITvInputClient, MethodITvInputClientOnTvInputSessionData, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1953,9 +1796,89 @@ type TvInputClientStub struct {
 }
 
 var _ binder.TransactionReceiver = (*TvInputClientStub)(nil)
+var _ binder.MethodResolver = (*TvInputClientStub)(nil)
 
 func (s *TvInputClientStub) Descriptor() string {
 	return DescriptorITvInputClient
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*TvInputClientStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorITvInputClient {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorITvInputClient, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodITvInputClientOnSessionCreated:
+		return binder.MethodMetadata{Code: TransactionITvInputClientOnSessionCreated, Signature: []string{"Ljava/lang/String;", "Landroid/os/IBinder;", "Landroid/view/InputChannel;", "I"}}, nil
+	case MethodITvInputClientOnSessionReleased:
+		return binder.MethodMetadata{Code: TransactionITvInputClientOnSessionReleased, Signature: []string{"I"}}, nil
+	case MethodITvInputClientOnSessionEvent:
+		return binder.MethodMetadata{Code: TransactionITvInputClientOnSessionEvent, Signature: []string{"Ljava/lang/String;", "Landroid/os/Bundle;", "I"}}, nil
+	case MethodITvInputClientOnChannelRetuned:
+		return binder.MethodMetadata{Code: TransactionITvInputClientOnChannelRetuned, Signature: []string{"Landroid/net/Uri;", "I"}}, nil
+	case MethodITvInputClientOnAudioPresentationsChanged:
+		return binder.MethodMetadata{Code: TransactionITvInputClientOnAudioPresentationsChanged, Signature: []string{"Ljava/util/List;", "I"}}, nil
+	case MethodITvInputClientOnAudioPresentationSelected:
+		return binder.MethodMetadata{Code: TransactionITvInputClientOnAudioPresentationSelected, Signature: []string{"I", "I", "I"}}, nil
+	case MethodITvInputClientOnTracksChanged:
+		return binder.MethodMetadata{Code: TransactionITvInputClientOnTracksChanged, Signature: []string{"Ljava/util/List;", "I"}}, nil
+	case MethodITvInputClientOnTrackSelected:
+		return binder.MethodMetadata{Code: TransactionITvInputClientOnTrackSelected, Signature: []string{"I", "Ljava/lang/String;", "I"}}, nil
+	case MethodITvInputClientOnVideoAvailable:
+		return binder.MethodMetadata{Code: TransactionITvInputClientOnVideoAvailable, Signature: []string{"I"}}, nil
+	case MethodITvInputClientOnVideoUnavailable:
+		return binder.MethodMetadata{Code: TransactionITvInputClientOnVideoUnavailable, Signature: []string{"I", "I"}}, nil
+	case MethodITvInputClientOnVideoFreezeUpdated:
+		return binder.MethodMetadata{Code: TransactionITvInputClientOnVideoFreezeUpdated, Signature: []string{"Z", "I"}}, nil
+	case MethodITvInputClientOnContentAllowed:
+		return binder.MethodMetadata{Code: TransactionITvInputClientOnContentAllowed, Signature: []string{"I"}}, nil
+	case MethodITvInputClientOnContentBlocked:
+		return binder.MethodMetadata{Code: TransactionITvInputClientOnContentBlocked, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodITvInputClientOnLayoutSurface:
+		return binder.MethodMetadata{Code: TransactionITvInputClientOnLayoutSurface, Signature: []string{"I", "I", "I", "I", "I"}}, nil
+	case MethodITvInputClientOnTimeShiftStatusChanged:
+		return binder.MethodMetadata{Code: TransactionITvInputClientOnTimeShiftStatusChanged, Signature: []string{"I", "I"}}, nil
+	case MethodITvInputClientOnTimeShiftStartPositionChanged:
+		return binder.MethodMetadata{Code: TransactionITvInputClientOnTimeShiftStartPositionChanged, Signature: []string{"J", "I"}}, nil
+	case MethodITvInputClientOnTimeShiftCurrentPositionChanged:
+		return binder.MethodMetadata{Code: TransactionITvInputClientOnTimeShiftCurrentPositionChanged, Signature: []string{"J", "I"}}, nil
+	case MethodITvInputClientOnAitInfoUpdated:
+		return binder.MethodMetadata{Code: TransactionITvInputClientOnAitInfoUpdated, Signature: []string{"Landroid/media/tv/AitInfo;", "I"}}, nil
+	case MethodITvInputClientOnSignalStrength:
+		return binder.MethodMetadata{Code: TransactionITvInputClientOnSignalStrength, Signature: []string{"I", "I"}}, nil
+	case MethodITvInputClientOnCueingMessageAvailability:
+		return binder.MethodMetadata{Code: TransactionITvInputClientOnCueingMessageAvailability, Signature: []string{"Z", "I"}}, nil
+	case MethodITvInputClientOnTimeShiftMode:
+		return binder.MethodMetadata{Code: TransactionITvInputClientOnTimeShiftMode, Signature: []string{"I", "I"}}, nil
+	case MethodITvInputClientOnAvailableSpeeds:
+		return binder.MethodMetadata{Code: TransactionITvInputClientOnAvailableSpeeds, Signature: []string{"[F", "I"}}, nil
+	case MethodITvInputClientOnTvMessage:
+		return binder.MethodMetadata{Code: TransactionITvInputClientOnTvMessage, Signature: []string{"I", "Landroid/os/Bundle;", "I"}}, nil
+	case MethodITvInputClientOnTuned:
+		return binder.MethodMetadata{Code: TransactionITvInputClientOnTuned, Signature: []string{"Landroid/net/Uri;", "I"}}, nil
+	case MethodITvInputClientOnRecordingStopped:
+		return binder.MethodMetadata{Code: TransactionITvInputClientOnRecordingStopped, Signature: []string{"Landroid/net/Uri;", "I"}}, nil
+	case MethodITvInputClientOnError:
+		return binder.MethodMetadata{Code: TransactionITvInputClientOnError, Signature: []string{"I", "I"}}, nil
+	case MethodITvInputClientOnBroadcastInfoResponse:
+		return binder.MethodMetadata{Code: TransactionITvInputClientOnBroadcastInfoResponse, Signature: []string{"Landroid/media/tv/BroadcastInfoResponse;", "I"}}, nil
+	case MethodITvInputClientOnAdResponse:
+		return binder.MethodMetadata{Code: TransactionITvInputClientOnAdResponse, Signature: []string{"Landroid/media/tv/AdResponse;", "I"}}, nil
+	case MethodITvInputClientOnAdBufferConsumed:
+		return binder.MethodMetadata{Code: TransactionITvInputClientOnAdBufferConsumed, Signature: []string{"Landroid/media/tv/AdBuffer;", "I"}}, nil
+	case MethodITvInputClientOnTvInputSessionData:
+		return binder.MethodMetadata{Code: TransactionITvInputClientOnTvInputSessionData, Signature: []string{"Ljava/lang/String;", "Landroid/os/Bundle;", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *TvInputClientStub) OnTransaction(

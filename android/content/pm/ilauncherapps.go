@@ -167,6 +167,15 @@ func (p *LauncherAppsProxy) AddOnAppsChangedListener(
 	ctx context.Context,
 	listener IOnAppsChangedListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsAddOnAppsChangedListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsAddOnAppsChangedListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/content/pm/IOnAppsChangedListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsAddOnAppsChangedListener, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -174,29 +183,21 @@ func (p *LauncherAppsProxy) AddOnAppsChangedListener(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsAddOnAppsChangedListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherApps, MethodILauncherAppsAddOnAppsChangedListener)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/content/pm/IOnAppsChangedListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsAddOnAppsChangedListener, _di, _err)
 				}
 			case 0:
@@ -208,13 +209,7 @@ func (p *LauncherAppsProxy) AddOnAppsChangedListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsAddOnAppsChangedListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsAddOnAppsChangedListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -249,33 +244,35 @@ func (p *LauncherAppsProxy) RemoveOnAppsChangedListener(
 	ctx context.Context,
 	listener IOnAppsChangedListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsRemoveOnAppsChangedListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsRemoveOnAppsChangedListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/pm/IOnAppsChangedListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsRemoveOnAppsChangedListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsRemoveOnAppsChangedListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherApps, MethodILauncherAppsRemoveOnAppsChangedListener)
-	_compiledDescs := []string{
-		"Landroid/content/pm/IOnAppsChangedListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsRemoveOnAppsChangedListener, _di, _err)
 				}
 			case 0:
@@ -285,13 +282,7 @@ func (p *LauncherAppsProxy) RemoveOnAppsChangedListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsRemoveOnAppsChangedListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsRemoveOnAppsChangedListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -327,6 +318,14 @@ func (p *LauncherAppsProxy) GetLauncherActivities(
 	packageName string,
 	user os.UserHandle,
 ) (_result ParceledListSlice, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsGetLauncherActivities)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetLauncherActivities, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Landroid/os/UserHandle;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetLauncherActivities, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -335,14 +334,7 @@ func (p *LauncherAppsProxy) GetLauncherActivities(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherApps, MethodILauncherAppsGetLauncherActivities)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Landroid/os/UserHandle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
@@ -350,11 +342,10 @@ func (p *LauncherAppsProxy) GetLauncherActivities(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetLauncherActivities, _di, _err)
 				}
 			case 0:
@@ -369,13 +360,7 @@ func (p *LauncherAppsProxy) GetLauncherActivities(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsGetLauncherActivities)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsGetLauncherActivities, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -413,6 +398,14 @@ func (p *LauncherAppsProxy) ResolveLauncherActivityInternal(
 	component content.ComponentName,
 	user os.UserHandle,
 ) (_result LauncherActivityInfoInternal, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsResolveLauncherActivityInternal)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsResolveLauncherActivityInternal, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/content/ComponentName;", "Landroid/os/UserHandle;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsResolveLauncherActivityInternal, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -421,14 +414,7 @@ func (p *LauncherAppsProxy) ResolveLauncherActivityInternal(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherApps, MethodILauncherAppsResolveLauncherActivityInternal)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/content/ComponentName;",
-		"Landroid/os/UserHandle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(1)
 		if _err := component.MarshalParcel(ctx, _data); _err != nil {
@@ -439,11 +425,10 @@ func (p *LauncherAppsProxy) ResolveLauncherActivityInternal(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsResolveLauncherActivityInternal, _di, _err)
 				}
 			case 0:
@@ -461,13 +446,7 @@ func (p *LauncherAppsProxy) ResolveLauncherActivityInternal(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsResolveLauncherActivityInternal)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsResolveLauncherActivityInternal, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -508,6 +487,15 @@ func (p *LauncherAppsProxy) StartSessionDetailsActivityAsUser(
 	opts os.Bundle,
 	user os.UserHandle,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsStartSessionDetailsActivityAsUser)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsStartSessionDetailsActivityAsUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/IApplicationThread;", "Ljava/lang/String;", "Ljava/lang/String;", "Landroid/content/pm/PackageInstaller$SessionInfo;", "Landroid/graphics/Rect;", "Landroid/os/Bundle;", "Landroid/os/UserHandle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsStartSessionDetailsActivityAsUser, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -515,24 +503,12 @@ func (p *LauncherAppsProxy) StartSessionDetailsActivityAsUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsStartSessionDetailsActivityAsUser, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherApps, MethodILauncherAppsStartSessionDetailsActivityAsUser)
-	_compiledDescs := []string{
-		"Landroid/app/IApplicationThread;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Landroid/content/pm/PackageInstaller$SessionInfo;",
-		"Landroid/graphics/Rect;",
-		"Landroid/os/Bundle;",
-		"Landroid/os/UserHandle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(caller), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -555,11 +531,10 @@ func (p *LauncherAppsProxy) StartSessionDetailsActivityAsUser(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsStartSessionDetailsActivityAsUser, _di, _err)
 				}
 			case 0:
@@ -593,13 +568,7 @@ func (p *LauncherAppsProxy) StartSessionDetailsActivityAsUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsStartSessionDetailsActivityAsUser)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsStartSessionDetailsActivityAsUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -638,6 +607,15 @@ func (p *LauncherAppsProxy) StartActivityAsUser(
 	opts os.Bundle,
 	user os.UserHandle,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsStartActivityAsUser)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsStartActivityAsUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/IApplicationThread;", "Ljava/lang/String;", "Ljava/lang/String;", "Landroid/content/ComponentName;", "Landroid/graphics/Rect;", "Landroid/os/Bundle;", "Landroid/os/UserHandle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsStartActivityAsUser, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -645,24 +623,12 @@ func (p *LauncherAppsProxy) StartActivityAsUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsStartActivityAsUser, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherApps, MethodILauncherAppsStartActivityAsUser)
-	_compiledDescs := []string{
-		"Landroid/app/IApplicationThread;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Landroid/content/ComponentName;",
-		"Landroid/graphics/Rect;",
-		"Landroid/os/Bundle;",
-		"Landroid/os/UserHandle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(caller), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -685,11 +651,10 @@ func (p *LauncherAppsProxy) StartActivityAsUser(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsStartActivityAsUser, _di, _err)
 				}
 			case 0:
@@ -723,13 +688,7 @@ func (p *LauncherAppsProxy) StartActivityAsUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsStartActivityAsUser)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsStartActivityAsUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -765,6 +724,15 @@ func (p *LauncherAppsProxy) GetActivityLaunchIntent(
 	component content.ComponentName,
 	user os.UserHandle,
 ) (_result app.PendingIntent, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsGetActivityLaunchIntent)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetActivityLaunchIntent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/content/ComponentName;", "Landroid/os/UserHandle;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetActivityLaunchIntent, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -772,20 +740,12 @@ func (p *LauncherAppsProxy) GetActivityLaunchIntent(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetActivityLaunchIntent, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherApps, MethodILauncherAppsGetActivityLaunchIntent)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/content/ComponentName;",
-		"Landroid/os/UserHandle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(1)
 		if _err := component.MarshalParcel(ctx, _data); _err != nil {
@@ -796,11 +756,10 @@ func (p *LauncherAppsProxy) GetActivityLaunchIntent(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetActivityLaunchIntent, _di, _err)
 				}
 			case 0:
@@ -818,13 +777,7 @@ func (p *LauncherAppsProxy) GetActivityLaunchIntent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsGetActivityLaunchIntent)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsGetActivityLaunchIntent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -869,6 +822,14 @@ func (p *LauncherAppsProxy) GetLauncherUserInfo(
 	ctx context.Context,
 	user os.UserHandle,
 ) (_result LauncherUserInfo, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsGetLauncherUserInfo)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetLauncherUserInfo, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/UserHandle;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetLauncherUserInfo, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -876,22 +837,16 @@ func (p *LauncherAppsProxy) GetLauncherUserInfo(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherApps, MethodILauncherAppsGetLauncherUserInfo)
-	_compiledDescs := []string{
-		"Landroid/os/UserHandle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetLauncherUserInfo, _di, _err)
 				}
 			case 0:
@@ -902,13 +857,7 @@ func (p *LauncherAppsProxy) GetLauncherUserInfo(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsGetLauncherUserInfo)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsGetLauncherUserInfo, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -945,6 +894,14 @@ func (p *LauncherAppsProxy) GetPreInstalledSystemPackages(
 	ctx context.Context,
 	user os.UserHandle,
 ) (_result []string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsGetPreInstalledSystemPackages)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetPreInstalledSystemPackages, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/UserHandle;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetPreInstalledSystemPackages, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -952,22 +909,16 @@ func (p *LauncherAppsProxy) GetPreInstalledSystemPackages(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherApps, MethodILauncherAppsGetPreInstalledSystemPackages)
-	_compiledDescs := []string{
-		"Landroid/os/UserHandle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetPreInstalledSystemPackages, _di, _err)
 				}
 			case 0:
@@ -978,13 +929,7 @@ func (p *LauncherAppsProxy) GetPreInstalledSystemPackages(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsGetPreInstalledSystemPackages)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsGetPreInstalledSystemPackages, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1030,6 +975,15 @@ func (p *LauncherAppsProxy) GetAppMarketActivityIntent(
 	packageName string,
 	user os.UserHandle,
 ) (_result content.IntentSender, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsGetAppMarketActivityIntent)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetAppMarketActivityIntent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Landroid/os/UserHandle;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetAppMarketActivityIntent, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1037,20 +991,12 @@ func (p *LauncherAppsProxy) GetAppMarketActivityIntent(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetAppMarketActivityIntent, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherApps, MethodILauncherAppsGetAppMarketActivityIntent)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Landroid/os/UserHandle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
@@ -1058,11 +1004,10 @@ func (p *LauncherAppsProxy) GetAppMarketActivityIntent(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetAppMarketActivityIntent, _di, _err)
 				}
 			case 0:
@@ -1077,13 +1022,7 @@ func (p *LauncherAppsProxy) GetAppMarketActivityIntent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsGetAppMarketActivityIntent)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsGetAppMarketActivityIntent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1127,25 +1066,38 @@ func (p *LauncherAppsProxy) GetAppMarketActivityIntent(
 func (p *LauncherAppsProxy) GetPrivateSpaceSettingsIntent(
 	ctx context.Context,
 ) (_result content.IntentSender, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsGetPrivateSpaceSettingsIntent)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetPrivateSpaceSettingsIntent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetPrivateSpaceSettingsIntent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetPrivateSpaceSettingsIntent, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsGetPrivateSpaceSettingsIntent)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsGetPrivateSpaceSettingsIntent, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetPrivateSpaceSettingsIntent, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1194,6 +1146,15 @@ func (p *LauncherAppsProxy) ShowAppDetailsAsUser(
 	opts os.Bundle,
 	user os.UserHandle,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsShowAppDetailsAsUser)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsShowAppDetailsAsUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/IApplicationThread;", "Ljava/lang/String;", "Ljava/lang/String;", "Landroid/content/ComponentName;", "Landroid/graphics/Rect;", "Landroid/os/Bundle;", "Landroid/os/UserHandle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsShowAppDetailsAsUser, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1201,24 +1162,12 @@ func (p *LauncherAppsProxy) ShowAppDetailsAsUser(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsShowAppDetailsAsUser, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherApps, MethodILauncherAppsShowAppDetailsAsUser)
-	_compiledDescs := []string{
-		"Landroid/app/IApplicationThread;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Landroid/content/ComponentName;",
-		"Landroid/graphics/Rect;",
-		"Landroid/os/Bundle;",
-		"Landroid/os/UserHandle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(caller), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -1241,11 +1190,10 @@ func (p *LauncherAppsProxy) ShowAppDetailsAsUser(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsShowAppDetailsAsUser, _di, _err)
 				}
 			case 0:
@@ -1279,13 +1227,7 @@ func (p *LauncherAppsProxy) ShowAppDetailsAsUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsShowAppDetailsAsUser)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsShowAppDetailsAsUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1321,6 +1263,14 @@ func (p *LauncherAppsProxy) IsPackageEnabled(
 	packageName string,
 	user os.UserHandle,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsIsPackageEnabled)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsIsPackageEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Landroid/os/UserHandle;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsIsPackageEnabled, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1329,14 +1279,7 @@ func (p *LauncherAppsProxy) IsPackageEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherApps, MethodILauncherAppsIsPackageEnabled)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Landroid/os/UserHandle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
@@ -1344,11 +1287,10 @@ func (p *LauncherAppsProxy) IsPackageEnabled(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsIsPackageEnabled, _di, _err)
 				}
 			case 0:
@@ -1363,13 +1305,7 @@ func (p *LauncherAppsProxy) IsPackageEnabled(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsIsPackageEnabled)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsIsPackageEnabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1402,36 +1338,37 @@ func (p *LauncherAppsProxy) GetSuspendedPackageLauncherExtras(
 	packageName string,
 	user os.UserHandle,
 ) (_result os.Bundle, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsGetSuspendedPackageLauncherExtras)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetSuspendedPackageLauncherExtras, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/os/UserHandle;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetSuspendedPackageLauncherExtras, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetSuspendedPackageLauncherExtras, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherApps, MethodILauncherAppsGetSuspendedPackageLauncherExtras)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/os/UserHandle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
 		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetSuspendedPackageLauncherExtras, _di, _err)
 				}
 			case 0:
@@ -1444,13 +1381,7 @@ func (p *LauncherAppsProxy) GetSuspendedPackageLauncherExtras(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsGetSuspendedPackageLauncherExtras)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsGetSuspendedPackageLauncherExtras, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1496,6 +1427,14 @@ func (p *LauncherAppsProxy) IsActivityEnabled(
 	component content.ComponentName,
 	user os.UserHandle,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsIsActivityEnabled)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsIsActivityEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/content/ComponentName;", "Landroid/os/UserHandle;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsIsActivityEnabled, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1504,14 +1443,7 @@ func (p *LauncherAppsProxy) IsActivityEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherApps, MethodILauncherAppsIsActivityEnabled)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/content/ComponentName;",
-		"Landroid/os/UserHandle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(1)
 		if _err := component.MarshalParcel(ctx, _data); _err != nil {
@@ -1522,11 +1454,10 @@ func (p *LauncherAppsProxy) IsActivityEnabled(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsIsActivityEnabled, _di, _err)
 				}
 			case 0:
@@ -1544,13 +1475,7 @@ func (p *LauncherAppsProxy) IsActivityEnabled(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsIsActivityEnabled)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsIsActivityEnabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1584,6 +1509,14 @@ func (p *LauncherAppsProxy) GetApplicationInfo(
 	flags int32,
 	user os.UserHandle,
 ) (_result ApplicationInfo, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsGetApplicationInfo)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetApplicationInfo, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "Landroid/os/UserHandle;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetApplicationInfo, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1592,15 +1525,7 @@ func (p *LauncherAppsProxy) GetApplicationInfo(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherApps, MethodILauncherAppsGetApplicationInfo)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-		"Landroid/os/UserHandle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(packageName)
 		_data.WriteInt32(flags)
@@ -1609,11 +1534,10 @@ func (p *LauncherAppsProxy) GetApplicationInfo(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetApplicationInfo, _di, _err)
 				}
 			case 0:
@@ -1630,13 +1554,7 @@ func (p *LauncherAppsProxy) GetApplicationInfo(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsGetApplicationInfo)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsGetApplicationInfo, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1674,6 +1592,14 @@ func (p *LauncherAppsProxy) GetAppUsageLimit(
 	packageName string,
 	user os.UserHandle,
 ) (_result LauncherAppsAppUsageLimit, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsGetAppUsageLimit)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetAppUsageLimit, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Landroid/os/UserHandle;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetAppUsageLimit, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1682,14 +1608,7 @@ func (p *LauncherAppsProxy) GetAppUsageLimit(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherApps, MethodILauncherAppsGetAppUsageLimit)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Landroid/os/UserHandle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
@@ -1697,11 +1616,10 @@ func (p *LauncherAppsProxy) GetAppUsageLimit(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetAppUsageLimit, _di, _err)
 				}
 			case 0:
@@ -1716,13 +1634,7 @@ func (p *LauncherAppsProxy) GetAppUsageLimit(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsGetAppUsageLimit)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsGetAppUsageLimit, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1760,6 +1672,14 @@ func (p *LauncherAppsProxy) GetShortcuts(
 	query ShortcutQueryWrapper,
 	user os.UserHandle,
 ) (_result ParceledListSlice, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsGetShortcuts)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcuts, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/content/pm/ShortcutQueryWrapper;", "Landroid/os/UserHandle;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcuts, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1768,14 +1688,7 @@ func (p *LauncherAppsProxy) GetShortcuts(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherApps, MethodILauncherAppsGetShortcuts)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/content/pm/ShortcutQueryWrapper;",
-		"Landroid/os/UserHandle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(1)
 		if _err := query.MarshalParcel(ctx, _data); _err != nil {
@@ -1786,11 +1699,10 @@ func (p *LauncherAppsProxy) GetShortcuts(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcuts, _di, _err)
 				}
 			case 0:
@@ -1808,13 +1720,7 @@ func (p *LauncherAppsProxy) GetShortcuts(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsGetShortcuts)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsGetShortcuts, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1853,6 +1759,14 @@ func (p *LauncherAppsProxy) GetShortcutsAsync(
 	user os.UserHandle,
 	cb infra.AndroidFuture,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsGetShortcutsAsync)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutsAsync, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/content/pm/ShortcutQueryWrapper;", "Landroid/os/UserHandle;", "Lcom/android/internal/infra/AndroidFuture;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutsAsync, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1861,15 +1775,7 @@ func (p *LauncherAppsProxy) GetShortcutsAsync(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherApps, MethodILauncherAppsGetShortcutsAsync)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/content/pm/ShortcutQueryWrapper;",
-		"Landroid/os/UserHandle;",
-		"Lcom/android/internal/infra/AndroidFuture;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(1)
 		if _err := query.MarshalParcel(ctx, _data); _err != nil {
@@ -1884,11 +1790,10 @@ func (p *LauncherAppsProxy) GetShortcutsAsync(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutsAsync, _di, _err)
 				}
 			case 0:
@@ -1911,13 +1816,7 @@ func (p *LauncherAppsProxy) GetShortcutsAsync(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsGetShortcutsAsync)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsGetShortcutsAsync, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1946,6 +1845,14 @@ func (p *LauncherAppsProxy) PinShortcuts(
 	shortcutIds []string,
 	user os.UserHandle,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsPinShortcuts)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsPinShortcuts, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/util/List;", "Landroid/os/UserHandle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsPinShortcuts, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1954,15 +1861,7 @@ func (p *LauncherAppsProxy) PinShortcuts(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherApps, MethodILauncherAppsPinShortcuts)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Ljava/util/List;",
-		"Landroid/os/UserHandle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(packageName)
 		if shortcutIds == nil {
@@ -1978,11 +1877,10 @@ func (p *LauncherAppsProxy) PinShortcuts(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsPinShortcuts, _di, _err)
 				}
 			case 0:
@@ -2006,13 +1904,7 @@ func (p *LauncherAppsProxy) PinShortcuts(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsPinShortcuts)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsPinShortcuts, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2043,6 +1935,15 @@ func (p *LauncherAppsProxy) StartShortcut(
 	sourceBounds graphics.Rect,
 	startActivityOptions os.Bundle,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsStartShortcut)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsStartShortcut, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "Landroid/graphics/Rect;", "Landroid/os/Bundle;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsStartShortcut, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2050,24 +1951,12 @@ func (p *LauncherAppsProxy) StartShortcut(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsStartShortcut, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherApps, MethodILauncherAppsStartShortcut)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Landroid/graphics/Rect;",
-		"Landroid/os/Bundle;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(packageName)
 		_data.WriteString16(featureId)
@@ -2082,11 +1971,10 @@ func (p *LauncherAppsProxy) StartShortcut(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsStartShortcut, _di, _err)
 				}
 			case 0:
@@ -2112,13 +2000,7 @@ func (p *LauncherAppsProxy) StartShortcut(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsStartShortcut)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsStartShortcut, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2159,6 +2041,14 @@ func (p *LauncherAppsProxy) GetShortcutIconResId(
 	packageName string,
 	id string,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsGetShortcutIconResId)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutIconResId, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutIconResId, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2167,25 +2057,16 @@ func (p *LauncherAppsProxy) GetShortcutIconResId(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherApps, MethodILauncherAppsGetShortcutIconResId)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(packageName)
 		_data.WriteString16(id)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutIconResId, _di, _err)
 				}
 			case 0:
@@ -2199,13 +2080,7 @@ func (p *LauncherAppsProxy) GetShortcutIconResId(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsGetShortcutIconResId)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsGetShortcutIconResId, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2238,6 +2113,14 @@ func (p *LauncherAppsProxy) GetShortcutIconFd(
 	packageName string,
 	id string,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsGetShortcutIconFd)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutIconFd, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutIconFd, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2246,25 +2129,16 @@ func (p *LauncherAppsProxy) GetShortcutIconFd(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherApps, MethodILauncherAppsGetShortcutIconFd)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(packageName)
 		_data.WriteString16(id)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutIconFd, _di, _err)
 				}
 			case 0:
@@ -2278,13 +2152,7 @@ func (p *LauncherAppsProxy) GetShortcutIconFd(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsGetShortcutIconFd)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsGetShortcutIconFd, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2315,6 +2183,14 @@ func (p *LauncherAppsProxy) GetShortcutIconFd(
 func (p *LauncherAppsProxy) HasShortcutHostPermission(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsHasShortcutHostPermission)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsHasShortcutHostPermission, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsHasShortcutHostPermission, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2323,19 +2199,13 @@ func (p *LauncherAppsProxy) HasShortcutHostPermission(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherApps, MethodILauncherAppsHasShortcutHostPermission)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsHasShortcutHostPermission, _di, _err)
 				}
 			case 0:
@@ -2343,13 +2213,7 @@ func (p *LauncherAppsProxy) HasShortcutHostPermission(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsHasShortcutHostPermission)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsHasShortcutHostPermission, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2382,6 +2246,14 @@ func (p *LauncherAppsProxy) ShouldHideFromSuggestions(
 	packageName string,
 	user os.UserHandle,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsShouldHideFromSuggestions)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsShouldHideFromSuggestions, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/os/UserHandle;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsShouldHideFromSuggestions, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2389,24 +2261,17 @@ func (p *LauncherAppsProxy) ShouldHideFromSuggestions(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherApps, MethodILauncherAppsShouldHideFromSuggestions)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/os/UserHandle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
 		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsShouldHideFromSuggestions, _di, _err)
 				}
 			case 0:
@@ -2419,13 +2284,7 @@ func (p *LauncherAppsProxy) ShouldHideFromSuggestions(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsShouldHideFromSuggestions)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsShouldHideFromSuggestions, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2458,6 +2317,14 @@ func (p *LauncherAppsProxy) GetShortcutConfigActivities(
 	packageName string,
 	user os.UserHandle,
 ) (_result ParceledListSlice, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsGetShortcutConfigActivities)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutConfigActivities, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Landroid/os/UserHandle;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutConfigActivities, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2466,14 +2333,7 @@ func (p *LauncherAppsProxy) GetShortcutConfigActivities(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherApps, MethodILauncherAppsGetShortcutConfigActivities)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Landroid/os/UserHandle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
@@ -2481,11 +2341,10 @@ func (p *LauncherAppsProxy) GetShortcutConfigActivities(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutConfigActivities, _di, _err)
 				}
 			case 0:
@@ -2500,13 +2359,7 @@ func (p *LauncherAppsProxy) GetShortcutConfigActivities(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsGetShortcutConfigActivities)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsGetShortcutConfigActivities, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2544,6 +2397,15 @@ func (p *LauncherAppsProxy) GetShortcutConfigActivityIntent(
 	component content.ComponentName,
 	user os.UserHandle,
 ) (_result content.IntentSender, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsGetShortcutConfigActivityIntent)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutConfigActivityIntent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/content/ComponentName;", "Landroid/os/UserHandle;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutConfigActivityIntent, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2551,20 +2413,12 @@ func (p *LauncherAppsProxy) GetShortcutConfigActivityIntent(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutConfigActivityIntent, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherApps, MethodILauncherAppsGetShortcutConfigActivityIntent)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/content/ComponentName;",
-		"Landroid/os/UserHandle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(1)
 		if _err := component.MarshalParcel(ctx, _data); _err != nil {
@@ -2575,11 +2429,10 @@ func (p *LauncherAppsProxy) GetShortcutConfigActivityIntent(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutConfigActivityIntent, _di, _err)
 				}
 			case 0:
@@ -2597,13 +2450,7 @@ func (p *LauncherAppsProxy) GetShortcutConfigActivityIntent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsGetShortcutConfigActivityIntent)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsGetShortcutConfigActivityIntent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2651,6 +2498,15 @@ func (p *LauncherAppsProxy) GetShortcutIntent(
 	opts os.Bundle,
 	user os.UserHandle,
 ) (_result app.PendingIntent, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsGetShortcutIntent)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutIntent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "Landroid/os/Bundle;", "Landroid/os/UserHandle;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutIntent, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2658,22 +2514,12 @@ func (p *LauncherAppsProxy) GetShortcutIntent(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutIntent, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherApps, MethodILauncherAppsGetShortcutIntent)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Landroid/os/Bundle;",
-		"Landroid/os/UserHandle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(packageName)
 		_data.WriteString16(shortcutId)
@@ -2686,11 +2532,10 @@ func (p *LauncherAppsProxy) GetShortcutIntent(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutIntent, _di, _err)
 				}
 			case 0:
@@ -2712,13 +2557,7 @@ func (p *LauncherAppsProxy) GetShortcutIntent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsGetShortcutIntent)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsGetShortcutIntent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2763,6 +2602,15 @@ func (p *LauncherAppsProxy) RegisterPackageInstallerCallback(
 	ctx context.Context,
 	callback IPackageInstallerCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsRegisterPackageInstallerCallback)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsRegisterPackageInstallerCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/content/pm/IPackageInstallerCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsRegisterPackageInstallerCallback, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2770,29 +2618,21 @@ func (p *LauncherAppsProxy) RegisterPackageInstallerCallback(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsRegisterPackageInstallerCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherApps, MethodILauncherAppsRegisterPackageInstallerCallback)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/content/pm/IPackageInstallerCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsRegisterPackageInstallerCallback, _di, _err)
 				}
 			case 0:
@@ -2804,13 +2644,7 @@ func (p *LauncherAppsProxy) RegisterPackageInstallerCallback(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsRegisterPackageInstallerCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsRegisterPackageInstallerCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2844,6 +2678,14 @@ func (p *LauncherAppsProxy) RegisterPackageInstallerCallback(
 func (p *LauncherAppsProxy) GetAllSessions(
 	ctx context.Context,
 ) (_result ParceledListSlice, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsGetAllSessions)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetAllSessions, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetAllSessions, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2852,19 +2694,13 @@ func (p *LauncherAppsProxy) GetAllSessions(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherApps, MethodILauncherAppsGetAllSessions)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetAllSessions, _di, _err)
 				}
 			case 0:
@@ -2872,13 +2708,7 @@ func (p *LauncherAppsProxy) GetAllSessions(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsGetAllSessions)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsGetAllSessions, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2916,6 +2746,15 @@ func (p *LauncherAppsProxy) RegisterShortcutChangeCallback(
 	query ShortcutQueryWrapper,
 	callback IShortcutChangeCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsRegisterShortcutChangeCallback)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsRegisterShortcutChangeCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/content/pm/ShortcutQueryWrapper;", "Landroid/content/pm/IShortcutChangeCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsRegisterShortcutChangeCallback, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2923,20 +2762,12 @@ func (p *LauncherAppsProxy) RegisterShortcutChangeCallback(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsRegisterShortcutChangeCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherApps, MethodILauncherAppsRegisterShortcutChangeCallback)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/content/pm/ShortcutQueryWrapper;",
-		"Landroid/content/pm/IShortcutChangeCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(1)
 		if _err := query.MarshalParcel(ctx, _data); _err != nil {
@@ -2946,11 +2777,10 @@ func (p *LauncherAppsProxy) RegisterShortcutChangeCallback(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsRegisterShortcutChangeCallback, _di, _err)
 				}
 			case 0:
@@ -2967,13 +2797,7 @@ func (p *LauncherAppsProxy) RegisterShortcutChangeCallback(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsRegisterShortcutChangeCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsRegisterShortcutChangeCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3008,6 +2832,15 @@ func (p *LauncherAppsProxy) UnregisterShortcutChangeCallback(
 	ctx context.Context,
 	callback IShortcutChangeCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsUnregisterShortcutChangeCallback)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsUnregisterShortcutChangeCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/content/pm/IShortcutChangeCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsUnregisterShortcutChangeCallback, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3015,29 +2848,21 @@ func (p *LauncherAppsProxy) UnregisterShortcutChangeCallback(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsUnregisterShortcutChangeCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherApps, MethodILauncherAppsUnregisterShortcutChangeCallback)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/content/pm/IShortcutChangeCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsUnregisterShortcutChangeCallback, _di, _err)
 				}
 			case 0:
@@ -3049,13 +2874,7 @@ func (p *LauncherAppsProxy) UnregisterShortcutChangeCallback(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsUnregisterShortcutChangeCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsUnregisterShortcutChangeCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3093,6 +2912,14 @@ func (p *LauncherAppsProxy) CacheShortcuts(
 	user os.UserHandle,
 	cacheFlags int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsCacheShortcuts)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsCacheShortcuts, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/util/List;", "Landroid/os/UserHandle;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsCacheShortcuts, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3101,16 +2928,7 @@ func (p *LauncherAppsProxy) CacheShortcuts(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherApps, MethodILauncherAppsCacheShortcuts)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Ljava/util/List;",
-		"Landroid/os/UserHandle;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(packageName)
 		if shortcutIds == nil {
@@ -3127,11 +2945,10 @@ func (p *LauncherAppsProxy) CacheShortcuts(
 		}
 		_data.WriteInt32(cacheFlags)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsCacheShortcuts, _di, _err)
 				}
 			case 0:
@@ -3157,13 +2974,7 @@ func (p *LauncherAppsProxy) CacheShortcuts(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsCacheShortcuts)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsCacheShortcuts, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3193,6 +3004,14 @@ func (p *LauncherAppsProxy) UncacheShortcuts(
 	user os.UserHandle,
 	cacheFlags int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsUncacheShortcuts)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsUncacheShortcuts, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/util/List;", "Landroid/os/UserHandle;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsUncacheShortcuts, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3201,16 +3020,7 @@ func (p *LauncherAppsProxy) UncacheShortcuts(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherApps, MethodILauncherAppsUncacheShortcuts)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Ljava/util/List;",
-		"Landroid/os/UserHandle;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(packageName)
 		if shortcutIds == nil {
@@ -3227,11 +3037,10 @@ func (p *LauncherAppsProxy) UncacheShortcuts(
 		}
 		_data.WriteInt32(cacheFlags)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsUncacheShortcuts, _di, _err)
 				}
 			case 0:
@@ -3257,13 +3066,7 @@ func (p *LauncherAppsProxy) UncacheShortcuts(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsUncacheShortcuts)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsUncacheShortcuts, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3291,6 +3094,14 @@ func (p *LauncherAppsProxy) GetShortcutIconUri(
 	packageName string,
 	shortcutId string,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsGetShortcutIconUri)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutIconUri, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutIconUri, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3299,25 +3110,16 @@ func (p *LauncherAppsProxy) GetShortcutIconUri(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherApps, MethodILauncherAppsGetShortcutIconUri)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(packageName)
 		_data.WriteString16(shortcutId)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetShortcutIconUri, _di, _err)
 				}
 			case 0:
@@ -3331,13 +3133,7 @@ func (p *LauncherAppsProxy) GetShortcutIconUri(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsGetShortcutIconUri)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsGetShortcutIconUri, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3368,6 +3164,14 @@ func (p *LauncherAppsProxy) GetShortcutIconUri(
 func (p *LauncherAppsProxy) GetActivityOverrides(
 	ctx context.Context,
 ) (_result map[string]LauncherActivityInfoInternal, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsGetActivityOverrides)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetActivityOverrides, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetActivityOverrides, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3376,21 +3180,14 @@ func (p *LauncherAppsProxy) GetActivityOverrides(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherApps, MethodILauncherAppsGetActivityOverrides)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetActivityOverrides, _di, _err)
 				}
 			case 0:
@@ -3400,13 +3197,7 @@ func (p *LauncherAppsProxy) GetActivityOverrides(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsGetActivityOverrides)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsGetActivityOverrides, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3457,33 +3248,35 @@ func (p *LauncherAppsProxy) RegisterDumpCallback(
 	ctx context.Context,
 	cb window.IDumpCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsRegisterDumpCallback)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsRegisterDumpCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/window/IDumpCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsRegisterDumpCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsRegisterDumpCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherApps, MethodILauncherAppsRegisterDumpCallback)
-	_compiledDescs := []string{
-		"Landroid/window/IDumpCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsRegisterDumpCallback, _di, _err)
 				}
 			case 0:
@@ -3493,13 +3286,7 @@ func (p *LauncherAppsProxy) RegisterDumpCallback(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsRegisterDumpCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsRegisterDumpCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3534,33 +3321,35 @@ func (p *LauncherAppsProxy) UnRegisterDumpCallback(
 	ctx context.Context,
 	cb window.IDumpCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsUnRegisterDumpCallback)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsUnRegisterDumpCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/window/IDumpCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsUnRegisterDumpCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILauncherApps+"."+MethodILauncherAppsUnRegisterDumpCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherApps, MethodILauncherAppsUnRegisterDumpCallback)
-	_compiledDescs := []string{
-		"Landroid/window/IDumpCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsUnRegisterDumpCallback, _di, _err)
 				}
 			case 0:
@@ -3570,13 +3359,7 @@ func (p *LauncherAppsProxy) UnRegisterDumpCallback(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsUnRegisterDumpCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsUnRegisterDumpCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3612,6 +3395,14 @@ func (p *LauncherAppsProxy) SetArchiveCompatibilityOptions(
 	enableIconOverlay bool,
 	enableUnarchivalConfirmation bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsSetArchiveCompatibilityOptions)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsSetArchiveCompatibilityOptions, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsSetArchiveCompatibilityOptions, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3619,21 +3410,14 @@ func (p *LauncherAppsProxy) SetArchiveCompatibilityOptions(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherApps, MethodILauncherAppsSetArchiveCompatibilityOptions)
-	_compiledDescs := []string{
-		"Z",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(enableIconOverlay)
 		_data.WriteBool(enableUnarchivalConfirmation)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsSetArchiveCompatibilityOptions, _di, _err)
 				}
 			case 0:
@@ -3643,13 +3427,7 @@ func (p *LauncherAppsProxy) SetArchiveCompatibilityOptions(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsSetArchiveCompatibilityOptions)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsSetArchiveCompatibilityOptions, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3675,6 +3453,14 @@ func (p *LauncherAppsProxy) SetArchiveCompatibilityOptions(
 func (p *LauncherAppsProxy) GetUserProfiles(
 	ctx context.Context,
 ) (_result []os.UserHandle, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILauncherApps, MethodILauncherAppsGetUserProfiles)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetUserProfiles, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetUserProfiles, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3682,13 +3468,18 @@ func (p *LauncherAppsProxy) GetUserProfiles(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILauncherApps, MethodILauncherAppsGetUserProfiles)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILauncherApps, MethodILauncherAppsGetUserProfiles, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILauncherApps+"."+MethodILauncherAppsGetUserProfiles, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3742,9 +3533,109 @@ type LauncherAppsStub struct {
 }
 
 var _ binder.TransactionReceiver = (*LauncherAppsStub)(nil)
+var _ binder.MethodResolver = (*LauncherAppsStub)(nil)
 
 func (s *LauncherAppsStub) Descriptor() string {
 	return DescriptorILauncherApps
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*LauncherAppsStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorILauncherApps {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorILauncherApps, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodILauncherAppsAddOnAppsChangedListener:
+		return binder.MethodMetadata{Code: TransactionILauncherAppsAddOnAppsChangedListener, Signature: []string{"Ljava/lang/String;", "Landroid/content/pm/IOnAppsChangedListener;"}}, nil
+	case MethodILauncherAppsRemoveOnAppsChangedListener:
+		return binder.MethodMetadata{Code: TransactionILauncherAppsRemoveOnAppsChangedListener, Signature: []string{"Landroid/content/pm/IOnAppsChangedListener;"}}, nil
+	case MethodILauncherAppsGetLauncherActivities:
+		return binder.MethodMetadata{Code: TransactionILauncherAppsGetLauncherActivities, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "Landroid/os/UserHandle;"}}, nil
+	case MethodILauncherAppsResolveLauncherActivityInternal:
+		return binder.MethodMetadata{Code: TransactionILauncherAppsResolveLauncherActivityInternal, Signature: []string{"Ljava/lang/String;", "Landroid/content/ComponentName;", "Landroid/os/UserHandle;"}}, nil
+	case MethodILauncherAppsStartSessionDetailsActivityAsUser:
+		return binder.MethodMetadata{Code: TransactionILauncherAppsStartSessionDetailsActivityAsUser, Signature: []string{"Landroid/app/IApplicationThread;", "Ljava/lang/String;", "Ljava/lang/String;", "Landroid/content/pm/PackageInstaller$SessionInfo;", "Landroid/graphics/Rect;", "Landroid/os/Bundle;", "Landroid/os/UserHandle;"}}, nil
+	case MethodILauncherAppsStartActivityAsUser:
+		return binder.MethodMetadata{Code: TransactionILauncherAppsStartActivityAsUser, Signature: []string{"Landroid/app/IApplicationThread;", "Ljava/lang/String;", "Ljava/lang/String;", "Landroid/content/ComponentName;", "Landroid/graphics/Rect;", "Landroid/os/Bundle;", "Landroid/os/UserHandle;"}}, nil
+	case MethodILauncherAppsGetActivityLaunchIntent:
+		return binder.MethodMetadata{Code: TransactionILauncherAppsGetActivityLaunchIntent, Signature: []string{"Ljava/lang/String;", "Landroid/content/ComponentName;", "Landroid/os/UserHandle;"}}, nil
+	case MethodILauncherAppsGetLauncherUserInfo:
+		return binder.MethodMetadata{Code: TransactionILauncherAppsGetLauncherUserInfo, Signature: []string{"Landroid/os/UserHandle;"}}, nil
+	case MethodILauncherAppsGetPreInstalledSystemPackages:
+		return binder.MethodMetadata{Code: TransactionILauncherAppsGetPreInstalledSystemPackages, Signature: []string{"Landroid/os/UserHandle;"}}, nil
+	case MethodILauncherAppsGetAppMarketActivityIntent:
+		return binder.MethodMetadata{Code: TransactionILauncherAppsGetAppMarketActivityIntent, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "Landroid/os/UserHandle;"}}, nil
+	case MethodILauncherAppsGetPrivateSpaceSettingsIntent:
+		return binder.MethodMetadata{Code: TransactionILauncherAppsGetPrivateSpaceSettingsIntent, Signature: []string{}}, nil
+	case MethodILauncherAppsShowAppDetailsAsUser:
+		return binder.MethodMetadata{Code: TransactionILauncherAppsShowAppDetailsAsUser, Signature: []string{"Landroid/app/IApplicationThread;", "Ljava/lang/String;", "Ljava/lang/String;", "Landroid/content/ComponentName;", "Landroid/graphics/Rect;", "Landroid/os/Bundle;", "Landroid/os/UserHandle;"}}, nil
+	case MethodILauncherAppsIsPackageEnabled:
+		return binder.MethodMetadata{Code: TransactionILauncherAppsIsPackageEnabled, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "Landroid/os/UserHandle;"}}, nil
+	case MethodILauncherAppsGetSuspendedPackageLauncherExtras:
+		return binder.MethodMetadata{Code: TransactionILauncherAppsGetSuspendedPackageLauncherExtras, Signature: []string{"Ljava/lang/String;", "Landroid/os/UserHandle;"}}, nil
+	case MethodILauncherAppsIsActivityEnabled:
+		return binder.MethodMetadata{Code: TransactionILauncherAppsIsActivityEnabled, Signature: []string{"Ljava/lang/String;", "Landroid/content/ComponentName;", "Landroid/os/UserHandle;"}}, nil
+	case MethodILauncherAppsGetApplicationInfo:
+		return binder.MethodMetadata{Code: TransactionILauncherAppsGetApplicationInfo, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "Landroid/os/UserHandle;"}}, nil
+	case MethodILauncherAppsGetAppUsageLimit:
+		return binder.MethodMetadata{Code: TransactionILauncherAppsGetAppUsageLimit, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "Landroid/os/UserHandle;"}}, nil
+	case MethodILauncherAppsGetShortcuts:
+		return binder.MethodMetadata{Code: TransactionILauncherAppsGetShortcuts, Signature: []string{"Ljava/lang/String;", "Landroid/content/pm/ShortcutQueryWrapper;", "Landroid/os/UserHandle;"}}, nil
+	case MethodILauncherAppsGetShortcutsAsync:
+		return binder.MethodMetadata{Code: TransactionILauncherAppsGetShortcutsAsync, Signature: []string{"Ljava/lang/String;", "Landroid/content/pm/ShortcutQueryWrapper;", "Landroid/os/UserHandle;", "Lcom/android/internal/infra/AndroidFuture;"}}, nil
+	case MethodILauncherAppsPinShortcuts:
+		return binder.MethodMetadata{Code: TransactionILauncherAppsPinShortcuts, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/util/List;", "Landroid/os/UserHandle;"}}, nil
+	case MethodILauncherAppsStartShortcut:
+		return binder.MethodMetadata{Code: TransactionILauncherAppsStartShortcut, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "Landroid/graphics/Rect;", "Landroid/os/Bundle;", "I"}}, nil
+	case MethodILauncherAppsGetShortcutIconResId:
+		return binder.MethodMetadata{Code: TransactionILauncherAppsGetShortcutIconResId, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "I"}}, nil
+	case MethodILauncherAppsGetShortcutIconFd:
+		return binder.MethodMetadata{Code: TransactionILauncherAppsGetShortcutIconFd, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "I"}}, nil
+	case MethodILauncherAppsHasShortcutHostPermission:
+		return binder.MethodMetadata{Code: TransactionILauncherAppsHasShortcutHostPermission, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodILauncherAppsShouldHideFromSuggestions:
+		return binder.MethodMetadata{Code: TransactionILauncherAppsShouldHideFromSuggestions, Signature: []string{"Ljava/lang/String;", "Landroid/os/UserHandle;"}}, nil
+	case MethodILauncherAppsGetShortcutConfigActivities:
+		return binder.MethodMetadata{Code: TransactionILauncherAppsGetShortcutConfigActivities, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "Landroid/os/UserHandle;"}}, nil
+	case MethodILauncherAppsGetShortcutConfigActivityIntent:
+		return binder.MethodMetadata{Code: TransactionILauncherAppsGetShortcutConfigActivityIntent, Signature: []string{"Ljava/lang/String;", "Landroid/content/ComponentName;", "Landroid/os/UserHandle;"}}, nil
+	case MethodILauncherAppsGetShortcutIntent:
+		return binder.MethodMetadata{Code: TransactionILauncherAppsGetShortcutIntent, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "Landroid/os/Bundle;", "Landroid/os/UserHandle;"}}, nil
+	case MethodILauncherAppsRegisterPackageInstallerCallback:
+		return binder.MethodMetadata{Code: TransactionILauncherAppsRegisterPackageInstallerCallback, Signature: []string{"Ljava/lang/String;", "Landroid/content/pm/IPackageInstallerCallback;"}}, nil
+	case MethodILauncherAppsGetAllSessions:
+		return binder.MethodMetadata{Code: TransactionILauncherAppsGetAllSessions, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodILauncherAppsRegisterShortcutChangeCallback:
+		return binder.MethodMetadata{Code: TransactionILauncherAppsRegisterShortcutChangeCallback, Signature: []string{"Ljava/lang/String;", "Landroid/content/pm/ShortcutQueryWrapper;", "Landroid/content/pm/IShortcutChangeCallback;"}}, nil
+	case MethodILauncherAppsUnregisterShortcutChangeCallback:
+		return binder.MethodMetadata{Code: TransactionILauncherAppsUnregisterShortcutChangeCallback, Signature: []string{"Ljava/lang/String;", "Landroid/content/pm/IShortcutChangeCallback;"}}, nil
+	case MethodILauncherAppsCacheShortcuts:
+		return binder.MethodMetadata{Code: TransactionILauncherAppsCacheShortcuts, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/util/List;", "Landroid/os/UserHandle;", "I"}}, nil
+	case MethodILauncherAppsUncacheShortcuts:
+		return binder.MethodMetadata{Code: TransactionILauncherAppsUncacheShortcuts, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/util/List;", "Landroid/os/UserHandle;", "I"}}, nil
+	case MethodILauncherAppsGetShortcutIconUri:
+		return binder.MethodMetadata{Code: TransactionILauncherAppsGetShortcutIconUri, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "I"}}, nil
+	case MethodILauncherAppsGetActivityOverrides:
+		return binder.MethodMetadata{Code: TransactionILauncherAppsGetActivityOverrides, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodILauncherAppsRegisterDumpCallback:
+		return binder.MethodMetadata{Code: TransactionILauncherAppsRegisterDumpCallback, Signature: []string{"Landroid/window/IDumpCallback;"}}, nil
+	case MethodILauncherAppsUnRegisterDumpCallback:
+		return binder.MethodMetadata{Code: TransactionILauncherAppsUnRegisterDumpCallback, Signature: []string{"Landroid/window/IDumpCallback;"}}, nil
+	case MethodILauncherAppsSetArchiveCompatibilityOptions:
+		return binder.MethodMetadata{Code: TransactionILauncherAppsSetArchiveCompatibilityOptions, Signature: []string{"Z", "Z"}}, nil
+	case MethodILauncherAppsGetUserProfiles:
+		return binder.MethodMetadata{Code: TransactionILauncherAppsGetUserProfiles, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *LauncherAppsStub) OnTransaction(

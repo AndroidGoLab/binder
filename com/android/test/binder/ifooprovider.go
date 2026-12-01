@@ -49,25 +49,38 @@ var _ IFooProvider = (*FooProviderProxy)(nil)
 func (p *FooProviderProxy) CreateFoo(
 	ctx context.Context,
 ) (_result IFoo, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFooProvider, MethodIFooProviderCreateFoo)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIFooProvider+"."+MethodIFooProviderCreateFoo, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIFooProvider+"."+MethodIFooProviderCreateFoo, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIFooProvider+"."+MethodIFooProviderCreateFoo, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIFooProvider)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFooProvider, MethodIFooProviderCreateFoo)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFooProvider, MethodIFooProviderCreateFoo, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFooProvider+"."+MethodIFooProviderCreateFoo, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -109,6 +122,14 @@ func (p *FooProviderProxy) CreateFoo(
 func (p *FooProviderProxy) IsFooGarbageCollected(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFooProvider, MethodIFooProviderIsFooGarbageCollected)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIFooProvider+"."+MethodIFooProviderIsFooGarbageCollected, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIFooProvider+"."+MethodIFooProviderIsFooGarbageCollected, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -116,13 +137,18 @@ func (p *FooProviderProxy) IsFooGarbageCollected(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFooProvider)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFooProvider, MethodIFooProviderIsFooGarbageCollected)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIFooProvider, MethodIFooProviderIsFooGarbageCollected, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIFooProvider+"."+MethodIFooProviderIsFooGarbageCollected, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -153,6 +179,14 @@ func (p *FooProviderProxy) IsFooGarbageCollected(
 func (p *FooProviderProxy) KillProcess(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFooProvider, MethodIFooProviderKillProcess)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFooProvider+"."+MethodIFooProviderKillProcess, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFooProvider+"."+MethodIFooProviderKillProcess, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -160,13 +194,18 @@ func (p *FooProviderProxy) KillProcess(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFooProvider)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFooProvider, MethodIFooProviderKillProcess)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFooProvider, MethodIFooProviderKillProcess, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFooProvider+"."+MethodIFooProviderKillProcess, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -186,9 +225,35 @@ type FooProviderStub struct {
 }
 
 var _ binder.TransactionReceiver = (*FooProviderStub)(nil)
+var _ binder.MethodResolver = (*FooProviderStub)(nil)
 
 func (s *FooProviderStub) Descriptor() string {
 	return DescriptorIFooProvider
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*FooProviderStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIFooProvider {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIFooProvider, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIFooProviderCreateFoo:
+		return binder.MethodMetadata{Code: TransactionIFooProviderCreateFoo, Signature: []string{}}, nil
+	case MethodIFooProviderIsFooGarbageCollected:
+		return binder.MethodMetadata{Code: TransactionIFooProviderIsFooGarbageCollected, Signature: []string{}}, nil
+	case MethodIFooProviderKillProcess:
+		return binder.MethodMetadata{Code: TransactionIFooProviderKillProcess, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *FooProviderStub) OnTransaction(

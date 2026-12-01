@@ -84,29 +84,27 @@ func (p *BackupAgentProxy) DoBackup(
 	callbackBinder backup.IBackupCallback,
 	transportFlags int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBackupAgent, MethodIBackupAgentDoBackup)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentDoBackup, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/ParcelFileDescriptor;", "Landroid/os/ParcelFileDescriptor;", "Landroid/os/ParcelFileDescriptor;", "J", "Landroid/app/backup/IBackupCallback;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentDoBackup, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupAgent+"."+MethodIBackupAgentDoBackup, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBackupAgent)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupAgent, MethodIBackupAgentDoBackup)
-	_compiledDescs := []string{
-		"Landroid/os/ParcelFileDescriptor;",
-		"Landroid/os/ParcelFileDescriptor;",
-		"Landroid/os/ParcelFileDescriptor;",
-		"J",
-		"Landroid/app/backup/IBackupCallback;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteParcelFileDescriptor(oldState)
 		_data.WriteParcelFileDescriptor(data)
 		_data.WriteParcelFileDescriptor(newState)
@@ -116,11 +114,10 @@ func (p *BackupAgentProxy) DoBackup(
 		}
 		_data.WriteInt32(transportFlags)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentDoBackup, _di, _err)
 				}
 			case 0:
@@ -140,13 +137,7 @@ func (p *BackupAgentProxy) DoBackup(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupAgent, MethodIBackupAgentDoBackup)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupAgent, MethodIBackupAgentDoBackup, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -166,28 +157,27 @@ func (p *BackupAgentProxy) DoRestore(
 	token int32,
 	callbackBinder backup.IBackupManager,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBackupAgent, MethodIBackupAgentDoRestore)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentDoRestore, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/ParcelFileDescriptor;", "J", "Landroid/os/ParcelFileDescriptor;", "I", "Landroid/app/backup/IBackupManager;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentDoRestore, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupAgent+"."+MethodIBackupAgentDoRestore, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBackupAgent)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupAgent, MethodIBackupAgentDoRestore)
-	_compiledDescs := []string{
-		"Landroid/os/ParcelFileDescriptor;",
-		"J",
-		"Landroid/os/ParcelFileDescriptor;",
-		"I",
-		"Landroid/app/backup/IBackupManager;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteParcelFileDescriptor(data)
 		_data.WriteInt64(appVersionCode)
 		_data.WriteParcelFileDescriptor(newState)
@@ -196,11 +186,10 @@ func (p *BackupAgentProxy) DoRestore(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentDoRestore, _di, _err)
 				}
 			case 0:
@@ -218,13 +207,7 @@ func (p *BackupAgentProxy) DoRestore(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupAgent, MethodIBackupAgentDoRestore)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupAgent, MethodIBackupAgentDoRestore, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -245,29 +228,27 @@ func (p *BackupAgentProxy) DoRestoreWithExcludedKeys(
 	callbackBinder backup.IBackupManager,
 	excludedKeys []string,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBackupAgent, MethodIBackupAgentDoRestoreWithExcludedKeys)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentDoRestoreWithExcludedKeys, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/ParcelFileDescriptor;", "J", "Landroid/os/ParcelFileDescriptor;", "I", "Landroid/app/backup/IBackupManager;", "Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentDoRestoreWithExcludedKeys, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupAgent+"."+MethodIBackupAgentDoRestoreWithExcludedKeys, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBackupAgent)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupAgent, MethodIBackupAgentDoRestoreWithExcludedKeys)
-	_compiledDescs := []string{
-		"Landroid/os/ParcelFileDescriptor;",
-		"J",
-		"Landroid/os/ParcelFileDescriptor;",
-		"I",
-		"Landroid/app/backup/IBackupManager;",
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteParcelFileDescriptor(data)
 		_data.WriteInt64(appVersionCode)
 		_data.WriteParcelFileDescriptor(newState)
@@ -284,11 +265,10 @@ func (p *BackupAgentProxy) DoRestoreWithExcludedKeys(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentDoRestoreWithExcludedKeys, _di, _err)
 				}
 			case 0:
@@ -315,13 +295,7 @@ func (p *BackupAgentProxy) DoRestoreWithExcludedKeys(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupAgent, MethodIBackupAgentDoRestoreWithExcludedKeys)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupAgent, MethodIBackupAgentDoRestoreWithExcludedKeys, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -341,28 +315,27 @@ func (p *BackupAgentProxy) DoFullBackup(
 	callbackBinder backup.IBackupManager,
 	transportFlags int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBackupAgent, MethodIBackupAgentDoFullBackup)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentDoFullBackup, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/ParcelFileDescriptor;", "J", "I", "Landroid/app/backup/IBackupManager;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentDoFullBackup, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupAgent+"."+MethodIBackupAgentDoFullBackup, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBackupAgent)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupAgent, MethodIBackupAgentDoFullBackup)
-	_compiledDescs := []string{
-		"Landroid/os/ParcelFileDescriptor;",
-		"J",
-		"I",
-		"Landroid/app/backup/IBackupManager;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteParcelFileDescriptor(data)
 		_data.WriteInt64(quotaBytes)
 		_data.WriteInt32(token)
@@ -371,11 +344,10 @@ func (p *BackupAgentProxy) DoFullBackup(
 		}
 		_data.WriteInt32(transportFlags)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentDoFullBackup, _di, _err)
 				}
 			case 0:
@@ -393,13 +365,7 @@ func (p *BackupAgentProxy) DoFullBackup(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupAgent, MethodIBackupAgentDoFullBackup)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupAgent, MethodIBackupAgentDoFullBackup, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -418,27 +384,27 @@ func (p *BackupAgentProxy) DoMeasureFullBackup(
 	callbackBinder backup.IBackupManager,
 	transportFlags int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBackupAgent, MethodIBackupAgentDoMeasureFullBackup)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentDoMeasureFullBackup, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "I", "Landroid/app/backup/IBackupManager;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentDoMeasureFullBackup, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupAgent+"."+MethodIBackupAgentDoMeasureFullBackup, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBackupAgent)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupAgent, MethodIBackupAgentDoMeasureFullBackup)
-	_compiledDescs := []string{
-		"J",
-		"I",
-		"Landroid/app/backup/IBackupManager;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(quotaBytes)
 		_data.WriteInt32(token)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbackBinder), p.Remote.Transport()); _err != nil {
@@ -446,11 +412,10 @@ func (p *BackupAgentProxy) DoMeasureFullBackup(
 		}
 		_data.WriteInt32(transportFlags)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentDoMeasureFullBackup, _di, _err)
 				}
 			case 0:
@@ -466,13 +431,7 @@ func (p *BackupAgentProxy) DoMeasureFullBackup(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupAgent, MethodIBackupAgentDoMeasureFullBackup)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupAgent, MethodIBackupAgentDoMeasureFullBackup, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -490,37 +449,37 @@ func (p *BackupAgentProxy) DoQuotaExceeded(
 	quotaBytes int64,
 	callbackBinder backup.IBackupCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBackupAgent, MethodIBackupAgentDoQuotaExceeded)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentDoQuotaExceeded, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "J", "Landroid/app/backup/IBackupCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentDoQuotaExceeded, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupAgent+"."+MethodIBackupAgentDoQuotaExceeded, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBackupAgent)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupAgent, MethodIBackupAgentDoQuotaExceeded)
-	_compiledDescs := []string{
-		"J",
-		"J",
-		"Landroid/app/backup/IBackupCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(backupDataBytes)
 		_data.WriteInt64(quotaBytes)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbackBinder), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentDoQuotaExceeded, _di, _err)
 				}
 			case 0:
@@ -534,13 +493,7 @@ func (p *BackupAgentProxy) DoQuotaExceeded(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupAgent, MethodIBackupAgentDoQuotaExceeded)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupAgent, MethodIBackupAgentDoQuotaExceeded, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -564,32 +517,27 @@ func (p *BackupAgentProxy) DoRestoreFile(
 	token int32,
 	callbackBinder backup.IBackupManager,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBackupAgent, MethodIBackupAgentDoRestoreFile)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentDoRestoreFile, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/ParcelFileDescriptor;", "J", "I", "Ljava/lang/String;", "Ljava/lang/String;", "J", "J", "I", "Landroid/app/backup/IBackupManager;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentDoRestoreFile, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupAgent+"."+MethodIBackupAgentDoRestoreFile, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBackupAgent)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupAgent, MethodIBackupAgentDoRestoreFile)
-	_compiledDescs := []string{
-		"Landroid/os/ParcelFileDescriptor;",
-		"J",
-		"I",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"J",
-		"J",
-		"I",
-		"Landroid/app/backup/IBackupManager;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteParcelFileDescriptor(data)
 		_data.WriteInt64(size)
 		_data.WriteInt32(type_)
@@ -602,11 +550,10 @@ func (p *BackupAgentProxy) DoRestoreFile(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentDoRestoreFile, _di, _err)
 				}
 			case 0:
@@ -632,13 +579,7 @@ func (p *BackupAgentProxy) DoRestoreFile(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupAgent, MethodIBackupAgentDoRestoreFile)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupAgent, MethodIBackupAgentDoRestoreFile, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -655,35 +596,36 @@ func (p *BackupAgentProxy) DoRestoreFinished(
 	token int32,
 	callbackBinder backup.IBackupManager,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBackupAgent, MethodIBackupAgentDoRestoreFinished)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentDoRestoreFinished, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/app/backup/IBackupManager;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentDoRestoreFinished, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBackupAgent+"."+MethodIBackupAgentDoRestoreFinished, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBackupAgent)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupAgent, MethodIBackupAgentDoRestoreFinished)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/app/backup/IBackupManager;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(token)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbackBinder), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentDoRestoreFinished, _di, _err)
 				}
 			case 0:
@@ -695,13 +637,7 @@ func (p *BackupAgentProxy) DoRestoreFinished(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupAgent, MethodIBackupAgentDoRestoreFinished)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupAgent, MethodIBackupAgentDoRestoreFinished, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -717,6 +653,14 @@ func (p *BackupAgentProxy) Fail(
 	ctx context.Context,
 	message string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBackupAgent, MethodIBackupAgentFail)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentFail, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentFail, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -724,19 +668,13 @@ func (p *BackupAgentProxy) Fail(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBackupAgent)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupAgent, MethodIBackupAgentFail)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(message)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentFail, _di, _err)
 				}
 			case 0:
@@ -744,13 +682,7 @@ func (p *BackupAgentProxy) Fail(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupAgent, MethodIBackupAgentFail)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupAgent, MethodIBackupAgentFail, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -766,6 +698,14 @@ func (p *BackupAgentProxy) GetLoggerResults(
 	ctx context.Context,
 	resultsFuture infra.AndroidFuture,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBackupAgent, MethodIBackupAgentGetLoggerResults)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentGetLoggerResults, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/infra/AndroidFuture;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentGetLoggerResults, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -773,22 +713,16 @@ func (p *BackupAgentProxy) GetLoggerResults(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBackupAgent)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupAgent, MethodIBackupAgentGetLoggerResults)
-	_compiledDescs := []string{
-		"Lcom/android/internal/infra/AndroidFuture;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := resultsFuture.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentGetLoggerResults, _di, _err)
 				}
 			case 0:
@@ -799,13 +733,7 @@ func (p *BackupAgentProxy) GetLoggerResults(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupAgent, MethodIBackupAgentGetLoggerResults)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupAgent, MethodIBackupAgentGetLoggerResults, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -821,6 +749,14 @@ func (p *BackupAgentProxy) GetOperationType(
 	ctx context.Context,
 	operationTypeFuture infra.AndroidFuture,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBackupAgent, MethodIBackupAgentGetOperationType)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentGetOperationType, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/infra/AndroidFuture;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentGetOperationType, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -828,22 +764,16 @@ func (p *BackupAgentProxy) GetOperationType(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBackupAgent)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupAgent, MethodIBackupAgentGetOperationType)
-	_compiledDescs := []string{
-		"Lcom/android/internal/infra/AndroidFuture;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := operationTypeFuture.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentGetOperationType, _di, _err)
 				}
 			case 0:
@@ -854,13 +784,7 @@ func (p *BackupAgentProxy) GetOperationType(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupAgent, MethodIBackupAgentGetOperationType)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupAgent, MethodIBackupAgentGetOperationType, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -875,6 +799,14 @@ func (p *BackupAgentProxy) GetOperationType(
 func (p *BackupAgentProxy) ClearBackupRestoreEventLogger(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBackupAgent, MethodIBackupAgentClearBackupRestoreEventLogger)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentClearBackupRestoreEventLogger, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentClearBackupRestoreEventLogger, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -882,13 +814,18 @@ func (p *BackupAgentProxy) ClearBackupRestoreEventLogger(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBackupAgent)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBackupAgent, MethodIBackupAgentClearBackupRestoreEventLogger)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBackupAgent, MethodIBackupAgentClearBackupRestoreEventLogger, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBackupAgent+"."+MethodIBackupAgentClearBackupRestoreEventLogger, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -908,9 +845,53 @@ type BackupAgentStub struct {
 }
 
 var _ binder.TransactionReceiver = (*BackupAgentStub)(nil)
+var _ binder.MethodResolver = (*BackupAgentStub)(nil)
 
 func (s *BackupAgentStub) Descriptor() string {
 	return DescriptorIBackupAgent
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*BackupAgentStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIBackupAgent {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIBackupAgent, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIBackupAgentDoBackup:
+		return binder.MethodMetadata{Code: TransactionIBackupAgentDoBackup, Signature: []string{"Landroid/os/ParcelFileDescriptor;", "Landroid/os/ParcelFileDescriptor;", "Landroid/os/ParcelFileDescriptor;", "J", "Landroid/app/backup/IBackupCallback;", "I"}}, nil
+	case MethodIBackupAgentDoRestore:
+		return binder.MethodMetadata{Code: TransactionIBackupAgentDoRestore, Signature: []string{"Landroid/os/ParcelFileDescriptor;", "J", "Landroid/os/ParcelFileDescriptor;", "I", "Landroid/app/backup/IBackupManager;"}}, nil
+	case MethodIBackupAgentDoRestoreWithExcludedKeys:
+		return binder.MethodMetadata{Code: TransactionIBackupAgentDoRestoreWithExcludedKeys, Signature: []string{"Landroid/os/ParcelFileDescriptor;", "J", "Landroid/os/ParcelFileDescriptor;", "I", "Landroid/app/backup/IBackupManager;", "Ljava/util/List;"}}, nil
+	case MethodIBackupAgentDoFullBackup:
+		return binder.MethodMetadata{Code: TransactionIBackupAgentDoFullBackup, Signature: []string{"Landroid/os/ParcelFileDescriptor;", "J", "I", "Landroid/app/backup/IBackupManager;", "I"}}, nil
+	case MethodIBackupAgentDoMeasureFullBackup:
+		return binder.MethodMetadata{Code: TransactionIBackupAgentDoMeasureFullBackup, Signature: []string{"J", "I", "Landroid/app/backup/IBackupManager;", "I"}}, nil
+	case MethodIBackupAgentDoQuotaExceeded:
+		return binder.MethodMetadata{Code: TransactionIBackupAgentDoQuotaExceeded, Signature: []string{"J", "J", "Landroid/app/backup/IBackupCallback;"}}, nil
+	case MethodIBackupAgentDoRestoreFile:
+		return binder.MethodMetadata{Code: TransactionIBackupAgentDoRestoreFile, Signature: []string{"Landroid/os/ParcelFileDescriptor;", "J", "I", "Ljava/lang/String;", "Ljava/lang/String;", "J", "J", "I", "Landroid/app/backup/IBackupManager;"}}, nil
+	case MethodIBackupAgentDoRestoreFinished:
+		return binder.MethodMetadata{Code: TransactionIBackupAgentDoRestoreFinished, Signature: []string{"I", "Landroid/app/backup/IBackupManager;"}}, nil
+	case MethodIBackupAgentFail:
+		return binder.MethodMetadata{Code: TransactionIBackupAgentFail, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIBackupAgentGetLoggerResults:
+		return binder.MethodMetadata{Code: TransactionIBackupAgentGetLoggerResults, Signature: []string{"Lcom/android/internal/infra/AndroidFuture;"}}, nil
+	case MethodIBackupAgentGetOperationType:
+		return binder.MethodMetadata{Code: TransactionIBackupAgentGetOperationType, Signature: []string{"Lcom/android/internal/infra/AndroidFuture;"}}, nil
+	case MethodIBackupAgentClearBackupRestoreEventLogger:
+		return binder.MethodMetadata{Code: TransactionIBackupAgentClearBackupRestoreEventLogger, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *BackupAgentStub) OnTransaction(

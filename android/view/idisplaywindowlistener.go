@@ -61,6 +61,14 @@ func (p *DisplayWindowListenerProxy) OnDisplayAdded(
 	ctx context.Context,
 	displayId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDisplayWindowListener, MethodIDisplayWindowListenerOnDisplayAdded)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDisplayWindowListener+"."+MethodIDisplayWindowListenerOnDisplayAdded, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDisplayWindowListener+"."+MethodIDisplayWindowListenerOnDisplayAdded, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -68,19 +76,13 @@ func (p *DisplayWindowListenerProxy) OnDisplayAdded(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayWindowListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayWindowListener, MethodIDisplayWindowListenerOnDisplayAdded)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(displayId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayWindowListener+"."+MethodIDisplayWindowListenerOnDisplayAdded, _di, _err)
 				}
 			case 0:
@@ -88,13 +90,7 @@ func (p *DisplayWindowListenerProxy) OnDisplayAdded(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayWindowListener, MethodIDisplayWindowListenerOnDisplayAdded)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayWindowListener, MethodIDisplayWindowListenerOnDisplayAdded, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -111,6 +107,14 @@ func (p *DisplayWindowListenerProxy) OnDisplayConfigurationChanged(
 	displayId int32,
 	newConfig res.Configuration,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDisplayWindowListener, MethodIDisplayWindowListenerOnDisplayConfigurationChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDisplayWindowListener+"."+MethodIDisplayWindowListenerOnDisplayConfigurationChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/content/res/Configuration;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDisplayWindowListener+"."+MethodIDisplayWindowListenerOnDisplayConfigurationChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -118,24 +122,17 @@ func (p *DisplayWindowListenerProxy) OnDisplayConfigurationChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayWindowListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayWindowListener, MethodIDisplayWindowListenerOnDisplayConfigurationChanged)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/content/res/Configuration;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(displayId)
 		_data.WriteInt32(1)
 		if _err := newConfig.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayWindowListener+"."+MethodIDisplayWindowListenerOnDisplayConfigurationChanged, _di, _err)
 				}
 			case 0:
@@ -148,13 +145,7 @@ func (p *DisplayWindowListenerProxy) OnDisplayConfigurationChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayWindowListener, MethodIDisplayWindowListenerOnDisplayConfigurationChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayWindowListener, MethodIDisplayWindowListenerOnDisplayConfigurationChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -170,6 +161,14 @@ func (p *DisplayWindowListenerProxy) OnDisplayRemoved(
 	ctx context.Context,
 	displayId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDisplayWindowListener, MethodIDisplayWindowListenerOnDisplayRemoved)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDisplayWindowListener+"."+MethodIDisplayWindowListenerOnDisplayRemoved, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDisplayWindowListener+"."+MethodIDisplayWindowListenerOnDisplayRemoved, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -177,19 +176,13 @@ func (p *DisplayWindowListenerProxy) OnDisplayRemoved(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayWindowListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayWindowListener, MethodIDisplayWindowListenerOnDisplayRemoved)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(displayId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayWindowListener+"."+MethodIDisplayWindowListenerOnDisplayRemoved, _di, _err)
 				}
 			case 0:
@@ -197,13 +190,7 @@ func (p *DisplayWindowListenerProxy) OnDisplayRemoved(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayWindowListener, MethodIDisplayWindowListenerOnDisplayRemoved)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayWindowListener, MethodIDisplayWindowListenerOnDisplayRemoved, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -220,6 +207,14 @@ func (p *DisplayWindowListenerProxy) OnFixedRotationStarted(
 	displayId int32,
 	newRotation int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDisplayWindowListener, MethodIDisplayWindowListenerOnFixedRotationStarted)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDisplayWindowListener+"."+MethodIDisplayWindowListenerOnFixedRotationStarted, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDisplayWindowListener+"."+MethodIDisplayWindowListenerOnFixedRotationStarted, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -227,21 +222,14 @@ func (p *DisplayWindowListenerProxy) OnFixedRotationStarted(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayWindowListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayWindowListener, MethodIDisplayWindowListenerOnFixedRotationStarted)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(displayId)
 		_data.WriteInt32(newRotation)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayWindowListener+"."+MethodIDisplayWindowListenerOnFixedRotationStarted, _di, _err)
 				}
 			case 0:
@@ -251,13 +239,7 @@ func (p *DisplayWindowListenerProxy) OnFixedRotationStarted(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayWindowListener, MethodIDisplayWindowListenerOnFixedRotationStarted)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayWindowListener, MethodIDisplayWindowListenerOnFixedRotationStarted, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -273,6 +255,14 @@ func (p *DisplayWindowListenerProxy) OnFixedRotationFinished(
 	ctx context.Context,
 	displayId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDisplayWindowListener, MethodIDisplayWindowListenerOnFixedRotationFinished)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDisplayWindowListener+"."+MethodIDisplayWindowListenerOnFixedRotationFinished, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDisplayWindowListener+"."+MethodIDisplayWindowListenerOnFixedRotationFinished, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -280,19 +270,13 @@ func (p *DisplayWindowListenerProxy) OnFixedRotationFinished(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayWindowListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayWindowListener, MethodIDisplayWindowListenerOnFixedRotationFinished)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(displayId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayWindowListener+"."+MethodIDisplayWindowListenerOnFixedRotationFinished, _di, _err)
 				}
 			case 0:
@@ -300,13 +284,7 @@ func (p *DisplayWindowListenerProxy) OnFixedRotationFinished(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayWindowListener, MethodIDisplayWindowListenerOnFixedRotationFinished)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayWindowListener, MethodIDisplayWindowListenerOnFixedRotationFinished, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -324,6 +302,14 @@ func (p *DisplayWindowListenerProxy) OnKeepClearAreasChanged(
 	restricted []graphics.Rect,
 	unrestricted []graphics.Rect,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDisplayWindowListener, MethodIDisplayWindowListenerOnKeepClearAreasChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDisplayWindowListener+"."+MethodIDisplayWindowListenerOnKeepClearAreasChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/util/List;", "Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDisplayWindowListener+"."+MethodIDisplayWindowListenerOnKeepClearAreasChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -331,14 +317,7 @@ func (p *DisplayWindowListenerProxy) OnKeepClearAreasChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDisplayWindowListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayWindowListener, MethodIDisplayWindowListenerOnKeepClearAreasChanged)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/util/List;",
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(displayId)
 		if restricted == nil {
 			_data.WriteInt32(-1)
@@ -363,11 +342,10 @@ func (p *DisplayWindowListenerProxy) OnKeepClearAreasChanged(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDisplayWindowListener+"."+MethodIDisplayWindowListenerOnKeepClearAreasChanged, _di, _err)
 				}
 			case 0:
@@ -399,13 +377,7 @@ func (p *DisplayWindowListenerProxy) OnKeepClearAreasChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDisplayWindowListener, MethodIDisplayWindowListenerOnKeepClearAreasChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDisplayWindowListener, MethodIDisplayWindowListenerOnKeepClearAreasChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -425,9 +397,41 @@ type DisplayWindowListenerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*DisplayWindowListenerStub)(nil)
+var _ binder.MethodResolver = (*DisplayWindowListenerStub)(nil)
 
 func (s *DisplayWindowListenerStub) Descriptor() string {
 	return DescriptorIDisplayWindowListener
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*DisplayWindowListenerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIDisplayWindowListener {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIDisplayWindowListener, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIDisplayWindowListenerOnDisplayAdded:
+		return binder.MethodMetadata{Code: TransactionIDisplayWindowListenerOnDisplayAdded, Signature: []string{"I"}}, nil
+	case MethodIDisplayWindowListenerOnDisplayConfigurationChanged:
+		return binder.MethodMetadata{Code: TransactionIDisplayWindowListenerOnDisplayConfigurationChanged, Signature: []string{"I", "Landroid/content/res/Configuration;"}}, nil
+	case MethodIDisplayWindowListenerOnDisplayRemoved:
+		return binder.MethodMetadata{Code: TransactionIDisplayWindowListenerOnDisplayRemoved, Signature: []string{"I"}}, nil
+	case MethodIDisplayWindowListenerOnFixedRotationStarted:
+		return binder.MethodMetadata{Code: TransactionIDisplayWindowListenerOnFixedRotationStarted, Signature: []string{"I", "I"}}, nil
+	case MethodIDisplayWindowListenerOnFixedRotationFinished:
+		return binder.MethodMetadata{Code: TransactionIDisplayWindowListenerOnFixedRotationFinished, Signature: []string{"I"}}, nil
+	case MethodIDisplayWindowListenerOnKeepClearAreasChanged:
+		return binder.MethodMetadata{Code: TransactionIDisplayWindowListenerOnKeepClearAreasChanged, Signature: []string{"I", "Ljava/util/List;", "Ljava/util/List;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *DisplayWindowListenerStub) OnTransaction(

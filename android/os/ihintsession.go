@@ -59,6 +59,14 @@ func (p *HintSessionProxy) UpdateTargetWorkDuration(
 	ctx context.Context,
 	targetDurationNanos int64,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIHintSession, MethodIHintSessionUpdateTargetWorkDuration)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIHintSession+"."+MethodIHintSessionUpdateTargetWorkDuration, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIHintSession+"."+MethodIHintSessionUpdateTargetWorkDuration, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -66,19 +74,13 @@ func (p *HintSessionProxy) UpdateTargetWorkDuration(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHintSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHintSession, MethodIHintSessionUpdateTargetWorkDuration)
-	_compiledDescs := []string{
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(targetDurationNanos)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHintSession+"."+MethodIHintSessionUpdateTargetWorkDuration, _di, _err)
 				}
 			case 0:
@@ -86,13 +88,7 @@ func (p *HintSessionProxy) UpdateTargetWorkDuration(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHintSession, MethodIHintSessionUpdateTargetWorkDuration)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHintSession, MethodIHintSessionUpdateTargetWorkDuration, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -109,6 +105,14 @@ func (p *HintSessionProxy) ReportActualWorkDuration(
 	actualDurationNanos []int64,
 	timeStampNanos []int64,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIHintSession, MethodIHintSessionReportActualWorkDuration)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIHintSession+"."+MethodIHintSessionReportActualWorkDuration, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[J", "[J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIHintSession+"."+MethodIHintSessionReportActualWorkDuration, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -116,13 +120,7 @@ func (p *HintSessionProxy) ReportActualWorkDuration(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHintSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHintSession, MethodIHintSessionReportActualWorkDuration)
-	_compiledDescs := []string{
-		"[J",
-		"[J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if actualDurationNanos == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -140,11 +138,10 @@ func (p *HintSessionProxy) ReportActualWorkDuration(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHintSession+"."+MethodIHintSessionReportActualWorkDuration, _di, _err)
 				}
 			case 0:
@@ -168,13 +165,7 @@ func (p *HintSessionProxy) ReportActualWorkDuration(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHintSession, MethodIHintSessionReportActualWorkDuration)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHintSession, MethodIHintSessionReportActualWorkDuration, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -189,6 +180,14 @@ func (p *HintSessionProxy) ReportActualWorkDuration(
 func (p *HintSessionProxy) Close(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIHintSession, MethodIHintSessionClose)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIHintSession+"."+MethodIHintSessionClose, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIHintSession+"."+MethodIHintSessionClose, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -196,13 +195,18 @@ func (p *HintSessionProxy) Close(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHintSession)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHintSession, MethodIHintSessionClose)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHintSession, MethodIHintSessionClose, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHintSession+"."+MethodIHintSessionClose, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -218,6 +222,14 @@ func (p *HintSessionProxy) SendHint(
 	ctx context.Context,
 	hint int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIHintSession, MethodIHintSessionSendHint)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIHintSession+"."+MethodIHintSessionSendHint, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIHintSession+"."+MethodIHintSessionSendHint, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -225,19 +237,13 @@ func (p *HintSessionProxy) SendHint(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHintSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHintSession, MethodIHintSessionSendHint)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(hint)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHintSession+"."+MethodIHintSessionSendHint, _di, _err)
 				}
 			case 0:
@@ -245,13 +251,7 @@ func (p *HintSessionProxy) SendHint(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHintSession, MethodIHintSessionSendHint)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHintSession, MethodIHintSessionSendHint, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -268,6 +268,14 @@ func (p *HintSessionProxy) SetMode(
 	mode int32,
 	enabled bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIHintSession, MethodIHintSessionSetMode)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIHintSession+"."+MethodIHintSessionSetMode, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIHintSession+"."+MethodIHintSessionSetMode, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -275,21 +283,14 @@ func (p *HintSessionProxy) SetMode(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHintSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHintSession, MethodIHintSessionSetMode)
-	_compiledDescs := []string{
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(mode)
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHintSession+"."+MethodIHintSessionSetMode, _di, _err)
 				}
 			case 0:
@@ -299,13 +300,7 @@ func (p *HintSessionProxy) SetMode(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHintSession, MethodIHintSessionSetMode)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHintSession, MethodIHintSessionSetMode, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -321,6 +316,14 @@ func (p *HintSessionProxy) ReportActualWorkDuration2(
 	ctx context.Context,
 	workDurations []WorkDuration,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIHintSession, MethodIHintSessionReportActualWorkDuration2)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIHintSession+"."+MethodIHintSessionReportActualWorkDuration2, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[Landroid/os/WorkDuration;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIHintSession+"."+MethodIHintSessionReportActualWorkDuration2, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -328,12 +331,7 @@ func (p *HintSessionProxy) ReportActualWorkDuration2(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHintSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHintSession, MethodIHintSessionReportActualWorkDuration2)
-	_compiledDescs := []string{
-		"[Landroid/os/WorkDuration;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if workDurations == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -346,11 +344,10 @@ func (p *HintSessionProxy) ReportActualWorkDuration2(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHintSession+"."+MethodIHintSessionReportActualWorkDuration2, _di, _err)
 				}
 			case 0:
@@ -368,13 +365,7 @@ func (p *HintSessionProxy) ReportActualWorkDuration2(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHintSession, MethodIHintSessionReportActualWorkDuration2)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHintSession, MethodIHintSessionReportActualWorkDuration2, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -394,9 +385,41 @@ type HintSessionStub struct {
 }
 
 var _ binder.TransactionReceiver = (*HintSessionStub)(nil)
+var _ binder.MethodResolver = (*HintSessionStub)(nil)
 
 func (s *HintSessionStub) Descriptor() string {
 	return DescriptorIHintSession
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*HintSessionStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIHintSession {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIHintSession, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIHintSessionUpdateTargetWorkDuration:
+		return binder.MethodMetadata{Code: TransactionIHintSessionUpdateTargetWorkDuration, Signature: []string{"J"}}, nil
+	case MethodIHintSessionReportActualWorkDuration:
+		return binder.MethodMetadata{Code: TransactionIHintSessionReportActualWorkDuration, Signature: []string{"[J", "[J"}}, nil
+	case MethodIHintSessionClose:
+		return binder.MethodMetadata{Code: TransactionIHintSessionClose, Signature: []string{}}, nil
+	case MethodIHintSessionSendHint:
+		return binder.MethodMetadata{Code: TransactionIHintSessionSendHint, Signature: []string{"I"}}, nil
+	case MethodIHintSessionSetMode:
+		return binder.MethodMetadata{Code: TransactionIHintSessionSetMode, Signature: []string{"I", "Z"}}, nil
+	case MethodIHintSessionReportActualWorkDuration2:
+		return binder.MethodMetadata{Code: TransactionIHintSessionReportActualWorkDuration2, Signature: []string{"[Landroid/os/WorkDuration;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *HintSessionStub) OnTransaction(

@@ -101,6 +101,14 @@ var _ IImsUt = (*ImsUtProxy)(nil)
 func (p *ImsUtProxy) Close(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsUt, MethodIImsUtClose)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsUt+"."+MethodIImsUtClose, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtClose, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -108,13 +116,18 @@ func (p *ImsUtProxy) Close(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsUt)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUt, MethodIImsUtClose)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUt, MethodIImsUtClose, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsUt+"."+MethodIImsUtClose, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -141,6 +154,14 @@ func (p *ImsUtProxy) QueryCallBarring(
 	ctx context.Context,
 	cbType int32,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsUt, MethodIImsUtQueryCallBarring)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImsUt+"."+MethodIImsUtQueryCallBarring, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtQueryCallBarring, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -148,19 +169,13 @@ func (p *ImsUtProxy) QueryCallBarring(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsUt)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsUt, MethodIImsUtQueryCallBarring)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(cbType)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsUt+"."+MethodIImsUtQueryCallBarring, _di, _err)
 				}
 			case 0:
@@ -168,13 +183,7 @@ func (p *ImsUtProxy) QueryCallBarring(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUt, MethodIImsUtQueryCallBarring)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUt, MethodIImsUtQueryCallBarring, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -207,6 +216,14 @@ func (p *ImsUtProxy) QueryCallForward(
 	condition int32,
 	number string,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsUt, MethodIImsUtQueryCallForward)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImsUt+"."+MethodIImsUtQueryCallForward, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtQueryCallForward, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -214,21 +231,14 @@ func (p *ImsUtProxy) QueryCallForward(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsUt)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsUt, MethodIImsUtQueryCallForward)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(condition)
 		_data.WriteString16(number)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsUt+"."+MethodIImsUtQueryCallForward, _di, _err)
 				}
 			case 0:
@@ -238,13 +248,7 @@ func (p *ImsUtProxy) QueryCallForward(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUt, MethodIImsUtQueryCallForward)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUt, MethodIImsUtQueryCallForward, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -275,6 +279,14 @@ func (p *ImsUtProxy) QueryCallForward(
 func (p *ImsUtProxy) QueryCallWaiting(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsUt, MethodIImsUtQueryCallWaiting)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImsUt+"."+MethodIImsUtQueryCallWaiting, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtQueryCallWaiting, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -282,13 +294,18 @@ func (p *ImsUtProxy) QueryCallWaiting(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsUt)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUt, MethodIImsUtQueryCallWaiting)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUt, MethodIImsUtQueryCallWaiting, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsUt+"."+MethodIImsUtQueryCallWaiting, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -319,6 +336,14 @@ func (p *ImsUtProxy) QueryCallWaiting(
 func (p *ImsUtProxy) QueryCLIR(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsUt, MethodIImsUtQueryCLIR)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImsUt+"."+MethodIImsUtQueryCLIR, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtQueryCLIR, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -326,13 +351,18 @@ func (p *ImsUtProxy) QueryCLIR(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsUt)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUt, MethodIImsUtQueryCLIR)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUt, MethodIImsUtQueryCLIR, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsUt+"."+MethodIImsUtQueryCLIR, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -363,6 +393,14 @@ func (p *ImsUtProxy) QueryCLIR(
 func (p *ImsUtProxy) QueryCLIP(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsUt, MethodIImsUtQueryCLIP)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImsUt+"."+MethodIImsUtQueryCLIP, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtQueryCLIP, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -370,13 +408,18 @@ func (p *ImsUtProxy) QueryCLIP(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsUt)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUt, MethodIImsUtQueryCLIP)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUt, MethodIImsUtQueryCLIP, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsUt+"."+MethodIImsUtQueryCLIP, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -407,6 +450,14 @@ func (p *ImsUtProxy) QueryCLIP(
 func (p *ImsUtProxy) QueryCOLR(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsUt, MethodIImsUtQueryCOLR)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImsUt+"."+MethodIImsUtQueryCOLR, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtQueryCOLR, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -414,13 +465,18 @@ func (p *ImsUtProxy) QueryCOLR(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsUt)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUt, MethodIImsUtQueryCOLR)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUt, MethodIImsUtQueryCOLR, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsUt+"."+MethodIImsUtQueryCOLR, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -451,6 +507,14 @@ func (p *ImsUtProxy) QueryCOLR(
 func (p *ImsUtProxy) QueryCOLP(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsUt, MethodIImsUtQueryCOLP)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImsUt+"."+MethodIImsUtQueryCOLP, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtQueryCOLP, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -458,13 +522,18 @@ func (p *ImsUtProxy) QueryCOLP(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsUt)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUt, MethodIImsUtQueryCOLP)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUt, MethodIImsUtQueryCOLP, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsUt+"."+MethodIImsUtQueryCOLP, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -496,34 +565,36 @@ func (p *ImsUtProxy) Transact(
 	ctx context.Context,
 	ssInfo types.Bundle,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsUt, MethodIImsUtTransact)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImsUt+"."+MethodIImsUtTransact, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/Bundle;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtTransact, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsUt+"."+MethodIImsUtTransact, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIImsUt)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsUt, MethodIImsUtTransact)
-	_compiledDescs := []string{
-		"Landroid/os/Bundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := ssInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsUt+"."+MethodIImsUtTransact, _di, _err)
 				}
 			case 0:
@@ -534,13 +605,7 @@ func (p *ImsUtProxy) Transact(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUt, MethodIImsUtTransact)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUt, MethodIImsUtTransact, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -582,6 +647,14 @@ func (p *ImsUtProxy) UpdateCallBarring(
 	action int32,
 	barrList []string,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsUt, MethodIImsUtUpdateCallBarring)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImsUt+"."+MethodIImsUtUpdateCallBarring, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "[Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtUpdateCallBarring, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -589,14 +662,7 @@ func (p *ImsUtProxy) UpdateCallBarring(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsUt)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsUt, MethodIImsUtUpdateCallBarring)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"[Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(cbType)
 		_data.WriteInt32(action)
 		if barrList == nil {
@@ -608,11 +674,10 @@ func (p *ImsUtProxy) UpdateCallBarring(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsUt+"."+MethodIImsUtUpdateCallBarring, _di, _err)
 				}
 			case 0:
@@ -631,13 +696,7 @@ func (p *ImsUtProxy) UpdateCallBarring(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUt, MethodIImsUtUpdateCallBarring)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUt, MethodIImsUtUpdateCallBarring, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -673,6 +732,14 @@ func (p *ImsUtProxy) UpdateCallForward(
 	serviceClass int32,
 	timeSeconds int32,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsUt, MethodIImsUtUpdateCallForward)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImsUt+"."+MethodIImsUtUpdateCallForward, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Ljava/lang/String;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtUpdateCallForward, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -680,27 +747,17 @@ func (p *ImsUtProxy) UpdateCallForward(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsUt)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsUt, MethodIImsUtUpdateCallForward)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"Ljava/lang/String;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(action)
 		_data.WriteInt32(condition)
 		_data.WriteString16(number)
 		_data.WriteInt32(serviceClass)
 		_data.WriteInt32(timeSeconds)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsUt+"."+MethodIImsUtUpdateCallForward, _di, _err)
 				}
 			case 0:
@@ -716,13 +773,7 @@ func (p *ImsUtProxy) UpdateCallForward(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUt, MethodIImsUtUpdateCallForward)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUt, MethodIImsUtUpdateCallForward, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -755,6 +806,14 @@ func (p *ImsUtProxy) UpdateCallWaiting(
 	enable bool,
 	serviceClass int32,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsUt, MethodIImsUtUpdateCallWaiting)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImsUt+"."+MethodIImsUtUpdateCallWaiting, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtUpdateCallWaiting, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -762,21 +821,14 @@ func (p *ImsUtProxy) UpdateCallWaiting(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsUt)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsUt, MethodIImsUtUpdateCallWaiting)
-	_compiledDescs := []string{
-		"Z",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(enable)
 		_data.WriteInt32(serviceClass)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsUt+"."+MethodIImsUtUpdateCallWaiting, _di, _err)
 				}
 			case 0:
@@ -786,13 +838,7 @@ func (p *ImsUtProxy) UpdateCallWaiting(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUt, MethodIImsUtUpdateCallWaiting)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUt, MethodIImsUtUpdateCallWaiting, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -824,6 +870,14 @@ func (p *ImsUtProxy) UpdateCLIR(
 	ctx context.Context,
 	clirMode int32,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsUt, MethodIImsUtUpdateCLIR)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImsUt+"."+MethodIImsUtUpdateCLIR, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtUpdateCLIR, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -831,19 +885,13 @@ func (p *ImsUtProxy) UpdateCLIR(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsUt)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsUt, MethodIImsUtUpdateCLIR)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(clirMode)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsUt+"."+MethodIImsUtUpdateCLIR, _di, _err)
 				}
 			case 0:
@@ -851,13 +899,7 @@ func (p *ImsUtProxy) UpdateCLIR(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUt, MethodIImsUtUpdateCLIR)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUt, MethodIImsUtUpdateCLIR, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -889,6 +931,14 @@ func (p *ImsUtProxy) UpdateCLIP(
 	ctx context.Context,
 	enable bool,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsUt, MethodIImsUtUpdateCLIP)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImsUt+"."+MethodIImsUtUpdateCLIP, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtUpdateCLIP, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -896,19 +946,13 @@ func (p *ImsUtProxy) UpdateCLIP(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsUt)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsUt, MethodIImsUtUpdateCLIP)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(enable)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsUt+"."+MethodIImsUtUpdateCLIP, _di, _err)
 				}
 			case 0:
@@ -916,13 +960,7 @@ func (p *ImsUtProxy) UpdateCLIP(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUt, MethodIImsUtUpdateCLIP)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUt, MethodIImsUtUpdateCLIP, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -954,6 +992,14 @@ func (p *ImsUtProxy) UpdateCOLR(
 	ctx context.Context,
 	presentation int32,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsUt, MethodIImsUtUpdateCOLR)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImsUt+"."+MethodIImsUtUpdateCOLR, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtUpdateCOLR, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -961,19 +1007,13 @@ func (p *ImsUtProxy) UpdateCOLR(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsUt)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsUt, MethodIImsUtUpdateCOLR)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(presentation)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsUt+"."+MethodIImsUtUpdateCOLR, _di, _err)
 				}
 			case 0:
@@ -981,13 +1021,7 @@ func (p *ImsUtProxy) UpdateCOLR(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUt, MethodIImsUtUpdateCOLR)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUt, MethodIImsUtUpdateCOLR, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1019,6 +1053,14 @@ func (p *ImsUtProxy) UpdateCOLP(
 	ctx context.Context,
 	enable bool,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsUt, MethodIImsUtUpdateCOLP)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImsUt+"."+MethodIImsUtUpdateCOLP, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtUpdateCOLP, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1026,19 +1068,13 @@ func (p *ImsUtProxy) UpdateCOLP(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsUt)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsUt, MethodIImsUtUpdateCOLP)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(enable)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsUt+"."+MethodIImsUtUpdateCOLP, _di, _err)
 				}
 			case 0:
@@ -1046,13 +1082,7 @@ func (p *ImsUtProxy) UpdateCOLP(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUt, MethodIImsUtUpdateCOLP)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUt, MethodIImsUtUpdateCOLP, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1084,33 +1114,35 @@ func (p *ImsUtProxy) SetListener(
 	ctx context.Context,
 	listener IImsUtListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsUt, MethodIImsUtSetListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImsUt+"."+MethodIImsUtSetListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/ims/internal/IImsUtListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtSetListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImsUt+"."+MethodIImsUtSetListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIImsUt)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsUt, MethodIImsUtSetListener)
-	_compiledDescs := []string{
-		"Lcom/android/ims/internal/IImsUtListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsUt+"."+MethodIImsUtSetListener, _di, _err)
 				}
 			case 0:
@@ -1120,13 +1152,7 @@ func (p *ImsUtProxy) SetListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUt, MethodIImsUtSetListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUt, MethodIImsUtSetListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1162,6 +1188,14 @@ func (p *ImsUtProxy) QueryCallBarringForServiceClass(
 	cbType int32,
 	serviceClass int32,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsUt, MethodIImsUtQueryCallBarringForServiceClass)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImsUt+"."+MethodIImsUtQueryCallBarringForServiceClass, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtQueryCallBarringForServiceClass, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1169,21 +1203,14 @@ func (p *ImsUtProxy) QueryCallBarringForServiceClass(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsUt)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsUt, MethodIImsUtQueryCallBarringForServiceClass)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(cbType)
 		_data.WriteInt32(serviceClass)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsUt+"."+MethodIImsUtQueryCallBarringForServiceClass, _di, _err)
 				}
 			case 0:
@@ -1193,13 +1220,7 @@ func (p *ImsUtProxy) QueryCallBarringForServiceClass(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUt, MethodIImsUtQueryCallBarringForServiceClass)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUt, MethodIImsUtQueryCallBarringForServiceClass, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1234,6 +1255,14 @@ func (p *ImsUtProxy) UpdateCallBarringForServiceClass(
 	barrList []string,
 	serviceClass int32,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsUt, MethodIImsUtUpdateCallBarringForServiceClass)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImsUt+"."+MethodIImsUtUpdateCallBarringForServiceClass, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "[Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtUpdateCallBarringForServiceClass, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1241,15 +1270,7 @@ func (p *ImsUtProxy) UpdateCallBarringForServiceClass(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsUt)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsUt, MethodIImsUtUpdateCallBarringForServiceClass)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"[Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(cbType)
 		_data.WriteInt32(action)
 		if barrList == nil {
@@ -1262,11 +1283,10 @@ func (p *ImsUtProxy) UpdateCallBarringForServiceClass(
 		}
 		_data.WriteInt32(serviceClass)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsUt+"."+MethodIImsUtUpdateCallBarringForServiceClass, _di, _err)
 				}
 			case 0:
@@ -1287,13 +1307,7 @@ func (p *ImsUtProxy) UpdateCallBarringForServiceClass(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUt, MethodIImsUtUpdateCallBarringForServiceClass)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUt, MethodIImsUtUpdateCallBarringForServiceClass, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1329,6 +1343,14 @@ func (p *ImsUtProxy) UpdateCallBarringWithPassword(
 	serviceClass int32,
 	password string,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImsUt, MethodIImsUtUpdateCallBarringWithPassword)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImsUt+"."+MethodIImsUtUpdateCallBarringWithPassword, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "[Ljava/lang/String;", "I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImsUt+"."+MethodIImsUtUpdateCallBarringWithPassword, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1336,16 +1358,7 @@ func (p *ImsUtProxy) UpdateCallBarringWithPassword(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImsUt)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsUt, MethodIImsUtUpdateCallBarringWithPassword)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"[Ljava/lang/String;",
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(cbType)
 		_data.WriteInt32(action)
 		if barrList == nil {
@@ -1359,11 +1372,10 @@ func (p *ImsUtProxy) UpdateCallBarringWithPassword(
 		_data.WriteInt32(serviceClass)
 		_data.WriteString16(password)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImsUt+"."+MethodIImsUtUpdateCallBarringWithPassword, _di, _err)
 				}
 			case 0:
@@ -1386,13 +1398,7 @@ func (p *ImsUtProxy) UpdateCallBarringWithPassword(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImsUt, MethodIImsUtUpdateCallBarringWithPassword)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImsUt, MethodIImsUtUpdateCallBarringWithPassword, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1428,9 +1434,69 @@ type ImsUtStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ImsUtStub)(nil)
+var _ binder.MethodResolver = (*ImsUtStub)(nil)
 
 func (s *ImsUtStub) Descriptor() string {
 	return DescriptorIImsUt
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ImsUtStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIImsUt {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIImsUt, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIImsUtClose:
+		return binder.MethodMetadata{Code: TransactionIImsUtClose, Signature: []string{}}, nil
+	case MethodIImsUtQueryCallBarring:
+		return binder.MethodMetadata{Code: TransactionIImsUtQueryCallBarring, Signature: []string{"I"}}, nil
+	case MethodIImsUtQueryCallForward:
+		return binder.MethodMetadata{Code: TransactionIImsUtQueryCallForward, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodIImsUtQueryCallWaiting:
+		return binder.MethodMetadata{Code: TransactionIImsUtQueryCallWaiting, Signature: []string{}}, nil
+	case MethodIImsUtQueryCLIR:
+		return binder.MethodMetadata{Code: TransactionIImsUtQueryCLIR, Signature: []string{}}, nil
+	case MethodIImsUtQueryCLIP:
+		return binder.MethodMetadata{Code: TransactionIImsUtQueryCLIP, Signature: []string{}}, nil
+	case MethodIImsUtQueryCOLR:
+		return binder.MethodMetadata{Code: TransactionIImsUtQueryCOLR, Signature: []string{}}, nil
+	case MethodIImsUtQueryCOLP:
+		return binder.MethodMetadata{Code: TransactionIImsUtQueryCOLP, Signature: []string{}}, nil
+	case MethodIImsUtTransact:
+		return binder.MethodMetadata{Code: TransactionIImsUtTransact, Signature: []string{"Landroid/os/Bundle;"}}, nil
+	case MethodIImsUtUpdateCallBarring:
+		return binder.MethodMetadata{Code: TransactionIImsUtUpdateCallBarring, Signature: []string{"I", "I", "[Ljava/lang/String;"}}, nil
+	case MethodIImsUtUpdateCallForward:
+		return binder.MethodMetadata{Code: TransactionIImsUtUpdateCallForward, Signature: []string{"I", "I", "Ljava/lang/String;", "I", "I"}}, nil
+	case MethodIImsUtUpdateCallWaiting:
+		return binder.MethodMetadata{Code: TransactionIImsUtUpdateCallWaiting, Signature: []string{"Z", "I"}}, nil
+	case MethodIImsUtUpdateCLIR:
+		return binder.MethodMetadata{Code: TransactionIImsUtUpdateCLIR, Signature: []string{"I"}}, nil
+	case MethodIImsUtUpdateCLIP:
+		return binder.MethodMetadata{Code: TransactionIImsUtUpdateCLIP, Signature: []string{"Z"}}, nil
+	case MethodIImsUtUpdateCOLR:
+		return binder.MethodMetadata{Code: TransactionIImsUtUpdateCOLR, Signature: []string{"I"}}, nil
+	case MethodIImsUtUpdateCOLP:
+		return binder.MethodMetadata{Code: TransactionIImsUtUpdateCOLP, Signature: []string{"Z"}}, nil
+	case MethodIImsUtSetListener:
+		return binder.MethodMetadata{Code: TransactionIImsUtSetListener, Signature: []string{"Lcom/android/ims/internal/IImsUtListener;"}}, nil
+	case MethodIImsUtQueryCallBarringForServiceClass:
+		return binder.MethodMetadata{Code: TransactionIImsUtQueryCallBarringForServiceClass, Signature: []string{"I", "I"}}, nil
+	case MethodIImsUtUpdateCallBarringForServiceClass:
+		return binder.MethodMetadata{Code: TransactionIImsUtUpdateCallBarringForServiceClass, Signature: []string{"I", "I", "[Ljava/lang/String;", "I"}}, nil
+	case MethodIImsUtUpdateCallBarringWithPassword:
+		return binder.MethodMetadata{Code: TransactionIImsUtUpdateCallBarringWithPassword, Signature: []string{"I", "I", "[Ljava/lang/String;", "I", "Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ImsUtStub) OnTransaction(

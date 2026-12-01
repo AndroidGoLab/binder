@@ -58,6 +58,14 @@ var _ IClientInterface = (*ClientInterfaceProxy)(nil)
 func (p *ClientInterfaceProxy) GetPacketCounters(
 	ctx context.Context,
 ) (_result []int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIClientInterface, MethodIClientInterfaceGetPacketCounters)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIClientInterface+"."+MethodIClientInterfaceGetPacketCounters, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIClientInterface+"."+MethodIClientInterfaceGetPacketCounters, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -65,13 +73,18 @@ func (p *ClientInterfaceProxy) GetPacketCounters(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIClientInterface)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClientInterface, MethodIClientInterfaceGetPacketCounters)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIClientInterface, MethodIClientInterfaceGetPacketCounters, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIClientInterface+"."+MethodIClientInterfaceGetPacketCounters, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -115,6 +128,14 @@ func (p *ClientInterfaceProxy) GetPacketCounters(
 func (p *ClientInterfaceProxy) SignalPoll(
 	ctx context.Context,
 ) (_result []int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIClientInterface, MethodIClientInterfaceSignalPoll)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIClientInterface+"."+MethodIClientInterfaceSignalPoll, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIClientInterface+"."+MethodIClientInterfaceSignalPoll, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -122,13 +143,18 @@ func (p *ClientInterfaceProxy) SignalPoll(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIClientInterface)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClientInterface, MethodIClientInterfaceSignalPoll)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIClientInterface, MethodIClientInterfaceSignalPoll, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIClientInterface+"."+MethodIClientInterfaceSignalPoll, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -172,6 +198,14 @@ func (p *ClientInterfaceProxy) SignalPoll(
 func (p *ClientInterfaceProxy) GetMacAddress(
 	ctx context.Context,
 ) (_result []byte, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIClientInterface, MethodIClientInterfaceGetMacAddress)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIClientInterface+"."+MethodIClientInterfaceGetMacAddress, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIClientInterface+"."+MethodIClientInterfaceGetMacAddress, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -179,13 +213,18 @@ func (p *ClientInterfaceProxy) GetMacAddress(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIClientInterface)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClientInterface, MethodIClientInterfaceGetMacAddress)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIClientInterface, MethodIClientInterfaceGetMacAddress, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIClientInterface+"."+MethodIClientInterfaceGetMacAddress, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -216,6 +255,14 @@ func (p *ClientInterfaceProxy) GetMacAddress(
 func (p *ClientInterfaceProxy) GetInterfaceName(
 	ctx context.Context,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIClientInterface, MethodIClientInterfaceGetInterfaceName)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIClientInterface+"."+MethodIClientInterfaceGetInterfaceName, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIClientInterface+"."+MethodIClientInterfaceGetInterfaceName, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -223,13 +270,18 @@ func (p *ClientInterfaceProxy) GetInterfaceName(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIClientInterface)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClientInterface, MethodIClientInterfaceGetInterfaceName)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIClientInterface, MethodIClientInterfaceGetInterfaceName, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIClientInterface+"."+MethodIClientInterfaceGetInterfaceName, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -260,25 +312,38 @@ func (p *ClientInterfaceProxy) GetInterfaceName(
 func (p *ClientInterfaceProxy) GetWifiScannerImpl(
 	ctx context.Context,
 ) (_result IWifiScannerImpl, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIClientInterface, MethodIClientInterfaceGetWifiScannerImpl)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIClientInterface+"."+MethodIClientInterfaceGetWifiScannerImpl, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIClientInterface+"."+MethodIClientInterfaceGetWifiScannerImpl, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClientInterface+"."+MethodIClientInterfaceGetWifiScannerImpl, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIClientInterface)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClientInterface, MethodIClientInterfaceGetWifiScannerImpl)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIClientInterface, MethodIClientInterfaceGetWifiScannerImpl, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIClientInterface+"."+MethodIClientInterfaceGetWifiScannerImpl, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -323,26 +388,27 @@ func (p *ClientInterfaceProxy) SendMgmtFrame(
 	callback ISendMgmtFrameEvent,
 	mcs int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIClientInterface, MethodIClientInterfaceSendMgmtFrame)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIClientInterface+"."+MethodIClientInterfaceSendMgmtFrame, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "Landroid/net/wifi/nl80211/ISendMgmtFrameEvent;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIClientInterface+"."+MethodIClientInterfaceSendMgmtFrame, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIClientInterface+"."+MethodIClientInterfaceSendMgmtFrame, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIClientInterface)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIClientInterface, MethodIClientInterfaceSendMgmtFrame)
-	_compiledDescs := []string{
-		"[B",
-		"Landroid/net/wifi/nl80211/ISendMgmtFrameEvent;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if frame == nil {
 			_data.WriteInt32(0)
 		} else {
@@ -353,11 +419,10 @@ func (p *ClientInterfaceProxy) SendMgmtFrame(
 		}
 		_data.WriteInt32(mcs)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIClientInterface+"."+MethodIClientInterfaceSendMgmtFrame, _di, _err)
 				}
 			case 0:
@@ -375,13 +440,7 @@ func (p *ClientInterfaceProxy) SendMgmtFrame(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIClientInterface, MethodIClientInterfaceSendMgmtFrame)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIClientInterface, MethodIClientInterfaceSendMgmtFrame, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -401,9 +460,41 @@ type ClientInterfaceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ClientInterfaceStub)(nil)
+var _ binder.MethodResolver = (*ClientInterfaceStub)(nil)
 
 func (s *ClientInterfaceStub) Descriptor() string {
 	return DescriptorIClientInterface
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ClientInterfaceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIClientInterface {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIClientInterface, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIClientInterfaceGetPacketCounters:
+		return binder.MethodMetadata{Code: TransactionIClientInterfaceGetPacketCounters, Signature: []string{}}, nil
+	case MethodIClientInterfaceSignalPoll:
+		return binder.MethodMetadata{Code: TransactionIClientInterfaceSignalPoll, Signature: []string{}}, nil
+	case MethodIClientInterfaceGetMacAddress:
+		return binder.MethodMetadata{Code: TransactionIClientInterfaceGetMacAddress, Signature: []string{}}, nil
+	case MethodIClientInterfaceGetInterfaceName:
+		return binder.MethodMetadata{Code: TransactionIClientInterfaceGetInterfaceName, Signature: []string{}}, nil
+	case MethodIClientInterfaceGetWifiScannerImpl:
+		return binder.MethodMetadata{Code: TransactionIClientInterfaceGetWifiScannerImpl, Signature: []string{}}, nil
+	case MethodIClientInterfaceSendMgmtFrame:
+		return binder.MethodMetadata{Code: TransactionIClientInterfaceSendMgmtFrame, Signature: []string{"[B", "Landroid/net/wifi/nl80211/ISendMgmtFrameEvent;", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ClientInterfaceStub) OnTransaction(

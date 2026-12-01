@@ -59,6 +59,14 @@ func (p *ShellTransitionsProxy) RegisterRemote(
 	filter window.TransitionFilter,
 	remoteTransition window.RemoteTransition,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIShellTransitions, MethodIShellTransitionsRegisterRemote)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIShellTransitions+"."+MethodIShellTransitionsRegisterRemote, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/window/TransitionFilter;", "Landroid/window/RemoteTransition;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIShellTransitions+"."+MethodIShellTransitionsRegisterRemote, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -66,13 +74,7 @@ func (p *ShellTransitionsProxy) RegisterRemote(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIShellTransitions)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShellTransitions, MethodIShellTransitionsRegisterRemote)
-	_compiledDescs := []string{
-		"Landroid/window/TransitionFilter;",
-		"Landroid/window/RemoteTransition;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := filter.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -82,11 +84,10 @@ func (p *ShellTransitionsProxy) RegisterRemote(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIShellTransitions+"."+MethodIShellTransitionsRegisterRemote, _di, _err)
 				}
 			case 0:
@@ -102,13 +103,7 @@ func (p *ShellTransitionsProxy) RegisterRemote(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShellTransitions, MethodIShellTransitionsRegisterRemote)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIShellTransitions, MethodIShellTransitionsRegisterRemote, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -124,6 +119,14 @@ func (p *ShellTransitionsProxy) UnregisterRemote(
 	ctx context.Context,
 	remoteTransition window.RemoteTransition,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIShellTransitions, MethodIShellTransitionsUnregisterRemote)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIShellTransitions+"."+MethodIShellTransitionsUnregisterRemote, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/window/RemoteTransition;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIShellTransitions+"."+MethodIShellTransitionsUnregisterRemote, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -131,22 +134,16 @@ func (p *ShellTransitionsProxy) UnregisterRemote(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIShellTransitions)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShellTransitions, MethodIShellTransitionsUnregisterRemote)
-	_compiledDescs := []string{
-		"Landroid/window/RemoteTransition;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := remoteTransition.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIShellTransitions+"."+MethodIShellTransitionsUnregisterRemote, _di, _err)
 				}
 			case 0:
@@ -157,13 +154,7 @@ func (p *ShellTransitionsProxy) UnregisterRemote(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShellTransitions, MethodIShellTransitionsUnregisterRemote)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIShellTransitions, MethodIShellTransitionsUnregisterRemote, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -178,25 +169,38 @@ func (p *ShellTransitionsProxy) UnregisterRemote(
 func (p *ShellTransitionsProxy) GetShellApplyToken(
 	ctx context.Context,
 ) (_result binder.IBinder, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIShellTransitions, MethodIShellTransitionsGetShellApplyToken)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIShellTransitions+"."+MethodIShellTransitionsGetShellApplyToken, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIShellTransitions+"."+MethodIShellTransitionsGetShellApplyToken, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShellTransitions+"."+MethodIShellTransitionsGetShellApplyToken, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIShellTransitions)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShellTransitions, MethodIShellTransitionsGetShellApplyToken)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIShellTransitions, MethodIShellTransitionsGetShellApplyToken, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIShellTransitions+"."+MethodIShellTransitionsGetShellApplyToken, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -237,33 +241,35 @@ func (p *ShellTransitionsProxy) SetHomeTransitionListener(
 	ctx context.Context,
 	listener IHomeTransitionListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIShellTransitions, MethodIShellTransitionsSetHomeTransitionListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIShellTransitions+"."+MethodIShellTransitionsSetHomeTransitionListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/wm/shell/transition/IHomeTransitionListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIShellTransitions+"."+MethodIShellTransitionsSetHomeTransitionListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShellTransitions+"."+MethodIShellTransitionsSetHomeTransitionListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIShellTransitions)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShellTransitions, MethodIShellTransitionsSetHomeTransitionListener)
-	_compiledDescs := []string{
-		"Lcom/android/wm/shell/transition/IHomeTransitionListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIShellTransitions+"."+MethodIShellTransitionsSetHomeTransitionListener, _di, _err)
 				}
 			case 0:
@@ -273,13 +279,7 @@ func (p *ShellTransitionsProxy) SetHomeTransitionListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShellTransitions, MethodIShellTransitionsSetHomeTransitionListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIShellTransitions, MethodIShellTransitionsSetHomeTransitionListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -294,6 +294,14 @@ func (p *ShellTransitionsProxy) SetHomeTransitionListener(
 func (p *ShellTransitionsProxy) GetHomeTaskOverlayContainer(
 	ctx context.Context,
 ) (_result view.SurfaceControl, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIShellTransitions, MethodIShellTransitionsGetHomeTaskOverlayContainer)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIShellTransitions+"."+MethodIShellTransitionsGetHomeTaskOverlayContainer, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIShellTransitions+"."+MethodIShellTransitionsGetHomeTaskOverlayContainer, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -301,13 +309,18 @@ func (p *ShellTransitionsProxy) GetHomeTaskOverlayContainer(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIShellTransitions)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShellTransitions, MethodIShellTransitionsGetHomeTaskOverlayContainer)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIShellTransitions, MethodIShellTransitionsGetHomeTaskOverlayContainer, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIShellTransitions+"."+MethodIShellTransitionsGetHomeTaskOverlayContainer, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -348,9 +361,39 @@ type ShellTransitionsStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ShellTransitionsStub)(nil)
+var _ binder.MethodResolver = (*ShellTransitionsStub)(nil)
 
 func (s *ShellTransitionsStub) Descriptor() string {
 	return DescriptorIShellTransitions
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ShellTransitionsStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIShellTransitions {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIShellTransitions, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIShellTransitionsRegisterRemote:
+		return binder.MethodMetadata{Code: TransactionIShellTransitionsRegisterRemote, Signature: []string{"Landroid/window/TransitionFilter;", "Landroid/window/RemoteTransition;"}}, nil
+	case MethodIShellTransitionsUnregisterRemote:
+		return binder.MethodMetadata{Code: TransactionIShellTransitionsUnregisterRemote, Signature: []string{"Landroid/window/RemoteTransition;"}}, nil
+	case MethodIShellTransitionsGetShellApplyToken:
+		return binder.MethodMetadata{Code: TransactionIShellTransitionsGetShellApplyToken, Signature: []string{}}, nil
+	case MethodIShellTransitionsSetHomeTransitionListener:
+		return binder.MethodMetadata{Code: TransactionIShellTransitionsSetHomeTransitionListener, Signature: []string{"Lcom/android/wm/shell/transition/IHomeTransitionListener;"}}, nil
+	case MethodIShellTransitionsGetHomeTaskOverlayContainer:
+		return binder.MethodMetadata{Code: TransactionIShellTransitionsGetHomeTaskOverlayContainer, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ShellTransitionsStub) OnTransaction(

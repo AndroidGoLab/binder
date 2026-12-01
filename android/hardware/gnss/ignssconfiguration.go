@@ -72,6 +72,14 @@ func (p *GnssConfigurationProxy) SetSuplVersion(
 	ctx context.Context,
 	version int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetSuplVersion, binder.MethodMetadata{Code: TransactionIGnssConfigurationSetSuplVersion, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetSuplVersion, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetSuplVersion, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -79,19 +87,13 @@ func (p *GnssConfigurationProxy) SetSuplVersion(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGnssConfiguration)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetSuplVersion)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(version)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetSuplVersion, _di, _err)
 				}
 			case 0:
@@ -99,13 +101,7 @@ func (p *GnssConfigurationProxy) SetSuplVersion(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetSuplVersion, TransactionIGnssConfigurationSetSuplVersion)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssConfiguration, MethodIGnssConfigurationSetSuplVersion, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -132,6 +128,14 @@ func (p *GnssConfigurationProxy) SetSuplMode(
 	ctx context.Context,
 	mode int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetSuplMode, binder.MethodMetadata{Code: TransactionIGnssConfigurationSetSuplMode, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetSuplMode, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetSuplMode, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -139,19 +143,13 @@ func (p *GnssConfigurationProxy) SetSuplMode(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGnssConfiguration)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetSuplMode)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(mode)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetSuplMode, _di, _err)
 				}
 			case 0:
@@ -159,13 +157,7 @@ func (p *GnssConfigurationProxy) SetSuplMode(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetSuplMode, TransactionIGnssConfigurationSetSuplMode)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssConfiguration, MethodIGnssConfigurationSetSuplMode, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -192,6 +184,14 @@ func (p *GnssConfigurationProxy) SetLppProfile(
 	ctx context.Context,
 	lppProfile int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetLppProfile, binder.MethodMetadata{Code: TransactionIGnssConfigurationSetLppProfile, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetLppProfile, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetLppProfile, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -199,19 +199,13 @@ func (p *GnssConfigurationProxy) SetLppProfile(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGnssConfiguration)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetLppProfile)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(lppProfile)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetLppProfile, _di, _err)
 				}
 			case 0:
@@ -219,13 +213,7 @@ func (p *GnssConfigurationProxy) SetLppProfile(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetLppProfile, TransactionIGnssConfigurationSetLppProfile)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssConfiguration, MethodIGnssConfigurationSetLppProfile, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -252,6 +240,14 @@ func (p *GnssConfigurationProxy) SetGlonassPositioningProtocol(
 	ctx context.Context,
 	protocol int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetGlonassPositioningProtocol, binder.MethodMetadata{Code: TransactionIGnssConfigurationSetGlonassPositioningProtocol, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetGlonassPositioningProtocol, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetGlonassPositioningProtocol, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -259,19 +255,13 @@ func (p *GnssConfigurationProxy) SetGlonassPositioningProtocol(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGnssConfiguration)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetGlonassPositioningProtocol)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(protocol)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetGlonassPositioningProtocol, _di, _err)
 				}
 			case 0:
@@ -279,13 +269,7 @@ func (p *GnssConfigurationProxy) SetGlonassPositioningProtocol(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetGlonassPositioningProtocol, TransactionIGnssConfigurationSetGlonassPositioningProtocol)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssConfiguration, MethodIGnssConfigurationSetGlonassPositioningProtocol, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -312,6 +296,14 @@ func (p *GnssConfigurationProxy) SetEmergencySuplPdn(
 	ctx context.Context,
 	enable bool,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetEmergencySuplPdn, binder.MethodMetadata{Code: TransactionIGnssConfigurationSetEmergencySuplPdn, Signature: []string{"Z"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetEmergencySuplPdn, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetEmergencySuplPdn, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -319,19 +311,13 @@ func (p *GnssConfigurationProxy) SetEmergencySuplPdn(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGnssConfiguration)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetEmergencySuplPdn)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(enable)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetEmergencySuplPdn, _di, _err)
 				}
 			case 0:
@@ -339,13 +325,7 @@ func (p *GnssConfigurationProxy) SetEmergencySuplPdn(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetEmergencySuplPdn, TransactionIGnssConfigurationSetEmergencySuplPdn)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssConfiguration, MethodIGnssConfigurationSetEmergencySuplPdn, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -372,6 +352,14 @@ func (p *GnssConfigurationProxy) SetEsExtensionSec(
 	ctx context.Context,
 	emergencyExtensionSeconds int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetEsExtensionSec, binder.MethodMetadata{Code: TransactionIGnssConfigurationSetEsExtensionSec, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetEsExtensionSec, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetEsExtensionSec, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -379,19 +367,13 @@ func (p *GnssConfigurationProxy) SetEsExtensionSec(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGnssConfiguration)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetEsExtensionSec)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(emergencyExtensionSeconds)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetEsExtensionSec, _di, _err)
 				}
 			case 0:
@@ -399,13 +381,7 @@ func (p *GnssConfigurationProxy) SetEsExtensionSec(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetEsExtensionSec, TransactionIGnssConfigurationSetEsExtensionSec)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssConfiguration, MethodIGnssConfigurationSetEsExtensionSec, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -432,6 +408,14 @@ func (p *GnssConfigurationProxy) SetBlocklist(
 	ctx context.Context,
 	blocklist []BlocklistedSource,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetBlocklist, binder.MethodMetadata{Code: TransactionIGnssConfigurationSetBlocklist, Signature: []string{"[Landroid/hardware/gnss/BlocklistedSource;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetBlocklist, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[Landroid/hardware/gnss/BlocklistedSource;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetBlocklist, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -439,12 +423,7 @@ func (p *GnssConfigurationProxy) SetBlocklist(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGnssConfiguration)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetBlocklist)
-	_compiledDescs := []string{
-		"[Landroid/hardware/gnss/BlocklistedSource;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		{
 			_data.WriteInt32(int32(len(blocklist)))
 			for _, _item := range blocklist {
@@ -455,11 +434,10 @@ func (p *GnssConfigurationProxy) SetBlocklist(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnssConfiguration+"."+MethodIGnssConfigurationSetBlocklist, _di, _err)
 				}
 			case 0:
@@ -475,13 +453,7 @@ func (p *GnssConfigurationProxy) SetBlocklist(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssConfiguration, MethodIGnssConfigurationSetBlocklist, TransactionIGnssConfigurationSetBlocklist)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssConfiguration, MethodIGnssConfigurationSetBlocklist, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -512,9 +484,43 @@ type GnssConfigurationStub struct {
 }
 
 var _ binder.TransactionReceiver = (*GnssConfigurationStub)(nil)
+var _ binder.MethodResolver = (*GnssConfigurationStub)(nil)
 
 func (s *GnssConfigurationStub) Descriptor() string {
 	return DescriptorIGnssConfiguration
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*GnssConfigurationStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIGnssConfiguration {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIGnssConfiguration, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIGnssConfigurationSetSuplVersion:
+		return binder.MethodMetadata{Code: TransactionIGnssConfigurationSetSuplVersion, Signature: []string{"I"}}, nil
+	case MethodIGnssConfigurationSetSuplMode:
+		return binder.MethodMetadata{Code: TransactionIGnssConfigurationSetSuplMode, Signature: []string{"I"}}, nil
+	case MethodIGnssConfigurationSetLppProfile:
+		return binder.MethodMetadata{Code: TransactionIGnssConfigurationSetLppProfile, Signature: []string{"I"}}, nil
+	case MethodIGnssConfigurationSetGlonassPositioningProtocol:
+		return binder.MethodMetadata{Code: TransactionIGnssConfigurationSetGlonassPositioningProtocol, Signature: []string{"I"}}, nil
+	case MethodIGnssConfigurationSetEmergencySuplPdn:
+		return binder.MethodMetadata{Code: TransactionIGnssConfigurationSetEmergencySuplPdn, Signature: []string{"Z"}}, nil
+	case MethodIGnssConfigurationSetEsExtensionSec:
+		return binder.MethodMetadata{Code: TransactionIGnssConfigurationSetEsExtensionSec, Signature: []string{"I"}}, nil
+	case MethodIGnssConfigurationSetBlocklist:
+		return binder.MethodMetadata{Code: TransactionIGnssConfigurationSetBlocklist, Signature: []string{"[Landroid/hardware/gnss/BlocklistedSource;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *GnssConfigurationStub) OnTransaction(

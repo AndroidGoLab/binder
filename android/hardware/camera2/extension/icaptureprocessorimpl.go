@@ -58,6 +58,14 @@ func (p *CaptureProcessorImplProxy) OnOutputSurface(
 	surface view.Surface,
 	imageFormat int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICaptureProcessorImpl, MethodICaptureProcessorImplOnOutputSurface)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICaptureProcessorImpl+"."+MethodICaptureProcessorImplOnOutputSurface, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/Surface;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICaptureProcessorImpl+"."+MethodICaptureProcessorImplOnOutputSurface, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -65,24 +73,17 @@ func (p *CaptureProcessorImplProxy) OnOutputSurface(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICaptureProcessorImpl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICaptureProcessorImpl, MethodICaptureProcessorImplOnOutputSurface)
-	_compiledDescs := []string{
-		"Landroid/view/Surface;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := surface.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(imageFormat)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICaptureProcessorImpl+"."+MethodICaptureProcessorImplOnOutputSurface, _di, _err)
 				}
 			case 0:
@@ -95,13 +96,7 @@ func (p *CaptureProcessorImplProxy) OnOutputSurface(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICaptureProcessorImpl, MethodICaptureProcessorImplOnOutputSurface)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICaptureProcessorImpl, MethodICaptureProcessorImplOnOutputSurface, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -128,6 +123,14 @@ func (p *CaptureProcessorImplProxy) OnPostviewOutputSurface(
 	ctx context.Context,
 	surface view.Surface,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICaptureProcessorImpl, MethodICaptureProcessorImplOnPostviewOutputSurface)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICaptureProcessorImpl+"."+MethodICaptureProcessorImplOnPostviewOutputSurface, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/Surface;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICaptureProcessorImpl+"."+MethodICaptureProcessorImplOnPostviewOutputSurface, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -135,22 +138,16 @@ func (p *CaptureProcessorImplProxy) OnPostviewOutputSurface(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICaptureProcessorImpl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICaptureProcessorImpl, MethodICaptureProcessorImplOnPostviewOutputSurface)
-	_compiledDescs := []string{
-		"Landroid/view/Surface;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := surface.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICaptureProcessorImpl+"."+MethodICaptureProcessorImplOnPostviewOutputSurface, _di, _err)
 				}
 			case 0:
@@ -161,13 +158,7 @@ func (p *CaptureProcessorImplProxy) OnPostviewOutputSurface(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICaptureProcessorImpl, MethodICaptureProcessorImplOnPostviewOutputSurface)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICaptureProcessorImpl, MethodICaptureProcessorImplOnPostviewOutputSurface, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -195,6 +186,14 @@ func (p *CaptureProcessorImplProxy) OnResolutionUpdate(
 	size Size,
 	postviewSize Size,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICaptureProcessorImpl, MethodICaptureProcessorImplOnResolutionUpdate)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICaptureProcessorImpl+"."+MethodICaptureProcessorImplOnResolutionUpdate, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/camera2/extension/Size;", "Landroid/hardware/camera2/extension/Size;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICaptureProcessorImpl+"."+MethodICaptureProcessorImplOnResolutionUpdate, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -202,13 +201,7 @@ func (p *CaptureProcessorImplProxy) OnResolutionUpdate(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICaptureProcessorImpl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICaptureProcessorImpl, MethodICaptureProcessorImplOnResolutionUpdate)
-	_compiledDescs := []string{
-		"Landroid/hardware/camera2/extension/Size;",
-		"Landroid/hardware/camera2/extension/Size;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := size.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -218,11 +211,10 @@ func (p *CaptureProcessorImplProxy) OnResolutionUpdate(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICaptureProcessorImpl+"."+MethodICaptureProcessorImplOnResolutionUpdate, _di, _err)
 				}
 			case 0:
@@ -238,13 +230,7 @@ func (p *CaptureProcessorImplProxy) OnResolutionUpdate(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICaptureProcessorImpl, MethodICaptureProcessorImplOnResolutionUpdate)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICaptureProcessorImpl, MethodICaptureProcessorImplOnResolutionUpdate, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -271,6 +257,14 @@ func (p *CaptureProcessorImplProxy) OnImageFormatUpdate(
 	ctx context.Context,
 	imageFormat int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICaptureProcessorImpl, MethodICaptureProcessorImplOnImageFormatUpdate)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICaptureProcessorImpl+"."+MethodICaptureProcessorImplOnImageFormatUpdate, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICaptureProcessorImpl+"."+MethodICaptureProcessorImplOnImageFormatUpdate, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -278,19 +272,13 @@ func (p *CaptureProcessorImplProxy) OnImageFormatUpdate(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICaptureProcessorImpl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICaptureProcessorImpl, MethodICaptureProcessorImplOnImageFormatUpdate)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(imageFormat)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICaptureProcessorImpl+"."+MethodICaptureProcessorImplOnImageFormatUpdate, _di, _err)
 				}
 			case 0:
@@ -298,13 +286,7 @@ func (p *CaptureProcessorImplProxy) OnImageFormatUpdate(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICaptureProcessorImpl, MethodICaptureProcessorImplOnImageFormatUpdate)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICaptureProcessorImpl, MethodICaptureProcessorImplOnImageFormatUpdate, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -333,26 +315,27 @@ func (p *CaptureProcessorImplProxy) Process(
 	resultCallback IProcessResultImpl,
 	isPostviewRequested bool,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICaptureProcessorImpl, MethodICaptureProcessorImplProcess)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICaptureProcessorImpl+"."+MethodICaptureProcessorImplProcess, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;", "Landroid/hardware/camera2/extension/IProcessResultImpl;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICaptureProcessorImpl+"."+MethodICaptureProcessorImplProcess, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorICaptureProcessorImpl+"."+MethodICaptureProcessorImplProcess, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorICaptureProcessorImpl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICaptureProcessorImpl, MethodICaptureProcessorImplProcess)
-	_compiledDescs := []string{
-		"Ljava/util/List;",
-		"Landroid/hardware/camera2/extension/IProcessResultImpl;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if capturelist == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -369,11 +352,10 @@ func (p *CaptureProcessorImplProxy) Process(
 		}
 		_data.WriteBool(isPostviewRequested)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICaptureProcessorImpl+"."+MethodICaptureProcessorImplProcess, _di, _err)
 				}
 			case 0:
@@ -397,13 +379,7 @@ func (p *CaptureProcessorImplProxy) Process(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICaptureProcessorImpl, MethodICaptureProcessorImplProcess)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICaptureProcessorImpl, MethodICaptureProcessorImplProcess, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -442,9 +418,39 @@ type CaptureProcessorImplStub struct {
 }
 
 var _ binder.TransactionReceiver = (*CaptureProcessorImplStub)(nil)
+var _ binder.MethodResolver = (*CaptureProcessorImplStub)(nil)
 
 func (s *CaptureProcessorImplStub) Descriptor() string {
 	return DescriptorICaptureProcessorImpl
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*CaptureProcessorImplStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorICaptureProcessorImpl {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorICaptureProcessorImpl, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodICaptureProcessorImplOnOutputSurface:
+		return binder.MethodMetadata{Code: TransactionICaptureProcessorImplOnOutputSurface, Signature: []string{"Landroid/view/Surface;", "I"}}, nil
+	case MethodICaptureProcessorImplOnPostviewOutputSurface:
+		return binder.MethodMetadata{Code: TransactionICaptureProcessorImplOnPostviewOutputSurface, Signature: []string{"Landroid/view/Surface;"}}, nil
+	case MethodICaptureProcessorImplOnResolutionUpdate:
+		return binder.MethodMetadata{Code: TransactionICaptureProcessorImplOnResolutionUpdate, Signature: []string{"Landroid/hardware/camera2/extension/Size;", "Landroid/hardware/camera2/extension/Size;"}}, nil
+	case MethodICaptureProcessorImplOnImageFormatUpdate:
+		return binder.MethodMetadata{Code: TransactionICaptureProcessorImplOnImageFormatUpdate, Signature: []string{"I"}}, nil
+	case MethodICaptureProcessorImplProcess:
+		return binder.MethodMetadata{Code: TransactionICaptureProcessorImplProcess, Signature: []string{"Ljava/util/List;", "Landroid/hardware/camera2/extension/IProcessResultImpl;", "Z"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *CaptureProcessorImplStub) OnTransaction(

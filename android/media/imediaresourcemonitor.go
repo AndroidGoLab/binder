@@ -45,6 +45,14 @@ func (p *MediaResourceMonitorProxy) NotifyResourceGranted(
 	pid int32,
 	type_ int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMediaResourceMonitor, MethodIMediaResourceMonitorNotifyResourceGranted)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMediaResourceMonitor+"."+MethodIMediaResourceMonitorNotifyResourceGranted, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMediaResourceMonitor+"."+MethodIMediaResourceMonitorNotifyResourceGranted, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -52,21 +60,14 @@ func (p *MediaResourceMonitorProxy) NotifyResourceGranted(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMediaResourceMonitor)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaResourceMonitor, MethodIMediaResourceMonitorNotifyResourceGranted)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(pid)
 		_data.WriteInt32(type_)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMediaResourceMonitor+"."+MethodIMediaResourceMonitorNotifyResourceGranted, _di, _err)
 				}
 			case 0:
@@ -76,13 +77,7 @@ func (p *MediaResourceMonitorProxy) NotifyResourceGranted(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMediaResourceMonitor, MethodIMediaResourceMonitorNotifyResourceGranted)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMediaResourceMonitor, MethodIMediaResourceMonitorNotifyResourceGranted, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -102,9 +97,31 @@ type MediaResourceMonitorStub struct {
 }
 
 var _ binder.TransactionReceiver = (*MediaResourceMonitorStub)(nil)
+var _ binder.MethodResolver = (*MediaResourceMonitorStub)(nil)
 
 func (s *MediaResourceMonitorStub) Descriptor() string {
 	return DescriptorIMediaResourceMonitor
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*MediaResourceMonitorStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIMediaResourceMonitor {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIMediaResourceMonitor, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIMediaResourceMonitorNotifyResourceGranted:
+		return binder.MethodMetadata{Code: TransactionIMediaResourceMonitorNotifyResourceGranted, Signature: []string{"I", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *MediaResourceMonitorStub) OnTransaction(

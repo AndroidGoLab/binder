@@ -55,6 +55,14 @@ var _ IWeaver = (*WeaverProxy)(nil)
 func (p *WeaverProxy) GetConfig(
 	ctx context.Context,
 ) (_result WeaverConfig, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWeaver, MethodIWeaverGetConfig, binder.MethodMetadata{Code: TransactionIWeaverGetConfig, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWeaver+"."+MethodIWeaverGetConfig, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIWeaver+"."+MethodIWeaverGetConfig, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -62,13 +70,18 @@ func (p *WeaverProxy) GetConfig(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWeaver)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWeaver, MethodIWeaverGetConfig, TransactionIWeaverGetConfig)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWeaver, MethodIWeaverGetConfig, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWeaver+"."+MethodIWeaverGetConfig, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -106,6 +119,14 @@ func (p *WeaverProxy) Read(
 	slotId int32,
 	key []byte,
 ) (_result WeaverReadResponse, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWeaver, MethodIWeaverRead, binder.MethodMetadata{Code: TransactionIWeaverRead, Signature: []string{"I", "[B"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWeaver+"."+MethodIWeaverRead, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIWeaver+"."+MethodIWeaverRead, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -113,13 +134,7 @@ func (p *WeaverProxy) Read(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWeaver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWeaver, MethodIWeaverRead)
-	_compiledDescs := []string{
-		"I",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(slotId)
 		if key == nil {
 			_data.WriteInt32(0)
@@ -127,11 +142,10 @@ func (p *WeaverProxy) Read(
 			_data.WriteByteArray(key)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWeaver+"."+MethodIWeaverRead, _di, _err)
 				}
 			case 0:
@@ -145,13 +159,7 @@ func (p *WeaverProxy) Read(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWeaver, MethodIWeaverRead, TransactionIWeaverRead)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWeaver, MethodIWeaverRead, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -190,6 +198,14 @@ func (p *WeaverProxy) Write(
 	key []byte,
 	value []byte,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIWeaver, MethodIWeaverWrite, binder.MethodMetadata{Code: TransactionIWeaverWrite, Signature: []string{"I", "[B", "[B"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWeaver+"."+MethodIWeaverWrite, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "[B", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWeaver+"."+MethodIWeaverWrite, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -197,14 +213,7 @@ func (p *WeaverProxy) Write(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWeaver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWeaver, MethodIWeaverWrite)
-	_compiledDescs := []string{
-		"I",
-		"[B",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(slotId)
 		if key == nil {
 			_data.WriteInt32(0)
@@ -217,11 +226,10 @@ func (p *WeaverProxy) Write(
 			_data.WriteByteArray(value)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWeaver+"."+MethodIWeaverWrite, _di, _err)
 				}
 			case 0:
@@ -241,13 +249,7 @@ func (p *WeaverProxy) Write(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIWeaver, MethodIWeaverWrite, TransactionIWeaverWrite)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWeaver, MethodIWeaverWrite, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -278,9 +280,35 @@ type WeaverStub struct {
 }
 
 var _ binder.TransactionReceiver = (*WeaverStub)(nil)
+var _ binder.MethodResolver = (*WeaverStub)(nil)
 
 func (s *WeaverStub) Descriptor() string {
 	return DescriptorIWeaver
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*WeaverStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIWeaver {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIWeaver, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIWeaverGetConfig:
+		return binder.MethodMetadata{Code: TransactionIWeaverGetConfig, Signature: []string{}}, nil
+	case MethodIWeaverRead:
+		return binder.MethodMetadata{Code: TransactionIWeaverRead, Signature: []string{"I", "[B"}}, nil
+	case MethodIWeaverWrite:
+		return binder.MethodMetadata{Code: TransactionIWeaverWrite, Signature: []string{"I", "[B", "[B"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *WeaverStub) OnTransaction(

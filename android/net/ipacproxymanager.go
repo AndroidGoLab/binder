@@ -50,33 +50,35 @@ func (p *PacProxyManagerProxy) AddListener(
 	ctx context.Context,
 	listener IPacProxyInstalledListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPacProxyManager, MethodIPacProxyManagerAddListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPacProxyManager+"."+MethodIPacProxyManagerAddListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/IPacProxyInstalledListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPacProxyManager+"."+MethodIPacProxyManagerAddListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPacProxyManager+"."+MethodIPacProxyManagerAddListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPacProxyManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPacProxyManager, MethodIPacProxyManagerAddListener)
-	_compiledDescs := []string{
-		"Landroid/net/IPacProxyInstalledListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPacProxyManager+"."+MethodIPacProxyManagerAddListener, _di, _err)
 				}
 			case 0:
@@ -86,13 +88,7 @@ func (p *PacProxyManagerProxy) AddListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPacProxyManager, MethodIPacProxyManagerAddListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPacProxyManager, MethodIPacProxyManagerAddListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -127,33 +123,35 @@ func (p *PacProxyManagerProxy) RemoveListener(
 	ctx context.Context,
 	listener IPacProxyInstalledListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPacProxyManager, MethodIPacProxyManagerRemoveListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPacProxyManager+"."+MethodIPacProxyManagerRemoveListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/IPacProxyInstalledListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPacProxyManager+"."+MethodIPacProxyManagerRemoveListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPacProxyManager+"."+MethodIPacProxyManagerRemoveListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPacProxyManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPacProxyManager, MethodIPacProxyManagerRemoveListener)
-	_compiledDescs := []string{
-		"Landroid/net/IPacProxyInstalledListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPacProxyManager+"."+MethodIPacProxyManagerRemoveListener, _di, _err)
 				}
 			case 0:
@@ -163,13 +161,7 @@ func (p *PacProxyManagerProxy) RemoveListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPacProxyManager, MethodIPacProxyManagerRemoveListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPacProxyManager, MethodIPacProxyManagerRemoveListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -207,31 +199,33 @@ func (p *PacProxyManagerProxy) SetCurrentProxyScriptUrl(
 	if proxyInfo != nil {
 		return fmt.Errorf("android.net.ProxyInfo proxyInfo: %w", parcel.ErrIncompleteCodec)
 	}
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPacProxyManager, MethodIPacProxyManagerSetCurrentProxyScriptUrl)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPacProxyManager+"."+MethodIPacProxyManagerSetCurrentProxyScriptUrl, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/ProxyInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPacProxyManager+"."+MethodIPacProxyManagerSetCurrentProxyScriptUrl, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPacProxyManager+"."+MethodIPacProxyManagerSetCurrentProxyScriptUrl, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPacProxyManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPacProxyManager, MethodIPacProxyManagerSetCurrentProxyScriptUrl)
-	_compiledDescs := []string{
-		"Landroid/net/ProxyInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(0)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPacProxyManager+"."+MethodIPacProxyManagerSetCurrentProxyScriptUrl, _di, _err)
 				}
 			case 0:
@@ -239,13 +233,7 @@ func (p *PacProxyManagerProxy) SetCurrentProxyScriptUrl(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPacProxyManager, MethodIPacProxyManagerSetCurrentProxyScriptUrl)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPacProxyManager, MethodIPacProxyManagerSetCurrentProxyScriptUrl, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -284,9 +272,35 @@ type PacProxyManagerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*PacProxyManagerStub)(nil)
+var _ binder.MethodResolver = (*PacProxyManagerStub)(nil)
 
 func (s *PacProxyManagerStub) Descriptor() string {
 	return DescriptorIPacProxyManager
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*PacProxyManagerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIPacProxyManager {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIPacProxyManager, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIPacProxyManagerAddListener:
+		return binder.MethodMetadata{Code: TransactionIPacProxyManagerAddListener, Signature: []string{"Landroid/net/IPacProxyInstalledListener;"}}, nil
+	case MethodIPacProxyManagerRemoveListener:
+		return binder.MethodMetadata{Code: TransactionIPacProxyManagerRemoveListener, Signature: []string{"Landroid/net/IPacProxyInstalledListener;"}}, nil
+	case MethodIPacProxyManagerSetCurrentProxyScriptUrl:
+		return binder.MethodMetadata{Code: TransactionIPacProxyManagerSetCurrentProxyScriptUrl, Signature: []string{"Landroid/net/ProxyInfo;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *PacProxyManagerStub) OnTransaction(

@@ -39,9 +39,27 @@ type SatelliteGatewayStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SatelliteGatewayStub)(nil)
+var _ binder.MethodResolver = (*SatelliteGatewayStub)(nil)
 
 func (s *SatelliteGatewayStub) Descriptor() string {
 	return DescriptorISatelliteGateway
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SatelliteGatewayStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISatelliteGateway {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISatelliteGateway, descriptor, binder.ErrUnknownMethod)
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SatelliteGatewayStub) OnTransaction(

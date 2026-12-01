@@ -39,9 +39,27 @@ type TvAdServiceCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*TvAdServiceCallbackStub)(nil)
+var _ binder.MethodResolver = (*TvAdServiceCallbackStub)(nil)
 
 func (s *TvAdServiceCallbackStub) Descriptor() string {
 	return DescriptorITvAdServiceCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*TvAdServiceCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorITvAdServiceCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorITvAdServiceCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *TvAdServiceCallbackStub) OnTransaction(

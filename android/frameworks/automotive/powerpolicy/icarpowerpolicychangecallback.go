@@ -44,6 +44,14 @@ func (p *CarPowerPolicyChangeCallbackProxy) OnPolicyChanged(
 	ctx context.Context,
 	policy CarPowerPolicy,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICarPowerPolicyChangeCallback, MethodICarPowerPolicyChangeCallbackOnPolicyChanged, binder.MethodMetadata{Code: TransactionICarPowerPolicyChangeCallbackOnPolicyChanged, Signature: []string{"Landroid/frameworks/automotive/powerpolicy/CarPowerPolicy;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICarPowerPolicyChangeCallback+"."+MethodICarPowerPolicyChangeCallbackOnPolicyChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/frameworks/automotive/powerpolicy/CarPowerPolicy;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICarPowerPolicyChangeCallback+"."+MethodICarPowerPolicyChangeCallbackOnPolicyChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -51,22 +59,16 @@ func (p *CarPowerPolicyChangeCallbackProxy) OnPolicyChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICarPowerPolicyChangeCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarPowerPolicyChangeCallback, MethodICarPowerPolicyChangeCallbackOnPolicyChanged)
-	_compiledDescs := []string{
-		"Landroid/frameworks/automotive/powerpolicy/CarPowerPolicy;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := policy.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICarPowerPolicyChangeCallback+"."+MethodICarPowerPolicyChangeCallbackOnPolicyChanged, _di, _err)
 				}
 			case 0:
@@ -77,13 +79,7 @@ func (p *CarPowerPolicyChangeCallbackProxy) OnPolicyChanged(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICarPowerPolicyChangeCallback, MethodICarPowerPolicyChangeCallbackOnPolicyChanged, TransactionICarPowerPolicyChangeCallbackOnPolicyChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarPowerPolicyChangeCallback, MethodICarPowerPolicyChangeCallbackOnPolicyChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -103,9 +99,31 @@ type CarPowerPolicyChangeCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*CarPowerPolicyChangeCallbackStub)(nil)
+var _ binder.MethodResolver = (*CarPowerPolicyChangeCallbackStub)(nil)
 
 func (s *CarPowerPolicyChangeCallbackStub) Descriptor() string {
 	return DescriptorICarPowerPolicyChangeCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*CarPowerPolicyChangeCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorICarPowerPolicyChangeCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorICarPowerPolicyChangeCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodICarPowerPolicyChangeCallbackOnPolicyChanged:
+		return binder.MethodMetadata{Code: TransactionICarPowerPolicyChangeCallbackOnPolicyChanged, Signature: []string{"Landroid/frameworks/automotive/powerpolicy/CarPowerPolicy;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *CarPowerPolicyChangeCallbackStub) OnTransaction(

@@ -47,6 +47,14 @@ func (p *ControlsSubscriptionProxy) Request(
 	ctx context.Context,
 	n int64,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIControlsSubscription, MethodIControlsSubscriptionRequest)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIControlsSubscription+"."+MethodIControlsSubscriptionRequest, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIControlsSubscription+"."+MethodIControlsSubscriptionRequest, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -54,19 +62,13 @@ func (p *ControlsSubscriptionProxy) Request(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIControlsSubscription)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIControlsSubscription, MethodIControlsSubscriptionRequest)
-	_compiledDescs := []string{
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(n)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIControlsSubscription+"."+MethodIControlsSubscriptionRequest, _di, _err)
 				}
 			case 0:
@@ -74,13 +76,7 @@ func (p *ControlsSubscriptionProxy) Request(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIControlsSubscription, MethodIControlsSubscriptionRequest)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIControlsSubscription, MethodIControlsSubscriptionRequest, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -95,6 +91,14 @@ func (p *ControlsSubscriptionProxy) Request(
 func (p *ControlsSubscriptionProxy) Cancel(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIControlsSubscription, MethodIControlsSubscriptionCancel)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIControlsSubscription+"."+MethodIControlsSubscriptionCancel, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIControlsSubscription+"."+MethodIControlsSubscriptionCancel, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -102,13 +106,18 @@ func (p *ControlsSubscriptionProxy) Cancel(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIControlsSubscription)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIControlsSubscription, MethodIControlsSubscriptionCancel)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIControlsSubscription, MethodIControlsSubscriptionCancel, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIControlsSubscription+"."+MethodIControlsSubscriptionCancel, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -128,9 +137,33 @@ type ControlsSubscriptionStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ControlsSubscriptionStub)(nil)
+var _ binder.MethodResolver = (*ControlsSubscriptionStub)(nil)
 
 func (s *ControlsSubscriptionStub) Descriptor() string {
 	return DescriptorIControlsSubscription
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ControlsSubscriptionStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIControlsSubscription {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIControlsSubscription, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIControlsSubscriptionRequest:
+		return binder.MethodMetadata{Code: TransactionIControlsSubscriptionRequest, Signature: []string{"J"}}, nil
+	case MethodIControlsSubscriptionCancel:
+		return binder.MethodMetadata{Code: TransactionIControlsSubscriptionCancel, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ControlsSubscriptionStub) OnTransaction(

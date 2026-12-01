@@ -66,6 +66,14 @@ func (p *NetdEventCallbackProxy) OnDnsEvent(
 	timestamp int64,
 	uid int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetdEventCallback, MethodINetdEventCallbackOnDnsEvent)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINetdEventCallback+"."+MethodINetdEventCallbackOnDnsEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "I", "Ljava/lang/String;", "[Ljava/lang/String;", "I", "J", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINetdEventCallback+"."+MethodINetdEventCallbackOnDnsEvent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -73,19 +81,7 @@ func (p *NetdEventCallbackProxy) OnDnsEvent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetdEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetdEventCallback, MethodINetdEventCallbackOnDnsEvent)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"I",
-		"Ljava/lang/String;",
-		"[Ljava/lang/String;",
-		"I",
-		"J",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(netId)
 		_data.WriteInt32(eventType)
 		_data.WriteInt32(returnCode)
@@ -102,11 +98,10 @@ func (p *NetdEventCallbackProxy) OnDnsEvent(
 		_data.WriteInt64(timestamp)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetdEventCallback+"."+MethodINetdEventCallbackOnDnsEvent, _di, _err)
 				}
 			case 0:
@@ -135,13 +130,7 @@ func (p *NetdEventCallbackProxy) OnDnsEvent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetdEventCallback, MethodINetdEventCallbackOnDnsEvent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetdEventCallback, MethodINetdEventCallbackOnDnsEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -160,6 +149,14 @@ func (p *NetdEventCallbackProxy) OnNat64PrefixEvent(
 	prefixString string,
 	prefixLength int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetdEventCallback, MethodINetdEventCallbackOnNat64PrefixEvent)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINetdEventCallback+"."+MethodINetdEventCallbackOnNat64PrefixEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINetdEventCallback+"."+MethodINetdEventCallbackOnNat64PrefixEvent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -167,25 +164,16 @@ func (p *NetdEventCallbackProxy) OnNat64PrefixEvent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetdEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetdEventCallback, MethodINetdEventCallbackOnNat64PrefixEvent)
-	_compiledDescs := []string{
-		"I",
-		"Z",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(netId)
 		_data.WriteBool(added)
 		_data.WriteString16(prefixString)
 		_data.WriteInt32(prefixLength)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetdEventCallback+"."+MethodINetdEventCallbackOnNat64PrefixEvent, _di, _err)
 				}
 			case 0:
@@ -199,13 +187,7 @@ func (p *NetdEventCallbackProxy) OnNat64PrefixEvent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetdEventCallback, MethodINetdEventCallbackOnNat64PrefixEvent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetdEventCallback, MethodINetdEventCallbackOnNat64PrefixEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -224,6 +206,14 @@ func (p *NetdEventCallbackProxy) OnPrivateDnsValidationEvent(
 	hostname string,
 	validated bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetdEventCallback, MethodINetdEventCallbackOnPrivateDnsValidationEvent)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINetdEventCallback+"."+MethodINetdEventCallbackOnPrivateDnsValidationEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Ljava/lang/String;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINetdEventCallback+"."+MethodINetdEventCallbackOnPrivateDnsValidationEvent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -231,25 +221,16 @@ func (p *NetdEventCallbackProxy) OnPrivateDnsValidationEvent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetdEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetdEventCallback, MethodINetdEventCallbackOnPrivateDnsValidationEvent)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(netId)
 		_data.WriteString16(ipAddress)
 		_data.WriteString16(hostname)
 		_data.WriteBool(validated)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetdEventCallback+"."+MethodINetdEventCallbackOnPrivateDnsValidationEvent, _di, _err)
 				}
 			case 0:
@@ -263,13 +244,7 @@ func (p *NetdEventCallbackProxy) OnPrivateDnsValidationEvent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetdEventCallback, MethodINetdEventCallbackOnPrivateDnsValidationEvent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetdEventCallback, MethodINetdEventCallbackOnPrivateDnsValidationEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -288,6 +263,14 @@ func (p *NetdEventCallbackProxy) OnConnectEvent(
 	timestamp int64,
 	uid int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetdEventCallback, MethodINetdEventCallbackOnConnectEvent)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINetdEventCallback+"."+MethodINetdEventCallbackOnConnectEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "J", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINetdEventCallback+"."+MethodINetdEventCallbackOnConnectEvent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -295,25 +278,16 @@ func (p *NetdEventCallbackProxy) OnConnectEvent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetdEventCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetdEventCallback, MethodINetdEventCallbackOnConnectEvent)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"J",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(ipAddr)
 		_data.WriteInt32(port)
 		_data.WriteInt64(timestamp)
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetdEventCallback+"."+MethodINetdEventCallbackOnConnectEvent, _di, _err)
 				}
 			case 0:
@@ -327,13 +301,7 @@ func (p *NetdEventCallbackProxy) OnConnectEvent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetdEventCallback, MethodINetdEventCallbackOnConnectEvent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetdEventCallback, MethodINetdEventCallbackOnConnectEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -353,9 +321,37 @@ type NetdEventCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*NetdEventCallbackStub)(nil)
+var _ binder.MethodResolver = (*NetdEventCallbackStub)(nil)
 
 func (s *NetdEventCallbackStub) Descriptor() string {
 	return DescriptorINetdEventCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*NetdEventCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorINetdEventCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorINetdEventCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodINetdEventCallbackOnDnsEvent:
+		return binder.MethodMetadata{Code: TransactionINetdEventCallbackOnDnsEvent, Signature: []string{"I", "I", "I", "Ljava/lang/String;", "[Ljava/lang/String;", "I", "J", "I"}}, nil
+	case MethodINetdEventCallbackOnNat64PrefixEvent:
+		return binder.MethodMetadata{Code: TransactionINetdEventCallbackOnNat64PrefixEvent, Signature: []string{"I", "Z", "Ljava/lang/String;", "I"}}, nil
+	case MethodINetdEventCallbackOnPrivateDnsValidationEvent:
+		return binder.MethodMetadata{Code: TransactionINetdEventCallbackOnPrivateDnsValidationEvent, Signature: []string{"I", "Ljava/lang/String;", "Ljava/lang/String;", "Z"}}, nil
+	case MethodINetdEventCallbackOnConnectEvent:
+		return binder.MethodMetadata{Code: TransactionINetdEventCallbackOnConnectEvent, Signature: []string{"Ljava/lang/String;", "I", "J", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *NetdEventCallbackStub) OnTransaction(

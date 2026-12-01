@@ -92,6 +92,14 @@ var _ IDreamManager = (*DreamManagerProxy)(nil)
 func (p *DreamManagerProxy) Dream(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDreamManager, MethodIDreamManagerDream)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerDream, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerDream, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -99,13 +107,18 @@ func (p *DreamManagerProxy) Dream(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDreamManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamManager, MethodIDreamManagerDream)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamManager, MethodIDreamManagerDream, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDreamManager+"."+MethodIDreamManagerDream, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -131,6 +144,14 @@ func (p *DreamManagerProxy) Dream(
 func (p *DreamManagerProxy) Awaken(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDreamManager, MethodIDreamManagerAwaken)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerAwaken, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerAwaken, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -138,13 +159,18 @@ func (p *DreamManagerProxy) Awaken(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDreamManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamManager, MethodIDreamManagerAwaken)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamManager, MethodIDreamManagerAwaken, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDreamManager+"."+MethodIDreamManagerAwaken, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -171,6 +197,14 @@ func (p *DreamManagerProxy) SetDreamComponents(
 	ctx context.Context,
 	componentNames []content.ComponentName,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDreamManager, MethodIDreamManagerSetDreamComponents)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerSetDreamComponents, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[Landroid/content/ComponentName;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerSetDreamComponents, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -178,12 +212,7 @@ func (p *DreamManagerProxy) SetDreamComponents(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDreamManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDreamManager, MethodIDreamManagerSetDreamComponents)
-	_compiledDescs := []string{
-		"[Landroid/content/ComponentName;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if componentNames == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -196,11 +225,10 @@ func (p *DreamManagerProxy) SetDreamComponents(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDreamManager+"."+MethodIDreamManagerSetDreamComponents, _di, _err)
 				}
 			case 0:
@@ -218,13 +246,7 @@ func (p *DreamManagerProxy) SetDreamComponents(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamManager, MethodIDreamManagerSetDreamComponents)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamManager, MethodIDreamManagerSetDreamComponents, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -250,6 +272,14 @@ func (p *DreamManagerProxy) SetDreamComponents(
 func (p *DreamManagerProxy) GetDreamComponents(
 	ctx context.Context,
 ) (_result []content.ComponentName, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDreamManager, MethodIDreamManagerGetDreamComponents)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerGetDreamComponents, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerGetDreamComponents, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -257,13 +287,18 @@ func (p *DreamManagerProxy) GetDreamComponents(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDreamManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamManager, MethodIDreamManagerGetDreamComponents)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamManager, MethodIDreamManagerGetDreamComponents, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDreamManager+"."+MethodIDreamManagerGetDreamComponents, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -312,6 +347,14 @@ func (p *DreamManagerProxy) GetDreamComponents(
 func (p *DreamManagerProxy) GetDefaultDreamComponentForUser(
 	ctx context.Context,
 ) (_result content.ComponentName, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDreamManager, MethodIDreamManagerGetDefaultDreamComponentForUser)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerGetDefaultDreamComponentForUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerGetDefaultDreamComponentForUser, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -320,19 +363,13 @@ func (p *DreamManagerProxy) GetDefaultDreamComponentForUser(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDreamManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDreamManager, MethodIDreamManagerGetDefaultDreamComponentForUser)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDreamManager+"."+MethodIDreamManagerGetDefaultDreamComponentForUser, _di, _err)
 				}
 			case 0:
@@ -340,13 +377,7 @@ func (p *DreamManagerProxy) GetDefaultDreamComponentForUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamManager, MethodIDreamManagerGetDefaultDreamComponentForUser)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamManager, MethodIDreamManagerGetDefaultDreamComponentForUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -383,6 +414,14 @@ func (p *DreamManagerProxy) TestDream(
 	ctx context.Context,
 	componentName content.ComponentName,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDreamManager, MethodIDreamManagerTestDream)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerTestDream, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/content/ComponentName;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerTestDream, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -391,24 +430,17 @@ func (p *DreamManagerProxy) TestDream(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDreamManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDreamManager, MethodIDreamManagerTestDream)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/content/ComponentName;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
 		if _err := componentName.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDreamManager+"."+MethodIDreamManagerTestDream, _di, _err)
 				}
 			case 0:
@@ -421,13 +453,7 @@ func (p *DreamManagerProxy) TestDream(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamManager, MethodIDreamManagerTestDream)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamManager, MethodIDreamManagerTestDream, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -453,6 +479,14 @@ func (p *DreamManagerProxy) TestDream(
 func (p *DreamManagerProxy) IsDreaming(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDreamManager, MethodIDreamManagerIsDreaming)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerIsDreaming, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerIsDreaming, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -460,13 +494,18 @@ func (p *DreamManagerProxy) IsDreaming(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDreamManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamManager, MethodIDreamManagerIsDreaming)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamManager, MethodIDreamManagerIsDreaming, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDreamManager+"."+MethodIDreamManagerIsDreaming, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -497,6 +536,14 @@ func (p *DreamManagerProxy) IsDreaming(
 func (p *DreamManagerProxy) IsDreamingOrInPreview(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDreamManager, MethodIDreamManagerIsDreamingOrInPreview)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerIsDreamingOrInPreview, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerIsDreamingOrInPreview, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -504,13 +551,18 @@ func (p *DreamManagerProxy) IsDreamingOrInPreview(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDreamManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamManager, MethodIDreamManagerIsDreamingOrInPreview)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamManager, MethodIDreamManagerIsDreamingOrInPreview, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDreamManager+"."+MethodIDreamManagerIsDreamingOrInPreview, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -543,35 +595,36 @@ func (p *DreamManagerProxy) FinishSelf(
 	token binder.IBinder,
 	immediate bool,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDreamManager, MethodIDreamManagerFinishSelf)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerFinishSelf, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerFinishSelf, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerFinishSelf, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIDreamManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDreamManager, MethodIDreamManagerFinishSelf)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteBool(immediate)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDreamManager+"."+MethodIDreamManagerFinishSelf, _di, _err)
 				}
 			case 0:
@@ -583,13 +636,7 @@ func (p *DreamManagerProxy) FinishSelf(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamManager, MethodIDreamManagerFinishSelf)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamManager, MethodIDreamManagerFinishSelf, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -626,37 +673,37 @@ func (p *DreamManagerProxy) StartDozing(
 	screenState int32,
 	screenBrightness int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDreamManager, MethodIDreamManagerStartDozing)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerStartDozing, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerStartDozing, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerStartDozing, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIDreamManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDreamManager, MethodIDreamManagerStartDozing)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(screenState)
 		_data.WriteInt32(screenBrightness)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDreamManager+"."+MethodIDreamManagerStartDozing, _di, _err)
 				}
 			case 0:
@@ -670,13 +717,7 @@ func (p *DreamManagerProxy) StartDozing(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamManager, MethodIDreamManagerStartDozing)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamManager, MethodIDreamManagerStartDozing, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -711,33 +752,35 @@ func (p *DreamManagerProxy) StopDozing(
 	ctx context.Context,
 	token binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDreamManager, MethodIDreamManagerStopDozing)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerStopDozing, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerStopDozing, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerStopDozing, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIDreamManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDreamManager, MethodIDreamManagerStopDozing)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDreamManager+"."+MethodIDreamManagerStopDozing, _di, _err)
 				}
 			case 0:
@@ -747,13 +790,7 @@ func (p *DreamManagerProxy) StopDozing(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamManager, MethodIDreamManagerStopDozing)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamManager, MethodIDreamManagerStopDozing, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -788,6 +825,14 @@ func (p *DreamManagerProxy) ForceAmbientDisplayEnabled(
 	ctx context.Context,
 	enabled bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDreamManager, MethodIDreamManagerForceAmbientDisplayEnabled)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerForceAmbientDisplayEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerForceAmbientDisplayEnabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -795,19 +840,13 @@ func (p *DreamManagerProxy) ForceAmbientDisplayEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDreamManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDreamManager, MethodIDreamManagerForceAmbientDisplayEnabled)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDreamManager+"."+MethodIDreamManagerForceAmbientDisplayEnabled, _di, _err)
 				}
 			case 0:
@@ -815,13 +854,7 @@ func (p *DreamManagerProxy) ForceAmbientDisplayEnabled(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamManager, MethodIDreamManagerForceAmbientDisplayEnabled)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamManager, MethodIDreamManagerForceAmbientDisplayEnabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -847,6 +880,14 @@ func (p *DreamManagerProxy) ForceAmbientDisplayEnabled(
 func (p *DreamManagerProxy) GetDreamComponentsForUser(
 	ctx context.Context,
 ) (_result []content.ComponentName, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDreamManager, MethodIDreamManagerGetDreamComponentsForUser)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerGetDreamComponentsForUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerGetDreamComponentsForUser, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -855,19 +896,13 @@ func (p *DreamManagerProxy) GetDreamComponentsForUser(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDreamManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDreamManager, MethodIDreamManagerGetDreamComponentsForUser)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDreamManager+"."+MethodIDreamManagerGetDreamComponentsForUser, _di, _err)
 				}
 			case 0:
@@ -875,13 +910,7 @@ func (p *DreamManagerProxy) GetDreamComponentsForUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamManager, MethodIDreamManagerGetDreamComponentsForUser)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamManager, MethodIDreamManagerGetDreamComponentsForUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -931,6 +960,14 @@ func (p *DreamManagerProxy) SetDreamComponentsForUser(
 	ctx context.Context,
 	componentNames []content.ComponentName,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDreamManager, MethodIDreamManagerSetDreamComponentsForUser)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerSetDreamComponentsForUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "[Landroid/content/ComponentName;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerSetDreamComponentsForUser, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -939,13 +976,7 @@ func (p *DreamManagerProxy) SetDreamComponentsForUser(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDreamManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDreamManager, MethodIDreamManagerSetDreamComponentsForUser)
-	_compiledDescs := []string{
-		"I",
-		"[Landroid/content/ComponentName;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		if componentNames == nil {
 			_data.WriteInt32(-1)
@@ -959,11 +990,10 @@ func (p *DreamManagerProxy) SetDreamComponentsForUser(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDreamManager+"."+MethodIDreamManagerSetDreamComponentsForUser, _di, _err)
 				}
 			case 0:
@@ -983,13 +1013,7 @@ func (p *DreamManagerProxy) SetDreamComponentsForUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamManager, MethodIDreamManagerSetDreamComponentsForUser)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamManager, MethodIDreamManagerSetDreamComponentsForUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1016,6 +1040,14 @@ func (p *DreamManagerProxy) SetSystemDreamComponent(
 	ctx context.Context,
 	componentName content.ComponentName,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDreamManager, MethodIDreamManagerSetSystemDreamComponent)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerSetSystemDreamComponent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerSetSystemDreamComponent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1023,22 +1055,16 @@ func (p *DreamManagerProxy) SetSystemDreamComponent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDreamManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDreamManager, MethodIDreamManagerSetSystemDreamComponent)
-	_compiledDescs := []string{
-		"Landroid/content/ComponentName;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := componentName.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDreamManager+"."+MethodIDreamManagerSetSystemDreamComponent, _di, _err)
 				}
 			case 0:
@@ -1049,13 +1075,7 @@ func (p *DreamManagerProxy) SetSystemDreamComponent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamManager, MethodIDreamManagerSetSystemDreamComponent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamManager, MethodIDreamManagerSetSystemDreamComponent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1082,6 +1102,14 @@ func (p *DreamManagerProxy) RegisterDreamOverlayService(
 	ctx context.Context,
 	componentName content.ComponentName,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDreamManager, MethodIDreamManagerRegisterDreamOverlayService)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerRegisterDreamOverlayService, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ComponentName;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerRegisterDreamOverlayService, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1089,22 +1117,16 @@ func (p *DreamManagerProxy) RegisterDreamOverlayService(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDreamManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDreamManager, MethodIDreamManagerRegisterDreamOverlayService)
-	_compiledDescs := []string{
-		"Landroid/content/ComponentName;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := componentName.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDreamManager+"."+MethodIDreamManagerRegisterDreamOverlayService, _di, _err)
 				}
 			case 0:
@@ -1115,13 +1137,7 @@ func (p *DreamManagerProxy) RegisterDreamOverlayService(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamManager, MethodIDreamManagerRegisterDreamOverlayService)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamManager, MethodIDreamManagerRegisterDreamOverlayService, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1148,34 +1164,36 @@ func (p *DreamManagerProxy) StartDreamActivity(
 	ctx context.Context,
 	intent content.Intent,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDreamManager, MethodIDreamManagerStartDreamActivity)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerStartDreamActivity, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/Intent;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDreamManager+"."+MethodIDreamManagerStartDreamActivity, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDreamManager+"."+MethodIDreamManagerStartDreamActivity, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIDreamManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDreamManager, MethodIDreamManagerStartDreamActivity)
-	_compiledDescs := []string{
-		"Landroid/content/Intent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDreamManager+"."+MethodIDreamManagerStartDreamActivity, _di, _err)
 				}
 			case 0:
@@ -1186,13 +1204,7 @@ func (p *DreamManagerProxy) StartDreamActivity(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDreamManager, MethodIDreamManagerStartDreamActivity)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDreamManager, MethodIDreamManagerStartDreamActivity, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1231,9 +1243,63 @@ type DreamManagerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*DreamManagerStub)(nil)
+var _ binder.MethodResolver = (*DreamManagerStub)(nil)
 
 func (s *DreamManagerStub) Descriptor() string {
 	return DescriptorIDreamManager
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*DreamManagerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIDreamManager {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIDreamManager, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIDreamManagerDream:
+		return binder.MethodMetadata{Code: TransactionIDreamManagerDream, Signature: []string{}}, nil
+	case MethodIDreamManagerAwaken:
+		return binder.MethodMetadata{Code: TransactionIDreamManagerAwaken, Signature: []string{}}, nil
+	case MethodIDreamManagerSetDreamComponents:
+		return binder.MethodMetadata{Code: TransactionIDreamManagerSetDreamComponents, Signature: []string{"[Landroid/content/ComponentName;"}}, nil
+	case MethodIDreamManagerGetDreamComponents:
+		return binder.MethodMetadata{Code: TransactionIDreamManagerGetDreamComponents, Signature: []string{}}, nil
+	case MethodIDreamManagerGetDefaultDreamComponentForUser:
+		return binder.MethodMetadata{Code: TransactionIDreamManagerGetDefaultDreamComponentForUser, Signature: []string{"I"}}, nil
+	case MethodIDreamManagerTestDream:
+		return binder.MethodMetadata{Code: TransactionIDreamManagerTestDream, Signature: []string{"I", "Landroid/content/ComponentName;"}}, nil
+	case MethodIDreamManagerIsDreaming:
+		return binder.MethodMetadata{Code: TransactionIDreamManagerIsDreaming, Signature: []string{}}, nil
+	case MethodIDreamManagerIsDreamingOrInPreview:
+		return binder.MethodMetadata{Code: TransactionIDreamManagerIsDreamingOrInPreview, Signature: []string{}}, nil
+	case MethodIDreamManagerFinishSelf:
+		return binder.MethodMetadata{Code: TransactionIDreamManagerFinishSelf, Signature: []string{"Landroid/os/IBinder;", "Z"}}, nil
+	case MethodIDreamManagerStartDozing:
+		return binder.MethodMetadata{Code: TransactionIDreamManagerStartDozing, Signature: []string{"Landroid/os/IBinder;", "I", "I"}}, nil
+	case MethodIDreamManagerStopDozing:
+		return binder.MethodMetadata{Code: TransactionIDreamManagerStopDozing, Signature: []string{"Landroid/os/IBinder;"}}, nil
+	case MethodIDreamManagerForceAmbientDisplayEnabled:
+		return binder.MethodMetadata{Code: TransactionIDreamManagerForceAmbientDisplayEnabled, Signature: []string{"Z"}}, nil
+	case MethodIDreamManagerGetDreamComponentsForUser:
+		return binder.MethodMetadata{Code: TransactionIDreamManagerGetDreamComponentsForUser, Signature: []string{"I"}}, nil
+	case MethodIDreamManagerSetDreamComponentsForUser:
+		return binder.MethodMetadata{Code: TransactionIDreamManagerSetDreamComponentsForUser, Signature: []string{"I", "[Landroid/content/ComponentName;"}}, nil
+	case MethodIDreamManagerSetSystemDreamComponent:
+		return binder.MethodMetadata{Code: TransactionIDreamManagerSetSystemDreamComponent, Signature: []string{"Landroid/content/ComponentName;"}}, nil
+	case MethodIDreamManagerRegisterDreamOverlayService:
+		return binder.MethodMetadata{Code: TransactionIDreamManagerRegisterDreamOverlayService, Signature: []string{"Landroid/content/ComponentName;"}}, nil
+	case MethodIDreamManagerStartDreamActivity:
+		return binder.MethodMetadata{Code: TransactionIDreamManagerStartDreamActivity, Signature: []string{"Landroid/content/Intent;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *DreamManagerStub) OnTransaction(

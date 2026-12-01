@@ -106,6 +106,9 @@ func (*transport) ResolveCode(
 ) (binder.TransactionCode, error) {
 	return binder.FirstCallTransaction, nil
 }
+func (*transport) ResolveMethod(context.Context, binder.Descriptor, binder.MethodName) (binder.MethodMetadata, error) {
+	return binder.MethodMetadata{Code: binder.FirstCallTransaction}, nil
+}
 
 // Transact returns status followed by discovery or generated-reply data.
 //

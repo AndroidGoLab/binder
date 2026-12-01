@@ -47,6 +47,14 @@ func (p *TracingServiceProxyProxy) NotifyTraceSessionEnded(
 	ctx context.Context,
 	sessionStolen bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITracingServiceProxy, MethodITracingServiceProxyNotifyTraceSessionEnded)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITracingServiceProxy+"."+MethodITracingServiceProxyNotifyTraceSessionEnded, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITracingServiceProxy+"."+MethodITracingServiceProxyNotifyTraceSessionEnded, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -54,19 +62,13 @@ func (p *TracingServiceProxyProxy) NotifyTraceSessionEnded(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITracingServiceProxy)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITracingServiceProxy, MethodITracingServiceProxyNotifyTraceSessionEnded)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(sessionStolen)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITracingServiceProxy+"."+MethodITracingServiceProxyNotifyTraceSessionEnded, _di, _err)
 				}
 			case 0:
@@ -74,13 +76,7 @@ func (p *TracingServiceProxyProxy) NotifyTraceSessionEnded(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITracingServiceProxy, MethodITracingServiceProxyNotifyTraceSessionEnded)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITracingServiceProxy, MethodITracingServiceProxyNotifyTraceSessionEnded, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -96,6 +92,14 @@ func (p *TracingServiceProxyProxy) ReportTrace(
 	ctx context.Context,
 	params TraceReportParams,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITracingServiceProxy, MethodITracingServiceProxyReportTrace)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITracingServiceProxy+"."+MethodITracingServiceProxyReportTrace, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/tracing/TraceReportParams;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITracingServiceProxy+"."+MethodITracingServiceProxyReportTrace, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -103,22 +107,16 @@ func (p *TracingServiceProxyProxy) ReportTrace(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITracingServiceProxy)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITracingServiceProxy, MethodITracingServiceProxyReportTrace)
-	_compiledDescs := []string{
-		"Landroid/tracing/TraceReportParams;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := params.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITracingServiceProxy+"."+MethodITracingServiceProxyReportTrace, _di, _err)
 				}
 			case 0:
@@ -129,13 +127,7 @@ func (p *TracingServiceProxyProxy) ReportTrace(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITracingServiceProxy, MethodITracingServiceProxyReportTrace)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITracingServiceProxy, MethodITracingServiceProxyReportTrace, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -155,9 +147,33 @@ type TracingServiceProxyStub struct {
 }
 
 var _ binder.TransactionReceiver = (*TracingServiceProxyStub)(nil)
+var _ binder.MethodResolver = (*TracingServiceProxyStub)(nil)
 
 func (s *TracingServiceProxyStub) Descriptor() string {
 	return DescriptorITracingServiceProxy
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*TracingServiceProxyStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorITracingServiceProxy {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorITracingServiceProxy, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodITracingServiceProxyNotifyTraceSessionEnded:
+		return binder.MethodMetadata{Code: TransactionITracingServiceProxyNotifyTraceSessionEnded, Signature: []string{"Z"}}, nil
+	case MethodITracingServiceProxyReportTrace:
+		return binder.MethodMetadata{Code: TransactionITracingServiceProxyReportTrace, Signature: []string{"Landroid/tracing/TraceReportParams;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *TracingServiceProxyStub) OnTransaction(

@@ -70,7 +70,17 @@ func run(
 		return errors.New("no physical displays")
 	}
 	args := gui.CaptureArgs{PixelFormat: int32(gfxCommon.PixelFormatRgba8888), FrameScaleX: scale, FrameScaleY: scale, Uid: -1}
-	frame, err := composer.CaptureDisplayByIdSync(ctx, ids[0], args)
+	op, err := composer.BeginCaptureDisplayByID(ctx, ids[0], args)
+	if op != nil {
+		defer // Release the callback registration independently of the capture result.
+		//
+		// Example: drain a listener even after an uncertain submission error.
+		func() { resultErr = errors.Join(resultErr, op.Close(context.WithoutCancel(ctx))) }()
+	}
+	if err != nil {
+		return fmt.Errorf("submit display capture: %w", err)
+	}
+	frame, err := op.Wait(ctx)
 	if err != nil {
 		return fmt.Errorf("capture display: %w", err)
 	}

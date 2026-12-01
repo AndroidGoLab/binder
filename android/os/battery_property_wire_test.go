@@ -108,3 +108,11 @@ func TestBatteryPropertyValueStringGate(t *testing.T) {
 	_, _, err := NewBatteryPropertiesRegistrarProxy(binder.NewProxyBinder(tr, binder.CallerIdentity{}, 1)).GetProperty(ctx, 2)
 	require.ErrorContains(t, err, batteryValueString+" state is unknown")
 }
+
+func (t *batteryTransport) ResolveMethod(ctx context.Context, descriptor binder.Descriptor, method binder.MethodName) (binder.MethodMetadata, error) {
+	code, err := t.ResolveCode(ctx, string(descriptor), string(method))
+	if err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	return binder.MethodMetadata{Code: code, Signature: t.ResolveMethodSignature(ctx, string(descriptor), string(method))}, nil
+}

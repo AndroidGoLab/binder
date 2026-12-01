@@ -63,6 +63,14 @@ func (p *CarrierConfigLoaderProxy) GetConfigForSubId(
 	ctx context.Context,
 	subId int32,
 ) (_result types.PersistableBundle, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderGetConfigForSubId)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigForSubId, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigForSubId, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -71,21 +79,14 @@ func (p *CarrierConfigLoaderProxy) GetConfigForSubId(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICarrierConfigLoader)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderGetConfigForSubId)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(subId)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigForSubId, _di, _err)
 				}
 			case 0:
@@ -95,13 +96,7 @@ func (p *CarrierConfigLoaderProxy) GetConfigForSubId(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderGetConfigForSubId)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderGetConfigForSubId, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -138,6 +133,14 @@ func (p *CarrierConfigLoaderProxy) GetConfigForSubIdWithFeature(
 	ctx context.Context,
 	subId int32,
 ) (_result types.PersistableBundle, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderGetConfigForSubIdWithFeature)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigForSubIdWithFeature, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigForSubIdWithFeature, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -146,23 +149,15 @@ func (p *CarrierConfigLoaderProxy) GetConfigForSubIdWithFeature(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICarrierConfigLoader)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderGetConfigForSubIdWithFeature)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(subId)
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(_identity.AttributionTag)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigForSubIdWithFeature, _di, _err)
 				}
 			case 0:
@@ -174,13 +169,7 @@ func (p *CarrierConfigLoaderProxy) GetConfigForSubIdWithFeature(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderGetConfigForSubIdWithFeature)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderGetConfigForSubIdWithFeature, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -219,6 +208,14 @@ func (p *CarrierConfigLoaderProxy) OverrideConfig(
 	overrides types.PersistableBundle,
 	persistent bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderOverrideConfig)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderOverrideConfig, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/os/PersistableBundle;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderOverrideConfig, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -226,14 +223,7 @@ func (p *CarrierConfigLoaderProxy) OverrideConfig(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICarrierConfigLoader)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderOverrideConfig)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/os/PersistableBundle;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(subId)
 		_data.WriteInt32(1)
 		if _err := overrides.MarshalParcel(ctx, _data); _err != nil {
@@ -241,11 +231,10 @@ func (p *CarrierConfigLoaderProxy) OverrideConfig(
 		}
 		_data.WriteBool(persistent)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderOverrideConfig, _di, _err)
 				}
 			case 0:
@@ -260,13 +249,7 @@ func (p *CarrierConfigLoaderProxy) OverrideConfig(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderOverrideConfig)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderOverrideConfig, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -293,6 +276,14 @@ func (p *CarrierConfigLoaderProxy) NotifyConfigChangedForSubId(
 	ctx context.Context,
 	subId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderNotifyConfigChangedForSubId)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderNotifyConfigChangedForSubId, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderNotifyConfigChangedForSubId, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -300,19 +291,13 @@ func (p *CarrierConfigLoaderProxy) NotifyConfigChangedForSubId(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICarrierConfigLoader)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderNotifyConfigChangedForSubId)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(subId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderNotifyConfigChangedForSubId, _di, _err)
 				}
 			case 0:
@@ -320,13 +305,7 @@ func (p *CarrierConfigLoaderProxy) NotifyConfigChangedForSubId(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderNotifyConfigChangedForSubId)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderNotifyConfigChangedForSubId, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -354,6 +333,14 @@ func (p *CarrierConfigLoaderProxy) UpdateConfigForPhoneId(
 	phoneId int32,
 	simState string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderUpdateConfigForPhoneId)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderUpdateConfigForPhoneId, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderUpdateConfigForPhoneId, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -361,21 +348,14 @@ func (p *CarrierConfigLoaderProxy) UpdateConfigForPhoneId(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICarrierConfigLoader)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderUpdateConfigForPhoneId)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(phoneId)
 		_data.WriteString16(simState)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderUpdateConfigForPhoneId, _di, _err)
 				}
 			case 0:
@@ -385,13 +365,7 @@ func (p *CarrierConfigLoaderProxy) UpdateConfigForPhoneId(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderUpdateConfigForPhoneId)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderUpdateConfigForPhoneId, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -417,6 +391,14 @@ func (p *CarrierConfigLoaderProxy) UpdateConfigForPhoneId(
 func (p *CarrierConfigLoaderProxy) GetDefaultCarrierServicePackageName(
 	ctx context.Context,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderGetDefaultCarrierServicePackageName)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetDefaultCarrierServicePackageName, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetDefaultCarrierServicePackageName, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -424,13 +406,18 @@ func (p *CarrierConfigLoaderProxy) GetDefaultCarrierServicePackageName(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICarrierConfigLoader)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderGetDefaultCarrierServicePackageName)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderGetDefaultCarrierServicePackageName, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetDefaultCarrierServicePackageName, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -463,6 +450,14 @@ func (p *CarrierConfigLoaderProxy) GetConfigSubsetForSubIdWithFeature(
 	subId int32,
 	carrierConfigs []string,
 ) (_result types.PersistableBundle, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderGetConfigSubsetForSubIdWithFeature)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigSubsetForSubIdWithFeature, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Ljava/lang/String;", "[Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigSubsetForSubIdWithFeature, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -471,15 +466,7 @@ func (p *CarrierConfigLoaderProxy) GetConfigSubsetForSubIdWithFeature(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICarrierConfigLoader)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderGetConfigSubsetForSubIdWithFeature)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"[Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(subId)
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(_identity.AttributionTag)
@@ -492,11 +479,10 @@ func (p *CarrierConfigLoaderProxy) GetConfigSubsetForSubIdWithFeature(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICarrierConfigLoader+"."+MethodICarrierConfigLoaderGetConfigSubsetForSubIdWithFeature, _di, _err)
 				}
 			case 0:
@@ -517,13 +503,7 @@ func (p *CarrierConfigLoaderProxy) GetConfigSubsetForSubIdWithFeature(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderGetConfigSubsetForSubIdWithFeature)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICarrierConfigLoader, MethodICarrierConfigLoaderGetConfigSubsetForSubIdWithFeature, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -564,9 +544,43 @@ type CarrierConfigLoaderStub struct {
 }
 
 var _ binder.TransactionReceiver = (*CarrierConfigLoaderStub)(nil)
+var _ binder.MethodResolver = (*CarrierConfigLoaderStub)(nil)
 
 func (s *CarrierConfigLoaderStub) Descriptor() string {
 	return DescriptorICarrierConfigLoader
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*CarrierConfigLoaderStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorICarrierConfigLoader {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorICarrierConfigLoader, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodICarrierConfigLoaderGetConfigForSubId:
+		return binder.MethodMetadata{Code: TransactionICarrierConfigLoaderGetConfigForSubId, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodICarrierConfigLoaderGetConfigForSubIdWithFeature:
+		return binder.MethodMetadata{Code: TransactionICarrierConfigLoaderGetConfigForSubIdWithFeature, Signature: []string{"I", "Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodICarrierConfigLoaderOverrideConfig:
+		return binder.MethodMetadata{Code: TransactionICarrierConfigLoaderOverrideConfig, Signature: []string{"I", "Landroid/os/PersistableBundle;", "Z"}}, nil
+	case MethodICarrierConfigLoaderNotifyConfigChangedForSubId:
+		return binder.MethodMetadata{Code: TransactionICarrierConfigLoaderNotifyConfigChangedForSubId, Signature: []string{"I"}}, nil
+	case MethodICarrierConfigLoaderUpdateConfigForPhoneId:
+		return binder.MethodMetadata{Code: TransactionICarrierConfigLoaderUpdateConfigForPhoneId, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodICarrierConfigLoaderGetDefaultCarrierServicePackageName:
+		return binder.MethodMetadata{Code: TransactionICarrierConfigLoaderGetDefaultCarrierServicePackageName, Signature: []string{}}, nil
+	case MethodICarrierConfigLoaderGetConfigSubsetForSubIdWithFeature:
+		return binder.MethodMetadata{Code: TransactionICarrierConfigLoaderGetConfigSubsetForSubIdWithFeature, Signature: []string{"I", "Ljava/lang/String;", "Ljava/lang/String;", "[Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *CarrierConfigLoaderStub) OnTransaction(

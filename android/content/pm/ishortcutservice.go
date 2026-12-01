@@ -116,6 +116,14 @@ func (p *ShortcutServiceProxy) SetDynamicShortcuts(
 	packageName string,
 	shortcutInfoList ParceledListSlice,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIShortcutService, MethodIShortcutServiceSetDynamicShortcuts)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceSetDynamicShortcuts, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/content/pm/ParceledListSlice;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceSetDynamicShortcuts, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -124,14 +132,7 @@ func (p *ShortcutServiceProxy) SetDynamicShortcuts(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShortcutService, MethodIShortcutServiceSetDynamicShortcuts)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/content/pm/ParceledListSlice;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
 		if _err := shortcutInfoList.MarshalParcel(ctx, _data); _err != nil {
@@ -139,11 +140,10 @@ func (p *ShortcutServiceProxy) SetDynamicShortcuts(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceSetDynamicShortcuts, _di, _err)
 				}
 			case 0:
@@ -158,13 +158,7 @@ func (p *ShortcutServiceProxy) SetDynamicShortcuts(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceSetDynamicShortcuts)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceSetDynamicShortcuts, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -197,6 +191,14 @@ func (p *ShortcutServiceProxy) AddDynamicShortcuts(
 	packageName string,
 	shortcutInfoList ParceledListSlice,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIShortcutService, MethodIShortcutServiceAddDynamicShortcuts)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceAddDynamicShortcuts, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/content/pm/ParceledListSlice;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceAddDynamicShortcuts, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -205,14 +207,7 @@ func (p *ShortcutServiceProxy) AddDynamicShortcuts(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShortcutService, MethodIShortcutServiceAddDynamicShortcuts)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/content/pm/ParceledListSlice;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
 		if _err := shortcutInfoList.MarshalParcel(ctx, _data); _err != nil {
@@ -220,11 +215,10 @@ func (p *ShortcutServiceProxy) AddDynamicShortcuts(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceAddDynamicShortcuts, _di, _err)
 				}
 			case 0:
@@ -239,13 +233,7 @@ func (p *ShortcutServiceProxy) AddDynamicShortcuts(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceAddDynamicShortcuts)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceAddDynamicShortcuts, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -278,6 +266,14 @@ func (p *ShortcutServiceProxy) RemoveDynamicShortcuts(
 	packageName string,
 	shortcutIds []string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIShortcutService, MethodIShortcutServiceRemoveDynamicShortcuts)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceRemoveDynamicShortcuts, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/util/List;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceRemoveDynamicShortcuts, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -286,14 +282,7 @@ func (p *ShortcutServiceProxy) RemoveDynamicShortcuts(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShortcutService, MethodIShortcutServiceRemoveDynamicShortcuts)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/util/List;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		if shortcutIds == nil {
 			_data.WriteInt32(-1)
@@ -305,11 +294,10 @@ func (p *ShortcutServiceProxy) RemoveDynamicShortcuts(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceRemoveDynamicShortcuts, _di, _err)
 				}
 			case 0:
@@ -328,13 +316,7 @@ func (p *ShortcutServiceProxy) RemoveDynamicShortcuts(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceRemoveDynamicShortcuts)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceRemoveDynamicShortcuts, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -361,6 +343,14 @@ func (p *ShortcutServiceProxy) RemoveAllDynamicShortcuts(
 	ctx context.Context,
 	packageName string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIShortcutService, MethodIShortcutServiceRemoveAllDynamicShortcuts)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceRemoveAllDynamicShortcuts, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceRemoveAllDynamicShortcuts, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -369,21 +359,14 @@ func (p *ShortcutServiceProxy) RemoveAllDynamicShortcuts(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShortcutService, MethodIShortcutServiceRemoveAllDynamicShortcuts)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceRemoveAllDynamicShortcuts, _di, _err)
 				}
 			case 0:
@@ -393,13 +376,7 @@ func (p *ShortcutServiceProxy) RemoveAllDynamicShortcuts(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceRemoveAllDynamicShortcuts)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceRemoveAllDynamicShortcuts, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -427,6 +404,14 @@ func (p *ShortcutServiceProxy) UpdateShortcuts(
 	packageName string,
 	shortcuts ParceledListSlice,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIShortcutService, MethodIShortcutServiceUpdateShortcuts)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceUpdateShortcuts, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/content/pm/ParceledListSlice;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceUpdateShortcuts, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -435,14 +420,7 @@ func (p *ShortcutServiceProxy) UpdateShortcuts(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShortcutService, MethodIShortcutServiceUpdateShortcuts)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/content/pm/ParceledListSlice;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
 		if _err := shortcuts.MarshalParcel(ctx, _data); _err != nil {
@@ -450,11 +428,10 @@ func (p *ShortcutServiceProxy) UpdateShortcuts(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceUpdateShortcuts, _di, _err)
 				}
 			case 0:
@@ -469,13 +446,7 @@ func (p *ShortcutServiceProxy) UpdateShortcuts(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceUpdateShortcuts)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceUpdateShortcuts, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -510,6 +481,15 @@ func (p *ShortcutServiceProxy) RequestPinShortcut(
 	resultIntent content.IntentSender,
 	ret infra.AndroidFuture,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIShortcutService, MethodIShortcutServiceRequestPinShortcut)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceRequestPinShortcut, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/content/pm/ShortcutInfo;", "Landroid/content/IntentSender;", "I", "Lcom/android/internal/infra/AndroidFuture;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceRequestPinShortcut, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -517,22 +497,12 @@ func (p *ShortcutServiceProxy) RequestPinShortcut(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceRequestPinShortcut, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShortcutService, MethodIShortcutServiceRequestPinShortcut)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/content/pm/ShortcutInfo;",
-		"Landroid/content/IntentSender;",
-		"I",
-		"Lcom/android/internal/infra/AndroidFuture;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
 		if _err := shortcut.MarshalParcel(ctx, _data); _err != nil {
@@ -548,11 +518,10 @@ func (p *ShortcutServiceProxy) RequestPinShortcut(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceRequestPinShortcut, _di, _err)
 				}
 			case 0:
@@ -577,13 +546,7 @@ func (p *ShortcutServiceProxy) RequestPinShortcut(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceRequestPinShortcut)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceRequestPinShortcut, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -620,6 +583,15 @@ func (p *ShortcutServiceProxy) CreateShortcutResultIntent(
 	shortcut ShortcutInfo,
 	ret infra.AndroidFuture,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIShortcutService, MethodIShortcutServiceCreateShortcutResultIntent)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceCreateShortcutResultIntent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/content/pm/ShortcutInfo;", "I", "Lcom/android/internal/infra/AndroidFuture;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceCreateShortcutResultIntent, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -627,21 +599,12 @@ func (p *ShortcutServiceProxy) CreateShortcutResultIntent(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceCreateShortcutResultIntent, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShortcutService, MethodIShortcutServiceCreateShortcutResultIntent)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/content/pm/ShortcutInfo;",
-		"I",
-		"Lcom/android/internal/infra/AndroidFuture;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
 		if _err := shortcut.MarshalParcel(ctx, _data); _err != nil {
@@ -653,11 +616,10 @@ func (p *ShortcutServiceProxy) CreateShortcutResultIntent(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceCreateShortcutResultIntent, _di, _err)
 				}
 			case 0:
@@ -677,13 +639,7 @@ func (p *ShortcutServiceProxy) CreateShortcutResultIntent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceCreateShortcutResultIntent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceCreateShortcutResultIntent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -721,6 +677,15 @@ func (p *ShortcutServiceProxy) DisableShortcuts(
 	disabledMessage string,
 	disabledMessageResId int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIShortcutService, MethodIShortcutServiceDisableShortcuts)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceDisableShortcuts, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/util/List;", "Ljava/lang/CharSequence;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceDisableShortcuts, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -728,22 +693,12 @@ func (p *ShortcutServiceProxy) DisableShortcuts(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIShortcutService+"."+MethodIShortcutServiceDisableShortcuts, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShortcutService, MethodIShortcutServiceDisableShortcuts)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/util/List;",
-		"Ljava/lang/CharSequence;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		if shortcutIds == nil {
 			_data.WriteInt32(-1)
@@ -757,11 +712,10 @@ func (p *ShortcutServiceProxy) DisableShortcuts(
 		_data.WriteInt32(disabledMessageResId)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceDisableShortcuts, _di, _err)
 				}
 			case 0:
@@ -784,13 +738,7 @@ func (p *ShortcutServiceProxy) DisableShortcuts(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceDisableShortcuts)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceDisableShortcuts, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -826,6 +774,14 @@ func (p *ShortcutServiceProxy) EnableShortcuts(
 	packageName string,
 	shortcutIds []string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIShortcutService, MethodIShortcutServiceEnableShortcuts)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceEnableShortcuts, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/util/List;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceEnableShortcuts, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -834,14 +790,7 @@ func (p *ShortcutServiceProxy) EnableShortcuts(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShortcutService, MethodIShortcutServiceEnableShortcuts)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/util/List;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		if shortcutIds == nil {
 			_data.WriteInt32(-1)
@@ -853,11 +802,10 @@ func (p *ShortcutServiceProxy) EnableShortcuts(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceEnableShortcuts, _di, _err)
 				}
 			case 0:
@@ -876,13 +824,7 @@ func (p *ShortcutServiceProxy) EnableShortcuts(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceEnableShortcuts)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceEnableShortcuts, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -909,6 +851,14 @@ func (p *ShortcutServiceProxy) GetMaxShortcutCountPerActivity(
 	ctx context.Context,
 	packageName string,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIShortcutService, MethodIShortcutServiceGetMaxShortcutCountPerActivity)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetMaxShortcutCountPerActivity, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetMaxShortcutCountPerActivity, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -917,21 +867,14 @@ func (p *ShortcutServiceProxy) GetMaxShortcutCountPerActivity(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShortcutService, MethodIShortcutServiceGetMaxShortcutCountPerActivity)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetMaxShortcutCountPerActivity, _di, _err)
 				}
 			case 0:
@@ -941,13 +884,7 @@ func (p *ShortcutServiceProxy) GetMaxShortcutCountPerActivity(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceGetMaxShortcutCountPerActivity)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceGetMaxShortcutCountPerActivity, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -979,6 +916,14 @@ func (p *ShortcutServiceProxy) GetRemainingCallCount(
 	ctx context.Context,
 	packageName string,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIShortcutService, MethodIShortcutServiceGetRemainingCallCount)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetRemainingCallCount, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetRemainingCallCount, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -987,21 +932,14 @@ func (p *ShortcutServiceProxy) GetRemainingCallCount(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShortcutService, MethodIShortcutServiceGetRemainingCallCount)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetRemainingCallCount, _di, _err)
 				}
 			case 0:
@@ -1011,13 +949,7 @@ func (p *ShortcutServiceProxy) GetRemainingCallCount(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceGetRemainingCallCount)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceGetRemainingCallCount, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1049,6 +981,14 @@ func (p *ShortcutServiceProxy) GetRateLimitResetTime(
 	ctx context.Context,
 	packageName string,
 ) (_result int64, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIShortcutService, MethodIShortcutServiceGetRateLimitResetTime)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetRateLimitResetTime, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetRateLimitResetTime, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1057,21 +997,14 @@ func (p *ShortcutServiceProxy) GetRateLimitResetTime(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShortcutService, MethodIShortcutServiceGetRateLimitResetTime)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetRateLimitResetTime, _di, _err)
 				}
 			case 0:
@@ -1081,13 +1014,7 @@ func (p *ShortcutServiceProxy) GetRateLimitResetTime(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceGetRateLimitResetTime)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceGetRateLimitResetTime, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1119,6 +1046,14 @@ func (p *ShortcutServiceProxy) GetIconMaxDimensions(
 	ctx context.Context,
 	packageName string,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIShortcutService, MethodIShortcutServiceGetIconMaxDimensions)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetIconMaxDimensions, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetIconMaxDimensions, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1127,21 +1062,14 @@ func (p *ShortcutServiceProxy) GetIconMaxDimensions(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShortcutService, MethodIShortcutServiceGetIconMaxDimensions)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetIconMaxDimensions, _di, _err)
 				}
 			case 0:
@@ -1151,13 +1079,7 @@ func (p *ShortcutServiceProxy) GetIconMaxDimensions(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceGetIconMaxDimensions)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceGetIconMaxDimensions, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1190,6 +1112,14 @@ func (p *ShortcutServiceProxy) ReportShortcutUsed(
 	packageName string,
 	shortcutId string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIShortcutService, MethodIShortcutServiceReportShortcutUsed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceReportShortcutUsed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceReportShortcutUsed, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1198,23 +1128,15 @@ func (p *ShortcutServiceProxy) ReportShortcutUsed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShortcutService, MethodIShortcutServiceReportShortcutUsed)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteString16(shortcutId)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceReportShortcutUsed, _di, _err)
 				}
 			case 0:
@@ -1226,13 +1148,7 @@ func (p *ShortcutServiceProxy) ReportShortcutUsed(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceReportShortcutUsed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceReportShortcutUsed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1258,6 +1174,14 @@ func (p *ShortcutServiceProxy) ReportShortcutUsed(
 func (p *ShortcutServiceProxy) ResetThrottling(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIShortcutService, MethodIShortcutServiceResetThrottling)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceResetThrottling, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceResetThrottling, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1265,13 +1189,18 @@ func (p *ShortcutServiceProxy) ResetThrottling(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceResetThrottling)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceResetThrottling, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceResetThrottling, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1298,6 +1227,14 @@ func (p *ShortcutServiceProxy) OnApplicationActive(
 	ctx context.Context,
 	packageName string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIShortcutService, MethodIShortcutServiceOnApplicationActive)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceOnApplicationActive, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceOnApplicationActive, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1306,21 +1243,14 @@ func (p *ShortcutServiceProxy) OnApplicationActive(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShortcutService, MethodIShortcutServiceOnApplicationActive)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceOnApplicationActive, _di, _err)
 				}
 			case 0:
@@ -1330,13 +1260,7 @@ func (p *ShortcutServiceProxy) OnApplicationActive(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceOnApplicationActive)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceOnApplicationActive, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1352,6 +1276,14 @@ func (p *ShortcutServiceProxy) GetBackupPayload(
 	ctx context.Context,
 	user int32,
 ) (_result []byte, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIShortcutService, MethodIShortcutServiceGetBackupPayload)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetBackupPayload, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetBackupPayload, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1359,19 +1291,13 @@ func (p *ShortcutServiceProxy) GetBackupPayload(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShortcutService, MethodIShortcutServiceGetBackupPayload)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(user)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetBackupPayload, _di, _err)
 				}
 			case 0:
@@ -1379,13 +1305,7 @@ func (p *ShortcutServiceProxy) GetBackupPayload(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceGetBackupPayload)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceGetBackupPayload, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1418,6 +1338,14 @@ func (p *ShortcutServiceProxy) ApplyRestore(
 	payload []byte,
 	user int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIShortcutService, MethodIShortcutServiceApplyRestore)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceApplyRestore, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceApplyRestore, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1425,21 +1353,14 @@ func (p *ShortcutServiceProxy) ApplyRestore(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShortcutService, MethodIShortcutServiceApplyRestore)
-	_compiledDescs := []string{
-		"[B",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteByteArray(payload)
 		_data.WriteInt32(user)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceApplyRestore, _di, _err)
 				}
 			case 0:
@@ -1449,13 +1370,7 @@ func (p *ShortcutServiceProxy) ApplyRestore(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceApplyRestore)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceApplyRestore, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1483,6 +1398,14 @@ func (p *ShortcutServiceProxy) IsRequestPinItemSupported(
 	user int32,
 	requestType int32,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIShortcutService, MethodIShortcutServiceIsRequestPinItemSupported)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceIsRequestPinItemSupported, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceIsRequestPinItemSupported, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1490,21 +1413,14 @@ func (p *ShortcutServiceProxy) IsRequestPinItemSupported(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShortcutService, MethodIShortcutServiceIsRequestPinItemSupported)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(user)
 		_data.WriteInt32(requestType)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceIsRequestPinItemSupported, _di, _err)
 				}
 			case 0:
@@ -1514,13 +1430,7 @@ func (p *ShortcutServiceProxy) IsRequestPinItemSupported(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceIsRequestPinItemSupported)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceIsRequestPinItemSupported, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1553,6 +1463,14 @@ func (p *ShortcutServiceProxy) GetShareTargets(
 	packageName string,
 	filter content.IntentFilter,
 ) (_result ParceledListSlice, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIShortcutService, MethodIShortcutServiceGetShareTargets)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetShareTargets, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/content/IntentFilter;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetShareTargets, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1561,14 +1479,7 @@ func (p *ShortcutServiceProxy) GetShareTargets(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShortcutService, MethodIShortcutServiceGetShareTargets)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/content/IntentFilter;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
 		if _err := filter.MarshalParcel(ctx, _data); _err != nil {
@@ -1576,11 +1487,10 @@ func (p *ShortcutServiceProxy) GetShareTargets(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetShareTargets, _di, _err)
 				}
 			case 0:
@@ -1595,13 +1505,7 @@ func (p *ShortcutServiceProxy) GetShareTargets(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceGetShareTargets)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceGetShareTargets, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1639,6 +1543,14 @@ func (p *ShortcutServiceProxy) HasShareTargets(
 	packageName string,
 	packageToCheck string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIShortcutService, MethodIShortcutServiceHasShareTargets)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceHasShareTargets, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceHasShareTargets, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1647,23 +1559,15 @@ func (p *ShortcutServiceProxy) HasShareTargets(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShortcutService, MethodIShortcutServiceHasShareTargets)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteString16(packageToCheck)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceHasShareTargets, _di, _err)
 				}
 			case 0:
@@ -1675,13 +1579,7 @@ func (p *ShortcutServiceProxy) HasShareTargets(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceHasShareTargets)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceHasShareTargets, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1714,6 +1612,14 @@ func (p *ShortcutServiceProxy) RemoveLongLivedShortcuts(
 	packageName string,
 	shortcutIds []string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIShortcutService, MethodIShortcutServiceRemoveLongLivedShortcuts)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceRemoveLongLivedShortcuts, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/util/List;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceRemoveLongLivedShortcuts, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1722,14 +1628,7 @@ func (p *ShortcutServiceProxy) RemoveLongLivedShortcuts(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShortcutService, MethodIShortcutServiceRemoveLongLivedShortcuts)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/util/List;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		if shortcutIds == nil {
 			_data.WriteInt32(-1)
@@ -1741,11 +1640,10 @@ func (p *ShortcutServiceProxy) RemoveLongLivedShortcuts(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceRemoveLongLivedShortcuts, _di, _err)
 				}
 			case 0:
@@ -1764,13 +1662,7 @@ func (p *ShortcutServiceProxy) RemoveLongLivedShortcuts(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceRemoveLongLivedShortcuts)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceRemoveLongLivedShortcuts, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1798,6 +1690,14 @@ func (p *ShortcutServiceProxy) GetShortcuts(
 	packageName string,
 	matchFlags int32,
 ) (_result ParceledListSlice, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIShortcutService, MethodIShortcutServiceGetShortcuts)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetShortcuts, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetShortcuts, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1806,23 +1706,15 @@ func (p *ShortcutServiceProxy) GetShortcuts(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShortcutService, MethodIShortcutServiceGetShortcuts)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(matchFlags)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutService+"."+MethodIShortcutServiceGetShortcuts, _di, _err)
 				}
 			case 0:
@@ -1834,13 +1726,7 @@ func (p *ShortcutServiceProxy) GetShortcuts(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServiceGetShortcuts)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServiceGetShortcuts, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1878,6 +1764,14 @@ func (p *ShortcutServiceProxy) PushDynamicShortcut(
 	packageName string,
 	shortcut ShortcutInfo,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIShortcutService, MethodIShortcutServicePushDynamicShortcut)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIShortcutService+"."+MethodIShortcutServicePushDynamicShortcut, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/content/pm/ShortcutInfo;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIShortcutService+"."+MethodIShortcutServicePushDynamicShortcut, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1886,14 +1780,7 @@ func (p *ShortcutServiceProxy) PushDynamicShortcut(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShortcutService, MethodIShortcutServicePushDynamicShortcut)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/content/pm/ShortcutInfo;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
 		if _err := shortcut.MarshalParcel(ctx, _data); _err != nil {
@@ -1901,11 +1788,10 @@ func (p *ShortcutServiceProxy) PushDynamicShortcut(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIShortcutService+"."+MethodIShortcutServicePushDynamicShortcut, _di, _err)
 				}
 			case 0:
@@ -1920,13 +1806,7 @@ func (p *ShortcutServiceProxy) PushDynamicShortcut(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIShortcutService, MethodIShortcutServicePushDynamicShortcut)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIShortcutService, MethodIShortcutServicePushDynamicShortcut, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1957,9 +1837,77 @@ type ShortcutServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ShortcutServiceStub)(nil)
+var _ binder.MethodResolver = (*ShortcutServiceStub)(nil)
 
 func (s *ShortcutServiceStub) Descriptor() string {
 	return DescriptorIShortcutService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ShortcutServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIShortcutService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIShortcutService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIShortcutServiceSetDynamicShortcuts:
+		return binder.MethodMetadata{Code: TransactionIShortcutServiceSetDynamicShortcuts, Signature: []string{"Ljava/lang/String;", "Landroid/content/pm/ParceledListSlice;", "I"}}, nil
+	case MethodIShortcutServiceAddDynamicShortcuts:
+		return binder.MethodMetadata{Code: TransactionIShortcutServiceAddDynamicShortcuts, Signature: []string{"Ljava/lang/String;", "Landroid/content/pm/ParceledListSlice;", "I"}}, nil
+	case MethodIShortcutServiceRemoveDynamicShortcuts:
+		return binder.MethodMetadata{Code: TransactionIShortcutServiceRemoveDynamicShortcuts, Signature: []string{"Ljava/lang/String;", "Ljava/util/List;", "I"}}, nil
+	case MethodIShortcutServiceRemoveAllDynamicShortcuts:
+		return binder.MethodMetadata{Code: TransactionIShortcutServiceRemoveAllDynamicShortcuts, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIShortcutServiceUpdateShortcuts:
+		return binder.MethodMetadata{Code: TransactionIShortcutServiceUpdateShortcuts, Signature: []string{"Ljava/lang/String;", "Landroid/content/pm/ParceledListSlice;", "I"}}, nil
+	case MethodIShortcutServiceRequestPinShortcut:
+		return binder.MethodMetadata{Code: TransactionIShortcutServiceRequestPinShortcut, Signature: []string{"Ljava/lang/String;", "Landroid/content/pm/ShortcutInfo;", "Landroid/content/IntentSender;", "I", "Lcom/android/internal/infra/AndroidFuture;"}}, nil
+	case MethodIShortcutServiceCreateShortcutResultIntent:
+		return binder.MethodMetadata{Code: TransactionIShortcutServiceCreateShortcutResultIntent, Signature: []string{"Ljava/lang/String;", "Landroid/content/pm/ShortcutInfo;", "I", "Lcom/android/internal/infra/AndroidFuture;"}}, nil
+	case MethodIShortcutServiceDisableShortcuts:
+		return binder.MethodMetadata{Code: TransactionIShortcutServiceDisableShortcuts, Signature: []string{"Ljava/lang/String;", "Ljava/util/List;", "Ljava/lang/CharSequence;", "I", "I"}}, nil
+	case MethodIShortcutServiceEnableShortcuts:
+		return binder.MethodMetadata{Code: TransactionIShortcutServiceEnableShortcuts, Signature: []string{"Ljava/lang/String;", "Ljava/util/List;", "I"}}, nil
+	case MethodIShortcutServiceGetMaxShortcutCountPerActivity:
+		return binder.MethodMetadata{Code: TransactionIShortcutServiceGetMaxShortcutCountPerActivity, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIShortcutServiceGetRemainingCallCount:
+		return binder.MethodMetadata{Code: TransactionIShortcutServiceGetRemainingCallCount, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIShortcutServiceGetRateLimitResetTime:
+		return binder.MethodMetadata{Code: TransactionIShortcutServiceGetRateLimitResetTime, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIShortcutServiceGetIconMaxDimensions:
+		return binder.MethodMetadata{Code: TransactionIShortcutServiceGetIconMaxDimensions, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIShortcutServiceReportShortcutUsed:
+		return binder.MethodMetadata{Code: TransactionIShortcutServiceReportShortcutUsed, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "I"}}, nil
+	case MethodIShortcutServiceResetThrottling:
+		return binder.MethodMetadata{Code: TransactionIShortcutServiceResetThrottling, Signature: []string{}}, nil
+	case MethodIShortcutServiceOnApplicationActive:
+		return binder.MethodMetadata{Code: TransactionIShortcutServiceOnApplicationActive, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIShortcutServiceGetBackupPayload:
+		return binder.MethodMetadata{Code: TransactionIShortcutServiceGetBackupPayload, Signature: []string{"I"}}, nil
+	case MethodIShortcutServiceApplyRestore:
+		return binder.MethodMetadata{Code: TransactionIShortcutServiceApplyRestore, Signature: []string{"[B", "I"}}, nil
+	case MethodIShortcutServiceIsRequestPinItemSupported:
+		return binder.MethodMetadata{Code: TransactionIShortcutServiceIsRequestPinItemSupported, Signature: []string{"I", "I"}}, nil
+	case MethodIShortcutServiceGetShareTargets:
+		return binder.MethodMetadata{Code: TransactionIShortcutServiceGetShareTargets, Signature: []string{"Ljava/lang/String;", "Landroid/content/IntentFilter;", "I"}}, nil
+	case MethodIShortcutServiceHasShareTargets:
+		return binder.MethodMetadata{Code: TransactionIShortcutServiceHasShareTargets, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "I"}}, nil
+	case MethodIShortcutServiceRemoveLongLivedShortcuts:
+		return binder.MethodMetadata{Code: TransactionIShortcutServiceRemoveLongLivedShortcuts, Signature: []string{"Ljava/lang/String;", "Ljava/util/List;", "I"}}, nil
+	case MethodIShortcutServiceGetShortcuts:
+		return binder.MethodMetadata{Code: TransactionIShortcutServiceGetShortcuts, Signature: []string{"Ljava/lang/String;", "I", "I"}}, nil
+	case MethodIShortcutServicePushDynamicShortcut:
+		return binder.MethodMetadata{Code: TransactionIShortcutServicePushDynamicShortcut, Signature: []string{"Ljava/lang/String;", "Landroid/content/pm/ShortcutInfo;", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ShortcutServiceStub) OnTransaction(

@@ -50,6 +50,14 @@ func (p *BiometricStateListenerProxy) OnStateChanged(
 	ctx context.Context,
 	newState int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBiometricStateListener, MethodIBiometricStateListenerOnStateChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBiometricStateListener+"."+MethodIBiometricStateListenerOnStateChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBiometricStateListener+"."+MethodIBiometricStateListenerOnStateChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -57,19 +65,13 @@ func (p *BiometricStateListenerProxy) OnStateChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBiometricStateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBiometricStateListener, MethodIBiometricStateListenerOnStateChanged)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(newState)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBiometricStateListener+"."+MethodIBiometricStateListenerOnStateChanged, _di, _err)
 				}
 			case 0:
@@ -77,13 +79,7 @@ func (p *BiometricStateListenerProxy) OnStateChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricStateListener, MethodIBiometricStateListenerOnStateChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricStateListener, MethodIBiometricStateListenerOnStateChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -99,6 +95,14 @@ func (p *BiometricStateListenerProxy) OnBiometricAction(
 	ctx context.Context,
 	action int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBiometricStateListener, MethodIBiometricStateListenerOnBiometricAction)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBiometricStateListener+"."+MethodIBiometricStateListenerOnBiometricAction, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBiometricStateListener+"."+MethodIBiometricStateListenerOnBiometricAction, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -106,19 +110,13 @@ func (p *BiometricStateListenerProxy) OnBiometricAction(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBiometricStateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBiometricStateListener, MethodIBiometricStateListenerOnBiometricAction)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(action)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBiometricStateListener+"."+MethodIBiometricStateListenerOnBiometricAction, _di, _err)
 				}
 			case 0:
@@ -126,13 +124,7 @@ func (p *BiometricStateListenerProxy) OnBiometricAction(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricStateListener, MethodIBiometricStateListenerOnBiometricAction)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricStateListener, MethodIBiometricStateListenerOnBiometricAction, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -149,6 +141,14 @@ func (p *BiometricStateListenerProxy) OnEnrollmentsChanged(
 	sensorId int32,
 	hasEnrollments bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBiometricStateListener, MethodIBiometricStateListenerOnEnrollmentsChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBiometricStateListener+"."+MethodIBiometricStateListenerOnEnrollmentsChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBiometricStateListener+"."+MethodIBiometricStateListenerOnEnrollmentsChanged, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -157,23 +157,15 @@ func (p *BiometricStateListenerProxy) OnEnrollmentsChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBiometricStateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBiometricStateListener, MethodIBiometricStateListenerOnEnrollmentsChanged)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(sensorId)
 		_data.WriteBool(hasEnrollments)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBiometricStateListener+"."+MethodIBiometricStateListenerOnEnrollmentsChanged, _di, _err)
 				}
 			case 0:
@@ -185,13 +177,7 @@ func (p *BiometricStateListenerProxy) OnEnrollmentsChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBiometricStateListener, MethodIBiometricStateListenerOnEnrollmentsChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBiometricStateListener, MethodIBiometricStateListenerOnEnrollmentsChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -211,9 +197,35 @@ type BiometricStateListenerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*BiometricStateListenerStub)(nil)
+var _ binder.MethodResolver = (*BiometricStateListenerStub)(nil)
 
 func (s *BiometricStateListenerStub) Descriptor() string {
 	return DescriptorIBiometricStateListener
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*BiometricStateListenerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIBiometricStateListener {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIBiometricStateListener, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIBiometricStateListenerOnStateChanged:
+		return binder.MethodMetadata{Code: TransactionIBiometricStateListenerOnStateChanged, Signature: []string{"I"}}, nil
+	case MethodIBiometricStateListenerOnBiometricAction:
+		return binder.MethodMetadata{Code: TransactionIBiometricStateListenerOnBiometricAction, Signature: []string{"I"}}, nil
+	case MethodIBiometricStateListenerOnEnrollmentsChanged:
+		return binder.MethodMetadata{Code: TransactionIBiometricStateListenerOnEnrollmentsChanged, Signature: []string{"I", "I", "Z"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *BiometricStateListenerStub) OnTransaction(

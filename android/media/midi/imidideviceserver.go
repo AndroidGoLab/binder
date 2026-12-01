@@ -63,35 +63,36 @@ func (p *MidiDeviceServerProxy) OpenInputPort(
 	token binder.IBinder,
 	portNumber int32,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMidiDeviceServer, MethodIMidiDeviceServerOpenInputPort)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerOpenInputPort, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerOpenInputPort, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerOpenInputPort, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIMidiDeviceServer)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMidiDeviceServer, MethodIMidiDeviceServerOpenInputPort)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(portNumber)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerOpenInputPort, _di, _err)
 				}
 			case 0:
@@ -103,13 +104,7 @@ func (p *MidiDeviceServerProxy) OpenInputPort(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMidiDeviceServer, MethodIMidiDeviceServerOpenInputPort)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMidiDeviceServer, MethodIMidiDeviceServerOpenInputPort, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -150,35 +145,36 @@ func (p *MidiDeviceServerProxy) OpenOutputPort(
 	token binder.IBinder,
 	portNumber int32,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMidiDeviceServer, MethodIMidiDeviceServerOpenOutputPort)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerOpenOutputPort, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerOpenOutputPort, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerOpenOutputPort, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIMidiDeviceServer)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMidiDeviceServer, MethodIMidiDeviceServerOpenOutputPort)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(portNumber)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerOpenOutputPort, _di, _err)
 				}
 			case 0:
@@ -190,13 +186,7 @@ func (p *MidiDeviceServerProxy) OpenOutputPort(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMidiDeviceServer, MethodIMidiDeviceServerOpenOutputPort)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMidiDeviceServer, MethodIMidiDeviceServerOpenOutputPort, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -236,33 +226,35 @@ func (p *MidiDeviceServerProxy) ClosePort(
 	ctx context.Context,
 	token binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMidiDeviceServer, MethodIMidiDeviceServerClosePort)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerClosePort, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerClosePort, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerClosePort, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIMidiDeviceServer)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMidiDeviceServer, MethodIMidiDeviceServerClosePort)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerClosePort, _di, _err)
 				}
 			case 0:
@@ -272,13 +264,7 @@ func (p *MidiDeviceServerProxy) ClosePort(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMidiDeviceServer, MethodIMidiDeviceServerClosePort)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMidiDeviceServer, MethodIMidiDeviceServerClosePort, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -312,6 +298,14 @@ func (p *MidiDeviceServerProxy) ClosePort(
 func (p *MidiDeviceServerProxy) CloseDevice(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMidiDeviceServer, MethodIMidiDeviceServerCloseDevice)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerCloseDevice, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerCloseDevice, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -319,13 +313,18 @@ func (p *MidiDeviceServerProxy) CloseDevice(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMidiDeviceServer)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMidiDeviceServer, MethodIMidiDeviceServerCloseDevice)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMidiDeviceServer, MethodIMidiDeviceServerCloseDevice, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerCloseDevice, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -343,37 +342,37 @@ func (p *MidiDeviceServerProxy) ConnectPorts(
 	fd int32,
 	outputPortNumber int32,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMidiDeviceServer, MethodIMidiDeviceServerConnectPorts)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerConnectPorts, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Ljava/io/FileDescriptor;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerConnectPorts, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerConnectPorts, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIMidiDeviceServer)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMidiDeviceServer, MethodIMidiDeviceServerConnectPorts)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"Ljava/io/FileDescriptor;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 		_data.WriteFileDescriptor(fd)
 		_data.WriteInt32(outputPortNumber)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerConnectPorts, _di, _err)
 				}
 			case 0:
@@ -387,13 +386,7 @@ func (p *MidiDeviceServerProxy) ConnectPorts(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMidiDeviceServer, MethodIMidiDeviceServerConnectPorts)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMidiDeviceServer, MethodIMidiDeviceServerConnectPorts, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -432,6 +425,14 @@ func (p *MidiDeviceServerProxy) ConnectPorts(
 func (p *MidiDeviceServerProxy) GetDeviceInfo(
 	ctx context.Context,
 ) (_result MidiDeviceInfo, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMidiDeviceServer, MethodIMidiDeviceServerGetDeviceInfo)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerGetDeviceInfo, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerGetDeviceInfo, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -439,13 +440,18 @@ func (p *MidiDeviceServerProxy) GetDeviceInfo(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMidiDeviceServer)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMidiDeviceServer, MethodIMidiDeviceServerGetDeviceInfo)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMidiDeviceServer, MethodIMidiDeviceServerGetDeviceInfo, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerGetDeviceInfo, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -482,6 +488,14 @@ func (p *MidiDeviceServerProxy) SetDeviceInfo(
 	ctx context.Context,
 	deviceInfo MidiDeviceInfo,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMidiDeviceServer, MethodIMidiDeviceServerSetDeviceInfo)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerSetDeviceInfo, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/midi/MidiDeviceInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerSetDeviceInfo, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -489,22 +503,16 @@ func (p *MidiDeviceServerProxy) SetDeviceInfo(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMidiDeviceServer)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMidiDeviceServer, MethodIMidiDeviceServerSetDeviceInfo)
-	_compiledDescs := []string{
-		"Landroid/media/midi/MidiDeviceInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := deviceInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMidiDeviceServer+"."+MethodIMidiDeviceServerSetDeviceInfo, _di, _err)
 				}
 			case 0:
@@ -515,13 +523,7 @@ func (p *MidiDeviceServerProxy) SetDeviceInfo(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMidiDeviceServer, MethodIMidiDeviceServerSetDeviceInfo)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMidiDeviceServer, MethodIMidiDeviceServerSetDeviceInfo, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -541,9 +543,43 @@ type MidiDeviceServerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*MidiDeviceServerStub)(nil)
+var _ binder.MethodResolver = (*MidiDeviceServerStub)(nil)
 
 func (s *MidiDeviceServerStub) Descriptor() string {
 	return DescriptorIMidiDeviceServer
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*MidiDeviceServerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIMidiDeviceServer {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIMidiDeviceServer, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIMidiDeviceServerOpenInputPort:
+		return binder.MethodMetadata{Code: TransactionIMidiDeviceServerOpenInputPort, Signature: []string{"Landroid/os/IBinder;", "I"}}, nil
+	case MethodIMidiDeviceServerOpenOutputPort:
+		return binder.MethodMetadata{Code: TransactionIMidiDeviceServerOpenOutputPort, Signature: []string{"Landroid/os/IBinder;", "I"}}, nil
+	case MethodIMidiDeviceServerClosePort:
+		return binder.MethodMetadata{Code: TransactionIMidiDeviceServerClosePort, Signature: []string{"Landroid/os/IBinder;"}}, nil
+	case MethodIMidiDeviceServerCloseDevice:
+		return binder.MethodMetadata{Code: TransactionIMidiDeviceServerCloseDevice, Signature: []string{}}, nil
+	case MethodIMidiDeviceServerConnectPorts:
+		return binder.MethodMetadata{Code: TransactionIMidiDeviceServerConnectPorts, Signature: []string{"Landroid/os/IBinder;", "Ljava/io/FileDescriptor;", "I"}}, nil
+	case MethodIMidiDeviceServerGetDeviceInfo:
+		return binder.MethodMetadata{Code: TransactionIMidiDeviceServerGetDeviceInfo, Signature: []string{}}, nil
+	case MethodIMidiDeviceServerSetDeviceInfo:
+		return binder.MethodMetadata{Code: TransactionIMidiDeviceServerSetDeviceInfo, Signature: []string{"Landroid/media/midi/MidiDeviceInfo;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *MidiDeviceServerStub) OnTransaction(

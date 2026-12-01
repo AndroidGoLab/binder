@@ -50,6 +50,14 @@ func (p *InputFilterIInputFilterCallbacksProxy) SendKeyEvent(
 	ctx context.Context,
 	event KeyEvent,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputFilterIInputFilterCallbacks, MethodIInputFilterIInputFilterCallbacksSendKeyEvent)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInputFilterIInputFilterCallbacks+"."+MethodIInputFilterIInputFilterCallbacksSendKeyEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/server/inputflinger/KeyEvent;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInputFilterIInputFilterCallbacks+"."+MethodIInputFilterIInputFilterCallbacksSendKeyEvent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -57,22 +65,16 @@ func (p *InputFilterIInputFilterCallbacksProxy) SendKeyEvent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputFilterIInputFilterCallbacks)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputFilterIInputFilterCallbacks, MethodIInputFilterIInputFilterCallbacksSendKeyEvent)
-	_compiledDescs := []string{
-		"Lcom/android/server/inputflinger/KeyEvent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputFilterIInputFilterCallbacks+"."+MethodIInputFilterIInputFilterCallbacksSendKeyEvent, _di, _err)
 				}
 			case 0:
@@ -83,13 +85,7 @@ func (p *InputFilterIInputFilterCallbacksProxy) SendKeyEvent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputFilterIInputFilterCallbacks, MethodIInputFilterIInputFilterCallbacksSendKeyEvent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputFilterIInputFilterCallbacks, MethodIInputFilterIInputFilterCallbacksSendKeyEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -117,6 +113,14 @@ func (p *InputFilterIInputFilterCallbacksProxy) OnModifierStateChanged(
 	modifierState int32,
 	lockedModifierState int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputFilterIInputFilterCallbacks, MethodIInputFilterIInputFilterCallbacksOnModifierStateChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInputFilterIInputFilterCallbacks+"."+MethodIInputFilterIInputFilterCallbacksOnModifierStateChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInputFilterIInputFilterCallbacks+"."+MethodIInputFilterIInputFilterCallbacksOnModifierStateChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -124,21 +128,14 @@ func (p *InputFilterIInputFilterCallbacksProxy) OnModifierStateChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIInputFilterIInputFilterCallbacks)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputFilterIInputFilterCallbacks, MethodIInputFilterIInputFilterCallbacksOnModifierStateChanged)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(modifierState)
 		_data.WriteInt32(lockedModifierState)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputFilterIInputFilterCallbacks+"."+MethodIInputFilterIInputFilterCallbacksOnModifierStateChanged, _di, _err)
 				}
 			case 0:
@@ -148,13 +145,7 @@ func (p *InputFilterIInputFilterCallbacksProxy) OnModifierStateChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputFilterIInputFilterCallbacks, MethodIInputFilterIInputFilterCallbacksOnModifierStateChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputFilterIInputFilterCallbacks, MethodIInputFilterIInputFilterCallbacksOnModifierStateChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -181,33 +172,35 @@ func (p *InputFilterIInputFilterCallbacksProxy) CreateInputFilterThread(
 	ctx context.Context,
 	callback IInputThreadIInputThreadCallback,
 ) (_result IInputThread, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputFilterIInputFilterCallbacks, MethodIInputFilterIInputFilterCallbacksCreateInputFilterThread)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputFilterIInputFilterCallbacks+"."+MethodIInputFilterIInputFilterCallbacksCreateInputFilterThread, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/server/inputflinger/IInputThread$IInputThreadCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIInputFilterIInputFilterCallbacks+"."+MethodIInputFilterIInputFilterCallbacksCreateInputFilterThread, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFilterIInputFilterCallbacks+"."+MethodIInputFilterIInputFilterCallbacksCreateInputFilterThread, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIInputFilterIInputFilterCallbacks)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputFilterIInputFilterCallbacks, MethodIInputFilterIInputFilterCallbacksCreateInputFilterThread)
-	_compiledDescs := []string{
-		"Lcom/android/server/inputflinger/IInputThread$IInputThreadCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputFilterIInputFilterCallbacks+"."+MethodIInputFilterIInputFilterCallbacksCreateInputFilterThread, _di, _err)
 				}
 			case 0:
@@ -217,13 +210,7 @@ func (p *InputFilterIInputFilterCallbacksProxy) CreateInputFilterThread(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputFilterIInputFilterCallbacks, MethodIInputFilterIInputFilterCallbacksCreateInputFilterThread)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputFilterIInputFilterCallbacks, MethodIInputFilterIInputFilterCallbacksCreateInputFilterThread, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -270,9 +257,35 @@ type InputFilterIInputFilterCallbacksStub struct {
 }
 
 var _ binder.TransactionReceiver = (*InputFilterIInputFilterCallbacksStub)(nil)
+var _ binder.MethodResolver = (*InputFilterIInputFilterCallbacksStub)(nil)
 
 func (s *InputFilterIInputFilterCallbacksStub) Descriptor() string {
 	return DescriptorIInputFilterIInputFilterCallbacks
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*InputFilterIInputFilterCallbacksStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIInputFilterIInputFilterCallbacks {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIInputFilterIInputFilterCallbacks, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIInputFilterIInputFilterCallbacksSendKeyEvent:
+		return binder.MethodMetadata{Code: TransactionIInputFilterIInputFilterCallbacksSendKeyEvent, Signature: []string{"Lcom/android/server/inputflinger/KeyEvent;"}}, nil
+	case MethodIInputFilterIInputFilterCallbacksOnModifierStateChanged:
+		return binder.MethodMetadata{Code: TransactionIInputFilterIInputFilterCallbacksOnModifierStateChanged, Signature: []string{"I", "I"}}, nil
+	case MethodIInputFilterIInputFilterCallbacksCreateInputFilterThread:
+		return binder.MethodMetadata{Code: TransactionIInputFilterIInputFilterCallbacksCreateInputFilterThread, Signature: []string{"Lcom/android/server/inputflinger/IInputThread$IInputThreadCallback;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *InputFilterIInputFilterCallbacksStub) OnTransaction(

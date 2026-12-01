@@ -66,6 +66,14 @@ var _ IRollbackManager = (*RollbackManagerProxy)(nil)
 func (p *RollbackManagerProxy) GetAvailableRollbacks(
 	ctx context.Context,
 ) (_result pm.ParceledListSlice, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRollbackManager, MethodIRollbackManagerGetAvailableRollbacks)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerGetAvailableRollbacks, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerGetAvailableRollbacks, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -73,13 +81,18 @@ func (p *RollbackManagerProxy) GetAvailableRollbacks(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRollbackManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRollbackManager, MethodIRollbackManagerGetAvailableRollbacks)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRollbackManager, MethodIRollbackManagerGetAvailableRollbacks, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerGetAvailableRollbacks, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -115,6 +128,14 @@ func (p *RollbackManagerProxy) GetAvailableRollbacks(
 func (p *RollbackManagerProxy) GetRecentlyCommittedRollbacks(
 	ctx context.Context,
 ) (_result pm.ParceledListSlice, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRollbackManager, MethodIRollbackManagerGetRecentlyCommittedRollbacks)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerGetRecentlyCommittedRollbacks, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerGetRecentlyCommittedRollbacks, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -122,13 +143,18 @@ func (p *RollbackManagerProxy) GetRecentlyCommittedRollbacks(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRollbackManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRollbackManager, MethodIRollbackManagerGetRecentlyCommittedRollbacks)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRollbackManager, MethodIRollbackManagerGetRecentlyCommittedRollbacks, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerGetRecentlyCommittedRollbacks, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -168,27 +194,27 @@ func (p *RollbackManagerProxy) CommitRollback(
 	callerPackageName string,
 	statusReceiver content.IntentSender,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRollbackManager, MethodIRollbackManagerCommitRollback)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerCommitRollback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/content/pm/ParceledListSlice;", "Ljava/lang/String;", "Landroid/content/IntentSender;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerCommitRollback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRollbackManager+"."+MethodIRollbackManagerCommitRollback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRollbackManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRollbackManager, MethodIRollbackManagerCommitRollback)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/content/pm/ParceledListSlice;",
-		"Ljava/lang/String;",
-		"Landroid/content/IntentSender;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(rollbackId)
 		_data.WriteInt32(1)
 		if _err := causePackages.MarshalParcel(ctx, _data); _err != nil {
@@ -200,11 +226,10 @@ func (p *RollbackManagerProxy) CommitRollback(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerCommitRollback, _di, _err)
 				}
 			case 0:
@@ -224,13 +249,7 @@ func (p *RollbackManagerProxy) CommitRollback(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRollbackManager, MethodIRollbackManagerCommitRollback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRollbackManager, MethodIRollbackManagerCommitRollback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -270,6 +289,14 @@ func (p *RollbackManagerProxy) SnapshotAndRestoreUserData(
 	seInfo string,
 	token int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRollbackManager, MethodIRollbackManagerSnapshotAndRestoreUserData)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerSnapshotAndRestoreUserData, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "[I", "I", "J", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerSnapshotAndRestoreUserData, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -277,17 +304,7 @@ func (p *RollbackManagerProxy) SnapshotAndRestoreUserData(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRollbackManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRollbackManager, MethodIRollbackManagerSnapshotAndRestoreUserData)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"[I",
-		"I",
-		"J",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		if userIds == nil {
 			_data.WriteInt32(-1)
@@ -302,11 +319,10 @@ func (p *RollbackManagerProxy) SnapshotAndRestoreUserData(
 		_data.WriteString16(seInfo)
 		_data.WriteInt32(token)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerSnapshotAndRestoreUserData, _di, _err)
 				}
 			case 0:
@@ -331,13 +347,7 @@ func (p *RollbackManagerProxy) SnapshotAndRestoreUserData(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRollbackManager, MethodIRollbackManagerSnapshotAndRestoreUserData)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRollbackManager, MethodIRollbackManagerSnapshotAndRestoreUserData, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -363,6 +373,14 @@ func (p *RollbackManagerProxy) SnapshotAndRestoreUserData(
 func (p *RollbackManagerProxy) ReloadPersistedData(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRollbackManager, MethodIRollbackManagerReloadPersistedData)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerReloadPersistedData, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerReloadPersistedData, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -370,13 +388,18 @@ func (p *RollbackManagerProxy) ReloadPersistedData(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRollbackManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRollbackManager, MethodIRollbackManagerReloadPersistedData)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRollbackManager, MethodIRollbackManagerReloadPersistedData, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerReloadPersistedData, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -403,6 +426,14 @@ func (p *RollbackManagerProxy) ExpireRollbackForPackage(
 	ctx context.Context,
 	packageName string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRollbackManager, MethodIRollbackManagerExpireRollbackForPackage)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerExpireRollbackForPackage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerExpireRollbackForPackage, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -410,19 +441,13 @@ func (p *RollbackManagerProxy) ExpireRollbackForPackage(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRollbackManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRollbackManager, MethodIRollbackManagerExpireRollbackForPackage)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerExpireRollbackForPackage, _di, _err)
 				}
 			case 0:
@@ -430,13 +455,7 @@ func (p *RollbackManagerProxy) ExpireRollbackForPackage(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRollbackManager, MethodIRollbackManagerExpireRollbackForPackage)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRollbackManager, MethodIRollbackManagerExpireRollbackForPackage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -463,6 +482,14 @@ func (p *RollbackManagerProxy) NotifyStagedSession(
 	ctx context.Context,
 	sessionId int32,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRollbackManager, MethodIRollbackManagerNotifyStagedSession)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerNotifyStagedSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerNotifyStagedSession, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -470,19 +497,13 @@ func (p *RollbackManagerProxy) NotifyStagedSession(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRollbackManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRollbackManager, MethodIRollbackManagerNotifyStagedSession)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(sessionId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerNotifyStagedSession, _di, _err)
 				}
 			case 0:
@@ -490,13 +511,7 @@ func (p *RollbackManagerProxy) NotifyStagedSession(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRollbackManager, MethodIRollbackManagerNotifyStagedSession)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRollbackManager, MethodIRollbackManagerNotifyStagedSession, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -528,6 +543,14 @@ func (p *RollbackManagerProxy) BlockRollbackManager(
 	ctx context.Context,
 	millis int64,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRollbackManager, MethodIRollbackManagerBlockRollbackManager)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerBlockRollbackManager, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerBlockRollbackManager, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -535,19 +558,13 @@ func (p *RollbackManagerProxy) BlockRollbackManager(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRollbackManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRollbackManager, MethodIRollbackManagerBlockRollbackManager)
-	_compiledDescs := []string{
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(millis)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRollbackManager+"."+MethodIRollbackManagerBlockRollbackManager, _di, _err)
 				}
 			case 0:
@@ -555,13 +572,7 @@ func (p *RollbackManagerProxy) BlockRollbackManager(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRollbackManager, MethodIRollbackManagerBlockRollbackManager)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRollbackManager, MethodIRollbackManagerBlockRollbackManager, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -592,9 +603,45 @@ type RollbackManagerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*RollbackManagerStub)(nil)
+var _ binder.MethodResolver = (*RollbackManagerStub)(nil)
 
 func (s *RollbackManagerStub) Descriptor() string {
 	return DescriptorIRollbackManager
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*RollbackManagerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIRollbackManager {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIRollbackManager, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIRollbackManagerGetAvailableRollbacks:
+		return binder.MethodMetadata{Code: TransactionIRollbackManagerGetAvailableRollbacks, Signature: []string{}}, nil
+	case MethodIRollbackManagerGetRecentlyCommittedRollbacks:
+		return binder.MethodMetadata{Code: TransactionIRollbackManagerGetRecentlyCommittedRollbacks, Signature: []string{}}, nil
+	case MethodIRollbackManagerCommitRollback:
+		return binder.MethodMetadata{Code: TransactionIRollbackManagerCommitRollback, Signature: []string{"I", "Landroid/content/pm/ParceledListSlice;", "Ljava/lang/String;", "Landroid/content/IntentSender;"}}, nil
+	case MethodIRollbackManagerSnapshotAndRestoreUserData:
+		return binder.MethodMetadata{Code: TransactionIRollbackManagerSnapshotAndRestoreUserData, Signature: []string{"Ljava/lang/String;", "[I", "I", "J", "Ljava/lang/String;", "I"}}, nil
+	case MethodIRollbackManagerReloadPersistedData:
+		return binder.MethodMetadata{Code: TransactionIRollbackManagerReloadPersistedData, Signature: []string{}}, nil
+	case MethodIRollbackManagerExpireRollbackForPackage:
+		return binder.MethodMetadata{Code: TransactionIRollbackManagerExpireRollbackForPackage, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIRollbackManagerNotifyStagedSession:
+		return binder.MethodMetadata{Code: TransactionIRollbackManagerNotifyStagedSession, Signature: []string{"I"}}, nil
+	case MethodIRollbackManagerBlockRollbackManager:
+		return binder.MethodMetadata{Code: TransactionIRollbackManagerBlockRollbackManager, Signature: []string{"J"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *RollbackManagerStub) OnTransaction(

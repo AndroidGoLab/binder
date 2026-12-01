@@ -44,6 +44,14 @@ func (p *GnssMeasurementCallbackProxy) GnssMeasurementCb(
 	ctx context.Context,
 	data GnssData,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIGnssMeasurementCallback, MethodIGnssMeasurementCallbackGnssMeasurementCb, binder.MethodMetadata{Code: TransactionIGnssMeasurementCallbackGnssMeasurementCb, Signature: []string{"Landroid/hardware/gnss/GnssData;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGnssMeasurementCallback+"."+MethodIGnssMeasurementCallbackGnssMeasurementCb, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/gnss/GnssData;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGnssMeasurementCallback+"."+MethodIGnssMeasurementCallbackGnssMeasurementCb, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -51,22 +59,16 @@ func (p *GnssMeasurementCallbackProxy) GnssMeasurementCb(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGnssMeasurementCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssMeasurementCallback, MethodIGnssMeasurementCallbackGnssMeasurementCb)
-	_compiledDescs := []string{
-		"Landroid/hardware/gnss/GnssData;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := data.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGnssMeasurementCallback+"."+MethodIGnssMeasurementCallbackGnssMeasurementCb, _di, _err)
 				}
 			case 0:
@@ -77,13 +79,7 @@ func (p *GnssMeasurementCallbackProxy) GnssMeasurementCb(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGnssMeasurementCallback, MethodIGnssMeasurementCallbackGnssMeasurementCb, TransactionIGnssMeasurementCallbackGnssMeasurementCb)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGnssMeasurementCallback, MethodIGnssMeasurementCallbackGnssMeasurementCb, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -114,9 +110,31 @@ type GnssMeasurementCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*GnssMeasurementCallbackStub)(nil)
+var _ binder.MethodResolver = (*GnssMeasurementCallbackStub)(nil)
 
 func (s *GnssMeasurementCallbackStub) Descriptor() string {
 	return DescriptorIGnssMeasurementCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*GnssMeasurementCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIGnssMeasurementCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIGnssMeasurementCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIGnssMeasurementCallbackGnssMeasurementCb:
+		return binder.MethodMetadata{Code: TransactionIGnssMeasurementCallbackGnssMeasurementCb, Signature: []string{"Landroid/hardware/gnss/GnssData;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *GnssMeasurementCallbackStub) OnTransaction(

@@ -67,6 +67,14 @@ func (p *ComposerCallbackProxy) OnHotplug(
 	display int64,
 	connected bool,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIComposerCallback, MethodIComposerCallbackOnHotplug, binder.MethodMetadata{Code: TransactionIComposerCallbackOnHotplug, Signature: []string{"J", "Z"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIComposerCallback+"."+MethodIComposerCallbackOnHotplug, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIComposerCallback+"."+MethodIComposerCallbackOnHotplug, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -74,21 +82,14 @@ func (p *ComposerCallbackProxy) OnHotplug(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIComposerCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIComposerCallback, MethodIComposerCallbackOnHotplug)
-	_compiledDescs := []string{
-		"J",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(display)
 		_data.WriteBool(connected)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerCallback+"."+MethodIComposerCallbackOnHotplug, _di, _err)
 				}
 			case 0:
@@ -98,13 +99,7 @@ func (p *ComposerCallbackProxy) OnHotplug(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerCallback, MethodIComposerCallbackOnHotplug, TransactionIComposerCallbackOnHotplug)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerCallback, MethodIComposerCallbackOnHotplug, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -131,6 +126,14 @@ func (p *ComposerCallbackProxy) OnRefresh(
 	ctx context.Context,
 	display int64,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIComposerCallback, MethodIComposerCallbackOnRefresh, binder.MethodMetadata{Code: TransactionIComposerCallbackOnRefresh, Signature: []string{"J"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIComposerCallback+"."+MethodIComposerCallbackOnRefresh, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIComposerCallback+"."+MethodIComposerCallbackOnRefresh, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -138,19 +141,13 @@ func (p *ComposerCallbackProxy) OnRefresh(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIComposerCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIComposerCallback, MethodIComposerCallbackOnRefresh)
-	_compiledDescs := []string{
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(display)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerCallback+"."+MethodIComposerCallbackOnRefresh, _di, _err)
 				}
 			case 0:
@@ -158,13 +155,7 @@ func (p *ComposerCallbackProxy) OnRefresh(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerCallback, MethodIComposerCallbackOnRefresh, TransactionIComposerCallbackOnRefresh)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerCallback, MethodIComposerCallbackOnRefresh, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -180,6 +171,14 @@ func (p *ComposerCallbackProxy) OnSeamlessPossible(
 	ctx context.Context,
 	display int64,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIComposerCallback, MethodIComposerCallbackOnSeamlessPossible, binder.MethodMetadata{Code: TransactionIComposerCallbackOnSeamlessPossible, Signature: []string{"J"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIComposerCallback+"."+MethodIComposerCallbackOnSeamlessPossible, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIComposerCallback+"."+MethodIComposerCallbackOnSeamlessPossible, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -187,19 +186,13 @@ func (p *ComposerCallbackProxy) OnSeamlessPossible(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIComposerCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIComposerCallback, MethodIComposerCallbackOnSeamlessPossible)
-	_compiledDescs := []string{
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(display)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerCallback+"."+MethodIComposerCallbackOnSeamlessPossible, _di, _err)
 				}
 			case 0:
@@ -207,13 +200,7 @@ func (p *ComposerCallbackProxy) OnSeamlessPossible(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerCallback, MethodIComposerCallbackOnSeamlessPossible, TransactionIComposerCallbackOnSeamlessPossible)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerCallback, MethodIComposerCallbackOnSeamlessPossible, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -231,6 +218,14 @@ func (p *ComposerCallbackProxy) OnVsync(
 	timestamp int64,
 	vsyncPeriodNanos int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIComposerCallback, MethodIComposerCallbackOnVsync, binder.MethodMetadata{Code: TransactionIComposerCallbackOnVsync, Signature: []string{"J", "J", "I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIComposerCallback+"."+MethodIComposerCallbackOnVsync, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "J", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIComposerCallback+"."+MethodIComposerCallbackOnVsync, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -238,23 +233,15 @@ func (p *ComposerCallbackProxy) OnVsync(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIComposerCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIComposerCallback, MethodIComposerCallbackOnVsync)
-	_compiledDescs := []string{
-		"J",
-		"J",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(display)
 		_data.WriteInt64(timestamp)
 		_data.WriteInt32(vsyncPeriodNanos)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerCallback+"."+MethodIComposerCallbackOnVsync, _di, _err)
 				}
 			case 0:
@@ -266,13 +253,7 @@ func (p *ComposerCallbackProxy) OnVsync(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerCallback, MethodIComposerCallbackOnVsync, TransactionIComposerCallbackOnVsync)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerCallback, MethodIComposerCallbackOnVsync, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -289,6 +270,14 @@ func (p *ComposerCallbackProxy) OnVsyncPeriodTimingChanged(
 	display int64,
 	updatedTimeline VsyncPeriodChangeTimeline,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIComposerCallback, MethodIComposerCallbackOnVsyncPeriodTimingChanged, binder.MethodMetadata{Code: TransactionIComposerCallbackOnVsyncPeriodTimingChanged, Signature: []string{"J", "Landroid/hardware/graphics/composer3/VsyncPeriodChangeTimeline;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIComposerCallback+"."+MethodIComposerCallbackOnVsyncPeriodTimingChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "Landroid/hardware/graphics/composer3/VsyncPeriodChangeTimeline;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIComposerCallback+"."+MethodIComposerCallbackOnVsyncPeriodTimingChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -296,24 +285,17 @@ func (p *ComposerCallbackProxy) OnVsyncPeriodTimingChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIComposerCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIComposerCallback, MethodIComposerCallbackOnVsyncPeriodTimingChanged)
-	_compiledDescs := []string{
-		"J",
-		"Landroid/hardware/graphics/composer3/VsyncPeriodChangeTimeline;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(display)
 		_data.WriteInt32(1)
 		if _err := updatedTimeline.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerCallback+"."+MethodIComposerCallbackOnVsyncPeriodTimingChanged, _di, _err)
 				}
 			case 0:
@@ -326,13 +308,7 @@ func (p *ComposerCallbackProxy) OnVsyncPeriodTimingChanged(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerCallback, MethodIComposerCallbackOnVsyncPeriodTimingChanged, TransactionIComposerCallbackOnVsyncPeriodTimingChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerCallback, MethodIComposerCallbackOnVsyncPeriodTimingChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -348,6 +324,14 @@ func (p *ComposerCallbackProxy) OnVsyncIdle(
 	ctx context.Context,
 	display int64,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIComposerCallback, MethodIComposerCallbackOnVsyncIdle, binder.MethodMetadata{Code: TransactionIComposerCallbackOnVsyncIdle, Signature: []string{"J"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIComposerCallback+"."+MethodIComposerCallbackOnVsyncIdle, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIComposerCallback+"."+MethodIComposerCallbackOnVsyncIdle, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -355,19 +339,13 @@ func (p *ComposerCallbackProxy) OnVsyncIdle(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIComposerCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIComposerCallback, MethodIComposerCallbackOnVsyncIdle)
-	_compiledDescs := []string{
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(display)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerCallback+"."+MethodIComposerCallbackOnVsyncIdle, _di, _err)
 				}
 			case 0:
@@ -375,13 +353,7 @@ func (p *ComposerCallbackProxy) OnVsyncIdle(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerCallback, MethodIComposerCallbackOnVsyncIdle, TransactionIComposerCallbackOnVsyncIdle)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerCallback, MethodIComposerCallbackOnVsyncIdle, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -397,6 +369,14 @@ func (p *ComposerCallbackProxy) OnRefreshRateChangedDebug(
 	ctx context.Context,
 	data RefreshRateChangedDebugData,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIComposerCallback, MethodIComposerCallbackOnRefreshRateChangedDebug, binder.MethodMetadata{Code: TransactionIComposerCallbackOnRefreshRateChangedDebug, Signature: []string{"Landroid/hardware/graphics/composer3/RefreshRateChangedDebugData;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIComposerCallback+"."+MethodIComposerCallbackOnRefreshRateChangedDebug, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/graphics/composer3/RefreshRateChangedDebugData;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIComposerCallback+"."+MethodIComposerCallbackOnRefreshRateChangedDebug, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -404,22 +384,16 @@ func (p *ComposerCallbackProxy) OnRefreshRateChangedDebug(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIComposerCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIComposerCallback, MethodIComposerCallbackOnRefreshRateChangedDebug)
-	_compiledDescs := []string{
-		"Landroid/hardware/graphics/composer3/RefreshRateChangedDebugData;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := data.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerCallback+"."+MethodIComposerCallbackOnRefreshRateChangedDebug, _di, _err)
 				}
 			case 0:
@@ -430,13 +404,7 @@ func (p *ComposerCallbackProxy) OnRefreshRateChangedDebug(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerCallback, MethodIComposerCallbackOnRefreshRateChangedDebug, TransactionIComposerCallbackOnRefreshRateChangedDebug)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerCallback, MethodIComposerCallbackOnRefreshRateChangedDebug, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -453,6 +421,14 @@ func (p *ComposerCallbackProxy) OnHotplugEvent(
 	display int64,
 	event common.DisplayHotplugEvent,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIComposerCallback, MethodIComposerCallbackOnHotplugEvent, binder.MethodMetadata{Code: TransactionIComposerCallbackOnHotplugEvent, Signature: []string{"J", "I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIComposerCallback+"."+MethodIComposerCallbackOnHotplugEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIComposerCallback+"."+MethodIComposerCallbackOnHotplugEvent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -460,21 +436,14 @@ func (p *ComposerCallbackProxy) OnHotplugEvent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIComposerCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIComposerCallback, MethodIComposerCallbackOnHotplugEvent)
-	_compiledDescs := []string{
-		"J",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(display)
 		_data.WriteInt32(int32(event))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIComposerCallback+"."+MethodIComposerCallbackOnHotplugEvent, _di, _err)
 				}
 			case 0:
@@ -484,13 +453,7 @@ func (p *ComposerCallbackProxy) OnHotplugEvent(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIComposerCallback, MethodIComposerCallbackOnHotplugEvent, TransactionIComposerCallbackOnHotplugEvent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIComposerCallback, MethodIComposerCallbackOnHotplugEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -521,9 +484,45 @@ type ComposerCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ComposerCallbackStub)(nil)
+var _ binder.MethodResolver = (*ComposerCallbackStub)(nil)
 
 func (s *ComposerCallbackStub) Descriptor() string {
 	return DescriptorIComposerCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ComposerCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIComposerCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIComposerCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIComposerCallbackOnHotplug:
+		return binder.MethodMetadata{Code: TransactionIComposerCallbackOnHotplug, Signature: []string{"J", "Z"}}, nil
+	case MethodIComposerCallbackOnRefresh:
+		return binder.MethodMetadata{Code: TransactionIComposerCallbackOnRefresh, Signature: []string{"J"}}, nil
+	case MethodIComposerCallbackOnSeamlessPossible:
+		return binder.MethodMetadata{Code: TransactionIComposerCallbackOnSeamlessPossible, Signature: []string{"J"}}, nil
+	case MethodIComposerCallbackOnVsync:
+		return binder.MethodMetadata{Code: TransactionIComposerCallbackOnVsync, Signature: []string{"J", "J", "I"}}, nil
+	case MethodIComposerCallbackOnVsyncPeriodTimingChanged:
+		return binder.MethodMetadata{Code: TransactionIComposerCallbackOnVsyncPeriodTimingChanged, Signature: []string{"J", "Landroid/hardware/graphics/composer3/VsyncPeriodChangeTimeline;"}}, nil
+	case MethodIComposerCallbackOnVsyncIdle:
+		return binder.MethodMetadata{Code: TransactionIComposerCallbackOnVsyncIdle, Signature: []string{"J"}}, nil
+	case MethodIComposerCallbackOnRefreshRateChangedDebug:
+		return binder.MethodMetadata{Code: TransactionIComposerCallbackOnRefreshRateChangedDebug, Signature: []string{"Landroid/hardware/graphics/composer3/RefreshRateChangedDebugData;"}}, nil
+	case MethodIComposerCallbackOnHotplugEvent:
+		return binder.MethodMetadata{Code: TransactionIComposerCallbackOnHotplugEvent, Signature: []string{"J", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ComposerCallbackStub) OnTransaction(

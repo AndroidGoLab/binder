@@ -53,6 +53,14 @@ func (p *RestoreObserverProxy) RestoreSetsAvailable(
 	ctx context.Context,
 	result []RestoreSet,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRestoreObserver, MethodIRestoreObserverRestoreSetsAvailable)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRestoreObserver+"."+MethodIRestoreObserverRestoreSetsAvailable, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[Landroid/app/backup/RestoreSet;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRestoreObserver+"."+MethodIRestoreObserverRestoreSetsAvailable, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -60,12 +68,7 @@ func (p *RestoreObserverProxy) RestoreSetsAvailable(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRestoreObserver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRestoreObserver, MethodIRestoreObserverRestoreSetsAvailable)
-	_compiledDescs := []string{
-		"[Landroid/app/backup/RestoreSet;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if result == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -78,11 +81,10 @@ func (p *RestoreObserverProxy) RestoreSetsAvailable(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRestoreObserver+"."+MethodIRestoreObserverRestoreSetsAvailable, _di, _err)
 				}
 			case 0:
@@ -100,13 +102,7 @@ func (p *RestoreObserverProxy) RestoreSetsAvailable(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRestoreObserver, MethodIRestoreObserverRestoreSetsAvailable)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRestoreObserver, MethodIRestoreObserverRestoreSetsAvailable, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -122,6 +118,14 @@ func (p *RestoreObserverProxy) RestoreStarting(
 	ctx context.Context,
 	numPackages int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRestoreObserver, MethodIRestoreObserverRestoreStarting)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRestoreObserver+"."+MethodIRestoreObserverRestoreStarting, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRestoreObserver+"."+MethodIRestoreObserverRestoreStarting, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -129,19 +133,13 @@ func (p *RestoreObserverProxy) RestoreStarting(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRestoreObserver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRestoreObserver, MethodIRestoreObserverRestoreStarting)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(numPackages)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRestoreObserver+"."+MethodIRestoreObserverRestoreStarting, _di, _err)
 				}
 			case 0:
@@ -149,13 +147,7 @@ func (p *RestoreObserverProxy) RestoreStarting(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRestoreObserver, MethodIRestoreObserverRestoreStarting)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRestoreObserver, MethodIRestoreObserverRestoreStarting, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -172,6 +164,14 @@ func (p *RestoreObserverProxy) OnUpdate(
 	nowBeingRestored int32,
 	curentPackage string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRestoreObserver, MethodIRestoreObserverOnUpdate)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRestoreObserver+"."+MethodIRestoreObserverOnUpdate, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRestoreObserver+"."+MethodIRestoreObserverOnUpdate, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -179,21 +179,14 @@ func (p *RestoreObserverProxy) OnUpdate(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRestoreObserver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRestoreObserver, MethodIRestoreObserverOnUpdate)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(nowBeingRestored)
 		_data.WriteString16(curentPackage)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRestoreObserver+"."+MethodIRestoreObserverOnUpdate, _di, _err)
 				}
 			case 0:
@@ -203,13 +196,7 @@ func (p *RestoreObserverProxy) OnUpdate(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRestoreObserver, MethodIRestoreObserverOnUpdate)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRestoreObserver, MethodIRestoreObserverOnUpdate, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -225,6 +212,14 @@ func (p *RestoreObserverProxy) RestoreFinished(
 	ctx context.Context,
 	error_ int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRestoreObserver, MethodIRestoreObserverRestoreFinished)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRestoreObserver+"."+MethodIRestoreObserverRestoreFinished, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRestoreObserver+"."+MethodIRestoreObserverRestoreFinished, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -232,19 +227,13 @@ func (p *RestoreObserverProxy) RestoreFinished(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRestoreObserver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRestoreObserver, MethodIRestoreObserverRestoreFinished)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(error_)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRestoreObserver+"."+MethodIRestoreObserverRestoreFinished, _di, _err)
 				}
 			case 0:
@@ -252,13 +241,7 @@ func (p *RestoreObserverProxy) RestoreFinished(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRestoreObserver, MethodIRestoreObserverRestoreFinished)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRestoreObserver, MethodIRestoreObserverRestoreFinished, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -278,9 +261,37 @@ type RestoreObserverStub struct {
 }
 
 var _ binder.TransactionReceiver = (*RestoreObserverStub)(nil)
+var _ binder.MethodResolver = (*RestoreObserverStub)(nil)
 
 func (s *RestoreObserverStub) Descriptor() string {
 	return DescriptorIRestoreObserver
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*RestoreObserverStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIRestoreObserver {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIRestoreObserver, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIRestoreObserverRestoreSetsAvailable:
+		return binder.MethodMetadata{Code: TransactionIRestoreObserverRestoreSetsAvailable, Signature: []string{"[Landroid/app/backup/RestoreSet;"}}, nil
+	case MethodIRestoreObserverRestoreStarting:
+		return binder.MethodMetadata{Code: TransactionIRestoreObserverRestoreStarting, Signature: []string{"I"}}, nil
+	case MethodIRestoreObserverOnUpdate:
+		return binder.MethodMetadata{Code: TransactionIRestoreObserverOnUpdate, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodIRestoreObserverRestoreFinished:
+		return binder.MethodMetadata{Code: TransactionIRestoreObserverRestoreFinished, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *RestoreObserverStub) OnTransaction(

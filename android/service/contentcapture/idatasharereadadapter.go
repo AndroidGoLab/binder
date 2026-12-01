@@ -50,6 +50,14 @@ func (p *DataShareReadAdapterProxy) Start(
 	ctx context.Context,
 	fd int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDataShareReadAdapter, MethodIDataShareReadAdapterStart)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDataShareReadAdapter+"."+MethodIDataShareReadAdapterStart, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/ParcelFileDescriptor;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDataShareReadAdapter+"."+MethodIDataShareReadAdapterStart, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -57,19 +65,13 @@ func (p *DataShareReadAdapterProxy) Start(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDataShareReadAdapter)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDataShareReadAdapter, MethodIDataShareReadAdapterStart)
-	_compiledDescs := []string{
-		"Landroid/os/ParcelFileDescriptor;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteParcelFileDescriptor(fd)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDataShareReadAdapter+"."+MethodIDataShareReadAdapterStart, _di, _err)
 				}
 			case 0:
@@ -77,13 +79,7 @@ func (p *DataShareReadAdapterProxy) Start(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataShareReadAdapter, MethodIDataShareReadAdapterStart)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataShareReadAdapter, MethodIDataShareReadAdapterStart, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -99,6 +95,14 @@ func (p *DataShareReadAdapterProxy) Error(
 	ctx context.Context,
 	errorCode int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDataShareReadAdapter, MethodIDataShareReadAdapterError)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDataShareReadAdapter+"."+MethodIDataShareReadAdapterError, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDataShareReadAdapter+"."+MethodIDataShareReadAdapterError, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -106,19 +110,13 @@ func (p *DataShareReadAdapterProxy) Error(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDataShareReadAdapter)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDataShareReadAdapter, MethodIDataShareReadAdapterError)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(errorCode)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDataShareReadAdapter+"."+MethodIDataShareReadAdapterError, _di, _err)
 				}
 			case 0:
@@ -126,13 +124,7 @@ func (p *DataShareReadAdapterProxy) Error(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataShareReadAdapter, MethodIDataShareReadAdapterError)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataShareReadAdapter, MethodIDataShareReadAdapterError, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -147,6 +139,14 @@ func (p *DataShareReadAdapterProxy) Error(
 func (p *DataShareReadAdapterProxy) Finish(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDataShareReadAdapter, MethodIDataShareReadAdapterFinish)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDataShareReadAdapter+"."+MethodIDataShareReadAdapterFinish, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDataShareReadAdapter+"."+MethodIDataShareReadAdapterFinish, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -154,13 +154,18 @@ func (p *DataShareReadAdapterProxy) Finish(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDataShareReadAdapter)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataShareReadAdapter, MethodIDataShareReadAdapterFinish)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataShareReadAdapter, MethodIDataShareReadAdapterFinish, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDataShareReadAdapter+"."+MethodIDataShareReadAdapterFinish, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -180,9 +185,35 @@ type DataShareReadAdapterStub struct {
 }
 
 var _ binder.TransactionReceiver = (*DataShareReadAdapterStub)(nil)
+var _ binder.MethodResolver = (*DataShareReadAdapterStub)(nil)
 
 func (s *DataShareReadAdapterStub) Descriptor() string {
 	return DescriptorIDataShareReadAdapter
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*DataShareReadAdapterStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIDataShareReadAdapter {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIDataShareReadAdapter, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIDataShareReadAdapterStart:
+		return binder.MethodMetadata{Code: TransactionIDataShareReadAdapterStart, Signature: []string{"Landroid/os/ParcelFileDescriptor;"}}, nil
+	case MethodIDataShareReadAdapterError:
+		return binder.MethodMetadata{Code: TransactionIDataShareReadAdapterError, Signature: []string{"I"}}, nil
+	case MethodIDataShareReadAdapterFinish:
+		return binder.MethodMetadata{Code: TransactionIDataShareReadAdapterFinish, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *DataShareReadAdapterStub) OnTransaction(

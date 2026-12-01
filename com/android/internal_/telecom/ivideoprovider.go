@@ -80,33 +80,35 @@ func (p *VideoProviderProxy) AddVideoCallback(
 	ctx context.Context,
 	videoCallbackBinder binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVideoProvider, MethodIVideoProviderAddVideoCallback)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderAddVideoCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderAddVideoCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVideoProvider+"."+MethodIVideoProviderAddVideoCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVideoProvider)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVideoProvider, MethodIVideoProviderAddVideoCallback)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, videoCallbackBinder, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderAddVideoCallback, _di, _err)
 				}
 			case 0:
@@ -116,13 +118,7 @@ func (p *VideoProviderProxy) AddVideoCallback(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVideoProvider, MethodIVideoProviderAddVideoCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVideoProvider, MethodIVideoProviderAddVideoCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -138,33 +134,35 @@ func (p *VideoProviderProxy) RemoveVideoCallback(
 	ctx context.Context,
 	videoCallbackBinder binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVideoProvider, MethodIVideoProviderRemoveVideoCallback)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderRemoveVideoCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderRemoveVideoCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVideoProvider+"."+MethodIVideoProviderRemoveVideoCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVideoProvider)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVideoProvider, MethodIVideoProviderRemoveVideoCallback)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, videoCallbackBinder, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderRemoveVideoCallback, _di, _err)
 				}
 			case 0:
@@ -174,13 +172,7 @@ func (p *VideoProviderProxy) RemoveVideoCallback(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVideoProvider, MethodIVideoProviderRemoveVideoCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVideoProvider, MethodIVideoProviderRemoveVideoCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -198,6 +190,14 @@ func (p *VideoProviderProxy) SetCamera(
 	mCallingPackageName string,
 	targetSdkVersion int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVideoProvider, MethodIVideoProviderSetCamera)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderSetCamera, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderSetCamera, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -205,23 +205,15 @@ func (p *VideoProviderProxy) SetCamera(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVideoProvider)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVideoProvider, MethodIVideoProviderSetCamera)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(cameraId)
 		_data.WriteString16(mCallingPackageName)
 		_data.WriteInt32(targetSdkVersion)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderSetCamera, _di, _err)
 				}
 			case 0:
@@ -233,13 +225,7 @@ func (p *VideoProviderProxy) SetCamera(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVideoProvider, MethodIVideoProviderSetCamera)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVideoProvider, MethodIVideoProviderSetCamera, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -255,6 +241,14 @@ func (p *VideoProviderProxy) SetPreviewSurface(
 	ctx context.Context,
 	surface view.Surface,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVideoProvider, MethodIVideoProviderSetPreviewSurface)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderSetPreviewSurface, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/Surface;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderSetPreviewSurface, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -262,22 +256,16 @@ func (p *VideoProviderProxy) SetPreviewSurface(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVideoProvider)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVideoProvider, MethodIVideoProviderSetPreviewSurface)
-	_compiledDescs := []string{
-		"Landroid/view/Surface;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := surface.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderSetPreviewSurface, _di, _err)
 				}
 			case 0:
@@ -288,13 +276,7 @@ func (p *VideoProviderProxy) SetPreviewSurface(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVideoProvider, MethodIVideoProviderSetPreviewSurface)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVideoProvider, MethodIVideoProviderSetPreviewSurface, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -310,6 +292,14 @@ func (p *VideoProviderProxy) SetDisplaySurface(
 	ctx context.Context,
 	surface view.Surface,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVideoProvider, MethodIVideoProviderSetDisplaySurface)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderSetDisplaySurface, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/Surface;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderSetDisplaySurface, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -317,22 +307,16 @@ func (p *VideoProviderProxy) SetDisplaySurface(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVideoProvider)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVideoProvider, MethodIVideoProviderSetDisplaySurface)
-	_compiledDescs := []string{
-		"Landroid/view/Surface;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := surface.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderSetDisplaySurface, _di, _err)
 				}
 			case 0:
@@ -343,13 +327,7 @@ func (p *VideoProviderProxy) SetDisplaySurface(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVideoProvider, MethodIVideoProviderSetDisplaySurface)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVideoProvider, MethodIVideoProviderSetDisplaySurface, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -365,6 +343,14 @@ func (p *VideoProviderProxy) SetDeviceOrientation(
 	ctx context.Context,
 	rotation int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVideoProvider, MethodIVideoProviderSetDeviceOrientation)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderSetDeviceOrientation, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderSetDeviceOrientation, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -372,19 +358,13 @@ func (p *VideoProviderProxy) SetDeviceOrientation(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVideoProvider)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVideoProvider, MethodIVideoProviderSetDeviceOrientation)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(rotation)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderSetDeviceOrientation, _di, _err)
 				}
 			case 0:
@@ -392,13 +372,7 @@ func (p *VideoProviderProxy) SetDeviceOrientation(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVideoProvider, MethodIVideoProviderSetDeviceOrientation)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVideoProvider, MethodIVideoProviderSetDeviceOrientation, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -414,6 +388,14 @@ func (p *VideoProviderProxy) SetZoom(
 	ctx context.Context,
 	value float32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVideoProvider, MethodIVideoProviderSetZoom)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderSetZoom, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"F"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderSetZoom, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -421,19 +403,13 @@ func (p *VideoProviderProxy) SetZoom(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVideoProvider)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVideoProvider, MethodIVideoProviderSetZoom)
-	_compiledDescs := []string{
-		"F",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteFloat32(value)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderSetZoom, _di, _err)
 				}
 			case 0:
@@ -441,13 +417,7 @@ func (p *VideoProviderProxy) SetZoom(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVideoProvider, MethodIVideoProviderSetZoom)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVideoProvider, MethodIVideoProviderSetZoom, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -464,6 +434,14 @@ func (p *VideoProviderProxy) SendSessionModifyRequest(
 	fromProfile androidTelecom.VideoProfile,
 	toProfile androidTelecom.VideoProfile,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVideoProvider, MethodIVideoProviderSendSessionModifyRequest)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderSendSessionModifyRequest, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telecom/VideoProfile;", "Landroid/telecom/VideoProfile;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderSendSessionModifyRequest, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -471,13 +449,7 @@ func (p *VideoProviderProxy) SendSessionModifyRequest(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVideoProvider)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVideoProvider, MethodIVideoProviderSendSessionModifyRequest)
-	_compiledDescs := []string{
-		"Landroid/telecom/VideoProfile;",
-		"Landroid/telecom/VideoProfile;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := fromProfile.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -487,11 +459,10 @@ func (p *VideoProviderProxy) SendSessionModifyRequest(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderSendSessionModifyRequest, _di, _err)
 				}
 			case 0:
@@ -507,13 +478,7 @@ func (p *VideoProviderProxy) SendSessionModifyRequest(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVideoProvider, MethodIVideoProviderSendSessionModifyRequest)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVideoProvider, MethodIVideoProviderSendSessionModifyRequest, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -529,6 +494,14 @@ func (p *VideoProviderProxy) SendSessionModifyResponse(
 	ctx context.Context,
 	responseProfile androidTelecom.VideoProfile,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVideoProvider, MethodIVideoProviderSendSessionModifyResponse)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderSendSessionModifyResponse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telecom/VideoProfile;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderSendSessionModifyResponse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -536,22 +509,16 @@ func (p *VideoProviderProxy) SendSessionModifyResponse(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVideoProvider)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVideoProvider, MethodIVideoProviderSendSessionModifyResponse)
-	_compiledDescs := []string{
-		"Landroid/telecom/VideoProfile;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := responseProfile.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderSendSessionModifyResponse, _di, _err)
 				}
 			case 0:
@@ -562,13 +529,7 @@ func (p *VideoProviderProxy) SendSessionModifyResponse(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVideoProvider, MethodIVideoProviderSendSessionModifyResponse)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVideoProvider, MethodIVideoProviderSendSessionModifyResponse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -583,6 +544,14 @@ func (p *VideoProviderProxy) SendSessionModifyResponse(
 func (p *VideoProviderProxy) RequestCameraCapabilities(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVideoProvider, MethodIVideoProviderRequestCameraCapabilities)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderRequestCameraCapabilities, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderRequestCameraCapabilities, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -590,13 +559,18 @@ func (p *VideoProviderProxy) RequestCameraCapabilities(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVideoProvider)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVideoProvider, MethodIVideoProviderRequestCameraCapabilities)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVideoProvider, MethodIVideoProviderRequestCameraCapabilities, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderRequestCameraCapabilities, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -611,6 +585,14 @@ func (p *VideoProviderProxy) RequestCameraCapabilities(
 func (p *VideoProviderProxy) RequestCallDataUsage(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVideoProvider, MethodIVideoProviderRequestCallDataUsage)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderRequestCallDataUsage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderRequestCallDataUsage, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -618,13 +600,18 @@ func (p *VideoProviderProxy) RequestCallDataUsage(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVideoProvider)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVideoProvider, MethodIVideoProviderRequestCallDataUsage)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVideoProvider, MethodIVideoProviderRequestCallDataUsage, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderRequestCallDataUsage, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -640,34 +627,36 @@ func (p *VideoProviderProxy) SetPauseImage(
 	ctx context.Context,
 	uri net.Uri,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVideoProvider, MethodIVideoProviderSetPauseImage)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderSetPauseImage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/Uri;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderSetPauseImage, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVideoProvider+"."+MethodIVideoProviderSetPauseImage, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVideoProvider)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVideoProvider, MethodIVideoProviderSetPauseImage)
-	_compiledDescs := []string{
-		"Landroid/net/Uri;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVideoProvider+"."+MethodIVideoProviderSetPauseImage, _di, _err)
 				}
 			case 0:
@@ -678,13 +667,7 @@ func (p *VideoProviderProxy) SetPauseImage(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVideoProvider, MethodIVideoProviderSetPauseImage)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVideoProvider, MethodIVideoProviderSetPauseImage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -704,9 +687,53 @@ type VideoProviderStub struct {
 }
 
 var _ binder.TransactionReceiver = (*VideoProviderStub)(nil)
+var _ binder.MethodResolver = (*VideoProviderStub)(nil)
 
 func (s *VideoProviderStub) Descriptor() string {
 	return DescriptorIVideoProvider
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*VideoProviderStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIVideoProvider {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIVideoProvider, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIVideoProviderAddVideoCallback:
+		return binder.MethodMetadata{Code: TransactionIVideoProviderAddVideoCallback, Signature: []string{"Landroid/os/IBinder;"}}, nil
+	case MethodIVideoProviderRemoveVideoCallback:
+		return binder.MethodMetadata{Code: TransactionIVideoProviderRemoveVideoCallback, Signature: []string{"Landroid/os/IBinder;"}}, nil
+	case MethodIVideoProviderSetCamera:
+		return binder.MethodMetadata{Code: TransactionIVideoProviderSetCamera, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "I"}}, nil
+	case MethodIVideoProviderSetPreviewSurface:
+		return binder.MethodMetadata{Code: TransactionIVideoProviderSetPreviewSurface, Signature: []string{"Landroid/view/Surface;"}}, nil
+	case MethodIVideoProviderSetDisplaySurface:
+		return binder.MethodMetadata{Code: TransactionIVideoProviderSetDisplaySurface, Signature: []string{"Landroid/view/Surface;"}}, nil
+	case MethodIVideoProviderSetDeviceOrientation:
+		return binder.MethodMetadata{Code: TransactionIVideoProviderSetDeviceOrientation, Signature: []string{"I"}}, nil
+	case MethodIVideoProviderSetZoom:
+		return binder.MethodMetadata{Code: TransactionIVideoProviderSetZoom, Signature: []string{"F"}}, nil
+	case MethodIVideoProviderSendSessionModifyRequest:
+		return binder.MethodMetadata{Code: TransactionIVideoProviderSendSessionModifyRequest, Signature: []string{"Landroid/telecom/VideoProfile;", "Landroid/telecom/VideoProfile;"}}, nil
+	case MethodIVideoProviderSendSessionModifyResponse:
+		return binder.MethodMetadata{Code: TransactionIVideoProviderSendSessionModifyResponse, Signature: []string{"Landroid/telecom/VideoProfile;"}}, nil
+	case MethodIVideoProviderRequestCameraCapabilities:
+		return binder.MethodMetadata{Code: TransactionIVideoProviderRequestCameraCapabilities, Signature: []string{}}, nil
+	case MethodIVideoProviderRequestCallDataUsage:
+		return binder.MethodMetadata{Code: TransactionIVideoProviderRequestCallDataUsage, Signature: []string{}}, nil
+	case MethodIVideoProviderSetPauseImage:
+		return binder.MethodMetadata{Code: TransactionIVideoProviderSetPauseImage, Signature: []string{"Landroid/net/Uri;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *VideoProviderStub) OnTransaction(

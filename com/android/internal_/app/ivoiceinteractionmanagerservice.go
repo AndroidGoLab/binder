@@ -210,6 +210,15 @@ func (p *VoiceInteractionManagerServiceProxy) ShowSession(
 	sessionArgs os.Bundle,
 	flags int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceShowSession)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceShowSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/Bundle;", "I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceShowSession, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -217,20 +226,12 @@ func (p *VoiceInteractionManagerServiceProxy) ShowSession(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceShowSession, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceShowSession)
-	_compiledDescs := []string{
-		"Landroid/os/Bundle;",
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := sessionArgs.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -238,11 +239,10 @@ func (p *VoiceInteractionManagerServiceProxy) ShowSession(
 		_data.WriteInt32(flags)
 		_data.WriteString16(_identity.AttributionTag)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceShowSession, _di, _err)
 				}
 			case 0:
@@ -257,13 +257,7 @@ func (p *VoiceInteractionManagerServiceProxy) ShowSession(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceShowSession)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceShowSession, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -300,26 +294,27 @@ func (p *VoiceInteractionManagerServiceProxy) DeliverNewSession(
 	session types.IVoiceInteractionSession,
 	interactor IVoiceInteractor,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceDeliverNewSession)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceDeliverNewSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/service/voice/IVoiceInteractionSession;", "Lcom/android/internal/app/IVoiceInteractor;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceDeliverNewSession, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceDeliverNewSession, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceDeliverNewSession)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"Landroid/service/voice/IVoiceInteractionSession;",
-		"Lcom/android/internal/app/IVoiceInteractor;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
@@ -330,11 +325,10 @@ func (p *VoiceInteractionManagerServiceProxy) DeliverNewSession(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceDeliverNewSession, _di, _err)
 				}
 			case 0:
@@ -352,13 +346,7 @@ func (p *VoiceInteractionManagerServiceProxy) DeliverNewSession(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceDeliverNewSession)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceDeliverNewSession, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -400,6 +388,15 @@ func (p *VoiceInteractionManagerServiceProxy) ShowSessionFromSession(
 	sessionArgs os.Bundle,
 	flags int32,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceShowSessionFromSession)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceShowSessionFromSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/os/Bundle;", "I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceShowSessionFromSession, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -407,21 +404,12 @@ func (p *VoiceInteractionManagerServiceProxy) ShowSessionFromSession(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceShowSessionFromSession, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceShowSessionFromSession)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"Landroid/os/Bundle;",
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
@@ -432,11 +420,10 @@ func (p *VoiceInteractionManagerServiceProxy) ShowSessionFromSession(
 		_data.WriteInt32(flags)
 		_data.WriteString16(_identity.AttributionTag)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceShowSessionFromSession, _di, _err)
 				}
 			case 0:
@@ -455,13 +442,7 @@ func (p *VoiceInteractionManagerServiceProxy) ShowSessionFromSession(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceShowSessionFromSession)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceShowSessionFromSession, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -501,33 +482,35 @@ func (p *VoiceInteractionManagerServiceProxy) HideSessionFromSession(
 	ctx context.Context,
 	token binder.IBinder,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceHideSessionFromSession)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceHideSessionFromSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceHideSessionFromSession, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceHideSessionFromSession, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceHideSessionFromSession)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceHideSessionFromSession, _di, _err)
 				}
 			case 0:
@@ -537,13 +520,7 @@ func (p *VoiceInteractionManagerServiceProxy) HideSessionFromSession(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceHideSessionFromSession)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceHideSessionFromSession, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -585,6 +562,15 @@ func (p *VoiceInteractionManagerServiceProxy) StartVoiceActivity(
 	intent content.Intent,
 	resolvedType string,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceStartVoiceActivity)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceStartVoiceActivity, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/content/Intent;", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceStartVoiceActivity, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -592,21 +578,12 @@ func (p *VoiceInteractionManagerServiceProxy) StartVoiceActivity(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceStartVoiceActivity, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceStartVoiceActivity)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"Landroid/content/Intent;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
@@ -617,11 +594,10 @@ func (p *VoiceInteractionManagerServiceProxy) StartVoiceActivity(
 		_data.WriteString16(resolvedType)
 		_data.WriteString16(_identity.AttributionTag)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceStartVoiceActivity, _di, _err)
 				}
 			case 0:
@@ -640,13 +616,7 @@ func (p *VoiceInteractionManagerServiceProxy) StartVoiceActivity(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceStartVoiceActivity)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceStartVoiceActivity, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -689,6 +659,15 @@ func (p *VoiceInteractionManagerServiceProxy) StartAssistantActivity(
 	resolvedType string,
 	bundle os.Bundle,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceStartAssistantActivity)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceStartAssistantActivity, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/content/Intent;", "Ljava/lang/String;", "Ljava/lang/String;", "Landroid/os/Bundle;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceStartAssistantActivity, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -696,22 +675,12 @@ func (p *VoiceInteractionManagerServiceProxy) StartAssistantActivity(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceStartAssistantActivity, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceStartAssistantActivity)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"Landroid/content/Intent;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Landroid/os/Bundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
@@ -726,11 +695,10 @@ func (p *VoiceInteractionManagerServiceProxy) StartAssistantActivity(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceStartAssistantActivity, _di, _err)
 				}
 			case 0:
@@ -754,13 +722,7 @@ func (p *VoiceInteractionManagerServiceProxy) StartAssistantActivity(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceStartAssistantActivity)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceStartAssistantActivity, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -801,35 +763,36 @@ func (p *VoiceInteractionManagerServiceProxy) SetKeepAwake(
 	token binder.IBinder,
 	keepAwake bool,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceSetKeepAwake)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceSetKeepAwake, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceSetKeepAwake, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceSetKeepAwake, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceSetKeepAwake)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteBool(keepAwake)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceSetKeepAwake, _di, _err)
 				}
 			case 0:
@@ -841,13 +804,7 @@ func (p *VoiceInteractionManagerServiceProxy) SetKeepAwake(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceSetKeepAwake)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceSetKeepAwake, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -882,33 +839,35 @@ func (p *VoiceInteractionManagerServiceProxy) CloseSystemDialogs(
 	ctx context.Context,
 	token binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceCloseSystemDialogs)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceCloseSystemDialogs, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceCloseSystemDialogs, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceCloseSystemDialogs, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceCloseSystemDialogs)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceCloseSystemDialogs, _di, _err)
 				}
 			case 0:
@@ -918,13 +877,7 @@ func (p *VoiceInteractionManagerServiceProxy) CloseSystemDialogs(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceCloseSystemDialogs)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceCloseSystemDialogs, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -959,33 +912,35 @@ func (p *VoiceInteractionManagerServiceProxy) Finish(
 	ctx context.Context,
 	token binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceFinish)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceFinish, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceFinish, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceFinish, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceFinish)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceFinish, _di, _err)
 				}
 			case 0:
@@ -995,13 +950,7 @@ func (p *VoiceInteractionManagerServiceProxy) Finish(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceFinish)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceFinish, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1036,6 +985,14 @@ func (p *VoiceInteractionManagerServiceProxy) SetDisabledShowContext(
 	ctx context.Context,
 	flags int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceSetDisabledShowContext)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceSetDisabledShowContext, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceSetDisabledShowContext, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1043,19 +1000,13 @@ func (p *VoiceInteractionManagerServiceProxy) SetDisabledShowContext(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceSetDisabledShowContext)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(flags)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceSetDisabledShowContext, _di, _err)
 				}
 			case 0:
@@ -1063,13 +1014,7 @@ func (p *VoiceInteractionManagerServiceProxy) SetDisabledShowContext(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceSetDisabledShowContext)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceSetDisabledShowContext, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1095,6 +1040,14 @@ func (p *VoiceInteractionManagerServiceProxy) SetDisabledShowContext(
 func (p *VoiceInteractionManagerServiceProxy) GetDisabledShowContext(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceGetDisabledShowContext)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceGetDisabledShowContext, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceGetDisabledShowContext, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1102,13 +1055,18 @@ func (p *VoiceInteractionManagerServiceProxy) GetDisabledShowContext(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionManagerService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceGetDisabledShowContext)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceGetDisabledShowContext, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceGetDisabledShowContext, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1139,6 +1097,14 @@ func (p *VoiceInteractionManagerServiceProxy) GetDisabledShowContext(
 func (p *VoiceInteractionManagerServiceProxy) GetUserDisabledShowContext(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceGetUserDisabledShowContext)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceGetUserDisabledShowContext, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceGetUserDisabledShowContext, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1146,13 +1112,18 @@ func (p *VoiceInteractionManagerServiceProxy) GetUserDisabledShowContext(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionManagerService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceGetUserDisabledShowContext)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceGetUserDisabledShowContext, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceGetUserDisabledShowContext, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1185,6 +1156,14 @@ func (p *VoiceInteractionManagerServiceProxy) GetKeyphraseSoundModel(
 	keyphraseId int32,
 	bcp47Locale string,
 ) (_result soundtrigger.SoundTriggerKeyphraseSoundModel, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceGetKeyphraseSoundModel)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceGetKeyphraseSoundModel, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceGetKeyphraseSoundModel, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1192,21 +1171,14 @@ func (p *VoiceInteractionManagerServiceProxy) GetKeyphraseSoundModel(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceGetKeyphraseSoundModel)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(keyphraseId)
 		_data.WriteString16(bcp47Locale)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceGetKeyphraseSoundModel, _di, _err)
 				}
 			case 0:
@@ -1216,13 +1188,7 @@ func (p *VoiceInteractionManagerServiceProxy) GetKeyphraseSoundModel(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceGetKeyphraseSoundModel)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceGetKeyphraseSoundModel, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1259,6 +1225,14 @@ func (p *VoiceInteractionManagerServiceProxy) UpdateKeyphraseSoundModel(
 	ctx context.Context,
 	model soundtrigger.SoundTriggerKeyphraseSoundModel,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceUpdateKeyphraseSoundModel)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceUpdateKeyphraseSoundModel, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/soundtrigger/SoundTrigger$KeyphraseSoundModel;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceUpdateKeyphraseSoundModel, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1266,22 +1240,16 @@ func (p *VoiceInteractionManagerServiceProxy) UpdateKeyphraseSoundModel(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceUpdateKeyphraseSoundModel)
-	_compiledDescs := []string{
-		"Landroid/hardware/soundtrigger/SoundTrigger$KeyphraseSoundModel;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := model.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceUpdateKeyphraseSoundModel, _di, _err)
 				}
 			case 0:
@@ -1292,13 +1260,7 @@ func (p *VoiceInteractionManagerServiceProxy) UpdateKeyphraseSoundModel(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceUpdateKeyphraseSoundModel)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceUpdateKeyphraseSoundModel, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1331,6 +1293,14 @@ func (p *VoiceInteractionManagerServiceProxy) DeleteKeyphraseSoundModel(
 	keyphraseId int32,
 	bcp47Locale string,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceDeleteKeyphraseSoundModel)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceDeleteKeyphraseSoundModel, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceDeleteKeyphraseSoundModel, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1338,21 +1308,14 @@ func (p *VoiceInteractionManagerServiceProxy) DeleteKeyphraseSoundModel(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceDeleteKeyphraseSoundModel)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(keyphraseId)
 		_data.WriteString16(bcp47Locale)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceDeleteKeyphraseSoundModel, _di, _err)
 				}
 			case 0:
@@ -1362,13 +1325,7 @@ func (p *VoiceInteractionManagerServiceProxy) DeleteKeyphraseSoundModel(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceDeleteKeyphraseSoundModel)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceDeleteKeyphraseSoundModel, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1401,35 +1358,36 @@ func (p *VoiceInteractionManagerServiceProxy) SetModelDatabaseForTestEnabled(
 	enabled bool,
 	token binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceSetModelDatabaseForTestEnabled)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceSetModelDatabaseForTestEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceSetModelDatabaseForTestEnabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceSetModelDatabaseForTestEnabled, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceSetModelDatabaseForTestEnabled)
-	_compiledDescs := []string{
-		"Z",
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(enabled)
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceSetModelDatabaseForTestEnabled, _di, _err)
 				}
 			case 0:
@@ -1441,13 +1399,7 @@ func (p *VoiceInteractionManagerServiceProxy) SetModelDatabaseForTestEnabled(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceSetModelDatabaseForTestEnabled)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceSetModelDatabaseForTestEnabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1483,6 +1435,14 @@ func (p *VoiceInteractionManagerServiceProxy) IsEnrolledForKeyphrase(
 	keyphraseId int32,
 	bcp47Locale string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceIsEnrolledForKeyphrase)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceIsEnrolledForKeyphrase, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceIsEnrolledForKeyphrase, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1490,21 +1450,14 @@ func (p *VoiceInteractionManagerServiceProxy) IsEnrolledForKeyphrase(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceIsEnrolledForKeyphrase)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(keyphraseId)
 		_data.WriteString16(bcp47Locale)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceIsEnrolledForKeyphrase, _di, _err)
 				}
 			case 0:
@@ -1514,13 +1467,7 @@ func (p *VoiceInteractionManagerServiceProxy) IsEnrolledForKeyphrase(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceIsEnrolledForKeyphrase)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceIsEnrolledForKeyphrase, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1553,6 +1500,14 @@ func (p *VoiceInteractionManagerServiceProxy) GetEnrolledKeyphraseMetadata(
 	keyphrase string,
 	bcp47Locale string,
 ) (_result soundtrigger.KeyphraseMetadata, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceGetEnrolledKeyphraseMetadata)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceGetEnrolledKeyphraseMetadata, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceGetEnrolledKeyphraseMetadata, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1560,21 +1515,14 @@ func (p *VoiceInteractionManagerServiceProxy) GetEnrolledKeyphraseMetadata(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceGetEnrolledKeyphraseMetadata)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(keyphrase)
 		_data.WriteString16(bcp47Locale)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceGetEnrolledKeyphraseMetadata, _di, _err)
 				}
 			case 0:
@@ -1584,13 +1532,7 @@ func (p *VoiceInteractionManagerServiceProxy) GetEnrolledKeyphraseMetadata(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceGetEnrolledKeyphraseMetadata)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceGetEnrolledKeyphraseMetadata, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1626,6 +1568,14 @@ func (p *VoiceInteractionManagerServiceProxy) GetEnrolledKeyphraseMetadata(
 func (p *VoiceInteractionManagerServiceProxy) GetActiveServiceComponentName(
 	ctx context.Context,
 ) (_result content.ComponentName, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceGetActiveServiceComponentName)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceGetActiveServiceComponentName, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceGetActiveServiceComponentName, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1633,13 +1583,18 @@ func (p *VoiceInteractionManagerServiceProxy) GetActiveServiceComponentName(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionManagerService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceGetActiveServiceComponentName)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceGetActiveServiceComponentName, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceGetActiveServiceComponentName, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1679,6 +1634,15 @@ func (p *VoiceInteractionManagerServiceProxy) ShowSessionForActiveService(
 	showCallback IVoiceInteractionSessionShowCallback,
 	activityToken binder.IBinder,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceShowSessionForActiveService)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceShowSessionForActiveService, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/Bundle;", "I", "Ljava/lang/String;", "Lcom/android/internal/app/IVoiceInteractionSessionShowCallback;", "Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceShowSessionForActiveService, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1686,22 +1650,12 @@ func (p *VoiceInteractionManagerServiceProxy) ShowSessionForActiveService(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceShowSessionForActiveService, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceShowSessionForActiveService)
-	_compiledDescs := []string{
-		"Landroid/os/Bundle;",
-		"I",
-		"Ljava/lang/String;",
-		"Lcom/android/internal/app/IVoiceInteractionSessionShowCallback;",
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := args.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -1715,11 +1669,10 @@ func (p *VoiceInteractionManagerServiceProxy) ShowSessionForActiveService(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceShowSessionForActiveService, _di, _err)
 				}
 			case 0:
@@ -1742,13 +1695,7 @@ func (p *VoiceInteractionManagerServiceProxy) ShowSessionForActiveService(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceShowSessionForActiveService)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceShowSessionForActiveService, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1787,6 +1734,14 @@ func (p *VoiceInteractionManagerServiceProxy) ShowSessionForActiveService(
 func (p *VoiceInteractionManagerServiceProxy) HideCurrentSession(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceHideCurrentSession)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceHideCurrentSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceHideCurrentSession, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1794,13 +1749,18 @@ func (p *VoiceInteractionManagerServiceProxy) HideCurrentSession(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionManagerService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceHideCurrentSession)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceHideCurrentSession, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceHideCurrentSession, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1826,6 +1786,14 @@ func (p *VoiceInteractionManagerServiceProxy) HideCurrentSession(
 func (p *VoiceInteractionManagerServiceProxy) LaunchVoiceAssistFromKeyguard(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceLaunchVoiceAssistFromKeyguard)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceLaunchVoiceAssistFromKeyguard, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceLaunchVoiceAssistFromKeyguard, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1833,13 +1801,18 @@ func (p *VoiceInteractionManagerServiceProxy) LaunchVoiceAssistFromKeyguard(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionManagerService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceLaunchVoiceAssistFromKeyguard)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceLaunchVoiceAssistFromKeyguard, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceLaunchVoiceAssistFromKeyguard, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1865,6 +1838,14 @@ func (p *VoiceInteractionManagerServiceProxy) LaunchVoiceAssistFromKeyguard(
 func (p *VoiceInteractionManagerServiceProxy) IsSessionRunning(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceIsSessionRunning)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceIsSessionRunning, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceIsSessionRunning, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1872,13 +1853,18 @@ func (p *VoiceInteractionManagerServiceProxy) IsSessionRunning(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionManagerService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceIsSessionRunning)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceIsSessionRunning, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceIsSessionRunning, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1909,6 +1895,14 @@ func (p *VoiceInteractionManagerServiceProxy) IsSessionRunning(
 func (p *VoiceInteractionManagerServiceProxy) ActiveServiceSupportsAssist(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceActiveServiceSupportsAssist)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceActiveServiceSupportsAssist, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceActiveServiceSupportsAssist, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1916,13 +1910,18 @@ func (p *VoiceInteractionManagerServiceProxy) ActiveServiceSupportsAssist(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionManagerService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceActiveServiceSupportsAssist)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceActiveServiceSupportsAssist, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceActiveServiceSupportsAssist, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1953,6 +1952,14 @@ func (p *VoiceInteractionManagerServiceProxy) ActiveServiceSupportsAssist(
 func (p *VoiceInteractionManagerServiceProxy) ActiveServiceSupportsLaunchFromKeyguard(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceActiveServiceSupportsLaunchFromKeyguard)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceActiveServiceSupportsLaunchFromKeyguard, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceActiveServiceSupportsLaunchFromKeyguard, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1960,13 +1967,18 @@ func (p *VoiceInteractionManagerServiceProxy) ActiveServiceSupportsLaunchFromKey
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionManagerService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceActiveServiceSupportsLaunchFromKeyguard)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceActiveServiceSupportsLaunchFromKeyguard, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceActiveServiceSupportsLaunchFromKeyguard, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1997,6 +2009,14 @@ func (p *VoiceInteractionManagerServiceProxy) ActiveServiceSupportsLaunchFromKey
 func (p *VoiceInteractionManagerServiceProxy) OnLockscreenShown(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceOnLockscreenShown)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceOnLockscreenShown, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceOnLockscreenShown, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2004,13 +2024,18 @@ func (p *VoiceInteractionManagerServiceProxy) OnLockscreenShown(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionManagerService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceOnLockscreenShown)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceOnLockscreenShown, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceOnLockscreenShown, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2037,33 +2062,35 @@ func (p *VoiceInteractionManagerServiceProxy) RegisterVoiceInteractionSessionLis
 	ctx context.Context,
 	listener IVoiceInteractionSessionListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceRegisterVoiceInteractionSessionListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceRegisterVoiceInteractionSessionListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/app/IVoiceInteractionSessionListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceRegisterVoiceInteractionSessionListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceRegisterVoiceInteractionSessionListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceRegisterVoiceInteractionSessionListener)
-	_compiledDescs := []string{
-		"Lcom/android/internal/app/IVoiceInteractionSessionListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceRegisterVoiceInteractionSessionListener, _di, _err)
 				}
 			case 0:
@@ -2073,13 +2100,7 @@ func (p *VoiceInteractionManagerServiceProxy) RegisterVoiceInteractionSessionLis
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceRegisterVoiceInteractionSessionListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceRegisterVoiceInteractionSessionListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2115,25 +2136,27 @@ func (p *VoiceInteractionManagerServiceProxy) GetActiveServiceSupportedActions(
 	voiceActions []string,
 	callback IVoiceActionCheckCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceGetActiveServiceSupportedActions)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceGetActiveServiceSupportedActions, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;", "Lcom/android/internal/app/IVoiceActionCheckCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceGetActiveServiceSupportedActions, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceGetActiveServiceSupportedActions, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceGetActiveServiceSupportedActions)
-	_compiledDescs := []string{
-		"Ljava/util/List;",
-		"Lcom/android/internal/app/IVoiceActionCheckCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if voiceActions == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -2146,11 +2169,10 @@ func (p *VoiceInteractionManagerServiceProxy) GetActiveServiceSupportedActions(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceGetActiveServiceSupportedActions, _di, _err)
 				}
 			case 0:
@@ -2169,13 +2191,7 @@ func (p *VoiceInteractionManagerServiceProxy) GetActiveServiceSupportedActions(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceGetActiveServiceSupportedActions)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceGetActiveServiceSupportedActions, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2210,34 +2226,36 @@ func (p *VoiceInteractionManagerServiceProxy) SetUiHints(
 	ctx context.Context,
 	hints os.Bundle,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceSetUiHints)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceSetUiHints, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/Bundle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceSetUiHints, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceSetUiHints, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceSetUiHints)
-	_compiledDescs := []string{
-		"Landroid/os/Bundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := hints.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceSetUiHints, _di, _err)
 				}
 			case 0:
@@ -2248,13 +2266,7 @@ func (p *VoiceInteractionManagerServiceProxy) SetUiHints(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceSetUiHints)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceSetUiHints, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2293,28 +2305,27 @@ func (p *VoiceInteractionManagerServiceProxy) RequestDirectActions(
 	cancellationCallback os.RemoteCallback,
 	callback os.RemoteCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceRequestDirectActions)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceRequestDirectActions, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I", "Landroid/os/IBinder;", "Landroid/os/RemoteCallback;", "Landroid/os/RemoteCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceRequestDirectActions, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceRequestDirectActions, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceRequestDirectActions)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"I",
-		"Landroid/os/IBinder;",
-		"Landroid/os/RemoteCallback;",
-		"Landroid/os/RemoteCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -2331,11 +2342,10 @@ func (p *VoiceInteractionManagerServiceProxy) RequestDirectActions(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceRequestDirectActions, _di, _err)
 				}
 			case 0:
@@ -2361,13 +2371,7 @@ func (p *VoiceInteractionManagerServiceProxy) RequestDirectActions(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceRequestDirectActions)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceRequestDirectActions, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2408,30 +2412,27 @@ func (p *VoiceInteractionManagerServiceProxy) PerformDirectAction(
 	cancellationCallback os.RemoteCallback,
 	resultCallback os.RemoteCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServicePerformDirectAction)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServicePerformDirectAction, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Ljava/lang/String;", "Landroid/os/Bundle;", "I", "Landroid/os/IBinder;", "Landroid/os/RemoteCallback;", "Landroid/os/RemoteCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServicePerformDirectAction, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServicePerformDirectAction, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServicePerformDirectAction)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"Ljava/lang/String;",
-		"Landroid/os/Bundle;",
-		"I",
-		"Landroid/os/IBinder;",
-		"Landroid/os/RemoteCallback;",
-		"Landroid/os/RemoteCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -2453,11 +2454,10 @@ func (p *VoiceInteractionManagerServiceProxy) PerformDirectAction(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServicePerformDirectAction, _di, _err)
 				}
 			case 0:
@@ -2490,13 +2490,7 @@ func (p *VoiceInteractionManagerServiceProxy) PerformDirectAction(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServicePerformDirectAction)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServicePerformDirectAction, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2531,6 +2525,14 @@ func (p *VoiceInteractionManagerServiceProxy) SetDisabled(
 	ctx context.Context,
 	disabled bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceSetDisabled)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceSetDisabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceSetDisabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2538,19 +2540,13 @@ func (p *VoiceInteractionManagerServiceProxy) SetDisabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceSetDisabled)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(disabled)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceSetDisabled, _di, _err)
 				}
 			case 0:
@@ -2558,13 +2554,7 @@ func (p *VoiceInteractionManagerServiceProxy) SetDisabled(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceSetDisabled)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceSetDisabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2593,26 +2583,27 @@ func (p *VoiceInteractionManagerServiceProxy) CreateSoundTriggerSessionAsOrigina
 	client binder.IBinder,
 	moduleProperties soundtrigger.SoundTriggerModuleProperties,
 ) (_result IVoiceInteractionSoundTriggerSession, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceCreateSoundTriggerSessionAsOriginator)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceCreateSoundTriggerSessionAsOriginator, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/permission/Identity;", "Landroid/os/IBinder;", "Landroid/hardware/soundtrigger/SoundTrigger$ModuleProperties;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceCreateSoundTriggerSessionAsOriginator, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceCreateSoundTriggerSessionAsOriginator, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceCreateSoundTriggerSessionAsOriginator)
-	_compiledDescs := []string{
-		"Landroid/media/permission/Identity;",
-		"Landroid/os/IBinder;",
-		"Landroid/hardware/soundtrigger/SoundTrigger$ModuleProperties;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := originatorIdentity.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -2625,11 +2616,10 @@ func (p *VoiceInteractionManagerServiceProxy) CreateSoundTriggerSessionAsOrigina
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceCreateSoundTriggerSessionAsOriginator, _di, _err)
 				}
 			case 0:
@@ -2649,13 +2639,7 @@ func (p *VoiceInteractionManagerServiceProxy) CreateSoundTriggerSessionAsOrigina
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceCreateSoundTriggerSessionAsOriginator)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceCreateSoundTriggerSessionAsOriginator, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2698,6 +2682,14 @@ func (p *VoiceInteractionManagerServiceProxy) ListModuleProperties(
 	ctx context.Context,
 	originatorIdentity permission.Identity,
 ) (_result []soundtrigger.SoundTriggerModuleProperties, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceListModuleProperties)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceListModuleProperties, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/permission/Identity;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceListModuleProperties, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2705,22 +2697,16 @@ func (p *VoiceInteractionManagerServiceProxy) ListModuleProperties(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceListModuleProperties)
-	_compiledDescs := []string{
-		"Landroid/media/permission/Identity;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := originatorIdentity.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceListModuleProperties, _di, _err)
 				}
 			case 0:
@@ -2731,13 +2717,7 @@ func (p *VoiceInteractionManagerServiceProxy) ListModuleProperties(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceListModuleProperties)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceListModuleProperties, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2789,26 +2769,27 @@ func (p *VoiceInteractionManagerServiceProxy) UpdateState(
 	sharedMemory os.SharedMemory,
 	token binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceUpdateState)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceUpdateState, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/PersistableBundle;", "Landroid/os/SharedMemory;", "Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceUpdateState, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceUpdateState, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceUpdateState)
-	_compiledDescs := []string{
-		"Landroid/os/PersistableBundle;",
-		"Landroid/os/SharedMemory;",
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := options.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -2821,11 +2802,10 @@ func (p *VoiceInteractionManagerServiceProxy) UpdateState(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceUpdateState, _di, _err)
 				}
 			case 0:
@@ -2845,13 +2825,7 @@ func (p *VoiceInteractionManagerServiceProxy) UpdateState(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceUpdateState)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceUpdateState, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2891,29 +2865,27 @@ func (p *VoiceInteractionManagerServiceProxy) InitAndVerifyDetector(
 	callback IHotwordRecognitionStatusCallback,
 	detectorType int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceInitAndVerifyDetector)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceInitAndVerifyDetector, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/permission/Identity;", "Landroid/os/PersistableBundle;", "Landroid/os/SharedMemory;", "Landroid/os/IBinder;", "Lcom/android/internal/app/IHotwordRecognitionStatusCallback;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceInitAndVerifyDetector, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceInitAndVerifyDetector, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceInitAndVerifyDetector)
-	_compiledDescs := []string{
-		"Landroid/media/permission/Identity;",
-		"Landroid/os/PersistableBundle;",
-		"Landroid/os/SharedMemory;",
-		"Landroid/os/IBinder;",
-		"Lcom/android/internal/app/IHotwordRecognitionStatusCallback;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := originatorIdentity.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -2934,11 +2906,10 @@ func (p *VoiceInteractionManagerServiceProxy) InitAndVerifyDetector(
 		}
 		_data.WriteInt32(detectorType)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceInitAndVerifyDetector, _di, _err)
 				}
 			case 0:
@@ -2969,13 +2940,7 @@ func (p *VoiceInteractionManagerServiceProxy) InitAndVerifyDetector(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceInitAndVerifyDetector)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceInitAndVerifyDetector, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3010,33 +2975,35 @@ func (p *VoiceInteractionManagerServiceProxy) DestroyDetector(
 	ctx context.Context,
 	token binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceDestroyDetector)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceDestroyDetector, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceDestroyDetector, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceDestroyDetector, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceDestroyDetector)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceDestroyDetector, _di, _err)
 				}
 			case 0:
@@ -3046,13 +3013,7 @@ func (p *VoiceInteractionManagerServiceProxy) DestroyDetector(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceDestroyDetector)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceDestroyDetector, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3086,6 +3047,14 @@ func (p *VoiceInteractionManagerServiceProxy) DestroyDetector(
 func (p *VoiceInteractionManagerServiceProxy) ShutdownHotwordDetectionService(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceShutdownHotwordDetectionService)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceShutdownHotwordDetectionService, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceShutdownHotwordDetectionService, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3093,13 +3062,18 @@ func (p *VoiceInteractionManagerServiceProxy) ShutdownHotwordDetectionService(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionManagerService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceShutdownHotwordDetectionService)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceShutdownHotwordDetectionService, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceShutdownHotwordDetectionService, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3126,33 +3100,35 @@ func (p *VoiceInteractionManagerServiceProxy) SubscribeVisualQueryRecognitionSta
 	ctx context.Context,
 	listener IVisualQueryRecognitionStatusListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceSubscribeVisualQueryRecognitionStatus)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceSubscribeVisualQueryRecognitionStatus, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/app/IVisualQueryRecognitionStatusListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceSubscribeVisualQueryRecognitionStatus, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceSubscribeVisualQueryRecognitionStatus, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceSubscribeVisualQueryRecognitionStatus)
-	_compiledDescs := []string{
-		"Lcom/android/internal/app/IVisualQueryRecognitionStatusListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceSubscribeVisualQueryRecognitionStatus, _di, _err)
 				}
 			case 0:
@@ -3162,13 +3138,7 @@ func (p *VoiceInteractionManagerServiceProxy) SubscribeVisualQueryRecognitionSta
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceSubscribeVisualQueryRecognitionStatus)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceSubscribeVisualQueryRecognitionStatus, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3203,33 +3173,35 @@ func (p *VoiceInteractionManagerServiceProxy) EnableVisualQueryDetection(
 	ctx context.Context,
 	Listener IVisualQueryDetectionAttentionListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceEnableVisualQueryDetection)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceEnableVisualQueryDetection, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/app/IVisualQueryDetectionAttentionListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceEnableVisualQueryDetection, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceEnableVisualQueryDetection, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceEnableVisualQueryDetection)
-	_compiledDescs := []string{
-		"Lcom/android/internal/app/IVisualQueryDetectionAttentionListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(Listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceEnableVisualQueryDetection, _di, _err)
 				}
 			case 0:
@@ -3239,13 +3211,7 @@ func (p *VoiceInteractionManagerServiceProxy) EnableVisualQueryDetection(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceEnableVisualQueryDetection)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceEnableVisualQueryDetection, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3279,6 +3245,14 @@ func (p *VoiceInteractionManagerServiceProxy) EnableVisualQueryDetection(
 func (p *VoiceInteractionManagerServiceProxy) DisableVisualQueryDetection(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceDisableVisualQueryDetection)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceDisableVisualQueryDetection, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceDisableVisualQueryDetection, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3286,13 +3260,18 @@ func (p *VoiceInteractionManagerServiceProxy) DisableVisualQueryDetection(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionManagerService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceDisableVisualQueryDetection)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceDisableVisualQueryDetection, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceDisableVisualQueryDetection, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3319,33 +3298,35 @@ func (p *VoiceInteractionManagerServiceProxy) StartPerceiving(
 	ctx context.Context,
 	callback types.IVisualQueryDetectionVoiceInteractionCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceStartPerceiving)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceStartPerceiving, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/voice/IVisualQueryDetectionVoiceInteractionCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceStartPerceiving, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceStartPerceiving, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceStartPerceiving)
-	_compiledDescs := []string{
-		"Landroid/service/voice/IVisualQueryDetectionVoiceInteractionCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceStartPerceiving, _di, _err)
 				}
 			case 0:
@@ -3355,13 +3336,7 @@ func (p *VoiceInteractionManagerServiceProxy) StartPerceiving(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceStartPerceiving)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceStartPerceiving, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3395,6 +3370,14 @@ func (p *VoiceInteractionManagerServiceProxy) StartPerceiving(
 func (p *VoiceInteractionManagerServiceProxy) StopPerceiving(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceStopPerceiving)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceStopPerceiving, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceStopPerceiving, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3402,13 +3385,18 @@ func (p *VoiceInteractionManagerServiceProxy) StopPerceiving(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionManagerService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceStopPerceiving)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceStopPerceiving, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceStopPerceiving, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3436,25 +3424,27 @@ func (p *VoiceInteractionManagerServiceProxy) StartListeningFromMic(
 	audioFormat media.AudioFormat,
 	callback types.IMicrophoneHotwordDetectionVoiceInteractionCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceStartListeningFromMic)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceStartListeningFromMic, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/media/AudioFormat;", "Landroid/service/voice/IMicrophoneHotwordDetectionVoiceInteractionCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceStartListeningFromMic, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceStartListeningFromMic, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceStartListeningFromMic)
-	_compiledDescs := []string{
-		"Landroid/media/AudioFormat;",
-		"Landroid/service/voice/IMicrophoneHotwordDetectionVoiceInteractionCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := audioFormat.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -3463,11 +3453,10 @@ func (p *VoiceInteractionManagerServiceProxy) StartListeningFromMic(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceStartListeningFromMic, _di, _err)
 				}
 			case 0:
@@ -3482,13 +3471,7 @@ func (p *VoiceInteractionManagerServiceProxy) StartListeningFromMic(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceStartListeningFromMic)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceStartListeningFromMic, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3522,6 +3505,14 @@ func (p *VoiceInteractionManagerServiceProxy) StartListeningFromMic(
 func (p *VoiceInteractionManagerServiceProxy) StopListeningFromMic(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceStopListeningFromMic)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceStopListeningFromMic, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceStopListeningFromMic, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3529,13 +3520,18 @@ func (p *VoiceInteractionManagerServiceProxy) StopListeningFromMic(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionManagerService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceStopListeningFromMic)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceStopListeningFromMic, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceStopListeningFromMic, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3566,28 +3562,27 @@ func (p *VoiceInteractionManagerServiceProxy) StartListeningFromExternalSource(
 	token binder.IBinder,
 	callback types.IMicrophoneHotwordDetectionVoiceInteractionCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceStartListeningFromExternalSource)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceStartListeningFromExternalSource, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/ParcelFileDescriptor;", "Landroid/media/AudioFormat;", "Landroid/os/PersistableBundle;", "Landroid/os/IBinder;", "Landroid/service/voice/IMicrophoneHotwordDetectionVoiceInteractionCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceStartListeningFromExternalSource, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceStartListeningFromExternalSource, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceStartListeningFromExternalSource)
-	_compiledDescs := []string{
-		"Landroid/os/ParcelFileDescriptor;",
-		"Landroid/media/AudioFormat;",
-		"Landroid/os/PersistableBundle;",
-		"Landroid/os/IBinder;",
-		"Landroid/service/voice/IMicrophoneHotwordDetectionVoiceInteractionCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteParcelFileDescriptor(audioStream)
 		_data.WriteInt32(1)
 		if _err := audioFormat.MarshalParcel(ctx, _data); _err != nil {
@@ -3604,11 +3599,10 @@ func (p *VoiceInteractionManagerServiceProxy) StartListeningFromExternalSource(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceStartListeningFromExternalSource, _di, _err)
 				}
 			case 0:
@@ -3634,13 +3628,7 @@ func (p *VoiceInteractionManagerServiceProxy) StartListeningFromExternalSource(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceStartListeningFromExternalSource)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceStartListeningFromExternalSource, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3676,25 +3664,27 @@ func (p *VoiceInteractionManagerServiceProxy) TriggerHardwareRecognitionEventFor
 	event soundtrigger.SoundTriggerKeyphraseRecognitionEvent,
 	callback IHotwordRecognitionStatusCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceTriggerHardwareRecognitionEventForTest)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceTriggerHardwareRecognitionEventForTest, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/soundtrigger/SoundTrigger$KeyphraseRecognitionEvent;", "Lcom/android/internal/app/IHotwordRecognitionStatusCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceTriggerHardwareRecognitionEventForTest, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceTriggerHardwareRecognitionEventForTest, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceTriggerHardwareRecognitionEventForTest)
-	_compiledDescs := []string{
-		"Landroid/hardware/soundtrigger/SoundTrigger$KeyphraseRecognitionEvent;",
-		"Lcom/android/internal/app/IHotwordRecognitionStatusCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -3703,11 +3693,10 @@ func (p *VoiceInteractionManagerServiceProxy) TriggerHardwareRecognitionEventFor
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceTriggerHardwareRecognitionEventForTest, _di, _err)
 				}
 			case 0:
@@ -3722,13 +3711,7 @@ func (p *VoiceInteractionManagerServiceProxy) TriggerHardwareRecognitionEventFor
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceTriggerHardwareRecognitionEventForTest)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceTriggerHardwareRecognitionEventForTest, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3763,33 +3746,35 @@ func (p *VoiceInteractionManagerServiceProxy) StartListeningVisibleActivityChang
 	ctx context.Context,
 	token binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceStartListeningVisibleActivityChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceStartListeningVisibleActivityChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceStartListeningVisibleActivityChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceStartListeningVisibleActivityChanged, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceStartListeningVisibleActivityChanged)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceStartListeningVisibleActivityChanged, _di, _err)
 				}
 			case 0:
@@ -3799,13 +3784,7 @@ func (p *VoiceInteractionManagerServiceProxy) StartListeningVisibleActivityChang
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceStartListeningVisibleActivityChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceStartListeningVisibleActivityChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3840,33 +3819,35 @@ func (p *VoiceInteractionManagerServiceProxy) StopListeningVisibleActivityChange
 	ctx context.Context,
 	token binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceStopListeningVisibleActivityChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceStopListeningVisibleActivityChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceStopListeningVisibleActivityChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceStopListeningVisibleActivityChanged, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceStopListeningVisibleActivityChanged)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceStopListeningVisibleActivityChanged, _di, _err)
 				}
 			case 0:
@@ -3876,13 +3857,7 @@ func (p *VoiceInteractionManagerServiceProxy) StopListeningVisibleActivityChange
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceStopListeningVisibleActivityChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceStopListeningVisibleActivityChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3918,35 +3893,36 @@ func (p *VoiceInteractionManagerServiceProxy) SetSessionWindowVisible(
 	token binder.IBinder,
 	visible bool,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceSetSessionWindowVisible)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceSetSessionWindowVisible, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceSetSessionWindowVisible, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceSetSessionWindowVisible, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceSetSessionWindowVisible)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteBool(visible)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceSetSessionWindowVisible, _di, _err)
 				}
 			case 0:
@@ -3958,13 +3934,7 @@ func (p *VoiceInteractionManagerServiceProxy) SetSessionWindowVisible(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceSetSessionWindowVisible)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceSetSessionWindowVisible, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4000,35 +3970,36 @@ func (p *VoiceInteractionManagerServiceProxy) NotifyActivityEventChanged(
 	activityToken binder.IBinder,
 	type_ int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceNotifyActivityEventChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceNotifyActivityEventChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceNotifyActivityEventChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceNotifyActivityEventChanged, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceNotifyActivityEventChanged)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, activityToken, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(type_)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceNotifyActivityEventChanged, _di, _err)
 				}
 			case 0:
@@ -4040,13 +4011,7 @@ func (p *VoiceInteractionManagerServiceProxy) NotifyActivityEventChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceNotifyActivityEventChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceNotifyActivityEventChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4061,6 +4026,14 @@ func (p *VoiceInteractionManagerServiceProxy) NotifyActivityEventChanged(
 func (p *VoiceInteractionManagerServiceProxy) GetAccessibilityDetectionEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceGetAccessibilityDetectionEnabled)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceGetAccessibilityDetectionEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceGetAccessibilityDetectionEnabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4068,13 +4041,18 @@ func (p *VoiceInteractionManagerServiceProxy) GetAccessibilityDetectionEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionManagerService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceGetAccessibilityDetectionEnabled)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceGetAccessibilityDetectionEnabled, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceGetAccessibilityDetectionEnabled, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4106,33 +4084,35 @@ func (p *VoiceInteractionManagerServiceProxy) RegisterAccessibilityDetectionSett
 	ctx context.Context,
 	listener IVoiceInteractionAccessibilitySettingsListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceRegisterAccessibilityDetectionSettingsListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceRegisterAccessibilityDetectionSettingsListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/app/IVoiceInteractionAccessibilitySettingsListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceRegisterAccessibilityDetectionSettingsListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceRegisterAccessibilityDetectionSettingsListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceRegisterAccessibilityDetectionSettingsListener)
-	_compiledDescs := []string{
-		"Lcom/android/internal/app/IVoiceInteractionAccessibilitySettingsListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceRegisterAccessibilityDetectionSettingsListener, _di, _err)
 				}
 			case 0:
@@ -4142,13 +4122,7 @@ func (p *VoiceInteractionManagerServiceProxy) RegisterAccessibilityDetectionSett
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceRegisterAccessibilityDetectionSettingsListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceRegisterAccessibilityDetectionSettingsListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4164,33 +4138,35 @@ func (p *VoiceInteractionManagerServiceProxy) UnregisterAccessibilityDetectionSe
 	ctx context.Context,
 	listener IVoiceInteractionAccessibilitySettingsListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceUnregisterAccessibilityDetectionSettingsListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceUnregisterAccessibilityDetectionSettingsListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/app/IVoiceInteractionAccessibilitySettingsListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceUnregisterAccessibilityDetectionSettingsListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceUnregisterAccessibilityDetectionSettingsListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionManagerService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceUnregisterAccessibilityDetectionSettingsListener)
-	_compiledDescs := []string{
-		"Lcom/android/internal/app/IVoiceInteractionAccessibilitySettingsListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractionManagerService+"."+MethodIVoiceInteractionManagerServiceUnregisterAccessibilityDetectionSettingsListener, _di, _err)
 				}
 			case 0:
@@ -4200,13 +4176,7 @@ func (p *VoiceInteractionManagerServiceProxy) UnregisterAccessibilityDetectionSe
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceUnregisterAccessibilityDetectionSettingsListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractionManagerService, MethodIVoiceInteractionManagerServiceUnregisterAccessibilityDetectionSettingsListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4226,9 +4196,137 @@ type VoiceInteractionManagerServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*VoiceInteractionManagerServiceStub)(nil)
+var _ binder.MethodResolver = (*VoiceInteractionManagerServiceStub)(nil)
 
 func (s *VoiceInteractionManagerServiceStub) Descriptor() string {
 	return DescriptorIVoiceInteractionManagerService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*VoiceInteractionManagerServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIVoiceInteractionManagerService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIVoiceInteractionManagerService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIVoiceInteractionManagerServiceShowSession:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionManagerServiceShowSession, Signature: []string{"Landroid/os/Bundle;", "I", "Ljava/lang/String;"}}, nil
+	case MethodIVoiceInteractionManagerServiceDeliverNewSession:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionManagerServiceDeliverNewSession, Signature: []string{"Landroid/os/IBinder;", "Landroid/service/voice/IVoiceInteractionSession;", "Lcom/android/internal/app/IVoiceInteractor;"}}, nil
+	case MethodIVoiceInteractionManagerServiceShowSessionFromSession:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionManagerServiceShowSessionFromSession, Signature: []string{"Landroid/os/IBinder;", "Landroid/os/Bundle;", "I", "Ljava/lang/String;"}}, nil
+	case MethodIVoiceInteractionManagerServiceHideSessionFromSession:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionManagerServiceHideSessionFromSession, Signature: []string{"Landroid/os/IBinder;"}}, nil
+	case MethodIVoiceInteractionManagerServiceStartVoiceActivity:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionManagerServiceStartVoiceActivity, Signature: []string{"Landroid/os/IBinder;", "Landroid/content/Intent;", "Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIVoiceInteractionManagerServiceStartAssistantActivity:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionManagerServiceStartAssistantActivity, Signature: []string{"Landroid/os/IBinder;", "Landroid/content/Intent;", "Ljava/lang/String;", "Ljava/lang/String;", "Landroid/os/Bundle;"}}, nil
+	case MethodIVoiceInteractionManagerServiceSetKeepAwake:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionManagerServiceSetKeepAwake, Signature: []string{"Landroid/os/IBinder;", "Z"}}, nil
+	case MethodIVoiceInteractionManagerServiceCloseSystemDialogs:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionManagerServiceCloseSystemDialogs, Signature: []string{"Landroid/os/IBinder;"}}, nil
+	case MethodIVoiceInteractionManagerServiceFinish:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionManagerServiceFinish, Signature: []string{"Landroid/os/IBinder;"}}, nil
+	case MethodIVoiceInteractionManagerServiceSetDisabledShowContext:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionManagerServiceSetDisabledShowContext, Signature: []string{"I"}}, nil
+	case MethodIVoiceInteractionManagerServiceGetDisabledShowContext:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionManagerServiceGetDisabledShowContext, Signature: []string{}}, nil
+	case MethodIVoiceInteractionManagerServiceGetUserDisabledShowContext:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionManagerServiceGetUserDisabledShowContext, Signature: []string{}}, nil
+	case MethodIVoiceInteractionManagerServiceGetKeyphraseSoundModel:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionManagerServiceGetKeyphraseSoundModel, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodIVoiceInteractionManagerServiceUpdateKeyphraseSoundModel:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionManagerServiceUpdateKeyphraseSoundModel, Signature: []string{"Landroid/hardware/soundtrigger/SoundTrigger$KeyphraseSoundModel;"}}, nil
+	case MethodIVoiceInteractionManagerServiceDeleteKeyphraseSoundModel:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionManagerServiceDeleteKeyphraseSoundModel, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodIVoiceInteractionManagerServiceSetModelDatabaseForTestEnabled:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionManagerServiceSetModelDatabaseForTestEnabled, Signature: []string{"Z", "Landroid/os/IBinder;"}}, nil
+	case MethodIVoiceInteractionManagerServiceIsEnrolledForKeyphrase:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionManagerServiceIsEnrolledForKeyphrase, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodIVoiceInteractionManagerServiceGetEnrolledKeyphraseMetadata:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionManagerServiceGetEnrolledKeyphraseMetadata, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIVoiceInteractionManagerServiceGetActiveServiceComponentName:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionManagerServiceGetActiveServiceComponentName, Signature: []string{}}, nil
+	case MethodIVoiceInteractionManagerServiceShowSessionForActiveService:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionManagerServiceShowSessionForActiveService, Signature: []string{"Landroid/os/Bundle;", "I", "Ljava/lang/String;", "Lcom/android/internal/app/IVoiceInteractionSessionShowCallback;", "Landroid/os/IBinder;"}}, nil
+	case MethodIVoiceInteractionManagerServiceHideCurrentSession:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionManagerServiceHideCurrentSession, Signature: []string{}}, nil
+	case MethodIVoiceInteractionManagerServiceLaunchVoiceAssistFromKeyguard:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionManagerServiceLaunchVoiceAssistFromKeyguard, Signature: []string{}}, nil
+	case MethodIVoiceInteractionManagerServiceIsSessionRunning:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionManagerServiceIsSessionRunning, Signature: []string{}}, nil
+	case MethodIVoiceInteractionManagerServiceActiveServiceSupportsAssist:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionManagerServiceActiveServiceSupportsAssist, Signature: []string{}}, nil
+	case MethodIVoiceInteractionManagerServiceActiveServiceSupportsLaunchFromKeyguard:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionManagerServiceActiveServiceSupportsLaunchFromKeyguard, Signature: []string{}}, nil
+	case MethodIVoiceInteractionManagerServiceOnLockscreenShown:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionManagerServiceOnLockscreenShown, Signature: []string{}}, nil
+	case MethodIVoiceInteractionManagerServiceRegisterVoiceInteractionSessionListener:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionManagerServiceRegisterVoiceInteractionSessionListener, Signature: []string{"Lcom/android/internal/app/IVoiceInteractionSessionListener;"}}, nil
+	case MethodIVoiceInteractionManagerServiceGetActiveServiceSupportedActions:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionManagerServiceGetActiveServiceSupportedActions, Signature: []string{"Ljava/util/List;", "Lcom/android/internal/app/IVoiceActionCheckCallback;"}}, nil
+	case MethodIVoiceInteractionManagerServiceSetUiHints:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionManagerServiceSetUiHints, Signature: []string{"Landroid/os/Bundle;"}}, nil
+	case MethodIVoiceInteractionManagerServiceRequestDirectActions:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionManagerServiceRequestDirectActions, Signature: []string{"Landroid/os/IBinder;", "I", "Landroid/os/IBinder;", "Landroid/os/RemoteCallback;", "Landroid/os/RemoteCallback;"}}, nil
+	case MethodIVoiceInteractionManagerServicePerformDirectAction:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionManagerServicePerformDirectAction, Signature: []string{"Landroid/os/IBinder;", "Ljava/lang/String;", "Landroid/os/Bundle;", "I", "Landroid/os/IBinder;", "Landroid/os/RemoteCallback;", "Landroid/os/RemoteCallback;"}}, nil
+	case MethodIVoiceInteractionManagerServiceSetDisabled:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionManagerServiceSetDisabled, Signature: []string{"Z"}}, nil
+	case MethodIVoiceInteractionManagerServiceCreateSoundTriggerSessionAsOriginator:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionManagerServiceCreateSoundTriggerSessionAsOriginator, Signature: []string{"Landroid/media/permission/Identity;", "Landroid/os/IBinder;", "Landroid/hardware/soundtrigger/SoundTrigger$ModuleProperties;"}}, nil
+	case MethodIVoiceInteractionManagerServiceListModuleProperties:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionManagerServiceListModuleProperties, Signature: []string{"Landroid/media/permission/Identity;"}}, nil
+	case MethodIVoiceInteractionManagerServiceUpdateState:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionManagerServiceUpdateState, Signature: []string{"Landroid/os/PersistableBundle;", "Landroid/os/SharedMemory;", "Landroid/os/IBinder;"}}, nil
+	case MethodIVoiceInteractionManagerServiceInitAndVerifyDetector:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionManagerServiceInitAndVerifyDetector, Signature: []string{"Landroid/media/permission/Identity;", "Landroid/os/PersistableBundle;", "Landroid/os/SharedMemory;", "Landroid/os/IBinder;", "Lcom/android/internal/app/IHotwordRecognitionStatusCallback;", "I"}}, nil
+	case MethodIVoiceInteractionManagerServiceDestroyDetector:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionManagerServiceDestroyDetector, Signature: []string{"Landroid/os/IBinder;"}}, nil
+	case MethodIVoiceInteractionManagerServiceShutdownHotwordDetectionService:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionManagerServiceShutdownHotwordDetectionService, Signature: []string{}}, nil
+	case MethodIVoiceInteractionManagerServiceSubscribeVisualQueryRecognitionStatus:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionManagerServiceSubscribeVisualQueryRecognitionStatus, Signature: []string{"Lcom/android/internal/app/IVisualQueryRecognitionStatusListener;"}}, nil
+	case MethodIVoiceInteractionManagerServiceEnableVisualQueryDetection:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionManagerServiceEnableVisualQueryDetection, Signature: []string{"Lcom/android/internal/app/IVisualQueryDetectionAttentionListener;"}}, nil
+	case MethodIVoiceInteractionManagerServiceDisableVisualQueryDetection:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionManagerServiceDisableVisualQueryDetection, Signature: []string{}}, nil
+	case MethodIVoiceInteractionManagerServiceStartPerceiving:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionManagerServiceStartPerceiving, Signature: []string{"Landroid/service/voice/IVisualQueryDetectionVoiceInteractionCallback;"}}, nil
+	case MethodIVoiceInteractionManagerServiceStopPerceiving:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionManagerServiceStopPerceiving, Signature: []string{}}, nil
+	case MethodIVoiceInteractionManagerServiceStartListeningFromMic:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionManagerServiceStartListeningFromMic, Signature: []string{"Landroid/media/AudioFormat;", "Landroid/service/voice/IMicrophoneHotwordDetectionVoiceInteractionCallback;"}}, nil
+	case MethodIVoiceInteractionManagerServiceStopListeningFromMic:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionManagerServiceStopListeningFromMic, Signature: []string{}}, nil
+	case MethodIVoiceInteractionManagerServiceStartListeningFromExternalSource:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionManagerServiceStartListeningFromExternalSource, Signature: []string{"Landroid/os/ParcelFileDescriptor;", "Landroid/media/AudioFormat;", "Landroid/os/PersistableBundle;", "Landroid/os/IBinder;", "Landroid/service/voice/IMicrophoneHotwordDetectionVoiceInteractionCallback;"}}, nil
+	case MethodIVoiceInteractionManagerServiceTriggerHardwareRecognitionEventForTest:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionManagerServiceTriggerHardwareRecognitionEventForTest, Signature: []string{"Landroid/hardware/soundtrigger/SoundTrigger$KeyphraseRecognitionEvent;", "Lcom/android/internal/app/IHotwordRecognitionStatusCallback;"}}, nil
+	case MethodIVoiceInteractionManagerServiceStartListeningVisibleActivityChanged:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionManagerServiceStartListeningVisibleActivityChanged, Signature: []string{"Landroid/os/IBinder;"}}, nil
+	case MethodIVoiceInteractionManagerServiceStopListeningVisibleActivityChanged:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionManagerServiceStopListeningVisibleActivityChanged, Signature: []string{"Landroid/os/IBinder;"}}, nil
+	case MethodIVoiceInteractionManagerServiceSetSessionWindowVisible:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionManagerServiceSetSessionWindowVisible, Signature: []string{"Landroid/os/IBinder;", "Z"}}, nil
+	case MethodIVoiceInteractionManagerServiceNotifyActivityEventChanged:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionManagerServiceNotifyActivityEventChanged, Signature: []string{"Landroid/os/IBinder;", "I"}}, nil
+	case MethodIVoiceInteractionManagerServiceGetAccessibilityDetectionEnabled:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionManagerServiceGetAccessibilityDetectionEnabled, Signature: []string{}}, nil
+	case MethodIVoiceInteractionManagerServiceRegisterAccessibilityDetectionSettingsListener:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionManagerServiceRegisterAccessibilityDetectionSettingsListener, Signature: []string{"Lcom/android/internal/app/IVoiceInteractionAccessibilitySettingsListener;"}}, nil
+	case MethodIVoiceInteractionManagerServiceUnregisterAccessibilityDetectionSettingsListener:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractionManagerServiceUnregisterAccessibilityDetectionSettingsListener, Signature: []string{"Lcom/android/internal/app/IVoiceInteractionAccessibilitySettingsListener;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *VoiceInteractionManagerServiceStub) OnTransaction(

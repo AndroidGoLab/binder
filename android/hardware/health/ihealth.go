@@ -91,33 +91,35 @@ func (p *HealthProxy) RegisterCallback(
 	ctx context.Context,
 	callback IHealthInfoCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIHealth, MethodIHealthRegisterCallback, binder.MethodMetadata{Code: TransactionIHealthRegisterCallback, Signature: []string{"Landroid/hardware/health/IHealthInfoCallback;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIHealth+"."+MethodIHealthRegisterCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/health/IHealthInfoCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthRegisterCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHealth+"."+MethodIHealthRegisterCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIHealth)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHealth, MethodIHealthRegisterCallback)
-	_compiledDescs := []string{
-		"Landroid/hardware/health/IHealthInfoCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHealth+"."+MethodIHealthRegisterCallback, _di, _err)
 				}
 			case 0:
@@ -127,13 +129,7 @@ func (p *HealthProxy) RegisterCallback(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHealth, MethodIHealthRegisterCallback, TransactionIHealthRegisterCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHealth, MethodIHealthRegisterCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -168,33 +164,35 @@ func (p *HealthProxy) UnregisterCallback(
 	ctx context.Context,
 	callback IHealthInfoCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIHealth, MethodIHealthUnregisterCallback, binder.MethodMetadata{Code: TransactionIHealthUnregisterCallback, Signature: []string{"Landroid/hardware/health/IHealthInfoCallback;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIHealth+"."+MethodIHealthUnregisterCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/health/IHealthInfoCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthUnregisterCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIHealth+"."+MethodIHealthUnregisterCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIHealth)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHealth, MethodIHealthUnregisterCallback)
-	_compiledDescs := []string{
-		"Landroid/hardware/health/IHealthInfoCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHealth+"."+MethodIHealthUnregisterCallback, _di, _err)
 				}
 			case 0:
@@ -204,13 +202,7 @@ func (p *HealthProxy) UnregisterCallback(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHealth, MethodIHealthUnregisterCallback, TransactionIHealthUnregisterCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHealth, MethodIHealthUnregisterCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -244,6 +236,14 @@ func (p *HealthProxy) UnregisterCallback(
 func (p *HealthProxy) Update(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIHealth, MethodIHealthUpdate, binder.MethodMetadata{Code: TransactionIHealthUpdate, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIHealth+"."+MethodIHealthUpdate, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthUpdate, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -251,13 +251,18 @@ func (p *HealthProxy) Update(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHealth)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHealth, MethodIHealthUpdate, TransactionIHealthUpdate)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHealth, MethodIHealthUpdate, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHealth+"."+MethodIHealthUpdate, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -283,6 +288,14 @@ func (p *HealthProxy) Update(
 func (p *HealthProxy) GetChargeCounterUah(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetChargeCounterUah, binder.MethodMetadata{Code: TransactionIHealthGetChargeCounterUah, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIHealth+"."+MethodIHealthGetChargeCounterUah, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetChargeCounterUah, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -290,13 +303,18 @@ func (p *HealthProxy) GetChargeCounterUah(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHealth)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetChargeCounterUah, TransactionIHealthGetChargeCounterUah)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHealth, MethodIHealthGetChargeCounterUah, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHealth+"."+MethodIHealthGetChargeCounterUah, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -327,6 +345,14 @@ func (p *HealthProxy) GetChargeCounterUah(
 func (p *HealthProxy) GetCurrentNowMicroamps(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetCurrentNowMicroamps, binder.MethodMetadata{Code: TransactionIHealthGetCurrentNowMicroamps, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIHealth+"."+MethodIHealthGetCurrentNowMicroamps, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetCurrentNowMicroamps, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -334,13 +360,18 @@ func (p *HealthProxy) GetCurrentNowMicroamps(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHealth)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetCurrentNowMicroamps, TransactionIHealthGetCurrentNowMicroamps)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHealth, MethodIHealthGetCurrentNowMicroamps, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHealth+"."+MethodIHealthGetCurrentNowMicroamps, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -371,6 +402,14 @@ func (p *HealthProxy) GetCurrentNowMicroamps(
 func (p *HealthProxy) GetCurrentAverageMicroamps(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetCurrentAverageMicroamps, binder.MethodMetadata{Code: TransactionIHealthGetCurrentAverageMicroamps, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIHealth+"."+MethodIHealthGetCurrentAverageMicroamps, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetCurrentAverageMicroamps, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -378,13 +417,18 @@ func (p *HealthProxy) GetCurrentAverageMicroamps(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHealth)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetCurrentAverageMicroamps, TransactionIHealthGetCurrentAverageMicroamps)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHealth, MethodIHealthGetCurrentAverageMicroamps, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHealth+"."+MethodIHealthGetCurrentAverageMicroamps, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -415,6 +459,14 @@ func (p *HealthProxy) GetCurrentAverageMicroamps(
 func (p *HealthProxy) GetCapacity(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetCapacity, binder.MethodMetadata{Code: TransactionIHealthGetCapacity, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIHealth+"."+MethodIHealthGetCapacity, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetCapacity, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -422,13 +474,18 @@ func (p *HealthProxy) GetCapacity(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHealth)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetCapacity, TransactionIHealthGetCapacity)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHealth, MethodIHealthGetCapacity, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHealth+"."+MethodIHealthGetCapacity, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -459,6 +516,14 @@ func (p *HealthProxy) GetCapacity(
 func (p *HealthProxy) GetEnergyCounterNwh(
 	ctx context.Context,
 ) (_result int64, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetEnergyCounterNwh, binder.MethodMetadata{Code: TransactionIHealthGetEnergyCounterNwh, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIHealth+"."+MethodIHealthGetEnergyCounterNwh, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetEnergyCounterNwh, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -466,13 +531,18 @@ func (p *HealthProxy) GetEnergyCounterNwh(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHealth)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetEnergyCounterNwh, TransactionIHealthGetEnergyCounterNwh)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHealth, MethodIHealthGetEnergyCounterNwh, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHealth+"."+MethodIHealthGetEnergyCounterNwh, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -503,6 +573,14 @@ func (p *HealthProxy) GetEnergyCounterNwh(
 func (p *HealthProxy) GetChargeStatus(
 	ctx context.Context,
 ) (_result BatteryStatus, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetChargeStatus, binder.MethodMetadata{Code: TransactionIHealthGetChargeStatus, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIHealth+"."+MethodIHealthGetChargeStatus, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetChargeStatus, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -510,13 +588,18 @@ func (p *HealthProxy) GetChargeStatus(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHealth)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetChargeStatus, TransactionIHealthGetChargeStatus)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHealth, MethodIHealthGetChargeStatus, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHealth+"."+MethodIHealthGetChargeStatus, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -548,6 +631,14 @@ func (p *HealthProxy) GetChargeStatus(
 func (p *HealthProxy) GetStorageInfo(
 	ctx context.Context,
 ) (_result []StorageInfo, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetStorageInfo, binder.MethodMetadata{Code: TransactionIHealthGetStorageInfo, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIHealth+"."+MethodIHealthGetStorageInfo, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetStorageInfo, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -555,13 +646,18 @@ func (p *HealthProxy) GetStorageInfo(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHealth)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetStorageInfo, TransactionIHealthGetStorageInfo)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHealth, MethodIHealthGetStorageInfo, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHealth+"."+MethodIHealthGetStorageInfo, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -610,6 +706,14 @@ func (p *HealthProxy) GetStorageInfo(
 func (p *HealthProxy) GetDiskStats(
 	ctx context.Context,
 ) (_result []DiskStats, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetDiskStats, binder.MethodMetadata{Code: TransactionIHealthGetDiskStats, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIHealth+"."+MethodIHealthGetDiskStats, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetDiskStats, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -617,13 +721,18 @@ func (p *HealthProxy) GetDiskStats(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHealth)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetDiskStats, TransactionIHealthGetDiskStats)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHealth, MethodIHealthGetDiskStats, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHealth+"."+MethodIHealthGetDiskStats, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -672,6 +781,14 @@ func (p *HealthProxy) GetDiskStats(
 func (p *HealthProxy) GetHealthInfo(
 	ctx context.Context,
 ) (_result HealthInfo, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetHealthInfo, binder.MethodMetadata{Code: TransactionIHealthGetHealthInfo, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIHealth+"."+MethodIHealthGetHealthInfo, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetHealthInfo, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -679,13 +796,18 @@ func (p *HealthProxy) GetHealthInfo(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHealth)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetHealthInfo, TransactionIHealthGetHealthInfo)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHealth, MethodIHealthGetHealthInfo, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHealth+"."+MethodIHealthGetHealthInfo, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -722,6 +844,14 @@ func (p *HealthProxy) SetChargingPolicy(
 	ctx context.Context,
 	in_value BatteryChargingPolicy,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIHealth, MethodIHealthSetChargingPolicy, binder.MethodMetadata{Code: TransactionIHealthSetChargingPolicy, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIHealth+"."+MethodIHealthSetChargingPolicy, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthSetChargingPolicy, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -729,19 +859,13 @@ func (p *HealthProxy) SetChargingPolicy(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHealth)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHealth, MethodIHealthSetChargingPolicy)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(in_value))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHealth+"."+MethodIHealthSetChargingPolicy, _di, _err)
 				}
 			case 0:
@@ -749,13 +873,7 @@ func (p *HealthProxy) SetChargingPolicy(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHealth, MethodIHealthSetChargingPolicy, TransactionIHealthSetChargingPolicy)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHealth, MethodIHealthSetChargingPolicy, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -781,6 +899,14 @@ func (p *HealthProxy) SetChargingPolicy(
 func (p *HealthProxy) GetChargingPolicy(
 	ctx context.Context,
 ) (_result BatteryChargingPolicy, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetChargingPolicy, binder.MethodMetadata{Code: TransactionIHealthGetChargingPolicy, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIHealth+"."+MethodIHealthGetChargingPolicy, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetChargingPolicy, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -788,13 +914,18 @@ func (p *HealthProxy) GetChargingPolicy(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHealth)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetChargingPolicy, TransactionIHealthGetChargingPolicy)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHealth, MethodIHealthGetChargingPolicy, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHealth+"."+MethodIHealthGetChargingPolicy, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -826,6 +957,14 @@ func (p *HealthProxy) GetChargingPolicy(
 func (p *HealthProxy) GetBatteryHealthData(
 	ctx context.Context,
 ) (_result BatteryHealthData, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetBatteryHealthData, binder.MethodMetadata{Code: TransactionIHealthGetBatteryHealthData, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIHealth+"."+MethodIHealthGetBatteryHealthData, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIHealth+"."+MethodIHealthGetBatteryHealthData, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -833,13 +972,18 @@ func (p *HealthProxy) GetBatteryHealthData(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHealth)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIHealth, MethodIHealthGetBatteryHealthData, TransactionIHealthGetBatteryHealthData)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHealth, MethodIHealthGetBatteryHealthData, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHealth+"."+MethodIHealthGetBatteryHealthData, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -880,9 +1024,59 @@ type HealthStub struct {
 }
 
 var _ binder.TransactionReceiver = (*HealthStub)(nil)
+var _ binder.MethodResolver = (*HealthStub)(nil)
 
 func (s *HealthStub) Descriptor() string {
 	return DescriptorIHealth
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*HealthStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIHealth {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIHealth, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIHealthRegisterCallback:
+		return binder.MethodMetadata{Code: TransactionIHealthRegisterCallback, Signature: []string{"Landroid/hardware/health/IHealthInfoCallback;"}}, nil
+	case MethodIHealthUnregisterCallback:
+		return binder.MethodMetadata{Code: TransactionIHealthUnregisterCallback, Signature: []string{"Landroid/hardware/health/IHealthInfoCallback;"}}, nil
+	case MethodIHealthUpdate:
+		return binder.MethodMetadata{Code: TransactionIHealthUpdate, Signature: []string{}}, nil
+	case MethodIHealthGetChargeCounterUah:
+		return binder.MethodMetadata{Code: TransactionIHealthGetChargeCounterUah, Signature: []string{}}, nil
+	case MethodIHealthGetCurrentNowMicroamps:
+		return binder.MethodMetadata{Code: TransactionIHealthGetCurrentNowMicroamps, Signature: []string{}}, nil
+	case MethodIHealthGetCurrentAverageMicroamps:
+		return binder.MethodMetadata{Code: TransactionIHealthGetCurrentAverageMicroamps, Signature: []string{}}, nil
+	case MethodIHealthGetCapacity:
+		return binder.MethodMetadata{Code: TransactionIHealthGetCapacity, Signature: []string{}}, nil
+	case MethodIHealthGetEnergyCounterNwh:
+		return binder.MethodMetadata{Code: TransactionIHealthGetEnergyCounterNwh, Signature: []string{}}, nil
+	case MethodIHealthGetChargeStatus:
+		return binder.MethodMetadata{Code: TransactionIHealthGetChargeStatus, Signature: []string{}}, nil
+	case MethodIHealthGetStorageInfo:
+		return binder.MethodMetadata{Code: TransactionIHealthGetStorageInfo, Signature: []string{}}, nil
+	case MethodIHealthGetDiskStats:
+		return binder.MethodMetadata{Code: TransactionIHealthGetDiskStats, Signature: []string{}}, nil
+	case MethodIHealthGetHealthInfo:
+		return binder.MethodMetadata{Code: TransactionIHealthGetHealthInfo, Signature: []string{}}, nil
+	case MethodIHealthSetChargingPolicy:
+		return binder.MethodMetadata{Code: TransactionIHealthSetChargingPolicy, Signature: []string{"I"}}, nil
+	case MethodIHealthGetChargingPolicy:
+		return binder.MethodMetadata{Code: TransactionIHealthGetChargingPolicy, Signature: []string{}}, nil
+	case MethodIHealthGetBatteryHealthData:
+		return binder.MethodMetadata{Code: TransactionIHealthGetBatteryHealthData, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *HealthStub) OnTransaction(

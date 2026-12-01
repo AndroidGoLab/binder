@@ -58,6 +58,14 @@ var _ ISupplicantStaNetworkCallback = (*SupplicantStaNetworkCallbackProxy)(nil)
 func (p *SupplicantStaNetworkCallbackProxy) OnNetworkEapIdentityRequest(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetworkCallback, MethodISupplicantStaNetworkCallbackOnNetworkEapIdentityRequest, binder.MethodMetadata{Code: TransactionISupplicantStaNetworkCallbackOnNetworkEapIdentityRequest, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISupplicantStaNetworkCallback+"."+MethodISupplicantStaNetworkCallbackOnNetworkEapIdentityRequest, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetworkCallback+"."+MethodISupplicantStaNetworkCallbackOnNetworkEapIdentityRequest, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -65,13 +73,18 @@ func (p *SupplicantStaNetworkCallbackProxy) OnNetworkEapIdentityRequest(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetworkCallback)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetworkCallback, MethodISupplicantStaNetworkCallbackOnNetworkEapIdentityRequest, TransactionISupplicantStaNetworkCallbackOnNetworkEapIdentityRequest)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetworkCallback, MethodISupplicantStaNetworkCallbackOnNetworkEapIdentityRequest, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetworkCallback+"."+MethodISupplicantStaNetworkCallbackOnNetworkEapIdentityRequest, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -87,6 +100,14 @@ func (p *SupplicantStaNetworkCallbackProxy) OnNetworkEapSimGsmAuthRequest(
 	ctx context.Context,
 	params NetworkRequestEapSimGsmAuthParams,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetworkCallback, MethodISupplicantStaNetworkCallbackOnNetworkEapSimGsmAuthRequest, binder.MethodMetadata{Code: TransactionISupplicantStaNetworkCallbackOnNetworkEapSimGsmAuthRequest, Signature: []string{"Landroid/hardware/wifi/supplicant/NetworkRequestEapSimGsmAuthParams;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISupplicantStaNetworkCallback+"."+MethodISupplicantStaNetworkCallbackOnNetworkEapSimGsmAuthRequest, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/wifi/supplicant/NetworkRequestEapSimGsmAuthParams;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetworkCallback+"."+MethodISupplicantStaNetworkCallbackOnNetworkEapSimGsmAuthRequest, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -94,22 +115,16 @@ func (p *SupplicantStaNetworkCallbackProxy) OnNetworkEapSimGsmAuthRequest(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetworkCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantStaNetworkCallback, MethodISupplicantStaNetworkCallbackOnNetworkEapSimGsmAuthRequest)
-	_compiledDescs := []string{
-		"Landroid/hardware/wifi/supplicant/NetworkRequestEapSimGsmAuthParams;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := params.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetworkCallback+"."+MethodISupplicantStaNetworkCallbackOnNetworkEapSimGsmAuthRequest, _di, _err)
 				}
 			case 0:
@@ -120,13 +135,7 @@ func (p *SupplicantStaNetworkCallbackProxy) OnNetworkEapSimGsmAuthRequest(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetworkCallback, MethodISupplicantStaNetworkCallbackOnNetworkEapSimGsmAuthRequest, TransactionISupplicantStaNetworkCallbackOnNetworkEapSimGsmAuthRequest)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetworkCallback, MethodISupplicantStaNetworkCallbackOnNetworkEapSimGsmAuthRequest, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -142,6 +151,14 @@ func (p *SupplicantStaNetworkCallbackProxy) OnNetworkEapSimUmtsAuthRequest(
 	ctx context.Context,
 	params NetworkRequestEapSimUmtsAuthParams,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetworkCallback, MethodISupplicantStaNetworkCallbackOnNetworkEapSimUmtsAuthRequest, binder.MethodMetadata{Code: TransactionISupplicantStaNetworkCallbackOnNetworkEapSimUmtsAuthRequest, Signature: []string{"Landroid/hardware/wifi/supplicant/NetworkRequestEapSimUmtsAuthParams;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISupplicantStaNetworkCallback+"."+MethodISupplicantStaNetworkCallbackOnNetworkEapSimUmtsAuthRequest, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/wifi/supplicant/NetworkRequestEapSimUmtsAuthParams;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetworkCallback+"."+MethodISupplicantStaNetworkCallbackOnNetworkEapSimUmtsAuthRequest, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -149,22 +166,16 @@ func (p *SupplicantStaNetworkCallbackProxy) OnNetworkEapSimUmtsAuthRequest(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetworkCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantStaNetworkCallback, MethodISupplicantStaNetworkCallbackOnNetworkEapSimUmtsAuthRequest)
-	_compiledDescs := []string{
-		"Landroid/hardware/wifi/supplicant/NetworkRequestEapSimUmtsAuthParams;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := params.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetworkCallback+"."+MethodISupplicantStaNetworkCallbackOnNetworkEapSimUmtsAuthRequest, _di, _err)
 				}
 			case 0:
@@ -175,13 +186,7 @@ func (p *SupplicantStaNetworkCallbackProxy) OnNetworkEapSimUmtsAuthRequest(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetworkCallback, MethodISupplicantStaNetworkCallbackOnNetworkEapSimUmtsAuthRequest, TransactionISupplicantStaNetworkCallbackOnNetworkEapSimUmtsAuthRequest)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetworkCallback, MethodISupplicantStaNetworkCallbackOnNetworkEapSimUmtsAuthRequest, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -197,6 +202,14 @@ func (p *SupplicantStaNetworkCallbackProxy) OnTransitionDisable(
 	ctx context.Context,
 	ind TransitionDisableIndication,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetworkCallback, MethodISupplicantStaNetworkCallbackOnTransitionDisable, binder.MethodMetadata{Code: TransactionISupplicantStaNetworkCallbackOnTransitionDisable, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISupplicantStaNetworkCallback+"."+MethodISupplicantStaNetworkCallbackOnTransitionDisable, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetworkCallback+"."+MethodISupplicantStaNetworkCallbackOnTransitionDisable, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -204,19 +217,13 @@ func (p *SupplicantStaNetworkCallbackProxy) OnTransitionDisable(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetworkCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantStaNetworkCallback, MethodISupplicantStaNetworkCallbackOnTransitionDisable)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(ind))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetworkCallback+"."+MethodISupplicantStaNetworkCallbackOnTransitionDisable, _di, _err)
 				}
 			case 0:
@@ -224,13 +231,7 @@ func (p *SupplicantStaNetworkCallbackProxy) OnTransitionDisable(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetworkCallback, MethodISupplicantStaNetworkCallbackOnTransitionDisable, TransactionISupplicantStaNetworkCallbackOnTransitionDisable)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetworkCallback, MethodISupplicantStaNetworkCallbackOnTransitionDisable, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -249,6 +250,14 @@ func (p *SupplicantStaNetworkCallbackProxy) OnServerCertificateAvailable(
 	certHash []byte,
 	certBlob []byte,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetworkCallback, MethodISupplicantStaNetworkCallbackOnServerCertificateAvailable, binder.MethodMetadata{Code: TransactionISupplicantStaNetworkCallbackOnServerCertificateAvailable, Signature: []string{"I", "[B", "[B", "[B"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISupplicantStaNetworkCallback+"."+MethodISupplicantStaNetworkCallbackOnServerCertificateAvailable, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "[B", "[B", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetworkCallback+"."+MethodISupplicantStaNetworkCallbackOnServerCertificateAvailable, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -256,15 +265,7 @@ func (p *SupplicantStaNetworkCallbackProxy) OnServerCertificateAvailable(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetworkCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantStaNetworkCallback, MethodISupplicantStaNetworkCallbackOnServerCertificateAvailable)
-	_compiledDescs := []string{
-		"I",
-		"[B",
-		"[B",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(depth)
 		if subject == nil {
 			_data.WriteInt32(0)
@@ -282,11 +283,10 @@ func (p *SupplicantStaNetworkCallbackProxy) OnServerCertificateAvailable(
 			_data.WriteByteArray(certBlob)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetworkCallback+"."+MethodISupplicantStaNetworkCallbackOnServerCertificateAvailable, _di, _err)
 				}
 			case 0:
@@ -312,13 +312,7 @@ func (p *SupplicantStaNetworkCallbackProxy) OnServerCertificateAvailable(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetworkCallback, MethodISupplicantStaNetworkCallbackOnServerCertificateAvailable, TransactionISupplicantStaNetworkCallbackOnServerCertificateAvailable)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetworkCallback, MethodISupplicantStaNetworkCallbackOnServerCertificateAvailable, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -333,6 +327,14 @@ func (p *SupplicantStaNetworkCallbackProxy) OnServerCertificateAvailable(
 func (p *SupplicantStaNetworkCallbackProxy) OnPermanentIdReqDenied(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetworkCallback, MethodISupplicantStaNetworkCallbackOnPermanentIdReqDenied, binder.MethodMetadata{Code: TransactionISupplicantStaNetworkCallbackOnPermanentIdReqDenied, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISupplicantStaNetworkCallback+"."+MethodISupplicantStaNetworkCallbackOnPermanentIdReqDenied, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISupplicantStaNetworkCallback+"."+MethodISupplicantStaNetworkCallbackOnPermanentIdReqDenied, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -340,13 +342,18 @@ func (p *SupplicantStaNetworkCallbackProxy) OnPermanentIdReqDenied(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetworkCallback)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantStaNetworkCallback, MethodISupplicantStaNetworkCallbackOnPermanentIdReqDenied, TransactionISupplicantStaNetworkCallbackOnPermanentIdReqDenied)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantStaNetworkCallback, MethodISupplicantStaNetworkCallbackOnPermanentIdReqDenied, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantStaNetworkCallback+"."+MethodISupplicantStaNetworkCallbackOnPermanentIdReqDenied, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -366,9 +373,41 @@ type SupplicantStaNetworkCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SupplicantStaNetworkCallbackStub)(nil)
+var _ binder.MethodResolver = (*SupplicantStaNetworkCallbackStub)(nil)
 
 func (s *SupplicantStaNetworkCallbackStub) Descriptor() string {
 	return DescriptorISupplicantStaNetworkCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SupplicantStaNetworkCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISupplicantStaNetworkCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISupplicantStaNetworkCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISupplicantStaNetworkCallbackOnNetworkEapIdentityRequest:
+		return binder.MethodMetadata{Code: TransactionISupplicantStaNetworkCallbackOnNetworkEapIdentityRequest, Signature: []string{}}, nil
+	case MethodISupplicantStaNetworkCallbackOnNetworkEapSimGsmAuthRequest:
+		return binder.MethodMetadata{Code: TransactionISupplicantStaNetworkCallbackOnNetworkEapSimGsmAuthRequest, Signature: []string{"Landroid/hardware/wifi/supplicant/NetworkRequestEapSimGsmAuthParams;"}}, nil
+	case MethodISupplicantStaNetworkCallbackOnNetworkEapSimUmtsAuthRequest:
+		return binder.MethodMetadata{Code: TransactionISupplicantStaNetworkCallbackOnNetworkEapSimUmtsAuthRequest, Signature: []string{"Landroid/hardware/wifi/supplicant/NetworkRequestEapSimUmtsAuthParams;"}}, nil
+	case MethodISupplicantStaNetworkCallbackOnTransitionDisable:
+		return binder.MethodMetadata{Code: TransactionISupplicantStaNetworkCallbackOnTransitionDisable, Signature: []string{"I"}}, nil
+	case MethodISupplicantStaNetworkCallbackOnServerCertificateAvailable:
+		return binder.MethodMetadata{Code: TransactionISupplicantStaNetworkCallbackOnServerCertificateAvailable, Signature: []string{"I", "[B", "[B", "[B"}}, nil
+	case MethodISupplicantStaNetworkCallbackOnPermanentIdReqDenied:
+		return binder.MethodMetadata{Code: TransactionISupplicantStaNetworkCallbackOnPermanentIdReqDenied, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SupplicantStaNetworkCallbackStub) OnTransaction(

@@ -39,9 +39,27 @@ type DeviceAdminServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*DeviceAdminServiceStub)(nil)
+var _ binder.MethodResolver = (*DeviceAdminServiceStub)(nil)
 
 func (s *DeviceAdminServiceStub) Descriptor() string {
 	return DescriptorIDeviceAdminService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*DeviceAdminServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIDeviceAdminService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIDeviceAdminService, descriptor, binder.ErrUnknownMethod)
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *DeviceAdminServiceStub) OnTransaction(

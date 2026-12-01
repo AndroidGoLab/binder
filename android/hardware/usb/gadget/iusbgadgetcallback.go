@@ -55,6 +55,14 @@ func (p *UsbGadgetCallbackProxy) SetCurrentUsbFunctionsCb(
 	status Status,
 	transactionId int64,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIUsbGadgetCallback, MethodIUsbGadgetCallbackSetCurrentUsbFunctionsCb, binder.MethodMetadata{Code: TransactionIUsbGadgetCallbackSetCurrentUsbFunctionsCb, Signature: []string{"J", "I", "J"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsbGadgetCallback+"."+MethodIUsbGadgetCallbackSetCurrentUsbFunctionsCb, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "I", "J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsbGadgetCallback+"."+MethodIUsbGadgetCallbackSetCurrentUsbFunctionsCb, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -62,23 +70,15 @@ func (p *UsbGadgetCallbackProxy) SetCurrentUsbFunctionsCb(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsbGadgetCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbGadgetCallback, MethodIUsbGadgetCallbackSetCurrentUsbFunctionsCb)
-	_compiledDescs := []string{
-		"J",
-		"I",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(functions)
 		_data.WriteInt32(int32(status))
 		_data.WriteInt64(transactionId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbGadgetCallback+"."+MethodIUsbGadgetCallbackSetCurrentUsbFunctionsCb, _di, _err)
 				}
 			case 0:
@@ -90,13 +90,7 @@ func (p *UsbGadgetCallbackProxy) SetCurrentUsbFunctionsCb(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIUsbGadgetCallback, MethodIUsbGadgetCallbackSetCurrentUsbFunctionsCb, TransactionIUsbGadgetCallbackSetCurrentUsbFunctionsCb)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbGadgetCallback, MethodIUsbGadgetCallbackSetCurrentUsbFunctionsCb, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -114,6 +108,14 @@ func (p *UsbGadgetCallbackProxy) GetCurrentUsbFunctionsCb(
 	status Status,
 	transactionId int64,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIUsbGadgetCallback, MethodIUsbGadgetCallbackGetCurrentUsbFunctionsCb, binder.MethodMetadata{Code: TransactionIUsbGadgetCallbackGetCurrentUsbFunctionsCb, Signature: []string{"J", "I", "J"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsbGadgetCallback+"."+MethodIUsbGadgetCallbackGetCurrentUsbFunctionsCb, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "I", "J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsbGadgetCallback+"."+MethodIUsbGadgetCallbackGetCurrentUsbFunctionsCb, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -121,23 +123,15 @@ func (p *UsbGadgetCallbackProxy) GetCurrentUsbFunctionsCb(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsbGadgetCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbGadgetCallback, MethodIUsbGadgetCallbackGetCurrentUsbFunctionsCb)
-	_compiledDescs := []string{
-		"J",
-		"I",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(functions)
 		_data.WriteInt32(int32(status))
 		_data.WriteInt64(transactionId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbGadgetCallback+"."+MethodIUsbGadgetCallbackGetCurrentUsbFunctionsCb, _di, _err)
 				}
 			case 0:
@@ -149,13 +143,7 @@ func (p *UsbGadgetCallbackProxy) GetCurrentUsbFunctionsCb(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIUsbGadgetCallback, MethodIUsbGadgetCallbackGetCurrentUsbFunctionsCb, TransactionIUsbGadgetCallbackGetCurrentUsbFunctionsCb)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbGadgetCallback, MethodIUsbGadgetCallbackGetCurrentUsbFunctionsCb, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -172,6 +160,14 @@ func (p *UsbGadgetCallbackProxy) GetUsbSpeedCb(
 	speed UsbSpeed,
 	transactionId int64,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIUsbGadgetCallback, MethodIUsbGadgetCallbackGetUsbSpeedCb, binder.MethodMetadata{Code: TransactionIUsbGadgetCallbackGetUsbSpeedCb, Signature: []string{"I", "J"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsbGadgetCallback+"."+MethodIUsbGadgetCallbackGetUsbSpeedCb, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsbGadgetCallback+"."+MethodIUsbGadgetCallbackGetUsbSpeedCb, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -179,21 +175,14 @@ func (p *UsbGadgetCallbackProxy) GetUsbSpeedCb(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsbGadgetCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbGadgetCallback, MethodIUsbGadgetCallbackGetUsbSpeedCb)
-	_compiledDescs := []string{
-		"I",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(speed))
 		_data.WriteInt64(transactionId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbGadgetCallback+"."+MethodIUsbGadgetCallbackGetUsbSpeedCb, _di, _err)
 				}
 			case 0:
@@ -203,13 +192,7 @@ func (p *UsbGadgetCallbackProxy) GetUsbSpeedCb(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIUsbGadgetCallback, MethodIUsbGadgetCallbackGetUsbSpeedCb, TransactionIUsbGadgetCallbackGetUsbSpeedCb)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbGadgetCallback, MethodIUsbGadgetCallbackGetUsbSpeedCb, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -226,6 +209,14 @@ func (p *UsbGadgetCallbackProxy) ResetCb(
 	status Status,
 	transactionId int64,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIUsbGadgetCallback, MethodIUsbGadgetCallbackResetCb, binder.MethodMetadata{Code: TransactionIUsbGadgetCallbackResetCb, Signature: []string{"I", "J"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUsbGadgetCallback+"."+MethodIUsbGadgetCallbackResetCb, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUsbGadgetCallback+"."+MethodIUsbGadgetCallbackResetCb, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -233,21 +224,14 @@ func (p *UsbGadgetCallbackProxy) ResetCb(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUsbGadgetCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbGadgetCallback, MethodIUsbGadgetCallbackResetCb)
-	_compiledDescs := []string{
-		"I",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(status))
 		_data.WriteInt64(transactionId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUsbGadgetCallback+"."+MethodIUsbGadgetCallbackResetCb, _di, _err)
 				}
 			case 0:
@@ -257,13 +241,7 @@ func (p *UsbGadgetCallbackProxy) ResetCb(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIUsbGadgetCallback, MethodIUsbGadgetCallbackResetCb, TransactionIUsbGadgetCallbackResetCb)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUsbGadgetCallback, MethodIUsbGadgetCallbackResetCb, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -283,9 +261,37 @@ type UsbGadgetCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*UsbGadgetCallbackStub)(nil)
+var _ binder.MethodResolver = (*UsbGadgetCallbackStub)(nil)
 
 func (s *UsbGadgetCallbackStub) Descriptor() string {
 	return DescriptorIUsbGadgetCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*UsbGadgetCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIUsbGadgetCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIUsbGadgetCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIUsbGadgetCallbackSetCurrentUsbFunctionsCb:
+		return binder.MethodMetadata{Code: TransactionIUsbGadgetCallbackSetCurrentUsbFunctionsCb, Signature: []string{"J", "I", "J"}}, nil
+	case MethodIUsbGadgetCallbackGetCurrentUsbFunctionsCb:
+		return binder.MethodMetadata{Code: TransactionIUsbGadgetCallbackGetCurrentUsbFunctionsCb, Signature: []string{"J", "I", "J"}}, nil
+	case MethodIUsbGadgetCallbackGetUsbSpeedCb:
+		return binder.MethodMetadata{Code: TransactionIUsbGadgetCallbackGetUsbSpeedCb, Signature: []string{"I", "J"}}, nil
+	case MethodIUsbGadgetCallbackResetCb:
+		return binder.MethodMetadata{Code: TransactionIUsbGadgetCallbackResetCb, Signature: []string{"I", "J"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *UsbGadgetCallbackStub) OnTransaction(

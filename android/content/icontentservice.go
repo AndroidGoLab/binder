@@ -168,33 +168,35 @@ func (p *ContentServiceProxy) UnregisterContentObserver(
 	ctx context.Context,
 	observer database.IContentObserver,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentService, MethodIContentServiceUnregisterContentObserver)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceUnregisterContentObserver, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/database/IContentObserver;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceUnregisterContentObserver, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceUnregisterContentObserver, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIContentService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceUnregisterContentObserver)
-	_compiledDescs := []string{
-		"Landroid/database/IContentObserver;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceUnregisterContentObserver, _di, _err)
 				}
 			case 0:
@@ -204,13 +206,7 @@ func (p *ContentServiceProxy) UnregisterContentObserver(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceUnregisterContentObserver)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceUnregisterContentObserver, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -248,6 +244,15 @@ func (p *ContentServiceProxy) RegisterContentObserver(
 	observer database.IContentObserver,
 	targetSdkVersion int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentService, MethodIContentServiceRegisterContentObserver)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceRegisterContentObserver, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/Uri;", "Z", "Landroid/database/IContentObserver;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceRegisterContentObserver, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -255,22 +260,12 @@ func (p *ContentServiceProxy) RegisterContentObserver(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceRegisterContentObserver, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIContentService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceRegisterContentObserver)
-	_compiledDescs := []string{
-		"Landroid/net/Uri;",
-		"Z",
-		"Landroid/database/IContentObserver;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -282,11 +277,10 @@ func (p *ContentServiceProxy) RegisterContentObserver(
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(targetSdkVersion)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceRegisterContentObserver, _di, _err)
 				}
 			case 0:
@@ -307,13 +301,7 @@ func (p *ContentServiceProxy) RegisterContentObserver(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceRegisterContentObserver)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceRegisterContentObserver, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -352,6 +340,15 @@ func (p *ContentServiceProxy) NotifyChange(
 	flags int32,
 	targetSdkVersion int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentService, MethodIContentServiceNotifyChange)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceNotifyChange, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[Landroid/net/Uri;", "Landroid/database/IContentObserver;", "Z", "I", "I", "I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceNotifyChange, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -359,24 +356,12 @@ func (p *ContentServiceProxy) NotifyChange(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceNotifyChange, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIContentService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceNotifyChange)
-	_compiledDescs := []string{
-		"[Landroid/net/Uri;",
-		"Landroid/database/IContentObserver;",
-		"Z",
-		"I",
-		"I",
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if uris == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -397,11 +382,10 @@ func (p *ContentServiceProxy) NotifyChange(
 		_data.WriteInt32(targetSdkVersion)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceNotifyChange, _di, _err)
 				}
 			case 0:
@@ -433,13 +417,7 @@ func (p *ContentServiceProxy) NotifyChange(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceNotifyChange)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceNotifyChange, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -476,6 +454,15 @@ func (p *ContentServiceProxy) RequestSync(
 	authority string,
 	extras os.Bundle,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentService, MethodIContentServiceRequestSync)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceRequestSync, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/Account;", "Ljava/lang/String;", "Landroid/os/Bundle;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceRequestSync, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -483,21 +470,12 @@ func (p *ContentServiceProxy) RequestSync(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceRequestSync, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIContentService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceRequestSync)
-	_compiledDescs := []string{
-		"Landroid/accounts/Account;",
-		"Ljava/lang/String;",
-		"Landroid/os/Bundle;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -509,11 +487,10 @@ func (p *ContentServiceProxy) RequestSync(
 		}
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceRequestSync, _di, _err)
 				}
 			case 0:
@@ -533,13 +510,7 @@ func (p *ContentServiceProxy) RequestSync(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceRequestSync)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceRequestSync, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -574,6 +545,14 @@ func (p *ContentServiceProxy) Sync(
 	ctx context.Context,
 	request SyncRequest,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentService, MethodIContentServiceSync)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceSync, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/SyncRequest;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceSync, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -582,24 +561,17 @@ func (p *ContentServiceProxy) Sync(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceSync)
-	_compiledDescs := []string{
-		"Landroid/content/SyncRequest;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceSync, _di, _err)
 				}
 			case 0:
@@ -612,13 +584,7 @@ func (p *ContentServiceProxy) Sync(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceSync)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceSync, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -645,6 +611,14 @@ func (p *ContentServiceProxy) SyncAsUser(
 	ctx context.Context,
 	request SyncRequest,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentService, MethodIContentServiceSyncAsUser)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceSyncAsUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/SyncRequest;", "I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceSyncAsUser, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -653,14 +627,7 @@ func (p *ContentServiceProxy) SyncAsUser(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceSyncAsUser)
-	_compiledDescs := []string{
-		"Landroid/content/SyncRequest;",
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -668,11 +635,10 @@ func (p *ContentServiceProxy) SyncAsUser(
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceSyncAsUser, _di, _err)
 				}
 			case 0:
@@ -687,13 +653,7 @@ func (p *ContentServiceProxy) SyncAsUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceSyncAsUser)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceSyncAsUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -722,6 +682,14 @@ func (p *ContentServiceProxy) CancelSync(
 	authority string,
 	cname ComponentName,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentService, MethodIContentServiceCancelSync)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceCancelSync, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/Account;", "Ljava/lang/String;", "Landroid/content/ComponentName;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceCancelSync, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -729,14 +697,7 @@ func (p *ContentServiceProxy) CancelSync(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceCancelSync)
-	_compiledDescs := []string{
-		"Landroid/accounts/Account;",
-		"Ljava/lang/String;",
-		"Landroid/content/ComponentName;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -747,11 +708,10 @@ func (p *ContentServiceProxy) CancelSync(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceCancelSync, _di, _err)
 				}
 			case 0:
@@ -769,13 +729,7 @@ func (p *ContentServiceProxy) CancelSync(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceCancelSync)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceCancelSync, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -804,6 +758,14 @@ func (p *ContentServiceProxy) CancelSyncAsUser(
 	authority string,
 	cname ComponentName,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentService, MethodIContentServiceCancelSyncAsUser)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceCancelSyncAsUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/Account;", "Ljava/lang/String;", "Landroid/content/ComponentName;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceCancelSyncAsUser, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -812,15 +774,7 @@ func (p *ContentServiceProxy) CancelSyncAsUser(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceCancelSyncAsUser)
-	_compiledDescs := []string{
-		"Landroid/accounts/Account;",
-		"Ljava/lang/String;",
-		"Landroid/content/ComponentName;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -832,11 +786,10 @@ func (p *ContentServiceProxy) CancelSyncAsUser(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceCancelSyncAsUser, _di, _err)
 				}
 			case 0:
@@ -856,13 +809,7 @@ func (p *ContentServiceProxy) CancelSyncAsUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceCancelSyncAsUser)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceCancelSyncAsUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -889,6 +836,14 @@ func (p *ContentServiceProxy) CancelRequest(
 	ctx context.Context,
 	request SyncRequest,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentService, MethodIContentServiceCancelRequest)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceCancelRequest, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/SyncRequest;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceCancelRequest, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -896,22 +851,16 @@ func (p *ContentServiceProxy) CancelRequest(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceCancelRequest)
-	_compiledDescs := []string{
-		"Landroid/content/SyncRequest;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceCancelRequest, _di, _err)
 				}
 			case 0:
@@ -922,13 +871,7 @@ func (p *ContentServiceProxy) CancelRequest(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceCancelRequest)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceCancelRequest, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -956,6 +899,14 @@ func (p *ContentServiceProxy) GetSyncAutomatically(
 	account accounts.Account,
 	providerName string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentService, MethodIContentServiceGetSyncAutomatically)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAutomatically, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/Account;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAutomatically, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -963,24 +914,17 @@ func (p *ContentServiceProxy) GetSyncAutomatically(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceGetSyncAutomatically)
-	_compiledDescs := []string{
-		"Landroid/accounts/Account;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(providerName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAutomatically, _di, _err)
 				}
 			case 0:
@@ -993,13 +937,7 @@ func (p *ContentServiceProxy) GetSyncAutomatically(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceGetSyncAutomatically)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceGetSyncAutomatically, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1032,6 +970,14 @@ func (p *ContentServiceProxy) GetSyncAutomaticallyAsUser(
 	account accounts.Account,
 	providerName string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentService, MethodIContentServiceGetSyncAutomaticallyAsUser)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAutomaticallyAsUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/Account;", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAutomaticallyAsUser, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1040,14 +986,7 @@ func (p *ContentServiceProxy) GetSyncAutomaticallyAsUser(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceGetSyncAutomaticallyAsUser)
-	_compiledDescs := []string{
-		"Landroid/accounts/Account;",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -1055,11 +994,10 @@ func (p *ContentServiceProxy) GetSyncAutomaticallyAsUser(
 		_data.WriteString16(providerName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAutomaticallyAsUser, _di, _err)
 				}
 			case 0:
@@ -1074,13 +1012,7 @@ func (p *ContentServiceProxy) GetSyncAutomaticallyAsUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceGetSyncAutomaticallyAsUser)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceGetSyncAutomaticallyAsUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1114,6 +1046,14 @@ func (p *ContentServiceProxy) SetSyncAutomatically(
 	providerName string,
 	sync bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentService, MethodIContentServiceSetSyncAutomatically)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceSetSyncAutomatically, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/Account;", "Ljava/lang/String;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceSetSyncAutomatically, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1121,14 +1061,7 @@ func (p *ContentServiceProxy) SetSyncAutomatically(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceSetSyncAutomatically)
-	_compiledDescs := []string{
-		"Landroid/accounts/Account;",
-		"Ljava/lang/String;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -1136,11 +1069,10 @@ func (p *ContentServiceProxy) SetSyncAutomatically(
 		_data.WriteString16(providerName)
 		_data.WriteBool(sync)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceSetSyncAutomatically, _di, _err)
 				}
 			case 0:
@@ -1155,13 +1087,7 @@ func (p *ContentServiceProxy) SetSyncAutomatically(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceSetSyncAutomatically)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceSetSyncAutomatically, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1190,6 +1116,14 @@ func (p *ContentServiceProxy) SetSyncAutomaticallyAsUser(
 	providerName string,
 	sync bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentService, MethodIContentServiceSetSyncAutomaticallyAsUser)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceSetSyncAutomaticallyAsUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/Account;", "Ljava/lang/String;", "Z", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceSetSyncAutomaticallyAsUser, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1198,15 +1132,7 @@ func (p *ContentServiceProxy) SetSyncAutomaticallyAsUser(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceSetSyncAutomaticallyAsUser)
-	_compiledDescs := []string{
-		"Landroid/accounts/Account;",
-		"Ljava/lang/String;",
-		"Z",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -1215,11 +1141,10 @@ func (p *ContentServiceProxy) SetSyncAutomaticallyAsUser(
 		_data.WriteBool(sync)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceSetSyncAutomaticallyAsUser, _di, _err)
 				}
 			case 0:
@@ -1236,13 +1161,7 @@ func (p *ContentServiceProxy) SetSyncAutomaticallyAsUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceSetSyncAutomaticallyAsUser)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceSetSyncAutomaticallyAsUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1271,6 +1190,14 @@ func (p *ContentServiceProxy) GetPeriodicSyncs(
 	providerName string,
 	cname ComponentName,
 ) (_result []PeriodicSync, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentService, MethodIContentServiceGetPeriodicSyncs)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceGetPeriodicSyncs, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/Account;", "Ljava/lang/String;", "Landroid/content/ComponentName;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetPeriodicSyncs, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1278,14 +1205,7 @@ func (p *ContentServiceProxy) GetPeriodicSyncs(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceGetPeriodicSyncs)
-	_compiledDescs := []string{
-		"Landroid/accounts/Account;",
-		"Ljava/lang/String;",
-		"Landroid/content/ComponentName;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -1296,11 +1216,10 @@ func (p *ContentServiceProxy) GetPeriodicSyncs(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceGetPeriodicSyncs, _di, _err)
 				}
 			case 0:
@@ -1318,13 +1237,7 @@ func (p *ContentServiceProxy) GetPeriodicSyncs(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceGetPeriodicSyncs)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceGetPeriodicSyncs, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1377,27 +1290,27 @@ func (p *ContentServiceProxy) AddPeriodicSync(
 	extras os.Bundle,
 	pollFrequency int64,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentService, MethodIContentServiceAddPeriodicSync)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceAddPeriodicSync, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/Account;", "Ljava/lang/String;", "Landroid/os/Bundle;", "J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceAddPeriodicSync, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceAddPeriodicSync, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIContentService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceAddPeriodicSync)
-	_compiledDescs := []string{
-		"Landroid/accounts/Account;",
-		"Ljava/lang/String;",
-		"Landroid/os/Bundle;",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -1409,11 +1322,10 @@ func (p *ContentServiceProxy) AddPeriodicSync(
 		}
 		_data.WriteInt64(pollFrequency)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceAddPeriodicSync, _di, _err)
 				}
 			case 0:
@@ -1433,13 +1345,7 @@ func (p *ContentServiceProxy) AddPeriodicSync(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceAddPeriodicSync)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceAddPeriodicSync, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1476,26 +1382,27 @@ func (p *ContentServiceProxy) RemovePeriodicSync(
 	providerName string,
 	extras os.Bundle,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentService, MethodIContentServiceRemovePeriodicSync)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceRemovePeriodicSync, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/Account;", "Ljava/lang/String;", "Landroid/os/Bundle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceRemovePeriodicSync, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceRemovePeriodicSync, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIContentService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceRemovePeriodicSync)
-	_compiledDescs := []string{
-		"Landroid/accounts/Account;",
-		"Ljava/lang/String;",
-		"Landroid/os/Bundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -1506,11 +1413,10 @@ func (p *ContentServiceProxy) RemovePeriodicSync(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceRemovePeriodicSync, _di, _err)
 				}
 			case 0:
@@ -1528,13 +1434,7 @@ func (p *ContentServiceProxy) RemovePeriodicSync(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceRemovePeriodicSync)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceRemovePeriodicSync, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1570,6 +1470,14 @@ func (p *ContentServiceProxy) GetIsSyncable(
 	account accounts.Account,
 	providerName string,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentService, MethodIContentServiceGetIsSyncable)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceGetIsSyncable, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/Account;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetIsSyncable, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1577,24 +1485,17 @@ func (p *ContentServiceProxy) GetIsSyncable(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceGetIsSyncable)
-	_compiledDescs := []string{
-		"Landroid/accounts/Account;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(providerName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceGetIsSyncable, _di, _err)
 				}
 			case 0:
@@ -1607,13 +1508,7 @@ func (p *ContentServiceProxy) GetIsSyncable(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceGetIsSyncable)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceGetIsSyncable, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1646,6 +1541,14 @@ func (p *ContentServiceProxy) GetIsSyncableAsUser(
 	account accounts.Account,
 	providerName string,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentService, MethodIContentServiceGetIsSyncableAsUser)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceGetIsSyncableAsUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/Account;", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetIsSyncableAsUser, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1654,14 +1557,7 @@ func (p *ContentServiceProxy) GetIsSyncableAsUser(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceGetIsSyncableAsUser)
-	_compiledDescs := []string{
-		"Landroid/accounts/Account;",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -1669,11 +1565,10 @@ func (p *ContentServiceProxy) GetIsSyncableAsUser(
 		_data.WriteString16(providerName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceGetIsSyncableAsUser, _di, _err)
 				}
 			case 0:
@@ -1688,13 +1583,7 @@ func (p *ContentServiceProxy) GetIsSyncableAsUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceGetIsSyncableAsUser)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceGetIsSyncableAsUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1728,6 +1617,14 @@ func (p *ContentServiceProxy) SetIsSyncable(
 	providerName string,
 	syncable int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentService, MethodIContentServiceSetIsSyncable)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceSetIsSyncable, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/Account;", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceSetIsSyncable, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1735,14 +1632,7 @@ func (p *ContentServiceProxy) SetIsSyncable(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceSetIsSyncable)
-	_compiledDescs := []string{
-		"Landroid/accounts/Account;",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -1750,11 +1640,10 @@ func (p *ContentServiceProxy) SetIsSyncable(
 		_data.WriteString16(providerName)
 		_data.WriteInt32(syncable)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceSetIsSyncable, _di, _err)
 				}
 			case 0:
@@ -1769,13 +1658,7 @@ func (p *ContentServiceProxy) SetIsSyncable(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceSetIsSyncable)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceSetIsSyncable, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1804,6 +1687,14 @@ func (p *ContentServiceProxy) SetIsSyncableAsUser(
 	providerName string,
 	syncable int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentService, MethodIContentServiceSetIsSyncableAsUser)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceSetIsSyncableAsUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/Account;", "Ljava/lang/String;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceSetIsSyncableAsUser, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1812,15 +1703,7 @@ func (p *ContentServiceProxy) SetIsSyncableAsUser(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceSetIsSyncableAsUser)
-	_compiledDescs := []string{
-		"Landroid/accounts/Account;",
-		"Ljava/lang/String;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -1829,11 +1712,10 @@ func (p *ContentServiceProxy) SetIsSyncableAsUser(
 		_data.WriteInt32(syncable)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceSetIsSyncableAsUser, _di, _err)
 				}
 			case 0:
@@ -1850,13 +1732,7 @@ func (p *ContentServiceProxy) SetIsSyncableAsUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceSetIsSyncableAsUser)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceSetIsSyncableAsUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1883,6 +1759,14 @@ func (p *ContentServiceProxy) SetMasterSyncAutomatically(
 	ctx context.Context,
 	flag bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentService, MethodIContentServiceSetMasterSyncAutomatically)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceSetMasterSyncAutomatically, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceSetMasterSyncAutomatically, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1890,19 +1774,13 @@ func (p *ContentServiceProxy) SetMasterSyncAutomatically(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceSetMasterSyncAutomatically)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(flag)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceSetMasterSyncAutomatically, _di, _err)
 				}
 			case 0:
@@ -1910,13 +1788,7 @@ func (p *ContentServiceProxy) SetMasterSyncAutomatically(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceSetMasterSyncAutomatically)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceSetMasterSyncAutomatically, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1943,6 +1815,14 @@ func (p *ContentServiceProxy) SetMasterSyncAutomaticallyAsUser(
 	ctx context.Context,
 	flag bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentService, MethodIContentServiceSetMasterSyncAutomaticallyAsUser)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceSetMasterSyncAutomaticallyAsUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceSetMasterSyncAutomaticallyAsUser, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1951,21 +1831,14 @@ func (p *ContentServiceProxy) SetMasterSyncAutomaticallyAsUser(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceSetMasterSyncAutomaticallyAsUser)
-	_compiledDescs := []string{
-		"Z",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(flag)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceSetMasterSyncAutomaticallyAsUser, _di, _err)
 				}
 			case 0:
@@ -1975,13 +1848,7 @@ func (p *ContentServiceProxy) SetMasterSyncAutomaticallyAsUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceSetMasterSyncAutomaticallyAsUser)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceSetMasterSyncAutomaticallyAsUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2007,6 +1874,14 @@ func (p *ContentServiceProxy) SetMasterSyncAutomaticallyAsUser(
 func (p *ContentServiceProxy) GetMasterSyncAutomatically(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentService, MethodIContentServiceGetMasterSyncAutomatically)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceGetMasterSyncAutomatically, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetMasterSyncAutomatically, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2014,13 +1889,18 @@ func (p *ContentServiceProxy) GetMasterSyncAutomatically(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceGetMasterSyncAutomatically)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceGetMasterSyncAutomatically, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceGetMasterSyncAutomatically, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2051,6 +1931,14 @@ func (p *ContentServiceProxy) GetMasterSyncAutomatically(
 func (p *ContentServiceProxy) GetMasterSyncAutomaticallyAsUser(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentService, MethodIContentServiceGetMasterSyncAutomaticallyAsUser)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceGetMasterSyncAutomaticallyAsUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetMasterSyncAutomaticallyAsUser, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2059,19 +1947,13 @@ func (p *ContentServiceProxy) GetMasterSyncAutomaticallyAsUser(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceGetMasterSyncAutomaticallyAsUser)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceGetMasterSyncAutomaticallyAsUser, _di, _err)
 				}
 			case 0:
@@ -2079,13 +1961,7 @@ func (p *ContentServiceProxy) GetMasterSyncAutomaticallyAsUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceGetMasterSyncAutomaticallyAsUser)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceGetMasterSyncAutomaticallyAsUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2116,6 +1992,14 @@ func (p *ContentServiceProxy) GetMasterSyncAutomaticallyAsUser(
 func (p *ContentServiceProxy) GetCurrentSyncs(
 	ctx context.Context,
 ) (_result []SyncInfo, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentService, MethodIContentServiceGetCurrentSyncs)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceGetCurrentSyncs, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetCurrentSyncs, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2123,13 +2007,18 @@ func (p *ContentServiceProxy) GetCurrentSyncs(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceGetCurrentSyncs)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceGetCurrentSyncs, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceGetCurrentSyncs, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2178,6 +2067,14 @@ func (p *ContentServiceProxy) GetCurrentSyncs(
 func (p *ContentServiceProxy) GetCurrentSyncsAsUser(
 	ctx context.Context,
 ) (_result []SyncInfo, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentService, MethodIContentServiceGetCurrentSyncsAsUser)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceGetCurrentSyncsAsUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetCurrentSyncsAsUser, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2186,19 +2083,13 @@ func (p *ContentServiceProxy) GetCurrentSyncsAsUser(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceGetCurrentSyncsAsUser)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceGetCurrentSyncsAsUser, _di, _err)
 				}
 			case 0:
@@ -2206,13 +2097,7 @@ func (p *ContentServiceProxy) GetCurrentSyncsAsUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceGetCurrentSyncsAsUser)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceGetCurrentSyncsAsUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2261,6 +2146,14 @@ func (p *ContentServiceProxy) GetCurrentSyncsAsUser(
 func (p *ContentServiceProxy) GetSyncAdapterTypes(
 	ctx context.Context,
 ) (_result []SyncAdapterType, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentService, MethodIContentServiceGetSyncAdapterTypes)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterTypes, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterTypes, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2268,13 +2161,18 @@ func (p *ContentServiceProxy) GetSyncAdapterTypes(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceGetSyncAdapterTypes)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceGetSyncAdapterTypes, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterTypes, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2323,6 +2221,14 @@ func (p *ContentServiceProxy) GetSyncAdapterTypes(
 func (p *ContentServiceProxy) GetSyncAdapterTypesAsUser(
 	ctx context.Context,
 ) (_result []SyncAdapterType, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentService, MethodIContentServiceGetSyncAdapterTypesAsUser)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterTypesAsUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterTypesAsUser, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2331,19 +2237,13 @@ func (p *ContentServiceProxy) GetSyncAdapterTypesAsUser(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceGetSyncAdapterTypesAsUser)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterTypesAsUser, _di, _err)
 				}
 			case 0:
@@ -2351,13 +2251,7 @@ func (p *ContentServiceProxy) GetSyncAdapterTypesAsUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceGetSyncAdapterTypesAsUser)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceGetSyncAdapterTypesAsUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2407,6 +2301,14 @@ func (p *ContentServiceProxy) GetSyncAdapterPackagesForAuthorityAsUser(
 	ctx context.Context,
 	authority string,
 ) (_result []string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentService, MethodIContentServiceGetSyncAdapterPackagesForAuthorityAsUser)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterPackagesForAuthorityAsUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterPackagesForAuthorityAsUser, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2415,21 +2317,14 @@ func (p *ContentServiceProxy) GetSyncAdapterPackagesForAuthorityAsUser(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceGetSyncAdapterPackagesForAuthorityAsUser)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(authority)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterPackagesForAuthorityAsUser, _di, _err)
 				}
 			case 0:
@@ -2439,13 +2334,7 @@ func (p *ContentServiceProxy) GetSyncAdapterPackagesForAuthorityAsUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceGetSyncAdapterPackagesForAuthorityAsUser)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceGetSyncAdapterPackagesForAuthorityAsUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2491,6 +2380,14 @@ func (p *ContentServiceProxy) GetSyncAdapterPackageAsUser(
 	accountType string,
 	authority string,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentService, MethodIContentServiceGetSyncAdapterPackageAsUser)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterPackageAsUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterPackageAsUser, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2499,23 +2396,15 @@ func (p *ContentServiceProxy) GetSyncAdapterPackageAsUser(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceGetSyncAdapterPackageAsUser)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(accountType)
 		_data.WriteString16(authority)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncAdapterPackageAsUser, _di, _err)
 				}
 			case 0:
@@ -2527,13 +2416,7 @@ func (p *ContentServiceProxy) GetSyncAdapterPackageAsUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceGetSyncAdapterPackageAsUser)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceGetSyncAdapterPackageAsUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2567,6 +2450,14 @@ func (p *ContentServiceProxy) IsSyncActive(
 	authority string,
 	cname ComponentName,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentService, MethodIContentServiceIsSyncActive)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceIsSyncActive, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/Account;", "Ljava/lang/String;", "Landroid/content/ComponentName;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceIsSyncActive, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2574,14 +2465,7 @@ func (p *ContentServiceProxy) IsSyncActive(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceIsSyncActive)
-	_compiledDescs := []string{
-		"Landroid/accounts/Account;",
-		"Ljava/lang/String;",
-		"Landroid/content/ComponentName;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -2592,11 +2476,10 @@ func (p *ContentServiceProxy) IsSyncActive(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceIsSyncActive, _di, _err)
 				}
 			case 0:
@@ -2614,13 +2497,7 @@ func (p *ContentServiceProxy) IsSyncActive(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceIsSyncActive)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceIsSyncActive, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2654,6 +2531,14 @@ func (p *ContentServiceProxy) GetSyncStatus(
 	authority string,
 	cname ComponentName,
 ) (_result SyncStatusInfo, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentService, MethodIContentServiceGetSyncStatus)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncStatus, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/Account;", "Ljava/lang/String;", "Landroid/content/ComponentName;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncStatus, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2661,14 +2546,7 @@ func (p *ContentServiceProxy) GetSyncStatus(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceGetSyncStatus)
-	_compiledDescs := []string{
-		"Landroid/accounts/Account;",
-		"Ljava/lang/String;",
-		"Landroid/content/ComponentName;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -2679,11 +2557,10 @@ func (p *ContentServiceProxy) GetSyncStatus(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncStatus, _di, _err)
 				}
 			case 0:
@@ -2701,13 +2578,7 @@ func (p *ContentServiceProxy) GetSyncStatus(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceGetSyncStatus)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceGetSyncStatus, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2746,6 +2617,14 @@ func (p *ContentServiceProxy) GetSyncStatusAsUser(
 	authority string,
 	cname ComponentName,
 ) (_result SyncStatusInfo, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentService, MethodIContentServiceGetSyncStatusAsUser)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncStatusAsUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/Account;", "Ljava/lang/String;", "Landroid/content/ComponentName;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncStatusAsUser, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2754,15 +2633,7 @@ func (p *ContentServiceProxy) GetSyncStatusAsUser(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceGetSyncStatusAsUser)
-	_compiledDescs := []string{
-		"Landroid/accounts/Account;",
-		"Ljava/lang/String;",
-		"Landroid/content/ComponentName;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -2774,11 +2645,10 @@ func (p *ContentServiceProxy) GetSyncStatusAsUser(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceGetSyncStatusAsUser, _di, _err)
 				}
 			case 0:
@@ -2798,13 +2668,7 @@ func (p *ContentServiceProxy) GetSyncStatusAsUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceGetSyncStatusAsUser)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceGetSyncStatusAsUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2843,6 +2707,14 @@ func (p *ContentServiceProxy) IsSyncPending(
 	authority string,
 	cname ComponentName,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentService, MethodIContentServiceIsSyncPending)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceIsSyncPending, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/Account;", "Ljava/lang/String;", "Landroid/content/ComponentName;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceIsSyncPending, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2850,14 +2722,7 @@ func (p *ContentServiceProxy) IsSyncPending(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceIsSyncPending)
-	_compiledDescs := []string{
-		"Landroid/accounts/Account;",
-		"Ljava/lang/String;",
-		"Landroid/content/ComponentName;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -2868,11 +2733,10 @@ func (p *ContentServiceProxy) IsSyncPending(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceIsSyncPending, _di, _err)
 				}
 			case 0:
@@ -2890,13 +2754,7 @@ func (p *ContentServiceProxy) IsSyncPending(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceIsSyncPending)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceIsSyncPending, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2930,6 +2788,14 @@ func (p *ContentServiceProxy) IsSyncPendingAsUser(
 	authority string,
 	cname ComponentName,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentService, MethodIContentServiceIsSyncPendingAsUser)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceIsSyncPendingAsUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accounts/Account;", "Ljava/lang/String;", "Landroid/content/ComponentName;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceIsSyncPendingAsUser, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2938,15 +2804,7 @@ func (p *ContentServiceProxy) IsSyncPendingAsUser(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceIsSyncPendingAsUser)
-	_compiledDescs := []string{
-		"Landroid/accounts/Account;",
-		"Ljava/lang/String;",
-		"Landroid/content/ComponentName;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -2958,11 +2816,10 @@ func (p *ContentServiceProxy) IsSyncPendingAsUser(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceIsSyncPendingAsUser, _di, _err)
 				}
 			case 0:
@@ -2982,13 +2839,7 @@ func (p *ContentServiceProxy) IsSyncPendingAsUser(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceIsSyncPendingAsUser)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceIsSyncPendingAsUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3021,35 +2872,36 @@ func (p *ContentServiceProxy) AddStatusChangeListener(
 	mask int32,
 	callback ISyncStatusObserver,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentService, MethodIContentServiceAddStatusChangeListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceAddStatusChangeListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/content/ISyncStatusObserver;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceAddStatusChangeListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceAddStatusChangeListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIContentService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceAddStatusChangeListener)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/content/ISyncStatusObserver;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(mask)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceAddStatusChangeListener, _di, _err)
 				}
 			case 0:
@@ -3061,13 +2913,7 @@ func (p *ContentServiceProxy) AddStatusChangeListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceAddStatusChangeListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceAddStatusChangeListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3102,33 +2948,35 @@ func (p *ContentServiceProxy) RemoveStatusChangeListener(
 	ctx context.Context,
 	callback ISyncStatusObserver,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentService, MethodIContentServiceRemoveStatusChangeListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceRemoveStatusChangeListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/content/ISyncStatusObserver;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceRemoveStatusChangeListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceRemoveStatusChangeListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIContentService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceRemoveStatusChangeListener)
-	_compiledDescs := []string{
-		"Landroid/content/ISyncStatusObserver;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceRemoveStatusChangeListener, _di, _err)
 				}
 			case 0:
@@ -3138,13 +2986,7 @@ func (p *ContentServiceProxy) RemoveStatusChangeListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceRemoveStatusChangeListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceRemoveStatusChangeListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3181,6 +3023,15 @@ func (p *ContentServiceProxy) PutCache(
 	key net.Uri,
 	value os.Bundle,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentService, MethodIContentServicePutCache)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServicePutCache, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/net/Uri;", "Landroid/os/Bundle;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServicePutCache, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3188,21 +3039,12 @@ func (p *ContentServiceProxy) PutCache(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServicePutCache, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIContentService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServicePutCache)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/net/Uri;",
-		"Landroid/os/Bundle;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
 		if _err := key.MarshalParcel(ctx, _data); _err != nil {
@@ -3214,11 +3056,10 @@ func (p *ContentServiceProxy) PutCache(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServicePutCache, _di, _err)
 				}
 			case 0:
@@ -3238,13 +3079,7 @@ func (p *ContentServiceProxy) PutCache(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServicePutCache)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServicePutCache, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3280,6 +3115,15 @@ func (p *ContentServiceProxy) GetCache(
 	packageName string,
 	key net.Uri,
 ) (_result os.Bundle, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentService, MethodIContentServiceGetCache)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceGetCache, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/net/Uri;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceGetCache, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3287,20 +3131,12 @@ func (p *ContentServiceProxy) GetCache(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentService+"."+MethodIContentServiceGetCache, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIContentService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceGetCache)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/net/Uri;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
 		if _err := key.MarshalParcel(ctx, _data); _err != nil {
@@ -3308,11 +3144,10 @@ func (p *ContentServiceProxy) GetCache(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceGetCache, _di, _err)
 				}
 			case 0:
@@ -3327,13 +3162,7 @@ func (p *ContentServiceProxy) GetCache(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceGetCache)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceGetCache, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3377,6 +3206,14 @@ func (p *ContentServiceProxy) GetCache(
 func (p *ContentServiceProxy) ResetTodayStats(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentService, MethodIContentServiceResetTodayStats)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceResetTodayStats, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceResetTodayStats, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3384,13 +3221,18 @@ func (p *ContentServiceProxy) ResetTodayStats(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceResetTodayStats)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceResetTodayStats, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceResetTodayStats, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3419,6 +3261,14 @@ func (p *ContentServiceProxy) OnDbCorruption(
 	message string,
 	stacktrace string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentService, MethodIContentServiceOnDbCorruption)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIContentService+"."+MethodIContentServiceOnDbCorruption, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIContentService+"."+MethodIContentServiceOnDbCorruption, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3426,23 +3276,15 @@ func (p *ContentServiceProxy) OnDbCorruption(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContentService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceOnDbCorruption)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(tag)
 		_data.WriteString16(message)
 		_data.WriteString16(stacktrace)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentService+"."+MethodIContentServiceOnDbCorruption, _di, _err)
 				}
 			case 0:
@@ -3454,13 +3296,7 @@ func (p *ContentServiceProxy) OnDbCorruption(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentService, MethodIContentServiceOnDbCorruption)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentService, MethodIContentServiceOnDbCorruption, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3491,9 +3327,111 @@ type ContentServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ContentServiceStub)(nil)
+var _ binder.MethodResolver = (*ContentServiceStub)(nil)
 
 func (s *ContentServiceStub) Descriptor() string {
 	return DescriptorIContentService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ContentServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIContentService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIContentService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIContentServiceUnregisterContentObserver:
+		return binder.MethodMetadata{Code: TransactionIContentServiceUnregisterContentObserver, Signature: []string{"Landroid/database/IContentObserver;"}}, nil
+	case MethodIContentServiceRegisterContentObserver:
+		return binder.MethodMetadata{Code: TransactionIContentServiceRegisterContentObserver, Signature: []string{"Landroid/net/Uri;", "Z", "Landroid/database/IContentObserver;", "I", "I"}}, nil
+	case MethodIContentServiceNotifyChange:
+		return binder.MethodMetadata{Code: TransactionIContentServiceNotifyChange, Signature: []string{"[Landroid/net/Uri;", "Landroid/database/IContentObserver;", "Z", "I", "I", "I", "Ljava/lang/String;"}}, nil
+	case MethodIContentServiceRequestSync:
+		return binder.MethodMetadata{Code: TransactionIContentServiceRequestSync, Signature: []string{"Landroid/accounts/Account;", "Ljava/lang/String;", "Landroid/os/Bundle;", "Ljava/lang/String;"}}, nil
+	case MethodIContentServiceSync:
+		return binder.MethodMetadata{Code: TransactionIContentServiceSync, Signature: []string{"Landroid/content/SyncRequest;", "Ljava/lang/String;"}}, nil
+	case MethodIContentServiceSyncAsUser:
+		return binder.MethodMetadata{Code: TransactionIContentServiceSyncAsUser, Signature: []string{"Landroid/content/SyncRequest;", "I", "Ljava/lang/String;"}}, nil
+	case MethodIContentServiceCancelSync:
+		return binder.MethodMetadata{Code: TransactionIContentServiceCancelSync, Signature: []string{"Landroid/accounts/Account;", "Ljava/lang/String;", "Landroid/content/ComponentName;"}}, nil
+	case MethodIContentServiceCancelSyncAsUser:
+		return binder.MethodMetadata{Code: TransactionIContentServiceCancelSyncAsUser, Signature: []string{"Landroid/accounts/Account;", "Ljava/lang/String;", "Landroid/content/ComponentName;", "I"}}, nil
+	case MethodIContentServiceCancelRequest:
+		return binder.MethodMetadata{Code: TransactionIContentServiceCancelRequest, Signature: []string{"Landroid/content/SyncRequest;"}}, nil
+	case MethodIContentServiceGetSyncAutomatically:
+		return binder.MethodMetadata{Code: TransactionIContentServiceGetSyncAutomatically, Signature: []string{"Landroid/accounts/Account;", "Ljava/lang/String;"}}, nil
+	case MethodIContentServiceGetSyncAutomaticallyAsUser:
+		return binder.MethodMetadata{Code: TransactionIContentServiceGetSyncAutomaticallyAsUser, Signature: []string{"Landroid/accounts/Account;", "Ljava/lang/String;", "I"}}, nil
+	case MethodIContentServiceSetSyncAutomatically:
+		return binder.MethodMetadata{Code: TransactionIContentServiceSetSyncAutomatically, Signature: []string{"Landroid/accounts/Account;", "Ljava/lang/String;", "Z"}}, nil
+	case MethodIContentServiceSetSyncAutomaticallyAsUser:
+		return binder.MethodMetadata{Code: TransactionIContentServiceSetSyncAutomaticallyAsUser, Signature: []string{"Landroid/accounts/Account;", "Ljava/lang/String;", "Z", "I"}}, nil
+	case MethodIContentServiceGetPeriodicSyncs:
+		return binder.MethodMetadata{Code: TransactionIContentServiceGetPeriodicSyncs, Signature: []string{"Landroid/accounts/Account;", "Ljava/lang/String;", "Landroid/content/ComponentName;"}}, nil
+	case MethodIContentServiceAddPeriodicSync:
+		return binder.MethodMetadata{Code: TransactionIContentServiceAddPeriodicSync, Signature: []string{"Landroid/accounts/Account;", "Ljava/lang/String;", "Landroid/os/Bundle;", "J"}}, nil
+	case MethodIContentServiceRemovePeriodicSync:
+		return binder.MethodMetadata{Code: TransactionIContentServiceRemovePeriodicSync, Signature: []string{"Landroid/accounts/Account;", "Ljava/lang/String;", "Landroid/os/Bundle;"}}, nil
+	case MethodIContentServiceGetIsSyncable:
+		return binder.MethodMetadata{Code: TransactionIContentServiceGetIsSyncable, Signature: []string{"Landroid/accounts/Account;", "Ljava/lang/String;"}}, nil
+	case MethodIContentServiceGetIsSyncableAsUser:
+		return binder.MethodMetadata{Code: TransactionIContentServiceGetIsSyncableAsUser, Signature: []string{"Landroid/accounts/Account;", "Ljava/lang/String;", "I"}}, nil
+	case MethodIContentServiceSetIsSyncable:
+		return binder.MethodMetadata{Code: TransactionIContentServiceSetIsSyncable, Signature: []string{"Landroid/accounts/Account;", "Ljava/lang/String;", "I"}}, nil
+	case MethodIContentServiceSetIsSyncableAsUser:
+		return binder.MethodMetadata{Code: TransactionIContentServiceSetIsSyncableAsUser, Signature: []string{"Landroid/accounts/Account;", "Ljava/lang/String;", "I", "I"}}, nil
+	case MethodIContentServiceSetMasterSyncAutomatically:
+		return binder.MethodMetadata{Code: TransactionIContentServiceSetMasterSyncAutomatically, Signature: []string{"Z"}}, nil
+	case MethodIContentServiceSetMasterSyncAutomaticallyAsUser:
+		return binder.MethodMetadata{Code: TransactionIContentServiceSetMasterSyncAutomaticallyAsUser, Signature: []string{"Z", "I"}}, nil
+	case MethodIContentServiceGetMasterSyncAutomatically:
+		return binder.MethodMetadata{Code: TransactionIContentServiceGetMasterSyncAutomatically, Signature: []string{}}, nil
+	case MethodIContentServiceGetMasterSyncAutomaticallyAsUser:
+		return binder.MethodMetadata{Code: TransactionIContentServiceGetMasterSyncAutomaticallyAsUser, Signature: []string{"I"}}, nil
+	case MethodIContentServiceGetCurrentSyncs:
+		return binder.MethodMetadata{Code: TransactionIContentServiceGetCurrentSyncs, Signature: []string{}}, nil
+	case MethodIContentServiceGetCurrentSyncsAsUser:
+		return binder.MethodMetadata{Code: TransactionIContentServiceGetCurrentSyncsAsUser, Signature: []string{"I"}}, nil
+	case MethodIContentServiceGetSyncAdapterTypes:
+		return binder.MethodMetadata{Code: TransactionIContentServiceGetSyncAdapterTypes, Signature: []string{}}, nil
+	case MethodIContentServiceGetSyncAdapterTypesAsUser:
+		return binder.MethodMetadata{Code: TransactionIContentServiceGetSyncAdapterTypesAsUser, Signature: []string{"I"}}, nil
+	case MethodIContentServiceGetSyncAdapterPackagesForAuthorityAsUser:
+		return binder.MethodMetadata{Code: TransactionIContentServiceGetSyncAdapterPackagesForAuthorityAsUser, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIContentServiceGetSyncAdapterPackageAsUser:
+		return binder.MethodMetadata{Code: TransactionIContentServiceGetSyncAdapterPackageAsUser, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "I"}}, nil
+	case MethodIContentServiceIsSyncActive:
+		return binder.MethodMetadata{Code: TransactionIContentServiceIsSyncActive, Signature: []string{"Landroid/accounts/Account;", "Ljava/lang/String;", "Landroid/content/ComponentName;"}}, nil
+	case MethodIContentServiceGetSyncStatus:
+		return binder.MethodMetadata{Code: TransactionIContentServiceGetSyncStatus, Signature: []string{"Landroid/accounts/Account;", "Ljava/lang/String;", "Landroid/content/ComponentName;"}}, nil
+	case MethodIContentServiceGetSyncStatusAsUser:
+		return binder.MethodMetadata{Code: TransactionIContentServiceGetSyncStatusAsUser, Signature: []string{"Landroid/accounts/Account;", "Ljava/lang/String;", "Landroid/content/ComponentName;", "I"}}, nil
+	case MethodIContentServiceIsSyncPending:
+		return binder.MethodMetadata{Code: TransactionIContentServiceIsSyncPending, Signature: []string{"Landroid/accounts/Account;", "Ljava/lang/String;", "Landroid/content/ComponentName;"}}, nil
+	case MethodIContentServiceIsSyncPendingAsUser:
+		return binder.MethodMetadata{Code: TransactionIContentServiceIsSyncPendingAsUser, Signature: []string{"Landroid/accounts/Account;", "Ljava/lang/String;", "Landroid/content/ComponentName;", "I"}}, nil
+	case MethodIContentServiceAddStatusChangeListener:
+		return binder.MethodMetadata{Code: TransactionIContentServiceAddStatusChangeListener, Signature: []string{"I", "Landroid/content/ISyncStatusObserver;"}}, nil
+	case MethodIContentServiceRemoveStatusChangeListener:
+		return binder.MethodMetadata{Code: TransactionIContentServiceRemoveStatusChangeListener, Signature: []string{"Landroid/content/ISyncStatusObserver;"}}, nil
+	case MethodIContentServicePutCache:
+		return binder.MethodMetadata{Code: TransactionIContentServicePutCache, Signature: []string{"Ljava/lang/String;", "Landroid/net/Uri;", "Landroid/os/Bundle;", "I"}}, nil
+	case MethodIContentServiceGetCache:
+		return binder.MethodMetadata{Code: TransactionIContentServiceGetCache, Signature: []string{"Ljava/lang/String;", "Landroid/net/Uri;", "I"}}, nil
+	case MethodIContentServiceResetTodayStats:
+		return binder.MethodMetadata{Code: TransactionIContentServiceResetTodayStats, Signature: []string{}}, nil
+	case MethodIContentServiceOnDbCorruption:
+		return binder.MethodMetadata{Code: TransactionIContentServiceOnDbCorruption, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ContentServiceStub) OnTransaction(

@@ -72,8 +72,9 @@ func GenerateInterface(
 	writeProxyStruct(f, interfaceName, proxyName)
 
 	// Proxy methods.
-	for i, m := range decl.Methods {
-		writeProxyMethod(f, interfaceName, proxyName, descriptorConst, m, i, decl.Oneway, opts, typeRef)
+	for _, m := range decl.Methods {
+		rawCaptureByID := qualifiedName == "android.gui.ISurfaceComposer" && m.MethodName == "captureDisplayById"
+		writeProxyMethod(f, interfaceName, proxyName, descriptorConst, m, rawCaptureByID, decl.Oneway, opts, typeRef)
 	}
 
 	// Stub type (server-side transaction dispatcher).
@@ -153,6 +154,7 @@ func writeStubType(
 
 	// Interface compliance assertion.
 	f.P("var _ binder.TransactionReceiver = (*%s)(nil)", stubName)
+	f.P("var _ binder.MethodResolver = (*%s)(nil)", stubName)
 	f.P("")
 
 	// Descriptor returns the AIDL interface descriptor.
@@ -162,6 +164,8 @@ func writeStubType(
 	f.P("\treturn %s", descriptorConst)
 	f.P("}")
 	f.P("")
+	methods := stubDispatchMethods(decl.Methods)
+	writeStubMethodResolver(f, interfaceName, stubName, descriptorConst, methods, opts)
 
 	// OnTransaction method. The parcel parameter is named _data (with
 	// underscore) to avoid colliding with import aliases such as
@@ -182,22 +186,7 @@ func writeStubType(
 	f.P("")
 	f.P("\tswitch code {")
 
-	// Track transaction codes to skip duplicate cases. Two AIDL methods
-	// can resolve to the same transaction code when one overrides another
-	// across AIDL versions; only the first occurrence is generated.
-	usedCodes := map[int]bool{}
-	counter := 0
-	for _, m := range decl.Methods {
-		code := counter
-		if m.TransactionID != 0 {
-			code = m.TransactionID - 1
-		}
-		if usedCodes[code] {
-			counter = code + 1
-			continue
-		}
-		usedCodes[code] = true
-		counter = code + 1
+	for _, m := range methods {
 		writeStubCase(f, interfaceName, descriptorConst, m, decl.Oneway, opts, typeRef)
 	}
 
@@ -206,6 +195,105 @@ func writeStubType(
 	f.P("\t}")
 	f.P("}")
 	f.P("")
+}
+
+// stubDispatchMethods chooses the one compiled declaration dispatched for each transaction code.
+//
+// Example: two aliases in the input do not publish methods that the generated switch cannot dispatch.
+func stubDispatchMethods(methods []*parser.MethodDecl) []*parser.MethodDecl {
+	dispatched := make([]*parser.MethodDecl, 0, len(methods))
+	usedCodes := map[int]bool{}
+	counter := 0
+	for _, method := range methods {
+		code := counter
+		if method.TransactionID != 0 {
+			code = method.TransactionID - 1
+		}
+		counter = code + 1
+		if usedCodes[code] {
+			continue
+		}
+		usedCodes[code] = true
+		dispatched = append(dispatched, method)
+	}
+	return dispatched
+}
+
+// writeStubMethodResolver emits the named metadata of the receiver's actual dispatch cases.
+//
+// Example: calling a local generated stub cannot be rerouted by a DEX code override.
+func writeStubMethodResolver(
+	f *GoFile,
+	interfaceName string,
+	stubName string,
+	descriptorConst string,
+	methods []*parser.MethodDecl,
+	opts GenOptions,
+) {
+	f.P("// ResolveMethod returns metadata from this receiver's compiled dispatch.")
+	f.P("//")
+	f.P("// Example: resolve a same-process proxy call against this receiver's AIDL declaration.")
+	f.P("func (*%s) ResolveMethod(", stubName)
+	f.P("\tctx context.Context,")
+	f.P("\tdescriptor binder.Descriptor,")
+	f.P("\tmethod binder.MethodName,")
+	f.P(") (binder.MethodMetadata, error) {")
+	f.P("\tif err := ctx.Err(); err != nil {")
+	f.P("\t\treturn binder.MethodMetadata{}, err")
+	f.P("\t}")
+	f.P("\tif descriptor != %s {", descriptorConst)
+	f.P("\t\treturn binder.MethodMetadata{}, fmt.Errorf(\"local receiver %%s cannot dispatch descriptor %%s: %%w\", %s, descriptor, binder.ErrUnknownMethod)", descriptorConst)
+	f.P("\t}")
+	if len(methods) != 0 {
+		f.P("\tswitch method {")
+		for _, method := range methods {
+			name := interfaceName + AIDLToGoName(method.MethodName)
+			signature := compiledMethodDescriptors(method, opts)
+			f.P("\tcase Method%s:", name)
+			f.P("\t\treturn binder.MethodMetadata{Code: Transaction%s, Signature: %s}, nil", name, optionalSignatureLiteral(signature))
+		}
+		f.P("\t}")
+	}
+	f.P("\treturn binder.MethodMetadata{}, fmt.Errorf(\"%%s.%%s: %%w\", descriptor, method, binder.ErrUnknownMethod)")
+	f.P("}")
+	f.P("")
+}
+
+// compiledMethodDescriptors returns parameter identities in the compiled AIDL declaration order.
+//
+// Example: include both outs and inouts, as Java signature metadata does.
+func compiledMethodDescriptors(
+	method *parser.MethodDecl,
+	opts GenOptions,
+) []string {
+	signature := make([]string, len(method.Params))
+	for i, param := range method.Params {
+		signature[i] = AIDLTypeToDexDescriptor(param.Type, opts.Registry, opts.CurrentPkg)
+	}
+	return signature
+}
+
+// optionalSignatureLiteral emits nil when an unresolved type makes a signature incomplete.
+//
+// Example: known zero arguments is emitted as a non-nil empty slice.
+func optionalSignatureLiteral(signature []string) string {
+	if slices.Contains(signature, "") {
+		return "nil"
+	}
+	return signatureLiteral(signature)
+}
+
+// signatureLiteral emits the compiled slot types, preserving unresolved identities for validation.
+//
+// Example: a concrete boolean is emitted as []string{"Z"}.
+func signatureLiteral(signature []string) string {
+	var literal strings.Builder
+	literal.WriteString("[]string{")
+	for _, descriptor := range signature {
+		fmt.Fprintf(&literal, "%q,", descriptor)
+	}
+	literal.WriteByte('}')
+	return literal.String()
 }
 
 // writeStubConstructor generates a server-side constructor that creates a
@@ -1206,7 +1294,6 @@ func writeProxyStruct(
 type wireParam struct {
 	index         int    // index into m.Params
 	identityField string // non-empty for identity-auto-filled params
-	dexDesc       string // DEX type descriptor for signature matching
 	out           bool   // out param: carries no request value
 	outArray      bool   // out array: only its requested length is written
 	outLen        string // out array: the Go input holding the requested length
@@ -1244,7 +1331,7 @@ func writeProxyMethod(
 	proxyName string,
 	descriptorConst string,
 	m *parser.MethodDecl,
-	index int,
+	rawCaptureByID bool,
 	interfaceOneway bool,
 	opts GenOptions,
 	typeRef *TypeRefResolver,
@@ -1298,6 +1385,35 @@ func writeProxyMethod(
 		}
 	}
 
+	needsContext := methodNeedsNativeContext(m, opts)
+	if needsContext || rawCaptureByID {
+		f.P("\t_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)")
+	}
+	codeExpression := "_method.Code"
+	if rawCaptureByID {
+		f.P("\tif _err := validateRawCaptureByID(_capabilities.SurfaceComposerCapture); _err != nil {")
+		f.P("\t\t%s", results.errReturn())
+		f.P("\t}")
+		codeExpression = "_capabilities.SurfaceComposerCapture.CaptureDisplayByIDCode()"
+	} else {
+		f.AddImport("fmt", "")
+		signature := compiledMethodDescriptors(m, opts)
+		if opts.CompiledCodes {
+			f.P("\t_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, %s, %s, binder.MethodMetadata{Code: Transaction%s%s, Signature: %s})",
+				descriptorConst, methodConst, interfaceName, goName, optionalSignatureLiteral(signature))
+		} else {
+			f.P("\t_method, _err := p.Remote.ResolveMethod(ctx, %s, %s)", descriptorConst, methodConst)
+		}
+		f.P("\tif _err != nil {")
+		f.P("\t\treturn %sfmt.Errorf(\"resolving %%s: %%w\", %s, _err)", results, operation)
+		f.P("\t}")
+		exact := len(m.Params) == 1 && requiredScannerInput(m.Params[0].Type, opts)
+		f.P("\t_paramMap, _err := binder.PlanMethodParameters(%s, _method.Signature, %t)", signatureLiteral(signature), exact)
+		f.P("\tif _err != nil {")
+		f.P("\t\treturn %sfmt.Errorf(\"%%s: %%w\", %s, _err)", results, operation)
+		f.P("\t}")
+	}
+
 	// Retrieve caller identity when any parameters are auto-filled.
 	if hasIdentity {
 		f.P("\t_identity := p.Remote.Identity()")
@@ -1306,9 +1422,7 @@ func writeProxyMethod(
 	// Build and write data parcel.
 	f.P("\t_data := parcel.New()")
 	writeProxyParcelCleanup(f, "\t", "_data", operation, "request")
-	needsContext := methodNeedsNativeContext(m, opts)
 	if needsContext {
-		f.P("\t_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)")
 		f.P("\t_data.SetTargetAPILevel(_capabilities.APILevel)")
 		f.P("\t_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)")
 		f.P("\t_data.SetWireFeatures(_capabilities.WireFeatures)")
@@ -1322,7 +1436,6 @@ func writeProxyMethod(
 	for i, param := range m.Params {
 		wp := wireParam{
 			index:    i,
-			dexDesc:  AIDLTypeToDexDescriptor(param.Type, opts.Registry, opts.CurrentPkg),
 			out:      param.Direction == parser.DirectionOut,
 			outArray: param.Direction == parser.DirectionOut && param.Type.IsArray,
 			outLen:   outLen[param],
@@ -1333,25 +1446,12 @@ func writeProxyMethod(
 		wireParams = append(wireParams, wp)
 	}
 
-	// Determine whether signature-aware marshaling is possible.
-	// Requires every param to have a resolvable DEX descriptor.
-	allResolvable := len(wireParams) > 0
-	for _, wp := range wireParams {
-		if wp.dexDesc == "" {
-			allResolvable = false
-			break
+	if rawCaptureByID {
+		for _, wp := range wireParams {
+			writeWireParam(f, m, wp, nameMap, results, opts, typeRef, "\t")
 		}
-	}
-
-	// adapted reports that the method resolves the device signature; then
-	// _paramMap is the device's slot order (nil when the signatures match)
-	// and the reply carries out/inout values in that order.
-	adapted := false
-	if allResolvable {
-		adapted = writeSignatureAwareParams(f, m, wireParams, identityParams, nameMap, results, opts, typeRef, descriptorConst, interfaceName)
 	} else {
-		// Fallback: write all params unconditionally (no signature adaptation).
-		writeAllParamsNormally(f, m, wireParams, identityParams, nameMap, results, opts, typeRef)
+		writeSignatureAwareParams(f, m, wireParams, nameMap, results, opts, typeRef, operation)
 	}
 
 	// Determine flags.
@@ -1360,25 +1460,8 @@ func writeProxyMethod(
 		flags = "binder.FlagOneway"
 	}
 
-	// Transact call and reply handling.
-	// Use ResolveCode so the proxy asks the transport for the correct
-	// transaction code. The proxy returns an error if the method cannot
-	// be resolved. Only VintfStability interfaces, whose codes are frozen by
-	// versioned AIDL, fall back to the compiled code when the device has no
-	// table for the descriptor at all.
-	f.AddImport("fmt", "")
-	f.P("")
-	if opts.CompiledCodes {
-		f.P("\t_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, %s, %s, %s)", descriptorConst, methodConst, "Transaction"+interfaceName+goName)
-	} else {
-		f.P("\t_code, _err := p.Remote.ResolveCode(ctx, %s, %s)", descriptorConst, methodConst)
-	}
-	f.P("\tif _err != nil {")
-	f.P("\t\treturn %sfmt.Errorf(\"resolving %%s.%%s: %%w\", %s, %s, _err)", results, descriptorConst, methodConst)
-	f.P("\t}")
-	f.P("")
 	// The transport borrows the request. Any distinct reply is ours even on failure.
-	f.P("\t_reply, _err := p.Remote.Transact(ctx, _code, %s, _data)", flags)
+	f.P("\t_reply, _err := p.Remote.Transact(ctx, %s, %s, _data)", codeExpression, flags)
 	f.P("\t_replyOwned := _reply != nil && _reply != _data")
 	f.P("\tif _replyOwned {")
 	writeProxyParcelCleanup(f, "\t\t", "_reply", operation, "reply")
@@ -1420,7 +1503,7 @@ func writeProxyMethod(
 		// Out/inout values are named results, so decoded values reach callers.
 		outArrayCounter := 0
 		switch {
-		case adapted && hasOutParams(m):
+		case !rawCaptureByID && hasOutParams(m):
 			f.P("\tif _paramMap == nil {")
 			readOutParamsInOrder(f, m, nameMap, results, opts, typeRef, &outArrayCounter)
 			f.P("\t} else {")
@@ -1493,85 +1576,20 @@ func writeProxyParcelCleanup(
 	f.P("%s}()", indent)
 }
 
-// writeAllParamsNormally writes all wire params to the parcel in compiled
-// order, without signature adaptation. Used when DEX descriptors cannot
-// be resolved for all params.
-func writeAllParamsNormally(
-	f *GoFile,
-	m *parser.MethodDecl,
-	wireParams []wireParam,
-	identityParams map[int]string,
-	nameMap map[*parser.ParamDecl]string,
-	results proxyResults,
-	opts GenOptions,
-	typeRef *TypeRefResolver,
-) {
-	for _, wp := range wireParams {
-		param := m.Params[wp.index]
-		if wp.outArray {
-			writeOutArrayLength(f, param, wp.outLen, "\t")
-			continue
-		}
-		if wp.out {
-			continue
-		}
-		if wp.identityField != "" {
-			expr := fmt.Sprintf(identityWriteExpr[typeIdentityName(param.Type)], "_identity."+wp.identityField)
-			f.P("\t%s", expr)
-			continue
-		}
-		writeParamToParcel(f, param, nameMap, results, opts, typeRef)
-	}
-}
-
-// writeSignatureAwareParams emits code that resolves the device's method
-// signature and adapts parameter marshaling accordingly. If the device
-// signature matches the compiled one (or is unknown), params are written
-// normally and _paramMap stays nil. Otherwise _paramMap holds, per device
-// slot, the compiled param index (-1 for a device-only slot), and params
-// are written in that order: a device-only slot gets its type's explicit
-// default, or the call fails with binder.ErrSignatureMismatch before
-// anything is sent.
-// Compiled descriptors list every param, out ones included, as device
-// (Java) signatures do. It reports whether _paramMap was emitted, which
-// the reply reader then follows.
+// writeSignatureAwareParams emits request writes for an already validated parameter plan.
+//
+// Example: when the device expects no parameters, the non-nil empty map writes none.
 func writeSignatureAwareParams(
 	f *GoFile,
 	m *parser.MethodDecl,
 	wireParams []wireParam,
-	identityParams map[int]string,
 	nameMap map[*parser.ParamDecl]string,
 	results proxyResults,
 	opts GenOptions,
 	typeRef *TypeRefResolver,
-	descriptorConst string,
-	interfaceName string,
-) bool {
-	methodConst := "Method" + interfaceName + AIDLToGoName(m.MethodName)
-
-	// Build the compiled descriptors slice literal.
-	f.P("\t_sig := binder.ResolveMethodSignature(p.Remote, ctx, %s, %s)", descriptorConst, methodConst)
-
-	// Emit _compiledDescs as a var rather than a string slice literal
-	// so the compiler can optimize the common case where _sig is nil.
-	f.P("\t_compiledDescs := []string{")
-	for _, wp := range wireParams {
-		f.P("\t\t%q,", wp.dexDesc)
-	}
-	f.P("\t}")
-
-	// These source-bound one-argument transactions cannot omit or reorder their settings.
-	if len(wireParams) == 1 && requiredScannerInput(m.Params[wireParams[0].index].Type, opts) {
-		f.AddImport("fmt", "")
-		f.P("\tif _sig != nil && !binder.SignatureMatches(_compiledDescs, _sig) {")
-		f.P("\t\treturn %sfmt.Errorf(%q)", results, m.MethodName+": incompatible native scanner signature")
-		f.P("\t}")
-		writeParamToParcel(f, m.Params[wireParams[0].index], nameMap, results, opts, typeRef)
-		return false
-	}
-
-	f.P("\tvar _paramMap []int")
-	f.P("\tif _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {")
+	operation string,
+) {
+	f.P("\tif _paramMap == nil {")
 
 	// Normal path: write all params in compiled order.
 	for _, wp := range wireParams {
@@ -1580,16 +1598,11 @@ func writeSignatureAwareParams(
 
 	f.P("\t} else {")
 
-	// Adapted path: write params matching device signature order.
-	// Uses MatchParamsToSignature to map device param slots to compiled
-	// param indices, then a switch dispatches to the right serializer.
-	f.AddImport("fmt", "")
-	f.P("\t\t_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)")
 	f.P("\t\tfor _di, _pi := range _paramMap {")
 	f.P("\t\t\tswitch _pi {")
 	f.P("\t\t\tcase -1:")
-	f.P("\t\t\t\tif _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {")
-	f.P("\t\t\t\t\treturn %sfmt.Errorf(\"%%s: device parameter %%d: %%w\", %s+\".\"+%s, _di, _err)", results, descriptorConst, methodConst)
+	f.P("\t\t\t\tif _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {")
+	f.P("\t\t\t\t\treturn %sfmt.Errorf(\"%%s: device parameter %%d: %%w\", %s, _di, _err)", results, operation)
 	f.P("\t\t\t\t}")
 	for wi, wp := range wireParams {
 		f.P("\t\t\tcase %d:", wi)
@@ -1598,7 +1611,6 @@ func writeSignatureAwareParams(
 	f.P("\t\t\t}")
 	f.P("\t\t}")
 	f.P("\t}")
-	return true
 }
 
 // writeParamToParcelIndented writes param serialization code at the
@@ -1616,6 +1628,12 @@ func writeParamToParcelIndented(
 ) {
 	varName := paramGoName(param, nameMap)
 	if emitIncompleteWrite(f, param.Type, opts, varName, "_data", indent, string(results)) {
+		return
+	}
+	if requiredScannerInput(param.Type, opts) {
+		f.P("%sif _err := writeRequiredScannerSettings(_data, %s); _err != nil {", indent, varName)
+		f.P("%s\t%s", indent, results.errReturn())
+		f.P("%s}", indent)
 		return
 	}
 
@@ -1782,103 +1800,6 @@ func writeByteArrayValue(
 	f.P("%s} else {", indent)
 	f.P("%s\t%s.WriteByteArray(%s)", indent, parcelVar, varName)
 	f.P("%s}", indent)
-}
-
-// writeParamToParcel writes the parcel serialization for a single input
-// parameter; error returns repeat the method's named results.
-func writeParamToParcel(
-	f *GoFile,
-	param *parser.ParamDecl,
-	nameMap map[*parser.ParamDecl]string,
-	results proxyResults,
-	opts GenOptions,
-	typeRef *TypeRefResolver,
-) {
-	varName := paramGoName(param, nameMap)
-	if emitIncompleteWrite(f, param.Type, opts, varName, "_data", "\t", string(results)) {
-		return
-	}
-	if requiredScannerInput(param.Type, opts) {
-		f.P("\tif _err := writeRequiredScannerSettings(_data, %s); _err != nil {", varName)
-		f.P("\t\t%s", results.errReturn())
-		f.P("\t}")
-		return
-	}
-
-	if param.Type.IsArray || typeIdentityName(param.Type) == "List" {
-		writeArrayToParcelWithIndent(f, param.Type, varName, results, opts, typeRef, "\t")
-		return
-	}
-
-	if typeIdentityName(param.Type) == "Map" {
-		writeMapToParcel(f, param.Type, varName, results, opts, typeRef, "_data", "\t", "p.Remote.Transport()")
-		return
-	}
-
-	info := marshalForTypeWithCycleCheck(param.Type, opts, typeRef)
-	if info.WriteExpr == "" {
-		goType := resolveTypeRef(typeRef, param.Type)
-		f.P("\t// WARNING: param %s (type %s) cannot be serialized — type not resolved", varName, goType)
-		return
-	}
-
-	isNullable := hasAnnotation(param.Type.Annots, "nullable")
-
-	// For nullable parameters, the Go type is a pointer. We need to check for
-	// nil and dereference the pointer before passing to the write expression.
-	if isNullable {
-		goType := resolveTypeRef(typeRef, param.Type)
-		if len(goType) > 0 && goType[0] == '*' {
-			f.P("\tif %s != nil {", varName)
-			writeExpr := fmt.Sprintf(info.WriteExpr, "(*"+varName+")")
-			if strings.Contains(info.WriteExpr, ".MarshalParcel") {
-				// AIDL wire format: int32(1) as non-null indicator
-				// before the parcelable data, matching writeTypedObject
-				// semantics. The null branch writes int32(0).
-				f.P("\t\t_data.WriteInt32(1)")
-				f.P("\t\tif _err := %s; _err != nil {", writeExpr)
-				f.P("\t\t\t%s", results.errReturn())
-				f.P("\t\t}")
-			} else {
-				f.P("\t\t%s", writeExpr)
-			}
-			f.P("\t} else {")
-			f.P("\t\t_data.WriteInt32(%d)", nullableNullMarker(info.WriteExpr))
-			f.P("\t}")
-			return
-		}
-	}
-
-	// Interface and IBinder parameters use WriteBinderToParcel to support
-	// both remote proxies (BINDER_TYPE_HANDLE) and local stubs
-	// (BINDER_TYPE_BINDER) transparently.
-	if info.IsInterface {
-		f.P("\tif _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(%s), p.Remote.Transport()); _err != nil {", varName)
-		f.P("\t\t%s", results.errReturn())
-		f.P("\t}")
-		return
-	}
-	if info.IsIBinder {
-		f.P("\tif _err := binder.WriteBinderToParcel(ctx, _data, %s, p.Remote.Transport()); _err != nil {", varName)
-		f.P("\t\t%s", results.errReturn())
-		f.P("\t}")
-		return
-	}
-
-	writeExpr := fmt.Sprintf(info.WriteExpr, varName)
-
-	if strings.Contains(info.WriteExpr, ".MarshalParcel") {
-		// Java's writeTypedObject writes int32(1) as a non-null indicator
-		// before calling writeToParcel. The server's readTypedObject reads
-		// this indicator before calling createFromParcel.
-		f.P("\t_data.WriteInt32(1)")
-		f.P("\tif _err := %s; _err != nil {", writeExpr)
-		f.P("\t\t%s", results.errReturn())
-		f.P("\t}")
-		return
-	}
-
-	f.P("\t%s", writeExpr)
 }
 
 // elementTypeSpec extracts the element type from an array or List type specifier.
@@ -2168,22 +2089,22 @@ func readOutParam(
 	if info.IsInterface {
 		proxyConstructor := interfaceProxyConstructor(typeRef, param.Type)
 		f.P("\t{")
-		f.P("\t\t_handle, _err := %s", info.ReadExpr)
+		f.P("\t\t_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())")
 		f.P("\t\tif _err != nil {")
 		f.P("\t\t\t%s", errReturn)
 		f.P("\t\t}")
-		f.P("\t\t%s = %s(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))", varName, proxyConstructor)
+		f.P("\t\tif _binder != nil { %s = %s(_binder) }", varName, proxyConstructor)
 		f.P("\t}")
 		return
 	}
 
 	if info.IsIBinder {
 		f.P("\t{")
-		f.P("\t\t_handle, _err := %s", info.ReadExpr)
+		f.P("\t\t_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())")
 		f.P("\t\tif _err != nil {")
 		f.P("\t\t\t%s", errReturn)
 		f.P("\t\t}")
-		f.P("\t\t%s = binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle)", varName)
+		f.P("\t\t%s = _binder", varName)
 		f.P("\t}")
 		return
 	}

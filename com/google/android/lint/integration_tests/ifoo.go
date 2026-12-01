@@ -43,6 +43,14 @@ var _ IFoo = (*FooProxy)(nil)
 func (p *FooProxy) Method(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIFoo, MethodIFooMethod)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIFoo+"."+MethodIFooMethod, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIFoo+"."+MethodIFooMethod, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -50,13 +58,18 @@ func (p *FooProxy) Method(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIFoo)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIFoo, MethodIFooMethod)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIFoo, MethodIFooMethod, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIFoo+"."+MethodIFooMethod, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -87,9 +100,31 @@ type FooStub struct {
 }
 
 var _ binder.TransactionReceiver = (*FooStub)(nil)
+var _ binder.MethodResolver = (*FooStub)(nil)
 
 func (s *FooStub) Descriptor() string {
 	return DescriptorIFoo
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*FooStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIFoo {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIFoo, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIFooMethod:
+		return binder.MethodMetadata{Code: TransactionIFooMethod, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *FooStub) OnTransaction(

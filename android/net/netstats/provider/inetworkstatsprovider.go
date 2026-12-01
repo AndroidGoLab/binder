@@ -50,6 +50,14 @@ func (p *NetworkStatsProviderProxy) OnRequestStatsUpdate(
 	ctx context.Context,
 	token int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkStatsProvider, MethodINetworkStatsProviderOnRequestStatsUpdate)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINetworkStatsProvider+"."+MethodINetworkStatsProviderOnRequestStatsUpdate, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINetworkStatsProvider+"."+MethodINetworkStatsProviderOnRequestStatsUpdate, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -57,19 +65,13 @@ func (p *NetworkStatsProviderProxy) OnRequestStatsUpdate(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkStatsProvider)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkStatsProvider, MethodINetworkStatsProviderOnRequestStatsUpdate)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(token)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkStatsProvider+"."+MethodINetworkStatsProviderOnRequestStatsUpdate, _di, _err)
 				}
 			case 0:
@@ -77,13 +79,7 @@ func (p *NetworkStatsProviderProxy) OnRequestStatsUpdate(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsProvider, MethodINetworkStatsProviderOnRequestStatsUpdate)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsProvider, MethodINetworkStatsProviderOnRequestStatsUpdate, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -99,6 +95,14 @@ func (p *NetworkStatsProviderProxy) OnSetAlert(
 	ctx context.Context,
 	quotaBytes int64,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkStatsProvider, MethodINetworkStatsProviderOnSetAlert)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINetworkStatsProvider+"."+MethodINetworkStatsProviderOnSetAlert, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINetworkStatsProvider+"."+MethodINetworkStatsProviderOnSetAlert, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -106,19 +110,13 @@ func (p *NetworkStatsProviderProxy) OnSetAlert(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkStatsProvider)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkStatsProvider, MethodINetworkStatsProviderOnSetAlert)
-	_compiledDescs := []string{
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(quotaBytes)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkStatsProvider+"."+MethodINetworkStatsProviderOnSetAlert, _di, _err)
 				}
 			case 0:
@@ -126,13 +124,7 @@ func (p *NetworkStatsProviderProxy) OnSetAlert(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsProvider, MethodINetworkStatsProviderOnSetAlert)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsProvider, MethodINetworkStatsProviderOnSetAlert, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -150,6 +142,14 @@ func (p *NetworkStatsProviderProxy) OnSetWarningAndLimit(
 	warningBytes int64,
 	limitBytes int64,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetworkStatsProvider, MethodINetworkStatsProviderOnSetWarningAndLimit)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINetworkStatsProvider+"."+MethodINetworkStatsProviderOnSetWarningAndLimit, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "J", "J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINetworkStatsProvider+"."+MethodINetworkStatsProviderOnSetWarningAndLimit, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -157,23 +157,15 @@ func (p *NetworkStatsProviderProxy) OnSetWarningAndLimit(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetworkStatsProvider)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkStatsProvider, MethodINetworkStatsProviderOnSetWarningAndLimit)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"J",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(iface)
 		_data.WriteInt64(warningBytes)
 		_data.WriteInt64(limitBytes)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINetworkStatsProvider+"."+MethodINetworkStatsProviderOnSetWarningAndLimit, _di, _err)
 				}
 			case 0:
@@ -185,13 +177,7 @@ func (p *NetworkStatsProviderProxy) OnSetWarningAndLimit(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkStatsProvider, MethodINetworkStatsProviderOnSetWarningAndLimit)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINetworkStatsProvider, MethodINetworkStatsProviderOnSetWarningAndLimit, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -211,9 +197,35 @@ type NetworkStatsProviderStub struct {
 }
 
 var _ binder.TransactionReceiver = (*NetworkStatsProviderStub)(nil)
+var _ binder.MethodResolver = (*NetworkStatsProviderStub)(nil)
 
 func (s *NetworkStatsProviderStub) Descriptor() string {
 	return DescriptorINetworkStatsProvider
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*NetworkStatsProviderStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorINetworkStatsProvider {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorINetworkStatsProvider, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodINetworkStatsProviderOnRequestStatsUpdate:
+		return binder.MethodMetadata{Code: TransactionINetworkStatsProviderOnRequestStatsUpdate, Signature: []string{"I"}}, nil
+	case MethodINetworkStatsProviderOnSetAlert:
+		return binder.MethodMetadata{Code: TransactionINetworkStatsProviderOnSetAlert, Signature: []string{"J"}}, nil
+	case MethodINetworkStatsProviderOnSetWarningAndLimit:
+		return binder.MethodMetadata{Code: TransactionINetworkStatsProviderOnSetWarningAndLimit, Signature: []string{"Ljava/lang/String;", "J", "J"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *NetworkStatsProviderStub) OnTransaction(

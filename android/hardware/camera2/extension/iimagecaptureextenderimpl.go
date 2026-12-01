@@ -101,26 +101,27 @@ func (p *ImageCaptureExtenderImplProxy) OnInit(
 	cameraId string,
 	cameraCharacteristics impl.CameraMetadataNative,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplOnInit)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnInit, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Ljava/lang/String;", "Landroid/hardware/camera2/impl/CameraMetadataNative;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnInit, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnInit, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplOnInit)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"Ljava/lang/String;",
-		"Landroid/hardware/camera2/impl/CameraMetadataNative;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -130,11 +131,10 @@ func (p *ImageCaptureExtenderImplProxy) OnInit(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnInit, _di, _err)
 				}
 			case 0:
@@ -151,13 +151,7 @@ func (p *ImageCaptureExtenderImplProxy) OnInit(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplOnInit)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplOnInit, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -192,33 +186,35 @@ func (p *ImageCaptureExtenderImplProxy) OnDeInit(
 	ctx context.Context,
 	token binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplOnDeInit)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnDeInit, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnDeInit, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnDeInit, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplOnDeInit)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnDeInit, _di, _err)
 				}
 			case 0:
@@ -228,13 +224,7 @@ func (p *ImageCaptureExtenderImplProxy) OnDeInit(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplOnDeInit)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplOnDeInit, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -268,6 +258,14 @@ func (p *ImageCaptureExtenderImplProxy) OnDeInit(
 func (p *ImageCaptureExtenderImplProxy) OnPresetSession(
 	ctx context.Context,
 ) (_result CaptureStageImpl, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplOnPresetSession)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnPresetSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnPresetSession, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -275,13 +273,18 @@ func (p *ImageCaptureExtenderImplProxy) OnPresetSession(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplOnPresetSession)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplOnPresetSession, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnPresetSession, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -317,6 +320,14 @@ func (p *ImageCaptureExtenderImplProxy) OnPresetSession(
 func (p *ImageCaptureExtenderImplProxy) OnEnableSession(
 	ctx context.Context,
 ) (_result CaptureStageImpl, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplOnEnableSession)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnEnableSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnEnableSession, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -324,13 +335,18 @@ func (p *ImageCaptureExtenderImplProxy) OnEnableSession(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplOnEnableSession)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplOnEnableSession, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnEnableSession, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -366,6 +382,14 @@ func (p *ImageCaptureExtenderImplProxy) OnEnableSession(
 func (p *ImageCaptureExtenderImplProxy) OnDisableSession(
 	ctx context.Context,
 ) (_result CaptureStageImpl, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplOnDisableSession)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnDisableSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnDisableSession, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -373,13 +397,18 @@ func (p *ImageCaptureExtenderImplProxy) OnDisableSession(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplOnDisableSession)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplOnDisableSession, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplOnDisableSession, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -415,6 +444,14 @@ func (p *ImageCaptureExtenderImplProxy) OnDisableSession(
 func (p *ImageCaptureExtenderImplProxy) GetSessionType(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetSessionType)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetSessionType, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetSessionType, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -422,13 +459,18 @@ func (p *ImageCaptureExtenderImplProxy) GetSessionType(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetSessionType)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetSessionType, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetSessionType, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -461,6 +503,14 @@ func (p *ImageCaptureExtenderImplProxy) IsExtensionAvailable(
 	cameraId string,
 	chars impl.CameraMetadataNative,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplIsExtensionAvailable)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplIsExtensionAvailable, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/hardware/camera2/impl/CameraMetadataNative;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplIsExtensionAvailable, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -468,24 +518,17 @@ func (p *ImageCaptureExtenderImplProxy) IsExtensionAvailable(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplIsExtensionAvailable)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/hardware/camera2/impl/CameraMetadataNative;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(cameraId)
 		_data.WriteInt32(1)
 		if _err := chars.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplIsExtensionAvailable, _di, _err)
 				}
 			case 0:
@@ -498,13 +541,7 @@ func (p *ImageCaptureExtenderImplProxy) IsExtensionAvailable(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplIsExtensionAvailable)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplIsExtensionAvailable, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -537,6 +574,14 @@ func (p *ImageCaptureExtenderImplProxy) Init(
 	cameraId string,
 	chars impl.CameraMetadataNative,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplInit)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplInit, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/hardware/camera2/impl/CameraMetadataNative;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplInit, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -544,24 +589,17 @@ func (p *ImageCaptureExtenderImplProxy) Init(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplInit)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/hardware/camera2/impl/CameraMetadataNative;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(cameraId)
 		_data.WriteInt32(1)
 		if _err := chars.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplInit, _di, _err)
 				}
 			case 0:
@@ -574,13 +612,7 @@ func (p *ImageCaptureExtenderImplProxy) Init(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplInit)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplInit, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -606,25 +638,38 @@ func (p *ImageCaptureExtenderImplProxy) Init(
 func (p *ImageCaptureExtenderImplProxy) GetCaptureProcessor(
 	ctx context.Context,
 ) (_result ICaptureProcessorImpl, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetCaptureProcessor)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetCaptureProcessor, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetCaptureProcessor, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetCaptureProcessor, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetCaptureProcessor)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetCaptureProcessor, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetCaptureProcessor, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -666,6 +711,14 @@ func (p *ImageCaptureExtenderImplProxy) GetCaptureProcessor(
 func (p *ImageCaptureExtenderImplProxy) GetCaptureStages(
 	ctx context.Context,
 ) (_result []CaptureStageImpl, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetCaptureStages)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetCaptureStages, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetCaptureStages, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -673,13 +726,18 @@ func (p *ImageCaptureExtenderImplProxy) GetCaptureStages(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetCaptureStages)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetCaptureStages, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetCaptureStages, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -728,6 +786,14 @@ func (p *ImageCaptureExtenderImplProxy) GetCaptureStages(
 func (p *ImageCaptureExtenderImplProxy) GetMaxCaptureStage(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetMaxCaptureStage)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetMaxCaptureStage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetMaxCaptureStage, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -735,13 +801,18 @@ func (p *ImageCaptureExtenderImplProxy) GetMaxCaptureStage(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetMaxCaptureStage)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetMaxCaptureStage, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetMaxCaptureStage, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -772,6 +843,14 @@ func (p *ImageCaptureExtenderImplProxy) GetMaxCaptureStage(
 func (p *ImageCaptureExtenderImplProxy) GetSupportedResolutions(
 	ctx context.Context,
 ) (_result []SizeList, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetSupportedResolutions)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetSupportedResolutions, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetSupportedResolutions, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -779,13 +858,18 @@ func (p *ImageCaptureExtenderImplProxy) GetSupportedResolutions(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetSupportedResolutions)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetSupportedResolutions, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetSupportedResolutions, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -835,6 +919,14 @@ func (p *ImageCaptureExtenderImplProxy) GetSupportedPostviewResolutions(
 	ctx context.Context,
 	captureSize Size,
 ) (_result []SizeList, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetSupportedPostviewResolutions)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetSupportedPostviewResolutions, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/camera2/extension/Size;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetSupportedPostviewResolutions, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -842,22 +934,16 @@ func (p *ImageCaptureExtenderImplProxy) GetSupportedPostviewResolutions(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetSupportedPostviewResolutions)
-	_compiledDescs := []string{
-		"Landroid/hardware/camera2/extension/Size;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := captureSize.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetSupportedPostviewResolutions, _di, _err)
 				}
 			case 0:
@@ -868,13 +954,7 @@ func (p *ImageCaptureExtenderImplProxy) GetSupportedPostviewResolutions(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetSupportedPostviewResolutions)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetSupportedPostviewResolutions, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -924,6 +1004,14 @@ func (p *ImageCaptureExtenderImplProxy) GetEstimatedCaptureLatencyRange(
 	ctx context.Context,
 	outputSize Size,
 ) (_result LatencyRange, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetEstimatedCaptureLatencyRange)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetEstimatedCaptureLatencyRange, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/camera2/extension/Size;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetEstimatedCaptureLatencyRange, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -931,22 +1019,16 @@ func (p *ImageCaptureExtenderImplProxy) GetEstimatedCaptureLatencyRange(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetEstimatedCaptureLatencyRange)
-	_compiledDescs := []string{
-		"Landroid/hardware/camera2/extension/Size;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := outputSize.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetEstimatedCaptureLatencyRange, _di, _err)
 				}
 			case 0:
@@ -957,13 +1039,7 @@ func (p *ImageCaptureExtenderImplProxy) GetEstimatedCaptureLatencyRange(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetEstimatedCaptureLatencyRange)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetEstimatedCaptureLatencyRange, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -999,6 +1075,14 @@ func (p *ImageCaptureExtenderImplProxy) GetEstimatedCaptureLatencyRange(
 func (p *ImageCaptureExtenderImplProxy) GetAvailableCaptureRequestKeys(
 	ctx context.Context,
 ) (_result impl.CameraMetadataNative, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetAvailableCaptureRequestKeys)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetAvailableCaptureRequestKeys, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetAvailableCaptureRequestKeys, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1006,13 +1090,18 @@ func (p *ImageCaptureExtenderImplProxy) GetAvailableCaptureRequestKeys(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetAvailableCaptureRequestKeys)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetAvailableCaptureRequestKeys, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetAvailableCaptureRequestKeys, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1048,6 +1137,14 @@ func (p *ImageCaptureExtenderImplProxy) GetAvailableCaptureRequestKeys(
 func (p *ImageCaptureExtenderImplProxy) GetAvailableCaptureResultKeys(
 	ctx context.Context,
 ) (_result impl.CameraMetadataNative, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetAvailableCaptureResultKeys)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetAvailableCaptureResultKeys, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetAvailableCaptureResultKeys, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1055,13 +1152,18 @@ func (p *ImageCaptureExtenderImplProxy) GetAvailableCaptureResultKeys(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetAvailableCaptureResultKeys)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetAvailableCaptureResultKeys, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetAvailableCaptureResultKeys, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1097,6 +1199,14 @@ func (p *ImageCaptureExtenderImplProxy) GetAvailableCaptureResultKeys(
 func (p *ImageCaptureExtenderImplProxy) IsCaptureProcessProgressAvailable(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplIsCaptureProcessProgressAvailable)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplIsCaptureProcessProgressAvailable, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplIsCaptureProcessProgressAvailable, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1104,13 +1214,18 @@ func (p *ImageCaptureExtenderImplProxy) IsCaptureProcessProgressAvailable(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplIsCaptureProcessProgressAvailable)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplIsCaptureProcessProgressAvailable, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplIsCaptureProcessProgressAvailable, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1141,6 +1256,14 @@ func (p *ImageCaptureExtenderImplProxy) IsCaptureProcessProgressAvailable(
 func (p *ImageCaptureExtenderImplProxy) GetRealtimeCaptureLatency(
 	ctx context.Context,
 ) (_result LatencyPair, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetRealtimeCaptureLatency)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetRealtimeCaptureLatency, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetRealtimeCaptureLatency, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1148,13 +1271,18 @@ func (p *ImageCaptureExtenderImplProxy) GetRealtimeCaptureLatency(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetRealtimeCaptureLatency)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplGetRealtimeCaptureLatency, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplGetRealtimeCaptureLatency, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1190,6 +1318,14 @@ func (p *ImageCaptureExtenderImplProxy) GetRealtimeCaptureLatency(
 func (p *ImageCaptureExtenderImplProxy) IsPostviewAvailable(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplIsPostviewAvailable)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplIsPostviewAvailable, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplIsPostviewAvailable, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1197,13 +1333,18 @@ func (p *ImageCaptureExtenderImplProxy) IsPostviewAvailable(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplIsPostviewAvailable)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplIsPostviewAvailable, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIImageCaptureExtenderImpl+"."+MethodIImageCaptureExtenderImplIsPostviewAvailable, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1239,9 +1380,67 @@ type ImageCaptureExtenderImplStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ImageCaptureExtenderImplStub)(nil)
+var _ binder.MethodResolver = (*ImageCaptureExtenderImplStub)(nil)
 
 func (s *ImageCaptureExtenderImplStub) Descriptor() string {
 	return DescriptorIImageCaptureExtenderImpl
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ImageCaptureExtenderImplStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIImageCaptureExtenderImpl {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIImageCaptureExtenderImpl, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIImageCaptureExtenderImplOnInit:
+		return binder.MethodMetadata{Code: TransactionIImageCaptureExtenderImplOnInit, Signature: []string{"Landroid/os/IBinder;", "Ljava/lang/String;", "Landroid/hardware/camera2/impl/CameraMetadataNative;"}}, nil
+	case MethodIImageCaptureExtenderImplOnDeInit:
+		return binder.MethodMetadata{Code: TransactionIImageCaptureExtenderImplOnDeInit, Signature: []string{"Landroid/os/IBinder;"}}, nil
+	case MethodIImageCaptureExtenderImplOnPresetSession:
+		return binder.MethodMetadata{Code: TransactionIImageCaptureExtenderImplOnPresetSession, Signature: []string{}}, nil
+	case MethodIImageCaptureExtenderImplOnEnableSession:
+		return binder.MethodMetadata{Code: TransactionIImageCaptureExtenderImplOnEnableSession, Signature: []string{}}, nil
+	case MethodIImageCaptureExtenderImplOnDisableSession:
+		return binder.MethodMetadata{Code: TransactionIImageCaptureExtenderImplOnDisableSession, Signature: []string{}}, nil
+	case MethodIImageCaptureExtenderImplGetSessionType:
+		return binder.MethodMetadata{Code: TransactionIImageCaptureExtenderImplGetSessionType, Signature: []string{}}, nil
+	case MethodIImageCaptureExtenderImplIsExtensionAvailable:
+		return binder.MethodMetadata{Code: TransactionIImageCaptureExtenderImplIsExtensionAvailable, Signature: []string{"Ljava/lang/String;", "Landroid/hardware/camera2/impl/CameraMetadataNative;"}}, nil
+	case MethodIImageCaptureExtenderImplInit:
+		return binder.MethodMetadata{Code: TransactionIImageCaptureExtenderImplInit, Signature: []string{"Ljava/lang/String;", "Landroid/hardware/camera2/impl/CameraMetadataNative;"}}, nil
+	case MethodIImageCaptureExtenderImplGetCaptureProcessor:
+		return binder.MethodMetadata{Code: TransactionIImageCaptureExtenderImplGetCaptureProcessor, Signature: []string{}}, nil
+	case MethodIImageCaptureExtenderImplGetCaptureStages:
+		return binder.MethodMetadata{Code: TransactionIImageCaptureExtenderImplGetCaptureStages, Signature: []string{}}, nil
+	case MethodIImageCaptureExtenderImplGetMaxCaptureStage:
+		return binder.MethodMetadata{Code: TransactionIImageCaptureExtenderImplGetMaxCaptureStage, Signature: []string{}}, nil
+	case MethodIImageCaptureExtenderImplGetSupportedResolutions:
+		return binder.MethodMetadata{Code: TransactionIImageCaptureExtenderImplGetSupportedResolutions, Signature: []string{}}, nil
+	case MethodIImageCaptureExtenderImplGetSupportedPostviewResolutions:
+		return binder.MethodMetadata{Code: TransactionIImageCaptureExtenderImplGetSupportedPostviewResolutions, Signature: []string{"Landroid/hardware/camera2/extension/Size;"}}, nil
+	case MethodIImageCaptureExtenderImplGetEstimatedCaptureLatencyRange:
+		return binder.MethodMetadata{Code: TransactionIImageCaptureExtenderImplGetEstimatedCaptureLatencyRange, Signature: []string{"Landroid/hardware/camera2/extension/Size;"}}, nil
+	case MethodIImageCaptureExtenderImplGetAvailableCaptureRequestKeys:
+		return binder.MethodMetadata{Code: TransactionIImageCaptureExtenderImplGetAvailableCaptureRequestKeys, Signature: []string{}}, nil
+	case MethodIImageCaptureExtenderImplGetAvailableCaptureResultKeys:
+		return binder.MethodMetadata{Code: TransactionIImageCaptureExtenderImplGetAvailableCaptureResultKeys, Signature: []string{}}, nil
+	case MethodIImageCaptureExtenderImplIsCaptureProcessProgressAvailable:
+		return binder.MethodMetadata{Code: TransactionIImageCaptureExtenderImplIsCaptureProcessProgressAvailable, Signature: []string{}}, nil
+	case MethodIImageCaptureExtenderImplGetRealtimeCaptureLatency:
+		return binder.MethodMetadata{Code: TransactionIImageCaptureExtenderImplGetRealtimeCaptureLatency, Signature: []string{}}, nil
+	case MethodIImageCaptureExtenderImplIsPostviewAvailable:
+		return binder.MethodMetadata{Code: TransactionIImageCaptureExtenderImplIsPostviewAvailable, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ImageCaptureExtenderImplStub) OnTransaction(

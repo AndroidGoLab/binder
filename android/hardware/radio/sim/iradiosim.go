@@ -152,6 +152,14 @@ func (p *RadioSimProxy) AreUiccApplicationsEnabled(
 	ctx context.Context,
 	serial int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimAreUiccApplicationsEnabled, binder.MethodMetadata{Code: TransactionIRadioSimAreUiccApplicationsEnabled, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioSim+"."+MethodIRadioSimAreUiccApplicationsEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioSim+"."+MethodIRadioSimAreUiccApplicationsEnabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -159,19 +167,13 @@ func (p *RadioSimProxy) AreUiccApplicationsEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioSim)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioSim, MethodIRadioSimAreUiccApplicationsEnabled)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(serial)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioSim+"."+MethodIRadioSimAreUiccApplicationsEnabled, _di, _err)
 				}
 			case 0:
@@ -179,13 +181,7 @@ func (p *RadioSimProxy) AreUiccApplicationsEnabled(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimAreUiccApplicationsEnabled, TransactionIRadioSimAreUiccApplicationsEnabled)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimAreUiccApplicationsEnabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -204,6 +200,14 @@ func (p *RadioSimProxy) ChangeIccPin2ForApp(
 	newPin2 string,
 	aid string,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimChangeIccPin2ForApp, binder.MethodMetadata{Code: TransactionIRadioSimChangeIccPin2ForApp, Signature: []string{"I", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioSim+"."+MethodIRadioSimChangeIccPin2ForApp, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioSim+"."+MethodIRadioSimChangeIccPin2ForApp, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -211,25 +215,16 @@ func (p *RadioSimProxy) ChangeIccPin2ForApp(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioSim)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioSim, MethodIRadioSimChangeIccPin2ForApp)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(serial)
 		_data.WriteString16(oldPin2)
 		_data.WriteString16(newPin2)
 		_data.WriteString16(aid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioSim+"."+MethodIRadioSimChangeIccPin2ForApp, _di, _err)
 				}
 			case 0:
@@ -243,13 +238,7 @@ func (p *RadioSimProxy) ChangeIccPin2ForApp(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimChangeIccPin2ForApp, TransactionIRadioSimChangeIccPin2ForApp)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimChangeIccPin2ForApp, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -268,6 +257,14 @@ func (p *RadioSimProxy) ChangeIccPinForApp(
 	newPin string,
 	aid string,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimChangeIccPinForApp, binder.MethodMetadata{Code: TransactionIRadioSimChangeIccPinForApp, Signature: []string{"I", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioSim+"."+MethodIRadioSimChangeIccPinForApp, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioSim+"."+MethodIRadioSimChangeIccPinForApp, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -275,25 +272,16 @@ func (p *RadioSimProxy) ChangeIccPinForApp(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioSim)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioSim, MethodIRadioSimChangeIccPinForApp)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(serial)
 		_data.WriteString16(oldPin)
 		_data.WriteString16(newPin)
 		_data.WriteString16(aid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioSim+"."+MethodIRadioSimChangeIccPinForApp, _di, _err)
 				}
 			case 0:
@@ -307,13 +295,7 @@ func (p *RadioSimProxy) ChangeIccPinForApp(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimChangeIccPinForApp, TransactionIRadioSimChangeIccPinForApp)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimChangeIccPinForApp, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -330,6 +312,14 @@ func (p *RadioSimProxy) EnableUiccApplications(
 	serial int32,
 	enable bool,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimEnableUiccApplications, binder.MethodMetadata{Code: TransactionIRadioSimEnableUiccApplications, Signature: []string{"I", "Z"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioSim+"."+MethodIRadioSimEnableUiccApplications, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioSim+"."+MethodIRadioSimEnableUiccApplications, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -337,21 +327,14 @@ func (p *RadioSimProxy) EnableUiccApplications(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioSim)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioSim, MethodIRadioSimEnableUiccApplications)
-	_compiledDescs := []string{
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(serial)
 		_data.WriteBool(enable)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioSim+"."+MethodIRadioSimEnableUiccApplications, _di, _err)
 				}
 			case 0:
@@ -361,13 +344,7 @@ func (p *RadioSimProxy) EnableUiccApplications(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimEnableUiccApplications, TransactionIRadioSimEnableUiccApplications)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimEnableUiccApplications, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -383,6 +360,14 @@ func (p *RadioSimProxy) GetAllowedCarriers(
 	ctx context.Context,
 	serial int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimGetAllowedCarriers, binder.MethodMetadata{Code: TransactionIRadioSimGetAllowedCarriers, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioSim+"."+MethodIRadioSimGetAllowedCarriers, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioSim+"."+MethodIRadioSimGetAllowedCarriers, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -390,19 +375,13 @@ func (p *RadioSimProxy) GetAllowedCarriers(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioSim)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioSim, MethodIRadioSimGetAllowedCarriers)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(serial)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioSim+"."+MethodIRadioSimGetAllowedCarriers, _di, _err)
 				}
 			case 0:
@@ -410,13 +389,7 @@ func (p *RadioSimProxy) GetAllowedCarriers(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimGetAllowedCarriers, TransactionIRadioSimGetAllowedCarriers)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimGetAllowedCarriers, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -432,6 +405,14 @@ func (p *RadioSimProxy) GetCdmaSubscription(
 	ctx context.Context,
 	serial int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimGetCdmaSubscription, binder.MethodMetadata{Code: TransactionIRadioSimGetCdmaSubscription, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioSim+"."+MethodIRadioSimGetCdmaSubscription, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioSim+"."+MethodIRadioSimGetCdmaSubscription, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -439,19 +420,13 @@ func (p *RadioSimProxy) GetCdmaSubscription(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioSim)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioSim, MethodIRadioSimGetCdmaSubscription)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(serial)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioSim+"."+MethodIRadioSimGetCdmaSubscription, _di, _err)
 				}
 			case 0:
@@ -459,13 +434,7 @@ func (p *RadioSimProxy) GetCdmaSubscription(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimGetCdmaSubscription, TransactionIRadioSimGetCdmaSubscription)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimGetCdmaSubscription, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -481,6 +450,14 @@ func (p *RadioSimProxy) GetCdmaSubscriptionSource(
 	ctx context.Context,
 	serial int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimGetCdmaSubscriptionSource, binder.MethodMetadata{Code: TransactionIRadioSimGetCdmaSubscriptionSource, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioSim+"."+MethodIRadioSimGetCdmaSubscriptionSource, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioSim+"."+MethodIRadioSimGetCdmaSubscriptionSource, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -488,19 +465,13 @@ func (p *RadioSimProxy) GetCdmaSubscriptionSource(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioSim)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioSim, MethodIRadioSimGetCdmaSubscriptionSource)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(serial)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioSim+"."+MethodIRadioSimGetCdmaSubscriptionSource, _di, _err)
 				}
 			case 0:
@@ -508,13 +479,7 @@ func (p *RadioSimProxy) GetCdmaSubscriptionSource(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimGetCdmaSubscriptionSource, TransactionIRadioSimGetCdmaSubscriptionSource)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimGetCdmaSubscriptionSource, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -534,6 +499,14 @@ func (p *RadioSimProxy) GetFacilityLockForApp(
 	serviceClass int32,
 	appId string,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimGetFacilityLockForApp, binder.MethodMetadata{Code: TransactionIRadioSimGetFacilityLockForApp, Signature: []string{"I", "Ljava/lang/String;", "Ljava/lang/String;", "I", "Ljava/lang/String;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioSim+"."+MethodIRadioSimGetFacilityLockForApp, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Ljava/lang/String;", "I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioSim+"."+MethodIRadioSimGetFacilityLockForApp, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -541,27 +514,17 @@ func (p *RadioSimProxy) GetFacilityLockForApp(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioSim)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioSim, MethodIRadioSimGetFacilityLockForApp)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(serial)
 		_data.WriteString16(facility)
 		_data.WriteString16(password)
 		_data.WriteInt32(serviceClass)
 		_data.WriteString16(appId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioSim+"."+MethodIRadioSimGetFacilityLockForApp, _di, _err)
 				}
 			case 0:
@@ -577,13 +540,7 @@ func (p *RadioSimProxy) GetFacilityLockForApp(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimGetFacilityLockForApp, TransactionIRadioSimGetFacilityLockForApp)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimGetFacilityLockForApp, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -599,6 +556,14 @@ func (p *RadioSimProxy) GetIccCardStatus(
 	ctx context.Context,
 	serial int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimGetIccCardStatus, binder.MethodMetadata{Code: TransactionIRadioSimGetIccCardStatus, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioSim+"."+MethodIRadioSimGetIccCardStatus, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioSim+"."+MethodIRadioSimGetIccCardStatus, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -606,19 +571,13 @@ func (p *RadioSimProxy) GetIccCardStatus(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioSim)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioSim, MethodIRadioSimGetIccCardStatus)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(serial)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioSim+"."+MethodIRadioSimGetIccCardStatus, _di, _err)
 				}
 			case 0:
@@ -626,13 +585,7 @@ func (p *RadioSimProxy) GetIccCardStatus(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimGetIccCardStatus, TransactionIRadioSimGetIccCardStatus)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimGetIccCardStatus, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -649,6 +602,14 @@ func (p *RadioSimProxy) GetImsiForApp(
 	serial int32,
 	aid string,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimGetImsiForApp, binder.MethodMetadata{Code: TransactionIRadioSimGetImsiForApp, Signature: []string{"I", "Ljava/lang/String;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioSim+"."+MethodIRadioSimGetImsiForApp, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioSim+"."+MethodIRadioSimGetImsiForApp, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -656,21 +617,14 @@ func (p *RadioSimProxy) GetImsiForApp(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioSim)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioSim, MethodIRadioSimGetImsiForApp)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(serial)
 		_data.WriteString16(aid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioSim+"."+MethodIRadioSimGetImsiForApp, _di, _err)
 				}
 			case 0:
@@ -680,13 +634,7 @@ func (p *RadioSimProxy) GetImsiForApp(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimGetImsiForApp, TransactionIRadioSimGetImsiForApp)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimGetImsiForApp, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -702,6 +650,14 @@ func (p *RadioSimProxy) GetSimPhonebookCapacity(
 	ctx context.Context,
 	serial int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimGetSimPhonebookCapacity, binder.MethodMetadata{Code: TransactionIRadioSimGetSimPhonebookCapacity, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioSim+"."+MethodIRadioSimGetSimPhonebookCapacity, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioSim+"."+MethodIRadioSimGetSimPhonebookCapacity, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -709,19 +665,13 @@ func (p *RadioSimProxy) GetSimPhonebookCapacity(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioSim)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioSim, MethodIRadioSimGetSimPhonebookCapacity)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(serial)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioSim+"."+MethodIRadioSimGetSimPhonebookCapacity, _di, _err)
 				}
 			case 0:
@@ -729,13 +679,7 @@ func (p *RadioSimProxy) GetSimPhonebookCapacity(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimGetSimPhonebookCapacity, TransactionIRadioSimGetSimPhonebookCapacity)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimGetSimPhonebookCapacity, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -751,6 +695,14 @@ func (p *RadioSimProxy) GetSimPhonebookRecords(
 	ctx context.Context,
 	serial int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimGetSimPhonebookRecords, binder.MethodMetadata{Code: TransactionIRadioSimGetSimPhonebookRecords, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioSim+"."+MethodIRadioSimGetSimPhonebookRecords, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioSim+"."+MethodIRadioSimGetSimPhonebookRecords, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -758,19 +710,13 @@ func (p *RadioSimProxy) GetSimPhonebookRecords(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioSim)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioSim, MethodIRadioSimGetSimPhonebookRecords)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(serial)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioSim+"."+MethodIRadioSimGetSimPhonebookRecords, _di, _err)
 				}
 			case 0:
@@ -778,13 +724,7 @@ func (p *RadioSimProxy) GetSimPhonebookRecords(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimGetSimPhonebookRecords, TransactionIRadioSimGetSimPhonebookRecords)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimGetSimPhonebookRecords, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -801,6 +741,14 @@ func (p *RadioSimProxy) IccCloseLogicalChannel(
 	serial int32,
 	channelId int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimIccCloseLogicalChannel, binder.MethodMetadata{Code: TransactionIRadioSimIccCloseLogicalChannel, Signature: []string{"I", "I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioSim+"."+MethodIRadioSimIccCloseLogicalChannel, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioSim+"."+MethodIRadioSimIccCloseLogicalChannel, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -808,21 +756,14 @@ func (p *RadioSimProxy) IccCloseLogicalChannel(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioSim)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioSim, MethodIRadioSimIccCloseLogicalChannel)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(serial)
 		_data.WriteInt32(channelId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioSim+"."+MethodIRadioSimIccCloseLogicalChannel, _di, _err)
 				}
 			case 0:
@@ -832,13 +773,7 @@ func (p *RadioSimProxy) IccCloseLogicalChannel(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimIccCloseLogicalChannel, TransactionIRadioSimIccCloseLogicalChannel)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimIccCloseLogicalChannel, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -855,6 +790,14 @@ func (p *RadioSimProxy) IccIoForApp(
 	serial int32,
 	iccIo IccIo,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimIccIoForApp, binder.MethodMetadata{Code: TransactionIRadioSimIccIoForApp, Signature: []string{"I", "Landroid/hardware/radio/sim/IccIo;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioSim+"."+MethodIRadioSimIccIoForApp, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/hardware/radio/sim/IccIo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioSim+"."+MethodIRadioSimIccIoForApp, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -862,24 +805,17 @@ func (p *RadioSimProxy) IccIoForApp(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioSim)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioSim, MethodIRadioSimIccIoForApp)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/hardware/radio/sim/IccIo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(serial)
 		_data.WriteInt32(1)
 		if _err := iccIo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioSim+"."+MethodIRadioSimIccIoForApp, _di, _err)
 				}
 			case 0:
@@ -892,13 +828,7 @@ func (p *RadioSimProxy) IccIoForApp(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimIccIoForApp, TransactionIRadioSimIccIoForApp)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimIccIoForApp, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -916,6 +846,14 @@ func (p *RadioSimProxy) IccOpenLogicalChannel(
 	aid string,
 	p2 int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimIccOpenLogicalChannel, binder.MethodMetadata{Code: TransactionIRadioSimIccOpenLogicalChannel, Signature: []string{"I", "Ljava/lang/String;", "I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioSim+"."+MethodIRadioSimIccOpenLogicalChannel, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioSim+"."+MethodIRadioSimIccOpenLogicalChannel, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -923,23 +861,15 @@ func (p *RadioSimProxy) IccOpenLogicalChannel(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioSim)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioSim, MethodIRadioSimIccOpenLogicalChannel)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(serial)
 		_data.WriteString16(aid)
 		_data.WriteInt32(p2)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioSim+"."+MethodIRadioSimIccOpenLogicalChannel, _di, _err)
 				}
 			case 0:
@@ -951,13 +881,7 @@ func (p *RadioSimProxy) IccOpenLogicalChannel(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimIccOpenLogicalChannel, TransactionIRadioSimIccOpenLogicalChannel)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimIccOpenLogicalChannel, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -974,6 +898,14 @@ func (p *RadioSimProxy) IccTransmitApduBasicChannel(
 	serial int32,
 	message SimApdu,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimIccTransmitApduBasicChannel, binder.MethodMetadata{Code: TransactionIRadioSimIccTransmitApduBasicChannel, Signature: []string{"I", "Landroid/hardware/radio/sim/SimApdu;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioSim+"."+MethodIRadioSimIccTransmitApduBasicChannel, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/hardware/radio/sim/SimApdu;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioSim+"."+MethodIRadioSimIccTransmitApduBasicChannel, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -981,24 +913,17 @@ func (p *RadioSimProxy) IccTransmitApduBasicChannel(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioSim)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioSim, MethodIRadioSimIccTransmitApduBasicChannel)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/hardware/radio/sim/SimApdu;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(serial)
 		_data.WriteInt32(1)
 		if _err := message.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioSim+"."+MethodIRadioSimIccTransmitApduBasicChannel, _di, _err)
 				}
 			case 0:
@@ -1011,13 +936,7 @@ func (p *RadioSimProxy) IccTransmitApduBasicChannel(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimIccTransmitApduBasicChannel, TransactionIRadioSimIccTransmitApduBasicChannel)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimIccTransmitApduBasicChannel, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1034,6 +953,14 @@ func (p *RadioSimProxy) IccTransmitApduLogicalChannel(
 	serial int32,
 	message SimApdu,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimIccTransmitApduLogicalChannel, binder.MethodMetadata{Code: TransactionIRadioSimIccTransmitApduLogicalChannel, Signature: []string{"I", "Landroid/hardware/radio/sim/SimApdu;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioSim+"."+MethodIRadioSimIccTransmitApduLogicalChannel, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/hardware/radio/sim/SimApdu;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioSim+"."+MethodIRadioSimIccTransmitApduLogicalChannel, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1041,24 +968,17 @@ func (p *RadioSimProxy) IccTransmitApduLogicalChannel(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioSim)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioSim, MethodIRadioSimIccTransmitApduLogicalChannel)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/hardware/radio/sim/SimApdu;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(serial)
 		_data.WriteInt32(1)
 		if _err := message.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioSim+"."+MethodIRadioSimIccTransmitApduLogicalChannel, _di, _err)
 				}
 			case 0:
@@ -1071,13 +991,7 @@ func (p *RadioSimProxy) IccTransmitApduLogicalChannel(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimIccTransmitApduLogicalChannel, TransactionIRadioSimIccTransmitApduLogicalChannel)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimIccTransmitApduLogicalChannel, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1093,6 +1007,14 @@ func (p *RadioSimProxy) ReportStkServiceIsRunning(
 	ctx context.Context,
 	serial int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimReportStkServiceIsRunning, binder.MethodMetadata{Code: TransactionIRadioSimReportStkServiceIsRunning, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioSim+"."+MethodIRadioSimReportStkServiceIsRunning, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioSim+"."+MethodIRadioSimReportStkServiceIsRunning, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1100,19 +1022,13 @@ func (p *RadioSimProxy) ReportStkServiceIsRunning(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioSim)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioSim, MethodIRadioSimReportStkServiceIsRunning)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(serial)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioSim+"."+MethodIRadioSimReportStkServiceIsRunning, _di, _err)
 				}
 			case 0:
@@ -1120,13 +1036,7 @@ func (p *RadioSimProxy) ReportStkServiceIsRunning(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimReportStkServiceIsRunning, TransactionIRadioSimReportStkServiceIsRunning)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimReportStkServiceIsRunning, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1145,6 +1055,14 @@ func (p *RadioSimProxy) RequestIccSimAuthentication(
 	authData string,
 	aid string,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimRequestIccSimAuthentication, binder.MethodMetadata{Code: TransactionIRadioSimRequestIccSimAuthentication, Signature: []string{"I", "I", "Ljava/lang/String;", "Ljava/lang/String;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioSim+"."+MethodIRadioSimRequestIccSimAuthentication, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioSim+"."+MethodIRadioSimRequestIccSimAuthentication, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1152,25 +1070,16 @@ func (p *RadioSimProxy) RequestIccSimAuthentication(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioSim)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioSim, MethodIRadioSimRequestIccSimAuthentication)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(serial)
 		_data.WriteInt32(authContext)
 		_data.WriteString16(authData)
 		_data.WriteString16(aid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioSim+"."+MethodIRadioSimRequestIccSimAuthentication, _di, _err)
 				}
 			case 0:
@@ -1184,13 +1093,7 @@ func (p *RadioSimProxy) RequestIccSimAuthentication(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimRequestIccSimAuthentication, TransactionIRadioSimRequestIccSimAuthentication)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimRequestIccSimAuthentication, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1205,6 +1108,14 @@ func (p *RadioSimProxy) RequestIccSimAuthentication(
 func (p *RadioSimProxy) ResponseAcknowledgement(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimResponseAcknowledgement, binder.MethodMetadata{Code: TransactionIRadioSimResponseAcknowledgement, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioSim+"."+MethodIRadioSimResponseAcknowledgement, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioSim+"."+MethodIRadioSimResponseAcknowledgement, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1212,13 +1123,18 @@ func (p *RadioSimProxy) ResponseAcknowledgement(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioSim)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimResponseAcknowledgement, TransactionIRadioSimResponseAcknowledgement)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimResponseAcknowledgement, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioSim+"."+MethodIRadioSimResponseAcknowledgement, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1235,6 +1151,14 @@ func (p *RadioSimProxy) SendEnvelope(
 	serial int32,
 	contents string,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSendEnvelope, binder.MethodMetadata{Code: TransactionIRadioSimSendEnvelope, Signature: []string{"I", "Ljava/lang/String;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioSim+"."+MethodIRadioSimSendEnvelope, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioSim+"."+MethodIRadioSimSendEnvelope, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1242,21 +1166,14 @@ func (p *RadioSimProxy) SendEnvelope(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioSim)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioSim, MethodIRadioSimSendEnvelope)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(serial)
 		_data.WriteString16(contents)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioSim+"."+MethodIRadioSimSendEnvelope, _di, _err)
 				}
 			case 0:
@@ -1266,13 +1183,7 @@ func (p *RadioSimProxy) SendEnvelope(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSendEnvelope, TransactionIRadioSimSendEnvelope)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimSendEnvelope, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1289,6 +1200,14 @@ func (p *RadioSimProxy) SendEnvelopeWithStatus(
 	serial int32,
 	contents string,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSendEnvelopeWithStatus, binder.MethodMetadata{Code: TransactionIRadioSimSendEnvelopeWithStatus, Signature: []string{"I", "Ljava/lang/String;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioSim+"."+MethodIRadioSimSendEnvelopeWithStatus, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioSim+"."+MethodIRadioSimSendEnvelopeWithStatus, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1296,21 +1215,14 @@ func (p *RadioSimProxy) SendEnvelopeWithStatus(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioSim)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioSim, MethodIRadioSimSendEnvelopeWithStatus)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(serial)
 		_data.WriteString16(contents)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioSim+"."+MethodIRadioSimSendEnvelopeWithStatus, _di, _err)
 				}
 			case 0:
@@ -1320,13 +1232,7 @@ func (p *RadioSimProxy) SendEnvelopeWithStatus(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSendEnvelopeWithStatus, TransactionIRadioSimSendEnvelopeWithStatus)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimSendEnvelopeWithStatus, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1343,6 +1249,14 @@ func (p *RadioSimProxy) SendTerminalResponseToSim(
 	serial int32,
 	contents string,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSendTerminalResponseToSim, binder.MethodMetadata{Code: TransactionIRadioSimSendTerminalResponseToSim, Signature: []string{"I", "Ljava/lang/String;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioSim+"."+MethodIRadioSimSendTerminalResponseToSim, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioSim+"."+MethodIRadioSimSendTerminalResponseToSim, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1350,21 +1264,14 @@ func (p *RadioSimProxy) SendTerminalResponseToSim(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioSim)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioSim, MethodIRadioSimSendTerminalResponseToSim)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(serial)
 		_data.WriteString16(contents)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioSim+"."+MethodIRadioSimSendTerminalResponseToSim, _di, _err)
 				}
 			case 0:
@@ -1374,13 +1281,7 @@ func (p *RadioSimProxy) SendTerminalResponseToSim(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSendTerminalResponseToSim, TransactionIRadioSimSendTerminalResponseToSim)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimSendTerminalResponseToSim, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1398,6 +1299,14 @@ func (p *RadioSimProxy) SetAllowedCarriers(
 	carriers CarrierRestrictions,
 	multiSimPolicy SimLockMultiSimPolicy,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSetAllowedCarriers, binder.MethodMetadata{Code: TransactionIRadioSimSetAllowedCarriers, Signature: []string{"I", "Landroid/hardware/radio/sim/CarrierRestrictions;", "I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioSim+"."+MethodIRadioSimSetAllowedCarriers, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/hardware/radio/sim/CarrierRestrictions;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioSim+"."+MethodIRadioSimSetAllowedCarriers, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1405,14 +1314,7 @@ func (p *RadioSimProxy) SetAllowedCarriers(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioSim)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioSim, MethodIRadioSimSetAllowedCarriers)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/hardware/radio/sim/CarrierRestrictions;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(serial)
 		_data.WriteInt32(1)
 		if _err := carriers.MarshalParcel(ctx, _data); _err != nil {
@@ -1420,11 +1322,10 @@ func (p *RadioSimProxy) SetAllowedCarriers(
 		}
 		_data.WriteInt32(int32(multiSimPolicy))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioSim+"."+MethodIRadioSimSetAllowedCarriers, _di, _err)
 				}
 			case 0:
@@ -1439,13 +1340,7 @@ func (p *RadioSimProxy) SetAllowedCarriers(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSetAllowedCarriers, TransactionIRadioSimSetAllowedCarriers)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimSetAllowedCarriers, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1462,6 +1357,14 @@ func (p *RadioSimProxy) SetCarrierInfoForImsiEncryption(
 	serial int32,
 	imsiEncryptionInfo ImsiEncryptionInfo,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSetCarrierInfoForImsiEncryption, binder.MethodMetadata{Code: TransactionIRadioSimSetCarrierInfoForImsiEncryption, Signature: []string{"I", "Landroid/hardware/radio/sim/ImsiEncryptionInfo;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioSim+"."+MethodIRadioSimSetCarrierInfoForImsiEncryption, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/hardware/radio/sim/ImsiEncryptionInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioSim+"."+MethodIRadioSimSetCarrierInfoForImsiEncryption, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1469,24 +1372,17 @@ func (p *RadioSimProxy) SetCarrierInfoForImsiEncryption(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioSim)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioSim, MethodIRadioSimSetCarrierInfoForImsiEncryption)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/hardware/radio/sim/ImsiEncryptionInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(serial)
 		_data.WriteInt32(1)
 		if _err := imsiEncryptionInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioSim+"."+MethodIRadioSimSetCarrierInfoForImsiEncryption, _di, _err)
 				}
 			case 0:
@@ -1499,13 +1395,7 @@ func (p *RadioSimProxy) SetCarrierInfoForImsiEncryption(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSetCarrierInfoForImsiEncryption, TransactionIRadioSimSetCarrierInfoForImsiEncryption)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimSetCarrierInfoForImsiEncryption, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1522,6 +1412,14 @@ func (p *RadioSimProxy) SetCdmaSubscriptionSource(
 	serial int32,
 	cdmaSub CdmaSubscriptionSource,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSetCdmaSubscriptionSource, binder.MethodMetadata{Code: TransactionIRadioSimSetCdmaSubscriptionSource, Signature: []string{"I", "I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioSim+"."+MethodIRadioSimSetCdmaSubscriptionSource, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioSim+"."+MethodIRadioSimSetCdmaSubscriptionSource, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1529,21 +1427,14 @@ func (p *RadioSimProxy) SetCdmaSubscriptionSource(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioSim)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioSim, MethodIRadioSimSetCdmaSubscriptionSource)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(serial)
 		_data.WriteInt32(int32(cdmaSub))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioSim+"."+MethodIRadioSimSetCdmaSubscriptionSource, _di, _err)
 				}
 			case 0:
@@ -1553,13 +1444,7 @@ func (p *RadioSimProxy) SetCdmaSubscriptionSource(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSetCdmaSubscriptionSource, TransactionIRadioSimSetCdmaSubscriptionSource)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimSetCdmaSubscriptionSource, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1580,6 +1465,14 @@ func (p *RadioSimProxy) SetFacilityLockForApp(
 	serviceClass int32,
 	appId string,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSetFacilityLockForApp, binder.MethodMetadata{Code: TransactionIRadioSimSetFacilityLockForApp, Signature: []string{"I", "Ljava/lang/String;", "Z", "Ljava/lang/String;", "I", "Ljava/lang/String;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioSim+"."+MethodIRadioSimSetFacilityLockForApp, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Z", "Ljava/lang/String;", "I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioSim+"."+MethodIRadioSimSetFacilityLockForApp, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1587,17 +1480,7 @@ func (p *RadioSimProxy) SetFacilityLockForApp(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioSim)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioSim, MethodIRadioSimSetFacilityLockForApp)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-		"Z",
-		"Ljava/lang/String;",
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(serial)
 		_data.WriteString16(facility)
 		_data.WriteBool(lockState)
@@ -1605,11 +1488,10 @@ func (p *RadioSimProxy) SetFacilityLockForApp(
 		_data.WriteInt32(serviceClass)
 		_data.WriteString16(appId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioSim+"."+MethodIRadioSimSetFacilityLockForApp, _di, _err)
 				}
 			case 0:
@@ -1627,13 +1509,7 @@ func (p *RadioSimProxy) SetFacilityLockForApp(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSetFacilityLockForApp, TransactionIRadioSimSetFacilityLockForApp)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimSetFacilityLockForApp, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1650,25 +1526,27 @@ func (p *RadioSimProxy) SetResponseFunctions(
 	radioSimResponse IRadioSimResponse,
 	radioSimIndication IRadioSimIndication,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSetResponseFunctions, binder.MethodMetadata{Code: TransactionIRadioSimSetResponseFunctions, Signature: []string{"Landroid/hardware/radio/sim/IRadioSimResponse;", "Landroid/hardware/radio/sim/IRadioSimIndication;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioSim+"."+MethodIRadioSimSetResponseFunctions, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/radio/sim/IRadioSimResponse;", "Landroid/hardware/radio/sim/IRadioSimIndication;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioSim+"."+MethodIRadioSimSetResponseFunctions, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRadioSim+"."+MethodIRadioSimSetResponseFunctions, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRadioSim)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioSim, MethodIRadioSimSetResponseFunctions)
-	_compiledDescs := []string{
-		"Landroid/hardware/radio/sim/IRadioSimResponse;",
-		"Landroid/hardware/radio/sim/IRadioSimIndication;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(radioSimResponse), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -1676,11 +1554,10 @@ func (p *RadioSimProxy) SetResponseFunctions(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioSim+"."+MethodIRadioSimSetResponseFunctions, _di, _err)
 				}
 			case 0:
@@ -1694,13 +1571,7 @@ func (p *RadioSimProxy) SetResponseFunctions(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSetResponseFunctions, TransactionIRadioSimSetResponseFunctions)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimSetResponseFunctions, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1717,6 +1588,14 @@ func (p *RadioSimProxy) SetSimCardPower(
 	serial int32,
 	powerUp CardPowerState,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSetSimCardPower, binder.MethodMetadata{Code: TransactionIRadioSimSetSimCardPower, Signature: []string{"I", "I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioSim+"."+MethodIRadioSimSetSimCardPower, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioSim+"."+MethodIRadioSimSetSimCardPower, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1724,21 +1603,14 @@ func (p *RadioSimProxy) SetSimCardPower(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioSim)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioSim, MethodIRadioSimSetSimCardPower)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(serial)
 		_data.WriteInt32(int32(powerUp))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioSim+"."+MethodIRadioSimSetSimCardPower, _di, _err)
 				}
 			case 0:
@@ -1748,13 +1620,7 @@ func (p *RadioSimProxy) SetSimCardPower(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSetSimCardPower, TransactionIRadioSimSetSimCardPower)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimSetSimCardPower, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1771,6 +1637,14 @@ func (p *RadioSimProxy) SetUiccSubscription(
 	serial int32,
 	uiccSub SelectUiccSub,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSetUiccSubscription, binder.MethodMetadata{Code: TransactionIRadioSimSetUiccSubscription, Signature: []string{"I", "Landroid/hardware/radio/sim/SelectUiccSub;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioSim+"."+MethodIRadioSimSetUiccSubscription, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/hardware/radio/sim/SelectUiccSub;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioSim+"."+MethodIRadioSimSetUiccSubscription, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1778,24 +1652,17 @@ func (p *RadioSimProxy) SetUiccSubscription(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioSim)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioSim, MethodIRadioSimSetUiccSubscription)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/hardware/radio/sim/SelectUiccSub;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(serial)
 		_data.WriteInt32(1)
 		if _err := uiccSub.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioSim+"."+MethodIRadioSimSetUiccSubscription, _di, _err)
 				}
 			case 0:
@@ -1808,13 +1675,7 @@ func (p *RadioSimProxy) SetUiccSubscription(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSetUiccSubscription, TransactionIRadioSimSetUiccSubscription)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimSetUiccSubscription, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1832,6 +1693,14 @@ func (p *RadioSimProxy) SupplyIccPin2ForApp(
 	pin2 string,
 	aid string,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSupplyIccPin2ForApp, binder.MethodMetadata{Code: TransactionIRadioSimSupplyIccPin2ForApp, Signature: []string{"I", "Ljava/lang/String;", "Ljava/lang/String;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioSim+"."+MethodIRadioSimSupplyIccPin2ForApp, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioSim+"."+MethodIRadioSimSupplyIccPin2ForApp, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1839,23 +1708,15 @@ func (p *RadioSimProxy) SupplyIccPin2ForApp(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioSim)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioSim, MethodIRadioSimSupplyIccPin2ForApp)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(serial)
 		_data.WriteString16(pin2)
 		_data.WriteString16(aid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioSim+"."+MethodIRadioSimSupplyIccPin2ForApp, _di, _err)
 				}
 			case 0:
@@ -1867,13 +1728,7 @@ func (p *RadioSimProxy) SupplyIccPin2ForApp(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSupplyIccPin2ForApp, TransactionIRadioSimSupplyIccPin2ForApp)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimSupplyIccPin2ForApp, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1891,6 +1746,14 @@ func (p *RadioSimProxy) SupplyIccPinForApp(
 	pin string,
 	aid string,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSupplyIccPinForApp, binder.MethodMetadata{Code: TransactionIRadioSimSupplyIccPinForApp, Signature: []string{"I", "Ljava/lang/String;", "Ljava/lang/String;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioSim+"."+MethodIRadioSimSupplyIccPinForApp, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioSim+"."+MethodIRadioSimSupplyIccPinForApp, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1898,23 +1761,15 @@ func (p *RadioSimProxy) SupplyIccPinForApp(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioSim)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioSim, MethodIRadioSimSupplyIccPinForApp)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(serial)
 		_data.WriteString16(pin)
 		_data.WriteString16(aid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioSim+"."+MethodIRadioSimSupplyIccPinForApp, _di, _err)
 				}
 			case 0:
@@ -1926,13 +1781,7 @@ func (p *RadioSimProxy) SupplyIccPinForApp(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSupplyIccPinForApp, TransactionIRadioSimSupplyIccPinForApp)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimSupplyIccPinForApp, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1951,6 +1800,14 @@ func (p *RadioSimProxy) SupplyIccPuk2ForApp(
 	pin2 string,
 	aid string,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSupplyIccPuk2ForApp, binder.MethodMetadata{Code: TransactionIRadioSimSupplyIccPuk2ForApp, Signature: []string{"I", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioSim+"."+MethodIRadioSimSupplyIccPuk2ForApp, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioSim+"."+MethodIRadioSimSupplyIccPuk2ForApp, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1958,25 +1815,16 @@ func (p *RadioSimProxy) SupplyIccPuk2ForApp(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioSim)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioSim, MethodIRadioSimSupplyIccPuk2ForApp)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(serial)
 		_data.WriteString16(puk2)
 		_data.WriteString16(pin2)
 		_data.WriteString16(aid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioSim+"."+MethodIRadioSimSupplyIccPuk2ForApp, _di, _err)
 				}
 			case 0:
@@ -1990,13 +1838,7 @@ func (p *RadioSimProxy) SupplyIccPuk2ForApp(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSupplyIccPuk2ForApp, TransactionIRadioSimSupplyIccPuk2ForApp)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimSupplyIccPuk2ForApp, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2015,6 +1857,14 @@ func (p *RadioSimProxy) SupplyIccPukForApp(
 	pin string,
 	aid string,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSupplyIccPukForApp, binder.MethodMetadata{Code: TransactionIRadioSimSupplyIccPukForApp, Signature: []string{"I", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioSim+"."+MethodIRadioSimSupplyIccPukForApp, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioSim+"."+MethodIRadioSimSupplyIccPukForApp, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2022,25 +1872,16 @@ func (p *RadioSimProxy) SupplyIccPukForApp(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioSim)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioSim, MethodIRadioSimSupplyIccPukForApp)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(serial)
 		_data.WriteString16(puk)
 		_data.WriteString16(pin)
 		_data.WriteString16(aid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioSim+"."+MethodIRadioSimSupplyIccPukForApp, _di, _err)
 				}
 			case 0:
@@ -2054,13 +1895,7 @@ func (p *RadioSimProxy) SupplyIccPukForApp(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSupplyIccPukForApp, TransactionIRadioSimSupplyIccPukForApp)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimSupplyIccPukForApp, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2078,6 +1913,14 @@ func (p *RadioSimProxy) SupplySimDepersonalization(
 	persoType PersoSubstate,
 	controlKey string,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSupplySimDepersonalization, binder.MethodMetadata{Code: TransactionIRadioSimSupplySimDepersonalization, Signature: []string{"I", "I", "Ljava/lang/String;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioSim+"."+MethodIRadioSimSupplySimDepersonalization, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioSim+"."+MethodIRadioSimSupplySimDepersonalization, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2085,23 +1928,15 @@ func (p *RadioSimProxy) SupplySimDepersonalization(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioSim)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioSim, MethodIRadioSimSupplySimDepersonalization)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(serial)
 		_data.WriteInt32(int32(persoType))
 		_data.WriteString16(controlKey)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioSim+"."+MethodIRadioSimSupplySimDepersonalization, _di, _err)
 				}
 			case 0:
@@ -2113,13 +1948,7 @@ func (p *RadioSimProxy) SupplySimDepersonalization(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimSupplySimDepersonalization, TransactionIRadioSimSupplySimDepersonalization)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimSupplySimDepersonalization, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2136,6 +1965,14 @@ func (p *RadioSimProxy) UpdateSimPhonebookRecords(
 	serial int32,
 	recordInfo PhonebookRecordInfo,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimUpdateSimPhonebookRecords, binder.MethodMetadata{Code: TransactionIRadioSimUpdateSimPhonebookRecords, Signature: []string{"I", "Landroid/hardware/radio/sim/PhonebookRecordInfo;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioSim+"."+MethodIRadioSimUpdateSimPhonebookRecords, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/hardware/radio/sim/PhonebookRecordInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioSim+"."+MethodIRadioSimUpdateSimPhonebookRecords, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2143,24 +1980,17 @@ func (p *RadioSimProxy) UpdateSimPhonebookRecords(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioSim)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioSim, MethodIRadioSimUpdateSimPhonebookRecords)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/hardware/radio/sim/PhonebookRecordInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(serial)
 		_data.WriteInt32(1)
 		if _err := recordInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioSim+"."+MethodIRadioSimUpdateSimPhonebookRecords, _di, _err)
 				}
 			case 0:
@@ -2173,13 +2003,7 @@ func (p *RadioSimProxy) UpdateSimPhonebookRecords(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimUpdateSimPhonebookRecords, TransactionIRadioSimUpdateSimPhonebookRecords)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimUpdateSimPhonebookRecords, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2196,6 +2020,14 @@ func (p *RadioSimProxy) IccCloseLogicalChannelWithSessionInfo(
 	serial int32,
 	sessionInfo SessionInfo,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimIccCloseLogicalChannelWithSessionInfo, binder.MethodMetadata{Code: TransactionIRadioSimIccCloseLogicalChannelWithSessionInfo, Signature: []string{"I", "Landroid/hardware/radio/sim/SessionInfo;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRadioSim+"."+MethodIRadioSimIccCloseLogicalChannelWithSessionInfo, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/hardware/radio/sim/SessionInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRadioSim+"."+MethodIRadioSimIccCloseLogicalChannelWithSessionInfo, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2203,24 +2035,17 @@ func (p *RadioSimProxy) IccCloseLogicalChannelWithSessionInfo(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRadioSim)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioSim, MethodIRadioSimIccCloseLogicalChannelWithSessionInfo)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/hardware/radio/sim/SessionInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(serial)
 		_data.WriteInt32(1)
 		if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRadioSim+"."+MethodIRadioSimIccCloseLogicalChannelWithSessionInfo, _di, _err)
 				}
 			case 0:
@@ -2233,13 +2058,7 @@ func (p *RadioSimProxy) IccCloseLogicalChannelWithSessionInfo(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIRadioSim, MethodIRadioSimIccCloseLogicalChannelWithSessionInfo, TransactionIRadioSimIccCloseLogicalChannelWithSessionInfo)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRadioSim, MethodIRadioSimIccCloseLogicalChannelWithSessionInfo, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2259,9 +2078,103 @@ type RadioSimStub struct {
 }
 
 var _ binder.TransactionReceiver = (*RadioSimStub)(nil)
+var _ binder.MethodResolver = (*RadioSimStub)(nil)
 
 func (s *RadioSimStub) Descriptor() string {
 	return DescriptorIRadioSim
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*RadioSimStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIRadioSim {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIRadioSim, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIRadioSimAreUiccApplicationsEnabled:
+		return binder.MethodMetadata{Code: TransactionIRadioSimAreUiccApplicationsEnabled, Signature: []string{"I"}}, nil
+	case MethodIRadioSimChangeIccPin2ForApp:
+		return binder.MethodMetadata{Code: TransactionIRadioSimChangeIccPin2ForApp, Signature: []string{"I", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIRadioSimChangeIccPinForApp:
+		return binder.MethodMetadata{Code: TransactionIRadioSimChangeIccPinForApp, Signature: []string{"I", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIRadioSimEnableUiccApplications:
+		return binder.MethodMetadata{Code: TransactionIRadioSimEnableUiccApplications, Signature: []string{"I", "Z"}}, nil
+	case MethodIRadioSimGetAllowedCarriers:
+		return binder.MethodMetadata{Code: TransactionIRadioSimGetAllowedCarriers, Signature: []string{"I"}}, nil
+	case MethodIRadioSimGetCdmaSubscription:
+		return binder.MethodMetadata{Code: TransactionIRadioSimGetCdmaSubscription, Signature: []string{"I"}}, nil
+	case MethodIRadioSimGetCdmaSubscriptionSource:
+		return binder.MethodMetadata{Code: TransactionIRadioSimGetCdmaSubscriptionSource, Signature: []string{"I"}}, nil
+	case MethodIRadioSimGetFacilityLockForApp:
+		return binder.MethodMetadata{Code: TransactionIRadioSimGetFacilityLockForApp, Signature: []string{"I", "Ljava/lang/String;", "Ljava/lang/String;", "I", "Ljava/lang/String;"}}, nil
+	case MethodIRadioSimGetIccCardStatus:
+		return binder.MethodMetadata{Code: TransactionIRadioSimGetIccCardStatus, Signature: []string{"I"}}, nil
+	case MethodIRadioSimGetImsiForApp:
+		return binder.MethodMetadata{Code: TransactionIRadioSimGetImsiForApp, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodIRadioSimGetSimPhonebookCapacity:
+		return binder.MethodMetadata{Code: TransactionIRadioSimGetSimPhonebookCapacity, Signature: []string{"I"}}, nil
+	case MethodIRadioSimGetSimPhonebookRecords:
+		return binder.MethodMetadata{Code: TransactionIRadioSimGetSimPhonebookRecords, Signature: []string{"I"}}, nil
+	case MethodIRadioSimIccCloseLogicalChannel:
+		return binder.MethodMetadata{Code: TransactionIRadioSimIccCloseLogicalChannel, Signature: []string{"I", "I"}}, nil
+	case MethodIRadioSimIccIoForApp:
+		return binder.MethodMetadata{Code: TransactionIRadioSimIccIoForApp, Signature: []string{"I", "Landroid/hardware/radio/sim/IccIo;"}}, nil
+	case MethodIRadioSimIccOpenLogicalChannel:
+		return binder.MethodMetadata{Code: TransactionIRadioSimIccOpenLogicalChannel, Signature: []string{"I", "Ljava/lang/String;", "I"}}, nil
+	case MethodIRadioSimIccTransmitApduBasicChannel:
+		return binder.MethodMetadata{Code: TransactionIRadioSimIccTransmitApduBasicChannel, Signature: []string{"I", "Landroid/hardware/radio/sim/SimApdu;"}}, nil
+	case MethodIRadioSimIccTransmitApduLogicalChannel:
+		return binder.MethodMetadata{Code: TransactionIRadioSimIccTransmitApduLogicalChannel, Signature: []string{"I", "Landroid/hardware/radio/sim/SimApdu;"}}, nil
+	case MethodIRadioSimReportStkServiceIsRunning:
+		return binder.MethodMetadata{Code: TransactionIRadioSimReportStkServiceIsRunning, Signature: []string{"I"}}, nil
+	case MethodIRadioSimRequestIccSimAuthentication:
+		return binder.MethodMetadata{Code: TransactionIRadioSimRequestIccSimAuthentication, Signature: []string{"I", "I", "Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIRadioSimResponseAcknowledgement:
+		return binder.MethodMetadata{Code: TransactionIRadioSimResponseAcknowledgement, Signature: []string{}}, nil
+	case MethodIRadioSimSendEnvelope:
+		return binder.MethodMetadata{Code: TransactionIRadioSimSendEnvelope, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodIRadioSimSendEnvelopeWithStatus:
+		return binder.MethodMetadata{Code: TransactionIRadioSimSendEnvelopeWithStatus, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodIRadioSimSendTerminalResponseToSim:
+		return binder.MethodMetadata{Code: TransactionIRadioSimSendTerminalResponseToSim, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodIRadioSimSetAllowedCarriers:
+		return binder.MethodMetadata{Code: TransactionIRadioSimSetAllowedCarriers, Signature: []string{"I", "Landroid/hardware/radio/sim/CarrierRestrictions;", "I"}}, nil
+	case MethodIRadioSimSetCarrierInfoForImsiEncryption:
+		return binder.MethodMetadata{Code: TransactionIRadioSimSetCarrierInfoForImsiEncryption, Signature: []string{"I", "Landroid/hardware/radio/sim/ImsiEncryptionInfo;"}}, nil
+	case MethodIRadioSimSetCdmaSubscriptionSource:
+		return binder.MethodMetadata{Code: TransactionIRadioSimSetCdmaSubscriptionSource, Signature: []string{"I", "I"}}, nil
+	case MethodIRadioSimSetFacilityLockForApp:
+		return binder.MethodMetadata{Code: TransactionIRadioSimSetFacilityLockForApp, Signature: []string{"I", "Ljava/lang/String;", "Z", "Ljava/lang/String;", "I", "Ljava/lang/String;"}}, nil
+	case MethodIRadioSimSetResponseFunctions:
+		return binder.MethodMetadata{Code: TransactionIRadioSimSetResponseFunctions, Signature: []string{"Landroid/hardware/radio/sim/IRadioSimResponse;", "Landroid/hardware/radio/sim/IRadioSimIndication;"}}, nil
+	case MethodIRadioSimSetSimCardPower:
+		return binder.MethodMetadata{Code: TransactionIRadioSimSetSimCardPower, Signature: []string{"I", "I"}}, nil
+	case MethodIRadioSimSetUiccSubscription:
+		return binder.MethodMetadata{Code: TransactionIRadioSimSetUiccSubscription, Signature: []string{"I", "Landroid/hardware/radio/sim/SelectUiccSub;"}}, nil
+	case MethodIRadioSimSupplyIccPin2ForApp:
+		return binder.MethodMetadata{Code: TransactionIRadioSimSupplyIccPin2ForApp, Signature: []string{"I", "Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIRadioSimSupplyIccPinForApp:
+		return binder.MethodMetadata{Code: TransactionIRadioSimSupplyIccPinForApp, Signature: []string{"I", "Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIRadioSimSupplyIccPuk2ForApp:
+		return binder.MethodMetadata{Code: TransactionIRadioSimSupplyIccPuk2ForApp, Signature: []string{"I", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIRadioSimSupplyIccPukForApp:
+		return binder.MethodMetadata{Code: TransactionIRadioSimSupplyIccPukForApp, Signature: []string{"I", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIRadioSimSupplySimDepersonalization:
+		return binder.MethodMetadata{Code: TransactionIRadioSimSupplySimDepersonalization, Signature: []string{"I", "I", "Ljava/lang/String;"}}, nil
+	case MethodIRadioSimUpdateSimPhonebookRecords:
+		return binder.MethodMetadata{Code: TransactionIRadioSimUpdateSimPhonebookRecords, Signature: []string{"I", "Landroid/hardware/radio/sim/PhonebookRecordInfo;"}}, nil
+	case MethodIRadioSimIccCloseLogicalChannelWithSessionInfo:
+		return binder.MethodMetadata{Code: TransactionIRadioSimIccCloseLogicalChannelWithSessionInfo, Signature: []string{"I", "Landroid/hardware/radio/sim/SessionInfo;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *RadioSimStub) OnTransaction(

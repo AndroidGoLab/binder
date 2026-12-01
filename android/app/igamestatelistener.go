@@ -45,6 +45,14 @@ func (p *GameStateListenerProxy) OnGameStateChanged(
 	packageName string,
 	state GameState,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIGameStateListener, MethodIGameStateListenerOnGameStateChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGameStateListener+"."+MethodIGameStateListenerOnGameStateChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/app/GameState;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGameStateListener+"."+MethodIGameStateListenerOnGameStateChanged, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -53,14 +61,7 @@ func (p *GameStateListenerProxy) OnGameStateChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGameStateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGameStateListener, MethodIGameStateListenerOnGameStateChanged)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/app/GameState;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
 		if _err := state.MarshalParcel(ctx, _data); _err != nil {
@@ -68,11 +69,10 @@ func (p *GameStateListenerProxy) OnGameStateChanged(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGameStateListener+"."+MethodIGameStateListenerOnGameStateChanged, _di, _err)
 				}
 			case 0:
@@ -87,13 +87,7 @@ func (p *GameStateListenerProxy) OnGameStateChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIGameStateListener, MethodIGameStateListenerOnGameStateChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGameStateListener, MethodIGameStateListenerOnGameStateChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -113,9 +107,31 @@ type GameStateListenerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*GameStateListenerStub)(nil)
+var _ binder.MethodResolver = (*GameStateListenerStub)(nil)
 
 func (s *GameStateListenerStub) Descriptor() string {
 	return DescriptorIGameStateListener
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*GameStateListenerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIGameStateListener {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIGameStateListener, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIGameStateListenerOnGameStateChanged:
+		return binder.MethodMetadata{Code: TransactionIGameStateListenerOnGameStateChanged, Signature: []string{"Ljava/lang/String;", "Landroid/app/GameState;", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *GameStateListenerStub) OnTransaction(

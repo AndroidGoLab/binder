@@ -44,6 +44,14 @@ func (p *TestServiceProxy) RepeatData(
 	ctx context.Context,
 	token bool,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITestService, MethodITestServiceRepeatData)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorITestService+"."+MethodITestServiceRepeatData, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorITestService+"."+MethodITestServiceRepeatData, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -51,19 +59,13 @@ func (p *TestServiceProxy) RepeatData(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITestService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITestService, MethodITestServiceRepeatData)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(token)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITestService+"."+MethodITestServiceRepeatData, _di, _err)
 				}
 			case 0:
@@ -71,13 +73,7 @@ func (p *TestServiceProxy) RepeatData(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITestService, MethodITestServiceRepeatData)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITestService, MethodITestServiceRepeatData, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -113,9 +109,31 @@ type TestServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*TestServiceStub)(nil)
+var _ binder.MethodResolver = (*TestServiceStub)(nil)
 
 func (s *TestServiceStub) Descriptor() string {
 	return DescriptorITestService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*TestServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorITestService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorITestService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodITestServiceRepeatData:
+		return binder.MethodMetadata{Code: TransactionITestServiceRepeatData, Signature: []string{"Z"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *TestServiceStub) OnTransaction(

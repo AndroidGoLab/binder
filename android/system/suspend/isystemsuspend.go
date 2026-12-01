@@ -45,33 +45,34 @@ func (p *SystemSuspendProxy) AcquireWakeLock(
 	type_ WakeLockType,
 	name string,
 ) (_result IWakeLock, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISystemSuspend, MethodISystemSuspendAcquireWakeLock, binder.MethodMetadata{Code: TransactionISystemSuspendAcquireWakeLock, Signature: []string{"I", "Ljava/lang/String;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISystemSuspend+"."+MethodISystemSuspendAcquireWakeLock, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISystemSuspend+"."+MethodISystemSuspendAcquireWakeLock, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISystemSuspend+"."+MethodISystemSuspendAcquireWakeLock, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISystemSuspend)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISystemSuspend, MethodISystemSuspendAcquireWakeLock)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(type_))
 		_data.WriteString16(name)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISystemSuspend+"."+MethodISystemSuspendAcquireWakeLock, _di, _err)
 				}
 			case 0:
@@ -81,13 +82,7 @@ func (p *SystemSuspendProxy) AcquireWakeLock(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISystemSuspend, MethodISystemSuspendAcquireWakeLock, TransactionISystemSuspendAcquireWakeLock)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISystemSuspend, MethodISystemSuspendAcquireWakeLock, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -134,9 +129,31 @@ type SystemSuspendStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SystemSuspendStub)(nil)
+var _ binder.MethodResolver = (*SystemSuspendStub)(nil)
 
 func (s *SystemSuspendStub) Descriptor() string {
 	return DescriptorISystemSuspend
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SystemSuspendStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISystemSuspend {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISystemSuspend, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISystemSuspendAcquireWakeLock:
+		return binder.MethodMetadata{Code: TransactionISystemSuspendAcquireWakeLock, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SystemSuspendStub) OnTransaction(

@@ -56,6 +56,14 @@ func (p *EArcProxy) SetEArcEnabled(
 	ctx context.Context,
 	enabled bool,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEArc, MethodIEArcSetEArcEnabled, binder.MethodMetadata{Code: TransactionIEArcSetEArcEnabled, Signature: []string{"Z"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIEArc+"."+MethodIEArcSetEArcEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIEArc+"."+MethodIEArcSetEArcEnabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -63,19 +71,13 @@ func (p *EArcProxy) SetEArcEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIEArc)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEArc, MethodIEArcSetEArcEnabled)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEArc+"."+MethodIEArcSetEArcEnabled, _di, _err)
 				}
 			case 0:
@@ -83,13 +85,7 @@ func (p *EArcProxy) SetEArcEnabled(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEArc, MethodIEArcSetEArcEnabled, TransactionIEArcSetEArcEnabled)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEArc, MethodIEArcSetEArcEnabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -115,6 +111,14 @@ func (p *EArcProxy) SetEArcEnabled(
 func (p *EArcProxy) IsEArcEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEArc, MethodIEArcIsEArcEnabled, binder.MethodMetadata{Code: TransactionIEArcIsEArcEnabled, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIEArc+"."+MethodIEArcIsEArcEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIEArc+"."+MethodIEArcIsEArcEnabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -122,13 +126,18 @@ func (p *EArcProxy) IsEArcEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIEArc)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEArc, MethodIEArcIsEArcEnabled, TransactionIEArcIsEArcEnabled)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEArc, MethodIEArcIsEArcEnabled, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEArc+"."+MethodIEArcIsEArcEnabled, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -160,33 +169,35 @@ func (p *EArcProxy) SetCallback(
 	ctx context.Context,
 	callback IEArcCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEArc, MethodIEArcSetCallback, binder.MethodMetadata{Code: TransactionIEArcSetCallback, Signature: []string{"Landroid/hardware/tv/hdmi/earc/IEArcCallback;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIEArc+"."+MethodIEArcSetCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/tv/hdmi/earc/IEArcCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIEArc+"."+MethodIEArcSetCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEArc+"."+MethodIEArcSetCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIEArc)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEArc, MethodIEArcSetCallback)
-	_compiledDescs := []string{
-		"Landroid/hardware/tv/hdmi/earc/IEArcCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEArc+"."+MethodIEArcSetCallback, _di, _err)
 				}
 			case 0:
@@ -196,13 +207,7 @@ func (p *EArcProxy) SetCallback(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEArc, MethodIEArcSetCallback, TransactionIEArcSetCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEArc, MethodIEArcSetCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -237,6 +242,14 @@ func (p *EArcProxy) GetState(
 	ctx context.Context,
 	portId int32,
 ) (_result IEArcStatus, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEArc, MethodIEArcGetState, binder.MethodMetadata{Code: TransactionIEArcGetState, Signature: []string{"I"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIEArc+"."+MethodIEArcGetState, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIEArc+"."+MethodIEArcGetState, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -244,19 +257,13 @@ func (p *EArcProxy) GetState(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIEArc)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEArc, MethodIEArcGetState)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(portId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEArc+"."+MethodIEArcGetState, _di, _err)
 				}
 			case 0:
@@ -264,13 +271,7 @@ func (p *EArcProxy) GetState(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEArc, MethodIEArcGetState, TransactionIEArcGetState)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEArc, MethodIEArcGetState, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -303,6 +304,14 @@ func (p *EArcProxy) GetLastReportedAudioCapabilities(
 	ctx context.Context,
 	portId int32,
 ) (_result []byte, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEArc, MethodIEArcGetLastReportedAudioCapabilities, binder.MethodMetadata{Code: TransactionIEArcGetLastReportedAudioCapabilities, Signature: []string{"I"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIEArc+"."+MethodIEArcGetLastReportedAudioCapabilities, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIEArc+"."+MethodIEArcGetLastReportedAudioCapabilities, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -310,19 +319,13 @@ func (p *EArcProxy) GetLastReportedAudioCapabilities(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIEArc)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEArc, MethodIEArcGetLastReportedAudioCapabilities)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(portId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEArc+"."+MethodIEArcGetLastReportedAudioCapabilities, _di, _err)
 				}
 			case 0:
@@ -330,13 +333,7 @@ func (p *EArcProxy) GetLastReportedAudioCapabilities(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEArc, MethodIEArcGetLastReportedAudioCapabilities, TransactionIEArcGetLastReportedAudioCapabilities)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEArc, MethodIEArcGetLastReportedAudioCapabilities, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -372,9 +369,39 @@ type EArcStub struct {
 }
 
 var _ binder.TransactionReceiver = (*EArcStub)(nil)
+var _ binder.MethodResolver = (*EArcStub)(nil)
 
 func (s *EArcStub) Descriptor() string {
 	return DescriptorIEArc
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*EArcStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIEArc {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIEArc, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIEArcSetEArcEnabled:
+		return binder.MethodMetadata{Code: TransactionIEArcSetEArcEnabled, Signature: []string{"Z"}}, nil
+	case MethodIEArcIsEArcEnabled:
+		return binder.MethodMetadata{Code: TransactionIEArcIsEArcEnabled, Signature: []string{}}, nil
+	case MethodIEArcSetCallback:
+		return binder.MethodMetadata{Code: TransactionIEArcSetCallback, Signature: []string{"Landroid/hardware/tv/hdmi/earc/IEArcCallback;"}}, nil
+	case MethodIEArcGetState:
+		return binder.MethodMetadata{Code: TransactionIEArcGetState, Signature: []string{"I"}}, nil
+	case MethodIEArcGetLastReportedAudioCapabilities:
+		return binder.MethodMetadata{Code: TransactionIEArcGetLastReportedAudioCapabilities, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *EArcStub) OnTransaction(

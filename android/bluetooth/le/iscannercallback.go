@@ -57,6 +57,14 @@ func (p *ScannerCallbackProxy) OnScannerRegistered(
 	status int32,
 	scannerId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIScannerCallback, MethodIScannerCallbackOnScannerRegistered)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIScannerCallback+"."+MethodIScannerCallbackOnScannerRegistered, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIScannerCallback+"."+MethodIScannerCallbackOnScannerRegistered, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -64,21 +72,14 @@ func (p *ScannerCallbackProxy) OnScannerRegistered(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIScannerCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIScannerCallback, MethodIScannerCallbackOnScannerRegistered)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(status)
 		_data.WriteInt32(scannerId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIScannerCallback+"."+MethodIScannerCallbackOnScannerRegistered, _di, _err)
 				}
 			case 0:
@@ -88,13 +89,7 @@ func (p *ScannerCallbackProxy) OnScannerRegistered(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIScannerCallback, MethodIScannerCallbackOnScannerRegistered)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIScannerCallback, MethodIScannerCallbackOnScannerRegistered, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -110,6 +105,14 @@ func (p *ScannerCallbackProxy) OnScanResult(
 	ctx context.Context,
 	scanResult ScanResult,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIScannerCallback, MethodIScannerCallbackOnScanResult)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIScannerCallback+"."+MethodIScannerCallbackOnScanResult, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/le/ScanResult;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIScannerCallback+"."+MethodIScannerCallbackOnScanResult, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -117,22 +120,16 @@ func (p *ScannerCallbackProxy) OnScanResult(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIScannerCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIScannerCallback, MethodIScannerCallbackOnScanResult)
-	_compiledDescs := []string{
-		"Landroid/bluetooth/le/ScanResult;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := scanResult.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIScannerCallback+"."+MethodIScannerCallbackOnScanResult, _di, _err)
 				}
 			case 0:
@@ -143,13 +140,7 @@ func (p *ScannerCallbackProxy) OnScanResult(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIScannerCallback, MethodIScannerCallbackOnScanResult)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIScannerCallback, MethodIScannerCallbackOnScanResult, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -165,6 +156,14 @@ func (p *ScannerCallbackProxy) OnBatchScanResults(
 	ctx context.Context,
 	batchResults []ScanResult,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIScannerCallback, MethodIScannerCallbackOnBatchScanResults)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIScannerCallback+"."+MethodIScannerCallbackOnBatchScanResults, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIScannerCallback+"."+MethodIScannerCallbackOnBatchScanResults, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -172,12 +171,7 @@ func (p *ScannerCallbackProxy) OnBatchScanResults(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIScannerCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIScannerCallback, MethodIScannerCallbackOnBatchScanResults)
-	_compiledDescs := []string{
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if batchResults == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -190,11 +184,10 @@ func (p *ScannerCallbackProxy) OnBatchScanResults(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIScannerCallback+"."+MethodIScannerCallbackOnBatchScanResults, _di, _err)
 				}
 			case 0:
@@ -212,13 +205,7 @@ func (p *ScannerCallbackProxy) OnBatchScanResults(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIScannerCallback, MethodIScannerCallbackOnBatchScanResults)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIScannerCallback, MethodIScannerCallbackOnBatchScanResults, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -235,6 +222,14 @@ func (p *ScannerCallbackProxy) OnFoundOrLost(
 	onFound bool,
 	scanResult ScanResult,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIScannerCallback, MethodIScannerCallbackOnFoundOrLost)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIScannerCallback+"."+MethodIScannerCallbackOnFoundOrLost, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "Landroid/bluetooth/le/ScanResult;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIScannerCallback+"."+MethodIScannerCallbackOnFoundOrLost, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -242,24 +237,17 @@ func (p *ScannerCallbackProxy) OnFoundOrLost(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIScannerCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIScannerCallback, MethodIScannerCallbackOnFoundOrLost)
-	_compiledDescs := []string{
-		"Z",
-		"Landroid/bluetooth/le/ScanResult;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(onFound)
 		_data.WriteInt32(1)
 		if _err := scanResult.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIScannerCallback+"."+MethodIScannerCallbackOnFoundOrLost, _di, _err)
 				}
 			case 0:
@@ -272,13 +260,7 @@ func (p *ScannerCallbackProxy) OnFoundOrLost(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIScannerCallback, MethodIScannerCallbackOnFoundOrLost)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIScannerCallback, MethodIScannerCallbackOnFoundOrLost, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -294,6 +276,14 @@ func (p *ScannerCallbackProxy) OnScanManagerErrorCallback(
 	ctx context.Context,
 	errorCode int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIScannerCallback, MethodIScannerCallbackOnScanManagerErrorCallback)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIScannerCallback+"."+MethodIScannerCallbackOnScanManagerErrorCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIScannerCallback+"."+MethodIScannerCallbackOnScanManagerErrorCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -301,19 +291,13 @@ func (p *ScannerCallbackProxy) OnScanManagerErrorCallback(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIScannerCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIScannerCallback, MethodIScannerCallbackOnScanManagerErrorCallback)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(errorCode)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIScannerCallback+"."+MethodIScannerCallbackOnScanManagerErrorCallback, _di, _err)
 				}
 			case 0:
@@ -321,13 +305,7 @@ func (p *ScannerCallbackProxy) OnScanManagerErrorCallback(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIScannerCallback, MethodIScannerCallbackOnScanManagerErrorCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIScannerCallback, MethodIScannerCallbackOnScanManagerErrorCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -347,9 +325,39 @@ type ScannerCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ScannerCallbackStub)(nil)
+var _ binder.MethodResolver = (*ScannerCallbackStub)(nil)
 
 func (s *ScannerCallbackStub) Descriptor() string {
 	return DescriptorIScannerCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ScannerCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIScannerCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIScannerCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIScannerCallbackOnScannerRegistered:
+		return binder.MethodMetadata{Code: TransactionIScannerCallbackOnScannerRegistered, Signature: []string{"I", "I"}}, nil
+	case MethodIScannerCallbackOnScanResult:
+		return binder.MethodMetadata{Code: TransactionIScannerCallbackOnScanResult, Signature: []string{"Landroid/bluetooth/le/ScanResult;"}}, nil
+	case MethodIScannerCallbackOnBatchScanResults:
+		return binder.MethodMetadata{Code: TransactionIScannerCallbackOnBatchScanResults, Signature: []string{"Ljava/util/List;"}}, nil
+	case MethodIScannerCallbackOnFoundOrLost:
+		return binder.MethodMetadata{Code: TransactionIScannerCallbackOnFoundOrLost, Signature: []string{"Z", "Landroid/bluetooth/le/ScanResult;"}}, nil
+	case MethodIScannerCallbackOnScanManagerErrorCallback:
+		return binder.MethodMetadata{Code: TransactionIScannerCallbackOnScanManagerErrorCallback, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ScannerCallbackStub) OnTransaction(

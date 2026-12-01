@@ -48,6 +48,14 @@ func (p *DomainSelectorProxy) ReselectDomain(
 	ctx context.Context,
 	attr androidTelephony.DomainSelectionServiceSelectionAttributes,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDomainSelector, MethodIDomainSelectorReselectDomain)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDomainSelector+"."+MethodIDomainSelectorReselectDomain, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/DomainSelectionService$SelectionAttributes;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDomainSelector+"."+MethodIDomainSelectorReselectDomain, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -55,22 +63,16 @@ func (p *DomainSelectorProxy) ReselectDomain(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDomainSelector)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDomainSelector, MethodIDomainSelectorReselectDomain)
-	_compiledDescs := []string{
-		"Landroid/telephony/DomainSelectionService$SelectionAttributes;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := attr.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDomainSelector+"."+MethodIDomainSelectorReselectDomain, _di, _err)
 				}
 			case 0:
@@ -81,13 +83,7 @@ func (p *DomainSelectorProxy) ReselectDomain(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDomainSelector, MethodIDomainSelectorReselectDomain)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDomainSelector, MethodIDomainSelectorReselectDomain, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -102,6 +98,14 @@ func (p *DomainSelectorProxy) ReselectDomain(
 func (p *DomainSelectorProxy) FinishSelection(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDomainSelector, MethodIDomainSelectorFinishSelection)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDomainSelector+"."+MethodIDomainSelectorFinishSelection, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDomainSelector+"."+MethodIDomainSelectorFinishSelection, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -109,13 +113,18 @@ func (p *DomainSelectorProxy) FinishSelection(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDomainSelector)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDomainSelector, MethodIDomainSelectorFinishSelection)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDomainSelector, MethodIDomainSelectorFinishSelection, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDomainSelector+"."+MethodIDomainSelectorFinishSelection, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -135,9 +144,33 @@ type DomainSelectorStub struct {
 }
 
 var _ binder.TransactionReceiver = (*DomainSelectorStub)(nil)
+var _ binder.MethodResolver = (*DomainSelectorStub)(nil)
 
 func (s *DomainSelectorStub) Descriptor() string {
 	return DescriptorIDomainSelector
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*DomainSelectorStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIDomainSelector {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIDomainSelector, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIDomainSelectorReselectDomain:
+		return binder.MethodMetadata{Code: TransactionIDomainSelectorReselectDomain, Signature: []string{"Landroid/telephony/DomainSelectionService$SelectionAttributes;"}}, nil
+	case MethodIDomainSelectorFinishSelection:
+		return binder.MethodMetadata{Code: TransactionIDomainSelectorFinishSelection, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *DomainSelectorStub) OnTransaction(

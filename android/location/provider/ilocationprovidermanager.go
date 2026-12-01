@@ -61,6 +61,14 @@ func (p *LocationProviderManagerProxy) OnInitialize(
 	allowed bool,
 	properties ProviderProperties,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILocationProviderManager, MethodILocationProviderManagerOnInitialize)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILocationProviderManager+"."+MethodILocationProviderManagerOnInitialize, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "Landroid/location/provider/ProviderProperties;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILocationProviderManager+"."+MethodILocationProviderManagerOnInitialize, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -69,14 +77,7 @@ func (p *LocationProviderManagerProxy) OnInitialize(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILocationProviderManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationProviderManager, MethodILocationProviderManagerOnInitialize)
-	_compiledDescs := []string{
-		"Z",
-		"Landroid/location/provider/ProviderProperties;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(allowed)
 		_data.WriteInt32(1)
 		if _err := properties.MarshalParcel(ctx, _data); _err != nil {
@@ -84,11 +85,10 @@ func (p *LocationProviderManagerProxy) OnInitialize(
 		}
 		_data.WriteString16(_identity.AttributionTag)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILocationProviderManager+"."+MethodILocationProviderManagerOnInitialize, _di, _err)
 				}
 			case 0:
@@ -103,13 +103,7 @@ func (p *LocationProviderManagerProxy) OnInitialize(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationProviderManager, MethodILocationProviderManagerOnInitialize)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationProviderManager, MethodILocationProviderManagerOnInitialize, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -136,6 +130,14 @@ func (p *LocationProviderManagerProxy) OnSetAllowed(
 	ctx context.Context,
 	allowed bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILocationProviderManager, MethodILocationProviderManagerOnSetAllowed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILocationProviderManager+"."+MethodILocationProviderManagerOnSetAllowed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILocationProviderManager+"."+MethodILocationProviderManagerOnSetAllowed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -143,19 +145,13 @@ func (p *LocationProviderManagerProxy) OnSetAllowed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILocationProviderManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationProviderManager, MethodILocationProviderManagerOnSetAllowed)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(allowed)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILocationProviderManager+"."+MethodILocationProviderManagerOnSetAllowed, _di, _err)
 				}
 			case 0:
@@ -163,13 +159,7 @@ func (p *LocationProviderManagerProxy) OnSetAllowed(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationProviderManager, MethodILocationProviderManagerOnSetAllowed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationProviderManager, MethodILocationProviderManagerOnSetAllowed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -196,6 +186,14 @@ func (p *LocationProviderManagerProxy) OnSetProperties(
 	ctx context.Context,
 	properties ProviderProperties,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILocationProviderManager, MethodILocationProviderManagerOnSetProperties)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILocationProviderManager+"."+MethodILocationProviderManagerOnSetProperties, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/location/provider/ProviderProperties;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILocationProviderManager+"."+MethodILocationProviderManagerOnSetProperties, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -203,22 +201,16 @@ func (p *LocationProviderManagerProxy) OnSetProperties(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILocationProviderManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationProviderManager, MethodILocationProviderManagerOnSetProperties)
-	_compiledDescs := []string{
-		"Landroid/location/provider/ProviderProperties;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := properties.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILocationProviderManager+"."+MethodILocationProviderManagerOnSetProperties, _di, _err)
 				}
 			case 0:
@@ -229,13 +221,7 @@ func (p *LocationProviderManagerProxy) OnSetProperties(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationProviderManager, MethodILocationProviderManagerOnSetProperties)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationProviderManager, MethodILocationProviderManagerOnSetProperties, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -262,6 +248,14 @@ func (p *LocationProviderManagerProxy) OnReportLocation(
 	ctx context.Context,
 	location types.Location,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILocationProviderManager, MethodILocationProviderManagerOnReportLocation)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILocationProviderManager+"."+MethodILocationProviderManagerOnReportLocation, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/location/Location;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILocationProviderManager+"."+MethodILocationProviderManagerOnReportLocation, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -269,22 +263,16 @@ func (p *LocationProviderManagerProxy) OnReportLocation(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILocationProviderManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationProviderManager, MethodILocationProviderManagerOnReportLocation)
-	_compiledDescs := []string{
-		"Landroid/location/Location;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := location.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILocationProviderManager+"."+MethodILocationProviderManagerOnReportLocation, _di, _err)
 				}
 			case 0:
@@ -295,13 +283,7 @@ func (p *LocationProviderManagerProxy) OnReportLocation(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationProviderManager, MethodILocationProviderManagerOnReportLocation)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationProviderManager, MethodILocationProviderManagerOnReportLocation, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -328,6 +310,14 @@ func (p *LocationProviderManagerProxy) OnReportLocations(
 	ctx context.Context,
 	locations []types.Location,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILocationProviderManager, MethodILocationProviderManagerOnReportLocations)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILocationProviderManager+"."+MethodILocationProviderManagerOnReportLocations, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILocationProviderManager+"."+MethodILocationProviderManagerOnReportLocations, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -335,12 +325,7 @@ func (p *LocationProviderManagerProxy) OnReportLocations(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILocationProviderManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationProviderManager, MethodILocationProviderManagerOnReportLocations)
-	_compiledDescs := []string{
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if locations == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -353,11 +338,10 @@ func (p *LocationProviderManagerProxy) OnReportLocations(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILocationProviderManager+"."+MethodILocationProviderManagerOnReportLocations, _di, _err)
 				}
 			case 0:
@@ -375,13 +359,7 @@ func (p *LocationProviderManagerProxy) OnReportLocations(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationProviderManager, MethodILocationProviderManagerOnReportLocations)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationProviderManager, MethodILocationProviderManagerOnReportLocations, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -407,6 +385,14 @@ func (p *LocationProviderManagerProxy) OnReportLocations(
 func (p *LocationProviderManagerProxy) OnFlushComplete(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILocationProviderManager, MethodILocationProviderManagerOnFlushComplete)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILocationProviderManager+"."+MethodILocationProviderManagerOnFlushComplete, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILocationProviderManager+"."+MethodILocationProviderManagerOnFlushComplete, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -414,13 +400,18 @@ func (p *LocationProviderManagerProxy) OnFlushComplete(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILocationProviderManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILocationProviderManager, MethodILocationProviderManagerOnFlushComplete)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILocationProviderManager, MethodILocationProviderManagerOnFlushComplete, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILocationProviderManager+"."+MethodILocationProviderManagerOnFlushComplete, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -451,9 +442,41 @@ type LocationProviderManagerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*LocationProviderManagerStub)(nil)
+var _ binder.MethodResolver = (*LocationProviderManagerStub)(nil)
 
 func (s *LocationProviderManagerStub) Descriptor() string {
 	return DescriptorILocationProviderManager
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*LocationProviderManagerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorILocationProviderManager {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorILocationProviderManager, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodILocationProviderManagerOnInitialize:
+		return binder.MethodMetadata{Code: TransactionILocationProviderManagerOnInitialize, Signature: []string{"Z", "Landroid/location/provider/ProviderProperties;", "Ljava/lang/String;"}}, nil
+	case MethodILocationProviderManagerOnSetAllowed:
+		return binder.MethodMetadata{Code: TransactionILocationProviderManagerOnSetAllowed, Signature: []string{"Z"}}, nil
+	case MethodILocationProviderManagerOnSetProperties:
+		return binder.MethodMetadata{Code: TransactionILocationProviderManagerOnSetProperties, Signature: []string{"Landroid/location/provider/ProviderProperties;"}}, nil
+	case MethodILocationProviderManagerOnReportLocation:
+		return binder.MethodMetadata{Code: TransactionILocationProviderManagerOnReportLocation, Signature: []string{"Landroid/location/Location;"}}, nil
+	case MethodILocationProviderManagerOnReportLocations:
+		return binder.MethodMetadata{Code: TransactionILocationProviderManagerOnReportLocations, Signature: []string{"Ljava/util/List;"}}, nil
+	case MethodILocationProviderManagerOnFlushComplete:
+		return binder.MethodMetadata{Code: TransactionILocationProviderManagerOnFlushComplete, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *LocationProviderManagerStub) OnTransaction(

@@ -61,6 +61,14 @@ var _ IUwbChip = (*UwbChipProxy)(nil)
 func (p *UwbChipProxy) GetName(
 	ctx context.Context,
 ) (_result string, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIUwbChip, MethodIUwbChipGetName, binder.MethodMetadata{Code: TransactionIUwbChipGetName, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUwbChip+"."+MethodIUwbChipGetName, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUwbChip+"."+MethodIUwbChipGetName, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -68,13 +76,18 @@ func (p *UwbChipProxy) GetName(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUwbChip)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIUwbChip, MethodIUwbChipGetName, TransactionIUwbChipGetName)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUwbChip, MethodIUwbChipGetName, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUwbChip+"."+MethodIUwbChipGetName, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -106,33 +119,35 @@ func (p *UwbChipProxy) Open(
 	ctx context.Context,
 	clientCallback IUwbClientCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIUwbChip, MethodIUwbChipOpen, binder.MethodMetadata{Code: TransactionIUwbChipOpen, Signature: []string{"Landroid/hardware/uwb/IUwbClientCallback;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUwbChip+"."+MethodIUwbChipOpen, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/uwb/IUwbClientCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUwbChip+"."+MethodIUwbChipOpen, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUwbChip+"."+MethodIUwbChipOpen, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUwbChip)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUwbChip, MethodIUwbChipOpen)
-	_compiledDescs := []string{
-		"Landroid/hardware/uwb/IUwbClientCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(clientCallback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUwbChip+"."+MethodIUwbChipOpen, _di, _err)
 				}
 			case 0:
@@ -142,13 +157,7 @@ func (p *UwbChipProxy) Open(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIUwbChip, MethodIUwbChipOpen, TransactionIUwbChipOpen)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUwbChip, MethodIUwbChipOpen, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -182,6 +191,14 @@ func (p *UwbChipProxy) Open(
 func (p *UwbChipProxy) Close(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIUwbChip, MethodIUwbChipClose, binder.MethodMetadata{Code: TransactionIUwbChipClose, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUwbChip+"."+MethodIUwbChipClose, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUwbChip+"."+MethodIUwbChipClose, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -189,13 +206,18 @@ func (p *UwbChipProxy) Close(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUwbChip)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIUwbChip, MethodIUwbChipClose, TransactionIUwbChipClose)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUwbChip, MethodIUwbChipClose, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUwbChip+"."+MethodIUwbChipClose, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -221,6 +243,14 @@ func (p *UwbChipProxy) Close(
 func (p *UwbChipProxy) CoreInit(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIUwbChip, MethodIUwbChipCoreInit, binder.MethodMetadata{Code: TransactionIUwbChipCoreInit, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUwbChip+"."+MethodIUwbChipCoreInit, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUwbChip+"."+MethodIUwbChipCoreInit, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -228,13 +258,18 @@ func (p *UwbChipProxy) CoreInit(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUwbChip)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIUwbChip, MethodIUwbChipCoreInit, TransactionIUwbChipCoreInit)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUwbChip, MethodIUwbChipCoreInit, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUwbChip+"."+MethodIUwbChipCoreInit, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -261,6 +296,14 @@ func (p *UwbChipProxy) SessionInit(
 	ctx context.Context,
 	sessionId int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIUwbChip, MethodIUwbChipSessionInit, binder.MethodMetadata{Code: TransactionIUwbChipSessionInit, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUwbChip+"."+MethodIUwbChipSessionInit, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUwbChip+"."+MethodIUwbChipSessionInit, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -268,19 +311,13 @@ func (p *UwbChipProxy) SessionInit(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUwbChip)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUwbChip, MethodIUwbChipSessionInit)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(sessionId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUwbChip+"."+MethodIUwbChipSessionInit, _di, _err)
 				}
 			case 0:
@@ -288,13 +325,7 @@ func (p *UwbChipProxy) SessionInit(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIUwbChip, MethodIUwbChipSessionInit, TransactionIUwbChipSessionInit)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUwbChip, MethodIUwbChipSessionInit, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -320,6 +351,14 @@ func (p *UwbChipProxy) SessionInit(
 func (p *UwbChipProxy) GetSupportedAndroidUciVersion(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIUwbChip, MethodIUwbChipGetSupportedAndroidUciVersion, binder.MethodMetadata{Code: TransactionIUwbChipGetSupportedAndroidUciVersion, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUwbChip+"."+MethodIUwbChipGetSupportedAndroidUciVersion, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUwbChip+"."+MethodIUwbChipGetSupportedAndroidUciVersion, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -327,13 +366,18 @@ func (p *UwbChipProxy) GetSupportedAndroidUciVersion(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUwbChip)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIUwbChip, MethodIUwbChipGetSupportedAndroidUciVersion, TransactionIUwbChipGetSupportedAndroidUciVersion)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUwbChip, MethodIUwbChipGetSupportedAndroidUciVersion, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUwbChip+"."+MethodIUwbChipGetSupportedAndroidUciVersion, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -365,6 +409,14 @@ func (p *UwbChipProxy) SendUciMessage(
 	ctx context.Context,
 	data []byte,
 ) (_result int32, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIUwbChip, MethodIUwbChipSendUciMessage, binder.MethodMetadata{Code: TransactionIUwbChipSendUciMessage, Signature: []string{"[B"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUwbChip+"."+MethodIUwbChipSendUciMessage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUwbChip+"."+MethodIUwbChipSendUciMessage, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -372,23 +424,17 @@ func (p *UwbChipProxy) SendUciMessage(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUwbChip)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUwbChip, MethodIUwbChipSendUciMessage)
-	_compiledDescs := []string{
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if data == nil {
 			_data.WriteInt32(0)
 		} else {
 			_data.WriteByteArray(data)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUwbChip+"."+MethodIUwbChipSendUciMessage, _di, _err)
 				}
 			case 0:
@@ -400,13 +446,7 @@ func (p *UwbChipProxy) SendUciMessage(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIUwbChip, MethodIUwbChipSendUciMessage, TransactionIUwbChipSendUciMessage)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUwbChip, MethodIUwbChipSendUciMessage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -442,9 +482,43 @@ type UwbChipStub struct {
 }
 
 var _ binder.TransactionReceiver = (*UwbChipStub)(nil)
+var _ binder.MethodResolver = (*UwbChipStub)(nil)
 
 func (s *UwbChipStub) Descriptor() string {
 	return DescriptorIUwbChip
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*UwbChipStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIUwbChip {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIUwbChip, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIUwbChipGetName:
+		return binder.MethodMetadata{Code: TransactionIUwbChipGetName, Signature: []string{}}, nil
+	case MethodIUwbChipOpen:
+		return binder.MethodMetadata{Code: TransactionIUwbChipOpen, Signature: []string{"Landroid/hardware/uwb/IUwbClientCallback;"}}, nil
+	case MethodIUwbChipClose:
+		return binder.MethodMetadata{Code: TransactionIUwbChipClose, Signature: []string{}}, nil
+	case MethodIUwbChipCoreInit:
+		return binder.MethodMetadata{Code: TransactionIUwbChipCoreInit, Signature: []string{}}, nil
+	case MethodIUwbChipSessionInit:
+		return binder.MethodMetadata{Code: TransactionIUwbChipSessionInit, Signature: []string{"I"}}, nil
+	case MethodIUwbChipGetSupportedAndroidUciVersion:
+		return binder.MethodMetadata{Code: TransactionIUwbChipGetSupportedAndroidUciVersion, Signature: []string{}}, nil
+	case MethodIUwbChipSendUciMessage:
+		return binder.MethodMetadata{Code: TransactionIUwbChipSendUciMessage, Signature: []string{"[B"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *UwbChipStub) OnTransaction(

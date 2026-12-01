@@ -46,6 +46,14 @@ var _ IOneHanded = (*OneHandedProxy)(nil)
 func (p *OneHandedProxy) StartOneHanded(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOneHanded, MethodIOneHandedStartOneHanded)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOneHanded+"."+MethodIOneHandedStartOneHanded, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOneHanded+"."+MethodIOneHandedStartOneHanded, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -53,13 +61,18 @@ func (p *OneHandedProxy) StartOneHanded(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOneHanded)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOneHanded, MethodIOneHandedStartOneHanded)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOneHanded, MethodIOneHandedStartOneHanded, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOneHanded+"."+MethodIOneHandedStartOneHanded, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -74,6 +87,14 @@ func (p *OneHandedProxy) StartOneHanded(
 func (p *OneHandedProxy) StopOneHanded(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOneHanded, MethodIOneHandedStopOneHanded)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOneHanded+"."+MethodIOneHandedStopOneHanded, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOneHanded+"."+MethodIOneHandedStopOneHanded, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -81,13 +102,18 @@ func (p *OneHandedProxy) StopOneHanded(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOneHanded)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOneHanded, MethodIOneHandedStopOneHanded)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOneHanded, MethodIOneHandedStopOneHanded, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOneHanded+"."+MethodIOneHandedStopOneHanded, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -107,9 +133,33 @@ type OneHandedStub struct {
 }
 
 var _ binder.TransactionReceiver = (*OneHandedStub)(nil)
+var _ binder.MethodResolver = (*OneHandedStub)(nil)
 
 func (s *OneHandedStub) Descriptor() string {
 	return DescriptorIOneHanded
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*OneHandedStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIOneHanded {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIOneHanded, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIOneHandedStartOneHanded:
+		return binder.MethodMetadata{Code: TransactionIOneHandedStartOneHanded, Signature: []string{}}, nil
+	case MethodIOneHandedStopOneHanded:
+		return binder.MethodMetadata{Code: TransactionIOneHandedStopOneHanded, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *OneHandedStub) OnTransaction(

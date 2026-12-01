@@ -45,6 +45,14 @@ func (p *NetInitiatedListenerProxy) SendNiResponse(
 	notifId int32,
 	userResponse int32,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINetInitiatedListener, MethodINetInitiatedListenerSendNiResponse)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorINetInitiatedListener+"."+MethodINetInitiatedListenerSendNiResponse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorINetInitiatedListener+"."+MethodINetInitiatedListenerSendNiResponse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -52,21 +60,14 @@ func (p *NetInitiatedListenerProxy) SendNiResponse(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINetInitiatedListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetInitiatedListener, MethodINetInitiatedListenerSendNiResponse)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(notifId)
 		_data.WriteInt32(userResponse)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorINetInitiatedListener+"."+MethodINetInitiatedListenerSendNiResponse, _di, _err)
 				}
 			case 0:
@@ -76,13 +77,7 @@ func (p *NetInitiatedListenerProxy) SendNiResponse(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetInitiatedListener, MethodINetInitiatedListenerSendNiResponse)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorINetInitiatedListener, MethodINetInitiatedListenerSendNiResponse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -118,9 +113,31 @@ type NetInitiatedListenerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*NetInitiatedListenerStub)(nil)
+var _ binder.MethodResolver = (*NetInitiatedListenerStub)(nil)
 
 func (s *NetInitiatedListenerStub) Descriptor() string {
 	return DescriptorINetInitiatedListener
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*NetInitiatedListenerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorINetInitiatedListener {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorINetInitiatedListener, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodINetInitiatedListenerSendNiResponse:
+		return binder.MethodMetadata{Code: TransactionINetInitiatedListenerSendNiResponse, Signature: []string{"I", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *NetInitiatedListenerStub) OnTransaction(

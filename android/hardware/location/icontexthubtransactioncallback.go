@@ -48,6 +48,14 @@ func (p *ContextHubTransactionCallbackProxy) OnQueryResponse(
 	result int32,
 	nanoappList []NanoAppState,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContextHubTransactionCallback, MethodIContextHubTransactionCallbackOnQueryResponse)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIContextHubTransactionCallback+"."+MethodIContextHubTransactionCallbackOnQueryResponse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIContextHubTransactionCallback+"."+MethodIContextHubTransactionCallbackOnQueryResponse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -55,13 +63,7 @@ func (p *ContextHubTransactionCallbackProxy) OnQueryResponse(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContextHubTransactionCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContextHubTransactionCallback, MethodIContextHubTransactionCallbackOnQueryResponse)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(result)
 		if nanoappList == nil {
 			_data.WriteInt32(-1)
@@ -75,11 +77,10 @@ func (p *ContextHubTransactionCallbackProxy) OnQueryResponse(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContextHubTransactionCallback+"."+MethodIContextHubTransactionCallbackOnQueryResponse, _di, _err)
 				}
 			case 0:
@@ -99,13 +100,7 @@ func (p *ContextHubTransactionCallbackProxy) OnQueryResponse(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContextHubTransactionCallback, MethodIContextHubTransactionCallbackOnQueryResponse)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHubTransactionCallback, MethodIContextHubTransactionCallbackOnQueryResponse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -121,6 +116,14 @@ func (p *ContextHubTransactionCallbackProxy) OnTransactionComplete(
 	ctx context.Context,
 	result int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContextHubTransactionCallback, MethodIContextHubTransactionCallbackOnTransactionComplete)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIContextHubTransactionCallback+"."+MethodIContextHubTransactionCallbackOnTransactionComplete, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIContextHubTransactionCallback+"."+MethodIContextHubTransactionCallbackOnTransactionComplete, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -128,19 +131,13 @@ func (p *ContextHubTransactionCallbackProxy) OnTransactionComplete(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIContextHubTransactionCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContextHubTransactionCallback, MethodIContextHubTransactionCallbackOnTransactionComplete)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(result)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContextHubTransactionCallback+"."+MethodIContextHubTransactionCallbackOnTransactionComplete, _di, _err)
 				}
 			case 0:
@@ -148,13 +145,7 @@ func (p *ContextHubTransactionCallbackProxy) OnTransactionComplete(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContextHubTransactionCallback, MethodIContextHubTransactionCallbackOnTransactionComplete)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContextHubTransactionCallback, MethodIContextHubTransactionCallbackOnTransactionComplete, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -174,9 +165,33 @@ type ContextHubTransactionCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ContextHubTransactionCallbackStub)(nil)
+var _ binder.MethodResolver = (*ContextHubTransactionCallbackStub)(nil)
 
 func (s *ContextHubTransactionCallbackStub) Descriptor() string {
 	return DescriptorIContextHubTransactionCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ContextHubTransactionCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIContextHubTransactionCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIContextHubTransactionCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIContextHubTransactionCallbackOnQueryResponse:
+		return binder.MethodMetadata{Code: TransactionIContextHubTransactionCallbackOnQueryResponse, Signature: []string{"I", "Ljava/util/List;"}}, nil
+	case MethodIContextHubTransactionCallbackOnTransactionComplete:
+		return binder.MethodMetadata{Code: TransactionIContextHubTransactionCallbackOnTransactionComplete, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ContextHubTransactionCallbackStub) OnTransaction(

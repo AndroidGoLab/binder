@@ -23,7 +23,7 @@ import (
 type disconnectTestUser struct {
 	fwkDevice.ICameraDeviceUser
 	calls int
-	err error
+	err   error
 }
 
 // Disconnect records the attempt and returns the configured failure once.
@@ -108,8 +108,8 @@ func TestSessionRetainsConnectionUntilDeviceCloses(t *testing.T) {
 // Example: cancel the first producer release and retry later.
 type registrationTestTransport struct {
 	binder.Transport
-	next uintptr
-	releases []uintptr
+	next       uintptr
+	releases   []uintptr
 	cancelOnce bool
 }
 
@@ -209,7 +209,7 @@ func TestCaptureSubmitsRepeatingRequestOnce(t *testing.T) {
 	device := &Device{
 		configured: true,
 		deviceUser: &requestTestUser{binder: endpoint},
-		igbpStub: igbp.NewProducerStub(1, 1, [4]*gralloc.Buffer{}),
+		igbpStub:   igbp.NewProducerStub(1, 1, [4]*gralloc.Buffer{}),
 	}
 	ctx, cancel := context.WithCancel(context.Background())
 	cancel()
@@ -296,7 +296,7 @@ func TestDeviceCloseKeepsResourcesDuringDisconnectFailure(t *testing.T) {
 // Example: model an unavailable service manager without a binder device.
 type lookupFailureTransport struct {
 	binder.VersionAwareTransport
-	err error
+	err    error
 	closes int
 }
 
@@ -416,7 +416,7 @@ func TestConnectRejectsZeroCallbackRegistration(t *testing.T) {
 type scriptedCameraAllocator struct {
 	buffers []*gralloc.Buffer
 	failure error
-	calls int
+	calls   int
 }
 
 // Allocate returns the next buffer or the configured allocation error.
@@ -442,11 +442,11 @@ func (a *scriptedCameraAllocator) Allocate(
 // Example: stop setup at BeginConfigure after all buffers were acquired.
 type configureTestUser struct {
 	fwkDevice.ICameraDeviceUser
-	failure error
+	failure     error
 	disconnects int
-	endpoint *configureTestBinder
-	endFailure error
-	endCalls int
+	endpoint    *configureTestBinder
+	endFailure  error
+	endCalls    int
 }
 
 // BeginConfigure returns the configured service failure.
@@ -569,7 +569,7 @@ func TestConfigureStreamRetainsBuffersAfterServiceFailure(t *testing.T) {
 type configureTestBinder struct {
 	binder.IBinder
 	streamFailure error
-	streamCalls int
+	streamCalls   int
 }
 
 // Transact responds to camera configuration requests.
@@ -612,13 +612,13 @@ func TestConfigureStreamRegistrationAndServiceFailures(t *testing.T) {
 	streamFailure := errors.New("create stream failed")
 	endFailure := errors.New("end configure failed")
 	cases := []struct {
-		name string
+		name             string
 		zeroRegistration bool
-		streamFailure error
-		endFailure error
-		wantStreamCalls int
-		wantEndCalls int
-		wantReleases int
+		streamFailure    error
+		endFailure       error
+		wantStreamCalls  int
+		wantEndCalls     int
+		wantReleases     int
 	}{
 		{name: "producer registration", zeroRegistration: true},
 		{name: "create stream", streamFailure: streamFailure, wantStreamCalls: 1, wantReleases: 1},
@@ -670,4 +670,12 @@ func TestConfigureStreamRegistrationAndServiceFailures(t *testing.T) {
 			},
 		)
 	}
+}
+
+func (t *zeroRegistrationTransport) ResolveMethod(ctx context.Context, descriptor binder.Descriptor, method binder.MethodName) (binder.MethodMetadata, error) {
+	code, err := t.ResolveCode(ctx, string(descriptor), string(method))
+	if err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	return binder.MethodMetadata{Code: code}, nil
 }

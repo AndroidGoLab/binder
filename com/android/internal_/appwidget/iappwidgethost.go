@@ -59,6 +59,14 @@ func (p *AppWidgetHostProxy) UpdateAppWidget(
 	appWidgetId int32,
 	views widget.RemoteViews,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppWidgetHost, MethodIAppWidgetHostUpdateAppWidget)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAppWidgetHost+"."+MethodIAppWidgetHostUpdateAppWidget, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/widget/RemoteViews;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAppWidgetHost+"."+MethodIAppWidgetHostUpdateAppWidget, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -66,24 +74,17 @@ func (p *AppWidgetHostProxy) UpdateAppWidget(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAppWidgetHost)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppWidgetHost, MethodIAppWidgetHostUpdateAppWidget)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/widget/RemoteViews;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(appWidgetId)
 		_data.WriteInt32(1)
 		if _err := views.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppWidgetHost+"."+MethodIAppWidgetHostUpdateAppWidget, _di, _err)
 				}
 			case 0:
@@ -96,13 +97,7 @@ func (p *AppWidgetHostProxy) UpdateAppWidget(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetHost, MethodIAppWidgetHostUpdateAppWidget)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetHost, MethodIAppWidgetHostUpdateAppWidget, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -119,6 +114,14 @@ func (p *AppWidgetHostProxy) ProviderChanged(
 	appWidgetId int32,
 	info androidAppwidget.AppWidgetProviderInfo,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppWidgetHost, MethodIAppWidgetHostProviderChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAppWidgetHost+"."+MethodIAppWidgetHostProviderChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/appwidget/AppWidgetProviderInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAppWidgetHost+"."+MethodIAppWidgetHostProviderChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -126,24 +129,17 @@ func (p *AppWidgetHostProxy) ProviderChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAppWidgetHost)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppWidgetHost, MethodIAppWidgetHostProviderChanged)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/appwidget/AppWidgetProviderInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(appWidgetId)
 		_data.WriteInt32(1)
 		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppWidgetHost+"."+MethodIAppWidgetHostProviderChanged, _di, _err)
 				}
 			case 0:
@@ -156,13 +152,7 @@ func (p *AppWidgetHostProxy) ProviderChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetHost, MethodIAppWidgetHostProviderChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetHost, MethodIAppWidgetHostProviderChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -177,6 +167,14 @@ func (p *AppWidgetHostProxy) ProviderChanged(
 func (p *AppWidgetHostProxy) ProvidersChanged(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppWidgetHost, MethodIAppWidgetHostProvidersChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAppWidgetHost+"."+MethodIAppWidgetHostProvidersChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAppWidgetHost+"."+MethodIAppWidgetHostProvidersChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -184,13 +182,18 @@ func (p *AppWidgetHostProxy) ProvidersChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAppWidgetHost)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetHost, MethodIAppWidgetHostProvidersChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetHost, MethodIAppWidgetHostProvidersChanged, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppWidgetHost+"."+MethodIAppWidgetHostProvidersChanged, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -207,6 +210,14 @@ func (p *AppWidgetHostProxy) ViewDataChanged(
 	appWidgetId int32,
 	viewId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppWidgetHost, MethodIAppWidgetHostViewDataChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAppWidgetHost+"."+MethodIAppWidgetHostViewDataChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAppWidgetHost+"."+MethodIAppWidgetHostViewDataChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -214,21 +225,14 @@ func (p *AppWidgetHostProxy) ViewDataChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAppWidgetHost)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppWidgetHost, MethodIAppWidgetHostViewDataChanged)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(appWidgetId)
 		_data.WriteInt32(viewId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppWidgetHost+"."+MethodIAppWidgetHostViewDataChanged, _di, _err)
 				}
 			case 0:
@@ -238,13 +242,7 @@ func (p *AppWidgetHostProxy) ViewDataChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetHost, MethodIAppWidgetHostViewDataChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetHost, MethodIAppWidgetHostViewDataChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -260,6 +258,14 @@ func (p *AppWidgetHostProxy) AppWidgetRemoved(
 	ctx context.Context,
 	appWidgetId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAppWidgetHost, MethodIAppWidgetHostAppWidgetRemoved)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAppWidgetHost+"."+MethodIAppWidgetHostAppWidgetRemoved, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAppWidgetHost+"."+MethodIAppWidgetHostAppWidgetRemoved, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -267,19 +273,13 @@ func (p *AppWidgetHostProxy) AppWidgetRemoved(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAppWidgetHost)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppWidgetHost, MethodIAppWidgetHostAppWidgetRemoved)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(appWidgetId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAppWidgetHost+"."+MethodIAppWidgetHostAppWidgetRemoved, _di, _err)
 				}
 			case 0:
@@ -287,13 +287,7 @@ func (p *AppWidgetHostProxy) AppWidgetRemoved(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAppWidgetHost, MethodIAppWidgetHostAppWidgetRemoved)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAppWidgetHost, MethodIAppWidgetHostAppWidgetRemoved, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -313,9 +307,39 @@ type AppWidgetHostStub struct {
 }
 
 var _ binder.TransactionReceiver = (*AppWidgetHostStub)(nil)
+var _ binder.MethodResolver = (*AppWidgetHostStub)(nil)
 
 func (s *AppWidgetHostStub) Descriptor() string {
 	return DescriptorIAppWidgetHost
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*AppWidgetHostStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIAppWidgetHost {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIAppWidgetHost, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIAppWidgetHostUpdateAppWidget:
+		return binder.MethodMetadata{Code: TransactionIAppWidgetHostUpdateAppWidget, Signature: []string{"I", "Landroid/widget/RemoteViews;"}}, nil
+	case MethodIAppWidgetHostProviderChanged:
+		return binder.MethodMetadata{Code: TransactionIAppWidgetHostProviderChanged, Signature: []string{"I", "Landroid/appwidget/AppWidgetProviderInfo;"}}, nil
+	case MethodIAppWidgetHostProvidersChanged:
+		return binder.MethodMetadata{Code: TransactionIAppWidgetHostProvidersChanged, Signature: []string{}}, nil
+	case MethodIAppWidgetHostViewDataChanged:
+		return binder.MethodMetadata{Code: TransactionIAppWidgetHostViewDataChanged, Signature: []string{"I", "I"}}, nil
+	case MethodIAppWidgetHostAppWidgetRemoved:
+		return binder.MethodMetadata{Code: TransactionIAppWidgetHostAppWidgetRemoved, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *AppWidgetHostStub) OnTransaction(

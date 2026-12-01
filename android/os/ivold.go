@@ -305,33 +305,35 @@ func (p *VoldProxy) SetListener(
 	ctx context.Context,
 	listener IVoldListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldSetListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldSetListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IVoldListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldSetListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldSetListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVold)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVold, MethodIVoldSetListener)
-	_compiledDescs := []string{
-		"Landroid/os/IVoldListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldSetListener, _di, _err)
 				}
 			case 0:
@@ -341,13 +343,7 @@ func (p *VoldProxy) SetListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldSetListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldSetListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -381,6 +377,14 @@ func (p *VoldProxy) SetListener(
 func (p *VoldProxy) AbortFuse(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldAbortFuse)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldAbortFuse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldAbortFuse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -388,13 +392,18 @@ func (p *VoldProxy) AbortFuse(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldAbortFuse)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldAbortFuse, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldAbortFuse, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -420,6 +429,14 @@ func (p *VoldProxy) AbortFuse(
 func (p *VoldProxy) Monitor(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldMonitor)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldMonitor, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldMonitor, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -427,13 +444,18 @@ func (p *VoldProxy) Monitor(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldMonitor)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldMonitor, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldMonitor, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -459,6 +481,14 @@ func (p *VoldProxy) Monitor(
 func (p *VoldProxy) Reset(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldReset)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldReset, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldReset, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -466,13 +496,18 @@ func (p *VoldProxy) Reset(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldReset)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldReset, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldReset, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -498,6 +533,14 @@ func (p *VoldProxy) Reset(
 func (p *VoldProxy) Shutdown(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldShutdown)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldShutdown, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldShutdown, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -505,13 +548,18 @@ func (p *VoldProxy) Shutdown(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldShutdown)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldShutdown, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldShutdown, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -539,6 +587,14 @@ func (p *VoldProxy) OnUserAdded(
 	userSerial int32,
 	sharesStorageWithUserId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldOnUserAdded)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldOnUserAdded, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldOnUserAdded, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -547,23 +603,15 @@ func (p *VoldProxy) OnUserAdded(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVold, MethodIVoldOnUserAdded)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(userSerial)
 		_data.WriteInt32(sharesStorageWithUserId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldOnUserAdded, _di, _err)
 				}
 			case 0:
@@ -575,13 +623,7 @@ func (p *VoldProxy) OnUserAdded(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldOnUserAdded)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldOnUserAdded, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -607,6 +649,14 @@ func (p *VoldProxy) OnUserAdded(
 func (p *VoldProxy) OnUserRemoved(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldOnUserRemoved)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldOnUserRemoved, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldOnUserRemoved, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -615,19 +665,13 @@ func (p *VoldProxy) OnUserRemoved(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVold, MethodIVoldOnUserRemoved)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldOnUserRemoved, _di, _err)
 				}
 			case 0:
@@ -635,13 +679,7 @@ func (p *VoldProxy) OnUserRemoved(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldOnUserRemoved)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldOnUserRemoved, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -667,6 +705,14 @@ func (p *VoldProxy) OnUserRemoved(
 func (p *VoldProxy) OnUserStarted(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldOnUserStarted)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldOnUserStarted, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldOnUserStarted, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -675,19 +721,13 @@ func (p *VoldProxy) OnUserStarted(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVold, MethodIVoldOnUserStarted)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldOnUserStarted, _di, _err)
 				}
 			case 0:
@@ -695,13 +735,7 @@ func (p *VoldProxy) OnUserStarted(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldOnUserStarted)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldOnUserStarted, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -727,6 +761,14 @@ func (p *VoldProxy) OnUserStarted(
 func (p *VoldProxy) OnUserStopped(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldOnUserStopped)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldOnUserStopped, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldOnUserStopped, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -735,19 +777,13 @@ func (p *VoldProxy) OnUserStopped(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVold, MethodIVoldOnUserStopped)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldOnUserStopped, _di, _err)
 				}
 			case 0:
@@ -755,13 +791,7 @@ func (p *VoldProxy) OnUserStopped(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldOnUserStopped)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldOnUserStopped, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -789,6 +819,14 @@ func (p *VoldProxy) AddAppIds(
 	packageNames []string,
 	appIds []int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldAddAppIds)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldAddAppIds, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[Ljava/lang/String;", "[I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldAddAppIds, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -796,13 +834,7 @@ func (p *VoldProxy) AddAppIds(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVold, MethodIVoldAddAppIds)
-	_compiledDescs := []string{
-		"[Ljava/lang/String;",
-		"[I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		{
 			_data.WriteInt32(int32(len(packageNames)))
 			for _, _item := range packageNames {
@@ -816,11 +848,10 @@ func (p *VoldProxy) AddAppIds(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldAddAppIds, _di, _err)
 				}
 			case 0:
@@ -840,13 +871,7 @@ func (p *VoldProxy) AddAppIds(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldAddAppIds)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldAddAppIds, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -874,6 +899,14 @@ func (p *VoldProxy) AddSandboxIds(
 	appIds []int32,
 	sandboxIds []string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldAddSandboxIds)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldAddSandboxIds, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[I", "[Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldAddSandboxIds, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -881,13 +914,7 @@ func (p *VoldProxy) AddSandboxIds(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVold, MethodIVoldAddSandboxIds)
-	_compiledDescs := []string{
-		"[I",
-		"[Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		{
 			_data.WriteInt32(int32(len(appIds)))
 			for _, _item := range appIds {
@@ -901,11 +928,10 @@ func (p *VoldProxy) AddSandboxIds(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldAddSandboxIds, _di, _err)
 				}
 			case 0:
@@ -925,13 +951,7 @@ func (p *VoldProxy) AddSandboxIds(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldAddSandboxIds)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldAddSandboxIds, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -958,6 +978,14 @@ func (p *VoldProxy) OnSecureKeyguardStateChanged(
 	ctx context.Context,
 	isShowing bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldOnSecureKeyguardStateChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldOnSecureKeyguardStateChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldOnSecureKeyguardStateChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -965,19 +993,13 @@ func (p *VoldProxy) OnSecureKeyguardStateChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVold, MethodIVoldOnSecureKeyguardStateChanged)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(isShowing)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldOnSecureKeyguardStateChanged, _di, _err)
 				}
 			case 0:
@@ -985,13 +1007,7 @@ func (p *VoldProxy) OnSecureKeyguardStateChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldOnSecureKeyguardStateChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldOnSecureKeyguardStateChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1020,6 +1036,14 @@ func (p *VoldProxy) Partition(
 	partitionType int32,
 	ratio int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldPartition)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldPartition, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldPartition, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1027,23 +1051,15 @@ func (p *VoldProxy) Partition(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVold, MethodIVoldPartition)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(diskId)
 		_data.WriteInt32(partitionType)
 		_data.WriteInt32(ratio)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldPartition, _di, _err)
 				}
 			case 0:
@@ -1055,13 +1071,7 @@ func (p *VoldProxy) Partition(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldPartition)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldPartition, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1089,6 +1099,14 @@ func (p *VoldProxy) ForgetPartition(
 	partGuid string,
 	fsUuid string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldForgetPartition)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldForgetPartition, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldForgetPartition, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1096,21 +1114,14 @@ func (p *VoldProxy) ForgetPartition(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVold, MethodIVoldForgetPartition)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(partGuid)
 		_data.WriteString16(fsUuid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldForgetPartition, _di, _err)
 				}
 			case 0:
@@ -1120,13 +1131,7 @@ func (p *VoldProxy) ForgetPartition(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldForgetPartition)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldForgetPartition, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1156,27 +1161,27 @@ func (p *VoldProxy) Mount(
 	mountUserId int32,
 	callback IVoldMountCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldMount)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldMount, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "I", "Landroid/os/IVoldMountCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldMount, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldMount, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVold)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVold, MethodIVoldMount)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"I",
-		"Landroid/os/IVoldMountCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(volId)
 		_data.WriteInt32(mountFlags)
 		_data.WriteInt32(mountUserId)
@@ -1184,11 +1189,10 @@ func (p *VoldProxy) Mount(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldMount, _di, _err)
 				}
 			case 0:
@@ -1204,13 +1208,7 @@ func (p *VoldProxy) Mount(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldMount)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldMount, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1245,6 +1243,14 @@ func (p *VoldProxy) Unmount(
 	ctx context.Context,
 	volId string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldUnmount)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldUnmount, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldUnmount, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1252,19 +1258,13 @@ func (p *VoldProxy) Unmount(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVold, MethodIVoldUnmount)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(volId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldUnmount, _di, _err)
 				}
 			case 0:
@@ -1272,13 +1272,7 @@ func (p *VoldProxy) Unmount(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldUnmount)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldUnmount, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1306,6 +1300,14 @@ func (p *VoldProxy) Format(
 	volId string,
 	fsType string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldFormat)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldFormat, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldFormat, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1313,21 +1315,14 @@ func (p *VoldProxy) Format(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVold, MethodIVoldFormat)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(volId)
 		_data.WriteString16(fsType)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldFormat, _di, _err)
 				}
 			case 0:
@@ -1337,13 +1332,7 @@ func (p *VoldProxy) Format(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldFormat)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldFormat, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1371,35 +1360,36 @@ func (p *VoldProxy) Benchmark(
 	volId string,
 	listener IVoldTaskListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldBenchmark)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldBenchmark, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/os/IVoldTaskListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldBenchmark, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldBenchmark, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVold)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVold, MethodIVoldBenchmark)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/os/IVoldTaskListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(volId)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldBenchmark, _di, _err)
 				}
 			case 0:
@@ -1411,13 +1401,7 @@ func (p *VoldProxy) Benchmark(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldBenchmark)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldBenchmark, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1454,37 +1438,37 @@ func (p *VoldProxy) MoveStorage(
 	toVolId string,
 	listener IVoldTaskListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldMoveStorage)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldMoveStorage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Landroid/os/IVoldTaskListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldMoveStorage, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldMoveStorage, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVold)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVold, MethodIVoldMoveStorage)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Landroid/os/IVoldTaskListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(fromVolId)
 		_data.WriteString16(toVolId)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldMoveStorage, _di, _err)
 				}
 			case 0:
@@ -1498,13 +1482,7 @@ func (p *VoldProxy) MoveStorage(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldMoveStorage)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldMoveStorage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1540,6 +1518,14 @@ func (p *VoldProxy) RemountUid(
 	uid int32,
 	remountMode int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldRemountUid)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldRemountUid, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldRemountUid, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1547,21 +1533,14 @@ func (p *VoldProxy) RemountUid(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVold, MethodIVoldRemountUid)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(uid)
 		_data.WriteInt32(remountMode)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldRemountUid, _di, _err)
 				}
 			case 0:
@@ -1571,13 +1550,7 @@ func (p *VoldProxy) RemountUid(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldRemountUid)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldRemountUid, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1606,6 +1579,14 @@ func (p *VoldProxy) RemountAppStorageDirs(
 	pid int32,
 	packageNames []string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldRemountAppStorageDirs)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldRemountAppStorageDirs, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "[Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldRemountAppStorageDirs, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1613,14 +1594,7 @@ func (p *VoldProxy) RemountAppStorageDirs(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVold, MethodIVoldRemountAppStorageDirs)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"[Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(uid)
 		_data.WriteInt32(pid)
 		{
@@ -1630,11 +1604,10 @@ func (p *VoldProxy) RemountAppStorageDirs(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldRemountAppStorageDirs, _di, _err)
 				}
 			case 0:
@@ -1651,13 +1624,7 @@ func (p *VoldProxy) RemountAppStorageDirs(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldRemountAppStorageDirs)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldRemountAppStorageDirs, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1686,6 +1653,14 @@ func (p *VoldProxy) UnmountAppStorageDirs(
 	pid int32,
 	packageNames []string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldUnmountAppStorageDirs)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldUnmountAppStorageDirs, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "[Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldUnmountAppStorageDirs, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1693,14 +1668,7 @@ func (p *VoldProxy) UnmountAppStorageDirs(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVold, MethodIVoldUnmountAppStorageDirs)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"[Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(uid)
 		_data.WriteInt32(pid)
 		{
@@ -1710,11 +1678,10 @@ func (p *VoldProxy) UnmountAppStorageDirs(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldUnmountAppStorageDirs, _di, _err)
 				}
 			case 0:
@@ -1731,13 +1698,7 @@ func (p *VoldProxy) UnmountAppStorageDirs(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldUnmountAppStorageDirs)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldUnmountAppStorageDirs, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1764,6 +1725,14 @@ func (p *VoldProxy) SetupAppDir(
 	ctx context.Context,
 	path string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldSetupAppDir)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldSetupAppDir, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldSetupAppDir, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1772,21 +1741,14 @@ func (p *VoldProxy) SetupAppDir(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVold, MethodIVoldSetupAppDir)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(path)
 		_data.WriteInt32(_identity.UID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldSetupAppDir, _di, _err)
 				}
 			case 0:
@@ -1796,13 +1758,7 @@ func (p *VoldProxy) SetupAppDir(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldSetupAppDir)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldSetupAppDir, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1829,6 +1785,14 @@ func (p *VoldProxy) FixupAppDir(
 	ctx context.Context,
 	path string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldFixupAppDir)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldFixupAppDir, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldFixupAppDir, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1837,21 +1801,14 @@ func (p *VoldProxy) FixupAppDir(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVold, MethodIVoldFixupAppDir)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(path)
 		_data.WriteInt32(_identity.UID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldFixupAppDir, _di, _err)
 				}
 			case 0:
@@ -1861,13 +1818,7 @@ func (p *VoldProxy) FixupAppDir(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldFixupAppDir)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldFixupAppDir, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1894,6 +1845,14 @@ func (p *VoldProxy) EnsureAppDirsCreated(
 	ctx context.Context,
 	paths []string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldEnsureAppDirsCreated)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldEnsureAppDirsCreated, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldEnsureAppDirsCreated, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1902,13 +1861,7 @@ func (p *VoldProxy) EnsureAppDirsCreated(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVold, MethodIVoldEnsureAppDirsCreated)
-	_compiledDescs := []string{
-		"[Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		{
 			_data.WriteInt32(int32(len(paths)))
 			for _, _item := range paths {
@@ -1917,11 +1870,10 @@ func (p *VoldProxy) EnsureAppDirsCreated(
 		}
 		_data.WriteInt32(_identity.UID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldEnsureAppDirsCreated, _di, _err)
 				}
 			case 0:
@@ -1936,13 +1888,7 @@ func (p *VoldProxy) EnsureAppDirsCreated(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldEnsureAppDirsCreated)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldEnsureAppDirsCreated, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1970,6 +1916,14 @@ func (p *VoldProxy) CreateObb(
 	sourcePath string,
 	ownerGid int32,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldCreateObb)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldCreateObb, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldCreateObb, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1977,21 +1931,14 @@ func (p *VoldProxy) CreateObb(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVold, MethodIVoldCreateObb)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(sourcePath)
 		_data.WriteInt32(ownerGid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldCreateObb, _di, _err)
 				}
 			case 0:
@@ -2001,13 +1948,7 @@ func (p *VoldProxy) CreateObb(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldCreateObb)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldCreateObb, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2039,6 +1980,14 @@ func (p *VoldProxy) DestroyObb(
 	ctx context.Context,
 	volId string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldDestroyObb)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldDestroyObb, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldDestroyObb, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2046,19 +1995,13 @@ func (p *VoldProxy) DestroyObb(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVold, MethodIVoldDestroyObb)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(volId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldDestroyObb, _di, _err)
 				}
 			case 0:
@@ -2066,13 +2009,7 @@ func (p *VoldProxy) DestroyObb(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldDestroyObb)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldDestroyObb, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2100,35 +2037,36 @@ func (p *VoldProxy) Fstrim(
 	fstrimFlags int32,
 	listener IVoldTaskListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldFstrim)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldFstrim, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/os/IVoldTaskListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldFstrim, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldFstrim, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVold)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVold, MethodIVoldFstrim)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/os/IVoldTaskListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(fstrimFlags)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldFstrim, _di, _err)
 				}
 			case 0:
@@ -2140,13 +2078,7 @@ func (p *VoldProxy) Fstrim(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldFstrim)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldFstrim, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2182,35 +2114,36 @@ func (p *VoldProxy) RunIdleMaint(
 	needGC bool,
 	listener IVoldTaskListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldRunIdleMaint)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldRunIdleMaint, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "Landroid/os/IVoldTaskListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldRunIdleMaint, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldRunIdleMaint, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVold)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVold, MethodIVoldRunIdleMaint)
-	_compiledDescs := []string{
-		"Z",
-		"Landroid/os/IVoldTaskListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(needGC)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldRunIdleMaint, _di, _err)
 				}
 			case 0:
@@ -2222,13 +2155,7 @@ func (p *VoldProxy) RunIdleMaint(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldRunIdleMaint)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldRunIdleMaint, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2263,33 +2190,35 @@ func (p *VoldProxy) AbortIdleMaint(
 	ctx context.Context,
 	listener IVoldTaskListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldAbortIdleMaint)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldAbortIdleMaint, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IVoldTaskListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldAbortIdleMaint, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIVold+"."+MethodIVoldAbortIdleMaint, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIVold)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVold, MethodIVoldAbortIdleMaint)
-	_compiledDescs := []string{
-		"Landroid/os/IVoldTaskListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldAbortIdleMaint, _di, _err)
 				}
 			case 0:
@@ -2299,13 +2228,7 @@ func (p *VoldProxy) AbortIdleMaint(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldAbortIdleMaint)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldAbortIdleMaint, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2339,6 +2262,14 @@ func (p *VoldProxy) AbortIdleMaint(
 func (p *VoldProxy) GetStorageLifeTime(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldGetStorageLifeTime)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldGetStorageLifeTime, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldGetStorageLifeTime, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2346,13 +2277,18 @@ func (p *VoldProxy) GetStorageLifeTime(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldGetStorageLifeTime)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldGetStorageLifeTime, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldGetStorageLifeTime, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2390,6 +2326,14 @@ func (p *VoldProxy) SetGCUrgentPace(
 	minGCSleepTime int32,
 	targetDirtyRatio int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldSetGCUrgentPace)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldSetGCUrgentPace, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "F", "F", "I", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldSetGCUrgentPace, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2397,18 +2341,7 @@ func (p *VoldProxy) SetGCUrgentPace(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVold, MethodIVoldSetGCUrgentPace)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"F",
-		"F",
-		"I",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(neededSegments)
 		_data.WriteInt32(minSegmentThreshold)
 		_data.WriteFloat32(dirtyReclaimRate)
@@ -2417,11 +2350,10 @@ func (p *VoldProxy) SetGCUrgentPace(
 		_data.WriteInt32(minGCSleepTime)
 		_data.WriteInt32(targetDirtyRatio)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldSetGCUrgentPace, _di, _err)
 				}
 			case 0:
@@ -2441,13 +2373,7 @@ func (p *VoldProxy) SetGCUrgentPace(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldSetGCUrgentPace)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldSetGCUrgentPace, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2473,6 +2399,14 @@ func (p *VoldProxy) SetGCUrgentPace(
 func (p *VoldProxy) RefreshLatestWrite(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldRefreshLatestWrite)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldRefreshLatestWrite, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldRefreshLatestWrite, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2480,13 +2414,18 @@ func (p *VoldProxy) RefreshLatestWrite(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldRefreshLatestWrite)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldRefreshLatestWrite, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldRefreshLatestWrite, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2512,6 +2451,14 @@ func (p *VoldProxy) RefreshLatestWrite(
 func (p *VoldProxy) GetWriteAmount(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldGetWriteAmount)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldGetWriteAmount, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldGetWriteAmount, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2519,13 +2466,18 @@ func (p *VoldProxy) GetWriteAmount(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldGetWriteAmount)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldGetWriteAmount, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldGetWriteAmount, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2558,6 +2510,14 @@ func (p *VoldProxy) MountAppFuse(
 	uid int32,
 	mountId int32,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldMountAppFuse)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldMountAppFuse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldMountAppFuse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2565,21 +2525,14 @@ func (p *VoldProxy) MountAppFuse(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVold, MethodIVoldMountAppFuse)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(uid)
 		_data.WriteInt32(mountId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldMountAppFuse, _di, _err)
 				}
 			case 0:
@@ -2589,13 +2542,7 @@ func (p *VoldProxy) MountAppFuse(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldMountAppFuse)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldMountAppFuse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2628,6 +2575,14 @@ func (p *VoldProxy) UnmountAppFuse(
 	uid int32,
 	mountId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldUnmountAppFuse)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldUnmountAppFuse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldUnmountAppFuse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2635,21 +2590,14 @@ func (p *VoldProxy) UnmountAppFuse(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVold, MethodIVoldUnmountAppFuse)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(uid)
 		_data.WriteInt32(mountId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldUnmountAppFuse, _di, _err)
 				}
 			case 0:
@@ -2659,13 +2607,7 @@ func (p *VoldProxy) UnmountAppFuse(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldUnmountAppFuse)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldUnmountAppFuse, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2691,6 +2633,14 @@ func (p *VoldProxy) UnmountAppFuse(
 func (p *VoldProxy) FbeEnable(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldFbeEnable)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldFbeEnable, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldFbeEnable, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2698,13 +2648,18 @@ func (p *VoldProxy) FbeEnable(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldFbeEnable)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldFbeEnable, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldFbeEnable, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2730,6 +2685,14 @@ func (p *VoldProxy) FbeEnable(
 func (p *VoldProxy) InitUser0(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldInitUser0)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldInitUser0, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldInitUser0, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2737,13 +2700,18 @@ func (p *VoldProxy) InitUser0(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldInitUser0)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldInitUser0, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldInitUser0, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2772,6 +2740,14 @@ func (p *VoldProxy) MountFstab(
 	mountPoint string,
 	zonedDevice string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldMountFstab)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldMountFstab, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldMountFstab, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2779,23 +2755,15 @@ func (p *VoldProxy) MountFstab(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVold, MethodIVoldMountFstab)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(blkDevice)
 		_data.WriteString16(mountPoint)
 		_data.WriteString16(zonedDevice)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldMountFstab, _di, _err)
 				}
 			case 0:
@@ -2807,13 +2775,7 @@ func (p *VoldProxy) MountFstab(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldMountFstab)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldMountFstab, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2844,6 +2806,14 @@ func (p *VoldProxy) EncryptFstab(
 	fsType string,
 	zonedDevice string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldEncryptFstab)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldEncryptFstab, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Z", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldEncryptFstab, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2851,27 +2821,17 @@ func (p *VoldProxy) EncryptFstab(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVold, MethodIVoldEncryptFstab)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Z",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(blkDevice)
 		_data.WriteString16(mountPoint)
 		_data.WriteBool(shouldFormat)
 		_data.WriteString16(fsType)
 		_data.WriteString16(zonedDevice)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldEncryptFstab, _di, _err)
 				}
 			case 0:
@@ -2887,13 +2847,7 @@ func (p *VoldProxy) EncryptFstab(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldEncryptFstab)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldEncryptFstab, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2920,6 +2874,14 @@ func (p *VoldProxy) SetStorageBindingSeed(
 	ctx context.Context,
 	seed []byte,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldSetStorageBindingSeed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldSetStorageBindingSeed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldSetStorageBindingSeed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2927,23 +2889,17 @@ func (p *VoldProxy) SetStorageBindingSeed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVold, MethodIVoldSetStorageBindingSeed)
-	_compiledDescs := []string{
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if seed == nil {
 			_data.WriteInt32(0)
 		} else {
 			_data.WriteByteArray(seed)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldSetStorageBindingSeed, _di, _err)
 				}
 			case 0:
@@ -2955,13 +2911,7 @@ func (p *VoldProxy) SetStorageBindingSeed(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldSetStorageBindingSeed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldSetStorageBindingSeed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2988,6 +2938,14 @@ func (p *VoldProxy) CreateUserStorageKeys(
 	ctx context.Context,
 	ephemeral bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldCreateUserStorageKeys)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldCreateUserStorageKeys, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldCreateUserStorageKeys, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -2996,21 +2954,14 @@ func (p *VoldProxy) CreateUserStorageKeys(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVold, MethodIVoldCreateUserStorageKeys)
-	_compiledDescs := []string{
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(ephemeral)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldCreateUserStorageKeys, _di, _err)
 				}
 			case 0:
@@ -3020,13 +2971,7 @@ func (p *VoldProxy) CreateUserStorageKeys(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldCreateUserStorageKeys)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldCreateUserStorageKeys, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3052,6 +2997,14 @@ func (p *VoldProxy) CreateUserStorageKeys(
 func (p *VoldProxy) DestroyUserStorageKeys(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldDestroyUserStorageKeys)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldDestroyUserStorageKeys, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldDestroyUserStorageKeys, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3060,19 +3013,13 @@ func (p *VoldProxy) DestroyUserStorageKeys(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVold, MethodIVoldDestroyUserStorageKeys)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldDestroyUserStorageKeys, _di, _err)
 				}
 			case 0:
@@ -3080,13 +3027,7 @@ func (p *VoldProxy) DestroyUserStorageKeys(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldDestroyUserStorageKeys)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldDestroyUserStorageKeys, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3113,6 +3054,14 @@ func (p *VoldProxy) SetCeStorageProtection(
 	ctx context.Context,
 	secret string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldSetCeStorageProtection)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldSetCeStorageProtection, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldSetCeStorageProtection, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3121,21 +3070,14 @@ func (p *VoldProxy) SetCeStorageProtection(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVold, MethodIVoldSetCeStorageProtection)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(secret)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldSetCeStorageProtection, _di, _err)
 				}
 			case 0:
@@ -3145,13 +3087,7 @@ func (p *VoldProxy) SetCeStorageProtection(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldSetCeStorageProtection)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldSetCeStorageProtection, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3177,6 +3113,14 @@ func (p *VoldProxy) SetCeStorageProtection(
 func (p *VoldProxy) GetUnlockedUsers(
 	ctx context.Context,
 ) (_result []int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldGetUnlockedUsers)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldGetUnlockedUsers, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldGetUnlockedUsers, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3184,13 +3128,18 @@ func (p *VoldProxy) GetUnlockedUsers(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldGetUnlockedUsers)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldGetUnlockedUsers, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldGetUnlockedUsers, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3235,6 +3184,14 @@ func (p *VoldProxy) UnlockCeStorage(
 	ctx context.Context,
 	secret string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldUnlockCeStorage)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldUnlockCeStorage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldUnlockCeStorage, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3243,21 +3200,14 @@ func (p *VoldProxy) UnlockCeStorage(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVold, MethodIVoldUnlockCeStorage)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(secret)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldUnlockCeStorage, _di, _err)
 				}
 			case 0:
@@ -3267,13 +3217,7 @@ func (p *VoldProxy) UnlockCeStorage(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldUnlockCeStorage)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldUnlockCeStorage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3299,6 +3243,14 @@ func (p *VoldProxy) UnlockCeStorage(
 func (p *VoldProxy) LockCeStorage(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldLockCeStorage)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldLockCeStorage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldLockCeStorage, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3307,19 +3259,13 @@ func (p *VoldProxy) LockCeStorage(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVold, MethodIVoldLockCeStorage)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldLockCeStorage, _di, _err)
 				}
 			case 0:
@@ -3327,13 +3273,7 @@ func (p *VoldProxy) LockCeStorage(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldLockCeStorage)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldLockCeStorage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3361,6 +3301,14 @@ func (p *VoldProxy) PrepareUserStorage(
 	uuid string,
 	storageFlags int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldPrepareUserStorage)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldPrepareUserStorage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldPrepareUserStorage, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3369,23 +3317,15 @@ func (p *VoldProxy) PrepareUserStorage(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVold, MethodIVoldPrepareUserStorage)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(uuid)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(storageFlags)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldPrepareUserStorage, _di, _err)
 				}
 			case 0:
@@ -3397,13 +3337,7 @@ func (p *VoldProxy) PrepareUserStorage(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldPrepareUserStorage)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldPrepareUserStorage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3431,6 +3365,14 @@ func (p *VoldProxy) DestroyUserStorage(
 	uuid string,
 	storageFlags int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldDestroyUserStorage)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldDestroyUserStorage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldDestroyUserStorage, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3439,23 +3381,15 @@ func (p *VoldProxy) DestroyUserStorage(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVold, MethodIVoldDestroyUserStorage)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(uuid)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(storageFlags)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldDestroyUserStorage, _di, _err)
 				}
 			case 0:
@@ -3467,13 +3401,7 @@ func (p *VoldProxy) DestroyUserStorage(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldDestroyUserStorage)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldDestroyUserStorage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3502,6 +3430,14 @@ func (p *VoldProxy) PrepareSandboxForApp(
 	appId int32,
 	sandboxId string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldPrepareSandboxForApp)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldPrepareSandboxForApp, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldPrepareSandboxForApp, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3510,25 +3446,16 @@ func (p *VoldProxy) PrepareSandboxForApp(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVold, MethodIVoldPrepareSandboxForApp)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(appId)
 		_data.WriteString16(sandboxId)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldPrepareSandboxForApp, _di, _err)
 				}
 			case 0:
@@ -3542,13 +3469,7 @@ func (p *VoldProxy) PrepareSandboxForApp(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldPrepareSandboxForApp)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldPrepareSandboxForApp, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3576,6 +3497,14 @@ func (p *VoldProxy) DestroySandboxForApp(
 	packageName string,
 	sandboxId string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldDestroySandboxForApp)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldDestroySandboxForApp, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldDestroySandboxForApp, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -3584,23 +3513,15 @@ func (p *VoldProxy) DestroySandboxForApp(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVold, MethodIVoldDestroySandboxForApp)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteString16(sandboxId)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldDestroySandboxForApp, _di, _err)
 				}
 			case 0:
@@ -3612,13 +3533,7 @@ func (p *VoldProxy) DestroySandboxForApp(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldDestroySandboxForApp)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldDestroySandboxForApp, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3645,6 +3560,14 @@ func (p *VoldProxy) StartCheckpoint(
 	ctx context.Context,
 	retry int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldStartCheckpoint)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldStartCheckpoint, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldStartCheckpoint, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3652,19 +3575,13 @@ func (p *VoldProxy) StartCheckpoint(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVold, MethodIVoldStartCheckpoint)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(retry)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldStartCheckpoint, _di, _err)
 				}
 			case 0:
@@ -3672,13 +3589,7 @@ func (p *VoldProxy) StartCheckpoint(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldStartCheckpoint)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldStartCheckpoint, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3704,6 +3615,14 @@ func (p *VoldProxy) StartCheckpoint(
 func (p *VoldProxy) NeedsCheckpoint(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldNeedsCheckpoint)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldNeedsCheckpoint, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldNeedsCheckpoint, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3711,13 +3630,18 @@ func (p *VoldProxy) NeedsCheckpoint(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldNeedsCheckpoint)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldNeedsCheckpoint, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldNeedsCheckpoint, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3748,6 +3672,14 @@ func (p *VoldProxy) NeedsCheckpoint(
 func (p *VoldProxy) NeedsRollback(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldNeedsRollback)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldNeedsRollback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldNeedsRollback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3755,13 +3687,18 @@ func (p *VoldProxy) NeedsRollback(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldNeedsRollback)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldNeedsRollback, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldNeedsRollback, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3792,6 +3729,14 @@ func (p *VoldProxy) NeedsRollback(
 func (p *VoldProxy) IsCheckpointing(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldIsCheckpointing)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldIsCheckpointing, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldIsCheckpointing, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3799,13 +3744,18 @@ func (p *VoldProxy) IsCheckpointing(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldIsCheckpointing)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldIsCheckpointing, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldIsCheckpointing, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3838,6 +3788,14 @@ func (p *VoldProxy) AbortChanges(
 	device string,
 	retry bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldAbortChanges)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldAbortChanges, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldAbortChanges, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3845,21 +3803,14 @@ func (p *VoldProxy) AbortChanges(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVold, MethodIVoldAbortChanges)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(device)
 		_data.WriteBool(retry)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldAbortChanges, _di, _err)
 				}
 			case 0:
@@ -3869,13 +3820,7 @@ func (p *VoldProxy) AbortChanges(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldAbortChanges)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldAbortChanges, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3901,6 +3846,14 @@ func (p *VoldProxy) AbortChanges(
 func (p *VoldProxy) CommitChanges(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldCommitChanges)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldCommitChanges, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldCommitChanges, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3908,13 +3861,18 @@ func (p *VoldProxy) CommitChanges(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldCommitChanges)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldCommitChanges, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldCommitChanges, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3940,6 +3898,14 @@ func (p *VoldProxy) CommitChanges(
 func (p *VoldProxy) PrepareCheckpoint(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldPrepareCheckpoint)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldPrepareCheckpoint, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldPrepareCheckpoint, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3947,13 +3913,18 @@ func (p *VoldProxy) PrepareCheckpoint(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldPrepareCheckpoint)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldPrepareCheckpoint, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldPrepareCheckpoint, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -3980,6 +3951,14 @@ func (p *VoldProxy) RestoreCheckpoint(
 	ctx context.Context,
 	device string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldRestoreCheckpoint)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldRestoreCheckpoint, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldRestoreCheckpoint, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -3987,19 +3966,13 @@ func (p *VoldProxy) RestoreCheckpoint(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVold, MethodIVoldRestoreCheckpoint)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(device)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldRestoreCheckpoint, _di, _err)
 				}
 			case 0:
@@ -4007,13 +3980,7 @@ func (p *VoldProxy) RestoreCheckpoint(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldRestoreCheckpoint)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldRestoreCheckpoint, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4041,6 +4008,14 @@ func (p *VoldProxy) RestoreCheckpointPart(
 	device string,
 	count int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldRestoreCheckpointPart)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldRestoreCheckpointPart, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldRestoreCheckpointPart, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4048,21 +4023,14 @@ func (p *VoldProxy) RestoreCheckpointPart(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVold, MethodIVoldRestoreCheckpointPart)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(device)
 		_data.WriteInt32(count)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldRestoreCheckpointPart, _di, _err)
 				}
 			case 0:
@@ -4072,13 +4040,7 @@ func (p *VoldProxy) RestoreCheckpointPart(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldRestoreCheckpointPart)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldRestoreCheckpointPart, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4104,6 +4066,14 @@ func (p *VoldProxy) RestoreCheckpointPart(
 func (p *VoldProxy) MarkBootAttempt(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldMarkBootAttempt)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldMarkBootAttempt, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldMarkBootAttempt, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4111,13 +4081,18 @@ func (p *VoldProxy) MarkBootAttempt(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldMarkBootAttempt)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldMarkBootAttempt, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldMarkBootAttempt, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4143,6 +4118,14 @@ func (p *VoldProxy) MarkBootAttempt(
 func (p *VoldProxy) SupportsCheckpoint(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldSupportsCheckpoint)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldSupportsCheckpoint, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldSupportsCheckpoint, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4150,13 +4133,18 @@ func (p *VoldProxy) SupportsCheckpoint(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldSupportsCheckpoint)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldSupportsCheckpoint, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldSupportsCheckpoint, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4187,6 +4175,14 @@ func (p *VoldProxy) SupportsCheckpoint(
 func (p *VoldProxy) SupportsBlockCheckpoint(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldSupportsBlockCheckpoint)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldSupportsBlockCheckpoint, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldSupportsBlockCheckpoint, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4194,13 +4190,18 @@ func (p *VoldProxy) SupportsBlockCheckpoint(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldSupportsBlockCheckpoint)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldSupportsBlockCheckpoint, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldSupportsBlockCheckpoint, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4231,6 +4232,14 @@ func (p *VoldProxy) SupportsBlockCheckpoint(
 func (p *VoldProxy) SupportsFileCheckpoint(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldSupportsFileCheckpoint)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldSupportsFileCheckpoint, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldSupportsFileCheckpoint, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4238,13 +4247,18 @@ func (p *VoldProxy) SupportsFileCheckpoint(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldSupportsFileCheckpoint)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldSupportsFileCheckpoint, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldSupportsFileCheckpoint, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4275,6 +4289,14 @@ func (p *VoldProxy) SupportsFileCheckpoint(
 func (p *VoldProxy) ResetCheckpoint(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldResetCheckpoint)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldResetCheckpoint, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldResetCheckpoint, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4282,13 +4304,18 @@ func (p *VoldProxy) ResetCheckpoint(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldResetCheckpoint)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldResetCheckpoint, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldResetCheckpoint, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4314,6 +4341,14 @@ func (p *VoldProxy) ResetCheckpoint(
 func (p *VoldProxy) EarlyBootEnded(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldEarlyBootEnded)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldEarlyBootEnded, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldEarlyBootEnded, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4321,13 +4356,18 @@ func (p *VoldProxy) EarlyBootEnded(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldEarlyBootEnded)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldEarlyBootEnded, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldEarlyBootEnded, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4359,6 +4399,14 @@ func (p *VoldProxy) CreateStubVolume(
 	fsLabel string,
 	flags int32,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldCreateStubVolume)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldCreateStubVolume, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldCreateStubVolume, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4366,17 +4414,7 @@ func (p *VoldProxy) CreateStubVolume(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVold, MethodIVoldCreateStubVolume)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(sourcePath)
 		_data.WriteString16(mountPath)
 		_data.WriteString16(fsType)
@@ -4384,11 +4422,10 @@ func (p *VoldProxy) CreateStubVolume(
 		_data.WriteString16(fsLabel)
 		_data.WriteInt32(flags)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldCreateStubVolume, _di, _err)
 				}
 			case 0:
@@ -4406,13 +4443,7 @@ func (p *VoldProxy) CreateStubVolume(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldCreateStubVolume)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldCreateStubVolume, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4444,6 +4475,14 @@ func (p *VoldProxy) DestroyStubVolume(
 	ctx context.Context,
 	volId string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldDestroyStubVolume)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldDestroyStubVolume, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldDestroyStubVolume, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4451,19 +4490,13 @@ func (p *VoldProxy) DestroyStubVolume(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVold, MethodIVoldDestroyStubVolume)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(volId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldDestroyStubVolume, _di, _err)
 				}
 			case 0:
@@ -4471,13 +4504,7 @@ func (p *VoldProxy) DestroyStubVolume(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldDestroyStubVolume)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldDestroyStubVolume, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4507,6 +4534,14 @@ func (p *VoldProxy) OpenAppFuseFile(
 	fileId int32,
 	flags int32,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldOpenAppFuseFile)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldOpenAppFuseFile, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldOpenAppFuseFile, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4514,25 +4549,16 @@ func (p *VoldProxy) OpenAppFuseFile(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVold, MethodIVoldOpenAppFuseFile)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(uid)
 		_data.WriteInt32(mountId)
 		_data.WriteInt32(fileId)
 		_data.WriteInt32(flags)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldOpenAppFuseFile, _di, _err)
 				}
 			case 0:
@@ -4546,13 +4572,7 @@ func (p *VoldProxy) OpenAppFuseFile(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldOpenAppFuseFile)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldOpenAppFuseFile, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4583,6 +4603,14 @@ func (p *VoldProxy) OpenAppFuseFile(
 func (p *VoldProxy) IncFsEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldIncFsEnabled)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldIncFsEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldIncFsEnabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4590,13 +4618,18 @@ func (p *VoldProxy) IncFsEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldIncFsEnabled)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldIncFsEnabled, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldIncFsEnabled, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4631,6 +4664,14 @@ func (p *VoldProxy) MountIncFs(
 	flags int32,
 	sysfsName string,
 ) (_result incremental.IncrementalFileSystemControlParcel, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldMountIncFs)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldMountIncFs, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldMountIncFs, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4638,25 +4679,16 @@ func (p *VoldProxy) MountIncFs(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVold, MethodIVoldMountIncFs)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(backingPath)
 		_data.WriteString16(targetDir)
 		_data.WriteInt32(flags)
 		_data.WriteString16(sysfsName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldMountIncFs, _di, _err)
 				}
 			case 0:
@@ -4670,13 +4702,7 @@ func (p *VoldProxy) MountIncFs(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldMountIncFs)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldMountIncFs, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4713,6 +4739,14 @@ func (p *VoldProxy) UnmountIncFs(
 	ctx context.Context,
 	dir string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldUnmountIncFs)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldUnmountIncFs, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldUnmountIncFs, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4720,19 +4754,13 @@ func (p *VoldProxy) UnmountIncFs(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVold, MethodIVoldUnmountIncFs)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(dir)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldUnmountIncFs, _di, _err)
 				}
 			case 0:
@@ -4740,13 +4768,7 @@ func (p *VoldProxy) UnmountIncFs(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldUnmountIncFs)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldUnmountIncFs, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4776,6 +4798,14 @@ func (p *VoldProxy) SetIncFsMountOptions(
 	enableReadTimeouts bool,
 	sysfsName string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldSetIncFsMountOptions)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldSetIncFsMountOptions, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/incremental/IncrementalFileSystemControlParcel;", "Z", "Z", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldSetIncFsMountOptions, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4783,15 +4813,7 @@ func (p *VoldProxy) SetIncFsMountOptions(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVold, MethodIVoldSetIncFsMountOptions)
-	_compiledDescs := []string{
-		"Landroid/os/incremental/IncrementalFileSystemControlParcel;",
-		"Z",
-		"Z",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := control.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -4800,11 +4822,10 @@ func (p *VoldProxy) SetIncFsMountOptions(
 		_data.WriteBool(enableReadTimeouts)
 		_data.WriteString16(sysfsName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldSetIncFsMountOptions, _di, _err)
 				}
 			case 0:
@@ -4821,13 +4842,7 @@ func (p *VoldProxy) SetIncFsMountOptions(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldSetIncFsMountOptions)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldSetIncFsMountOptions, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4855,6 +4870,14 @@ func (p *VoldProxy) BindMount(
 	sourceDir string,
 	targetDir string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldBindMount)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldBindMount, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldBindMount, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4862,21 +4885,14 @@ func (p *VoldProxy) BindMount(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVold, MethodIVoldBindMount)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(sourceDir)
 		_data.WriteString16(targetDir)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldBindMount, _di, _err)
 				}
 			case 0:
@@ -4886,13 +4902,7 @@ func (p *VoldProxy) BindMount(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldBindMount)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldBindMount, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4919,6 +4929,14 @@ func (p *VoldProxy) DestroyDsuMetadataKey(
 	ctx context.Context,
 	dsuSlot string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldDestroyDsuMetadataKey)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldDestroyDsuMetadataKey, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldDestroyDsuMetadataKey, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4926,19 +4944,13 @@ func (p *VoldProxy) DestroyDsuMetadataKey(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVold, MethodIVoldDestroyDsuMetadataKey)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(dsuSlot)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldDestroyDsuMetadataKey, _di, _err)
 				}
 			case 0:
@@ -4946,13 +4958,7 @@ func (p *VoldProxy) DestroyDsuMetadataKey(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldDestroyDsuMetadataKey)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldDestroyDsuMetadataKey, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -4978,6 +4984,14 @@ func (p *VoldProxy) DestroyDsuMetadataKey(
 func (p *VoldProxy) GetStorageSize(
 	ctx context.Context,
 ) (_result int64, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldGetStorageSize)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldGetStorageSize, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldGetStorageSize, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -4985,13 +4999,18 @@ func (p *VoldProxy) GetStorageSize(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldGetStorageSize)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldGetStorageSize, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldGetStorageSize, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -5022,6 +5041,14 @@ func (p *VoldProxy) GetStorageSize(
 func (p *VoldProxy) GetStorageRemainingLifetime(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVold, MethodIVoldGetStorageRemainingLifetime)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIVold+"."+MethodIVoldGetStorageRemainingLifetime, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIVold+"."+MethodIVoldGetStorageRemainingLifetime, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -5029,13 +5056,18 @@ func (p *VoldProxy) GetStorageRemainingLifetime(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVold)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVold, MethodIVoldGetStorageRemainingLifetime)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIVold, MethodIVoldGetStorageRemainingLifetime, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIVold+"."+MethodIVoldGetStorageRemainingLifetime, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -5071,9 +5103,183 @@ type VoldStub struct {
 }
 
 var _ binder.TransactionReceiver = (*VoldStub)(nil)
+var _ binder.MethodResolver = (*VoldStub)(nil)
 
 func (s *VoldStub) Descriptor() string {
 	return DescriptorIVold
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*VoldStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIVold {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIVold, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIVoldSetListener:
+		return binder.MethodMetadata{Code: TransactionIVoldSetListener, Signature: []string{"Landroid/os/IVoldListener;"}}, nil
+	case MethodIVoldAbortFuse:
+		return binder.MethodMetadata{Code: TransactionIVoldAbortFuse, Signature: []string{}}, nil
+	case MethodIVoldMonitor:
+		return binder.MethodMetadata{Code: TransactionIVoldMonitor, Signature: []string{}}, nil
+	case MethodIVoldReset:
+		return binder.MethodMetadata{Code: TransactionIVoldReset, Signature: []string{}}, nil
+	case MethodIVoldShutdown:
+		return binder.MethodMetadata{Code: TransactionIVoldShutdown, Signature: []string{}}, nil
+	case MethodIVoldOnUserAdded:
+		return binder.MethodMetadata{Code: TransactionIVoldOnUserAdded, Signature: []string{"I", "I", "I"}}, nil
+	case MethodIVoldOnUserRemoved:
+		return binder.MethodMetadata{Code: TransactionIVoldOnUserRemoved, Signature: []string{"I"}}, nil
+	case MethodIVoldOnUserStarted:
+		return binder.MethodMetadata{Code: TransactionIVoldOnUserStarted, Signature: []string{"I"}}, nil
+	case MethodIVoldOnUserStopped:
+		return binder.MethodMetadata{Code: TransactionIVoldOnUserStopped, Signature: []string{"I"}}, nil
+	case MethodIVoldAddAppIds:
+		return binder.MethodMetadata{Code: TransactionIVoldAddAppIds, Signature: []string{"[Ljava/lang/String;", "[I"}}, nil
+	case MethodIVoldAddSandboxIds:
+		return binder.MethodMetadata{Code: TransactionIVoldAddSandboxIds, Signature: []string{"[I", "[Ljava/lang/String;"}}, nil
+	case MethodIVoldOnSecureKeyguardStateChanged:
+		return binder.MethodMetadata{Code: TransactionIVoldOnSecureKeyguardStateChanged, Signature: []string{"Z"}}, nil
+	case MethodIVoldPartition:
+		return binder.MethodMetadata{Code: TransactionIVoldPartition, Signature: []string{"Ljava/lang/String;", "I", "I"}}, nil
+	case MethodIVoldForgetPartition:
+		return binder.MethodMetadata{Code: TransactionIVoldForgetPartition, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIVoldMount:
+		return binder.MethodMetadata{Code: TransactionIVoldMount, Signature: []string{"Ljava/lang/String;", "I", "I", "Landroid/os/IVoldMountCallback;"}}, nil
+	case MethodIVoldUnmount:
+		return binder.MethodMetadata{Code: TransactionIVoldUnmount, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIVoldFormat:
+		return binder.MethodMetadata{Code: TransactionIVoldFormat, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIVoldBenchmark:
+		return binder.MethodMetadata{Code: TransactionIVoldBenchmark, Signature: []string{"Ljava/lang/String;", "Landroid/os/IVoldTaskListener;"}}, nil
+	case MethodIVoldMoveStorage:
+		return binder.MethodMetadata{Code: TransactionIVoldMoveStorage, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "Landroid/os/IVoldTaskListener;"}}, nil
+	case MethodIVoldRemountUid:
+		return binder.MethodMetadata{Code: TransactionIVoldRemountUid, Signature: []string{"I", "I"}}, nil
+	case MethodIVoldRemountAppStorageDirs:
+		return binder.MethodMetadata{Code: TransactionIVoldRemountAppStorageDirs, Signature: []string{"I", "I", "[Ljava/lang/String;"}}, nil
+	case MethodIVoldUnmountAppStorageDirs:
+		return binder.MethodMetadata{Code: TransactionIVoldUnmountAppStorageDirs, Signature: []string{"I", "I", "[Ljava/lang/String;"}}, nil
+	case MethodIVoldSetupAppDir:
+		return binder.MethodMetadata{Code: TransactionIVoldSetupAppDir, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIVoldFixupAppDir:
+		return binder.MethodMetadata{Code: TransactionIVoldFixupAppDir, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIVoldEnsureAppDirsCreated:
+		return binder.MethodMetadata{Code: TransactionIVoldEnsureAppDirsCreated, Signature: []string{"[Ljava/lang/String;", "I"}}, nil
+	case MethodIVoldCreateObb:
+		return binder.MethodMetadata{Code: TransactionIVoldCreateObb, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIVoldDestroyObb:
+		return binder.MethodMetadata{Code: TransactionIVoldDestroyObb, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIVoldFstrim:
+		return binder.MethodMetadata{Code: TransactionIVoldFstrim, Signature: []string{"I", "Landroid/os/IVoldTaskListener;"}}, nil
+	case MethodIVoldRunIdleMaint:
+		return binder.MethodMetadata{Code: TransactionIVoldRunIdleMaint, Signature: []string{"Z", "Landroid/os/IVoldTaskListener;"}}, nil
+	case MethodIVoldAbortIdleMaint:
+		return binder.MethodMetadata{Code: TransactionIVoldAbortIdleMaint, Signature: []string{"Landroid/os/IVoldTaskListener;"}}, nil
+	case MethodIVoldGetStorageLifeTime:
+		return binder.MethodMetadata{Code: TransactionIVoldGetStorageLifeTime, Signature: []string{}}, nil
+	case MethodIVoldSetGCUrgentPace:
+		return binder.MethodMetadata{Code: TransactionIVoldSetGCUrgentPace, Signature: []string{"I", "I", "F", "F", "I", "I", "I"}}, nil
+	case MethodIVoldRefreshLatestWrite:
+		return binder.MethodMetadata{Code: TransactionIVoldRefreshLatestWrite, Signature: []string{}}, nil
+	case MethodIVoldGetWriteAmount:
+		return binder.MethodMetadata{Code: TransactionIVoldGetWriteAmount, Signature: []string{}}, nil
+	case MethodIVoldMountAppFuse:
+		return binder.MethodMetadata{Code: TransactionIVoldMountAppFuse, Signature: []string{"I", "I"}}, nil
+	case MethodIVoldUnmountAppFuse:
+		return binder.MethodMetadata{Code: TransactionIVoldUnmountAppFuse, Signature: []string{"I", "I"}}, nil
+	case MethodIVoldFbeEnable:
+		return binder.MethodMetadata{Code: TransactionIVoldFbeEnable, Signature: []string{}}, nil
+	case MethodIVoldInitUser0:
+		return binder.MethodMetadata{Code: TransactionIVoldInitUser0, Signature: []string{}}, nil
+	case MethodIVoldMountFstab:
+		return binder.MethodMetadata{Code: TransactionIVoldMountFstab, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIVoldEncryptFstab:
+		return binder.MethodMetadata{Code: TransactionIVoldEncryptFstab, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "Z", "Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIVoldSetStorageBindingSeed:
+		return binder.MethodMetadata{Code: TransactionIVoldSetStorageBindingSeed, Signature: []string{"[B"}}, nil
+	case MethodIVoldCreateUserStorageKeys:
+		return binder.MethodMetadata{Code: TransactionIVoldCreateUserStorageKeys, Signature: []string{"I", "Z"}}, nil
+	case MethodIVoldDestroyUserStorageKeys:
+		return binder.MethodMetadata{Code: TransactionIVoldDestroyUserStorageKeys, Signature: []string{"I"}}, nil
+	case MethodIVoldSetCeStorageProtection:
+		return binder.MethodMetadata{Code: TransactionIVoldSetCeStorageProtection, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodIVoldGetUnlockedUsers:
+		return binder.MethodMetadata{Code: TransactionIVoldGetUnlockedUsers, Signature: []string{}}, nil
+	case MethodIVoldUnlockCeStorage:
+		return binder.MethodMetadata{Code: TransactionIVoldUnlockCeStorage, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodIVoldLockCeStorage:
+		return binder.MethodMetadata{Code: TransactionIVoldLockCeStorage, Signature: []string{"I"}}, nil
+	case MethodIVoldPrepareUserStorage:
+		return binder.MethodMetadata{Code: TransactionIVoldPrepareUserStorage, Signature: []string{"Ljava/lang/String;", "I", "I"}}, nil
+	case MethodIVoldDestroyUserStorage:
+		return binder.MethodMetadata{Code: TransactionIVoldDestroyUserStorage, Signature: []string{"Ljava/lang/String;", "I", "I"}}, nil
+	case MethodIVoldPrepareSandboxForApp:
+		return binder.MethodMetadata{Code: TransactionIVoldPrepareSandboxForApp, Signature: []string{"Ljava/lang/String;", "I", "Ljava/lang/String;", "I"}}, nil
+	case MethodIVoldDestroySandboxForApp:
+		return binder.MethodMetadata{Code: TransactionIVoldDestroySandboxForApp, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "I"}}, nil
+	case MethodIVoldStartCheckpoint:
+		return binder.MethodMetadata{Code: TransactionIVoldStartCheckpoint, Signature: []string{"I"}}, nil
+	case MethodIVoldNeedsCheckpoint:
+		return binder.MethodMetadata{Code: TransactionIVoldNeedsCheckpoint, Signature: []string{}}, nil
+	case MethodIVoldNeedsRollback:
+		return binder.MethodMetadata{Code: TransactionIVoldNeedsRollback, Signature: []string{}}, nil
+	case MethodIVoldIsCheckpointing:
+		return binder.MethodMetadata{Code: TransactionIVoldIsCheckpointing, Signature: []string{}}, nil
+	case MethodIVoldAbortChanges:
+		return binder.MethodMetadata{Code: TransactionIVoldAbortChanges, Signature: []string{"Ljava/lang/String;", "Z"}}, nil
+	case MethodIVoldCommitChanges:
+		return binder.MethodMetadata{Code: TransactionIVoldCommitChanges, Signature: []string{}}, nil
+	case MethodIVoldPrepareCheckpoint:
+		return binder.MethodMetadata{Code: TransactionIVoldPrepareCheckpoint, Signature: []string{}}, nil
+	case MethodIVoldRestoreCheckpoint:
+		return binder.MethodMetadata{Code: TransactionIVoldRestoreCheckpoint, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIVoldRestoreCheckpointPart:
+		return binder.MethodMetadata{Code: TransactionIVoldRestoreCheckpointPart, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIVoldMarkBootAttempt:
+		return binder.MethodMetadata{Code: TransactionIVoldMarkBootAttempt, Signature: []string{}}, nil
+	case MethodIVoldSupportsCheckpoint:
+		return binder.MethodMetadata{Code: TransactionIVoldSupportsCheckpoint, Signature: []string{}}, nil
+	case MethodIVoldSupportsBlockCheckpoint:
+		return binder.MethodMetadata{Code: TransactionIVoldSupportsBlockCheckpoint, Signature: []string{}}, nil
+	case MethodIVoldSupportsFileCheckpoint:
+		return binder.MethodMetadata{Code: TransactionIVoldSupportsFileCheckpoint, Signature: []string{}}, nil
+	case MethodIVoldResetCheckpoint:
+		return binder.MethodMetadata{Code: TransactionIVoldResetCheckpoint, Signature: []string{}}, nil
+	case MethodIVoldEarlyBootEnded:
+		return binder.MethodMetadata{Code: TransactionIVoldEarlyBootEnded, Signature: []string{}}, nil
+	case MethodIVoldCreateStubVolume:
+		return binder.MethodMetadata{Code: TransactionIVoldCreateStubVolume, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "I"}}, nil
+	case MethodIVoldDestroyStubVolume:
+		return binder.MethodMetadata{Code: TransactionIVoldDestroyStubVolume, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIVoldOpenAppFuseFile:
+		return binder.MethodMetadata{Code: TransactionIVoldOpenAppFuseFile, Signature: []string{"I", "I", "I", "I"}}, nil
+	case MethodIVoldIncFsEnabled:
+		return binder.MethodMetadata{Code: TransactionIVoldIncFsEnabled, Signature: []string{}}, nil
+	case MethodIVoldMountIncFs:
+		return binder.MethodMetadata{Code: TransactionIVoldMountIncFs, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "Ljava/lang/String;"}}, nil
+	case MethodIVoldUnmountIncFs:
+		return binder.MethodMetadata{Code: TransactionIVoldUnmountIncFs, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIVoldSetIncFsMountOptions:
+		return binder.MethodMetadata{Code: TransactionIVoldSetIncFsMountOptions, Signature: []string{"Landroid/os/incremental/IncrementalFileSystemControlParcel;", "Z", "Z", "Ljava/lang/String;"}}, nil
+	case MethodIVoldBindMount:
+		return binder.MethodMetadata{Code: TransactionIVoldBindMount, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIVoldDestroyDsuMetadataKey:
+		return binder.MethodMetadata{Code: TransactionIVoldDestroyDsuMetadataKey, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIVoldGetStorageSize:
+		return binder.MethodMetadata{Code: TransactionIVoldGetStorageSize, Signature: []string{}}, nil
+	case MethodIVoldGetStorageRemainingLifetime:
+		return binder.MethodMetadata{Code: TransactionIVoldGetStorageRemainingLifetime, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *VoldStub) OnTransaction(

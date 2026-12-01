@@ -90,6 +90,15 @@ func (p *MmsProxy) SendMessage(
 	sentIntent appTypes.PendingIntent,
 	messageId int64,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMms, MethodIMmsSendMessage)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMms+"."+MethodIMmsSendMessage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Landroid/net/Uri;", "Ljava/lang/String;", "Landroid/os/Bundle;", "Landroid/app/PendingIntent;", "J", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsSendMessage, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -97,25 +106,12 @@ func (p *MmsProxy) SendMessage(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMms+"."+MethodIMmsSendMessage, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIMms)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMms, MethodIMmsSendMessage)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-		"Landroid/net/Uri;",
-		"Ljava/lang/String;",
-		"Landroid/os/Bundle;",
-		"Landroid/app/PendingIntent;",
-		"J",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(subId)
 		_data.WriteString16(callingPkg)
 		_data.WriteInt32(1)
@@ -134,11 +130,10 @@ func (p *MmsProxy) SendMessage(
 		_data.WriteInt64(messageId)
 		_data.WriteString16(_identity.AttributionTag)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMms+"."+MethodIMmsSendMessage, _di, _err)
 				}
 			case 0:
@@ -169,13 +164,7 @@ func (p *MmsProxy) SendMessage(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMms, MethodIMmsSendMessage)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMms, MethodIMmsSendMessage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -216,6 +205,15 @@ func (p *MmsProxy) DownloadMessage(
 	downloadedIntent appTypes.PendingIntent,
 	messageId int64,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMms, MethodIMmsDownloadMessage)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMms+"."+MethodIMmsDownloadMessage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Ljava/lang/String;", "Landroid/net/Uri;", "Landroid/os/Bundle;", "Landroid/app/PendingIntent;", "J", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsDownloadMessage, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -223,25 +221,12 @@ func (p *MmsProxy) DownloadMessage(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMms+"."+MethodIMmsDownloadMessage, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIMms)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMms, MethodIMmsDownloadMessage)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Landroid/net/Uri;",
-		"Landroid/os/Bundle;",
-		"Landroid/app/PendingIntent;",
-		"J",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(subId)
 		_data.WriteString16(callingPkg)
 		_data.WriteString16(locationUrl)
@@ -260,11 +245,10 @@ func (p *MmsProxy) DownloadMessage(
 		_data.WriteInt64(messageId)
 		_data.WriteString16(_identity.AttributionTag)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMms+"."+MethodIMmsDownloadMessage, _di, _err)
 				}
 			case 0:
@@ -295,13 +279,7 @@ func (p *MmsProxy) DownloadMessage(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMms, MethodIMmsDownloadMessage)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMms, MethodIMmsDownloadMessage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -342,30 +320,27 @@ func (p *MmsProxy) ImportTextMessage(
 	seen bool,
 	read bool,
 ) (_result types.Uri, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMms, MethodIMmsImportTextMessage)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMms+"."+MethodIMmsImportTextMessage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "Ljava/lang/String;", "J", "Z", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsImportTextMessage, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMms+"."+MethodIMmsImportTextMessage, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIMms)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMms, MethodIMmsImportTextMessage)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-		"Ljava/lang/String;",
-		"J",
-		"Z",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(callingPkg)
 		_data.WriteString16(address)
 		_data.WriteInt32(type_)
@@ -374,11 +349,10 @@ func (p *MmsProxy) ImportTextMessage(
 		_data.WriteBool(seen)
 		_data.WriteBool(read)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMms+"."+MethodIMmsImportTextMessage, _di, _err)
 				}
 			case 0:
@@ -398,13 +372,7 @@ func (p *MmsProxy) ImportTextMessage(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMms, MethodIMmsImportTextMessage)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMms, MethodIMmsImportTextMessage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -454,29 +422,27 @@ func (p *MmsProxy) ImportMultimediaMessage(
 	seen bool,
 	read bool,
 ) (_result types.Uri, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMms, MethodIMmsImportMultimediaMessage)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMms+"."+MethodIMmsImportMultimediaMessage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/net/Uri;", "Ljava/lang/String;", "J", "Z", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsImportMultimediaMessage, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMms+"."+MethodIMmsImportMultimediaMessage, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIMms)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMms, MethodIMmsImportMultimediaMessage)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/net/Uri;",
-		"Ljava/lang/String;",
-		"J",
-		"Z",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(callingPkg)
 		_data.WriteInt32(1)
 		if _err := contentUri.MarshalParcel(ctx, _data); _err != nil {
@@ -487,11 +453,10 @@ func (p *MmsProxy) ImportMultimediaMessage(
 		_data.WriteBool(seen)
 		_data.WriteBool(read)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMms+"."+MethodIMmsImportMultimediaMessage, _di, _err)
 				}
 			case 0:
@@ -512,13 +477,7 @@ func (p *MmsProxy) ImportMultimediaMessage(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMms, MethodIMmsImportMultimediaMessage)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMms, MethodIMmsImportMultimediaMessage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -564,36 +523,37 @@ func (p *MmsProxy) DeleteStoredMessage(
 	callingPkg string,
 	messageUri types.Uri,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMms, MethodIMmsDeleteStoredMessage)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMms+"."+MethodIMmsDeleteStoredMessage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/net/Uri;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsDeleteStoredMessage, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMms+"."+MethodIMmsDeleteStoredMessage, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIMms)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMms, MethodIMmsDeleteStoredMessage)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/net/Uri;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(callingPkg)
 		_data.WriteInt32(1)
 		if _err := messageUri.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMms+"."+MethodIMmsDeleteStoredMessage, _di, _err)
 				}
 			case 0:
@@ -606,13 +566,7 @@ func (p *MmsProxy) DeleteStoredMessage(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMms, MethodIMmsDeleteStoredMessage)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMms, MethodIMmsDeleteStoredMessage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -653,6 +607,14 @@ func (p *MmsProxy) DeleteStoredConversation(
 	callingPkg string,
 	conversationId int64,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMms, MethodIMmsDeleteStoredConversation)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMms+"."+MethodIMmsDeleteStoredConversation, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "J"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsDeleteStoredConversation, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -660,21 +622,14 @@ func (p *MmsProxy) DeleteStoredConversation(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMms)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMms, MethodIMmsDeleteStoredConversation)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(callingPkg)
 		_data.WriteInt64(conversationId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMms+"."+MethodIMmsDeleteStoredConversation, _di, _err)
 				}
 			case 0:
@@ -684,13 +639,7 @@ func (p *MmsProxy) DeleteStoredConversation(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMms, MethodIMmsDeleteStoredConversation)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMms, MethodIMmsDeleteStoredConversation, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -724,26 +673,27 @@ func (p *MmsProxy) UpdateStoredMessageStatus(
 	messageUri types.Uri,
 	statusValues contentTypes.ContentValues,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMms, MethodIMmsUpdateStoredMessageStatus)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMms+"."+MethodIMmsUpdateStoredMessageStatus, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/net/Uri;", "Landroid/content/ContentValues;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsUpdateStoredMessageStatus, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMms+"."+MethodIMmsUpdateStoredMessageStatus, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIMms)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMms, MethodIMmsUpdateStoredMessageStatus)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/net/Uri;",
-		"Landroid/content/ContentValues;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(callingPkg)
 		_data.WriteInt32(1)
 		if _err := messageUri.MarshalParcel(ctx, _data); _err != nil {
@@ -754,11 +704,10 @@ func (p *MmsProxy) UpdateStoredMessageStatus(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMms+"."+MethodIMmsUpdateStoredMessageStatus, _di, _err)
 				}
 			case 0:
@@ -776,13 +725,7 @@ func (p *MmsProxy) UpdateStoredMessageStatus(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMms, MethodIMmsUpdateStoredMessageStatus)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMms, MethodIMmsUpdateStoredMessageStatus, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -824,6 +767,14 @@ func (p *MmsProxy) ArchiveStoredConversation(
 	conversationId int64,
 	archived bool,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMms, MethodIMmsArchiveStoredConversation)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMms+"."+MethodIMmsArchiveStoredConversation, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "J", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsArchiveStoredConversation, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -831,23 +782,15 @@ func (p *MmsProxy) ArchiveStoredConversation(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMms)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMms, MethodIMmsArchiveStoredConversation)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"J",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(callingPkg)
 		_data.WriteInt64(conversationId)
 		_data.WriteBool(archived)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMms+"."+MethodIMmsArchiveStoredConversation, _di, _err)
 				}
 			case 0:
@@ -859,13 +802,7 @@ func (p *MmsProxy) ArchiveStoredConversation(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMms, MethodIMmsArchiveStoredConversation)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMms, MethodIMmsArchiveStoredConversation, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -899,35 +836,35 @@ func (p *MmsProxy) AddTextMessageDraft(
 	address string,
 	text string,
 ) (_result types.Uri, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMms, MethodIMmsAddTextMessageDraft)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMms+"."+MethodIMmsAddTextMessageDraft, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsAddTextMessageDraft, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMms+"."+MethodIMmsAddTextMessageDraft, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIMms)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMms, MethodIMmsAddTextMessageDraft)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(callingPkg)
 		_data.WriteString16(address)
 		_data.WriteString16(text)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMms+"."+MethodIMmsAddTextMessageDraft, _di, _err)
 				}
 			case 0:
@@ -939,13 +876,7 @@ func (p *MmsProxy) AddTextMessageDraft(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMms, MethodIMmsAddTextMessageDraft)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMms, MethodIMmsAddTextMessageDraft, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -991,36 +922,37 @@ func (p *MmsProxy) AddMultimediaMessageDraft(
 	callingPkg string,
 	contentUri types.Uri,
 ) (_result types.Uri, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMms, MethodIMmsAddMultimediaMessageDraft)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMms+"."+MethodIMmsAddMultimediaMessageDraft, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/net/Uri;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsAddMultimediaMessageDraft, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMms+"."+MethodIMmsAddMultimediaMessageDraft, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIMms)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMms, MethodIMmsAddMultimediaMessageDraft)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/net/Uri;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(callingPkg)
 		_data.WriteInt32(1)
 		if _err := contentUri.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMms+"."+MethodIMmsAddMultimediaMessageDraft, _di, _err)
 				}
 			case 0:
@@ -1033,13 +965,7 @@ func (p *MmsProxy) AddMultimediaMessageDraft(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMms, MethodIMmsAddMultimediaMessageDraft)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMms, MethodIMmsAddMultimediaMessageDraft, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1088,28 +1014,27 @@ func (p *MmsProxy) SendStoredMessage(
 	configOverrides osTypes.Bundle,
 	sentIntent appTypes.PendingIntent,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMms, MethodIMmsSendStoredMessage)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMms+"."+MethodIMmsSendStoredMessage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Landroid/net/Uri;", "Landroid/os/Bundle;", "Landroid/app/PendingIntent;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsSendStoredMessage, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMms+"."+MethodIMmsSendStoredMessage, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIMms)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMms, MethodIMmsSendStoredMessage)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-		"Landroid/net/Uri;",
-		"Landroid/os/Bundle;",
-		"Landroid/app/PendingIntent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(subId)
 		_data.WriteString16(callingPkg)
 		_data.WriteInt32(1)
@@ -1125,11 +1050,10 @@ func (p *MmsProxy) SendStoredMessage(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMms+"."+MethodIMmsSendStoredMessage, _di, _err)
 				}
 			case 0:
@@ -1154,13 +1078,7 @@ func (p *MmsProxy) SendStoredMessage(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMms, MethodIMmsSendStoredMessage)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMms, MethodIMmsSendStoredMessage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1196,6 +1114,14 @@ func (p *MmsProxy) SetAutoPersisting(
 	callingPkg string,
 	enabled bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMms, MethodIMmsSetAutoPersisting)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMms+"."+MethodIMmsSetAutoPersisting, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsSetAutoPersisting, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1203,21 +1129,14 @@ func (p *MmsProxy) SetAutoPersisting(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMms)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMms, MethodIMmsSetAutoPersisting)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(callingPkg)
 		_data.WriteBool(enabled)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMms+"."+MethodIMmsSetAutoPersisting, _di, _err)
 				}
 			case 0:
@@ -1227,13 +1146,7 @@ func (p *MmsProxy) SetAutoPersisting(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMms, MethodIMmsSetAutoPersisting)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMms, MethodIMmsSetAutoPersisting, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1259,6 +1172,14 @@ func (p *MmsProxy) SetAutoPersisting(
 func (p *MmsProxy) GetAutoPersisting(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMms, MethodIMmsGetAutoPersisting)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMms+"."+MethodIMmsGetAutoPersisting, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMms+"."+MethodIMmsGetAutoPersisting, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1266,13 +1187,18 @@ func (p *MmsProxy) GetAutoPersisting(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMms)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMms, MethodIMmsGetAutoPersisting)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMms, MethodIMmsGetAutoPersisting, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMms+"."+MethodIMmsGetAutoPersisting, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1308,9 +1234,55 @@ type MmsStub struct {
 }
 
 var _ binder.TransactionReceiver = (*MmsStub)(nil)
+var _ binder.MethodResolver = (*MmsStub)(nil)
 
 func (s *MmsStub) Descriptor() string {
 	return DescriptorIMms
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*MmsStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIMms {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIMms, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIMmsSendMessage:
+		return binder.MethodMetadata{Code: TransactionIMmsSendMessage, Signature: []string{"I", "Ljava/lang/String;", "Landroid/net/Uri;", "Ljava/lang/String;", "Landroid/os/Bundle;", "Landroid/app/PendingIntent;", "J", "Ljava/lang/String;"}}, nil
+	case MethodIMmsDownloadMessage:
+		return binder.MethodMetadata{Code: TransactionIMmsDownloadMessage, Signature: []string{"I", "Ljava/lang/String;", "Ljava/lang/String;", "Landroid/net/Uri;", "Landroid/os/Bundle;", "Landroid/app/PendingIntent;", "J", "Ljava/lang/String;"}}, nil
+	case MethodIMmsImportTextMessage:
+		return binder.MethodMetadata{Code: TransactionIMmsImportTextMessage, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "I", "Ljava/lang/String;", "J", "Z", "Z"}}, nil
+	case MethodIMmsImportMultimediaMessage:
+		return binder.MethodMetadata{Code: TransactionIMmsImportMultimediaMessage, Signature: []string{"Ljava/lang/String;", "Landroid/net/Uri;", "Ljava/lang/String;", "J", "Z", "Z"}}, nil
+	case MethodIMmsDeleteStoredMessage:
+		return binder.MethodMetadata{Code: TransactionIMmsDeleteStoredMessage, Signature: []string{"Ljava/lang/String;", "Landroid/net/Uri;"}}, nil
+	case MethodIMmsDeleteStoredConversation:
+		return binder.MethodMetadata{Code: TransactionIMmsDeleteStoredConversation, Signature: []string{"Ljava/lang/String;", "J"}}, nil
+	case MethodIMmsUpdateStoredMessageStatus:
+		return binder.MethodMetadata{Code: TransactionIMmsUpdateStoredMessageStatus, Signature: []string{"Ljava/lang/String;", "Landroid/net/Uri;", "Landroid/content/ContentValues;"}}, nil
+	case MethodIMmsArchiveStoredConversation:
+		return binder.MethodMetadata{Code: TransactionIMmsArchiveStoredConversation, Signature: []string{"Ljava/lang/String;", "J", "Z"}}, nil
+	case MethodIMmsAddTextMessageDraft:
+		return binder.MethodMetadata{Code: TransactionIMmsAddTextMessageDraft, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIMmsAddMultimediaMessageDraft:
+		return binder.MethodMetadata{Code: TransactionIMmsAddMultimediaMessageDraft, Signature: []string{"Ljava/lang/String;", "Landroid/net/Uri;"}}, nil
+	case MethodIMmsSendStoredMessage:
+		return binder.MethodMetadata{Code: TransactionIMmsSendStoredMessage, Signature: []string{"I", "Ljava/lang/String;", "Landroid/net/Uri;", "Landroid/os/Bundle;", "Landroid/app/PendingIntent;"}}, nil
+	case MethodIMmsSetAutoPersisting:
+		return binder.MethodMetadata{Code: TransactionIMmsSetAutoPersisting, Signature: []string{"Ljava/lang/String;", "Z"}}, nil
+	case MethodIMmsGetAutoPersisting:
+		return binder.MethodMetadata{Code: TransactionIMmsGetAutoPersisting, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *MmsStub) OnTransaction(

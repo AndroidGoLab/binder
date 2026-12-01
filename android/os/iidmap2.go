@@ -71,6 +71,14 @@ func (p *Idmap2Proxy) GetIdmapPath(
 	ctx context.Context,
 	overlayApkPath string,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIdmap2, MethodIIdmap2GetIdmapPath)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIdmap2+"."+MethodIIdmap2GetIdmapPath, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIIdmap2+"."+MethodIIdmap2GetIdmapPath, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -79,21 +87,14 @@ func (p *Idmap2Proxy) GetIdmapPath(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIdmap2)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIdmap2, MethodIIdmap2GetIdmapPath)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(overlayApkPath)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIdmap2+"."+MethodIIdmap2GetIdmapPath, _di, _err)
 				}
 			case 0:
@@ -103,13 +104,7 @@ func (p *Idmap2Proxy) GetIdmapPath(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIdmap2, MethodIIdmap2GetIdmapPath)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdmap2, MethodIIdmap2GetIdmapPath, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -141,6 +136,14 @@ func (p *Idmap2Proxy) RemoveIdmap(
 	ctx context.Context,
 	overlayApkPath string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIdmap2, MethodIIdmap2RemoveIdmap)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIdmap2+"."+MethodIIdmap2RemoveIdmap, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIIdmap2+"."+MethodIIdmap2RemoveIdmap, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -149,21 +152,14 @@ func (p *Idmap2Proxy) RemoveIdmap(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIdmap2)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIdmap2, MethodIIdmap2RemoveIdmap)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(overlayApkPath)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIdmap2+"."+MethodIIdmap2RemoveIdmap, _di, _err)
 				}
 			case 0:
@@ -173,13 +169,7 @@ func (p *Idmap2Proxy) RemoveIdmap(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIdmap2, MethodIIdmap2RemoveIdmap)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdmap2, MethodIIdmap2RemoveIdmap, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -215,6 +205,14 @@ func (p *Idmap2Proxy) VerifyIdmap(
 	fulfilledPolicies int32,
 	enforceOverlayable bool,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIdmap2, MethodIIdmap2VerifyIdmap)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIdmap2+"."+MethodIIdmap2VerifyIdmap, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "I", "Z", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIIdmap2+"."+MethodIIdmap2VerifyIdmap, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -223,17 +221,7 @@ func (p *Idmap2Proxy) VerifyIdmap(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIdmap2)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIdmap2, MethodIIdmap2VerifyIdmap)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-		"Z",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(targetApkPath)
 		_data.WriteString16(overlayApkPath)
 		_data.WriteString16(overlayName)
@@ -241,11 +229,10 @@ func (p *Idmap2Proxy) VerifyIdmap(
 		_data.WriteBool(enforceOverlayable)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIdmap2+"."+MethodIIdmap2VerifyIdmap, _di, _err)
 				}
 			case 0:
@@ -263,13 +250,7 @@ func (p *Idmap2Proxy) VerifyIdmap(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIdmap2, MethodIIdmap2VerifyIdmap)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdmap2, MethodIIdmap2VerifyIdmap, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -305,6 +286,14 @@ func (p *Idmap2Proxy) CreateIdmap(
 	fulfilledPolicies int32,
 	enforceOverlayable bool,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIdmap2, MethodIIdmap2CreateIdmap)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIdmap2+"."+MethodIIdmap2CreateIdmap, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "I", "Z", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIIdmap2+"."+MethodIIdmap2CreateIdmap, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -313,17 +302,7 @@ func (p *Idmap2Proxy) CreateIdmap(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIdmap2)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIdmap2, MethodIIdmap2CreateIdmap)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-		"Z",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(targetApkPath)
 		_data.WriteString16(overlayApkPath)
 		_data.WriteString16(overlayName)
@@ -331,11 +310,10 @@ func (p *Idmap2Proxy) CreateIdmap(
 		_data.WriteBool(enforceOverlayable)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIdmap2+"."+MethodIIdmap2CreateIdmap, _di, _err)
 				}
 			case 0:
@@ -353,13 +331,7 @@ func (p *Idmap2Proxy) CreateIdmap(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIdmap2, MethodIIdmap2CreateIdmap)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdmap2, MethodIIdmap2CreateIdmap, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -391,6 +363,14 @@ func (p *Idmap2Proxy) CreateFabricatedOverlay(
 	ctx context.Context,
 	overlay FabricatedOverlayInternal,
 ) (_result FabricatedOverlayInfo, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIdmap2, MethodIIdmap2CreateFabricatedOverlay)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIdmap2+"."+MethodIIdmap2CreateFabricatedOverlay, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/FabricatedOverlayInternal;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIIdmap2+"."+MethodIIdmap2CreateFabricatedOverlay, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -398,22 +378,16 @@ func (p *Idmap2Proxy) CreateFabricatedOverlay(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIdmap2)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIdmap2, MethodIIdmap2CreateFabricatedOverlay)
-	_compiledDescs := []string{
-		"Landroid/os/FabricatedOverlayInternal;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := overlay.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIdmap2+"."+MethodIIdmap2CreateFabricatedOverlay, _di, _err)
 				}
 			case 0:
@@ -424,13 +398,7 @@ func (p *Idmap2Proxy) CreateFabricatedOverlay(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIdmap2, MethodIIdmap2CreateFabricatedOverlay)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdmap2, MethodIIdmap2CreateFabricatedOverlay, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -467,6 +435,14 @@ func (p *Idmap2Proxy) DeleteFabricatedOverlay(
 	ctx context.Context,
 	path string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIdmap2, MethodIIdmap2DeleteFabricatedOverlay)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIdmap2+"."+MethodIIdmap2DeleteFabricatedOverlay, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIIdmap2+"."+MethodIIdmap2DeleteFabricatedOverlay, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -474,19 +450,13 @@ func (p *Idmap2Proxy) DeleteFabricatedOverlay(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIdmap2)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIdmap2, MethodIIdmap2DeleteFabricatedOverlay)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(path)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIdmap2+"."+MethodIIdmap2DeleteFabricatedOverlay, _di, _err)
 				}
 			case 0:
@@ -494,13 +464,7 @@ func (p *Idmap2Proxy) DeleteFabricatedOverlay(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIdmap2, MethodIIdmap2DeleteFabricatedOverlay)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdmap2, MethodIIdmap2DeleteFabricatedOverlay, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -531,6 +495,14 @@ func (p *Idmap2Proxy) DeleteFabricatedOverlay(
 func (p *Idmap2Proxy) AcquireFabricatedOverlayIterator(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIdmap2, MethodIIdmap2AcquireFabricatedOverlayIterator)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIdmap2+"."+MethodIIdmap2AcquireFabricatedOverlayIterator, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIIdmap2+"."+MethodIIdmap2AcquireFabricatedOverlayIterator, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -538,13 +510,18 @@ func (p *Idmap2Proxy) AcquireFabricatedOverlayIterator(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIdmap2)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIdmap2, MethodIIdmap2AcquireFabricatedOverlayIterator)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdmap2, MethodIIdmap2AcquireFabricatedOverlayIterator, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIdmap2+"."+MethodIIdmap2AcquireFabricatedOverlayIterator, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -576,6 +553,14 @@ func (p *Idmap2Proxy) ReleaseFabricatedOverlayIterator(
 	ctx context.Context,
 	iteratorId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIdmap2, MethodIIdmap2ReleaseFabricatedOverlayIterator)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIIdmap2+"."+MethodIIdmap2ReleaseFabricatedOverlayIterator, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIIdmap2+"."+MethodIIdmap2ReleaseFabricatedOverlayIterator, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -583,19 +568,13 @@ func (p *Idmap2Proxy) ReleaseFabricatedOverlayIterator(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIdmap2)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIdmap2, MethodIIdmap2ReleaseFabricatedOverlayIterator)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(iteratorId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIIdmap2+"."+MethodIIdmap2ReleaseFabricatedOverlayIterator, _di, _err)
 				}
 			case 0:
@@ -603,13 +582,7 @@ func (p *Idmap2Proxy) ReleaseFabricatedOverlayIterator(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIdmap2, MethodIIdmap2ReleaseFabricatedOverlayIterator)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIIdmap2, MethodIIdmap2ReleaseFabricatedOverlayIterator, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -636,6 +609,14 @@ func (p *Idmap2Proxy) NextFabricatedOverlayInfos(
 	ctx context.Context,
 	iteratorId int32,
 ) (_result []FabricatedOverlayInfo, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIdmap2, MethodIIdmap2NextFabricatedOverlayInfos)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIdmap2+"."+MethodIIdmap2NextFabricatedOverlayInfos, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIIdmap2+"."+MethodIIdmap2NextFabricatedOverlayInfos, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -643,19 +624,13 @@ func (p *Idmap2Proxy) NextFabricatedOverlayInfos(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIdmap2)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIdmap2, MethodIIdmap2NextFabricatedOverlayInfos)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(iteratorId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIdmap2+"."+MethodIIdmap2NextFabricatedOverlayInfos, _di, _err)
 				}
 			case 0:
@@ -663,13 +638,7 @@ func (p *Idmap2Proxy) NextFabricatedOverlayInfos(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIdmap2, MethodIIdmap2NextFabricatedOverlayInfos)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdmap2, MethodIIdmap2NextFabricatedOverlayInfos, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -719,6 +688,14 @@ func (p *Idmap2Proxy) DumpIdmap(
 	ctx context.Context,
 	overlayApkPath string,
 ) (_result string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIIdmap2, MethodIIdmap2DumpIdmap)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIIdmap2+"."+MethodIIdmap2DumpIdmap, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIIdmap2+"."+MethodIIdmap2DumpIdmap, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -726,19 +703,13 @@ func (p *Idmap2Proxy) DumpIdmap(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIIdmap2)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIdmap2, MethodIIdmap2DumpIdmap)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(overlayApkPath)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIIdmap2+"."+MethodIIdmap2DumpIdmap, _di, _err)
 				}
 			case 0:
@@ -746,13 +717,7 @@ func (p *Idmap2Proxy) DumpIdmap(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIdmap2, MethodIIdmap2DumpIdmap)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIIdmap2, MethodIIdmap2DumpIdmap, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -788,9 +753,49 @@ type Idmap2Stub struct {
 }
 
 var _ binder.TransactionReceiver = (*Idmap2Stub)(nil)
+var _ binder.MethodResolver = (*Idmap2Stub)(nil)
 
 func (s *Idmap2Stub) Descriptor() string {
 	return DescriptorIIdmap2
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*Idmap2Stub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIIdmap2 {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIIdmap2, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIIdmap2GetIdmapPath:
+		return binder.MethodMetadata{Code: TransactionIIdmap2GetIdmapPath, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIIdmap2RemoveIdmap:
+		return binder.MethodMetadata{Code: TransactionIIdmap2RemoveIdmap, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIIdmap2VerifyIdmap:
+		return binder.MethodMetadata{Code: TransactionIIdmap2VerifyIdmap, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "I", "Z", "I"}}, nil
+	case MethodIIdmap2CreateIdmap:
+		return binder.MethodMetadata{Code: TransactionIIdmap2CreateIdmap, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "Ljava/lang/String;", "I", "Z", "I"}}, nil
+	case MethodIIdmap2CreateFabricatedOverlay:
+		return binder.MethodMetadata{Code: TransactionIIdmap2CreateFabricatedOverlay, Signature: []string{"Landroid/os/FabricatedOverlayInternal;"}}, nil
+	case MethodIIdmap2DeleteFabricatedOverlay:
+		return binder.MethodMetadata{Code: TransactionIIdmap2DeleteFabricatedOverlay, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIIdmap2AcquireFabricatedOverlayIterator:
+		return binder.MethodMetadata{Code: TransactionIIdmap2AcquireFabricatedOverlayIterator, Signature: []string{}}, nil
+	case MethodIIdmap2ReleaseFabricatedOverlayIterator:
+		return binder.MethodMetadata{Code: TransactionIIdmap2ReleaseFabricatedOverlayIterator, Signature: []string{"I"}}, nil
+	case MethodIIdmap2NextFabricatedOverlayInfos:
+		return binder.MethodMetadata{Code: TransactionIIdmap2NextFabricatedOverlayInfos, Signature: []string{"I"}}, nil
+	case MethodIIdmap2DumpIdmap:
+		return binder.MethodMetadata{Code: TransactionIIdmap2DumpIdmap, Signature: []string{"Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *Idmap2Stub) OnTransaction(

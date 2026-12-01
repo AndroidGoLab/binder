@@ -51,31 +51,33 @@ func (p *InputFlingerProxy) CreateInputChannel(
 	ctx context.Context,
 	name string,
 ) (_result InputChannelCore, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputFlinger, MethodIInputFlingerCreateInputChannel)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIInputFlinger+"."+MethodIInputFlingerCreateInputChannel, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIInputFlinger+"."+MethodIInputFlingerCreateInputChannel, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFlinger+"."+MethodIInputFlingerCreateInputChannel, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIInputFlinger)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputFlinger, MethodIInputFlingerCreateInputChannel)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(name)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputFlinger+"."+MethodIInputFlingerCreateInputChannel, _di, _err)
 				}
 			case 0:
@@ -83,13 +85,7 @@ func (p *InputFlingerProxy) CreateInputChannel(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputFlinger, MethodIInputFlingerCreateInputChannel)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIInputFlinger, MethodIInputFlingerCreateInputChannel, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -134,33 +130,35 @@ func (p *InputFlingerProxy) RemoveInputChannel(
 	ctx context.Context,
 	connectionToken binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputFlinger, MethodIInputFlingerRemoveInputChannel)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInputFlinger+"."+MethodIInputFlingerRemoveInputChannel, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInputFlinger+"."+MethodIInputFlingerRemoveInputChannel, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFlinger+"."+MethodIInputFlingerRemoveInputChannel, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIInputFlinger)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputFlinger, MethodIInputFlingerRemoveInputChannel)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, connectionToken, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputFlinger+"."+MethodIInputFlingerRemoveInputChannel, _di, _err)
 				}
 			case 0:
@@ -170,13 +168,7 @@ func (p *InputFlingerProxy) RemoveInputChannel(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputFlinger, MethodIInputFlingerRemoveInputChannel)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputFlinger, MethodIInputFlingerRemoveInputChannel, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -211,34 +203,36 @@ func (p *InputFlingerProxy) SetFocusedWindow(
 	ctx context.Context,
 	request gui.FocusRequest,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputFlinger, MethodIInputFlingerSetFocusedWindow)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInputFlinger+"."+MethodIInputFlingerSetFocusedWindow, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/gui/FocusRequest;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInputFlinger+"."+MethodIInputFlingerSetFocusedWindow, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFlinger+"."+MethodIInputFlingerSetFocusedWindow, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIInputFlinger)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputFlinger, MethodIInputFlingerSetFocusedWindow)
-	_compiledDescs := []string{
-		"Landroid/gui/FocusRequest;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputFlinger+"."+MethodIInputFlingerSetFocusedWindow, _di, _err)
 				}
 			case 0:
@@ -249,13 +243,7 @@ func (p *InputFlingerProxy) SetFocusedWindow(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputFlinger, MethodIInputFlingerSetFocusedWindow)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputFlinger, MethodIInputFlingerSetFocusedWindow, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -275,9 +263,35 @@ type InputFlingerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*InputFlingerStub)(nil)
+var _ binder.MethodResolver = (*InputFlingerStub)(nil)
 
 func (s *InputFlingerStub) Descriptor() string {
 	return DescriptorIInputFlinger
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*InputFlingerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIInputFlinger {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIInputFlinger, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIInputFlingerCreateInputChannel:
+		return binder.MethodMetadata{Code: TransactionIInputFlingerCreateInputChannel, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIInputFlingerRemoveInputChannel:
+		return binder.MethodMetadata{Code: TransactionIInputFlingerRemoveInputChannel, Signature: []string{"Landroid/os/IBinder;"}}, nil
+	case MethodIInputFlingerSetFocusedWindow:
+		return binder.MethodMetadata{Code: TransactionIInputFlingerSetFocusedWindow, Signature: []string{"Landroid/gui/FocusRequest;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *InputFlingerStub) OnTransaction(

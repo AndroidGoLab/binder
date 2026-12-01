@@ -166,8 +166,8 @@ func findInterfaceReturningMethods(proxyValue reflect.Value) []methodReturnInfo 
 }
 
 var (
-	contextType  = reflect.TypeOf((*context.Context)(nil)).Elem()
-	iBinderType  = reflect.TypeOf((*binder.IBinder)(nil)).Elem()
+	contextType = reflect.TypeOf((*context.Context)(nil)).Elem()
+	iBinderType = reflect.TypeOf((*binder.IBinder)(nil)).Elem()
 )
 
 // buildZeroCallArgs builds zero-value arguments for a reflected method,
@@ -432,4 +432,12 @@ func isTransientError(errMsg string) bool {
 		}
 	}
 	return false
+}
+
+func (t *interceptingBinder) ResolveMethod(ctx context.Context, descriptor binder.Descriptor, method binder.MethodName) (binder.MethodMetadata, error) {
+	code, err := t.ResolveCode(ctx, string(descriptor), string(method))
+	if err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	return binder.MethodMetadata{Code: code}, nil
 }

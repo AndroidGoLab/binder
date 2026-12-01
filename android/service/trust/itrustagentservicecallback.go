@@ -75,27 +75,27 @@ func (p *TrustAgentServiceCallbackProxy) GrantTrust(
 	flags int32,
 	resultCallback infra.AndroidFuture,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITrustAgentServiceCallback, MethodITrustAgentServiceCallbackGrantTrust)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackGrantTrust, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/CharSequence;", "J", "I", "Lcom/android/internal/infra/AndroidFuture;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackGrantTrust, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackGrantTrust, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITrustAgentServiceCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITrustAgentServiceCallback, MethodITrustAgentServiceCallbackGrantTrust)
-	_compiledDescs := []string{
-		"Ljava/lang/CharSequence;",
-		"J",
-		"I",
-		"Lcom/android/internal/infra/AndroidFuture;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(message)
 		_data.WriteInt64(durationMs)
 		_data.WriteInt32(flags)
@@ -104,11 +104,10 @@ func (p *TrustAgentServiceCallbackProxy) GrantTrust(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackGrantTrust, _di, _err)
 				}
 			case 0:
@@ -125,13 +124,7 @@ func (p *TrustAgentServiceCallbackProxy) GrantTrust(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustAgentServiceCallback, MethodITrustAgentServiceCallbackGrantTrust)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustAgentServiceCallback, MethodITrustAgentServiceCallbackGrantTrust, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -146,6 +139,14 @@ func (p *TrustAgentServiceCallbackProxy) GrantTrust(
 func (p *TrustAgentServiceCallbackProxy) RevokeTrust(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITrustAgentServiceCallback, MethodITrustAgentServiceCallbackRevokeTrust)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackRevokeTrust, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackRevokeTrust, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -153,13 +154,18 @@ func (p *TrustAgentServiceCallbackProxy) RevokeTrust(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITrustAgentServiceCallback)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustAgentServiceCallback, MethodITrustAgentServiceCallbackRevokeTrust)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustAgentServiceCallback, MethodITrustAgentServiceCallbackRevokeTrust, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackRevokeTrust, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -174,6 +180,14 @@ func (p *TrustAgentServiceCallbackProxy) RevokeTrust(
 func (p *TrustAgentServiceCallbackProxy) LockUser(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITrustAgentServiceCallback, MethodITrustAgentServiceCallbackLockUser)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackLockUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackLockUser, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -181,13 +195,18 @@ func (p *TrustAgentServiceCallbackProxy) LockUser(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITrustAgentServiceCallback)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustAgentServiceCallback, MethodITrustAgentServiceCallbackLockUser)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustAgentServiceCallback, MethodITrustAgentServiceCallbackLockUser, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackLockUser, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -203,6 +222,14 @@ func (p *TrustAgentServiceCallbackProxy) SetManagingTrust(
 	ctx context.Context,
 	managingTrust bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITrustAgentServiceCallback, MethodITrustAgentServiceCallbackSetManagingTrust)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackSetManagingTrust, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackSetManagingTrust, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -210,19 +237,13 @@ func (p *TrustAgentServiceCallbackProxy) SetManagingTrust(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITrustAgentServiceCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITrustAgentServiceCallback, MethodITrustAgentServiceCallbackSetManagingTrust)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(managingTrust)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackSetManagingTrust, _di, _err)
 				}
 			case 0:
@@ -230,13 +251,7 @@ func (p *TrustAgentServiceCallbackProxy) SetManagingTrust(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustAgentServiceCallback, MethodITrustAgentServiceCallbackSetManagingTrust)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustAgentServiceCallback, MethodITrustAgentServiceCallbackSetManagingTrust, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -253,35 +268,36 @@ func (p *TrustAgentServiceCallbackProxy) OnConfigureCompleted(
 	result bool,
 	token binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITrustAgentServiceCallback, MethodITrustAgentServiceCallbackOnConfigureCompleted)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackOnConfigureCompleted, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackOnConfigureCompleted, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackOnConfigureCompleted, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITrustAgentServiceCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITrustAgentServiceCallback, MethodITrustAgentServiceCallbackOnConfigureCompleted)
-	_compiledDescs := []string{
-		"Z",
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(result)
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackOnConfigureCompleted, _di, _err)
 				}
 			case 0:
@@ -293,13 +309,7 @@ func (p *TrustAgentServiceCallbackProxy) OnConfigureCompleted(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustAgentServiceCallback, MethodITrustAgentServiceCallbackOnConfigureCompleted)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustAgentServiceCallback, MethodITrustAgentServiceCallbackOnConfigureCompleted, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -315,6 +325,14 @@ func (p *TrustAgentServiceCallbackProxy) AddEscrowToken(
 	ctx context.Context,
 	token []byte,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITrustAgentServiceCallback, MethodITrustAgentServiceCallbackAddEscrowToken)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackAddEscrowToken, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackAddEscrowToken, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -323,21 +341,14 @@ func (p *TrustAgentServiceCallbackProxy) AddEscrowToken(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITrustAgentServiceCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITrustAgentServiceCallback, MethodITrustAgentServiceCallbackAddEscrowToken)
-	_compiledDescs := []string{
-		"[B",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteByteArray(token)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackAddEscrowToken, _di, _err)
 				}
 			case 0:
@@ -347,13 +358,7 @@ func (p *TrustAgentServiceCallbackProxy) AddEscrowToken(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustAgentServiceCallback, MethodITrustAgentServiceCallbackAddEscrowToken)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustAgentServiceCallback, MethodITrustAgentServiceCallbackAddEscrowToken, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -369,6 +374,14 @@ func (p *TrustAgentServiceCallbackProxy) IsEscrowTokenActive(
 	ctx context.Context,
 	handle int64,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITrustAgentServiceCallback, MethodITrustAgentServiceCallbackIsEscrowTokenActive)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackIsEscrowTokenActive, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackIsEscrowTokenActive, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -377,21 +390,14 @@ func (p *TrustAgentServiceCallbackProxy) IsEscrowTokenActive(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITrustAgentServiceCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITrustAgentServiceCallback, MethodITrustAgentServiceCallbackIsEscrowTokenActive)
-	_compiledDescs := []string{
-		"J",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(handle)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackIsEscrowTokenActive, _di, _err)
 				}
 			case 0:
@@ -401,13 +407,7 @@ func (p *TrustAgentServiceCallbackProxy) IsEscrowTokenActive(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustAgentServiceCallback, MethodITrustAgentServiceCallbackIsEscrowTokenActive)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustAgentServiceCallback, MethodITrustAgentServiceCallbackIsEscrowTokenActive, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -423,6 +423,14 @@ func (p *TrustAgentServiceCallbackProxy) RemoveEscrowToken(
 	ctx context.Context,
 	handle int64,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITrustAgentServiceCallback, MethodITrustAgentServiceCallbackRemoveEscrowToken)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackRemoveEscrowToken, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackRemoveEscrowToken, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -431,21 +439,14 @@ func (p *TrustAgentServiceCallbackProxy) RemoveEscrowToken(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITrustAgentServiceCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITrustAgentServiceCallback, MethodITrustAgentServiceCallbackRemoveEscrowToken)
-	_compiledDescs := []string{
-		"J",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(handle)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackRemoveEscrowToken, _di, _err)
 				}
 			case 0:
@@ -455,13 +456,7 @@ func (p *TrustAgentServiceCallbackProxy) RemoveEscrowToken(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustAgentServiceCallback, MethodITrustAgentServiceCallbackRemoveEscrowToken)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustAgentServiceCallback, MethodITrustAgentServiceCallbackRemoveEscrowToken, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -478,6 +473,14 @@ func (p *TrustAgentServiceCallbackProxy) UnlockUserWithToken(
 	handle int64,
 	token []byte,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITrustAgentServiceCallback, MethodITrustAgentServiceCallbackUnlockUserWithToken)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackUnlockUserWithToken, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "[B", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackUnlockUserWithToken, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -486,23 +489,15 @@ func (p *TrustAgentServiceCallbackProxy) UnlockUserWithToken(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITrustAgentServiceCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITrustAgentServiceCallback, MethodITrustAgentServiceCallbackUnlockUserWithToken)
-	_compiledDescs := []string{
-		"J",
-		"[B",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(handle)
 		_data.WriteByteArray(token)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackUnlockUserWithToken, _di, _err)
 				}
 			case 0:
@@ -514,13 +509,7 @@ func (p *TrustAgentServiceCallbackProxy) UnlockUserWithToken(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustAgentServiceCallback, MethodITrustAgentServiceCallbackUnlockUserWithToken)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustAgentServiceCallback, MethodITrustAgentServiceCallbackUnlockUserWithToken, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -536,31 +525,33 @@ func (p *TrustAgentServiceCallbackProxy) ShowKeyguardErrorMessage(
 	ctx context.Context,
 	message string,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITrustAgentServiceCallback, MethodITrustAgentServiceCallbackShowKeyguardErrorMessage)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackShowKeyguardErrorMessage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/CharSequence;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackShowKeyguardErrorMessage, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackShowKeyguardErrorMessage, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITrustAgentServiceCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITrustAgentServiceCallback, MethodITrustAgentServiceCallbackShowKeyguardErrorMessage)
-	_compiledDescs := []string{
-		"Ljava/lang/CharSequence;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(message)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITrustAgentServiceCallback+"."+MethodITrustAgentServiceCallbackShowKeyguardErrorMessage, _di, _err)
 				}
 			case 0:
@@ -568,13 +559,7 @@ func (p *TrustAgentServiceCallbackProxy) ShowKeyguardErrorMessage(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITrustAgentServiceCallback, MethodITrustAgentServiceCallbackShowKeyguardErrorMessage)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITrustAgentServiceCallback, MethodITrustAgentServiceCallbackShowKeyguardErrorMessage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -594,9 +579,49 @@ type TrustAgentServiceCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*TrustAgentServiceCallbackStub)(nil)
+var _ binder.MethodResolver = (*TrustAgentServiceCallbackStub)(nil)
 
 func (s *TrustAgentServiceCallbackStub) Descriptor() string {
 	return DescriptorITrustAgentServiceCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*TrustAgentServiceCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorITrustAgentServiceCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorITrustAgentServiceCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodITrustAgentServiceCallbackGrantTrust:
+		return binder.MethodMetadata{Code: TransactionITrustAgentServiceCallbackGrantTrust, Signature: []string{"Ljava/lang/CharSequence;", "J", "I", "Lcom/android/internal/infra/AndroidFuture;"}}, nil
+	case MethodITrustAgentServiceCallbackRevokeTrust:
+		return binder.MethodMetadata{Code: TransactionITrustAgentServiceCallbackRevokeTrust, Signature: []string{}}, nil
+	case MethodITrustAgentServiceCallbackLockUser:
+		return binder.MethodMetadata{Code: TransactionITrustAgentServiceCallbackLockUser, Signature: []string{}}, nil
+	case MethodITrustAgentServiceCallbackSetManagingTrust:
+		return binder.MethodMetadata{Code: TransactionITrustAgentServiceCallbackSetManagingTrust, Signature: []string{"Z"}}, nil
+	case MethodITrustAgentServiceCallbackOnConfigureCompleted:
+		return binder.MethodMetadata{Code: TransactionITrustAgentServiceCallbackOnConfigureCompleted, Signature: []string{"Z", "Landroid/os/IBinder;"}}, nil
+	case MethodITrustAgentServiceCallbackAddEscrowToken:
+		return binder.MethodMetadata{Code: TransactionITrustAgentServiceCallbackAddEscrowToken, Signature: []string{"[B", "I"}}, nil
+	case MethodITrustAgentServiceCallbackIsEscrowTokenActive:
+		return binder.MethodMetadata{Code: TransactionITrustAgentServiceCallbackIsEscrowTokenActive, Signature: []string{"J", "I"}}, nil
+	case MethodITrustAgentServiceCallbackRemoveEscrowToken:
+		return binder.MethodMetadata{Code: TransactionITrustAgentServiceCallbackRemoveEscrowToken, Signature: []string{"J", "I"}}, nil
+	case MethodITrustAgentServiceCallbackUnlockUserWithToken:
+		return binder.MethodMetadata{Code: TransactionITrustAgentServiceCallbackUnlockUserWithToken, Signature: []string{"J", "[B", "I"}}, nil
+	case MethodITrustAgentServiceCallbackShowKeyguardErrorMessage:
+		return binder.MethodMetadata{Code: TransactionITrustAgentServiceCallbackShowKeyguardErrorMessage, Signature: []string{"Ljava/lang/CharSequence;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *TrustAgentServiceCallbackStub) OnTransaction(

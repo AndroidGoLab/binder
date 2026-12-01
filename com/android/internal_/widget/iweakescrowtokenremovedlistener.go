@@ -44,6 +44,14 @@ func (p *WeakEscrowTokenRemovedListenerProxy) OnWeakEscrowTokenRemoved(
 	ctx context.Context,
 	handle int64,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWeakEscrowTokenRemovedListener, MethodIWeakEscrowTokenRemovedListenerOnWeakEscrowTokenRemoved)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWeakEscrowTokenRemovedListener+"."+MethodIWeakEscrowTokenRemovedListenerOnWeakEscrowTokenRemoved, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWeakEscrowTokenRemovedListener+"."+MethodIWeakEscrowTokenRemovedListenerOnWeakEscrowTokenRemoved, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -52,21 +60,14 @@ func (p *WeakEscrowTokenRemovedListenerProxy) OnWeakEscrowTokenRemoved(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWeakEscrowTokenRemovedListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWeakEscrowTokenRemovedListener, MethodIWeakEscrowTokenRemovedListenerOnWeakEscrowTokenRemoved)
-	_compiledDescs := []string{
-		"J",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(handle)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWeakEscrowTokenRemovedListener+"."+MethodIWeakEscrowTokenRemovedListenerOnWeakEscrowTokenRemoved, _di, _err)
 				}
 			case 0:
@@ -76,13 +77,7 @@ func (p *WeakEscrowTokenRemovedListenerProxy) OnWeakEscrowTokenRemoved(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWeakEscrowTokenRemovedListener, MethodIWeakEscrowTokenRemovedListenerOnWeakEscrowTokenRemoved)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWeakEscrowTokenRemovedListener, MethodIWeakEscrowTokenRemovedListenerOnWeakEscrowTokenRemoved, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -102,9 +97,31 @@ type WeakEscrowTokenRemovedListenerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*WeakEscrowTokenRemovedListenerStub)(nil)
+var _ binder.MethodResolver = (*WeakEscrowTokenRemovedListenerStub)(nil)
 
 func (s *WeakEscrowTokenRemovedListenerStub) Descriptor() string {
 	return DescriptorIWeakEscrowTokenRemovedListener
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*WeakEscrowTokenRemovedListenerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIWeakEscrowTokenRemovedListener {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIWeakEscrowTokenRemovedListener, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIWeakEscrowTokenRemovedListenerOnWeakEscrowTokenRemoved:
+		return binder.MethodMetadata{Code: TransactionIWeakEscrowTokenRemovedListenerOnWeakEscrowTokenRemoved, Signature: []string{"J", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *WeakEscrowTokenRemovedListenerStub) OnTransaction(

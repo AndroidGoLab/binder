@@ -157,6 +157,14 @@ func (p *RemoteInputConnectionProxy) GetTextBeforeCursor(
 	flags int32,
 	future infra.AndroidFuture,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionGetTextBeforeCursor)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionGetTextBeforeCursor, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "I", "I", "Lcom/android/internal/infra/AndroidFuture;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionGetTextBeforeCursor, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -164,15 +172,7 @@ func (p *RemoteInputConnectionProxy) GetTextBeforeCursor(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteInputConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionGetTextBeforeCursor)
-	_compiledDescs := []string{
-		"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;",
-		"I",
-		"I",
-		"Lcom/android/internal/infra/AndroidFuture;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -184,11 +184,10 @@ func (p *RemoteInputConnectionProxy) GetTextBeforeCursor(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionGetTextBeforeCursor, _di, _err)
 				}
 			case 0:
@@ -208,13 +207,7 @@ func (p *RemoteInputConnectionProxy) GetTextBeforeCursor(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionGetTextBeforeCursor)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionGetTextBeforeCursor, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -233,6 +226,14 @@ func (p *RemoteInputConnectionProxy) GetTextAfterCursor(
 	flags int32,
 	future infra.AndroidFuture,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionGetTextAfterCursor)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionGetTextAfterCursor, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "I", "I", "Lcom/android/internal/infra/AndroidFuture;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionGetTextAfterCursor, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -240,15 +241,7 @@ func (p *RemoteInputConnectionProxy) GetTextAfterCursor(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteInputConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionGetTextAfterCursor)
-	_compiledDescs := []string{
-		"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;",
-		"I",
-		"I",
-		"Lcom/android/internal/infra/AndroidFuture;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -260,11 +253,10 @@ func (p *RemoteInputConnectionProxy) GetTextAfterCursor(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionGetTextAfterCursor, _di, _err)
 				}
 			case 0:
@@ -284,13 +276,7 @@ func (p *RemoteInputConnectionProxy) GetTextAfterCursor(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionGetTextAfterCursor)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionGetTextAfterCursor, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -308,6 +294,14 @@ func (p *RemoteInputConnectionProxy) GetCursorCapsMode(
 	reqModes int32,
 	future infra.AndroidFuture,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionGetCursorCapsMode)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionGetCursorCapsMode, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "I", "Lcom/android/internal/infra/AndroidFuture;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionGetCursorCapsMode, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -315,14 +309,7 @@ func (p *RemoteInputConnectionProxy) GetCursorCapsMode(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteInputConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionGetCursorCapsMode)
-	_compiledDescs := []string{
-		"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;",
-		"I",
-		"Lcom/android/internal/infra/AndroidFuture;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -333,11 +320,10 @@ func (p *RemoteInputConnectionProxy) GetCursorCapsMode(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionGetCursorCapsMode, _di, _err)
 				}
 			case 0:
@@ -355,13 +341,7 @@ func (p *RemoteInputConnectionProxy) GetCursorCapsMode(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionGetCursorCapsMode)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionGetCursorCapsMode, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -380,6 +360,14 @@ func (p *RemoteInputConnectionProxy) GetExtractedText(
 	flags int32,
 	future infra.AndroidFuture,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionGetExtractedText)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionGetExtractedText, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "Landroid/view/inputmethod/ExtractedTextRequest;", "I", "Lcom/android/internal/infra/AndroidFuture;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionGetExtractedText, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -387,15 +375,7 @@ func (p *RemoteInputConnectionProxy) GetExtractedText(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteInputConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionGetExtractedText)
-	_compiledDescs := []string{
-		"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;",
-		"Landroid/view/inputmethod/ExtractedTextRequest;",
-		"I",
-		"Lcom/android/internal/infra/AndroidFuture;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -410,11 +390,10 @@ func (p *RemoteInputConnectionProxy) GetExtractedText(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionGetExtractedText, _di, _err)
 				}
 			case 0:
@@ -437,13 +416,7 @@ func (p *RemoteInputConnectionProxy) GetExtractedText(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionGetExtractedText)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionGetExtractedText, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -461,6 +434,14 @@ func (p *RemoteInputConnectionProxy) DeleteSurroundingText(
 	beforeLength int32,
 	afterLength int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionDeleteSurroundingText)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionDeleteSurroundingText, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionDeleteSurroundingText, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -468,14 +449,7 @@ func (p *RemoteInputConnectionProxy) DeleteSurroundingText(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteInputConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionDeleteSurroundingText)
-	_compiledDescs := []string{
-		"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -483,11 +457,10 @@ func (p *RemoteInputConnectionProxy) DeleteSurroundingText(
 		_data.WriteInt32(beforeLength)
 		_data.WriteInt32(afterLength)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionDeleteSurroundingText, _di, _err)
 				}
 			case 0:
@@ -502,13 +475,7 @@ func (p *RemoteInputConnectionProxy) DeleteSurroundingText(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionDeleteSurroundingText)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionDeleteSurroundingText, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -526,6 +493,14 @@ func (p *RemoteInputConnectionProxy) DeleteSurroundingTextInCodePoints(
 	beforeLength int32,
 	afterLength int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionDeleteSurroundingTextInCodePoints)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionDeleteSurroundingTextInCodePoints, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionDeleteSurroundingTextInCodePoints, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -533,14 +508,7 @@ func (p *RemoteInputConnectionProxy) DeleteSurroundingTextInCodePoints(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteInputConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionDeleteSurroundingTextInCodePoints)
-	_compiledDescs := []string{
-		"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -548,11 +516,10 @@ func (p *RemoteInputConnectionProxy) DeleteSurroundingTextInCodePoints(
 		_data.WriteInt32(beforeLength)
 		_data.WriteInt32(afterLength)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionDeleteSurroundingTextInCodePoints, _di, _err)
 				}
 			case 0:
@@ -567,13 +534,7 @@ func (p *RemoteInputConnectionProxy) DeleteSurroundingTextInCodePoints(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionDeleteSurroundingTextInCodePoints)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionDeleteSurroundingTextInCodePoints, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -591,26 +552,27 @@ func (p *RemoteInputConnectionProxy) SetComposingText(
 	text string,
 	newCursorPosition int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionSetComposingText)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionSetComposingText, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "Ljava/lang/CharSequence;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionSetComposingText, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionSetComposingText, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRemoteInputConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionSetComposingText)
-	_compiledDescs := []string{
-		"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;",
-		"Ljava/lang/CharSequence;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -618,11 +580,10 @@ func (p *RemoteInputConnectionProxy) SetComposingText(
 		_data.WriteString16(text)
 		_data.WriteInt32(newCursorPosition)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionSetComposingText, _di, _err)
 				}
 			case 0:
@@ -637,13 +598,7 @@ func (p *RemoteInputConnectionProxy) SetComposingText(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionSetComposingText)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionSetComposingText, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -662,27 +617,27 @@ func (p *RemoteInputConnectionProxy) SetComposingTextWithTextAttribute(
 	newCursorPosition int32,
 	textAttribute viewInputmethod.TextAttribute,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionSetComposingTextWithTextAttribute)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionSetComposingTextWithTextAttribute, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "Ljava/lang/CharSequence;", "I", "Landroid/view/inputmethod/TextAttribute;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionSetComposingTextWithTextAttribute, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionSetComposingTextWithTextAttribute, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRemoteInputConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionSetComposingTextWithTextAttribute)
-	_compiledDescs := []string{
-		"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;",
-		"Ljava/lang/CharSequence;",
-		"I",
-		"Landroid/view/inputmethod/TextAttribute;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -694,11 +649,10 @@ func (p *RemoteInputConnectionProxy) SetComposingTextWithTextAttribute(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionSetComposingTextWithTextAttribute, _di, _err)
 				}
 			case 0:
@@ -718,13 +672,7 @@ func (p *RemoteInputConnectionProxy) SetComposingTextWithTextAttribute(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionSetComposingTextWithTextAttribute)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionSetComposingTextWithTextAttribute, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -740,6 +688,14 @@ func (p *RemoteInputConnectionProxy) FinishComposingText(
 	ctx context.Context,
 	header InputConnectionCommandHeader,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionFinishComposingText)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionFinishComposingText, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionFinishComposingText, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -747,22 +703,16 @@ func (p *RemoteInputConnectionProxy) FinishComposingText(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteInputConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionFinishComposingText)
-	_compiledDescs := []string{
-		"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionFinishComposingText, _di, _err)
 				}
 			case 0:
@@ -773,13 +723,7 @@ func (p *RemoteInputConnectionProxy) FinishComposingText(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionFinishComposingText)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionFinishComposingText, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -797,26 +741,27 @@ func (p *RemoteInputConnectionProxy) CommitText(
 	text string,
 	newCursorPosition int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionCommitText)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionCommitText, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "Ljava/lang/CharSequence;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionCommitText, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionCommitText, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRemoteInputConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionCommitText)
-	_compiledDescs := []string{
-		"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;",
-		"Ljava/lang/CharSequence;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -824,11 +769,10 @@ func (p *RemoteInputConnectionProxy) CommitText(
 		_data.WriteString16(text)
 		_data.WriteInt32(newCursorPosition)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionCommitText, _di, _err)
 				}
 			case 0:
@@ -843,13 +787,7 @@ func (p *RemoteInputConnectionProxy) CommitText(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionCommitText)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionCommitText, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -868,27 +806,27 @@ func (p *RemoteInputConnectionProxy) CommitTextWithTextAttribute(
 	newCursorPosition int32,
 	textAttribute viewInputmethod.TextAttribute,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionCommitTextWithTextAttribute)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionCommitTextWithTextAttribute, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "Ljava/lang/CharSequence;", "I", "Landroid/view/inputmethod/TextAttribute;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionCommitTextWithTextAttribute, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionCommitTextWithTextAttribute, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRemoteInputConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionCommitTextWithTextAttribute)
-	_compiledDescs := []string{
-		"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;",
-		"Ljava/lang/CharSequence;",
-		"I",
-		"Landroid/view/inputmethod/TextAttribute;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -900,11 +838,10 @@ func (p *RemoteInputConnectionProxy) CommitTextWithTextAttribute(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionCommitTextWithTextAttribute, _di, _err)
 				}
 			case 0:
@@ -924,13 +861,7 @@ func (p *RemoteInputConnectionProxy) CommitTextWithTextAttribute(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionCommitTextWithTextAttribute)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionCommitTextWithTextAttribute, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -947,25 +878,27 @@ func (p *RemoteInputConnectionProxy) CommitCompletion(
 	header InputConnectionCommandHeader,
 	completion viewInputmethod.CompletionInfo,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionCommitCompletion)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionCommitCompletion, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "Landroid/view/inputmethod/CompletionInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionCommitCompletion, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionCommitCompletion, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRemoteInputConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionCommitCompletion)
-	_compiledDescs := []string{
-		"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;",
-		"Landroid/view/inputmethod/CompletionInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -975,11 +908,10 @@ func (p *RemoteInputConnectionProxy) CommitCompletion(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionCommitCompletion, _di, _err)
 				}
 			case 0:
@@ -995,13 +927,7 @@ func (p *RemoteInputConnectionProxy) CommitCompletion(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionCommitCompletion)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionCommitCompletion, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1018,25 +944,27 @@ func (p *RemoteInputConnectionProxy) CommitCorrection(
 	header InputConnectionCommandHeader,
 	correction viewInputmethod.CorrectionInfo,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionCommitCorrection)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionCommitCorrection, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "Landroid/view/inputmethod/CorrectionInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionCommitCorrection, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionCommitCorrection, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRemoteInputConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionCommitCorrection)
-	_compiledDescs := []string{
-		"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;",
-		"Landroid/view/inputmethod/CorrectionInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -1046,11 +974,10 @@ func (p *RemoteInputConnectionProxy) CommitCorrection(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionCommitCorrection, _di, _err)
 				}
 			case 0:
@@ -1066,13 +993,7 @@ func (p *RemoteInputConnectionProxy) CommitCorrection(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionCommitCorrection)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionCommitCorrection, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1090,6 +1011,14 @@ func (p *RemoteInputConnectionProxy) SetSelection(
 	start int32,
 	end int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionSetSelection)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionSetSelection, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionSetSelection, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1097,14 +1026,7 @@ func (p *RemoteInputConnectionProxy) SetSelection(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteInputConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionSetSelection)
-	_compiledDescs := []string{
-		"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -1112,11 +1034,10 @@ func (p *RemoteInputConnectionProxy) SetSelection(
 		_data.WriteInt32(start)
 		_data.WriteInt32(end)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionSetSelection, _di, _err)
 				}
 			case 0:
@@ -1131,13 +1052,7 @@ func (p *RemoteInputConnectionProxy) SetSelection(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionSetSelection)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionSetSelection, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1154,6 +1069,14 @@ func (p *RemoteInputConnectionProxy) PerformEditorAction(
 	header InputConnectionCommandHeader,
 	actionCode int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionPerformEditorAction)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionPerformEditorAction, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionPerformEditorAction, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1161,24 +1084,17 @@ func (p *RemoteInputConnectionProxy) PerformEditorAction(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteInputConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionPerformEditorAction)
-	_compiledDescs := []string{
-		"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(actionCode)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionPerformEditorAction, _di, _err)
 				}
 			case 0:
@@ -1191,13 +1107,7 @@ func (p *RemoteInputConnectionProxy) PerformEditorAction(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionPerformEditorAction)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionPerformEditorAction, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1214,6 +1124,14 @@ func (p *RemoteInputConnectionProxy) PerformContextMenuAction(
 	header InputConnectionCommandHeader,
 	id int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionPerformContextMenuAction)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionPerformContextMenuAction, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionPerformContextMenuAction, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1221,24 +1139,17 @@ func (p *RemoteInputConnectionProxy) PerformContextMenuAction(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteInputConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionPerformContextMenuAction)
-	_compiledDescs := []string{
-		"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(id)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionPerformContextMenuAction, _di, _err)
 				}
 			case 0:
@@ -1251,13 +1162,7 @@ func (p *RemoteInputConnectionProxy) PerformContextMenuAction(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionPerformContextMenuAction)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionPerformContextMenuAction, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1273,6 +1178,14 @@ func (p *RemoteInputConnectionProxy) BeginBatchEdit(
 	ctx context.Context,
 	header InputConnectionCommandHeader,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionBeginBatchEdit)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionBeginBatchEdit, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionBeginBatchEdit, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1280,22 +1193,16 @@ func (p *RemoteInputConnectionProxy) BeginBatchEdit(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteInputConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionBeginBatchEdit)
-	_compiledDescs := []string{
-		"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionBeginBatchEdit, _di, _err)
 				}
 			case 0:
@@ -1306,13 +1213,7 @@ func (p *RemoteInputConnectionProxy) BeginBatchEdit(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionBeginBatchEdit)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionBeginBatchEdit, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1328,6 +1229,14 @@ func (p *RemoteInputConnectionProxy) EndBatchEdit(
 	ctx context.Context,
 	header InputConnectionCommandHeader,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionEndBatchEdit)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionEndBatchEdit, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionEndBatchEdit, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1335,22 +1244,16 @@ func (p *RemoteInputConnectionProxy) EndBatchEdit(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteInputConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionEndBatchEdit)
-	_compiledDescs := []string{
-		"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionEndBatchEdit, _di, _err)
 				}
 			case 0:
@@ -1361,13 +1264,7 @@ func (p *RemoteInputConnectionProxy) EndBatchEdit(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionEndBatchEdit)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionEndBatchEdit, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1384,6 +1281,14 @@ func (p *RemoteInputConnectionProxy) SendKeyEvent(
 	header InputConnectionCommandHeader,
 	event view.KeyEvent,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionSendKeyEvent)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionSendKeyEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "Landroid/view/KeyEvent;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionSendKeyEvent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1391,13 +1296,7 @@ func (p *RemoteInputConnectionProxy) SendKeyEvent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteInputConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionSendKeyEvent)
-	_compiledDescs := []string{
-		"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;",
-		"Landroid/view/KeyEvent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -1407,11 +1306,10 @@ func (p *RemoteInputConnectionProxy) SendKeyEvent(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionSendKeyEvent, _di, _err)
 				}
 			case 0:
@@ -1427,13 +1325,7 @@ func (p *RemoteInputConnectionProxy) SendKeyEvent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionSendKeyEvent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionSendKeyEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1450,6 +1342,14 @@ func (p *RemoteInputConnectionProxy) ClearMetaKeyStates(
 	header InputConnectionCommandHeader,
 	states int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionClearMetaKeyStates)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionClearMetaKeyStates, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionClearMetaKeyStates, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1457,24 +1357,17 @@ func (p *RemoteInputConnectionProxy) ClearMetaKeyStates(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteInputConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionClearMetaKeyStates)
-	_compiledDescs := []string{
-		"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(states)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionClearMetaKeyStates, _di, _err)
 				}
 			case 0:
@@ -1487,13 +1380,7 @@ func (p *RemoteInputConnectionProxy) ClearMetaKeyStates(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionClearMetaKeyStates)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionClearMetaKeyStates, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1509,6 +1396,14 @@ func (p *RemoteInputConnectionProxy) PerformSpellCheck(
 	ctx context.Context,
 	header InputConnectionCommandHeader,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionPerformSpellCheck)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionPerformSpellCheck, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionPerformSpellCheck, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1516,22 +1411,16 @@ func (p *RemoteInputConnectionProxy) PerformSpellCheck(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteInputConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionPerformSpellCheck)
-	_compiledDescs := []string{
-		"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionPerformSpellCheck, _di, _err)
 				}
 			case 0:
@@ -1542,13 +1431,7 @@ func (p *RemoteInputConnectionProxy) PerformSpellCheck(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionPerformSpellCheck)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionPerformSpellCheck, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1566,26 +1449,27 @@ func (p *RemoteInputConnectionProxy) PerformPrivateCommand(
 	action string,
 	data os.Bundle,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionPerformPrivateCommand)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionPerformPrivateCommand, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "Ljava/lang/String;", "Landroid/os/Bundle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionPerformPrivateCommand, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionPerformPrivateCommand, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRemoteInputConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionPerformPrivateCommand)
-	_compiledDescs := []string{
-		"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;",
-		"Ljava/lang/String;",
-		"Landroid/os/Bundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -1596,11 +1480,10 @@ func (p *RemoteInputConnectionProxy) PerformPrivateCommand(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionPerformPrivateCommand, _di, _err)
 				}
 			case 0:
@@ -1618,13 +1501,7 @@ func (p *RemoteInputConnectionProxy) PerformPrivateCommand(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionPerformPrivateCommand)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionPerformPrivateCommand, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1642,26 +1519,27 @@ func (p *RemoteInputConnectionProxy) PerformHandwritingGesture(
 	gesture viewInputmethod.ParcelableHandwritingGesture,
 	resultReceiver os.ResultReceiver,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionPerformHandwritingGesture)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionPerformHandwritingGesture, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "Landroid/view/inputmethod/ParcelableHandwritingGesture;", "Landroid/os/ResultReceiver;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionPerformHandwritingGesture, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionPerformHandwritingGesture, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRemoteInputConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionPerformHandwritingGesture)
-	_compiledDescs := []string{
-		"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;",
-		"Landroid/view/inputmethod/ParcelableHandwritingGesture;",
-		"Landroid/os/ResultReceiver;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -1675,11 +1553,10 @@ func (p *RemoteInputConnectionProxy) PerformHandwritingGesture(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionPerformHandwritingGesture, _di, _err)
 				}
 			case 0:
@@ -1700,13 +1577,7 @@ func (p *RemoteInputConnectionProxy) PerformHandwritingGesture(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionPerformHandwritingGesture)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionPerformHandwritingGesture, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1724,26 +1595,27 @@ func (p *RemoteInputConnectionProxy) PreviewHandwritingGesture(
 	gesture viewInputmethod.ParcelableHandwritingGesture,
 	cancellationSignal binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionPreviewHandwritingGesture)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionPreviewHandwritingGesture, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "Landroid/view/inputmethod/ParcelableHandwritingGesture;", "Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionPreviewHandwritingGesture, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionPreviewHandwritingGesture, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRemoteInputConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionPreviewHandwritingGesture)
-	_compiledDescs := []string{
-		"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;",
-		"Landroid/view/inputmethod/ParcelableHandwritingGesture;",
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -1756,11 +1628,10 @@ func (p *RemoteInputConnectionProxy) PreviewHandwritingGesture(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionPreviewHandwritingGesture, _di, _err)
 				}
 			case 0:
@@ -1780,13 +1651,7 @@ func (p *RemoteInputConnectionProxy) PreviewHandwritingGesture(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionPreviewHandwritingGesture)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionPreviewHandwritingGesture, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1804,6 +1669,14 @@ func (p *RemoteInputConnectionProxy) SetComposingRegion(
 	start int32,
 	end int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionSetComposingRegion)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionSetComposingRegion, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionSetComposingRegion, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1811,14 +1684,7 @@ func (p *RemoteInputConnectionProxy) SetComposingRegion(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteInputConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionSetComposingRegion)
-	_compiledDescs := []string{
-		"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -1826,11 +1692,10 @@ func (p *RemoteInputConnectionProxy) SetComposingRegion(
 		_data.WriteInt32(start)
 		_data.WriteInt32(end)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionSetComposingRegion, _di, _err)
 				}
 			case 0:
@@ -1845,13 +1710,7 @@ func (p *RemoteInputConnectionProxy) SetComposingRegion(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionSetComposingRegion)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionSetComposingRegion, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1870,6 +1729,14 @@ func (p *RemoteInputConnectionProxy) SetComposingRegionWithTextAttribute(
 	end int32,
 	textAttribute viewInputmethod.TextAttribute,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionSetComposingRegionWithTextAttribute)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionSetComposingRegionWithTextAttribute, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "I", "I", "Landroid/view/inputmethod/TextAttribute;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionSetComposingRegionWithTextAttribute, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1877,15 +1744,7 @@ func (p *RemoteInputConnectionProxy) SetComposingRegionWithTextAttribute(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteInputConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionSetComposingRegionWithTextAttribute)
-	_compiledDescs := []string{
-		"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;",
-		"I",
-		"I",
-		"Landroid/view/inputmethod/TextAttribute;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -1897,11 +1756,10 @@ func (p *RemoteInputConnectionProxy) SetComposingRegionWithTextAttribute(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionSetComposingRegionWithTextAttribute, _di, _err)
 				}
 			case 0:
@@ -1921,13 +1779,7 @@ func (p *RemoteInputConnectionProxy) SetComposingRegionWithTextAttribute(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionSetComposingRegionWithTextAttribute)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionSetComposingRegionWithTextAttribute, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1945,6 +1797,14 @@ func (p *RemoteInputConnectionProxy) GetSelectedText(
 	flags int32,
 	future infra.AndroidFuture,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionGetSelectedText)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionGetSelectedText, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "I", "Lcom/android/internal/infra/AndroidFuture;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionGetSelectedText, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1952,14 +1812,7 @@ func (p *RemoteInputConnectionProxy) GetSelectedText(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteInputConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionGetSelectedText)
-	_compiledDescs := []string{
-		"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;",
-		"I",
-		"Lcom/android/internal/infra/AndroidFuture;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -1970,11 +1823,10 @@ func (p *RemoteInputConnectionProxy) GetSelectedText(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionGetSelectedText, _di, _err)
 				}
 			case 0:
@@ -1992,13 +1844,7 @@ func (p *RemoteInputConnectionProxy) GetSelectedText(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionGetSelectedText)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionGetSelectedText, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2017,6 +1863,14 @@ func (p *RemoteInputConnectionProxy) RequestCursorUpdates(
 	imeDisplayId int32,
 	future infra.AndroidFuture,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionRequestCursorUpdates)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionRequestCursorUpdates, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "I", "I", "Lcom/android/internal/infra/AndroidFuture;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionRequestCursorUpdates, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2024,15 +1878,7 @@ func (p *RemoteInputConnectionProxy) RequestCursorUpdates(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteInputConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionRequestCursorUpdates)
-	_compiledDescs := []string{
-		"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;",
-		"I",
-		"I",
-		"Lcom/android/internal/infra/AndroidFuture;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -2044,11 +1890,10 @@ func (p *RemoteInputConnectionProxy) RequestCursorUpdates(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionRequestCursorUpdates, _di, _err)
 				}
 			case 0:
@@ -2068,13 +1913,7 @@ func (p *RemoteInputConnectionProxy) RequestCursorUpdates(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionRequestCursorUpdates)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionRequestCursorUpdates, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2094,6 +1933,14 @@ func (p *RemoteInputConnectionProxy) RequestCursorUpdatesWithFilter(
 	imeDisplayId int32,
 	future infra.AndroidFuture,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionRequestCursorUpdatesWithFilter)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionRequestCursorUpdatesWithFilter, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "I", "I", "I", "Lcom/android/internal/infra/AndroidFuture;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionRequestCursorUpdatesWithFilter, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2101,16 +1948,7 @@ func (p *RemoteInputConnectionProxy) RequestCursorUpdatesWithFilter(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteInputConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionRequestCursorUpdatesWithFilter)
-	_compiledDescs := []string{
-		"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;",
-		"I",
-		"I",
-		"I",
-		"Lcom/android/internal/infra/AndroidFuture;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -2123,11 +1961,10 @@ func (p *RemoteInputConnectionProxy) RequestCursorUpdatesWithFilter(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionRequestCursorUpdatesWithFilter, _di, _err)
 				}
 			case 0:
@@ -2149,13 +1986,7 @@ func (p *RemoteInputConnectionProxy) RequestCursorUpdatesWithFilter(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionRequestCursorUpdatesWithFilter)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionRequestCursorUpdatesWithFilter, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2173,26 +2004,27 @@ func (p *RemoteInputConnectionProxy) RequestTextBoundsInfo(
 	bounds graphics.RectF,
 	resultReceiver os.ResultReceiver,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionRequestTextBoundsInfo)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionRequestTextBoundsInfo, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "Landroid/graphics/RectF;", "Landroid/os/ResultReceiver;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionRequestTextBoundsInfo, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionRequestTextBoundsInfo, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRemoteInputConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionRequestTextBoundsInfo)
-	_compiledDescs := []string{
-		"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;",
-		"Landroid/graphics/RectF;",
-		"Landroid/os/ResultReceiver;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -2206,11 +2038,10 @@ func (p *RemoteInputConnectionProxy) RequestTextBoundsInfo(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionRequestTextBoundsInfo, _di, _err)
 				}
 			case 0:
@@ -2231,13 +2062,7 @@ func (p *RemoteInputConnectionProxy) RequestTextBoundsInfo(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionRequestTextBoundsInfo)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionRequestTextBoundsInfo, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2257,28 +2082,27 @@ func (p *RemoteInputConnectionProxy) CommitContent(
 	opts os.Bundle,
 	future infra.AndroidFuture,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionCommitContent)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionCommitContent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "Landroid/view/inputmethod/InputContentInfo;", "I", "Landroid/os/Bundle;", "Lcom/android/internal/infra/AndroidFuture;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionCommitContent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionCommitContent, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRemoteInputConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionCommitContent)
-	_compiledDescs := []string{
-		"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;",
-		"Landroid/view/inputmethod/InputContentInfo;",
-		"I",
-		"Landroid/os/Bundle;",
-		"Lcom/android/internal/infra/AndroidFuture;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -2297,11 +2121,10 @@ func (p *RemoteInputConnectionProxy) CommitContent(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionCommitContent, _di, _err)
 				}
 			case 0:
@@ -2329,13 +2152,7 @@ func (p *RemoteInputConnectionProxy) CommitContent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionCommitContent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionCommitContent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2355,6 +2172,14 @@ func (p *RemoteInputConnectionProxy) GetSurroundingText(
 	flags int32,
 	future infra.AndroidFuture,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionGetSurroundingText)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionGetSurroundingText, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "I", "I", "I", "Lcom/android/internal/infra/AndroidFuture;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionGetSurroundingText, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2362,16 +2187,7 @@ func (p *RemoteInputConnectionProxy) GetSurroundingText(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteInputConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionGetSurroundingText)
-	_compiledDescs := []string{
-		"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;",
-		"I",
-		"I",
-		"I",
-		"Lcom/android/internal/infra/AndroidFuture;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -2384,11 +2200,10 @@ func (p *RemoteInputConnectionProxy) GetSurroundingText(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionGetSurroundingText, _di, _err)
 				}
 			case 0:
@@ -2410,13 +2225,7 @@ func (p *RemoteInputConnectionProxy) GetSurroundingText(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionGetSurroundingText)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionGetSurroundingText, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2433,6 +2242,14 @@ func (p *RemoteInputConnectionProxy) SetImeConsumesInput(
 	header InputConnectionCommandHeader,
 	imeConsumesInput bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionSetImeConsumesInput)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionSetImeConsumesInput, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionSetImeConsumesInput, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -2440,24 +2257,17 @@ func (p *RemoteInputConnectionProxy) SetImeConsumesInput(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteInputConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionSetImeConsumesInput)
-	_compiledDescs := []string{
-		"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(imeConsumesInput)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionSetImeConsumesInput, _di, _err)
 				}
 			case 0:
@@ -2470,13 +2280,7 @@ func (p *RemoteInputConnectionProxy) SetImeConsumesInput(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionSetImeConsumesInput)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionSetImeConsumesInput, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2497,29 +2301,27 @@ func (p *RemoteInputConnectionProxy) ReplaceText(
 	newCursorPosition int32,
 	textAttribute viewInputmethod.TextAttribute,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionReplaceText)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionReplaceText, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "I", "I", "Ljava/lang/CharSequence;", "I", "Landroid/view/inputmethod/TextAttribute;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionReplaceText, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionReplaceText, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRemoteInputConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionReplaceText)
-	_compiledDescs := []string{
-		"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;",
-		"I",
-		"I",
-		"Ljava/lang/CharSequence;",
-		"I",
-		"Landroid/view/inputmethod/TextAttribute;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := header.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -2533,11 +2335,10 @@ func (p *RemoteInputConnectionProxy) ReplaceText(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionReplaceText, _di, _err)
 				}
 			case 0:
@@ -2561,13 +2362,7 @@ func (p *RemoteInputConnectionProxy) ReplaceText(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionReplaceText)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionReplaceText, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2583,33 +2378,35 @@ func (p *RemoteInputConnectionProxy) CancelCancellationSignal(
 	ctx context.Context,
 	token binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionCancelCancellationSignal)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionCancelCancellationSignal, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionCancelCancellationSignal, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionCancelCancellationSignal, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRemoteInputConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionCancelCancellationSignal)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionCancelCancellationSignal, _di, _err)
 				}
 			case 0:
@@ -2619,13 +2416,7 @@ func (p *RemoteInputConnectionProxy) CancelCancellationSignal(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionCancelCancellationSignal)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionCancelCancellationSignal, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2641,33 +2432,35 @@ func (p *RemoteInputConnectionProxy) ForgetCancellationSignal(
 	ctx context.Context,
 	token binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionForgetCancellationSignal)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionForgetCancellationSignal, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionForgetCancellationSignal, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionForgetCancellationSignal, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRemoteInputConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionForgetCancellationSignal)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteInputConnection+"."+MethodIRemoteInputConnectionForgetCancellationSignal, _di, _err)
 				}
 			case 0:
@@ -2677,13 +2470,7 @@ func (p *RemoteInputConnectionProxy) ForgetCancellationSignal(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionForgetCancellationSignal)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteInputConnection, MethodIRemoteInputConnectionForgetCancellationSignal, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -2703,9 +2490,101 @@ type RemoteInputConnectionStub struct {
 }
 
 var _ binder.TransactionReceiver = (*RemoteInputConnectionStub)(nil)
+var _ binder.MethodResolver = (*RemoteInputConnectionStub)(nil)
 
 func (s *RemoteInputConnectionStub) Descriptor() string {
 	return DescriptorIRemoteInputConnection
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*RemoteInputConnectionStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIRemoteInputConnection {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIRemoteInputConnection, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIRemoteInputConnectionGetTextBeforeCursor:
+		return binder.MethodMetadata{Code: TransactionIRemoteInputConnectionGetTextBeforeCursor, Signature: []string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "I", "I", "Lcom/android/internal/infra/AndroidFuture;"}}, nil
+	case MethodIRemoteInputConnectionGetTextAfterCursor:
+		return binder.MethodMetadata{Code: TransactionIRemoteInputConnectionGetTextAfterCursor, Signature: []string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "I", "I", "Lcom/android/internal/infra/AndroidFuture;"}}, nil
+	case MethodIRemoteInputConnectionGetCursorCapsMode:
+		return binder.MethodMetadata{Code: TransactionIRemoteInputConnectionGetCursorCapsMode, Signature: []string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "I", "Lcom/android/internal/infra/AndroidFuture;"}}, nil
+	case MethodIRemoteInputConnectionGetExtractedText:
+		return binder.MethodMetadata{Code: TransactionIRemoteInputConnectionGetExtractedText, Signature: []string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "Landroid/view/inputmethod/ExtractedTextRequest;", "I", "Lcom/android/internal/infra/AndroidFuture;"}}, nil
+	case MethodIRemoteInputConnectionDeleteSurroundingText:
+		return binder.MethodMetadata{Code: TransactionIRemoteInputConnectionDeleteSurroundingText, Signature: []string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "I", "I"}}, nil
+	case MethodIRemoteInputConnectionDeleteSurroundingTextInCodePoints:
+		return binder.MethodMetadata{Code: TransactionIRemoteInputConnectionDeleteSurroundingTextInCodePoints, Signature: []string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "I", "I"}}, nil
+	case MethodIRemoteInputConnectionSetComposingText:
+		return binder.MethodMetadata{Code: TransactionIRemoteInputConnectionSetComposingText, Signature: []string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "Ljava/lang/CharSequence;", "I"}}, nil
+	case MethodIRemoteInputConnectionSetComposingTextWithTextAttribute:
+		return binder.MethodMetadata{Code: TransactionIRemoteInputConnectionSetComposingTextWithTextAttribute, Signature: []string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "Ljava/lang/CharSequence;", "I", "Landroid/view/inputmethod/TextAttribute;"}}, nil
+	case MethodIRemoteInputConnectionFinishComposingText:
+		return binder.MethodMetadata{Code: TransactionIRemoteInputConnectionFinishComposingText, Signature: []string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;"}}, nil
+	case MethodIRemoteInputConnectionCommitText:
+		return binder.MethodMetadata{Code: TransactionIRemoteInputConnectionCommitText, Signature: []string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "Ljava/lang/CharSequence;", "I"}}, nil
+	case MethodIRemoteInputConnectionCommitTextWithTextAttribute:
+		return binder.MethodMetadata{Code: TransactionIRemoteInputConnectionCommitTextWithTextAttribute, Signature: []string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "Ljava/lang/CharSequence;", "I", "Landroid/view/inputmethod/TextAttribute;"}}, nil
+	case MethodIRemoteInputConnectionCommitCompletion:
+		return binder.MethodMetadata{Code: TransactionIRemoteInputConnectionCommitCompletion, Signature: []string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "Landroid/view/inputmethod/CompletionInfo;"}}, nil
+	case MethodIRemoteInputConnectionCommitCorrection:
+		return binder.MethodMetadata{Code: TransactionIRemoteInputConnectionCommitCorrection, Signature: []string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "Landroid/view/inputmethod/CorrectionInfo;"}}, nil
+	case MethodIRemoteInputConnectionSetSelection:
+		return binder.MethodMetadata{Code: TransactionIRemoteInputConnectionSetSelection, Signature: []string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "I", "I"}}, nil
+	case MethodIRemoteInputConnectionPerformEditorAction:
+		return binder.MethodMetadata{Code: TransactionIRemoteInputConnectionPerformEditorAction, Signature: []string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "I"}}, nil
+	case MethodIRemoteInputConnectionPerformContextMenuAction:
+		return binder.MethodMetadata{Code: TransactionIRemoteInputConnectionPerformContextMenuAction, Signature: []string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "I"}}, nil
+	case MethodIRemoteInputConnectionBeginBatchEdit:
+		return binder.MethodMetadata{Code: TransactionIRemoteInputConnectionBeginBatchEdit, Signature: []string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;"}}, nil
+	case MethodIRemoteInputConnectionEndBatchEdit:
+		return binder.MethodMetadata{Code: TransactionIRemoteInputConnectionEndBatchEdit, Signature: []string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;"}}, nil
+	case MethodIRemoteInputConnectionSendKeyEvent:
+		return binder.MethodMetadata{Code: TransactionIRemoteInputConnectionSendKeyEvent, Signature: []string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "Landroid/view/KeyEvent;"}}, nil
+	case MethodIRemoteInputConnectionClearMetaKeyStates:
+		return binder.MethodMetadata{Code: TransactionIRemoteInputConnectionClearMetaKeyStates, Signature: []string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "I"}}, nil
+	case MethodIRemoteInputConnectionPerformSpellCheck:
+		return binder.MethodMetadata{Code: TransactionIRemoteInputConnectionPerformSpellCheck, Signature: []string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;"}}, nil
+	case MethodIRemoteInputConnectionPerformPrivateCommand:
+		return binder.MethodMetadata{Code: TransactionIRemoteInputConnectionPerformPrivateCommand, Signature: []string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "Ljava/lang/String;", "Landroid/os/Bundle;"}}, nil
+	case MethodIRemoteInputConnectionPerformHandwritingGesture:
+		return binder.MethodMetadata{Code: TransactionIRemoteInputConnectionPerformHandwritingGesture, Signature: []string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "Landroid/view/inputmethod/ParcelableHandwritingGesture;", "Landroid/os/ResultReceiver;"}}, nil
+	case MethodIRemoteInputConnectionPreviewHandwritingGesture:
+		return binder.MethodMetadata{Code: TransactionIRemoteInputConnectionPreviewHandwritingGesture, Signature: []string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "Landroid/view/inputmethod/ParcelableHandwritingGesture;", "Landroid/os/IBinder;"}}, nil
+	case MethodIRemoteInputConnectionSetComposingRegion:
+		return binder.MethodMetadata{Code: TransactionIRemoteInputConnectionSetComposingRegion, Signature: []string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "I", "I"}}, nil
+	case MethodIRemoteInputConnectionSetComposingRegionWithTextAttribute:
+		return binder.MethodMetadata{Code: TransactionIRemoteInputConnectionSetComposingRegionWithTextAttribute, Signature: []string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "I", "I", "Landroid/view/inputmethod/TextAttribute;"}}, nil
+	case MethodIRemoteInputConnectionGetSelectedText:
+		return binder.MethodMetadata{Code: TransactionIRemoteInputConnectionGetSelectedText, Signature: []string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "I", "Lcom/android/internal/infra/AndroidFuture;"}}, nil
+	case MethodIRemoteInputConnectionRequestCursorUpdates:
+		return binder.MethodMetadata{Code: TransactionIRemoteInputConnectionRequestCursorUpdates, Signature: []string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "I", "I", "Lcom/android/internal/infra/AndroidFuture;"}}, nil
+	case MethodIRemoteInputConnectionRequestCursorUpdatesWithFilter:
+		return binder.MethodMetadata{Code: TransactionIRemoteInputConnectionRequestCursorUpdatesWithFilter, Signature: []string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "I", "I", "I", "Lcom/android/internal/infra/AndroidFuture;"}}, nil
+	case MethodIRemoteInputConnectionRequestTextBoundsInfo:
+		return binder.MethodMetadata{Code: TransactionIRemoteInputConnectionRequestTextBoundsInfo, Signature: []string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "Landroid/graphics/RectF;", "Landroid/os/ResultReceiver;"}}, nil
+	case MethodIRemoteInputConnectionCommitContent:
+		return binder.MethodMetadata{Code: TransactionIRemoteInputConnectionCommitContent, Signature: []string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "Landroid/view/inputmethod/InputContentInfo;", "I", "Landroid/os/Bundle;", "Lcom/android/internal/infra/AndroidFuture;"}}, nil
+	case MethodIRemoteInputConnectionGetSurroundingText:
+		return binder.MethodMetadata{Code: TransactionIRemoteInputConnectionGetSurroundingText, Signature: []string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "I", "I", "I", "Lcom/android/internal/infra/AndroidFuture;"}}, nil
+	case MethodIRemoteInputConnectionSetImeConsumesInput:
+		return binder.MethodMetadata{Code: TransactionIRemoteInputConnectionSetImeConsumesInput, Signature: []string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "Z"}}, nil
+	case MethodIRemoteInputConnectionReplaceText:
+		return binder.MethodMetadata{Code: TransactionIRemoteInputConnectionReplaceText, Signature: []string{"Lcom/android/internal/inputmethod/InputConnectionCommandHeader;", "I", "I", "Ljava/lang/CharSequence;", "I", "Landroid/view/inputmethod/TextAttribute;"}}, nil
+	case MethodIRemoteInputConnectionCancelCancellationSignal:
+		return binder.MethodMetadata{Code: TransactionIRemoteInputConnectionCancelCancellationSignal, Signature: []string{"Landroid/os/IBinder;"}}, nil
+	case MethodIRemoteInputConnectionForgetCancellationSignal:
+		return binder.MethodMetadata{Code: TransactionIRemoteInputConnectionForgetCancellationSignal, Signature: []string{"Landroid/os/IBinder;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *RemoteInputConnectionStub) OnTransaction(

@@ -46,6 +46,14 @@ func (p *BluetoothCsipSetCoordinatorLockCallbackProxy) OnGroupLockSet(
 	opStatus int32,
 	isLocked bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothCsipSetCoordinatorLockCallback, MethodIBluetoothCsipSetCoordinatorLockCallbackOnGroupLockSet)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBluetoothCsipSetCoordinatorLockCallback+"."+MethodIBluetoothCsipSetCoordinatorLockCallbackOnGroupLockSet, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBluetoothCsipSetCoordinatorLockCallback+"."+MethodIBluetoothCsipSetCoordinatorLockCallbackOnGroupLockSet, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -53,23 +61,15 @@ func (p *BluetoothCsipSetCoordinatorLockCallbackProxy) OnGroupLockSet(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothCsipSetCoordinatorLockCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothCsipSetCoordinatorLockCallback, MethodIBluetoothCsipSetCoordinatorLockCallbackOnGroupLockSet)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(groupId)
 		_data.WriteInt32(opStatus)
 		_data.WriteBool(isLocked)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothCsipSetCoordinatorLockCallback+"."+MethodIBluetoothCsipSetCoordinatorLockCallbackOnGroupLockSet, _di, _err)
 				}
 			case 0:
@@ -81,13 +81,7 @@ func (p *BluetoothCsipSetCoordinatorLockCallbackProxy) OnGroupLockSet(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothCsipSetCoordinatorLockCallback, MethodIBluetoothCsipSetCoordinatorLockCallbackOnGroupLockSet)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothCsipSetCoordinatorLockCallback, MethodIBluetoothCsipSetCoordinatorLockCallbackOnGroupLockSet, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -107,9 +101,31 @@ type BluetoothCsipSetCoordinatorLockCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*BluetoothCsipSetCoordinatorLockCallbackStub)(nil)
+var _ binder.MethodResolver = (*BluetoothCsipSetCoordinatorLockCallbackStub)(nil)
 
 func (s *BluetoothCsipSetCoordinatorLockCallbackStub) Descriptor() string {
 	return DescriptorIBluetoothCsipSetCoordinatorLockCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*BluetoothCsipSetCoordinatorLockCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIBluetoothCsipSetCoordinatorLockCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIBluetoothCsipSetCoordinatorLockCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIBluetoothCsipSetCoordinatorLockCallbackOnGroupLockSet:
+		return binder.MethodMetadata{Code: TransactionIBluetoothCsipSetCoordinatorLockCallbackOnGroupLockSet, Signature: []string{"I", "I", "Z"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *BluetoothCsipSetCoordinatorLockCallbackStub) OnTransaction(

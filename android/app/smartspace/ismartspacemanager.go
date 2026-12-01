@@ -61,26 +61,27 @@ func (p *SmartspaceManagerProxy) CreateSmartspaceSession(
 	sessionId SmartspaceSessionId,
 	token binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISmartspaceManager, MethodISmartspaceManagerCreateSmartspaceSession)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISmartspaceManager+"."+MethodISmartspaceManagerCreateSmartspaceSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/smartspace/SmartspaceConfig;", "Landroid/app/smartspace/SmartspaceSessionId;", "Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISmartspaceManager+"."+MethodISmartspaceManagerCreateSmartspaceSession, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISmartspaceManager+"."+MethodISmartspaceManagerCreateSmartspaceSession, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISmartspaceManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISmartspaceManager, MethodISmartspaceManagerCreateSmartspaceSession)
-	_compiledDescs := []string{
-		"Landroid/app/smartspace/SmartspaceConfig;",
-		"Landroid/app/smartspace/SmartspaceSessionId;",
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := config.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -93,11 +94,10 @@ func (p *SmartspaceManagerProxy) CreateSmartspaceSession(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISmartspaceManager+"."+MethodISmartspaceManagerCreateSmartspaceSession, _di, _err)
 				}
 			case 0:
@@ -117,13 +117,7 @@ func (p *SmartspaceManagerProxy) CreateSmartspaceSession(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISmartspaceManager, MethodISmartspaceManagerCreateSmartspaceSession)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISmartspaceManager, MethodISmartspaceManagerCreateSmartspaceSession, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -140,6 +134,14 @@ func (p *SmartspaceManagerProxy) NotifySmartspaceEvent(
 	sessionId SmartspaceSessionId,
 	event SmartspaceTargetEvent,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISmartspaceManager, MethodISmartspaceManagerNotifySmartspaceEvent)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISmartspaceManager+"."+MethodISmartspaceManagerNotifySmartspaceEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/smartspace/SmartspaceSessionId;", "Landroid/app/smartspace/SmartspaceTargetEvent;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISmartspaceManager+"."+MethodISmartspaceManagerNotifySmartspaceEvent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -147,13 +149,7 @@ func (p *SmartspaceManagerProxy) NotifySmartspaceEvent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISmartspaceManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISmartspaceManager, MethodISmartspaceManagerNotifySmartspaceEvent)
-	_compiledDescs := []string{
-		"Landroid/app/smartspace/SmartspaceSessionId;",
-		"Landroid/app/smartspace/SmartspaceTargetEvent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -163,11 +159,10 @@ func (p *SmartspaceManagerProxy) NotifySmartspaceEvent(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISmartspaceManager+"."+MethodISmartspaceManagerNotifySmartspaceEvent, _di, _err)
 				}
 			case 0:
@@ -183,13 +178,7 @@ func (p *SmartspaceManagerProxy) NotifySmartspaceEvent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISmartspaceManager, MethodISmartspaceManagerNotifySmartspaceEvent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISmartspaceManager, MethodISmartspaceManagerNotifySmartspaceEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -205,6 +194,14 @@ func (p *SmartspaceManagerProxy) RequestSmartspaceUpdate(
 	ctx context.Context,
 	sessionId SmartspaceSessionId,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISmartspaceManager, MethodISmartspaceManagerRequestSmartspaceUpdate)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISmartspaceManager+"."+MethodISmartspaceManagerRequestSmartspaceUpdate, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/smartspace/SmartspaceSessionId;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISmartspaceManager+"."+MethodISmartspaceManagerRequestSmartspaceUpdate, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -212,22 +209,16 @@ func (p *SmartspaceManagerProxy) RequestSmartspaceUpdate(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISmartspaceManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISmartspaceManager, MethodISmartspaceManagerRequestSmartspaceUpdate)
-	_compiledDescs := []string{
-		"Landroid/app/smartspace/SmartspaceSessionId;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISmartspaceManager+"."+MethodISmartspaceManagerRequestSmartspaceUpdate, _di, _err)
 				}
 			case 0:
@@ -238,13 +229,7 @@ func (p *SmartspaceManagerProxy) RequestSmartspaceUpdate(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISmartspaceManager, MethodISmartspaceManagerRequestSmartspaceUpdate)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISmartspaceManager, MethodISmartspaceManagerRequestSmartspaceUpdate, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -261,25 +246,27 @@ func (p *SmartspaceManagerProxy) RegisterSmartspaceUpdates(
 	sessionId SmartspaceSessionId,
 	callback ISmartspaceCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISmartspaceManager, MethodISmartspaceManagerRegisterSmartspaceUpdates)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISmartspaceManager+"."+MethodISmartspaceManagerRegisterSmartspaceUpdates, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/smartspace/SmartspaceSessionId;", "Landroid/app/smartspace/ISmartspaceCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISmartspaceManager+"."+MethodISmartspaceManagerRegisterSmartspaceUpdates, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISmartspaceManager+"."+MethodISmartspaceManagerRegisterSmartspaceUpdates, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISmartspaceManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISmartspaceManager, MethodISmartspaceManagerRegisterSmartspaceUpdates)
-	_compiledDescs := []string{
-		"Landroid/app/smartspace/SmartspaceSessionId;",
-		"Landroid/app/smartspace/ISmartspaceCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -288,11 +275,10 @@ func (p *SmartspaceManagerProxy) RegisterSmartspaceUpdates(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISmartspaceManager+"."+MethodISmartspaceManagerRegisterSmartspaceUpdates, _di, _err)
 				}
 			case 0:
@@ -307,13 +293,7 @@ func (p *SmartspaceManagerProxy) RegisterSmartspaceUpdates(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISmartspaceManager, MethodISmartspaceManagerRegisterSmartspaceUpdates)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISmartspaceManager, MethodISmartspaceManagerRegisterSmartspaceUpdates, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -330,25 +310,27 @@ func (p *SmartspaceManagerProxy) UnregisterSmartspaceUpdates(
 	sessionId SmartspaceSessionId,
 	callback ISmartspaceCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISmartspaceManager, MethodISmartspaceManagerUnregisterSmartspaceUpdates)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISmartspaceManager+"."+MethodISmartspaceManagerUnregisterSmartspaceUpdates, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/smartspace/SmartspaceSessionId;", "Landroid/app/smartspace/ISmartspaceCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISmartspaceManager+"."+MethodISmartspaceManagerUnregisterSmartspaceUpdates, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISmartspaceManager+"."+MethodISmartspaceManagerUnregisterSmartspaceUpdates, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISmartspaceManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISmartspaceManager, MethodISmartspaceManagerUnregisterSmartspaceUpdates)
-	_compiledDescs := []string{
-		"Landroid/app/smartspace/SmartspaceSessionId;",
-		"Landroid/app/smartspace/ISmartspaceCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -357,11 +339,10 @@ func (p *SmartspaceManagerProxy) UnregisterSmartspaceUpdates(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISmartspaceManager+"."+MethodISmartspaceManagerUnregisterSmartspaceUpdates, _di, _err)
 				}
 			case 0:
@@ -376,13 +357,7 @@ func (p *SmartspaceManagerProxy) UnregisterSmartspaceUpdates(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISmartspaceManager, MethodISmartspaceManagerUnregisterSmartspaceUpdates)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISmartspaceManager, MethodISmartspaceManagerUnregisterSmartspaceUpdates, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -398,6 +373,14 @@ func (p *SmartspaceManagerProxy) DestroySmartspaceSession(
 	ctx context.Context,
 	sessionId SmartspaceSessionId,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISmartspaceManager, MethodISmartspaceManagerDestroySmartspaceSession)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISmartspaceManager+"."+MethodISmartspaceManagerDestroySmartspaceSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/smartspace/SmartspaceSessionId;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISmartspaceManager+"."+MethodISmartspaceManagerDestroySmartspaceSession, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -405,22 +388,16 @@ func (p *SmartspaceManagerProxy) DestroySmartspaceSession(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISmartspaceManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISmartspaceManager, MethodISmartspaceManagerDestroySmartspaceSession)
-	_compiledDescs := []string{
-		"Landroid/app/smartspace/SmartspaceSessionId;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISmartspaceManager+"."+MethodISmartspaceManagerDestroySmartspaceSession, _di, _err)
 				}
 			case 0:
@@ -431,13 +408,7 @@ func (p *SmartspaceManagerProxy) DestroySmartspaceSession(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISmartspaceManager, MethodISmartspaceManagerDestroySmartspaceSession)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISmartspaceManager, MethodISmartspaceManagerDestroySmartspaceSession, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -457,9 +428,41 @@ type SmartspaceManagerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SmartspaceManagerStub)(nil)
+var _ binder.MethodResolver = (*SmartspaceManagerStub)(nil)
 
 func (s *SmartspaceManagerStub) Descriptor() string {
 	return DescriptorISmartspaceManager
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SmartspaceManagerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISmartspaceManager {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISmartspaceManager, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISmartspaceManagerCreateSmartspaceSession:
+		return binder.MethodMetadata{Code: TransactionISmartspaceManagerCreateSmartspaceSession, Signature: []string{"Landroid/app/smartspace/SmartspaceConfig;", "Landroid/app/smartspace/SmartspaceSessionId;", "Landroid/os/IBinder;"}}, nil
+	case MethodISmartspaceManagerNotifySmartspaceEvent:
+		return binder.MethodMetadata{Code: TransactionISmartspaceManagerNotifySmartspaceEvent, Signature: []string{"Landroid/app/smartspace/SmartspaceSessionId;", "Landroid/app/smartspace/SmartspaceTargetEvent;"}}, nil
+	case MethodISmartspaceManagerRequestSmartspaceUpdate:
+		return binder.MethodMetadata{Code: TransactionISmartspaceManagerRequestSmartspaceUpdate, Signature: []string{"Landroid/app/smartspace/SmartspaceSessionId;"}}, nil
+	case MethodISmartspaceManagerRegisterSmartspaceUpdates:
+		return binder.MethodMetadata{Code: TransactionISmartspaceManagerRegisterSmartspaceUpdates, Signature: []string{"Landroid/app/smartspace/SmartspaceSessionId;", "Landroid/app/smartspace/ISmartspaceCallback;"}}, nil
+	case MethodISmartspaceManagerUnregisterSmartspaceUpdates:
+		return binder.MethodMetadata{Code: TransactionISmartspaceManagerUnregisterSmartspaceUpdates, Signature: []string{"Landroid/app/smartspace/SmartspaceSessionId;", "Landroid/app/smartspace/ISmartspaceCallback;"}}, nil
+	case MethodISmartspaceManagerDestroySmartspaceSession:
+		return binder.MethodMetadata{Code: TransactionISmartspaceManagerDestroySmartspaceSession, Signature: []string{"Landroid/app/smartspace/SmartspaceSessionId;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SmartspaceManagerStub) OnTransaction(

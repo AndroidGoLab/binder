@@ -72,6 +72,14 @@ func (p *RecoverySystemProxy) AllocateSpaceForUpdate(
 	ctx context.Context,
 	packageFilePath string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRecoverySystem, MethodIRecoverySystemAllocateSpaceForUpdate)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRecoverySystem+"."+MethodIRecoverySystemAllocateSpaceForUpdate, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIRecoverySystem+"."+MethodIRecoverySystemAllocateSpaceForUpdate, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -79,19 +87,13 @@ func (p *RecoverySystemProxy) AllocateSpaceForUpdate(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRecoverySystem)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecoverySystem, MethodIRecoverySystemAllocateSpaceForUpdate)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageFilePath)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecoverySystem+"."+MethodIRecoverySystemAllocateSpaceForUpdate, _di, _err)
 				}
 			case 0:
@@ -99,13 +101,7 @@ func (p *RecoverySystemProxy) AllocateSpaceForUpdate(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecoverySystem, MethodIRecoverySystemAllocateSpaceForUpdate)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRecoverySystem, MethodIRecoverySystemAllocateSpaceForUpdate, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -138,35 +134,36 @@ func (p *RecoverySystemProxy) Uncrypt(
 	packageFile string,
 	listener IRecoverySystemProgressListener,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRecoverySystem, MethodIRecoverySystemUncrypt)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRecoverySystem+"."+MethodIRecoverySystemUncrypt, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/os/IRecoverySystemProgressListener;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIRecoverySystem+"."+MethodIRecoverySystemUncrypt, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecoverySystem+"."+MethodIRecoverySystemUncrypt, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRecoverySystem)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecoverySystem, MethodIRecoverySystemUncrypt)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/os/IRecoverySystemProgressListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageFile)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecoverySystem+"."+MethodIRecoverySystemUncrypt, _di, _err)
 				}
 			case 0:
@@ -178,13 +175,7 @@ func (p *RecoverySystemProxy) Uncrypt(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecoverySystem, MethodIRecoverySystemUncrypt)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRecoverySystem, MethodIRecoverySystemUncrypt, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -224,6 +215,14 @@ func (p *RecoverySystemProxy) SetupBcb(
 	ctx context.Context,
 	command string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRecoverySystem, MethodIRecoverySystemSetupBcb)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRecoverySystem+"."+MethodIRecoverySystemSetupBcb, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIRecoverySystem+"."+MethodIRecoverySystemSetupBcb, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -231,19 +230,13 @@ func (p *RecoverySystemProxy) SetupBcb(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRecoverySystem)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecoverySystem, MethodIRecoverySystemSetupBcb)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(command)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecoverySystem+"."+MethodIRecoverySystemSetupBcb, _di, _err)
 				}
 			case 0:
@@ -251,13 +244,7 @@ func (p *RecoverySystemProxy) SetupBcb(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecoverySystem, MethodIRecoverySystemSetupBcb)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRecoverySystem, MethodIRecoverySystemSetupBcb, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -288,6 +275,14 @@ func (p *RecoverySystemProxy) SetupBcb(
 func (p *RecoverySystemProxy) ClearBcb(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRecoverySystem, MethodIRecoverySystemClearBcb)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRecoverySystem+"."+MethodIRecoverySystemClearBcb, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIRecoverySystem+"."+MethodIRecoverySystemClearBcb, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -295,13 +290,18 @@ func (p *RecoverySystemProxy) ClearBcb(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRecoverySystem)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecoverySystem, MethodIRecoverySystemClearBcb)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRecoverySystem, MethodIRecoverySystemClearBcb, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecoverySystem+"."+MethodIRecoverySystemClearBcb, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -333,6 +333,14 @@ func (p *RecoverySystemProxy) RebootRecoveryWithCommand(
 	ctx context.Context,
 	command string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRecoverySystem, MethodIRecoverySystemRebootRecoveryWithCommand)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRecoverySystem+"."+MethodIRecoverySystemRebootRecoveryWithCommand, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRecoverySystem+"."+MethodIRecoverySystemRebootRecoveryWithCommand, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -340,19 +348,13 @@ func (p *RecoverySystemProxy) RebootRecoveryWithCommand(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRecoverySystem)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecoverySystem, MethodIRecoverySystemRebootRecoveryWithCommand)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(command)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecoverySystem+"."+MethodIRecoverySystemRebootRecoveryWithCommand, _di, _err)
 				}
 			case 0:
@@ -360,13 +362,7 @@ func (p *RecoverySystemProxy) RebootRecoveryWithCommand(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecoverySystem, MethodIRecoverySystemRebootRecoveryWithCommand)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRecoverySystem, MethodIRecoverySystemRebootRecoveryWithCommand, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -394,36 +390,37 @@ func (p *RecoverySystemProxy) RequestLskf(
 	packageName string,
 	sender types.IntentSender,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRecoverySystem, MethodIRecoverySystemRequestLskf)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRecoverySystem+"."+MethodIRecoverySystemRequestLskf, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/content/IntentSender;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIRecoverySystem+"."+MethodIRecoverySystemRequestLskf, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIRecoverySystem+"."+MethodIRecoverySystemRequestLskf, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIRecoverySystem)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecoverySystem, MethodIRecoverySystemRequestLskf)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/content/IntentSender;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
 		if _err := sender.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecoverySystem+"."+MethodIRecoverySystemRequestLskf, _di, _err)
 				}
 			case 0:
@@ -436,13 +433,7 @@ func (p *RecoverySystemProxy) RequestLskf(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecoverySystem, MethodIRecoverySystemRequestLskf)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRecoverySystem, MethodIRecoverySystemRequestLskf, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -482,6 +473,14 @@ func (p *RecoverySystemProxy) ClearLskf(
 	ctx context.Context,
 	packageName string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRecoverySystem, MethodIRecoverySystemClearLskf)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRecoverySystem+"."+MethodIRecoverySystemClearLskf, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIRecoverySystem+"."+MethodIRecoverySystemClearLskf, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -489,19 +488,13 @@ func (p *RecoverySystemProxy) ClearLskf(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRecoverySystem)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecoverySystem, MethodIRecoverySystemClearLskf)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecoverySystem+"."+MethodIRecoverySystemClearLskf, _di, _err)
 				}
 			case 0:
@@ -509,13 +502,7 @@ func (p *RecoverySystemProxy) ClearLskf(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecoverySystem, MethodIRecoverySystemClearLskf)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRecoverySystem, MethodIRecoverySystemClearLskf, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -547,6 +534,14 @@ func (p *RecoverySystemProxy) IsLskfCaptured(
 	ctx context.Context,
 	packageName string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRecoverySystem, MethodIRecoverySystemIsLskfCaptured)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRecoverySystem+"."+MethodIRecoverySystemIsLskfCaptured, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIRecoverySystem+"."+MethodIRecoverySystemIsLskfCaptured, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -554,19 +549,13 @@ func (p *RecoverySystemProxy) IsLskfCaptured(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRecoverySystem)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecoverySystem, MethodIRecoverySystemIsLskfCaptured)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecoverySystem+"."+MethodIRecoverySystemIsLskfCaptured, _di, _err)
 				}
 			case 0:
@@ -574,13 +563,7 @@ func (p *RecoverySystemProxy) IsLskfCaptured(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecoverySystem, MethodIRecoverySystemIsLskfCaptured)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRecoverySystem, MethodIRecoverySystemIsLskfCaptured, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -613,6 +596,14 @@ func (p *RecoverySystemProxy) RebootWithLskfAssumeSlotSwitch(
 	packageName string,
 	reason string,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRecoverySystem, MethodIRecoverySystemRebootWithLskfAssumeSlotSwitch)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRecoverySystem+"."+MethodIRecoverySystemRebootWithLskfAssumeSlotSwitch, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIRecoverySystem+"."+MethodIRecoverySystemRebootWithLskfAssumeSlotSwitch, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -620,21 +611,14 @@ func (p *RecoverySystemProxy) RebootWithLskfAssumeSlotSwitch(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRecoverySystem)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecoverySystem, MethodIRecoverySystemRebootWithLskfAssumeSlotSwitch)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteString16(reason)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecoverySystem+"."+MethodIRecoverySystemRebootWithLskfAssumeSlotSwitch, _di, _err)
 				}
 			case 0:
@@ -644,13 +628,7 @@ func (p *RecoverySystemProxy) RebootWithLskfAssumeSlotSwitch(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecoverySystem, MethodIRecoverySystemRebootWithLskfAssumeSlotSwitch)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRecoverySystem, MethodIRecoverySystemRebootWithLskfAssumeSlotSwitch, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -684,6 +662,14 @@ func (p *RecoverySystemProxy) RebootWithLskf(
 	reason string,
 	slotSwitch bool,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRecoverySystem, MethodIRecoverySystemRebootWithLskf)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIRecoverySystem+"."+MethodIRecoverySystemRebootWithLskf, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIRecoverySystem+"."+MethodIRecoverySystemRebootWithLskf, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -691,23 +677,15 @@ func (p *RecoverySystemProxy) RebootWithLskf(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRecoverySystem)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecoverySystem, MethodIRecoverySystemRebootWithLskf)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteString16(reason)
 		_data.WriteBool(slotSwitch)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIRecoverySystem+"."+MethodIRecoverySystemRebootWithLskf, _di, _err)
 				}
 			case 0:
@@ -719,13 +697,7 @@ func (p *RecoverySystemProxy) RebootWithLskf(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRecoverySystem, MethodIRecoverySystemRebootWithLskf)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIRecoverySystem, MethodIRecoverySystemRebootWithLskf, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -761,9 +733,49 @@ type RecoverySystemStub struct {
 }
 
 var _ binder.TransactionReceiver = (*RecoverySystemStub)(nil)
+var _ binder.MethodResolver = (*RecoverySystemStub)(nil)
 
 func (s *RecoverySystemStub) Descriptor() string {
 	return DescriptorIRecoverySystem
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*RecoverySystemStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIRecoverySystem {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIRecoverySystem, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIRecoverySystemAllocateSpaceForUpdate:
+		return binder.MethodMetadata{Code: TransactionIRecoverySystemAllocateSpaceForUpdate, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIRecoverySystemUncrypt:
+		return binder.MethodMetadata{Code: TransactionIRecoverySystemUncrypt, Signature: []string{"Ljava/lang/String;", "Landroid/os/IRecoverySystemProgressListener;"}}, nil
+	case MethodIRecoverySystemSetupBcb:
+		return binder.MethodMetadata{Code: TransactionIRecoverySystemSetupBcb, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIRecoverySystemClearBcb:
+		return binder.MethodMetadata{Code: TransactionIRecoverySystemClearBcb, Signature: []string{}}, nil
+	case MethodIRecoverySystemRebootRecoveryWithCommand:
+		return binder.MethodMetadata{Code: TransactionIRecoverySystemRebootRecoveryWithCommand, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIRecoverySystemRequestLskf:
+		return binder.MethodMetadata{Code: TransactionIRecoverySystemRequestLskf, Signature: []string{"Ljava/lang/String;", "Landroid/content/IntentSender;"}}, nil
+	case MethodIRecoverySystemClearLskf:
+		return binder.MethodMetadata{Code: TransactionIRecoverySystemClearLskf, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIRecoverySystemIsLskfCaptured:
+		return binder.MethodMetadata{Code: TransactionIRecoverySystemIsLskfCaptured, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIRecoverySystemRebootWithLskfAssumeSlotSwitch:
+		return binder.MethodMetadata{Code: TransactionIRecoverySystemRebootWithLskfAssumeSlotSwitch, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIRecoverySystemRebootWithLskf:
+		return binder.MethodMetadata{Code: TransactionIRecoverySystemRebootWithLskf, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "Z"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *RecoverySystemStub) OnTransaction(

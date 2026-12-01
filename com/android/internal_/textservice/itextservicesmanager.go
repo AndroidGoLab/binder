@@ -61,6 +61,15 @@ func (p *TextServicesManagerProxy) GetCurrentSpellChecker(
 	ctx context.Context,
 	locale string,
 ) (_result viewTextservice.SpellCheckerInfo, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITextServicesManager, MethodITextServicesManagerGetCurrentSpellChecker)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorITextServicesManager+"."+MethodITextServicesManagerGetCurrentSpellChecker, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorITextServicesManager+"."+MethodITextServicesManagerGetCurrentSpellChecker, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -68,27 +77,19 @@ func (p *TextServicesManagerProxy) GetCurrentSpellChecker(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextServicesManager+"."+MethodITextServicesManagerGetCurrentSpellChecker, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITextServicesManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextServicesManager, MethodITextServicesManagerGetCurrentSpellChecker)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(locale)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITextServicesManager+"."+MethodITextServicesManagerGetCurrentSpellChecker, _di, _err)
 				}
 			case 0:
@@ -98,13 +99,7 @@ func (p *TextServicesManagerProxy) GetCurrentSpellChecker(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextServicesManager, MethodITextServicesManagerGetCurrentSpellChecker)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITextServicesManager, MethodITextServicesManagerGetCurrentSpellChecker, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -149,6 +144,14 @@ func (p *TextServicesManagerProxy) GetCurrentSpellCheckerSubtype(
 	ctx context.Context,
 	allowImplicitlySelectedSubtype bool,
 ) (_result viewTextservice.SpellCheckerSubtype, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITextServicesManager, MethodITextServicesManagerGetCurrentSpellCheckerSubtype)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorITextServicesManager+"."+MethodITextServicesManagerGetCurrentSpellCheckerSubtype, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorITextServicesManager+"."+MethodITextServicesManagerGetCurrentSpellCheckerSubtype, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -157,21 +160,14 @@ func (p *TextServicesManagerProxy) GetCurrentSpellCheckerSubtype(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITextServicesManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextServicesManager, MethodITextServicesManagerGetCurrentSpellCheckerSubtype)
-	_compiledDescs := []string{
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(allowImplicitlySelectedSubtype)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITextServicesManager+"."+MethodITextServicesManagerGetCurrentSpellCheckerSubtype, _di, _err)
 				}
 			case 0:
@@ -181,13 +177,7 @@ func (p *TextServicesManagerProxy) GetCurrentSpellCheckerSubtype(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextServicesManager, MethodITextServicesManagerGetCurrentSpellCheckerSubtype)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITextServicesManager, MethodITextServicesManagerGetCurrentSpellCheckerSubtype, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -229,6 +219,15 @@ func (p *TextServicesManagerProxy) GetSpellCheckerService(
 	bundle os.Bundle,
 	supportedAttributes int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITextServicesManager, MethodITextServicesManagerGetSpellCheckerService)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITextServicesManager+"."+MethodITextServicesManagerGetSpellCheckerService, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Ljava/lang/String;", "Lcom/android/internal/textservice/ITextServicesSessionListener;", "Lcom/android/internal/textservice/ISpellCheckerSessionListener;", "Landroid/os/Bundle;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITextServicesManager+"."+MethodITextServicesManagerGetSpellCheckerService, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -236,24 +235,12 @@ func (p *TextServicesManagerProxy) GetSpellCheckerService(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextServicesManager+"."+MethodITextServicesManagerGetSpellCheckerService, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITextServicesManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextServicesManager, MethodITextServicesManagerGetSpellCheckerService)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"Lcom/android/internal/textservice/ITextServicesSessionListener;",
-		"Lcom/android/internal/textservice/ISpellCheckerSessionListener;",
-		"Landroid/os/Bundle;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(sciId)
 		_data.WriteString16(locale)
@@ -269,11 +256,10 @@ func (p *TextServicesManagerProxy) GetSpellCheckerService(
 		}
 		_data.WriteInt32(supportedAttributes)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITextServicesManager+"."+MethodITextServicesManagerGetSpellCheckerService, _di, _err)
 				}
 			case 0:
@@ -300,13 +286,7 @@ func (p *TextServicesManagerProxy) GetSpellCheckerService(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextServicesManager, MethodITextServicesManagerGetSpellCheckerService)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextServicesManager, MethodITextServicesManagerGetSpellCheckerService, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -322,6 +302,15 @@ func (p *TextServicesManagerProxy) FinishSpellCheckerService(
 	ctx context.Context,
 	listener ISpellCheckerSessionListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITextServicesManager, MethodITextServicesManagerFinishSpellCheckerService)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITextServicesManager+"."+MethodITextServicesManagerFinishSpellCheckerService, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Lcom/android/internal/textservice/ISpellCheckerSessionListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITextServicesManager+"."+MethodITextServicesManagerFinishSpellCheckerService, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -329,29 +318,21 @@ func (p *TextServicesManagerProxy) FinishSpellCheckerService(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextServicesManager+"."+MethodITextServicesManagerFinishSpellCheckerService, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITextServicesManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextServicesManager, MethodITextServicesManagerFinishSpellCheckerService)
-	_compiledDescs := []string{
-		"I",
-		"Lcom/android/internal/textservice/ISpellCheckerSessionListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITextServicesManager+"."+MethodITextServicesManagerFinishSpellCheckerService, _di, _err)
 				}
 			case 0:
@@ -363,13 +344,7 @@ func (p *TextServicesManagerProxy) FinishSpellCheckerService(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextServicesManager, MethodITextServicesManagerFinishSpellCheckerService)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITextServicesManager, MethodITextServicesManagerFinishSpellCheckerService, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -384,6 +359,14 @@ func (p *TextServicesManagerProxy) FinishSpellCheckerService(
 func (p *TextServicesManagerProxy) IsSpellCheckerEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITextServicesManager, MethodITextServicesManagerIsSpellCheckerEnabled)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorITextServicesManager+"."+MethodITextServicesManagerIsSpellCheckerEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorITextServicesManager+"."+MethodITextServicesManagerIsSpellCheckerEnabled, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -392,19 +375,13 @@ func (p *TextServicesManagerProxy) IsSpellCheckerEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITextServicesManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextServicesManager, MethodITextServicesManagerIsSpellCheckerEnabled)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITextServicesManager+"."+MethodITextServicesManagerIsSpellCheckerEnabled, _di, _err)
 				}
 			case 0:
@@ -412,13 +389,7 @@ func (p *TextServicesManagerProxy) IsSpellCheckerEnabled(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextServicesManager, MethodITextServicesManagerIsSpellCheckerEnabled)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITextServicesManager, MethodITextServicesManagerIsSpellCheckerEnabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -449,6 +420,15 @@ func (p *TextServicesManagerProxy) IsSpellCheckerEnabled(
 func (p *TextServicesManagerProxy) GetEnabledSpellCheckers(
 	ctx context.Context,
 ) (_result []viewTextservice.SpellCheckerInfo, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITextServicesManager, MethodITextServicesManagerGetEnabledSpellCheckers)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorITextServicesManager+"."+MethodITextServicesManagerGetEnabledSpellCheckers, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorITextServicesManager+"."+MethodITextServicesManagerGetEnabledSpellCheckers, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -456,25 +436,18 @@ func (p *TextServicesManagerProxy) GetEnabledSpellCheckers(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorITextServicesManager+"."+MethodITextServicesManagerGetEnabledSpellCheckers, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorITextServicesManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextServicesManager, MethodITextServicesManagerGetEnabledSpellCheckers)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITextServicesManager+"."+MethodITextServicesManagerGetEnabledSpellCheckers, _di, _err)
 				}
 			case 0:
@@ -482,13 +455,7 @@ func (p *TextServicesManagerProxy) GetEnabledSpellCheckers(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITextServicesManager, MethodITextServicesManagerGetEnabledSpellCheckers)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITextServicesManager, MethodITextServicesManagerGetEnabledSpellCheckers, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -550,9 +517,41 @@ type TextServicesManagerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*TextServicesManagerStub)(nil)
+var _ binder.MethodResolver = (*TextServicesManagerStub)(nil)
 
 func (s *TextServicesManagerStub) Descriptor() string {
 	return DescriptorITextServicesManager
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*TextServicesManagerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorITextServicesManager {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorITextServicesManager, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodITextServicesManagerGetCurrentSpellChecker:
+		return binder.MethodMetadata{Code: TransactionITextServicesManagerGetCurrentSpellChecker, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodITextServicesManagerGetCurrentSpellCheckerSubtype:
+		return binder.MethodMetadata{Code: TransactionITextServicesManagerGetCurrentSpellCheckerSubtype, Signature: []string{"I", "Z"}}, nil
+	case MethodITextServicesManagerGetSpellCheckerService:
+		return binder.MethodMetadata{Code: TransactionITextServicesManagerGetSpellCheckerService, Signature: []string{"I", "Ljava/lang/String;", "Ljava/lang/String;", "Lcom/android/internal/textservice/ITextServicesSessionListener;", "Lcom/android/internal/textservice/ISpellCheckerSessionListener;", "Landroid/os/Bundle;", "I"}}, nil
+	case MethodITextServicesManagerFinishSpellCheckerService:
+		return binder.MethodMetadata{Code: TransactionITextServicesManagerFinishSpellCheckerService, Signature: []string{"I", "Lcom/android/internal/textservice/ISpellCheckerSessionListener;"}}, nil
+	case MethodITextServicesManagerIsSpellCheckerEnabled:
+		return binder.MethodMetadata{Code: TransactionITextServicesManagerIsSpellCheckerEnabled, Signature: []string{"I"}}, nil
+	case MethodITextServicesManagerGetEnabledSpellCheckers:
+		return binder.MethodMetadata{Code: TransactionITextServicesManagerGetEnabledSpellCheckers, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *TextServicesManagerStub) OnTransaction(

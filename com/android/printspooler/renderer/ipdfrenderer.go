@@ -51,6 +51,14 @@ func (p *PdfRendererProxy) OpenDocument(
 	ctx context.Context,
 	source int32,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPdfRenderer, MethodIPdfRendererOpenDocument)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIPdfRenderer+"."+MethodIPdfRendererOpenDocument, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/ParcelFileDescriptor;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIPdfRenderer+"."+MethodIPdfRendererOpenDocument, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -58,19 +66,13 @@ func (p *PdfRendererProxy) OpenDocument(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPdfRenderer)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPdfRenderer, MethodIPdfRendererOpenDocument)
-	_compiledDescs := []string{
-		"Landroid/os/ParcelFileDescriptor;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteParcelFileDescriptor(source)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIPdfRenderer+"."+MethodIPdfRendererOpenDocument, _di, _err)
 				}
 			case 0:
@@ -78,13 +80,7 @@ func (p *PdfRendererProxy) OpenDocument(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPdfRenderer, MethodIPdfRendererOpenDocument)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIPdfRenderer, MethodIPdfRendererOpenDocument, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -120,6 +116,14 @@ func (p *PdfRendererProxy) RenderPage(
 	attributes print.PrintAttributes,
 	destination int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPdfRenderer, MethodIPdfRendererRenderPage)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPdfRenderer+"."+MethodIPdfRendererRenderPage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "I", "Landroid/print/PrintAttributes;", "Landroid/os/ParcelFileDescriptor;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPdfRenderer+"."+MethodIPdfRendererRenderPage, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -127,16 +131,7 @@ func (p *PdfRendererProxy) RenderPage(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPdfRenderer)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPdfRenderer, MethodIPdfRendererRenderPage)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"I",
-		"Landroid/print/PrintAttributes;",
-		"Landroid/os/ParcelFileDescriptor;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(pageIndex)
 		_data.WriteInt32(bitmapWidth)
 		_data.WriteInt32(bitmapHeight)
@@ -146,11 +141,10 @@ func (p *PdfRendererProxy) RenderPage(
 		}
 		_data.WriteParcelFileDescriptor(destination)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPdfRenderer+"."+MethodIPdfRendererRenderPage, _di, _err)
 				}
 			case 0:
@@ -169,13 +163,7 @@ func (p *PdfRendererProxy) RenderPage(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPdfRenderer, MethodIPdfRendererRenderPage)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPdfRenderer, MethodIPdfRendererRenderPage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -190,6 +178,14 @@ func (p *PdfRendererProxy) RenderPage(
 func (p *PdfRendererProxy) CloseDocument(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPdfRenderer, MethodIPdfRendererCloseDocument)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPdfRenderer+"."+MethodIPdfRendererCloseDocument, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPdfRenderer+"."+MethodIPdfRendererCloseDocument, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -197,13 +193,18 @@ func (p *PdfRendererProxy) CloseDocument(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPdfRenderer)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPdfRenderer, MethodIPdfRendererCloseDocument)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPdfRenderer, MethodIPdfRendererCloseDocument, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPdfRenderer+"."+MethodIPdfRendererCloseDocument, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -223,9 +224,35 @@ type PdfRendererStub struct {
 }
 
 var _ binder.TransactionReceiver = (*PdfRendererStub)(nil)
+var _ binder.MethodResolver = (*PdfRendererStub)(nil)
 
 func (s *PdfRendererStub) Descriptor() string {
 	return DescriptorIPdfRenderer
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*PdfRendererStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIPdfRenderer {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIPdfRenderer, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIPdfRendererOpenDocument:
+		return binder.MethodMetadata{Code: TransactionIPdfRendererOpenDocument, Signature: []string{"Landroid/os/ParcelFileDescriptor;"}}, nil
+	case MethodIPdfRendererRenderPage:
+		return binder.MethodMetadata{Code: TransactionIPdfRendererRenderPage, Signature: []string{"I", "I", "I", "Landroid/print/PrintAttributes;", "Landroid/os/ParcelFileDescriptor;"}}, nil
+	case MethodIPdfRendererCloseDocument:
+		return binder.MethodMetadata{Code: TransactionIPdfRendererCloseDocument, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *PdfRendererStub) OnTransaction(

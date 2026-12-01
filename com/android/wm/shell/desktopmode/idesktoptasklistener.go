@@ -48,6 +48,14 @@ func (p *DesktopTaskListenerProxy) OnTasksVisibilityChanged(
 	displayId int32,
 	visibleTasksCount int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDesktopTaskListener, MethodIDesktopTaskListenerOnTasksVisibilityChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDesktopTaskListener+"."+MethodIDesktopTaskListenerOnTasksVisibilityChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDesktopTaskListener+"."+MethodIDesktopTaskListenerOnTasksVisibilityChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -55,21 +63,14 @@ func (p *DesktopTaskListenerProxy) OnTasksVisibilityChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDesktopTaskListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDesktopTaskListener, MethodIDesktopTaskListenerOnTasksVisibilityChanged)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(displayId)
 		_data.WriteInt32(visibleTasksCount)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDesktopTaskListener+"."+MethodIDesktopTaskListenerOnTasksVisibilityChanged, _di, _err)
 				}
 			case 0:
@@ -79,13 +80,7 @@ func (p *DesktopTaskListenerProxy) OnTasksVisibilityChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDesktopTaskListener, MethodIDesktopTaskListenerOnTasksVisibilityChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDesktopTaskListener, MethodIDesktopTaskListenerOnTasksVisibilityChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -102,6 +97,14 @@ func (p *DesktopTaskListenerProxy) OnStashedChanged(
 	displayId int32,
 	stashed bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDesktopTaskListener, MethodIDesktopTaskListenerOnStashedChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDesktopTaskListener+"."+MethodIDesktopTaskListenerOnStashedChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDesktopTaskListener+"."+MethodIDesktopTaskListenerOnStashedChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -109,21 +112,14 @@ func (p *DesktopTaskListenerProxy) OnStashedChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDesktopTaskListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDesktopTaskListener, MethodIDesktopTaskListenerOnStashedChanged)
-	_compiledDescs := []string{
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(displayId)
 		_data.WriteBool(stashed)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDesktopTaskListener+"."+MethodIDesktopTaskListenerOnStashedChanged, _di, _err)
 				}
 			case 0:
@@ -133,13 +129,7 @@ func (p *DesktopTaskListenerProxy) OnStashedChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDesktopTaskListener, MethodIDesktopTaskListenerOnStashedChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDesktopTaskListener, MethodIDesktopTaskListenerOnStashedChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -159,9 +149,33 @@ type DesktopTaskListenerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*DesktopTaskListenerStub)(nil)
+var _ binder.MethodResolver = (*DesktopTaskListenerStub)(nil)
 
 func (s *DesktopTaskListenerStub) Descriptor() string {
 	return DescriptorIDesktopTaskListener
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*DesktopTaskListenerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIDesktopTaskListener {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIDesktopTaskListener, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIDesktopTaskListenerOnTasksVisibilityChanged:
+		return binder.MethodMetadata{Code: TransactionIDesktopTaskListenerOnTasksVisibilityChanged, Signature: []string{"I", "I"}}, nil
+	case MethodIDesktopTaskListenerOnStashedChanged:
+		return binder.MethodMetadata{Code: TransactionIDesktopTaskListenerOnStashedChanged, Signature: []string{"I", "Z"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *DesktopTaskListenerStub) OnTransaction(

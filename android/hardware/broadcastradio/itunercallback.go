@@ -60,6 +60,14 @@ func (p *TunerCallbackProxy) OnTuneFailed(
 	result Result,
 	selector ProgramSelector,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorITunerCallback, MethodITunerCallbackOnTuneFailed, binder.MethodMetadata{Code: TransactionITunerCallbackOnTuneFailed, Signature: []string{"I", "Landroid/hardware/broadcastradio/ProgramSelector;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITunerCallback+"."+MethodITunerCallbackOnTuneFailed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/hardware/broadcastradio/ProgramSelector;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITunerCallback+"."+MethodITunerCallbackOnTuneFailed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -67,24 +75,17 @@ func (p *TunerCallbackProxy) OnTuneFailed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITunerCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITunerCallback, MethodITunerCallbackOnTuneFailed)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/hardware/broadcastradio/ProgramSelector;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(result))
 		_data.WriteInt32(1)
 		if _err := selector.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerCallback+"."+MethodITunerCallbackOnTuneFailed, _di, _err)
 				}
 			case 0:
@@ -97,13 +98,7 @@ func (p *TunerCallbackProxy) OnTuneFailed(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITunerCallback, MethodITunerCallbackOnTuneFailed, TransactionITunerCallbackOnTuneFailed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerCallback, MethodITunerCallbackOnTuneFailed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -119,6 +114,14 @@ func (p *TunerCallbackProxy) OnCurrentProgramInfoChanged(
 	ctx context.Context,
 	info ProgramInfo,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorITunerCallback, MethodITunerCallbackOnCurrentProgramInfoChanged, binder.MethodMetadata{Code: TransactionITunerCallbackOnCurrentProgramInfoChanged, Signature: []string{"Landroid/hardware/broadcastradio/ProgramInfo;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITunerCallback+"."+MethodITunerCallbackOnCurrentProgramInfoChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/broadcastradio/ProgramInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITunerCallback+"."+MethodITunerCallbackOnCurrentProgramInfoChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -126,22 +129,16 @@ func (p *TunerCallbackProxy) OnCurrentProgramInfoChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITunerCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITunerCallback, MethodITunerCallbackOnCurrentProgramInfoChanged)
-	_compiledDescs := []string{
-		"Landroid/hardware/broadcastradio/ProgramInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerCallback+"."+MethodITunerCallbackOnCurrentProgramInfoChanged, _di, _err)
 				}
 			case 0:
@@ -152,13 +149,7 @@ func (p *TunerCallbackProxy) OnCurrentProgramInfoChanged(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITunerCallback, MethodITunerCallbackOnCurrentProgramInfoChanged, TransactionITunerCallbackOnCurrentProgramInfoChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerCallback, MethodITunerCallbackOnCurrentProgramInfoChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -174,6 +165,14 @@ func (p *TunerCallbackProxy) OnProgramListUpdated(
 	ctx context.Context,
 	chunk ProgramListChunk,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorITunerCallback, MethodITunerCallbackOnProgramListUpdated, binder.MethodMetadata{Code: TransactionITunerCallbackOnProgramListUpdated, Signature: []string{"Landroid/hardware/broadcastradio/ProgramListChunk;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITunerCallback+"."+MethodITunerCallbackOnProgramListUpdated, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/broadcastradio/ProgramListChunk;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITunerCallback+"."+MethodITunerCallbackOnProgramListUpdated, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -181,22 +180,16 @@ func (p *TunerCallbackProxy) OnProgramListUpdated(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITunerCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITunerCallback, MethodITunerCallbackOnProgramListUpdated)
-	_compiledDescs := []string{
-		"Landroid/hardware/broadcastradio/ProgramListChunk;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := chunk.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerCallback+"."+MethodITunerCallbackOnProgramListUpdated, _di, _err)
 				}
 			case 0:
@@ -207,13 +200,7 @@ func (p *TunerCallbackProxy) OnProgramListUpdated(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITunerCallback, MethodITunerCallbackOnProgramListUpdated, TransactionITunerCallbackOnProgramListUpdated)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerCallback, MethodITunerCallbackOnProgramListUpdated, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -229,6 +216,14 @@ func (p *TunerCallbackProxy) OnAntennaStateChange(
 	ctx context.Context,
 	connected bool,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorITunerCallback, MethodITunerCallbackOnAntennaStateChange, binder.MethodMetadata{Code: TransactionITunerCallbackOnAntennaStateChange, Signature: []string{"Z"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITunerCallback+"."+MethodITunerCallbackOnAntennaStateChange, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITunerCallback+"."+MethodITunerCallbackOnAntennaStateChange, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -236,19 +231,13 @@ func (p *TunerCallbackProxy) OnAntennaStateChange(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITunerCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITunerCallback, MethodITunerCallbackOnAntennaStateChange)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(connected)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerCallback+"."+MethodITunerCallbackOnAntennaStateChange, _di, _err)
 				}
 			case 0:
@@ -256,13 +245,7 @@ func (p *TunerCallbackProxy) OnAntennaStateChange(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITunerCallback, MethodITunerCallbackOnAntennaStateChange, TransactionITunerCallbackOnAntennaStateChange)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerCallback, MethodITunerCallbackOnAntennaStateChange, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -279,6 +262,14 @@ func (p *TunerCallbackProxy) OnConfigFlagUpdated(
 	flag ConfigFlag,
 	value bool,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorITunerCallback, MethodITunerCallbackOnConfigFlagUpdated, binder.MethodMetadata{Code: TransactionITunerCallbackOnConfigFlagUpdated, Signature: []string{"I", "Z"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITunerCallback+"."+MethodITunerCallbackOnConfigFlagUpdated, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITunerCallback+"."+MethodITunerCallbackOnConfigFlagUpdated, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -286,21 +277,14 @@ func (p *TunerCallbackProxy) OnConfigFlagUpdated(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITunerCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITunerCallback, MethodITunerCallbackOnConfigFlagUpdated)
-	_compiledDescs := []string{
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(flag))
 		_data.WriteBool(value)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerCallback+"."+MethodITunerCallbackOnConfigFlagUpdated, _di, _err)
 				}
 			case 0:
@@ -310,13 +294,7 @@ func (p *TunerCallbackProxy) OnConfigFlagUpdated(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITunerCallback, MethodITunerCallbackOnConfigFlagUpdated, TransactionITunerCallbackOnConfigFlagUpdated)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerCallback, MethodITunerCallbackOnConfigFlagUpdated, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -332,6 +310,14 @@ func (p *TunerCallbackProxy) OnParametersUpdated(
 	ctx context.Context,
 	parameters []VendorKeyValue,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorITunerCallback, MethodITunerCallbackOnParametersUpdated, binder.MethodMetadata{Code: TransactionITunerCallbackOnParametersUpdated, Signature: []string{"[Landroid/hardware/broadcastradio/VendorKeyValue;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITunerCallback+"."+MethodITunerCallbackOnParametersUpdated, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[Landroid/hardware/broadcastradio/VendorKeyValue;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITunerCallback+"."+MethodITunerCallbackOnParametersUpdated, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -339,12 +325,7 @@ func (p *TunerCallbackProxy) OnParametersUpdated(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITunerCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITunerCallback, MethodITunerCallbackOnParametersUpdated)
-	_compiledDescs := []string{
-		"[Landroid/hardware/broadcastradio/VendorKeyValue;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		{
 			_data.WriteInt32(int32(len(parameters)))
 			for _, _item := range parameters {
@@ -355,11 +336,10 @@ func (p *TunerCallbackProxy) OnParametersUpdated(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerCallback+"."+MethodITunerCallbackOnParametersUpdated, _di, _err)
 				}
 			case 0:
@@ -375,13 +355,7 @@ func (p *TunerCallbackProxy) OnParametersUpdated(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITunerCallback, MethodITunerCallbackOnParametersUpdated, TransactionITunerCallbackOnParametersUpdated)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerCallback, MethodITunerCallbackOnParametersUpdated, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -401,9 +375,41 @@ type TunerCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*TunerCallbackStub)(nil)
+var _ binder.MethodResolver = (*TunerCallbackStub)(nil)
 
 func (s *TunerCallbackStub) Descriptor() string {
 	return DescriptorITunerCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*TunerCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorITunerCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorITunerCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodITunerCallbackOnTuneFailed:
+		return binder.MethodMetadata{Code: TransactionITunerCallbackOnTuneFailed, Signature: []string{"I", "Landroid/hardware/broadcastradio/ProgramSelector;"}}, nil
+	case MethodITunerCallbackOnCurrentProgramInfoChanged:
+		return binder.MethodMetadata{Code: TransactionITunerCallbackOnCurrentProgramInfoChanged, Signature: []string{"Landroid/hardware/broadcastradio/ProgramInfo;"}}, nil
+	case MethodITunerCallbackOnProgramListUpdated:
+		return binder.MethodMetadata{Code: TransactionITunerCallbackOnProgramListUpdated, Signature: []string{"Landroid/hardware/broadcastradio/ProgramListChunk;"}}, nil
+	case MethodITunerCallbackOnAntennaStateChange:
+		return binder.MethodMetadata{Code: TransactionITunerCallbackOnAntennaStateChange, Signature: []string{"Z"}}, nil
+	case MethodITunerCallbackOnConfigFlagUpdated:
+		return binder.MethodMetadata{Code: TransactionITunerCallbackOnConfigFlagUpdated, Signature: []string{"I", "Z"}}, nil
+	case MethodITunerCallbackOnParametersUpdated:
+		return binder.MethodMetadata{Code: TransactionITunerCallbackOnParametersUpdated, Signature: []string{"[Landroid/hardware/broadcastradio/VendorKeyValue;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *TunerCallbackStub) OnTransaction(

@@ -55,6 +55,14 @@ var _ IEvsDisplay = (*EvsDisplayProxy)(nil)
 func (p *EvsDisplayProxy) GetDisplayInfo(
 	ctx context.Context,
 ) (_result DisplayDesc, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEvsDisplay, MethodIEvsDisplayGetDisplayInfo, binder.MethodMetadata{Code: TransactionIEvsDisplayGetDisplayInfo, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIEvsDisplay+"."+MethodIEvsDisplayGetDisplayInfo, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIEvsDisplay+"."+MethodIEvsDisplayGetDisplayInfo, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -62,13 +70,18 @@ func (p *EvsDisplayProxy) GetDisplayInfo(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIEvsDisplay)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsDisplay, MethodIEvsDisplayGetDisplayInfo, TransactionIEvsDisplayGetDisplayInfo)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsDisplay, MethodIEvsDisplayGetDisplayInfo, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsDisplay+"."+MethodIEvsDisplayGetDisplayInfo, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -104,6 +117,14 @@ func (p *EvsDisplayProxy) GetDisplayInfo(
 func (p *EvsDisplayProxy) GetDisplayState(
 	ctx context.Context,
 ) (_result DisplayState, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEvsDisplay, MethodIEvsDisplayGetDisplayState, binder.MethodMetadata{Code: TransactionIEvsDisplayGetDisplayState, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIEvsDisplay+"."+MethodIEvsDisplayGetDisplayState, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIEvsDisplay+"."+MethodIEvsDisplayGetDisplayState, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -111,13 +132,18 @@ func (p *EvsDisplayProxy) GetDisplayState(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIEvsDisplay)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsDisplay, MethodIEvsDisplayGetDisplayState, TransactionIEvsDisplayGetDisplayState)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsDisplay, MethodIEvsDisplayGetDisplayState, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsDisplay+"."+MethodIEvsDisplayGetDisplayState, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -149,6 +175,14 @@ func (p *EvsDisplayProxy) GetDisplayState(
 func (p *EvsDisplayProxy) GetTargetBuffer(
 	ctx context.Context,
 ) (_result BufferDesc, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEvsDisplay, MethodIEvsDisplayGetTargetBuffer, binder.MethodMetadata{Code: TransactionIEvsDisplayGetTargetBuffer, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIEvsDisplay+"."+MethodIEvsDisplayGetTargetBuffer, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIEvsDisplay+"."+MethodIEvsDisplayGetTargetBuffer, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -156,13 +190,18 @@ func (p *EvsDisplayProxy) GetTargetBuffer(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIEvsDisplay)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsDisplay, MethodIEvsDisplayGetTargetBuffer, TransactionIEvsDisplayGetTargetBuffer)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsDisplay, MethodIEvsDisplayGetTargetBuffer, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsDisplay+"."+MethodIEvsDisplayGetTargetBuffer, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -199,6 +238,14 @@ func (p *EvsDisplayProxy) ReturnTargetBufferForDisplay(
 	ctx context.Context,
 	buffer BufferDesc,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEvsDisplay, MethodIEvsDisplayReturnTargetBufferForDisplay, binder.MethodMetadata{Code: TransactionIEvsDisplayReturnTargetBufferForDisplay, Signature: []string{"Landroid/hardware/automotive/evs/BufferDesc;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIEvsDisplay+"."+MethodIEvsDisplayReturnTargetBufferForDisplay, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/automotive/evs/BufferDesc;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIEvsDisplay+"."+MethodIEvsDisplayReturnTargetBufferForDisplay, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -206,22 +253,16 @@ func (p *EvsDisplayProxy) ReturnTargetBufferForDisplay(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIEvsDisplay)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEvsDisplay, MethodIEvsDisplayReturnTargetBufferForDisplay)
-	_compiledDescs := []string{
-		"Landroid/hardware/automotive/evs/BufferDesc;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := buffer.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsDisplay+"."+MethodIEvsDisplayReturnTargetBufferForDisplay, _di, _err)
 				}
 			case 0:
@@ -232,13 +273,7 @@ func (p *EvsDisplayProxy) ReturnTargetBufferForDisplay(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsDisplay, MethodIEvsDisplayReturnTargetBufferForDisplay, TransactionIEvsDisplayReturnTargetBufferForDisplay)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsDisplay, MethodIEvsDisplayReturnTargetBufferForDisplay, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -265,6 +300,14 @@ func (p *EvsDisplayProxy) SetDisplayState(
 	ctx context.Context,
 	state DisplayState,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEvsDisplay, MethodIEvsDisplaySetDisplayState, binder.MethodMetadata{Code: TransactionIEvsDisplaySetDisplayState, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIEvsDisplay+"."+MethodIEvsDisplaySetDisplayState, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIEvsDisplay+"."+MethodIEvsDisplaySetDisplayState, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -272,19 +315,13 @@ func (p *EvsDisplayProxy) SetDisplayState(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIEvsDisplay)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEvsDisplay, MethodIEvsDisplaySetDisplayState)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(state))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsDisplay+"."+MethodIEvsDisplaySetDisplayState, _di, _err)
 				}
 			case 0:
@@ -292,13 +329,7 @@ func (p *EvsDisplayProxy) SetDisplayState(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsDisplay, MethodIEvsDisplaySetDisplayState, TransactionIEvsDisplaySetDisplayState)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsDisplay, MethodIEvsDisplaySetDisplayState, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -329,9 +360,39 @@ type EvsDisplayStub struct {
 }
 
 var _ binder.TransactionReceiver = (*EvsDisplayStub)(nil)
+var _ binder.MethodResolver = (*EvsDisplayStub)(nil)
 
 func (s *EvsDisplayStub) Descriptor() string {
 	return DescriptorIEvsDisplay
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*EvsDisplayStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIEvsDisplay {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIEvsDisplay, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIEvsDisplayGetDisplayInfo:
+		return binder.MethodMetadata{Code: TransactionIEvsDisplayGetDisplayInfo, Signature: []string{}}, nil
+	case MethodIEvsDisplayGetDisplayState:
+		return binder.MethodMetadata{Code: TransactionIEvsDisplayGetDisplayState, Signature: []string{}}, nil
+	case MethodIEvsDisplayGetTargetBuffer:
+		return binder.MethodMetadata{Code: TransactionIEvsDisplayGetTargetBuffer, Signature: []string{}}, nil
+	case MethodIEvsDisplayReturnTargetBufferForDisplay:
+		return binder.MethodMetadata{Code: TransactionIEvsDisplayReturnTargetBufferForDisplay, Signature: []string{"Landroid/hardware/automotive/evs/BufferDesc;"}}, nil
+	case MethodIEvsDisplaySetDisplayState:
+		return binder.MethodMetadata{Code: TransactionIEvsDisplaySetDisplayState, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *EvsDisplayStub) OnTransaction(

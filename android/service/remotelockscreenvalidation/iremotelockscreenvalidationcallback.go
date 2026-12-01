@@ -48,6 +48,14 @@ func (p *RemoteLockscreenValidationCallbackProxy) OnSuccess(
 	ctx context.Context,
 	result app.RemoteLockscreenValidationResult,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteLockscreenValidationCallback, MethodIRemoteLockscreenValidationCallbackOnSuccess)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteLockscreenValidationCallback+"."+MethodIRemoteLockscreenValidationCallbackOnSuccess, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/RemoteLockscreenValidationResult;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteLockscreenValidationCallback+"."+MethodIRemoteLockscreenValidationCallbackOnSuccess, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -55,22 +63,16 @@ func (p *RemoteLockscreenValidationCallbackProxy) OnSuccess(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteLockscreenValidationCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteLockscreenValidationCallback, MethodIRemoteLockscreenValidationCallbackOnSuccess)
-	_compiledDescs := []string{
-		"Landroid/app/RemoteLockscreenValidationResult;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := result.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteLockscreenValidationCallback+"."+MethodIRemoteLockscreenValidationCallbackOnSuccess, _di, _err)
 				}
 			case 0:
@@ -81,13 +83,7 @@ func (p *RemoteLockscreenValidationCallbackProxy) OnSuccess(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteLockscreenValidationCallback, MethodIRemoteLockscreenValidationCallbackOnSuccess)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteLockscreenValidationCallback, MethodIRemoteLockscreenValidationCallbackOnSuccess, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -103,6 +99,14 @@ func (p *RemoteLockscreenValidationCallbackProxy) OnFailure(
 	ctx context.Context,
 	message string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIRemoteLockscreenValidationCallback, MethodIRemoteLockscreenValidationCallbackOnFailure)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIRemoteLockscreenValidationCallback+"."+MethodIRemoteLockscreenValidationCallbackOnFailure, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIRemoteLockscreenValidationCallback+"."+MethodIRemoteLockscreenValidationCallbackOnFailure, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -110,19 +114,13 @@ func (p *RemoteLockscreenValidationCallbackProxy) OnFailure(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIRemoteLockscreenValidationCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteLockscreenValidationCallback, MethodIRemoteLockscreenValidationCallbackOnFailure)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(message)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIRemoteLockscreenValidationCallback+"."+MethodIRemoteLockscreenValidationCallbackOnFailure, _di, _err)
 				}
 			case 0:
@@ -130,13 +128,7 @@ func (p *RemoteLockscreenValidationCallbackProxy) OnFailure(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIRemoteLockscreenValidationCallback, MethodIRemoteLockscreenValidationCallbackOnFailure)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIRemoteLockscreenValidationCallback, MethodIRemoteLockscreenValidationCallbackOnFailure, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -156,9 +148,33 @@ type RemoteLockscreenValidationCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*RemoteLockscreenValidationCallbackStub)(nil)
+var _ binder.MethodResolver = (*RemoteLockscreenValidationCallbackStub)(nil)
 
 func (s *RemoteLockscreenValidationCallbackStub) Descriptor() string {
 	return DescriptorIRemoteLockscreenValidationCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*RemoteLockscreenValidationCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIRemoteLockscreenValidationCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIRemoteLockscreenValidationCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIRemoteLockscreenValidationCallbackOnSuccess:
+		return binder.MethodMetadata{Code: TransactionIRemoteLockscreenValidationCallbackOnSuccess, Signature: []string{"Landroid/app/RemoteLockscreenValidationResult;"}}, nil
+	case MethodIRemoteLockscreenValidationCallbackOnFailure:
+		return binder.MethodMetadata{Code: TransactionIRemoteLockscreenValidationCallbackOnFailure, Signature: []string{"Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *RemoteLockscreenValidationCallbackStub) OnTransaction(

@@ -51,6 +51,14 @@ func (p *HardwarePropertiesManagerProxy) GetDeviceTemperatures(
 	type_ int32,
 	source int32,
 ) (_result []float32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIHardwarePropertiesManager, MethodIHardwarePropertiesManagerGetDeviceTemperatures)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetDeviceTemperatures, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetDeviceTemperatures, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -59,23 +67,15 @@ func (p *HardwarePropertiesManagerProxy) GetDeviceTemperatures(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHardwarePropertiesManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHardwarePropertiesManager, MethodIHardwarePropertiesManagerGetDeviceTemperatures)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(type_)
 		_data.WriteInt32(source)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetDeviceTemperatures, _di, _err)
 				}
 			case 0:
@@ -87,13 +87,7 @@ func (p *HardwarePropertiesManagerProxy) GetDeviceTemperatures(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHardwarePropertiesManager, MethodIHardwarePropertiesManagerGetDeviceTemperatures)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHardwarePropertiesManager, MethodIHardwarePropertiesManagerGetDeviceTemperatures, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -137,6 +131,14 @@ func (p *HardwarePropertiesManagerProxy) GetDeviceTemperatures(
 func (p *HardwarePropertiesManagerProxy) GetCpuUsages(
 	ctx context.Context,
 ) (_result []CpuUsageInfo, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIHardwarePropertiesManager, MethodIHardwarePropertiesManagerGetCpuUsages)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetCpuUsages, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetCpuUsages, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -145,19 +147,13 @@ func (p *HardwarePropertiesManagerProxy) GetCpuUsages(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHardwarePropertiesManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHardwarePropertiesManager, MethodIHardwarePropertiesManagerGetCpuUsages)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetCpuUsages, _di, _err)
 				}
 			case 0:
@@ -165,13 +161,7 @@ func (p *HardwarePropertiesManagerProxy) GetCpuUsages(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHardwarePropertiesManager, MethodIHardwarePropertiesManagerGetCpuUsages)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHardwarePropertiesManager, MethodIHardwarePropertiesManagerGetCpuUsages, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -220,6 +210,14 @@ func (p *HardwarePropertiesManagerProxy) GetCpuUsages(
 func (p *HardwarePropertiesManagerProxy) GetFanSpeeds(
 	ctx context.Context,
 ) (_result []float32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIHardwarePropertiesManager, MethodIHardwarePropertiesManagerGetFanSpeeds)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetFanSpeeds, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetFanSpeeds, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -228,19 +226,13 @@ func (p *HardwarePropertiesManagerProxy) GetFanSpeeds(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHardwarePropertiesManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHardwarePropertiesManager, MethodIHardwarePropertiesManagerGetFanSpeeds)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIHardwarePropertiesManager+"."+MethodIHardwarePropertiesManagerGetFanSpeeds, _di, _err)
 				}
 			case 0:
@@ -248,13 +240,7 @@ func (p *HardwarePropertiesManagerProxy) GetFanSpeeds(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHardwarePropertiesManager, MethodIHardwarePropertiesManagerGetFanSpeeds)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIHardwarePropertiesManager, MethodIHardwarePropertiesManagerGetFanSpeeds, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -303,9 +289,35 @@ type HardwarePropertiesManagerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*HardwarePropertiesManagerStub)(nil)
+var _ binder.MethodResolver = (*HardwarePropertiesManagerStub)(nil)
 
 func (s *HardwarePropertiesManagerStub) Descriptor() string {
 	return DescriptorIHardwarePropertiesManager
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*HardwarePropertiesManagerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIHardwarePropertiesManager {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIHardwarePropertiesManager, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIHardwarePropertiesManagerGetDeviceTemperatures:
+		return binder.MethodMetadata{Code: TransactionIHardwarePropertiesManagerGetDeviceTemperatures, Signature: []string{"Ljava/lang/String;", "I", "I"}}, nil
+	case MethodIHardwarePropertiesManagerGetCpuUsages:
+		return binder.MethodMetadata{Code: TransactionIHardwarePropertiesManagerGetCpuUsages, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIHardwarePropertiesManagerGetFanSpeeds:
+		return binder.MethodMetadata{Code: TransactionIHardwarePropertiesManagerGetFanSpeeds, Signature: []string{"Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *HardwarePropertiesManagerStub) OnTransaction(

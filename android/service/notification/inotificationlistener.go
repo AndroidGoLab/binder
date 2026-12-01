@@ -109,6 +109,14 @@ func (p *NotificationListenerProxy) OnListenerConnected(
 	ctx context.Context,
 	update NotificationRankingUpdate,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationListener, MethodINotificationListenerOnListenerConnected)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnListenerConnected, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/notification/NotificationRankingUpdate;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnListenerConnected, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -116,22 +124,16 @@ func (p *NotificationListenerProxy) OnListenerConnected(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINotificationListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationListener, MethodINotificationListenerOnListenerConnected)
-	_compiledDescs := []string{
-		"Landroid/service/notification/NotificationRankingUpdate;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := update.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnListenerConnected, _di, _err)
 				}
 			case 0:
@@ -142,13 +144,7 @@ func (p *NotificationListenerProxy) OnListenerConnected(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationListener, MethodINotificationListenerOnListenerConnected)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationListener, MethodINotificationListenerOnListenerConnected, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -165,25 +161,27 @@ func (p *NotificationListenerProxy) OnNotificationPosted(
 	notificationHolder IStatusBarNotificationHolder,
 	update NotificationRankingUpdate,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationPosted)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationPosted, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/notification/IStatusBarNotificationHolder;", "Landroid/service/notification/NotificationRankingUpdate;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationPosted, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationPosted, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorINotificationListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationPosted)
-	_compiledDescs := []string{
-		"Landroid/service/notification/IStatusBarNotificationHolder;",
-		"Landroid/service/notification/NotificationRankingUpdate;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(notificationHolder), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -192,11 +190,10 @@ func (p *NotificationListenerProxy) OnNotificationPosted(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationPosted, _di, _err)
 				}
 			case 0:
@@ -211,13 +208,7 @@ func (p *NotificationListenerProxy) OnNotificationPosted(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationPosted)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationListener, MethodINotificationListenerOnNotificationPosted, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -233,6 +224,14 @@ func (p *NotificationListenerProxy) OnStatusBarIconsBehaviorChanged(
 	ctx context.Context,
 	hideSilentStatusIcons bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationListener, MethodINotificationListenerOnStatusBarIconsBehaviorChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnStatusBarIconsBehaviorChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnStatusBarIconsBehaviorChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -240,19 +239,13 @@ func (p *NotificationListenerProxy) OnStatusBarIconsBehaviorChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINotificationListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationListener, MethodINotificationListenerOnStatusBarIconsBehaviorChanged)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(hideSilentStatusIcons)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnStatusBarIconsBehaviorChanged, _di, _err)
 				}
 			case 0:
@@ -260,13 +253,7 @@ func (p *NotificationListenerProxy) OnStatusBarIconsBehaviorChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationListener, MethodINotificationListenerOnStatusBarIconsBehaviorChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationListener, MethodINotificationListenerOnStatusBarIconsBehaviorChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -285,27 +272,27 @@ func (p *NotificationListenerProxy) OnNotificationRemoved(
 	stats NotificationStats,
 	reason int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationRemoved)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationRemoved, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/notification/IStatusBarNotificationHolder;", "Landroid/service/notification/NotificationRankingUpdate;", "Landroid/service/notification/NotificationStats;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationRemoved, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationRemoved, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorINotificationListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationRemoved)
-	_compiledDescs := []string{
-		"Landroid/service/notification/IStatusBarNotificationHolder;",
-		"Landroid/service/notification/NotificationRankingUpdate;",
-		"Landroid/service/notification/NotificationStats;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(notificationHolder), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -319,11 +306,10 @@ func (p *NotificationListenerProxy) OnNotificationRemoved(
 		}
 		_data.WriteInt32(reason)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationRemoved, _di, _err)
 				}
 			case 0:
@@ -345,13 +331,7 @@ func (p *NotificationListenerProxy) OnNotificationRemoved(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationRemoved)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationListener, MethodINotificationListenerOnNotificationRemoved, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -367,6 +347,14 @@ func (p *NotificationListenerProxy) OnNotificationRankingUpdate(
 	ctx context.Context,
 	update NotificationRankingUpdate,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationRankingUpdate)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationRankingUpdate, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/notification/NotificationRankingUpdate;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationRankingUpdate, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -374,22 +362,16 @@ func (p *NotificationListenerProxy) OnNotificationRankingUpdate(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINotificationListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationRankingUpdate)
-	_compiledDescs := []string{
-		"Landroid/service/notification/NotificationRankingUpdate;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := update.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationRankingUpdate, _di, _err)
 				}
 			case 0:
@@ -400,13 +382,7 @@ func (p *NotificationListenerProxy) OnNotificationRankingUpdate(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationRankingUpdate)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationListener, MethodINotificationListenerOnNotificationRankingUpdate, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -422,6 +398,14 @@ func (p *NotificationListenerProxy) OnListenerHintsChanged(
 	ctx context.Context,
 	hints int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationListener, MethodINotificationListenerOnListenerHintsChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnListenerHintsChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnListenerHintsChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -429,19 +413,13 @@ func (p *NotificationListenerProxy) OnListenerHintsChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINotificationListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationListener, MethodINotificationListenerOnListenerHintsChanged)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(hints)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnListenerHintsChanged, _di, _err)
 				}
 			case 0:
@@ -449,13 +427,7 @@ func (p *NotificationListenerProxy) OnListenerHintsChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationListener, MethodINotificationListenerOnListenerHintsChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationListener, MethodINotificationListenerOnListenerHintsChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -471,6 +443,14 @@ func (p *NotificationListenerProxy) OnInterruptionFilterChanged(
 	ctx context.Context,
 	interruptionFilter int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationListener, MethodINotificationListenerOnInterruptionFilterChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnInterruptionFilterChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnInterruptionFilterChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -478,19 +458,13 @@ func (p *NotificationListenerProxy) OnInterruptionFilterChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINotificationListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationListener, MethodINotificationListenerOnInterruptionFilterChanged)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(interruptionFilter)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnInterruptionFilterChanged, _di, _err)
 				}
 			case 0:
@@ -498,13 +472,7 @@ func (p *NotificationListenerProxy) OnInterruptionFilterChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationListener, MethodINotificationListenerOnInterruptionFilterChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationListener, MethodINotificationListenerOnInterruptionFilterChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -523,27 +491,27 @@ func (p *NotificationListenerProxy) OnNotificationChannelModification(
 	channel types.NotificationChannel,
 	modificationType int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationChannelModification)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationChannelModification, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/os/UserHandle;", "Landroid/app/NotificationChannel;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationChannelModification, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationChannelModification, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorINotificationListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationChannelModification)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/os/UserHandle;",
-		"Landroid/app/NotificationChannel;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(pkgName)
 		_data.WriteInt32(1)
 		if _err := user.MarshalParcel(ctx, _data); _err != nil {
@@ -555,11 +523,10 @@ func (p *NotificationListenerProxy) OnNotificationChannelModification(
 		}
 		_data.WriteInt32(modificationType)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationChannelModification, _di, _err)
 				}
 			case 0:
@@ -579,13 +546,7 @@ func (p *NotificationListenerProxy) OnNotificationChannelModification(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationChannelModification)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationListener, MethodINotificationListenerOnNotificationChannelModification, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -604,6 +565,14 @@ func (p *NotificationListenerProxy) OnNotificationChannelGroupModification(
 	group types.NotificationChannelGroup,
 	modificationType int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationChannelGroupModification)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationChannelGroupModification, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/os/UserHandle;", "Landroid/app/NotificationChannelGroup;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationChannelGroupModification, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -611,15 +580,7 @@ func (p *NotificationListenerProxy) OnNotificationChannelGroupModification(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINotificationListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationChannelGroupModification)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/os/UserHandle;",
-		"Landroid/app/NotificationChannelGroup;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(pkgName)
 		_data.WriteInt32(1)
 		if _err := user.MarshalParcel(ctx, _data); _err != nil {
@@ -631,11 +592,10 @@ func (p *NotificationListenerProxy) OnNotificationChannelGroupModification(
 		}
 		_data.WriteInt32(modificationType)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationChannelGroupModification, _di, _err)
 				}
 			case 0:
@@ -655,13 +615,7 @@ func (p *NotificationListenerProxy) OnNotificationChannelGroupModification(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationChannelGroupModification)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationListener, MethodINotificationListenerOnNotificationChannelGroupModification, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -679,26 +633,27 @@ func (p *NotificationListenerProxy) OnNotificationEnqueuedWithChannel(
 	channel types.NotificationChannel,
 	update NotificationRankingUpdate,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationEnqueuedWithChannel)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationEnqueuedWithChannel, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/notification/IStatusBarNotificationHolder;", "Landroid/app/NotificationChannel;", "Landroid/service/notification/NotificationRankingUpdate;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationEnqueuedWithChannel, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationEnqueuedWithChannel, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorINotificationListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationEnqueuedWithChannel)
-	_compiledDescs := []string{
-		"Landroid/service/notification/IStatusBarNotificationHolder;",
-		"Landroid/app/NotificationChannel;",
-		"Landroid/service/notification/NotificationRankingUpdate;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(notificationHolder), p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -711,11 +666,10 @@ func (p *NotificationListenerProxy) OnNotificationEnqueuedWithChannel(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationEnqueuedWithChannel, _di, _err)
 				}
 			case 0:
@@ -735,13 +689,7 @@ func (p *NotificationListenerProxy) OnNotificationEnqueuedWithChannel(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationEnqueuedWithChannel)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationListener, MethodINotificationListenerOnNotificationEnqueuedWithChannel, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -758,35 +706,36 @@ func (p *NotificationListenerProxy) OnNotificationSnoozedUntilContext(
 	notificationHolder IStatusBarNotificationHolder,
 	snoozeCriterionId string,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationSnoozedUntilContext)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationSnoozedUntilContext, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/notification/IStatusBarNotificationHolder;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationSnoozedUntilContext, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationSnoozedUntilContext, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorINotificationListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationSnoozedUntilContext)
-	_compiledDescs := []string{
-		"Landroid/service/notification/IStatusBarNotificationHolder;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(notificationHolder), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteString16(snoozeCriterionId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationSnoozedUntilContext, _di, _err)
 				}
 			case 0:
@@ -798,13 +747,7 @@ func (p *NotificationListenerProxy) OnNotificationSnoozedUntilContext(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationSnoozedUntilContext)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationListener, MethodINotificationListenerOnNotificationSnoozedUntilContext, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -820,6 +763,14 @@ func (p *NotificationListenerProxy) OnNotificationsSeen(
 	ctx context.Context,
 	keys []string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationsSeen)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationsSeen, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationsSeen, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -827,12 +778,7 @@ func (p *NotificationListenerProxy) OnNotificationsSeen(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINotificationListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationsSeen)
-	_compiledDescs := []string{
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if keys == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -842,11 +788,10 @@ func (p *NotificationListenerProxy) OnNotificationsSeen(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationsSeen, _di, _err)
 				}
 			case 0:
@@ -861,13 +806,7 @@ func (p *NotificationListenerProxy) OnNotificationsSeen(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationsSeen)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationListener, MethodINotificationListenerOnNotificationsSeen, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -883,6 +822,14 @@ func (p *NotificationListenerProxy) OnPanelRevealed(
 	ctx context.Context,
 	items int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationListener, MethodINotificationListenerOnPanelRevealed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnPanelRevealed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnPanelRevealed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -890,19 +837,13 @@ func (p *NotificationListenerProxy) OnPanelRevealed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINotificationListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationListener, MethodINotificationListenerOnPanelRevealed)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(items)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnPanelRevealed, _di, _err)
 				}
 			case 0:
@@ -910,13 +851,7 @@ func (p *NotificationListenerProxy) OnPanelRevealed(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationListener, MethodINotificationListenerOnPanelRevealed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationListener, MethodINotificationListenerOnPanelRevealed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -931,6 +866,14 @@ func (p *NotificationListenerProxy) OnPanelRevealed(
 func (p *NotificationListenerProxy) OnPanelHidden(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationListener, MethodINotificationListenerOnPanelHidden)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnPanelHidden, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnPanelHidden, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -938,13 +881,18 @@ func (p *NotificationListenerProxy) OnPanelHidden(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINotificationListener)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationListener, MethodINotificationListenerOnPanelHidden)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationListener, MethodINotificationListenerOnPanelHidden, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnPanelHidden, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -961,6 +909,14 @@ func (p *NotificationListenerProxy) OnNotificationVisibilityChanged(
 	key string,
 	isVisible bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationVisibilityChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationVisibilityChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationVisibilityChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -968,21 +924,14 @@ func (p *NotificationListenerProxy) OnNotificationVisibilityChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINotificationListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationVisibilityChanged)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(key)
 		_data.WriteBool(isVisible)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationVisibilityChanged, _di, _err)
 				}
 			case 0:
@@ -992,13 +941,7 @@ func (p *NotificationListenerProxy) OnNotificationVisibilityChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationVisibilityChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationListener, MethodINotificationListenerOnNotificationVisibilityChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1016,6 +959,14 @@ func (p *NotificationListenerProxy) OnNotificationExpansionChanged(
 	userAction bool,
 	expanded bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationExpansionChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationExpansionChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Z", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationExpansionChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1023,23 +974,15 @@ func (p *NotificationListenerProxy) OnNotificationExpansionChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINotificationListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationExpansionChanged)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Z",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(key)
 		_data.WriteBool(userAction)
 		_data.WriteBool(expanded)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationExpansionChanged, _di, _err)
 				}
 			case 0:
@@ -1051,13 +994,7 @@ func (p *NotificationListenerProxy) OnNotificationExpansionChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationExpansionChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationListener, MethodINotificationListenerOnNotificationExpansionChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1073,6 +1010,14 @@ func (p *NotificationListenerProxy) OnNotificationDirectReply(
 	ctx context.Context,
 	key string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationDirectReply)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationDirectReply, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationDirectReply, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1080,19 +1025,13 @@ func (p *NotificationListenerProxy) OnNotificationDirectReply(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINotificationListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationDirectReply)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(key)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationDirectReply, _di, _err)
 				}
 			case 0:
@@ -1100,13 +1039,7 @@ func (p *NotificationListenerProxy) OnNotificationDirectReply(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationDirectReply)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationListener, MethodINotificationListenerOnNotificationDirectReply, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1124,35 +1057,35 @@ func (p *NotificationListenerProxy) OnSuggestedReplySent(
 	reply string,
 	source int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationListener, MethodINotificationListenerOnSuggestedReplySent)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnSuggestedReplySent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/CharSequence;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnSuggestedReplySent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationListener+"."+MethodINotificationListenerOnSuggestedReplySent, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorINotificationListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationListener, MethodINotificationListenerOnSuggestedReplySent)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/CharSequence;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(key)
 		_data.WriteString16(reply)
 		_data.WriteInt32(source)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnSuggestedReplySent, _di, _err)
 				}
 			case 0:
@@ -1164,13 +1097,7 @@ func (p *NotificationListenerProxy) OnSuggestedReplySent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationListener, MethodINotificationListenerOnSuggestedReplySent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationListener, MethodINotificationListenerOnSuggestedReplySent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1188,6 +1115,14 @@ func (p *NotificationListenerProxy) OnActionClicked(
 	action types.NotificationAction,
 	source int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationListener, MethodINotificationListenerOnActionClicked)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnActionClicked, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/app/Notification$Action;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnActionClicked, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1195,14 +1130,7 @@ func (p *NotificationListenerProxy) OnActionClicked(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINotificationListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationListener, MethodINotificationListenerOnActionClicked)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/app/Notification$Action;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(key)
 		_data.WriteInt32(1)
 		if _err := action.MarshalParcel(ctx, _data); _err != nil {
@@ -1210,11 +1138,10 @@ func (p *NotificationListenerProxy) OnActionClicked(
 		}
 		_data.WriteInt32(source)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnActionClicked, _di, _err)
 				}
 			case 0:
@@ -1229,13 +1156,7 @@ func (p *NotificationListenerProxy) OnActionClicked(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationListener, MethodINotificationListenerOnActionClicked)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationListener, MethodINotificationListenerOnActionClicked, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1251,6 +1172,14 @@ func (p *NotificationListenerProxy) OnNotificationClicked(
 	ctx context.Context,
 	key string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationClicked)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationClicked, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationClicked, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1258,19 +1187,13 @@ func (p *NotificationListenerProxy) OnNotificationClicked(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINotificationListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationClicked)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(key)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationClicked, _di, _err)
 				}
 			case 0:
@@ -1278,13 +1201,7 @@ func (p *NotificationListenerProxy) OnNotificationClicked(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationClicked)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationListener, MethodINotificationListenerOnNotificationClicked, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1299,6 +1216,14 @@ func (p *NotificationListenerProxy) OnNotificationClicked(
 func (p *NotificationListenerProxy) OnAllowedAdjustmentsChanged(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationListener, MethodINotificationListenerOnAllowedAdjustmentsChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnAllowedAdjustmentsChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnAllowedAdjustmentsChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1306,13 +1231,18 @@ func (p *NotificationListenerProxy) OnAllowedAdjustmentsChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINotificationListener)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationListener, MethodINotificationListenerOnAllowedAdjustmentsChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationListener, MethodINotificationListenerOnAllowedAdjustmentsChanged, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnAllowedAdjustmentsChanged, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1330,26 +1260,27 @@ func (p *NotificationListenerProxy) OnNotificationFeedbackReceived(
 	update NotificationRankingUpdate,
 	feedback os.Bundle,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationFeedbackReceived)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationFeedbackReceived, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/service/notification/NotificationRankingUpdate;", "Landroid/os/Bundle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationFeedbackReceived, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationFeedbackReceived, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorINotificationListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationFeedbackReceived)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/service/notification/NotificationRankingUpdate;",
-		"Landroid/os/Bundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(key)
 		_data.WriteInt32(1)
 		if _err := update.MarshalParcel(ctx, _data); _err != nil {
@@ -1360,11 +1291,10 @@ func (p *NotificationListenerProxy) OnNotificationFeedbackReceived(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINotificationListener+"."+MethodINotificationListenerOnNotificationFeedbackReceived, _di, _err)
 				}
 			case 0:
@@ -1382,13 +1312,7 @@ func (p *NotificationListenerProxy) OnNotificationFeedbackReceived(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationFeedbackReceived)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINotificationListener, MethodINotificationListenerOnNotificationFeedbackReceived, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1408,9 +1332,73 @@ type NotificationListenerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*NotificationListenerStub)(nil)
+var _ binder.MethodResolver = (*NotificationListenerStub)(nil)
 
 func (s *NotificationListenerStub) Descriptor() string {
 	return DescriptorINotificationListener
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*NotificationListenerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorINotificationListener {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorINotificationListener, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodINotificationListenerOnListenerConnected:
+		return binder.MethodMetadata{Code: TransactionINotificationListenerOnListenerConnected, Signature: []string{"Landroid/service/notification/NotificationRankingUpdate;"}}, nil
+	case MethodINotificationListenerOnNotificationPosted:
+		return binder.MethodMetadata{Code: TransactionINotificationListenerOnNotificationPosted, Signature: []string{"Landroid/service/notification/IStatusBarNotificationHolder;", "Landroid/service/notification/NotificationRankingUpdate;"}}, nil
+	case MethodINotificationListenerOnStatusBarIconsBehaviorChanged:
+		return binder.MethodMetadata{Code: TransactionINotificationListenerOnStatusBarIconsBehaviorChanged, Signature: []string{"Z"}}, nil
+	case MethodINotificationListenerOnNotificationRemoved:
+		return binder.MethodMetadata{Code: TransactionINotificationListenerOnNotificationRemoved, Signature: []string{"Landroid/service/notification/IStatusBarNotificationHolder;", "Landroid/service/notification/NotificationRankingUpdate;", "Landroid/service/notification/NotificationStats;", "I"}}, nil
+	case MethodINotificationListenerOnNotificationRankingUpdate:
+		return binder.MethodMetadata{Code: TransactionINotificationListenerOnNotificationRankingUpdate, Signature: []string{"Landroid/service/notification/NotificationRankingUpdate;"}}, nil
+	case MethodINotificationListenerOnListenerHintsChanged:
+		return binder.MethodMetadata{Code: TransactionINotificationListenerOnListenerHintsChanged, Signature: []string{"I"}}, nil
+	case MethodINotificationListenerOnInterruptionFilterChanged:
+		return binder.MethodMetadata{Code: TransactionINotificationListenerOnInterruptionFilterChanged, Signature: []string{"I"}}, nil
+	case MethodINotificationListenerOnNotificationChannelModification:
+		return binder.MethodMetadata{Code: TransactionINotificationListenerOnNotificationChannelModification, Signature: []string{"Ljava/lang/String;", "Landroid/os/UserHandle;", "Landroid/app/NotificationChannel;", "I"}}, nil
+	case MethodINotificationListenerOnNotificationChannelGroupModification:
+		return binder.MethodMetadata{Code: TransactionINotificationListenerOnNotificationChannelGroupModification, Signature: []string{"Ljava/lang/String;", "Landroid/os/UserHandle;", "Landroid/app/NotificationChannelGroup;", "I"}}, nil
+	case MethodINotificationListenerOnNotificationEnqueuedWithChannel:
+		return binder.MethodMetadata{Code: TransactionINotificationListenerOnNotificationEnqueuedWithChannel, Signature: []string{"Landroid/service/notification/IStatusBarNotificationHolder;", "Landroid/app/NotificationChannel;", "Landroid/service/notification/NotificationRankingUpdate;"}}, nil
+	case MethodINotificationListenerOnNotificationSnoozedUntilContext:
+		return binder.MethodMetadata{Code: TransactionINotificationListenerOnNotificationSnoozedUntilContext, Signature: []string{"Landroid/service/notification/IStatusBarNotificationHolder;", "Ljava/lang/String;"}}, nil
+	case MethodINotificationListenerOnNotificationsSeen:
+		return binder.MethodMetadata{Code: TransactionINotificationListenerOnNotificationsSeen, Signature: []string{"Ljava/util/List;"}}, nil
+	case MethodINotificationListenerOnPanelRevealed:
+		return binder.MethodMetadata{Code: TransactionINotificationListenerOnPanelRevealed, Signature: []string{"I"}}, nil
+	case MethodINotificationListenerOnPanelHidden:
+		return binder.MethodMetadata{Code: TransactionINotificationListenerOnPanelHidden, Signature: []string{}}, nil
+	case MethodINotificationListenerOnNotificationVisibilityChanged:
+		return binder.MethodMetadata{Code: TransactionINotificationListenerOnNotificationVisibilityChanged, Signature: []string{"Ljava/lang/String;", "Z"}}, nil
+	case MethodINotificationListenerOnNotificationExpansionChanged:
+		return binder.MethodMetadata{Code: TransactionINotificationListenerOnNotificationExpansionChanged, Signature: []string{"Ljava/lang/String;", "Z", "Z"}}, nil
+	case MethodINotificationListenerOnNotificationDirectReply:
+		return binder.MethodMetadata{Code: TransactionINotificationListenerOnNotificationDirectReply, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodINotificationListenerOnSuggestedReplySent:
+		return binder.MethodMetadata{Code: TransactionINotificationListenerOnSuggestedReplySent, Signature: []string{"Ljava/lang/String;", "Ljava/lang/CharSequence;", "I"}}, nil
+	case MethodINotificationListenerOnActionClicked:
+		return binder.MethodMetadata{Code: TransactionINotificationListenerOnActionClicked, Signature: []string{"Ljava/lang/String;", "Landroid/app/Notification$Action;", "I"}}, nil
+	case MethodINotificationListenerOnNotificationClicked:
+		return binder.MethodMetadata{Code: TransactionINotificationListenerOnNotificationClicked, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodINotificationListenerOnAllowedAdjustmentsChanged:
+		return binder.MethodMetadata{Code: TransactionINotificationListenerOnAllowedAdjustmentsChanged, Signature: []string{}}, nil
+	case MethodINotificationListenerOnNotificationFeedbackReceived:
+		return binder.MethodMetadata{Code: TransactionINotificationListenerOnNotificationFeedbackReceived, Signature: []string{"Ljava/lang/String;", "Landroid/service/notification/NotificationRankingUpdate;", "Landroid/os/Bundle;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *NotificationListenerStub) OnTransaction(

@@ -57,6 +57,14 @@ func (p *OnsProxy) SetEnable(
 	ctx context.Context,
 	enable bool,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOns, MethodIOnsSetEnable)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOns+"."+MethodIOnsSetEnable, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIOns+"."+MethodIOnsSetEnable, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -65,21 +73,14 @@ func (p *OnsProxy) SetEnable(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOns)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOns, MethodIOnsSetEnable)
-	_compiledDescs := []string{
-		"Z",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(enable)
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOns+"."+MethodIOnsSetEnable, _di, _err)
 				}
 			case 0:
@@ -89,13 +90,7 @@ func (p *OnsProxy) SetEnable(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOns, MethodIOnsSetEnable)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOns, MethodIOnsSetEnable, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -126,6 +121,14 @@ func (p *OnsProxy) SetEnable(
 func (p *OnsProxy) IsEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOns, MethodIOnsIsEnabled)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOns+"."+MethodIOnsIsEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIOns+"."+MethodIOnsIsEnabled, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -134,19 +137,13 @@ func (p *OnsProxy) IsEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOns)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOns, MethodIOnsIsEnabled)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOns+"."+MethodIOnsIsEnabled, _di, _err)
 				}
 			case 0:
@@ -154,13 +151,7 @@ func (p *OnsProxy) IsEnabled(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOns, MethodIOnsIsEnabled)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOns, MethodIOnsIsEnabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -194,6 +185,15 @@ func (p *OnsProxy) SetPreferredDataSubscriptionId(
 	needValidation bool,
 	callbackStub ISetOpportunisticDataCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOns, MethodIOnsSetPreferredDataSubscriptionId)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOns+"."+MethodIOnsSetPreferredDataSubscriptionId, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z", "Lcom/android/internal/telephony/ISetOpportunisticDataCallback;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOns+"."+MethodIOnsSetPreferredDataSubscriptionId, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -201,21 +201,12 @@ func (p *OnsProxy) SetPreferredDataSubscriptionId(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOns+"."+MethodIOnsSetPreferredDataSubscriptionId, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIOns)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOns, MethodIOnsSetPreferredDataSubscriptionId)
-	_compiledDescs := []string{
-		"I",
-		"Z",
-		"Lcom/android/internal/telephony/ISetOpportunisticDataCallback;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(subId)
 		_data.WriteBool(needValidation)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbackStub), p.Remote.Transport()); _err != nil {
@@ -223,11 +214,10 @@ func (p *OnsProxy) SetPreferredDataSubscriptionId(
 		}
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOns+"."+MethodIOnsSetPreferredDataSubscriptionId, _di, _err)
 				}
 			case 0:
@@ -243,13 +233,7 @@ func (p *OnsProxy) SetPreferredDataSubscriptionId(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOns, MethodIOnsSetPreferredDataSubscriptionId)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOns, MethodIOnsSetPreferredDataSubscriptionId, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -283,6 +267,14 @@ func (p *OnsProxy) SetPreferredDataSubscriptionId(
 func (p *OnsProxy) GetPreferredDataSubscriptionId(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOns, MethodIOnsGetPreferredDataSubscriptionId)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOns+"."+MethodIOnsGetPreferredDataSubscriptionId, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIOns+"."+MethodIOnsGetPreferredDataSubscriptionId, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -291,21 +283,14 @@ func (p *OnsProxy) GetPreferredDataSubscriptionId(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOns)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOns, MethodIOnsGetPreferredDataSubscriptionId)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(_identity.AttributionTag)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOns+"."+MethodIOnsGetPreferredDataSubscriptionId, _di, _err)
 				}
 			case 0:
@@ -315,13 +300,7 @@ func (p *OnsProxy) GetPreferredDataSubscriptionId(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOns, MethodIOnsGetPreferredDataSubscriptionId)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOns, MethodIOnsGetPreferredDataSubscriptionId, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -354,6 +333,15 @@ func (p *OnsProxy) UpdateAvailableNetworks(
 	availableNetworks []androidTelephony.AvailableNetworkInfo,
 	callbackStub IUpdateAvailableNetworksCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOns, MethodIOnsUpdateAvailableNetworks)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOns+"."+MethodIOnsUpdateAvailableNetworks, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;", "Lcom/android/internal/telephony/IUpdateAvailableNetworksCallback;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOns+"."+MethodIOnsUpdateAvailableNetworks, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -361,20 +349,12 @@ func (p *OnsProxy) UpdateAvailableNetworks(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIOns+"."+MethodIOnsUpdateAvailableNetworks, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIOns)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOns, MethodIOnsUpdateAvailableNetworks)
-	_compiledDescs := []string{
-		"Ljava/util/List;",
-		"Lcom/android/internal/telephony/IUpdateAvailableNetworksCallback;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if availableNetworks == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -391,11 +371,10 @@ func (p *OnsProxy) UpdateAvailableNetworks(
 		}
 		_data.WriteString16(_identity.PackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOns+"."+MethodIOnsUpdateAvailableNetworks, _di, _err)
 				}
 			case 0:
@@ -419,13 +398,7 @@ func (p *OnsProxy) UpdateAvailableNetworks(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOns, MethodIOnsUpdateAvailableNetworks)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOns, MethodIOnsUpdateAvailableNetworks, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -464,9 +437,39 @@ type OnsStub struct {
 }
 
 var _ binder.TransactionReceiver = (*OnsStub)(nil)
+var _ binder.MethodResolver = (*OnsStub)(nil)
 
 func (s *OnsStub) Descriptor() string {
 	return DescriptorIOns
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*OnsStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIOns {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIOns, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIOnsSetEnable:
+		return binder.MethodMetadata{Code: TransactionIOnsSetEnable, Signature: []string{"Z", "Ljava/lang/String;"}}, nil
+	case MethodIOnsIsEnabled:
+		return binder.MethodMetadata{Code: TransactionIOnsIsEnabled, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIOnsSetPreferredDataSubscriptionId:
+		return binder.MethodMetadata{Code: TransactionIOnsSetPreferredDataSubscriptionId, Signature: []string{"I", "Z", "Lcom/android/internal/telephony/ISetOpportunisticDataCallback;", "Ljava/lang/String;"}}, nil
+	case MethodIOnsGetPreferredDataSubscriptionId:
+		return binder.MethodMetadata{Code: TransactionIOnsGetPreferredDataSubscriptionId, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;"}}, nil
+	case MethodIOnsUpdateAvailableNetworks:
+		return binder.MethodMetadata{Code: TransactionIOnsUpdateAvailableNetworks, Signature: []string{"Ljava/util/List;", "Lcom/android/internal/telephony/IUpdateAvailableNetworksCallback;", "Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *OnsStub) OnTransaction(

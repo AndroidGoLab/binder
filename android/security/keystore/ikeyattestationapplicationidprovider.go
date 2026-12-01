@@ -48,6 +48,14 @@ func (p *KeyAttestationApplicationIdProviderProxy) GetKeyAttestationApplicationI
 	ctx context.Context,
 	uid int32,
 ) (_result KeyAttestationApplicationId, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIKeyAttestationApplicationIdProvider, MethodIKeyAttestationApplicationIdProviderGetKeyAttestationApplicationId)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeyAttestationApplicationIdProvider+"."+MethodIKeyAttestationApplicationIdProviderGetKeyAttestationApplicationId, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIKeyAttestationApplicationIdProvider+"."+MethodIKeyAttestationApplicationIdProviderGetKeyAttestationApplicationId, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -55,19 +63,13 @@ func (p *KeyAttestationApplicationIdProviderProxy) GetKeyAttestationApplicationI
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeyAttestationApplicationIdProvider)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyAttestationApplicationIdProvider, MethodIKeyAttestationApplicationIdProviderGetKeyAttestationApplicationId)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeyAttestationApplicationIdProvider+"."+MethodIKeyAttestationApplicationIdProviderGetKeyAttestationApplicationId, _di, _err)
 				}
 			case 0:
@@ -75,13 +77,7 @@ func (p *KeyAttestationApplicationIdProviderProxy) GetKeyAttestationApplicationI
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIKeyAttestationApplicationIdProvider, MethodIKeyAttestationApplicationIdProviderGetKeyAttestationApplicationId)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeyAttestationApplicationIdProvider, MethodIKeyAttestationApplicationIdProviderGetKeyAttestationApplicationId, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -122,9 +118,31 @@ type KeyAttestationApplicationIdProviderStub struct {
 }
 
 var _ binder.TransactionReceiver = (*KeyAttestationApplicationIdProviderStub)(nil)
+var _ binder.MethodResolver = (*KeyAttestationApplicationIdProviderStub)(nil)
 
 func (s *KeyAttestationApplicationIdProviderStub) Descriptor() string {
 	return DescriptorIKeyAttestationApplicationIdProvider
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*KeyAttestationApplicationIdProviderStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIKeyAttestationApplicationIdProvider {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIKeyAttestationApplicationIdProvider, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIKeyAttestationApplicationIdProviderGetKeyAttestationApplicationId:
+		return binder.MethodMetadata{Code: TransactionIKeyAttestationApplicationIdProviderGetKeyAttestationApplicationId, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *KeyAttestationApplicationIdProviderStub) OnTransaction(

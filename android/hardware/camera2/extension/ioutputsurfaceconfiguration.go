@@ -52,6 +52,14 @@ var _ IOutputSurfaceConfiguration = (*OutputSurfaceConfigurationProxy)(nil)
 func (p *OutputSurfaceConfigurationProxy) GetPreviewOutputSurface(
 	ctx context.Context,
 ) (_result OutputSurface, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOutputSurfaceConfiguration, MethodIOutputSurfaceConfigurationGetPreviewOutputSurface)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetPreviewOutputSurface, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetPreviewOutputSurface, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -59,13 +67,18 @@ func (p *OutputSurfaceConfigurationProxy) GetPreviewOutputSurface(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOutputSurfaceConfiguration)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOutputSurfaceConfiguration, MethodIOutputSurfaceConfigurationGetPreviewOutputSurface)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOutputSurfaceConfiguration, MethodIOutputSurfaceConfigurationGetPreviewOutputSurface, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetPreviewOutputSurface, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -101,6 +114,14 @@ func (p *OutputSurfaceConfigurationProxy) GetPreviewOutputSurface(
 func (p *OutputSurfaceConfigurationProxy) GetImageCaptureOutputSurface(
 	ctx context.Context,
 ) (_result OutputSurface, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOutputSurfaceConfiguration, MethodIOutputSurfaceConfigurationGetImageCaptureOutputSurface)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetImageCaptureOutputSurface, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetImageCaptureOutputSurface, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -108,13 +129,18 @@ func (p *OutputSurfaceConfigurationProxy) GetImageCaptureOutputSurface(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOutputSurfaceConfiguration)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOutputSurfaceConfiguration, MethodIOutputSurfaceConfigurationGetImageCaptureOutputSurface)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOutputSurfaceConfiguration, MethodIOutputSurfaceConfigurationGetImageCaptureOutputSurface, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetImageCaptureOutputSurface, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -150,6 +176,14 @@ func (p *OutputSurfaceConfigurationProxy) GetImageCaptureOutputSurface(
 func (p *OutputSurfaceConfigurationProxy) GetImageAnalysisOutputSurface(
 	ctx context.Context,
 ) (_result OutputSurface, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOutputSurfaceConfiguration, MethodIOutputSurfaceConfigurationGetImageAnalysisOutputSurface)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetImageAnalysisOutputSurface, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetImageAnalysisOutputSurface, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -157,13 +191,18 @@ func (p *OutputSurfaceConfigurationProxy) GetImageAnalysisOutputSurface(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOutputSurfaceConfiguration)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOutputSurfaceConfiguration, MethodIOutputSurfaceConfigurationGetImageAnalysisOutputSurface)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOutputSurfaceConfiguration, MethodIOutputSurfaceConfigurationGetImageAnalysisOutputSurface, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetImageAnalysisOutputSurface, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -199,6 +238,14 @@ func (p *OutputSurfaceConfigurationProxy) GetImageAnalysisOutputSurface(
 func (p *OutputSurfaceConfigurationProxy) GetPostviewOutputSurface(
 	ctx context.Context,
 ) (_result OutputSurface, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOutputSurfaceConfiguration, MethodIOutputSurfaceConfigurationGetPostviewOutputSurface)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetPostviewOutputSurface, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetPostviewOutputSurface, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -206,13 +253,18 @@ func (p *OutputSurfaceConfigurationProxy) GetPostviewOutputSurface(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOutputSurfaceConfiguration)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOutputSurfaceConfiguration, MethodIOutputSurfaceConfigurationGetPostviewOutputSurface)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIOutputSurfaceConfiguration, MethodIOutputSurfaceConfigurationGetPostviewOutputSurface, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIOutputSurfaceConfiguration+"."+MethodIOutputSurfaceConfigurationGetPostviewOutputSurface, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -253,9 +305,37 @@ type OutputSurfaceConfigurationStub struct {
 }
 
 var _ binder.TransactionReceiver = (*OutputSurfaceConfigurationStub)(nil)
+var _ binder.MethodResolver = (*OutputSurfaceConfigurationStub)(nil)
 
 func (s *OutputSurfaceConfigurationStub) Descriptor() string {
 	return DescriptorIOutputSurfaceConfiguration
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*OutputSurfaceConfigurationStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIOutputSurfaceConfiguration {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIOutputSurfaceConfiguration, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIOutputSurfaceConfigurationGetPreviewOutputSurface:
+		return binder.MethodMetadata{Code: TransactionIOutputSurfaceConfigurationGetPreviewOutputSurface, Signature: []string{}}, nil
+	case MethodIOutputSurfaceConfigurationGetImageCaptureOutputSurface:
+		return binder.MethodMetadata{Code: TransactionIOutputSurfaceConfigurationGetImageCaptureOutputSurface, Signature: []string{}}, nil
+	case MethodIOutputSurfaceConfigurationGetImageAnalysisOutputSurface:
+		return binder.MethodMetadata{Code: TransactionIOutputSurfaceConfigurationGetImageAnalysisOutputSurface, Signature: []string{}}, nil
+	case MethodIOutputSurfaceConfigurationGetPostviewOutputSurface:
+		return binder.MethodMetadata{Code: TransactionIOutputSurfaceConfigurationGetPostviewOutputSurface, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *OutputSurfaceConfigurationStub) OnTransaction(

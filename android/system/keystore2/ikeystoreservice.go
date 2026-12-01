@@ -69,31 +69,33 @@ func (p *KeystoreServiceProxy) GetSecurityLevel(
 	ctx context.Context,
 	securityLevel keymint.SecurityLevel,
 ) (_result IKeystoreSecurityLevel, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIKeystoreService, MethodIKeystoreServiceGetSecurityLevel, binder.MethodMetadata{Code: TransactionIKeystoreServiceGetSecurityLevel, Signature: []string{"I"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceGetSecurityLevel, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceGetSecurityLevel, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeystoreService+"."+MethodIKeystoreServiceGetSecurityLevel, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIKeystoreService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeystoreService, MethodIKeystoreServiceGetSecurityLevel)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(securityLevel))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceGetSecurityLevel, _di, _err)
 				}
 			case 0:
@@ -101,13 +103,7 @@ func (p *KeystoreServiceProxy) GetSecurityLevel(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeystoreService, MethodIKeystoreServiceGetSecurityLevel, TransactionIKeystoreServiceGetSecurityLevel)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeystoreService, MethodIKeystoreServiceGetSecurityLevel, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -150,34 +146,36 @@ func (p *KeystoreServiceProxy) GetKeyEntry(
 	ctx context.Context,
 	key KeyDescriptor,
 ) (_result KeyEntryResponse, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIKeystoreService, MethodIKeystoreServiceGetKeyEntry, binder.MethodMetadata{Code: TransactionIKeystoreServiceGetKeyEntry, Signature: []string{"Landroid/system/keystore2/KeyDescriptor;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceGetKeyEntry, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/system/keystore2/KeyDescriptor;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceGetKeyEntry, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIKeystoreService+"."+MethodIKeystoreServiceGetKeyEntry, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIKeystoreService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeystoreService, MethodIKeystoreServiceGetKeyEntry)
-	_compiledDescs := []string{
-		"Landroid/system/keystore2/KeyDescriptor;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := key.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceGetKeyEntry, _di, _err)
 				}
 			case 0:
@@ -188,13 +186,7 @@ func (p *KeystoreServiceProxy) GetKeyEntry(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeystoreService, MethodIKeystoreServiceGetKeyEntry, TransactionIKeystoreServiceGetKeyEntry)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeystoreService, MethodIKeystoreServiceGetKeyEntry, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -241,6 +233,14 @@ func (p *KeystoreServiceProxy) UpdateSubcomponent(
 	publicCert []byte,
 	certificateChain []byte,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIKeystoreService, MethodIKeystoreServiceUpdateSubcomponent, binder.MethodMetadata{Code: TransactionIKeystoreServiceUpdateSubcomponent, Signature: []string{"Landroid/system/keystore2/KeyDescriptor;", "[B", "[B"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceUpdateSubcomponent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/system/keystore2/KeyDescriptor;", "[B", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceUpdateSubcomponent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -248,14 +248,7 @@ func (p *KeystoreServiceProxy) UpdateSubcomponent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeystoreService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeystoreService, MethodIKeystoreServiceUpdateSubcomponent)
-	_compiledDescs := []string{
-		"Landroid/system/keystore2/KeyDescriptor;",
-		"[B",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := key.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -263,11 +256,10 @@ func (p *KeystoreServiceProxy) UpdateSubcomponent(
 		_data.WriteByteArray(publicCert)
 		_data.WriteByteArray(certificateChain)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceUpdateSubcomponent, _di, _err)
 				}
 			case 0:
@@ -282,13 +274,7 @@ func (p *KeystoreServiceProxy) UpdateSubcomponent(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeystoreService, MethodIKeystoreServiceUpdateSubcomponent, TransactionIKeystoreServiceUpdateSubcomponent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeystoreService, MethodIKeystoreServiceUpdateSubcomponent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -316,6 +302,14 @@ func (p *KeystoreServiceProxy) ListEntries(
 	domain Domain,
 	nspace int64,
 ) (_result []KeyDescriptor, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIKeystoreService, MethodIKeystoreServiceListEntries, binder.MethodMetadata{Code: TransactionIKeystoreServiceListEntries, Signature: []string{"I", "J"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceListEntries, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "J"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceListEntries, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -323,21 +317,14 @@ func (p *KeystoreServiceProxy) ListEntries(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeystoreService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeystoreService, MethodIKeystoreServiceListEntries)
-	_compiledDescs := []string{
-		"I",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(domain))
 		_data.WriteInt64(nspace)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceListEntries, _di, _err)
 				}
 			case 0:
@@ -347,13 +334,7 @@ func (p *KeystoreServiceProxy) ListEntries(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeystoreService, MethodIKeystoreServiceListEntries, TransactionIKeystoreServiceListEntries)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeystoreService, MethodIKeystoreServiceListEntries, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -403,6 +384,14 @@ func (p *KeystoreServiceProxy) DeleteKey(
 	ctx context.Context,
 	key KeyDescriptor,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIKeystoreService, MethodIKeystoreServiceDeleteKey, binder.MethodMetadata{Code: TransactionIKeystoreServiceDeleteKey, Signature: []string{"Landroid/system/keystore2/KeyDescriptor;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceDeleteKey, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/system/keystore2/KeyDescriptor;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceDeleteKey, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -410,22 +399,16 @@ func (p *KeystoreServiceProxy) DeleteKey(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeystoreService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeystoreService, MethodIKeystoreServiceDeleteKey)
-	_compiledDescs := []string{
-		"Landroid/system/keystore2/KeyDescriptor;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := key.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceDeleteKey, _di, _err)
 				}
 			case 0:
@@ -436,13 +419,7 @@ func (p *KeystoreServiceProxy) DeleteKey(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeystoreService, MethodIKeystoreServiceDeleteKey, TransactionIKeystoreServiceDeleteKey)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeystoreService, MethodIKeystoreServiceDeleteKey, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -471,6 +448,14 @@ func (p *KeystoreServiceProxy) Grant(
 	granteeUid int32,
 	accessVector int32,
 ) (_result KeyDescriptor, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIKeystoreService, MethodIKeystoreServiceGrant, binder.MethodMetadata{Code: TransactionIKeystoreServiceGrant, Signature: []string{"Landroid/system/keystore2/KeyDescriptor;", "I", "I"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceGrant, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/system/keystore2/KeyDescriptor;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceGrant, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -478,14 +463,7 @@ func (p *KeystoreServiceProxy) Grant(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeystoreService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeystoreService, MethodIKeystoreServiceGrant)
-	_compiledDescs := []string{
-		"Landroid/system/keystore2/KeyDescriptor;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := key.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -493,11 +471,10 @@ func (p *KeystoreServiceProxy) Grant(
 		_data.WriteInt32(granteeUid)
 		_data.WriteInt32(accessVector)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceGrant, _di, _err)
 				}
 			case 0:
@@ -512,13 +489,7 @@ func (p *KeystoreServiceProxy) Grant(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeystoreService, MethodIKeystoreServiceGrant, TransactionIKeystoreServiceGrant)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeystoreService, MethodIKeystoreServiceGrant, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -556,6 +527,14 @@ func (p *KeystoreServiceProxy) Ungrant(
 	key KeyDescriptor,
 	granteeUid int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIKeystoreService, MethodIKeystoreServiceUngrant, binder.MethodMetadata{Code: TransactionIKeystoreServiceUngrant, Signature: []string{"Landroid/system/keystore2/KeyDescriptor;", "I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceUngrant, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/system/keystore2/KeyDescriptor;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceUngrant, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -563,24 +542,17 @@ func (p *KeystoreServiceProxy) Ungrant(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeystoreService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeystoreService, MethodIKeystoreServiceUngrant)
-	_compiledDescs := []string{
-		"Landroid/system/keystore2/KeyDescriptor;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := key.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(granteeUid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceUngrant, _di, _err)
 				}
 			case 0:
@@ -593,13 +565,7 @@ func (p *KeystoreServiceProxy) Ungrant(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeystoreService, MethodIKeystoreServiceUngrant, TransactionIKeystoreServiceUngrant)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIKeystoreService, MethodIKeystoreServiceUngrant, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -627,6 +593,14 @@ func (p *KeystoreServiceProxy) GetNumberOfEntries(
 	domain Domain,
 	nspace int64,
 ) (_result int32, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIKeystoreService, MethodIKeystoreServiceGetNumberOfEntries, binder.MethodMetadata{Code: TransactionIKeystoreServiceGetNumberOfEntries, Signature: []string{"I", "J"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceGetNumberOfEntries, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "J"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceGetNumberOfEntries, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -634,21 +608,14 @@ func (p *KeystoreServiceProxy) GetNumberOfEntries(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeystoreService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeystoreService, MethodIKeystoreServiceGetNumberOfEntries)
-	_compiledDescs := []string{
-		"I",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(domain))
 		_data.WriteInt64(nspace)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceGetNumberOfEntries, _di, _err)
 				}
 			case 0:
@@ -658,13 +625,7 @@ func (p *KeystoreServiceProxy) GetNumberOfEntries(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeystoreService, MethodIKeystoreServiceGetNumberOfEntries, TransactionIKeystoreServiceGetNumberOfEntries)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeystoreService, MethodIKeystoreServiceGetNumberOfEntries, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -698,6 +659,14 @@ func (p *KeystoreServiceProxy) ListEntriesBatched(
 	nspace int64,
 	startingPastAlias string,
 ) (_result []KeyDescriptor, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIKeystoreService, MethodIKeystoreServiceListEntriesBatched, binder.MethodMetadata{Code: TransactionIKeystoreServiceListEntriesBatched, Signature: []string{"I", "J", "Ljava/lang/String;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceListEntriesBatched, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "J", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceListEntriesBatched, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -705,23 +674,15 @@ func (p *KeystoreServiceProxy) ListEntriesBatched(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIKeystoreService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeystoreService, MethodIKeystoreServiceListEntriesBatched)
-	_compiledDescs := []string{
-		"I",
-		"J",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(domain))
 		_data.WriteInt64(nspace)
 		_data.WriteString16(startingPastAlias)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIKeystoreService+"."+MethodIKeystoreServiceListEntriesBatched, _di, _err)
 				}
 			case 0:
@@ -733,13 +694,7 @@ func (p *KeystoreServiceProxy) ListEntriesBatched(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIKeystoreService, MethodIKeystoreServiceListEntriesBatched, TransactionIKeystoreServiceListEntriesBatched)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIKeystoreService, MethodIKeystoreServiceListEntriesBatched, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -793,9 +748,47 @@ type KeystoreServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*KeystoreServiceStub)(nil)
+var _ binder.MethodResolver = (*KeystoreServiceStub)(nil)
 
 func (s *KeystoreServiceStub) Descriptor() string {
 	return DescriptorIKeystoreService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*KeystoreServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIKeystoreService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIKeystoreService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIKeystoreServiceGetSecurityLevel:
+		return binder.MethodMetadata{Code: TransactionIKeystoreServiceGetSecurityLevel, Signature: []string{"I"}}, nil
+	case MethodIKeystoreServiceGetKeyEntry:
+		return binder.MethodMetadata{Code: TransactionIKeystoreServiceGetKeyEntry, Signature: []string{"Landroid/system/keystore2/KeyDescriptor;"}}, nil
+	case MethodIKeystoreServiceUpdateSubcomponent:
+		return binder.MethodMetadata{Code: TransactionIKeystoreServiceUpdateSubcomponent, Signature: []string{"Landroid/system/keystore2/KeyDescriptor;", "[B", "[B"}}, nil
+	case MethodIKeystoreServiceListEntries:
+		return binder.MethodMetadata{Code: TransactionIKeystoreServiceListEntries, Signature: []string{"I", "J"}}, nil
+	case MethodIKeystoreServiceDeleteKey:
+		return binder.MethodMetadata{Code: TransactionIKeystoreServiceDeleteKey, Signature: []string{"Landroid/system/keystore2/KeyDescriptor;"}}, nil
+	case MethodIKeystoreServiceGrant:
+		return binder.MethodMetadata{Code: TransactionIKeystoreServiceGrant, Signature: []string{"Landroid/system/keystore2/KeyDescriptor;", "I", "I"}}, nil
+	case MethodIKeystoreServiceUngrant:
+		return binder.MethodMetadata{Code: TransactionIKeystoreServiceUngrant, Signature: []string{"Landroid/system/keystore2/KeyDescriptor;", "I"}}, nil
+	case MethodIKeystoreServiceGetNumberOfEntries:
+		return binder.MethodMetadata{Code: TransactionIKeystoreServiceGetNumberOfEntries, Signature: []string{"I", "J"}}, nil
+	case MethodIKeystoreServiceListEntriesBatched:
+		return binder.MethodMetadata{Code: TransactionIKeystoreServiceListEntriesBatched, Signature: []string{"I", "J", "Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *KeystoreServiceStub) OnTransaction(

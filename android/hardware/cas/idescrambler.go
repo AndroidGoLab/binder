@@ -58,6 +58,14 @@ func (p *DescramblerProxy) Descramble(
 	dstBuffer DestinationBuffer,
 	dstOffset int64,
 ) (_result int32, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDescrambler, MethodIDescramblerDescramble, binder.MethodMetadata{Code: TransactionIDescramblerDescramble, Signature: []string{"I", "[Landroid/hardware/cas/SubSample;", "Landroid/hardware/cas/SharedBuffer;", "J", "Landroid/hardware/cas/DestinationBuffer;", "J"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDescrambler+"."+MethodIDescramblerDescramble, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "[Landroid/hardware/cas/SubSample;", "Landroid/hardware/cas/SharedBuffer;", "J", "Landroid/hardware/cas/DestinationBuffer;", "J"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDescrambler+"."+MethodIDescramblerDescramble, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -65,17 +73,7 @@ func (p *DescramblerProxy) Descramble(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDescrambler)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDescrambler, MethodIDescramblerDescramble)
-	_compiledDescs := []string{
-		"I",
-		"[Landroid/hardware/cas/SubSample;",
-		"Landroid/hardware/cas/SharedBuffer;",
-		"J",
-		"Landroid/hardware/cas/DestinationBuffer;",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(scramblingControl))
 		{
 			_data.WriteInt32(int32(len(subSamples)))
@@ -97,11 +95,10 @@ func (p *DescramblerProxy) Descramble(
 		}
 		_data.WriteInt64(dstOffset)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDescrambler+"."+MethodIDescramblerDescramble, _di, _err)
 				}
 			case 0:
@@ -133,13 +130,7 @@ func (p *DescramblerProxy) Descramble(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDescrambler, MethodIDescramblerDescramble, TransactionIDescramblerDescramble)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDescrambler, MethodIDescramblerDescramble, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -170,6 +161,14 @@ func (p *DescramblerProxy) Descramble(
 func (p *DescramblerProxy) Release(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDescrambler, MethodIDescramblerRelease, binder.MethodMetadata{Code: TransactionIDescramblerRelease, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDescrambler+"."+MethodIDescramblerRelease, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDescrambler+"."+MethodIDescramblerRelease, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -177,13 +176,18 @@ func (p *DescramblerProxy) Release(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDescrambler)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDescrambler, MethodIDescramblerRelease, TransactionIDescramblerRelease)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDescrambler, MethodIDescramblerRelease, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDescrambler+"."+MethodIDescramblerRelease, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -210,6 +214,14 @@ func (p *DescramblerProxy) RequiresSecureDecoderComponent(
 	ctx context.Context,
 	mime string,
 ) (_result bool, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDescrambler, MethodIDescramblerRequiresSecureDecoderComponent, binder.MethodMetadata{Code: TransactionIDescramblerRequiresSecureDecoderComponent, Signature: []string{"Ljava/lang/String;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDescrambler+"."+MethodIDescramblerRequiresSecureDecoderComponent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDescrambler+"."+MethodIDescramblerRequiresSecureDecoderComponent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -217,19 +229,13 @@ func (p *DescramblerProxy) RequiresSecureDecoderComponent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDescrambler)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDescrambler, MethodIDescramblerRequiresSecureDecoderComponent)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(mime)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDescrambler+"."+MethodIDescramblerRequiresSecureDecoderComponent, _di, _err)
 				}
 			case 0:
@@ -237,13 +243,7 @@ func (p *DescramblerProxy) RequiresSecureDecoderComponent(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDescrambler, MethodIDescramblerRequiresSecureDecoderComponent, TransactionIDescramblerRequiresSecureDecoderComponent)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDescrambler, MethodIDescramblerRequiresSecureDecoderComponent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -275,6 +275,14 @@ func (p *DescramblerProxy) SetMediaCasSession(
 	ctx context.Context,
 	sessionId []byte,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDescrambler, MethodIDescramblerSetMediaCasSession, binder.MethodMetadata{Code: TransactionIDescramblerSetMediaCasSession, Signature: []string{"[B"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDescrambler+"."+MethodIDescramblerSetMediaCasSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDescrambler+"."+MethodIDescramblerSetMediaCasSession, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -282,23 +290,17 @@ func (p *DescramblerProxy) SetMediaCasSession(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDescrambler)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDescrambler, MethodIDescramblerSetMediaCasSession)
-	_compiledDescs := []string{
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if sessionId == nil {
 			_data.WriteInt32(0)
 		} else {
 			_data.WriteByteArray(sessionId)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDescrambler+"."+MethodIDescramblerSetMediaCasSession, _di, _err)
 				}
 			case 0:
@@ -310,13 +312,7 @@ func (p *DescramblerProxy) SetMediaCasSession(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDescrambler, MethodIDescramblerSetMediaCasSession, TransactionIDescramblerSetMediaCasSession)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDescrambler, MethodIDescramblerSetMediaCasSession, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -347,9 +343,37 @@ type DescramblerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*DescramblerStub)(nil)
+var _ binder.MethodResolver = (*DescramblerStub)(nil)
 
 func (s *DescramblerStub) Descriptor() string {
 	return DescriptorIDescrambler
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*DescramblerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIDescrambler {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIDescrambler, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIDescramblerDescramble:
+		return binder.MethodMetadata{Code: TransactionIDescramblerDescramble, Signature: []string{"I", "[Landroid/hardware/cas/SubSample;", "Landroid/hardware/cas/SharedBuffer;", "J", "Landroid/hardware/cas/DestinationBuffer;", "J"}}, nil
+	case MethodIDescramblerRelease:
+		return binder.MethodMetadata{Code: TransactionIDescramblerRelease, Signature: []string{}}, nil
+	case MethodIDescramblerRequiresSecureDecoderComponent:
+		return binder.MethodMetadata{Code: TransactionIDescramblerRequiresSecureDecoderComponent, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIDescramblerSetMediaCasSession:
+		return binder.MethodMetadata{Code: TransactionIDescramblerSetMediaCasSession, Signature: []string{"[B"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *DescramblerStub) OnTransaction(

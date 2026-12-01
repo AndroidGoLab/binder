@@ -49,25 +49,38 @@ var _ ISuggestionService = (*SuggestionServiceProxy)(nil)
 func (p *SuggestionServiceProxy) GetSuggestions(
 	ctx context.Context,
 ) (_result []Suggestion, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISuggestionService, MethodISuggestionServiceGetSuggestions)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISuggestionService+"."+MethodISuggestionServiceGetSuggestions, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISuggestionService+"."+MethodISuggestionServiceGetSuggestions, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISuggestionService+"."+MethodISuggestionServiceGetSuggestions, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISuggestionService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISuggestionService, MethodISuggestionServiceGetSuggestions)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISuggestionService, MethodISuggestionServiceGetSuggestions, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISuggestionService+"."+MethodISuggestionServiceGetSuggestions, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -125,34 +138,36 @@ func (p *SuggestionServiceProxy) DismissSuggestion(
 	ctx context.Context,
 	suggestion Suggestion,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISuggestionService, MethodISuggestionServiceDismissSuggestion)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISuggestionService+"."+MethodISuggestionServiceDismissSuggestion, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/settings/suggestions/Suggestion;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISuggestionService+"."+MethodISuggestionServiceDismissSuggestion, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISuggestionService+"."+MethodISuggestionServiceDismissSuggestion, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISuggestionService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISuggestionService, MethodISuggestionServiceDismissSuggestion)
-	_compiledDescs := []string{
-		"Landroid/service/settings/suggestions/Suggestion;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := suggestion.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISuggestionService+"."+MethodISuggestionServiceDismissSuggestion, _di, _err)
 				}
 			case 0:
@@ -163,13 +178,7 @@ func (p *SuggestionServiceProxy) DismissSuggestion(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISuggestionService, MethodISuggestionServiceDismissSuggestion)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISuggestionService, MethodISuggestionServiceDismissSuggestion, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -204,34 +213,36 @@ func (p *SuggestionServiceProxy) LaunchSuggestion(
 	ctx context.Context,
 	suggestion Suggestion,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISuggestionService, MethodISuggestionServiceLaunchSuggestion)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISuggestionService+"."+MethodISuggestionServiceLaunchSuggestion, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/settings/suggestions/Suggestion;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISuggestionService+"."+MethodISuggestionServiceLaunchSuggestion, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISuggestionService+"."+MethodISuggestionServiceLaunchSuggestion, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISuggestionService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISuggestionService, MethodISuggestionServiceLaunchSuggestion)
-	_compiledDescs := []string{
-		"Landroid/service/settings/suggestions/Suggestion;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := suggestion.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISuggestionService+"."+MethodISuggestionServiceLaunchSuggestion, _di, _err)
 				}
 			case 0:
@@ -242,13 +253,7 @@ func (p *SuggestionServiceProxy) LaunchSuggestion(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISuggestionService, MethodISuggestionServiceLaunchSuggestion)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISuggestionService, MethodISuggestionServiceLaunchSuggestion, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -287,9 +292,35 @@ type SuggestionServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SuggestionServiceStub)(nil)
+var _ binder.MethodResolver = (*SuggestionServiceStub)(nil)
 
 func (s *SuggestionServiceStub) Descriptor() string {
 	return DescriptorISuggestionService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SuggestionServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISuggestionService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISuggestionService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISuggestionServiceGetSuggestions:
+		return binder.MethodMetadata{Code: TransactionISuggestionServiceGetSuggestions, Signature: []string{}}, nil
+	case MethodISuggestionServiceDismissSuggestion:
+		return binder.MethodMetadata{Code: TransactionISuggestionServiceDismissSuggestion, Signature: []string{"Landroid/service/settings/suggestions/Suggestion;"}}, nil
+	case MethodISuggestionServiceLaunchSuggestion:
+		return binder.MethodMetadata{Code: TransactionISuggestionServiceLaunchSuggestion, Signature: []string{"Landroid/service/settings/suggestions/Suggestion;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SuggestionServiceStub) OnTransaction(

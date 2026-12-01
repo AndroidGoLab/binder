@@ -51,36 +51,37 @@ func (p *DrmFactoryProxy) CreateDrmPlugin(
 	uuid Uuid,
 	appPackageName string,
 ) (_result IDrmPlugin, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmFactory, MethodIDrmFactoryCreateDrmPlugin, binder.MethodMetadata{Code: TransactionIDrmFactoryCreateDrmPlugin, Signature: []string{"Landroid/hardware/drm/Uuid;", "Ljava/lang/String;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDrmFactory+"."+MethodIDrmFactoryCreateDrmPlugin, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/drm/Uuid;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDrmFactory+"."+MethodIDrmFactoryCreateDrmPlugin, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmFactory+"."+MethodIDrmFactoryCreateDrmPlugin, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIDrmFactory)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDrmFactory, MethodIDrmFactoryCreateDrmPlugin)
-	_compiledDescs := []string{
-		"Landroid/hardware/drm/Uuid;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := uuid.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(appPackageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmFactory+"."+MethodIDrmFactoryCreateDrmPlugin, _di, _err)
 				}
 			case 0:
@@ -93,13 +94,7 @@ func (p *DrmFactoryProxy) CreateDrmPlugin(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmFactory, MethodIDrmFactoryCreateDrmPlugin, TransactionIDrmFactoryCreateDrmPlugin)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmFactory, MethodIDrmFactoryCreateDrmPlugin, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -143,25 +138,27 @@ func (p *DrmFactoryProxy) CreateCryptoPlugin(
 	uuid Uuid,
 	initData []byte,
 ) (_result ICryptoPlugin, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmFactory, MethodIDrmFactoryCreateCryptoPlugin, binder.MethodMetadata{Code: TransactionIDrmFactoryCreateCryptoPlugin, Signature: []string{"Landroid/hardware/drm/Uuid;", "[B"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDrmFactory+"."+MethodIDrmFactoryCreateCryptoPlugin, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/drm/Uuid;", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDrmFactory+"."+MethodIDrmFactoryCreateCryptoPlugin, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDrmFactory+"."+MethodIDrmFactoryCreateCryptoPlugin, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIDrmFactory)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDrmFactory, MethodIDrmFactoryCreateCryptoPlugin)
-	_compiledDescs := []string{
-		"Landroid/hardware/drm/Uuid;",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := uuid.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -172,11 +169,10 @@ func (p *DrmFactoryProxy) CreateCryptoPlugin(
 			_data.WriteByteArray(initData)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmFactory+"."+MethodIDrmFactoryCreateCryptoPlugin, _di, _err)
 				}
 			case 0:
@@ -193,13 +189,7 @@ func (p *DrmFactoryProxy) CreateCryptoPlugin(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmFactory, MethodIDrmFactoryCreateCryptoPlugin, TransactionIDrmFactoryCreateCryptoPlugin)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmFactory, MethodIDrmFactoryCreateCryptoPlugin, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -241,6 +231,14 @@ func (p *DrmFactoryProxy) CreateCryptoPlugin(
 func (p *DrmFactoryProxy) GetSupportedCryptoSchemes(
 	ctx context.Context,
 ) (_result CryptoSchemes, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIDrmFactory, MethodIDrmFactoryGetSupportedCryptoSchemes, binder.MethodMetadata{Code: TransactionIDrmFactoryGetSupportedCryptoSchemes, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDrmFactory+"."+MethodIDrmFactoryGetSupportedCryptoSchemes, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDrmFactory+"."+MethodIDrmFactoryGetSupportedCryptoSchemes, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -248,13 +246,18 @@ func (p *DrmFactoryProxy) GetSupportedCryptoSchemes(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDrmFactory)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIDrmFactory, MethodIDrmFactoryGetSupportedCryptoSchemes, TransactionIDrmFactoryGetSupportedCryptoSchemes)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDrmFactory, MethodIDrmFactoryGetSupportedCryptoSchemes, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDrmFactory+"."+MethodIDrmFactoryGetSupportedCryptoSchemes, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -295,9 +298,35 @@ type DrmFactoryStub struct {
 }
 
 var _ binder.TransactionReceiver = (*DrmFactoryStub)(nil)
+var _ binder.MethodResolver = (*DrmFactoryStub)(nil)
 
 func (s *DrmFactoryStub) Descriptor() string {
 	return DescriptorIDrmFactory
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*DrmFactoryStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIDrmFactory {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIDrmFactory, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIDrmFactoryCreateDrmPlugin:
+		return binder.MethodMetadata{Code: TransactionIDrmFactoryCreateDrmPlugin, Signature: []string{"Landroid/hardware/drm/Uuid;", "Ljava/lang/String;"}}, nil
+	case MethodIDrmFactoryCreateCryptoPlugin:
+		return binder.MethodMetadata{Code: TransactionIDrmFactoryCreateCryptoPlugin, Signature: []string{"Landroid/hardware/drm/Uuid;", "[B"}}, nil
+	case MethodIDrmFactoryGetSupportedCryptoSchemes:
+		return binder.MethodMetadata{Code: TransactionIDrmFactoryGetSupportedCryptoSchemes, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *DrmFactoryStub) OnTransaction(

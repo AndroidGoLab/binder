@@ -76,33 +76,35 @@ func (p *QSServiceProxy) GetTile(
 	ctx context.Context,
 	tile binder.IBinder,
 ) (_result Tile, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIQSService, MethodIQSServiceGetTile)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIQSService+"."+MethodIQSServiceGetTile, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIQSService+"."+MethodIQSServiceGetTile, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceGetTile, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIQSService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIQSService, MethodIQSServiceGetTile)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, tile, p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIQSService+"."+MethodIQSServiceGetTile, _di, _err)
 				}
 			case 0:
@@ -112,13 +114,7 @@ func (p *QSServiceProxy) GetTile(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQSService, MethodIQSServiceGetTile)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIQSService, MethodIQSServiceGetTile, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -164,25 +160,27 @@ func (p *QSServiceProxy) UpdateQsTile(
 	tile Tile,
 	service binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIQSService, MethodIQSServiceUpdateQsTile)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIQSService+"."+MethodIQSServiceUpdateQsTile, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/service/quicksettings/Tile;", "Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIQSService+"."+MethodIQSServiceUpdateQsTile, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceUpdateQsTile, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIQSService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIQSService, MethodIQSServiceUpdateQsTile)
-	_compiledDescs := []string{
-		"Landroid/service/quicksettings/Tile;",
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := tile.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -191,11 +189,10 @@ func (p *QSServiceProxy) UpdateQsTile(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIQSService+"."+MethodIQSServiceUpdateQsTile, _di, _err)
 				}
 			case 0:
@@ -210,13 +207,7 @@ func (p *QSServiceProxy) UpdateQsTile(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQSService, MethodIQSServiceUpdateQsTile)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQSService, MethodIQSServiceUpdateQsTile, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -253,26 +244,27 @@ func (p *QSServiceProxy) UpdateStatusIcon(
 	icon drawable.Icon,
 	contentDescription string,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIQSService, MethodIQSServiceUpdateStatusIcon)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIQSService+"."+MethodIQSServiceUpdateStatusIcon, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/graphics/drawable/Icon;", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIQSService+"."+MethodIQSServiceUpdateStatusIcon, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceUpdateStatusIcon, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIQSService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIQSService, MethodIQSServiceUpdateStatusIcon)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"Landroid/graphics/drawable/Icon;",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, tile, p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -282,11 +274,10 @@ func (p *QSServiceProxy) UpdateStatusIcon(
 		}
 		_data.WriteString16(contentDescription)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIQSService+"."+MethodIQSServiceUpdateStatusIcon, _di, _err)
 				}
 			case 0:
@@ -303,13 +294,7 @@ func (p *QSServiceProxy) UpdateStatusIcon(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQSService, MethodIQSServiceUpdateStatusIcon)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQSService, MethodIQSServiceUpdateStatusIcon, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -344,33 +329,35 @@ func (p *QSServiceProxy) OnShowDialog(
 	ctx context.Context,
 	tile binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIQSService, MethodIQSServiceOnShowDialog)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIQSService+"."+MethodIQSServiceOnShowDialog, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIQSService+"."+MethodIQSServiceOnShowDialog, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceOnShowDialog, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIQSService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIQSService, MethodIQSServiceOnShowDialog)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, tile, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIQSService+"."+MethodIQSServiceOnShowDialog, _di, _err)
 				}
 			case 0:
@@ -380,13 +367,7 @@ func (p *QSServiceProxy) OnShowDialog(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQSService, MethodIQSServiceOnShowDialog)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQSService, MethodIQSServiceOnShowDialog, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -421,33 +402,35 @@ func (p *QSServiceProxy) OnStartActivity(
 	ctx context.Context,
 	tile binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIQSService, MethodIQSServiceOnStartActivity)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIQSService+"."+MethodIQSServiceOnStartActivity, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIQSService+"."+MethodIQSServiceOnStartActivity, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceOnStartActivity, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIQSService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIQSService, MethodIQSServiceOnStartActivity)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, tile, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIQSService+"."+MethodIQSServiceOnStartActivity, _di, _err)
 				}
 			case 0:
@@ -457,13 +440,7 @@ func (p *QSServiceProxy) OnStartActivity(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQSService, MethodIQSServiceOnStartActivity)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQSService, MethodIQSServiceOnStartActivity, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -499,25 +476,27 @@ func (p *QSServiceProxy) StartActivity(
 	tile binder.IBinder,
 	pendingIntent app.PendingIntent,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIQSService, MethodIQSServiceStartActivity)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIQSService+"."+MethodIQSServiceStartActivity, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "Landroid/app/PendingIntent;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIQSService+"."+MethodIQSServiceStartActivity, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceStartActivity, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIQSService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIQSService, MethodIQSServiceStartActivity)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"Landroid/app/PendingIntent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, tile, p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -526,11 +505,10 @@ func (p *QSServiceProxy) StartActivity(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIQSService+"."+MethodIQSServiceStartActivity, _di, _err)
 				}
 			case 0:
@@ -545,13 +523,7 @@ func (p *QSServiceProxy) StartActivity(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQSService, MethodIQSServiceStartActivity)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQSService, MethodIQSServiceStartActivity, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -585,6 +557,14 @@ func (p *QSServiceProxy) StartActivity(
 func (p *QSServiceProxy) IsLocked(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIQSService, MethodIQSServiceIsLocked)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIQSService+"."+MethodIQSServiceIsLocked, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIQSService+"."+MethodIQSServiceIsLocked, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -592,13 +572,18 @@ func (p *QSServiceProxy) IsLocked(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIQSService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQSService, MethodIQSServiceIsLocked)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIQSService, MethodIQSServiceIsLocked, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIQSService+"."+MethodIQSServiceIsLocked, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -629,6 +614,14 @@ func (p *QSServiceProxy) IsLocked(
 func (p *QSServiceProxy) IsSecure(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIQSService, MethodIQSServiceIsSecure)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIQSService+"."+MethodIQSServiceIsSecure, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIQSService+"."+MethodIQSServiceIsSecure, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -636,13 +629,18 @@ func (p *QSServiceProxy) IsSecure(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIQSService)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQSService, MethodIQSServiceIsSecure)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIQSService, MethodIQSServiceIsSecure, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIQSService+"."+MethodIQSServiceIsSecure, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -674,33 +672,35 @@ func (p *QSServiceProxy) StartUnlockAndRun(
 	ctx context.Context,
 	tile binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIQSService, MethodIQSServiceStartUnlockAndRun)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIQSService+"."+MethodIQSServiceStartUnlockAndRun, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIQSService+"."+MethodIQSServiceStartUnlockAndRun, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceStartUnlockAndRun, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIQSService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIQSService, MethodIQSServiceStartUnlockAndRun)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, tile, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIQSService+"."+MethodIQSServiceStartUnlockAndRun, _di, _err)
 				}
 			case 0:
@@ -710,13 +710,7 @@ func (p *QSServiceProxy) StartUnlockAndRun(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQSService, MethodIQSServiceStartUnlockAndRun)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQSService, MethodIQSServiceStartUnlockAndRun, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -751,33 +745,35 @@ func (p *QSServiceProxy) OnDialogHidden(
 	ctx context.Context,
 	tile binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIQSService, MethodIQSServiceOnDialogHidden)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIQSService+"."+MethodIQSServiceOnDialogHidden, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIQSService+"."+MethodIQSServiceOnDialogHidden, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceOnDialogHidden, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIQSService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIQSService, MethodIQSServiceOnDialogHidden)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, tile, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIQSService+"."+MethodIQSServiceOnDialogHidden, _di, _err)
 				}
 			case 0:
@@ -787,13 +783,7 @@ func (p *QSServiceProxy) OnDialogHidden(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQSService, MethodIQSServiceOnDialogHidden)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQSService, MethodIQSServiceOnDialogHidden, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -828,33 +818,35 @@ func (p *QSServiceProxy) OnStartSuccessful(
 	ctx context.Context,
 	tile binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIQSService, MethodIQSServiceOnStartSuccessful)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIQSService+"."+MethodIQSServiceOnStartSuccessful, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIQSService+"."+MethodIQSServiceOnStartSuccessful, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIQSService+"."+MethodIQSServiceOnStartSuccessful, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIQSService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIQSService, MethodIQSServiceOnStartSuccessful)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, tile, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIQSService+"."+MethodIQSServiceOnStartSuccessful, _di, _err)
 				}
 			case 0:
@@ -864,13 +856,7 @@ func (p *QSServiceProxy) OnStartSuccessful(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIQSService, MethodIQSServiceOnStartSuccessful)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIQSService, MethodIQSServiceOnStartSuccessful, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -909,9 +895,51 @@ type QSServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*QSServiceStub)(nil)
+var _ binder.MethodResolver = (*QSServiceStub)(nil)
 
 func (s *QSServiceStub) Descriptor() string {
 	return DescriptorIQSService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*QSServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIQSService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIQSService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIQSServiceGetTile:
+		return binder.MethodMetadata{Code: TransactionIQSServiceGetTile, Signature: []string{"Landroid/os/IBinder;"}}, nil
+	case MethodIQSServiceUpdateQsTile:
+		return binder.MethodMetadata{Code: TransactionIQSServiceUpdateQsTile, Signature: []string{"Landroid/service/quicksettings/Tile;", "Landroid/os/IBinder;"}}, nil
+	case MethodIQSServiceUpdateStatusIcon:
+		return binder.MethodMetadata{Code: TransactionIQSServiceUpdateStatusIcon, Signature: []string{"Landroid/os/IBinder;", "Landroid/graphics/drawable/Icon;", "Ljava/lang/String;"}}, nil
+	case MethodIQSServiceOnShowDialog:
+		return binder.MethodMetadata{Code: TransactionIQSServiceOnShowDialog, Signature: []string{"Landroid/os/IBinder;"}}, nil
+	case MethodIQSServiceOnStartActivity:
+		return binder.MethodMetadata{Code: TransactionIQSServiceOnStartActivity, Signature: []string{"Landroid/os/IBinder;"}}, nil
+	case MethodIQSServiceStartActivity:
+		return binder.MethodMetadata{Code: TransactionIQSServiceStartActivity, Signature: []string{"Landroid/os/IBinder;", "Landroid/app/PendingIntent;"}}, nil
+	case MethodIQSServiceIsLocked:
+		return binder.MethodMetadata{Code: TransactionIQSServiceIsLocked, Signature: []string{}}, nil
+	case MethodIQSServiceIsSecure:
+		return binder.MethodMetadata{Code: TransactionIQSServiceIsSecure, Signature: []string{}}, nil
+	case MethodIQSServiceStartUnlockAndRun:
+		return binder.MethodMetadata{Code: TransactionIQSServiceStartUnlockAndRun, Signature: []string{"Landroid/os/IBinder;"}}, nil
+	case MethodIQSServiceOnDialogHidden:
+		return binder.MethodMetadata{Code: TransactionIQSServiceOnDialogHidden, Signature: []string{"Landroid/os/IBinder;"}}, nil
+	case MethodIQSServiceOnStartSuccessful:
+		return binder.MethodMetadata{Code: TransactionIQSServiceOnStartSuccessful, Signature: []string{"Landroid/os/IBinder;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *QSServiceStub) OnTransaction(

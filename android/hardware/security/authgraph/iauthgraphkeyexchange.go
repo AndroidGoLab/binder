@@ -52,6 +52,14 @@ var _ IAuthGraphKeyExchange = (*AuthGraphKeyExchangeProxy)(nil)
 func (p *AuthGraphKeyExchangeProxy) Create(
 	ctx context.Context,
 ) (_result SessionInitiationInfo, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIAuthGraphKeyExchange, MethodIAuthGraphKeyExchangeCreate, binder.MethodMetadata{Code: TransactionIAuthGraphKeyExchangeCreate, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAuthGraphKeyExchange+"."+MethodIAuthGraphKeyExchangeCreate, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAuthGraphKeyExchange+"."+MethodIAuthGraphKeyExchangeCreate, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -59,13 +67,18 @@ func (p *AuthGraphKeyExchangeProxy) Create(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAuthGraphKeyExchange)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIAuthGraphKeyExchange, MethodIAuthGraphKeyExchangeCreate, TransactionIAuthGraphKeyExchangeCreate)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAuthGraphKeyExchange, MethodIAuthGraphKeyExchangeCreate, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAuthGraphKeyExchange+"."+MethodIAuthGraphKeyExchangeCreate, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -105,6 +118,14 @@ func (p *AuthGraphKeyExchangeProxy) Init(
 	peerNonce []byte,
 	peerVersion int32,
 ) (_result KeInitResult, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIAuthGraphKeyExchange, MethodIAuthGraphKeyExchangeInit, binder.MethodMetadata{Code: TransactionIAuthGraphKeyExchangeInit, Signature: []string{"Landroid/hardware/security/authgraph/PubKey;", "Landroid/hardware/security/authgraph/Identity;", "[B", "I"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAuthGraphKeyExchange+"."+MethodIAuthGraphKeyExchangeInit, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/security/authgraph/PubKey;", "Landroid/hardware/security/authgraph/Identity;", "[B", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAuthGraphKeyExchange+"."+MethodIAuthGraphKeyExchangeInit, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -112,15 +133,7 @@ func (p *AuthGraphKeyExchangeProxy) Init(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAuthGraphKeyExchange)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAuthGraphKeyExchange, MethodIAuthGraphKeyExchangeInit)
-	_compiledDescs := []string{
-		"Landroid/hardware/security/authgraph/PubKey;",
-		"Landroid/hardware/security/authgraph/Identity;",
-		"[B",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := peerPubKey.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -136,11 +149,10 @@ func (p *AuthGraphKeyExchangeProxy) Init(
 		}
 		_data.WriteInt32(peerVersion)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAuthGraphKeyExchange+"."+MethodIAuthGraphKeyExchangeInit, _di, _err)
 				}
 			case 0:
@@ -164,13 +176,7 @@ func (p *AuthGraphKeyExchangeProxy) Init(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIAuthGraphKeyExchange, MethodIAuthGraphKeyExchangeInit, TransactionIAuthGraphKeyExchangeInit)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAuthGraphKeyExchange, MethodIAuthGraphKeyExchangeInit, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -212,6 +218,14 @@ func (p *AuthGraphKeyExchangeProxy) Finish(
 	peerVersion int32,
 	ownKey Key,
 ) (_result SessionInfo, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIAuthGraphKeyExchange, MethodIAuthGraphKeyExchangeFinish, binder.MethodMetadata{Code: TransactionIAuthGraphKeyExchangeFinish, Signature: []string{"Landroid/hardware/security/authgraph/PubKey;", "Landroid/hardware/security/authgraph/Identity;", "Landroid/hardware/security/authgraph/SessionIdSignature;", "[B", "I", "Landroid/hardware/security/authgraph/Key;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAuthGraphKeyExchange+"."+MethodIAuthGraphKeyExchangeFinish, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/security/authgraph/PubKey;", "Landroid/hardware/security/authgraph/Identity;", "Landroid/hardware/security/authgraph/SessionIdSignature;", "[B", "I", "Landroid/hardware/security/authgraph/Key;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAuthGraphKeyExchange+"."+MethodIAuthGraphKeyExchangeFinish, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -219,17 +233,7 @@ func (p *AuthGraphKeyExchangeProxy) Finish(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAuthGraphKeyExchange)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAuthGraphKeyExchange, MethodIAuthGraphKeyExchangeFinish)
-	_compiledDescs := []string{
-		"Landroid/hardware/security/authgraph/PubKey;",
-		"Landroid/hardware/security/authgraph/Identity;",
-		"Landroid/hardware/security/authgraph/SessionIdSignature;",
-		"[B",
-		"I",
-		"Landroid/hardware/security/authgraph/Key;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := peerPubKey.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -253,11 +257,10 @@ func (p *AuthGraphKeyExchangeProxy) Finish(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAuthGraphKeyExchange+"."+MethodIAuthGraphKeyExchangeFinish, _di, _err)
 				}
 			case 0:
@@ -291,13 +294,7 @@ func (p *AuthGraphKeyExchangeProxy) Finish(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIAuthGraphKeyExchange, MethodIAuthGraphKeyExchangeFinish, TransactionIAuthGraphKeyExchangeFinish)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAuthGraphKeyExchange, MethodIAuthGraphKeyExchangeFinish, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -335,6 +332,14 @@ func (p *AuthGraphKeyExchangeProxy) AuthenticationComplete(
 	peerSignature SessionIdSignature,
 	sharedKeys []Arc,
 ) (_result []Arc, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIAuthGraphKeyExchange, MethodIAuthGraphKeyExchangeAuthenticationComplete, binder.MethodMetadata{Code: TransactionIAuthGraphKeyExchangeAuthenticationComplete, Signature: []string{"Landroid/hardware/security/authgraph/SessionIdSignature;", "[Landroid/hardware/security/authgraph/Arc;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIAuthGraphKeyExchange+"."+MethodIAuthGraphKeyExchangeAuthenticationComplete, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/security/authgraph/SessionIdSignature;", "[Landroid/hardware/security/authgraph/Arc;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIAuthGraphKeyExchange+"."+MethodIAuthGraphKeyExchangeAuthenticationComplete, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -342,13 +347,7 @@ func (p *AuthGraphKeyExchangeProxy) AuthenticationComplete(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAuthGraphKeyExchange)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAuthGraphKeyExchange, MethodIAuthGraphKeyExchangeAuthenticationComplete)
-	_compiledDescs := []string{
-		"Landroid/hardware/security/authgraph/SessionIdSignature;",
-		"[Landroid/hardware/security/authgraph/Arc;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := peerSignature.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -363,11 +362,10 @@ func (p *AuthGraphKeyExchangeProxy) AuthenticationComplete(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIAuthGraphKeyExchange+"."+MethodIAuthGraphKeyExchangeAuthenticationComplete, _di, _err)
 				}
 			case 0:
@@ -388,13 +386,7 @@ func (p *AuthGraphKeyExchangeProxy) AuthenticationComplete(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIAuthGraphKeyExchange, MethodIAuthGraphKeyExchangeAuthenticationComplete, TransactionIAuthGraphKeyExchangeAuthenticationComplete)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIAuthGraphKeyExchange, MethodIAuthGraphKeyExchangeAuthenticationComplete, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -448,9 +440,37 @@ type AuthGraphKeyExchangeStub struct {
 }
 
 var _ binder.TransactionReceiver = (*AuthGraphKeyExchangeStub)(nil)
+var _ binder.MethodResolver = (*AuthGraphKeyExchangeStub)(nil)
 
 func (s *AuthGraphKeyExchangeStub) Descriptor() string {
 	return DescriptorIAuthGraphKeyExchange
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*AuthGraphKeyExchangeStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIAuthGraphKeyExchange {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIAuthGraphKeyExchange, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIAuthGraphKeyExchangeCreate:
+		return binder.MethodMetadata{Code: TransactionIAuthGraphKeyExchangeCreate, Signature: []string{}}, nil
+	case MethodIAuthGraphKeyExchangeInit:
+		return binder.MethodMetadata{Code: TransactionIAuthGraphKeyExchangeInit, Signature: []string{"Landroid/hardware/security/authgraph/PubKey;", "Landroid/hardware/security/authgraph/Identity;", "[B", "I"}}, nil
+	case MethodIAuthGraphKeyExchangeFinish:
+		return binder.MethodMetadata{Code: TransactionIAuthGraphKeyExchangeFinish, Signature: []string{"Landroid/hardware/security/authgraph/PubKey;", "Landroid/hardware/security/authgraph/Identity;", "Landroid/hardware/security/authgraph/SessionIdSignature;", "[B", "I", "Landroid/hardware/security/authgraph/Key;"}}, nil
+	case MethodIAuthGraphKeyExchangeAuthenticationComplete:
+		return binder.MethodMetadata{Code: TransactionIAuthGraphKeyExchangeAuthenticationComplete, Signature: []string{"Landroid/hardware/security/authgraph/SessionIdSignature;", "[Landroid/hardware/security/authgraph/Arc;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *AuthGraphKeyExchangeStub) OnTransaction(

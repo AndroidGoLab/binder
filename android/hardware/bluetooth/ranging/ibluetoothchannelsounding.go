@@ -52,6 +52,14 @@ var _ IBluetoothChannelSounding = (*BluetoothChannelSoundingProxy)(nil)
 func (p *BluetoothChannelSoundingProxy) GetVendorSpecificData(
 	ctx context.Context,
 ) (_result []VendorSpecificData, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBluetoothChannelSounding, MethodIBluetoothChannelSoundingGetVendorSpecificData, binder.MethodMetadata{Code: TransactionIBluetoothChannelSoundingGetVendorSpecificData, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetVendorSpecificData, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetVendorSpecificData, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -59,13 +67,18 @@ func (p *BluetoothChannelSoundingProxy) GetVendorSpecificData(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothChannelSounding)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothChannelSounding, MethodIBluetoothChannelSoundingGetVendorSpecificData, TransactionIBluetoothChannelSoundingGetVendorSpecificData)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothChannelSounding, MethodIBluetoothChannelSoundingGetVendorSpecificData, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetVendorSpecificData, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -114,6 +127,14 @@ func (p *BluetoothChannelSoundingProxy) GetVendorSpecificData(
 func (p *BluetoothChannelSoundingProxy) GetSupportedSessionTypes(
 	ctx context.Context,
 ) (_result []SessionType, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBluetoothChannelSounding, MethodIBluetoothChannelSoundingGetSupportedSessionTypes, binder.MethodMetadata{Code: TransactionIBluetoothChannelSoundingGetSupportedSessionTypes, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetSupportedSessionTypes, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetSupportedSessionTypes, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -121,13 +142,18 @@ func (p *BluetoothChannelSoundingProxy) GetSupportedSessionTypes(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothChannelSounding)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothChannelSounding, MethodIBluetoothChannelSoundingGetSupportedSessionTypes, TransactionIBluetoothChannelSoundingGetSupportedSessionTypes)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothChannelSounding, MethodIBluetoothChannelSoundingGetSupportedSessionTypes, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetSupportedSessionTypes, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -172,6 +198,14 @@ func (p *BluetoothChannelSoundingProxy) GetSupportedSessionTypes(
 func (p *BluetoothChannelSoundingProxy) GetMaxSupportedCsSecurityLevel(
 	ctx context.Context,
 ) (_result CsSecurityLevel, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBluetoothChannelSounding, MethodIBluetoothChannelSoundingGetMaxSupportedCsSecurityLevel, binder.MethodMetadata{Code: TransactionIBluetoothChannelSoundingGetMaxSupportedCsSecurityLevel, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetMaxSupportedCsSecurityLevel, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetMaxSupportedCsSecurityLevel, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -179,13 +213,18 @@ func (p *BluetoothChannelSoundingProxy) GetMaxSupportedCsSecurityLevel(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothChannelSounding)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothChannelSounding, MethodIBluetoothChannelSoundingGetMaxSupportedCsSecurityLevel, TransactionIBluetoothChannelSoundingGetMaxSupportedCsSecurityLevel)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothChannelSounding, MethodIBluetoothChannelSoundingGetMaxSupportedCsSecurityLevel, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingGetMaxSupportedCsSecurityLevel, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -219,25 +258,27 @@ func (p *BluetoothChannelSoundingProxy) OpenSession(
 	params BluetoothChannelSoundingParameters,
 	callback IBluetoothChannelSoundingSessionCallback,
 ) (_result IBluetoothChannelSoundingSession, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBluetoothChannelSounding, MethodIBluetoothChannelSoundingOpenSession, binder.MethodMetadata{Code: TransactionIBluetoothChannelSoundingOpenSession, Signature: []string{"Landroid/hardware/bluetooth/ranging/BluetoothChannelSoundingParameters;", "Landroid/hardware/bluetooth/ranging/IBluetoothChannelSoundingSessionCallback;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingOpenSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/bluetooth/ranging/BluetoothChannelSoundingParameters;", "Landroid/hardware/bluetooth/ranging/IBluetoothChannelSoundingSessionCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingOpenSession, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingOpenSession, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIBluetoothChannelSounding)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothChannelSounding, MethodIBluetoothChannelSoundingOpenSession)
-	_compiledDescs := []string{
-		"Landroid/hardware/bluetooth/ranging/BluetoothChannelSoundingParameters;",
-		"Landroid/hardware/bluetooth/ranging/IBluetoothChannelSoundingSessionCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := params.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -246,11 +287,10 @@ func (p *BluetoothChannelSoundingProxy) OpenSession(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothChannelSounding+"."+MethodIBluetoothChannelSoundingOpenSession, _di, _err)
 				}
 			case 0:
@@ -265,13 +305,7 @@ func (p *BluetoothChannelSoundingProxy) OpenSession(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothChannelSounding, MethodIBluetoothChannelSoundingOpenSession, TransactionIBluetoothChannelSoundingOpenSession)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothChannelSounding, MethodIBluetoothChannelSoundingOpenSession, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -318,9 +352,37 @@ type BluetoothChannelSoundingStub struct {
 }
 
 var _ binder.TransactionReceiver = (*BluetoothChannelSoundingStub)(nil)
+var _ binder.MethodResolver = (*BluetoothChannelSoundingStub)(nil)
 
 func (s *BluetoothChannelSoundingStub) Descriptor() string {
 	return DescriptorIBluetoothChannelSounding
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*BluetoothChannelSoundingStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIBluetoothChannelSounding {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIBluetoothChannelSounding, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIBluetoothChannelSoundingGetVendorSpecificData:
+		return binder.MethodMetadata{Code: TransactionIBluetoothChannelSoundingGetVendorSpecificData, Signature: []string{}}, nil
+	case MethodIBluetoothChannelSoundingGetSupportedSessionTypes:
+		return binder.MethodMetadata{Code: TransactionIBluetoothChannelSoundingGetSupportedSessionTypes, Signature: []string{}}, nil
+	case MethodIBluetoothChannelSoundingGetMaxSupportedCsSecurityLevel:
+		return binder.MethodMetadata{Code: TransactionIBluetoothChannelSoundingGetMaxSupportedCsSecurityLevel, Signature: []string{}}, nil
+	case MethodIBluetoothChannelSoundingOpenSession:
+		return binder.MethodMetadata{Code: TransactionIBluetoothChannelSoundingOpenSession, Signature: []string{"Landroid/hardware/bluetooth/ranging/BluetoothChannelSoundingParameters;", "Landroid/hardware/bluetooth/ranging/IBluetoothChannelSoundingSessionCallback;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *BluetoothChannelSoundingStub) OnTransaction(

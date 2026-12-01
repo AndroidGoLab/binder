@@ -45,6 +45,14 @@ func (p *SipDialogStateCallbackProxy) OnActiveSipDialogsChanged(
 	ctx context.Context,
 	dialogs []ims.SipDialogState,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISipDialogStateCallback, MethodISipDialogStateCallbackOnActiveSipDialogsChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISipDialogStateCallback+"."+MethodISipDialogStateCallbackOnActiveSipDialogsChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISipDialogStateCallback+"."+MethodISipDialogStateCallbackOnActiveSipDialogsChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -52,12 +60,7 @@ func (p *SipDialogStateCallbackProxy) OnActiveSipDialogsChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISipDialogStateCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISipDialogStateCallback, MethodISipDialogStateCallbackOnActiveSipDialogsChanged)
-	_compiledDescs := []string{
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if dialogs == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -70,11 +73,10 @@ func (p *SipDialogStateCallbackProxy) OnActiveSipDialogsChanged(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISipDialogStateCallback+"."+MethodISipDialogStateCallbackOnActiveSipDialogsChanged, _di, _err)
 				}
 			case 0:
@@ -92,13 +94,7 @@ func (p *SipDialogStateCallbackProxy) OnActiveSipDialogsChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISipDialogStateCallback, MethodISipDialogStateCallbackOnActiveSipDialogsChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISipDialogStateCallback, MethodISipDialogStateCallbackOnActiveSipDialogsChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -118,9 +114,31 @@ type SipDialogStateCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SipDialogStateCallbackStub)(nil)
+var _ binder.MethodResolver = (*SipDialogStateCallbackStub)(nil)
 
 func (s *SipDialogStateCallbackStub) Descriptor() string {
 	return DescriptorISipDialogStateCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SipDialogStateCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISipDialogStateCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISipDialogStateCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISipDialogStateCallbackOnActiveSipDialogsChanged:
+		return binder.MethodMetadata{Code: TransactionISipDialogStateCallbackOnActiveSipDialogsChanged, Signature: []string{"Ljava/util/List;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SipDialogStateCallbackStub) OnTransaction(

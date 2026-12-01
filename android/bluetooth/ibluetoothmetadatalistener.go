@@ -46,6 +46,14 @@ func (p *BluetoothMetadataListenerProxy) OnMetadataChanged(
 	key int32,
 	value []byte,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBluetoothMetadataListener, MethodIBluetoothMetadataListenerOnMetadataChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBluetoothMetadataListener+"."+MethodIBluetoothMetadataListenerOnMetadataChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/bluetooth/BluetoothDevice;", "I", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBluetoothMetadataListener+"."+MethodIBluetoothMetadataListenerOnMetadataChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -53,14 +61,7 @@ func (p *BluetoothMetadataListenerProxy) OnMetadataChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothMetadataListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothMetadataListener, MethodIBluetoothMetadataListenerOnMetadataChanged)
-	_compiledDescs := []string{
-		"Landroid/bluetooth/BluetoothDevice;",
-		"I",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := devices.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -68,11 +69,10 @@ func (p *BluetoothMetadataListenerProxy) OnMetadataChanged(
 		_data.WriteInt32(key)
 		_data.WriteByteArray(value)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothMetadataListener+"."+MethodIBluetoothMetadataListenerOnMetadataChanged, _di, _err)
 				}
 			case 0:
@@ -87,13 +87,7 @@ func (p *BluetoothMetadataListenerProxy) OnMetadataChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBluetoothMetadataListener, MethodIBluetoothMetadataListenerOnMetadataChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothMetadataListener, MethodIBluetoothMetadataListenerOnMetadataChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -113,9 +107,31 @@ type BluetoothMetadataListenerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*BluetoothMetadataListenerStub)(nil)
+var _ binder.MethodResolver = (*BluetoothMetadataListenerStub)(nil)
 
 func (s *BluetoothMetadataListenerStub) Descriptor() string {
 	return DescriptorIBluetoothMetadataListener
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*BluetoothMetadataListenerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIBluetoothMetadataListener {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIBluetoothMetadataListener, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIBluetoothMetadataListenerOnMetadataChanged:
+		return binder.MethodMetadata{Code: TransactionIBluetoothMetadataListenerOnMetadataChanged, Signature: []string{"Landroid/bluetooth/BluetoothDevice;", "I", "[B"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *BluetoothMetadataListenerStub) OnTransaction(

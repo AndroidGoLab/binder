@@ -48,6 +48,14 @@ func (p *ListFeaturesCallbackProxy) OnSuccess(
 	ctx context.Context,
 	result []Feature,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIListFeaturesCallback, MethodIListFeaturesCallbackOnSuccess)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIListFeaturesCallback+"."+MethodIListFeaturesCallbackOnSuccess, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIListFeaturesCallback+"."+MethodIListFeaturesCallbackOnSuccess, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -55,12 +63,7 @@ func (p *ListFeaturesCallbackProxy) OnSuccess(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIListFeaturesCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIListFeaturesCallback, MethodIListFeaturesCallbackOnSuccess)
-	_compiledDescs := []string{
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if result == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -73,11 +76,10 @@ func (p *ListFeaturesCallbackProxy) OnSuccess(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIListFeaturesCallback+"."+MethodIListFeaturesCallbackOnSuccess, _di, _err)
 				}
 			case 0:
@@ -95,13 +97,7 @@ func (p *ListFeaturesCallbackProxy) OnSuccess(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIListFeaturesCallback, MethodIListFeaturesCallbackOnSuccess)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIListFeaturesCallback, MethodIListFeaturesCallbackOnSuccess, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -130,6 +126,14 @@ func (p *ListFeaturesCallbackProxy) OnFailure(
 	errorMessage string,
 	errorParams os.PersistableBundle,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIListFeaturesCallback, MethodIListFeaturesCallbackOnFailure)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIListFeaturesCallback+"."+MethodIListFeaturesCallbackOnFailure, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;", "Landroid/os/PersistableBundle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIListFeaturesCallback+"."+MethodIListFeaturesCallbackOnFailure, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -137,14 +141,7 @@ func (p *ListFeaturesCallbackProxy) OnFailure(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIListFeaturesCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIListFeaturesCallback, MethodIListFeaturesCallbackOnFailure)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-		"Landroid/os/PersistableBundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(errorCode)
 		_data.WriteString16(errorMessage)
 		_data.WriteInt32(1)
@@ -152,11 +149,10 @@ func (p *ListFeaturesCallbackProxy) OnFailure(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIListFeaturesCallback+"."+MethodIListFeaturesCallbackOnFailure, _di, _err)
 				}
 			case 0:
@@ -171,13 +167,7 @@ func (p *ListFeaturesCallbackProxy) OnFailure(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIListFeaturesCallback, MethodIListFeaturesCallbackOnFailure)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIListFeaturesCallback, MethodIListFeaturesCallbackOnFailure, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -208,9 +198,33 @@ type ListFeaturesCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ListFeaturesCallbackStub)(nil)
+var _ binder.MethodResolver = (*ListFeaturesCallbackStub)(nil)
 
 func (s *ListFeaturesCallbackStub) Descriptor() string {
 	return DescriptorIListFeaturesCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ListFeaturesCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIListFeaturesCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIListFeaturesCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIListFeaturesCallbackOnSuccess:
+		return binder.MethodMetadata{Code: TransactionIListFeaturesCallbackOnSuccess, Signature: []string{"Ljava/util/List;"}}, nil
+	case MethodIListFeaturesCallbackOnFailure:
+		return binder.MethodMetadata{Code: TransactionIListFeaturesCallbackOnFailure, Signature: []string{"I", "Ljava/lang/String;", "Landroid/os/PersistableBundle;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ListFeaturesCallbackStub) OnTransaction(

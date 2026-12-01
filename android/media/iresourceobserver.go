@@ -47,6 +47,14 @@ func (p *ResourceObserverProxy) OnStatusChanged(
 	pid int32,
 	observables []MediaObservableParcel,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIResourceObserver, MethodIResourceObserverOnStatusChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIResourceObserver+"."+MethodIResourceObserverOnStatusChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J", "I", "I", "[Landroid/media/MediaObservableParcel;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIResourceObserver+"."+MethodIResourceObserverOnStatusChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -54,15 +62,7 @@ func (p *ResourceObserverProxy) OnStatusChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIResourceObserver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIResourceObserver, MethodIResourceObserverOnStatusChanged)
-	_compiledDescs := []string{
-		"J",
-		"I",
-		"I",
-		"[Landroid/media/MediaObservableParcel;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(int64(event))
 		_data.WriteInt32(uid)
 		_data.WriteInt32(pid)
@@ -76,11 +76,10 @@ func (p *ResourceObserverProxy) OnStatusChanged(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIResourceObserver+"."+MethodIResourceObserverOnStatusChanged, _di, _err)
 				}
 			case 0:
@@ -102,13 +101,7 @@ func (p *ResourceObserverProxy) OnStatusChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIResourceObserver, MethodIResourceObserverOnStatusChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIResourceObserver, MethodIResourceObserverOnStatusChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -128,9 +121,31 @@ type ResourceObserverStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ResourceObserverStub)(nil)
+var _ binder.MethodResolver = (*ResourceObserverStub)(nil)
 
 func (s *ResourceObserverStub) Descriptor() string {
 	return DescriptorIResourceObserver
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ResourceObserverStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIResourceObserver {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIResourceObserver, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIResourceObserverOnStatusChanged:
+		return binder.MethodMetadata{Code: TransactionIResourceObserverOnStatusChanged, Signature: []string{"J", "I", "I", "[Landroid/media/MediaObservableParcel;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ResourceObserverStub) OnTransaction(

@@ -49,6 +49,15 @@ func (p *ContentObserverProxy) OnChange(
 	selfUpdate bool,
 	uri net.Uri,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentObserver, MethodIContentObserverOnChange)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIContentObserver+"."+MethodIContentObserverOnChange, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "Landroid/net/Uri;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIContentObserver+"."+MethodIContentObserverOnChange, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -56,20 +65,12 @@ func (p *ContentObserverProxy) OnChange(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentObserver+"."+MethodIContentObserverOnChange, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIContentObserver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentObserver, MethodIContentObserverOnChange)
-	_compiledDescs := []string{
-		"Z",
-		"Landroid/net/Uri;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(selfUpdate)
 		_data.WriteInt32(1)
 		if _err := uri.MarshalParcel(ctx, _data); _err != nil {
@@ -77,11 +78,10 @@ func (p *ContentObserverProxy) OnChange(
 		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentObserver+"."+MethodIContentObserverOnChange, _di, _err)
 				}
 			case 0:
@@ -96,13 +96,7 @@ func (p *ContentObserverProxy) OnChange(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentObserver, MethodIContentObserverOnChange)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentObserver, MethodIContentObserverOnChange, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -120,6 +114,15 @@ func (p *ContentObserverProxy) OnChangeEtc(
 	uri []net.Uri,
 	flags int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIContentObserver, MethodIContentObserverOnChangeEtc)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIContentObserver+"."+MethodIContentObserverOnChangeEtc, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z", "[Landroid/net/Uri;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIContentObserver+"."+MethodIContentObserverOnChangeEtc, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -127,21 +130,12 @@ func (p *ContentObserverProxy) OnChangeEtc(
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIContentObserver+"."+MethodIContentObserverOnChangeEtc, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIContentObserver)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentObserver, MethodIContentObserverOnChangeEtc)
-	_compiledDescs := []string{
-		"Z",
-		"[Landroid/net/Uri;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(selfUpdate)
 		if uri == nil {
 			_data.WriteInt32(-1)
@@ -157,11 +151,10 @@ func (p *ContentObserverProxy) OnChangeEtc(
 		_data.WriteInt32(flags)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIContentObserver+"."+MethodIContentObserverOnChangeEtc, _di, _err)
 				}
 			case 0:
@@ -185,13 +178,7 @@ func (p *ContentObserverProxy) OnChangeEtc(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIContentObserver, MethodIContentObserverOnChangeEtc)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIContentObserver, MethodIContentObserverOnChangeEtc, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -211,9 +198,33 @@ type ContentObserverStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ContentObserverStub)(nil)
+var _ binder.MethodResolver = (*ContentObserverStub)(nil)
 
 func (s *ContentObserverStub) Descriptor() string {
 	return DescriptorIContentObserver
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ContentObserverStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIContentObserver {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIContentObserver, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIContentObserverOnChange:
+		return binder.MethodMetadata{Code: TransactionIContentObserverOnChange, Signature: []string{"Z", "Landroid/net/Uri;", "I"}}, nil
+	case MethodIContentObserverOnChangeEtc:
+		return binder.MethodMetadata{Code: TransactionIContentObserverOnChangeEtc, Signature: []string{"Z", "[Landroid/net/Uri;", "I", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ContentObserverStub) OnTransaction(

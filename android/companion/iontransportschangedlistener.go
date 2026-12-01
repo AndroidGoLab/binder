@@ -44,6 +44,14 @@ func (p *OnTransportsChangedListenerProxy) OnTransportsChanged(
 	ctx context.Context,
 	associations []AssociationInfo,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOnTransportsChangedListener, MethodIOnTransportsChangedListenerOnTransportsChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOnTransportsChangedListener+"."+MethodIOnTransportsChangedListenerOnTransportsChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOnTransportsChangedListener+"."+MethodIOnTransportsChangedListenerOnTransportsChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -51,12 +59,7 @@ func (p *OnTransportsChangedListenerProxy) OnTransportsChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOnTransportsChangedListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnTransportsChangedListener, MethodIOnTransportsChangedListenerOnTransportsChanged)
-	_compiledDescs := []string{
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if associations == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -69,11 +72,10 @@ func (p *OnTransportsChangedListenerProxy) OnTransportsChanged(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOnTransportsChangedListener+"."+MethodIOnTransportsChangedListenerOnTransportsChanged, _di, _err)
 				}
 			case 0:
@@ -91,13 +93,7 @@ func (p *OnTransportsChangedListenerProxy) OnTransportsChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOnTransportsChangedListener, MethodIOnTransportsChangedListenerOnTransportsChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOnTransportsChangedListener, MethodIOnTransportsChangedListenerOnTransportsChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -117,9 +113,31 @@ type OnTransportsChangedListenerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*OnTransportsChangedListenerStub)(nil)
+var _ binder.MethodResolver = (*OnTransportsChangedListenerStub)(nil)
 
 func (s *OnTransportsChangedListenerStub) Descriptor() string {
 	return DescriptorIOnTransportsChangedListener
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*OnTransportsChangedListenerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIOnTransportsChangedListener {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIOnTransportsChangedListener, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIOnTransportsChangedListenerOnTransportsChanged:
+		return binder.MethodMetadata{Code: TransactionIOnTransportsChangedListenerOnTransportsChanged, Signature: []string{"Ljava/util/List;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *OnTransportsChangedListenerStub) OnTransaction(

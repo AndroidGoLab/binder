@@ -58,6 +58,14 @@ var _ ISecureElementSession = (*SecureElementSessionProxy)(nil)
 func (p *SecureElementSessionProxy) GetAtr(
 	ctx context.Context,
 ) (_result []byte, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISecureElementSession, MethodISecureElementSessionGetAtr, binder.MethodMetadata{Code: TransactionISecureElementSessionGetAtr, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISecureElementSession+"."+MethodISecureElementSessionGetAtr, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISecureElementSession+"."+MethodISecureElementSessionGetAtr, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -65,13 +73,18 @@ func (p *SecureElementSessionProxy) GetAtr(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISecureElementSession)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecureElementSession, MethodISecureElementSessionGetAtr, TransactionISecureElementSessionGetAtr)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementSession, MethodISecureElementSessionGetAtr, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISecureElementSession+"."+MethodISecureElementSessionGetAtr, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -102,6 +115,14 @@ func (p *SecureElementSessionProxy) GetAtr(
 func (p *SecureElementSessionProxy) Close(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISecureElementSession, MethodISecureElementSessionClose, binder.MethodMetadata{Code: TransactionISecureElementSessionClose, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISecureElementSession+"."+MethodISecureElementSessionClose, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISecureElementSession+"."+MethodISecureElementSessionClose, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -109,13 +130,18 @@ func (p *SecureElementSessionProxy) Close(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISecureElementSession)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecureElementSession, MethodISecureElementSessionClose, TransactionISecureElementSessionClose)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementSession, MethodISecureElementSessionClose, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISecureElementSession+"."+MethodISecureElementSessionClose, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -141,6 +167,14 @@ func (p *SecureElementSessionProxy) Close(
 func (p *SecureElementSessionProxy) CloseChannels(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISecureElementSession, MethodISecureElementSessionCloseChannels, binder.MethodMetadata{Code: TransactionISecureElementSessionCloseChannels, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISecureElementSession+"."+MethodISecureElementSessionCloseChannels, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISecureElementSession+"."+MethodISecureElementSessionCloseChannels, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -148,13 +182,18 @@ func (p *SecureElementSessionProxy) CloseChannels(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISecureElementSession)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecureElementSession, MethodISecureElementSessionCloseChannels, TransactionISecureElementSessionCloseChannels)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementSession, MethodISecureElementSessionCloseChannels, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISecureElementSession+"."+MethodISecureElementSessionCloseChannels, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -180,6 +219,14 @@ func (p *SecureElementSessionProxy) CloseChannels(
 func (p *SecureElementSessionProxy) IsClosed(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISecureElementSession, MethodISecureElementSessionIsClosed, binder.MethodMetadata{Code: TransactionISecureElementSessionIsClosed, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISecureElementSession+"."+MethodISecureElementSessionIsClosed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISecureElementSession+"."+MethodISecureElementSessionIsClosed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -187,13 +234,18 @@ func (p *SecureElementSessionProxy) IsClosed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISecureElementSession)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecureElementSession, MethodISecureElementSessionIsClosed, TransactionISecureElementSessionIsClosed)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementSession, MethodISecureElementSessionIsClosed, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISecureElementSession+"."+MethodISecureElementSessionIsClosed, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -227,26 +279,27 @@ func (p *SecureElementSessionProxy) OpenBasicChannel(
 	p2 byte,
 	listener ISecureElementListener,
 ) (_result ISecureElementChannel, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISecureElementSession, MethodISecureElementSessionOpenBasicChannel, binder.MethodMetadata{Code: TransactionISecureElementSessionOpenBasicChannel, Signature: []string{"[B", "B", "Landroid/se/omapi/ISecureElementListener;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISecureElementSession+"."+MethodISecureElementSessionOpenBasicChannel, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "B", "Landroid/se/omapi/ISecureElementListener;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISecureElementSession+"."+MethodISecureElementSessionOpenBasicChannel, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementSession+"."+MethodISecureElementSessionOpenBasicChannel, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISecureElementSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISecureElementSession, MethodISecureElementSessionOpenBasicChannel)
-	_compiledDescs := []string{
-		"[B",
-		"B",
-		"Landroid/se/omapi/ISecureElementListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if aid == nil {
 			_data.WriteInt32(0)
 		} else {
@@ -257,11 +310,10 @@ func (p *SecureElementSessionProxy) OpenBasicChannel(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISecureElementSession+"."+MethodISecureElementSessionOpenBasicChannel, _di, _err)
 				}
 			case 0:
@@ -279,13 +331,7 @@ func (p *SecureElementSessionProxy) OpenBasicChannel(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecureElementSession, MethodISecureElementSessionOpenBasicChannel, TransactionISecureElementSessionOpenBasicChannel)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementSession, MethodISecureElementSessionOpenBasicChannel, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -330,26 +376,27 @@ func (p *SecureElementSessionProxy) OpenLogicalChannel(
 	p2 byte,
 	listener ISecureElementListener,
 ) (_result ISecureElementChannel, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISecureElementSession, MethodISecureElementSessionOpenLogicalChannel, binder.MethodMetadata{Code: TransactionISecureElementSessionOpenLogicalChannel, Signature: []string{"[B", "B", "Landroid/se/omapi/ISecureElementListener;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISecureElementSession+"."+MethodISecureElementSessionOpenLogicalChannel, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "B", "Landroid/se/omapi/ISecureElementListener;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISecureElementSession+"."+MethodISecureElementSessionOpenLogicalChannel, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISecureElementSession+"."+MethodISecureElementSessionOpenLogicalChannel, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISecureElementSession)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISecureElementSession, MethodISecureElementSessionOpenLogicalChannel)
-	_compiledDescs := []string{
-		"[B",
-		"B",
-		"Landroid/se/omapi/ISecureElementListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if aid == nil {
 			_data.WriteInt32(0)
 		} else {
@@ -360,11 +407,10 @@ func (p *SecureElementSessionProxy) OpenLogicalChannel(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISecureElementSession+"."+MethodISecureElementSessionOpenLogicalChannel, _di, _err)
 				}
 			case 0:
@@ -382,13 +428,7 @@ func (p *SecureElementSessionProxy) OpenLogicalChannel(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecureElementSession, MethodISecureElementSessionOpenLogicalChannel, TransactionISecureElementSessionOpenLogicalChannel)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementSession, MethodISecureElementSessionOpenLogicalChannel, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -435,9 +475,41 @@ type SecureElementSessionStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SecureElementSessionStub)(nil)
+var _ binder.MethodResolver = (*SecureElementSessionStub)(nil)
 
 func (s *SecureElementSessionStub) Descriptor() string {
 	return DescriptorISecureElementSession
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SecureElementSessionStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISecureElementSession {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISecureElementSession, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISecureElementSessionGetAtr:
+		return binder.MethodMetadata{Code: TransactionISecureElementSessionGetAtr, Signature: []string{}}, nil
+	case MethodISecureElementSessionClose:
+		return binder.MethodMetadata{Code: TransactionISecureElementSessionClose, Signature: []string{}}, nil
+	case MethodISecureElementSessionCloseChannels:
+		return binder.MethodMetadata{Code: TransactionISecureElementSessionCloseChannels, Signature: []string{}}, nil
+	case MethodISecureElementSessionIsClosed:
+		return binder.MethodMetadata{Code: TransactionISecureElementSessionIsClosed, Signature: []string{}}, nil
+	case MethodISecureElementSessionOpenBasicChannel:
+		return binder.MethodMetadata{Code: TransactionISecureElementSessionOpenBasicChannel, Signature: []string{"[B", "B", "Landroid/se/omapi/ISecureElementListener;"}}, nil
+	case MethodISecureElementSessionOpenLogicalChannel:
+		return binder.MethodMetadata{Code: TransactionISecureElementSessionOpenLogicalChannel, Signature: []string{"[B", "B", "Landroid/se/omapi/ISecureElementListener;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SecureElementSessionStub) OnTransaction(

@@ -72,26 +72,27 @@ func (p *PredictionManagerProxy) CreatePredictionSession(
 	sessionId AppPredictionSessionId,
 	token binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPredictionManager, MethodIPredictionManagerCreatePredictionSession)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPredictionManager+"."+MethodIPredictionManagerCreatePredictionSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/prediction/AppPredictionContext;", "Landroid/app/prediction/AppPredictionSessionId;", "Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPredictionManager+"."+MethodIPredictionManagerCreatePredictionSession, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionManager+"."+MethodIPredictionManagerCreatePredictionSession, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPredictionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPredictionManager, MethodIPredictionManagerCreatePredictionSession)
-	_compiledDescs := []string{
-		"Landroid/app/prediction/AppPredictionContext;",
-		"Landroid/app/prediction/AppPredictionSessionId;",
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := context_.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -104,11 +105,10 @@ func (p *PredictionManagerProxy) CreatePredictionSession(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPredictionManager+"."+MethodIPredictionManagerCreatePredictionSession, _di, _err)
 				}
 			case 0:
@@ -128,13 +128,7 @@ func (p *PredictionManagerProxy) CreatePredictionSession(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPredictionManager, MethodIPredictionManagerCreatePredictionSession)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPredictionManager, MethodIPredictionManagerCreatePredictionSession, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -170,6 +164,14 @@ func (p *PredictionManagerProxy) NotifyAppTargetEvent(
 	sessionId AppPredictionSessionId,
 	event AppTargetEvent,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPredictionManager, MethodIPredictionManagerNotifyAppTargetEvent)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPredictionManager+"."+MethodIPredictionManagerNotifyAppTargetEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/prediction/AppPredictionSessionId;", "Landroid/app/prediction/AppTargetEvent;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPredictionManager+"."+MethodIPredictionManagerNotifyAppTargetEvent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -177,13 +179,7 @@ func (p *PredictionManagerProxy) NotifyAppTargetEvent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPredictionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPredictionManager, MethodIPredictionManagerNotifyAppTargetEvent)
-	_compiledDescs := []string{
-		"Landroid/app/prediction/AppPredictionSessionId;",
-		"Landroid/app/prediction/AppTargetEvent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -193,11 +189,10 @@ func (p *PredictionManagerProxy) NotifyAppTargetEvent(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPredictionManager+"."+MethodIPredictionManagerNotifyAppTargetEvent, _di, _err)
 				}
 			case 0:
@@ -213,13 +208,7 @@ func (p *PredictionManagerProxy) NotifyAppTargetEvent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPredictionManager, MethodIPredictionManagerNotifyAppTargetEvent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPredictionManager, MethodIPredictionManagerNotifyAppTargetEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -248,6 +237,14 @@ func (p *PredictionManagerProxy) NotifyLaunchLocationShown(
 	launchLocation string,
 	targetIds pm.ParceledListSlice,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPredictionManager, MethodIPredictionManagerNotifyLaunchLocationShown)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPredictionManager+"."+MethodIPredictionManagerNotifyLaunchLocationShown, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/prediction/AppPredictionSessionId;", "Ljava/lang/String;", "Landroid/content/pm/ParceledListSlice;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPredictionManager+"."+MethodIPredictionManagerNotifyLaunchLocationShown, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -255,14 +252,7 @@ func (p *PredictionManagerProxy) NotifyLaunchLocationShown(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPredictionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPredictionManager, MethodIPredictionManagerNotifyLaunchLocationShown)
-	_compiledDescs := []string{
-		"Landroid/app/prediction/AppPredictionSessionId;",
-		"Ljava/lang/String;",
-		"Landroid/content/pm/ParceledListSlice;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -273,11 +263,10 @@ func (p *PredictionManagerProxy) NotifyLaunchLocationShown(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPredictionManager+"."+MethodIPredictionManagerNotifyLaunchLocationShown, _di, _err)
 				}
 			case 0:
@@ -295,13 +284,7 @@ func (p *PredictionManagerProxy) NotifyLaunchLocationShown(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPredictionManager, MethodIPredictionManagerNotifyLaunchLocationShown)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPredictionManager, MethodIPredictionManagerNotifyLaunchLocationShown, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -330,26 +313,27 @@ func (p *PredictionManagerProxy) SortAppTargets(
 	targets pm.ParceledListSlice,
 	callback IPredictionCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPredictionManager, MethodIPredictionManagerSortAppTargets)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPredictionManager+"."+MethodIPredictionManagerSortAppTargets, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/prediction/AppPredictionSessionId;", "Landroid/content/pm/ParceledListSlice;", "Landroid/app/prediction/IPredictionCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPredictionManager+"."+MethodIPredictionManagerSortAppTargets, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionManager+"."+MethodIPredictionManagerSortAppTargets, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPredictionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPredictionManager, MethodIPredictionManagerSortAppTargets)
-	_compiledDescs := []string{
-		"Landroid/app/prediction/AppPredictionSessionId;",
-		"Landroid/content/pm/ParceledListSlice;",
-		"Landroid/app/prediction/IPredictionCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -362,11 +346,10 @@ func (p *PredictionManagerProxy) SortAppTargets(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPredictionManager+"."+MethodIPredictionManagerSortAppTargets, _di, _err)
 				}
 			case 0:
@@ -386,13 +369,7 @@ func (p *PredictionManagerProxy) SortAppTargets(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPredictionManager, MethodIPredictionManagerSortAppTargets)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPredictionManager, MethodIPredictionManagerSortAppTargets, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -428,25 +405,27 @@ func (p *PredictionManagerProxy) RegisterPredictionUpdates(
 	sessionId AppPredictionSessionId,
 	callback IPredictionCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPredictionManager, MethodIPredictionManagerRegisterPredictionUpdates)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPredictionManager+"."+MethodIPredictionManagerRegisterPredictionUpdates, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/prediction/AppPredictionSessionId;", "Landroid/app/prediction/IPredictionCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPredictionManager+"."+MethodIPredictionManagerRegisterPredictionUpdates, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionManager+"."+MethodIPredictionManagerRegisterPredictionUpdates, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPredictionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPredictionManager, MethodIPredictionManagerRegisterPredictionUpdates)
-	_compiledDescs := []string{
-		"Landroid/app/prediction/AppPredictionSessionId;",
-		"Landroid/app/prediction/IPredictionCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -455,11 +434,10 @@ func (p *PredictionManagerProxy) RegisterPredictionUpdates(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPredictionManager+"."+MethodIPredictionManagerRegisterPredictionUpdates, _di, _err)
 				}
 			case 0:
@@ -474,13 +452,7 @@ func (p *PredictionManagerProxy) RegisterPredictionUpdates(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPredictionManager, MethodIPredictionManagerRegisterPredictionUpdates)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPredictionManager, MethodIPredictionManagerRegisterPredictionUpdates, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -516,25 +488,27 @@ func (p *PredictionManagerProxy) UnregisterPredictionUpdates(
 	sessionId AppPredictionSessionId,
 	callback IPredictionCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPredictionManager, MethodIPredictionManagerUnregisterPredictionUpdates)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPredictionManager+"."+MethodIPredictionManagerUnregisterPredictionUpdates, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/prediction/AppPredictionSessionId;", "Landroid/app/prediction/IPredictionCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPredictionManager+"."+MethodIPredictionManagerUnregisterPredictionUpdates, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionManager+"."+MethodIPredictionManagerUnregisterPredictionUpdates, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPredictionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPredictionManager, MethodIPredictionManagerUnregisterPredictionUpdates)
-	_compiledDescs := []string{
-		"Landroid/app/prediction/AppPredictionSessionId;",
-		"Landroid/app/prediction/IPredictionCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -543,11 +517,10 @@ func (p *PredictionManagerProxy) UnregisterPredictionUpdates(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPredictionManager+"."+MethodIPredictionManagerUnregisterPredictionUpdates, _di, _err)
 				}
 			case 0:
@@ -562,13 +535,7 @@ func (p *PredictionManagerProxy) UnregisterPredictionUpdates(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPredictionManager, MethodIPredictionManagerUnregisterPredictionUpdates)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPredictionManager, MethodIPredictionManagerUnregisterPredictionUpdates, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -603,6 +570,14 @@ func (p *PredictionManagerProxy) RequestPredictionUpdate(
 	ctx context.Context,
 	sessionId AppPredictionSessionId,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPredictionManager, MethodIPredictionManagerRequestPredictionUpdate)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPredictionManager+"."+MethodIPredictionManagerRequestPredictionUpdate, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/prediction/AppPredictionSessionId;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPredictionManager+"."+MethodIPredictionManagerRequestPredictionUpdate, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -610,22 +585,16 @@ func (p *PredictionManagerProxy) RequestPredictionUpdate(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPredictionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPredictionManager, MethodIPredictionManagerRequestPredictionUpdate)
-	_compiledDescs := []string{
-		"Landroid/app/prediction/AppPredictionSessionId;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPredictionManager+"."+MethodIPredictionManagerRequestPredictionUpdate, _di, _err)
 				}
 			case 0:
@@ -636,13 +605,7 @@ func (p *PredictionManagerProxy) RequestPredictionUpdate(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPredictionManager, MethodIPredictionManagerRequestPredictionUpdate)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPredictionManager, MethodIPredictionManagerRequestPredictionUpdate, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -669,6 +632,14 @@ func (p *PredictionManagerProxy) OnDestroyPredictionSession(
 	ctx context.Context,
 	sessionId AppPredictionSessionId,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPredictionManager, MethodIPredictionManagerOnDestroyPredictionSession)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPredictionManager+"."+MethodIPredictionManagerOnDestroyPredictionSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/prediction/AppPredictionSessionId;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPredictionManager+"."+MethodIPredictionManagerOnDestroyPredictionSession, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -676,22 +647,16 @@ func (p *PredictionManagerProxy) OnDestroyPredictionSession(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIPredictionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPredictionManager, MethodIPredictionManagerOnDestroyPredictionSession)
-	_compiledDescs := []string{
-		"Landroid/app/prediction/AppPredictionSessionId;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPredictionManager+"."+MethodIPredictionManagerOnDestroyPredictionSession, _di, _err)
 				}
 			case 0:
@@ -702,13 +667,7 @@ func (p *PredictionManagerProxy) OnDestroyPredictionSession(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPredictionManager, MethodIPredictionManagerOnDestroyPredictionSession)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPredictionManager, MethodIPredictionManagerOnDestroyPredictionSession, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -736,25 +695,27 @@ func (p *PredictionManagerProxy) RequestServiceFeatures(
 	sessionId AppPredictionSessionId,
 	callback os.IRemoteCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIPredictionManager, MethodIPredictionManagerRequestServiceFeatures)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIPredictionManager+"."+MethodIPredictionManagerRequestServiceFeatures, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/prediction/AppPredictionSessionId;", "Landroid/os/IRemoteCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIPredictionManager+"."+MethodIPredictionManagerRequestServiceFeatures, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIPredictionManager+"."+MethodIPredictionManagerRequestServiceFeatures, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIPredictionManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPredictionManager, MethodIPredictionManagerRequestServiceFeatures)
-	_compiledDescs := []string{
-		"Landroid/app/prediction/AppPredictionSessionId;",
-		"Landroid/os/IRemoteCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -763,11 +724,10 @@ func (p *PredictionManagerProxy) RequestServiceFeatures(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIPredictionManager+"."+MethodIPredictionManagerRequestServiceFeatures, _di, _err)
 				}
 			case 0:
@@ -782,13 +742,7 @@ func (p *PredictionManagerProxy) RequestServiceFeatures(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPredictionManager, MethodIPredictionManagerRequestServiceFeatures)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIPredictionManager, MethodIPredictionManagerRequestServiceFeatures, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -827,9 +781,47 @@ type PredictionManagerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*PredictionManagerStub)(nil)
+var _ binder.MethodResolver = (*PredictionManagerStub)(nil)
 
 func (s *PredictionManagerStub) Descriptor() string {
 	return DescriptorIPredictionManager
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*PredictionManagerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIPredictionManager {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIPredictionManager, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIPredictionManagerCreatePredictionSession:
+		return binder.MethodMetadata{Code: TransactionIPredictionManagerCreatePredictionSession, Signature: []string{"Landroid/app/prediction/AppPredictionContext;", "Landroid/app/prediction/AppPredictionSessionId;", "Landroid/os/IBinder;"}}, nil
+	case MethodIPredictionManagerNotifyAppTargetEvent:
+		return binder.MethodMetadata{Code: TransactionIPredictionManagerNotifyAppTargetEvent, Signature: []string{"Landroid/app/prediction/AppPredictionSessionId;", "Landroid/app/prediction/AppTargetEvent;"}}, nil
+	case MethodIPredictionManagerNotifyLaunchLocationShown:
+		return binder.MethodMetadata{Code: TransactionIPredictionManagerNotifyLaunchLocationShown, Signature: []string{"Landroid/app/prediction/AppPredictionSessionId;", "Ljava/lang/String;", "Landroid/content/pm/ParceledListSlice;"}}, nil
+	case MethodIPredictionManagerSortAppTargets:
+		return binder.MethodMetadata{Code: TransactionIPredictionManagerSortAppTargets, Signature: []string{"Landroid/app/prediction/AppPredictionSessionId;", "Landroid/content/pm/ParceledListSlice;", "Landroid/app/prediction/IPredictionCallback;"}}, nil
+	case MethodIPredictionManagerRegisterPredictionUpdates:
+		return binder.MethodMetadata{Code: TransactionIPredictionManagerRegisterPredictionUpdates, Signature: []string{"Landroid/app/prediction/AppPredictionSessionId;", "Landroid/app/prediction/IPredictionCallback;"}}, nil
+	case MethodIPredictionManagerUnregisterPredictionUpdates:
+		return binder.MethodMetadata{Code: TransactionIPredictionManagerUnregisterPredictionUpdates, Signature: []string{"Landroid/app/prediction/AppPredictionSessionId;", "Landroid/app/prediction/IPredictionCallback;"}}, nil
+	case MethodIPredictionManagerRequestPredictionUpdate:
+		return binder.MethodMetadata{Code: TransactionIPredictionManagerRequestPredictionUpdate, Signature: []string{"Landroid/app/prediction/AppPredictionSessionId;"}}, nil
+	case MethodIPredictionManagerOnDestroyPredictionSession:
+		return binder.MethodMetadata{Code: TransactionIPredictionManagerOnDestroyPredictionSession, Signature: []string{"Landroid/app/prediction/AppPredictionSessionId;"}}, nil
+	case MethodIPredictionManagerRequestServiceFeatures:
+		return binder.MethodMetadata{Code: TransactionIPredictionManagerRequestServiceFeatures, Signature: []string{"Landroid/app/prediction/AppPredictionSessionId;", "Landroid/os/IRemoteCallback;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *PredictionManagerStub) OnTransaction(

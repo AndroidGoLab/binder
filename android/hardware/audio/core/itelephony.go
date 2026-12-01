@@ -50,6 +50,14 @@ var _ ITelephony = (*TelephonyProxy)(nil)
 func (p *TelephonyProxy) GetSupportedAudioModes(
 	ctx context.Context,
 ) (_result []common.AudioMode, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorITelephony, MethodITelephonyGetSupportedAudioModes, binder.MethodMetadata{Code: TransactionITelephonyGetSupportedAudioModes, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorITelephony+"."+MethodITelephonyGetSupportedAudioModes, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorITelephony+"."+MethodITelephonyGetSupportedAudioModes, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -57,13 +65,18 @@ func (p *TelephonyProxy) GetSupportedAudioModes(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITelephony)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITelephony, MethodITelephonyGetSupportedAudioModes, TransactionITelephonyGetSupportedAudioModes)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelephony, MethodITelephonyGetSupportedAudioModes, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephony+"."+MethodITelephonyGetSupportedAudioModes, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -109,6 +122,14 @@ func (p *TelephonyProxy) SwitchAudioMode(
 	ctx context.Context,
 	mode common.AudioMode,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorITelephony, MethodITelephonySwitchAudioMode, binder.MethodMetadata{Code: TransactionITelephonySwitchAudioMode, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITelephony+"."+MethodITelephonySwitchAudioMode, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITelephony+"."+MethodITelephonySwitchAudioMode, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -116,19 +137,13 @@ func (p *TelephonyProxy) SwitchAudioMode(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITelephony)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelephony, MethodITelephonySwitchAudioMode)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(mode))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephony+"."+MethodITelephonySwitchAudioMode, _di, _err)
 				}
 			case 0:
@@ -136,13 +151,7 @@ func (p *TelephonyProxy) SwitchAudioMode(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITelephony, MethodITelephonySwitchAudioMode, TransactionITelephonySwitchAudioMode)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITelephony, MethodITelephonySwitchAudioMode, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -169,6 +178,14 @@ func (p *TelephonyProxy) SetTelecomConfig(
 	ctx context.Context,
 	config ITelephonyTelecomConfig,
 ) (_result ITelephonyTelecomConfig, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorITelephony, MethodITelephonySetTelecomConfig, binder.MethodMetadata{Code: TransactionITelephonySetTelecomConfig, Signature: []string{"Landroid/hardware/audio/core/ITelephony$TelecomConfig;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorITelephony+"."+MethodITelephonySetTelecomConfig, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/audio/core/ITelephony$TelecomConfig;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorITelephony+"."+MethodITelephonySetTelecomConfig, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -176,22 +193,16 @@ func (p *TelephonyProxy) SetTelecomConfig(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITelephony)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelephony, MethodITelephonySetTelecomConfig)
-	_compiledDescs := []string{
-		"Landroid/hardware/audio/core/ITelephony$TelecomConfig;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := config.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorITelephony+"."+MethodITelephonySetTelecomConfig, _di, _err)
 				}
 			case 0:
@@ -202,13 +213,7 @@ func (p *TelephonyProxy) SetTelecomConfig(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorITelephony, MethodITelephonySetTelecomConfig, TransactionITelephonySetTelecomConfig)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorITelephony, MethodITelephonySetTelecomConfig, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -249,9 +254,35 @@ type TelephonyStub struct {
 }
 
 var _ binder.TransactionReceiver = (*TelephonyStub)(nil)
+var _ binder.MethodResolver = (*TelephonyStub)(nil)
 
 func (s *TelephonyStub) Descriptor() string {
 	return DescriptorITelephony
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*TelephonyStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorITelephony {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorITelephony, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodITelephonyGetSupportedAudioModes:
+		return binder.MethodMetadata{Code: TransactionITelephonyGetSupportedAudioModes, Signature: []string{}}, nil
+	case MethodITelephonySwitchAudioMode:
+		return binder.MethodMetadata{Code: TransactionITelephonySwitchAudioMode, Signature: []string{"I"}}, nil
+	case MethodITelephonySetTelecomConfig:
+		return binder.MethodMetadata{Code: TransactionITelephonySetTelecomConfig, Signature: []string{"Landroid/hardware/audio/core/ITelephony$TelecomConfig;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *TelephonyStub) OnTransaction(

@@ -56,6 +56,14 @@ func (p *BluetoothHciCallbacksProxy) AclDataReceived(
 	ctx context.Context,
 	data []byte,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBluetoothHciCallbacks, MethodIBluetoothHciCallbacksAclDataReceived, binder.MethodMetadata{Code: TransactionIBluetoothHciCallbacksAclDataReceived, Signature: []string{"[B"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBluetoothHciCallbacks+"."+MethodIBluetoothHciCallbacksAclDataReceived, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBluetoothHciCallbacks+"."+MethodIBluetoothHciCallbacksAclDataReceived, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -63,23 +71,17 @@ func (p *BluetoothHciCallbacksProxy) AclDataReceived(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHciCallbacks)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHciCallbacks, MethodIBluetoothHciCallbacksAclDataReceived)
-	_compiledDescs := []string{
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if data == nil {
 			_data.WriteInt32(0)
 		} else {
 			_data.WriteByteArray(data)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHciCallbacks+"."+MethodIBluetoothHciCallbacksAclDataReceived, _di, _err)
 				}
 			case 0:
@@ -91,13 +93,7 @@ func (p *BluetoothHciCallbacksProxy) AclDataReceived(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothHciCallbacks, MethodIBluetoothHciCallbacksAclDataReceived, TransactionIBluetoothHciCallbacksAclDataReceived)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHciCallbacks, MethodIBluetoothHciCallbacksAclDataReceived, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -124,6 +120,14 @@ func (p *BluetoothHciCallbacksProxy) HciEventReceived(
 	ctx context.Context,
 	event []byte,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBluetoothHciCallbacks, MethodIBluetoothHciCallbacksHciEventReceived, binder.MethodMetadata{Code: TransactionIBluetoothHciCallbacksHciEventReceived, Signature: []string{"[B"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBluetoothHciCallbacks+"."+MethodIBluetoothHciCallbacksHciEventReceived, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBluetoothHciCallbacks+"."+MethodIBluetoothHciCallbacksHciEventReceived, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -131,23 +135,17 @@ func (p *BluetoothHciCallbacksProxy) HciEventReceived(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHciCallbacks)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHciCallbacks, MethodIBluetoothHciCallbacksHciEventReceived)
-	_compiledDescs := []string{
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if event == nil {
 			_data.WriteInt32(0)
 		} else {
 			_data.WriteByteArray(event)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHciCallbacks+"."+MethodIBluetoothHciCallbacksHciEventReceived, _di, _err)
 				}
 			case 0:
@@ -159,13 +157,7 @@ func (p *BluetoothHciCallbacksProxy) HciEventReceived(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothHciCallbacks, MethodIBluetoothHciCallbacksHciEventReceived, TransactionIBluetoothHciCallbacksHciEventReceived)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHciCallbacks, MethodIBluetoothHciCallbacksHciEventReceived, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -192,6 +184,14 @@ func (p *BluetoothHciCallbacksProxy) InitializationComplete(
 	ctx context.Context,
 	status Status,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBluetoothHciCallbacks, MethodIBluetoothHciCallbacksInitializationComplete, binder.MethodMetadata{Code: TransactionIBluetoothHciCallbacksInitializationComplete, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBluetoothHciCallbacks+"."+MethodIBluetoothHciCallbacksInitializationComplete, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBluetoothHciCallbacks+"."+MethodIBluetoothHciCallbacksInitializationComplete, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -199,19 +199,13 @@ func (p *BluetoothHciCallbacksProxy) InitializationComplete(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHciCallbacks)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHciCallbacks, MethodIBluetoothHciCallbacksInitializationComplete)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(status))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHciCallbacks+"."+MethodIBluetoothHciCallbacksInitializationComplete, _di, _err)
 				}
 			case 0:
@@ -219,13 +213,7 @@ func (p *BluetoothHciCallbacksProxy) InitializationComplete(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothHciCallbacks, MethodIBluetoothHciCallbacksInitializationComplete, TransactionIBluetoothHciCallbacksInitializationComplete)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHciCallbacks, MethodIBluetoothHciCallbacksInitializationComplete, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -252,6 +240,14 @@ func (p *BluetoothHciCallbacksProxy) IsoDataReceived(
 	ctx context.Context,
 	data []byte,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBluetoothHciCallbacks, MethodIBluetoothHciCallbacksIsoDataReceived, binder.MethodMetadata{Code: TransactionIBluetoothHciCallbacksIsoDataReceived, Signature: []string{"[B"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBluetoothHciCallbacks+"."+MethodIBluetoothHciCallbacksIsoDataReceived, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBluetoothHciCallbacks+"."+MethodIBluetoothHciCallbacksIsoDataReceived, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -259,23 +255,17 @@ func (p *BluetoothHciCallbacksProxy) IsoDataReceived(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHciCallbacks)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHciCallbacks, MethodIBluetoothHciCallbacksIsoDataReceived)
-	_compiledDescs := []string{
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if data == nil {
 			_data.WriteInt32(0)
 		} else {
 			_data.WriteByteArray(data)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHciCallbacks+"."+MethodIBluetoothHciCallbacksIsoDataReceived, _di, _err)
 				}
 			case 0:
@@ -287,13 +277,7 @@ func (p *BluetoothHciCallbacksProxy) IsoDataReceived(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothHciCallbacks, MethodIBluetoothHciCallbacksIsoDataReceived, TransactionIBluetoothHciCallbacksIsoDataReceived)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHciCallbacks, MethodIBluetoothHciCallbacksIsoDataReceived, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -320,6 +304,14 @@ func (p *BluetoothHciCallbacksProxy) ScoDataReceived(
 	ctx context.Context,
 	data []byte,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBluetoothHciCallbacks, MethodIBluetoothHciCallbacksScoDataReceived, binder.MethodMetadata{Code: TransactionIBluetoothHciCallbacksScoDataReceived, Signature: []string{"[B"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBluetoothHciCallbacks+"."+MethodIBluetoothHciCallbacksScoDataReceived, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBluetoothHciCallbacks+"."+MethodIBluetoothHciCallbacksScoDataReceived, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -327,23 +319,17 @@ func (p *BluetoothHciCallbacksProxy) ScoDataReceived(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHciCallbacks)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHciCallbacks, MethodIBluetoothHciCallbacksScoDataReceived)
-	_compiledDescs := []string{
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if data == nil {
 			_data.WriteInt32(0)
 		} else {
 			_data.WriteByteArray(data)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBluetoothHciCallbacks+"."+MethodIBluetoothHciCallbacksScoDataReceived, _di, _err)
 				}
 			case 0:
@@ -355,13 +341,7 @@ func (p *BluetoothHciCallbacksProxy) ScoDataReceived(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBluetoothHciCallbacks, MethodIBluetoothHciCallbacksScoDataReceived, TransactionIBluetoothHciCallbacksScoDataReceived)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBluetoothHciCallbacks, MethodIBluetoothHciCallbacksScoDataReceived, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -392,9 +372,39 @@ type BluetoothHciCallbacksStub struct {
 }
 
 var _ binder.TransactionReceiver = (*BluetoothHciCallbacksStub)(nil)
+var _ binder.MethodResolver = (*BluetoothHciCallbacksStub)(nil)
 
 func (s *BluetoothHciCallbacksStub) Descriptor() string {
 	return DescriptorIBluetoothHciCallbacks
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*BluetoothHciCallbacksStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIBluetoothHciCallbacks {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIBluetoothHciCallbacks, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIBluetoothHciCallbacksAclDataReceived:
+		return binder.MethodMetadata{Code: TransactionIBluetoothHciCallbacksAclDataReceived, Signature: []string{"[B"}}, nil
+	case MethodIBluetoothHciCallbacksHciEventReceived:
+		return binder.MethodMetadata{Code: TransactionIBluetoothHciCallbacksHciEventReceived, Signature: []string{"[B"}}, nil
+	case MethodIBluetoothHciCallbacksInitializationComplete:
+		return binder.MethodMetadata{Code: TransactionIBluetoothHciCallbacksInitializationComplete, Signature: []string{"I"}}, nil
+	case MethodIBluetoothHciCallbacksIsoDataReceived:
+		return binder.MethodMetadata{Code: TransactionIBluetoothHciCallbacksIsoDataReceived, Signature: []string{"[B"}}, nil
+	case MethodIBluetoothHciCallbacksScoDataReceived:
+		return binder.MethodMetadata{Code: TransactionIBluetoothHciCallbacksScoDataReceived, Signature: []string{"[B"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *BluetoothHciCallbacksStub) OnTransaction(

@@ -56,6 +56,14 @@ func (p *EvsUltrasonicsArrayProxy) DoneWithDataFrame(
 	ctx context.Context,
 	dataFrameDesc UltrasonicsDataFrameDesc,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEvsUltrasonicsArray, MethodIEvsUltrasonicsArrayDoneWithDataFrame, binder.MethodMetadata{Code: TransactionIEvsUltrasonicsArrayDoneWithDataFrame, Signature: []string{"Landroid/hardware/automotive/evs/UltrasonicsDataFrameDesc;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArrayDoneWithDataFrame, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/automotive/evs/UltrasonicsDataFrameDesc;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArrayDoneWithDataFrame, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -63,22 +71,16 @@ func (p *EvsUltrasonicsArrayProxy) DoneWithDataFrame(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIEvsUltrasonicsArray)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEvsUltrasonicsArray, MethodIEvsUltrasonicsArrayDoneWithDataFrame)
-	_compiledDescs := []string{
-		"Landroid/hardware/automotive/evs/UltrasonicsDataFrameDesc;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := dataFrameDesc.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArrayDoneWithDataFrame, _di, _err)
 				}
 			case 0:
@@ -89,13 +91,7 @@ func (p *EvsUltrasonicsArrayProxy) DoneWithDataFrame(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsUltrasonicsArray, MethodIEvsUltrasonicsArrayDoneWithDataFrame, TransactionIEvsUltrasonicsArrayDoneWithDataFrame)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsUltrasonicsArray, MethodIEvsUltrasonicsArrayDoneWithDataFrame, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -121,6 +117,14 @@ func (p *EvsUltrasonicsArrayProxy) DoneWithDataFrame(
 func (p *EvsUltrasonicsArrayProxy) GetUltrasonicArrayInfo(
 	ctx context.Context,
 ) (_result UltrasonicsArrayDesc, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEvsUltrasonicsArray, MethodIEvsUltrasonicsArrayGetUltrasonicArrayInfo, binder.MethodMetadata{Code: TransactionIEvsUltrasonicsArrayGetUltrasonicArrayInfo, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArrayGetUltrasonicArrayInfo, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArrayGetUltrasonicArrayInfo, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -128,13 +132,18 @@ func (p *EvsUltrasonicsArrayProxy) GetUltrasonicArrayInfo(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIEvsUltrasonicsArray)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsUltrasonicsArray, MethodIEvsUltrasonicsArrayGetUltrasonicArrayInfo, TransactionIEvsUltrasonicsArrayGetUltrasonicArrayInfo)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsUltrasonicsArray, MethodIEvsUltrasonicsArrayGetUltrasonicArrayInfo, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArrayGetUltrasonicArrayInfo, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -171,6 +180,14 @@ func (p *EvsUltrasonicsArrayProxy) SetMaxFramesInFlight(
 	ctx context.Context,
 	bufferCount int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEvsUltrasonicsArray, MethodIEvsUltrasonicsArraySetMaxFramesInFlight, binder.MethodMetadata{Code: TransactionIEvsUltrasonicsArraySetMaxFramesInFlight, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArraySetMaxFramesInFlight, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArraySetMaxFramesInFlight, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -178,19 +195,13 @@ func (p *EvsUltrasonicsArrayProxy) SetMaxFramesInFlight(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIEvsUltrasonicsArray)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEvsUltrasonicsArray, MethodIEvsUltrasonicsArraySetMaxFramesInFlight)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(bufferCount)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArraySetMaxFramesInFlight, _di, _err)
 				}
 			case 0:
@@ -198,13 +209,7 @@ func (p *EvsUltrasonicsArrayProxy) SetMaxFramesInFlight(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsUltrasonicsArray, MethodIEvsUltrasonicsArraySetMaxFramesInFlight, TransactionIEvsUltrasonicsArraySetMaxFramesInFlight)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsUltrasonicsArray, MethodIEvsUltrasonicsArraySetMaxFramesInFlight, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -231,33 +236,35 @@ func (p *EvsUltrasonicsArrayProxy) StartStream(
 	ctx context.Context,
 	stream IEvsUltrasonicsArrayStream,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEvsUltrasonicsArray, MethodIEvsUltrasonicsArrayStartStream, binder.MethodMetadata{Code: TransactionIEvsUltrasonicsArrayStartStream, Signature: []string{"Landroid/hardware/automotive/evs/IEvsUltrasonicsArrayStream;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArrayStartStream, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/automotive/evs/IEvsUltrasonicsArrayStream;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArrayStartStream, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArrayStartStream, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIEvsUltrasonicsArray)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEvsUltrasonicsArray, MethodIEvsUltrasonicsArrayStartStream)
-	_compiledDescs := []string{
-		"Landroid/hardware/automotive/evs/IEvsUltrasonicsArrayStream;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(stream), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArrayStartStream, _di, _err)
 				}
 			case 0:
@@ -267,13 +274,7 @@ func (p *EvsUltrasonicsArrayProxy) StartStream(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsUltrasonicsArray, MethodIEvsUltrasonicsArrayStartStream, TransactionIEvsUltrasonicsArrayStartStream)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsUltrasonicsArray, MethodIEvsUltrasonicsArrayStartStream, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -307,6 +308,14 @@ func (p *EvsUltrasonicsArrayProxy) StartStream(
 func (p *EvsUltrasonicsArrayProxy) StopStream(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIEvsUltrasonicsArray, MethodIEvsUltrasonicsArrayStopStream, binder.MethodMetadata{Code: TransactionIEvsUltrasonicsArrayStopStream, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArrayStopStream, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArrayStopStream, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -314,13 +323,18 @@ func (p *EvsUltrasonicsArrayProxy) StopStream(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIEvsUltrasonicsArray)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIEvsUltrasonicsArray, MethodIEvsUltrasonicsArrayStopStream, TransactionIEvsUltrasonicsArrayStopStream)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIEvsUltrasonicsArray, MethodIEvsUltrasonicsArrayStopStream, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIEvsUltrasonicsArray+"."+MethodIEvsUltrasonicsArrayStopStream, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -351,9 +365,39 @@ type EvsUltrasonicsArrayStub struct {
 }
 
 var _ binder.TransactionReceiver = (*EvsUltrasonicsArrayStub)(nil)
+var _ binder.MethodResolver = (*EvsUltrasonicsArrayStub)(nil)
 
 func (s *EvsUltrasonicsArrayStub) Descriptor() string {
 	return DescriptorIEvsUltrasonicsArray
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*EvsUltrasonicsArrayStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIEvsUltrasonicsArray {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIEvsUltrasonicsArray, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIEvsUltrasonicsArrayDoneWithDataFrame:
+		return binder.MethodMetadata{Code: TransactionIEvsUltrasonicsArrayDoneWithDataFrame, Signature: []string{"Landroid/hardware/automotive/evs/UltrasonicsDataFrameDesc;"}}, nil
+	case MethodIEvsUltrasonicsArrayGetUltrasonicArrayInfo:
+		return binder.MethodMetadata{Code: TransactionIEvsUltrasonicsArrayGetUltrasonicArrayInfo, Signature: []string{}}, nil
+	case MethodIEvsUltrasonicsArraySetMaxFramesInFlight:
+		return binder.MethodMetadata{Code: TransactionIEvsUltrasonicsArraySetMaxFramesInFlight, Signature: []string{"I"}}, nil
+	case MethodIEvsUltrasonicsArrayStartStream:
+		return binder.MethodMetadata{Code: TransactionIEvsUltrasonicsArrayStartStream, Signature: []string{"Landroid/hardware/automotive/evs/IEvsUltrasonicsArrayStream;"}}, nil
+	case MethodIEvsUltrasonicsArrayStopStream:
+		return binder.MethodMetadata{Code: TransactionIEvsUltrasonicsArrayStopStream, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *EvsUltrasonicsArrayStub) OnTransaction(

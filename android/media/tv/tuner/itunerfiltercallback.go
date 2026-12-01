@@ -48,6 +48,14 @@ func (p *TunerFilterCallbackProxy) OnFilterStatus(
 	ctx context.Context,
 	status tvTuner.DemuxFilterStatus,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITunerFilterCallback, MethodITunerFilterCallbackOnFilterStatus)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITunerFilterCallback+"."+MethodITunerFilterCallbackOnFilterStatus, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITunerFilterCallback+"."+MethodITunerFilterCallbackOnFilterStatus, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -55,19 +63,13 @@ func (p *TunerFilterCallbackProxy) OnFilterStatus(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITunerFilterCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITunerFilterCallback, MethodITunerFilterCallbackOnFilterStatus)
-	_compiledDescs := []string{
-		"B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WritePaddedByte(byte(status))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerFilterCallback+"."+MethodITunerFilterCallbackOnFilterStatus, _di, _err)
 				}
 			case 0:
@@ -75,13 +77,7 @@ func (p *TunerFilterCallbackProxy) OnFilterStatus(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerFilterCallback, MethodITunerFilterCallbackOnFilterStatus)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerFilterCallback, MethodITunerFilterCallbackOnFilterStatus, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -108,6 +104,14 @@ func (p *TunerFilterCallbackProxy) OnFilterEvent(
 	ctx context.Context,
 	events []tvTuner.DemuxFilterEvent,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorITunerFilterCallback, MethodITunerFilterCallbackOnFilterEvent)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorITunerFilterCallback+"."+MethodITunerFilterCallbackOnFilterEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[Landroid/hardware/tv/tuner/DemuxFilterEvent;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorITunerFilterCallback+"."+MethodITunerFilterCallbackOnFilterEvent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -115,12 +119,7 @@ func (p *TunerFilterCallbackProxy) OnFilterEvent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorITunerFilterCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITunerFilterCallback, MethodITunerFilterCallbackOnFilterEvent)
-	_compiledDescs := []string{
-		"[Landroid/hardware/tv/tuner/DemuxFilterEvent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		{
 			_data.WriteInt32(int32(len(events)))
 			for _, _item := range events {
@@ -131,11 +130,10 @@ func (p *TunerFilterCallbackProxy) OnFilterEvent(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorITunerFilterCallback+"."+MethodITunerFilterCallbackOnFilterEvent, _di, _err)
 				}
 			case 0:
@@ -151,13 +149,7 @@ func (p *TunerFilterCallbackProxy) OnFilterEvent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorITunerFilterCallback, MethodITunerFilterCallbackOnFilterEvent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorITunerFilterCallback, MethodITunerFilterCallbackOnFilterEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -188,9 +180,33 @@ type TunerFilterCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*TunerFilterCallbackStub)(nil)
+var _ binder.MethodResolver = (*TunerFilterCallbackStub)(nil)
 
 func (s *TunerFilterCallbackStub) Descriptor() string {
 	return DescriptorITunerFilterCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*TunerFilterCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorITunerFilterCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorITunerFilterCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodITunerFilterCallbackOnFilterStatus:
+		return binder.MethodMetadata{Code: TransactionITunerFilterCallbackOnFilterStatus, Signature: []string{"B"}}, nil
+	case MethodITunerFilterCallbackOnFilterEvent:
+		return binder.MethodMetadata{Code: TransactionITunerFilterCallbackOnFilterEvent, Signature: []string{"[Landroid/hardware/tv/tuner/DemuxFilterEvent;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *TunerFilterCallbackStub) OnTransaction(

@@ -59,27 +59,27 @@ func (p *DataLoaderProxy) Create(
 	control FileSystemControlParcel,
 	listener IDataLoaderStatusListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDataLoader, MethodIDataLoaderCreate)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDataLoader+"."+MethodIDataLoaderCreate, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/content/pm/DataLoaderParamsParcel;", "Landroid/content/pm/FileSystemControlParcel;", "Landroid/content/pm/IDataLoaderStatusListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDataLoader+"."+MethodIDataLoaderCreate, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDataLoader+"."+MethodIDataLoaderCreate, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIDataLoader)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDataLoader, MethodIDataLoaderCreate)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/content/pm/DataLoaderParamsParcel;",
-		"Landroid/content/pm/FileSystemControlParcel;",
-		"Landroid/content/pm/IDataLoaderStatusListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(id)
 		_data.WriteInt32(1)
 		if _err := params.MarshalParcel(ctx, _data); _err != nil {
@@ -93,11 +93,10 @@ func (p *DataLoaderProxy) Create(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDataLoader+"."+MethodIDataLoaderCreate, _di, _err)
 				}
 			case 0:
@@ -119,13 +118,7 @@ func (p *DataLoaderProxy) Create(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataLoader, MethodIDataLoaderCreate)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataLoader, MethodIDataLoaderCreate, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -141,6 +134,14 @@ func (p *DataLoaderProxy) Start(
 	ctx context.Context,
 	id int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDataLoader, MethodIDataLoaderStart)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDataLoader+"."+MethodIDataLoaderStart, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDataLoader+"."+MethodIDataLoaderStart, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -148,19 +149,13 @@ func (p *DataLoaderProxy) Start(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDataLoader)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDataLoader, MethodIDataLoaderStart)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(id)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDataLoader+"."+MethodIDataLoaderStart, _di, _err)
 				}
 			case 0:
@@ -168,13 +163,7 @@ func (p *DataLoaderProxy) Start(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataLoader, MethodIDataLoaderStart)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataLoader, MethodIDataLoaderStart, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -190,6 +179,14 @@ func (p *DataLoaderProxy) Stop(
 	ctx context.Context,
 	id int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDataLoader, MethodIDataLoaderStop)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDataLoader+"."+MethodIDataLoaderStop, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDataLoader+"."+MethodIDataLoaderStop, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -197,19 +194,13 @@ func (p *DataLoaderProxy) Stop(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDataLoader)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDataLoader, MethodIDataLoaderStop)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(id)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDataLoader+"."+MethodIDataLoaderStop, _di, _err)
 				}
 			case 0:
@@ -217,13 +208,7 @@ func (p *DataLoaderProxy) Stop(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataLoader, MethodIDataLoaderStop)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataLoader, MethodIDataLoaderStop, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -239,6 +224,14 @@ func (p *DataLoaderProxy) Destroy(
 	ctx context.Context,
 	id int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDataLoader, MethodIDataLoaderDestroy)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDataLoader+"."+MethodIDataLoaderDestroy, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDataLoader+"."+MethodIDataLoaderDestroy, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -246,19 +239,13 @@ func (p *DataLoaderProxy) Destroy(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDataLoader)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDataLoader, MethodIDataLoaderDestroy)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(id)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDataLoader+"."+MethodIDataLoaderDestroy, _di, _err)
 				}
 			case 0:
@@ -266,13 +253,7 @@ func (p *DataLoaderProxy) Destroy(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataLoader, MethodIDataLoaderDestroy)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataLoader, MethodIDataLoaderDestroy, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -290,6 +271,14 @@ func (p *DataLoaderProxy) PrepareImage(
 	addedFiles []InstallationFileParcel,
 	removedFiles []string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDataLoader, MethodIDataLoaderPrepareImage)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDataLoader+"."+MethodIDataLoaderPrepareImage, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "[Landroid/content/pm/InstallationFileParcel;", "[Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDataLoader+"."+MethodIDataLoaderPrepareImage, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -297,14 +286,7 @@ func (p *DataLoaderProxy) PrepareImage(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDataLoader)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDataLoader, MethodIDataLoaderPrepareImage)
-	_compiledDescs := []string{
-		"I",
-		"[Landroid/content/pm/InstallationFileParcel;",
-		"[Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(id)
 		if addedFiles == nil {
 			_data.WriteInt32(-1)
@@ -326,11 +308,10 @@ func (p *DataLoaderProxy) PrepareImage(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDataLoader+"."+MethodIDataLoaderPrepareImage, _di, _err)
 				}
 			case 0:
@@ -359,13 +340,7 @@ func (p *DataLoaderProxy) PrepareImage(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataLoader, MethodIDataLoaderPrepareImage)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDataLoader, MethodIDataLoaderPrepareImage, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -385,9 +360,39 @@ type DataLoaderStub struct {
 }
 
 var _ binder.TransactionReceiver = (*DataLoaderStub)(nil)
+var _ binder.MethodResolver = (*DataLoaderStub)(nil)
 
 func (s *DataLoaderStub) Descriptor() string {
 	return DescriptorIDataLoader
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*DataLoaderStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIDataLoader {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIDataLoader, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIDataLoaderCreate:
+		return binder.MethodMetadata{Code: TransactionIDataLoaderCreate, Signature: []string{"I", "Landroid/content/pm/DataLoaderParamsParcel;", "Landroid/content/pm/FileSystemControlParcel;", "Landroid/content/pm/IDataLoaderStatusListener;"}}, nil
+	case MethodIDataLoaderStart:
+		return binder.MethodMetadata{Code: TransactionIDataLoaderStart, Signature: []string{"I"}}, nil
+	case MethodIDataLoaderStop:
+		return binder.MethodMetadata{Code: TransactionIDataLoaderStop, Signature: []string{"I"}}, nil
+	case MethodIDataLoaderDestroy:
+		return binder.MethodMetadata{Code: TransactionIDataLoaderDestroy, Signature: []string{"I"}}, nil
+	case MethodIDataLoaderPrepareImage:
+		return binder.MethodMetadata{Code: TransactionIDataLoaderPrepareImage, Signature: []string{"I", "[Landroid/content/pm/InstallationFileParcel;", "[Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *DataLoaderStub) OnTransaction(

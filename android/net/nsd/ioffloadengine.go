@@ -50,6 +50,14 @@ func (p *OffloadEngineProxy) OnOffloadServiceUpdated(
 	if info != nil {
 		return fmt.Errorf("android.net.nsd.OffloadServiceInfo info: %w", parcel.ErrIncompleteCodec)
 	}
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOffloadEngine, MethodIOffloadEngineOnOffloadServiceUpdated)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOffloadEngine+"."+MethodIOffloadEngineOnOffloadServiceUpdated, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/nsd/OffloadServiceInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOffloadEngine+"."+MethodIOffloadEngineOnOffloadServiceUpdated, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -57,19 +65,13 @@ func (p *OffloadEngineProxy) OnOffloadServiceUpdated(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOffloadEngine)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOffloadEngine, MethodIOffloadEngineOnOffloadServiceUpdated)
-	_compiledDescs := []string{
-		"Landroid/net/nsd/OffloadServiceInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(0)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOffloadEngine+"."+MethodIOffloadEngineOnOffloadServiceUpdated, _di, _err)
 				}
 			case 0:
@@ -77,13 +79,7 @@ func (p *OffloadEngineProxy) OnOffloadServiceUpdated(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOffloadEngine, MethodIOffloadEngineOnOffloadServiceUpdated)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOffloadEngine, MethodIOffloadEngineOnOffloadServiceUpdated, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -102,6 +98,14 @@ func (p *OffloadEngineProxy) OnOffloadServiceRemoved(
 	if info != nil {
 		return fmt.Errorf("android.net.nsd.OffloadServiceInfo info: %w", parcel.ErrIncompleteCodec)
 	}
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIOffloadEngine, MethodIOffloadEngineOnOffloadServiceRemoved)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIOffloadEngine+"."+MethodIOffloadEngineOnOffloadServiceRemoved, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/nsd/OffloadServiceInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIOffloadEngine+"."+MethodIOffloadEngineOnOffloadServiceRemoved, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -109,19 +113,13 @@ func (p *OffloadEngineProxy) OnOffloadServiceRemoved(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIOffloadEngine)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOffloadEngine, MethodIOffloadEngineOnOffloadServiceRemoved)
-	_compiledDescs := []string{
-		"Landroid/net/nsd/OffloadServiceInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(0)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIOffloadEngine+"."+MethodIOffloadEngineOnOffloadServiceRemoved, _di, _err)
 				}
 			case 0:
@@ -129,13 +127,7 @@ func (p *OffloadEngineProxy) OnOffloadServiceRemoved(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIOffloadEngine, MethodIOffloadEngineOnOffloadServiceRemoved)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIOffloadEngine, MethodIOffloadEngineOnOffloadServiceRemoved, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -155,9 +147,33 @@ type OffloadEngineStub struct {
 }
 
 var _ binder.TransactionReceiver = (*OffloadEngineStub)(nil)
+var _ binder.MethodResolver = (*OffloadEngineStub)(nil)
 
 func (s *OffloadEngineStub) Descriptor() string {
 	return DescriptorIOffloadEngine
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*OffloadEngineStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIOffloadEngine {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIOffloadEngine, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIOffloadEngineOnOffloadServiceUpdated:
+		return binder.MethodMetadata{Code: TransactionIOffloadEngineOnOffloadServiceUpdated, Signature: []string{"Landroid/net/nsd/OffloadServiceInfo;"}}, nil
+	case MethodIOffloadEngineOnOffloadServiceRemoved:
+		return binder.MethodMetadata{Code: TransactionIOffloadEngineOnOffloadServiceRemoved, Signature: []string{"Landroid/net/nsd/OffloadServiceInfo;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *OffloadEngineStub) OnTransaction(

@@ -70,6 +70,14 @@ func (p *SapProxy) ApduReq(
 	type_ SapApduType,
 	command []byte,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISap, MethodISapApduReq, binder.MethodMetadata{Code: TransactionISapApduReq, Signature: []string{"I", "I", "[B"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISap+"."+MethodISapApduReq, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISap+"."+MethodISapApduReq, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -77,14 +85,7 @@ func (p *SapProxy) ApduReq(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISap)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISap, MethodISapApduReq)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(serial)
 		_data.WriteInt32(int32(type_))
 		if command == nil {
@@ -93,11 +94,10 @@ func (p *SapProxy) ApduReq(
 			_data.WriteByteArray(command)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISap+"."+MethodISapApduReq, _di, _err)
 				}
 			case 0:
@@ -113,13 +113,7 @@ func (p *SapProxy) ApduReq(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISap, MethodISapApduReq, TransactionISapApduReq)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISap, MethodISapApduReq, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -136,6 +130,14 @@ func (p *SapProxy) ConnectReq(
 	serial int32,
 	maxMsgSizeBytes int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISap, MethodISapConnectReq, binder.MethodMetadata{Code: TransactionISapConnectReq, Signature: []string{"I", "I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISap+"."+MethodISapConnectReq, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISap+"."+MethodISapConnectReq, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -143,21 +145,14 @@ func (p *SapProxy) ConnectReq(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISap)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISap, MethodISapConnectReq)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(serial)
 		_data.WriteInt32(maxMsgSizeBytes)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISap+"."+MethodISapConnectReq, _di, _err)
 				}
 			case 0:
@@ -167,13 +162,7 @@ func (p *SapProxy) ConnectReq(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISap, MethodISapConnectReq, TransactionISapConnectReq)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISap, MethodISapConnectReq, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -189,6 +178,14 @@ func (p *SapProxy) DisconnectReq(
 	ctx context.Context,
 	serial int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISap, MethodISapDisconnectReq, binder.MethodMetadata{Code: TransactionISapDisconnectReq, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISap+"."+MethodISapDisconnectReq, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISap+"."+MethodISapDisconnectReq, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -196,19 +193,13 @@ func (p *SapProxy) DisconnectReq(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISap)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISap, MethodISapDisconnectReq)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(serial)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISap+"."+MethodISapDisconnectReq, _di, _err)
 				}
 			case 0:
@@ -216,13 +207,7 @@ func (p *SapProxy) DisconnectReq(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISap, MethodISapDisconnectReq, TransactionISapDisconnectReq)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISap, MethodISapDisconnectReq, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -239,6 +224,14 @@ func (p *SapProxy) PowerReq(
 	serial int32,
 	powerOn bool,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISap, MethodISapPowerReq, binder.MethodMetadata{Code: TransactionISapPowerReq, Signature: []string{"I", "Z"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISap+"."+MethodISapPowerReq, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISap+"."+MethodISapPowerReq, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -246,21 +239,14 @@ func (p *SapProxy) PowerReq(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISap)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISap, MethodISapPowerReq)
-	_compiledDescs := []string{
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(serial)
 		_data.WriteBool(powerOn)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISap+"."+MethodISapPowerReq, _di, _err)
 				}
 			case 0:
@@ -270,13 +256,7 @@ func (p *SapProxy) PowerReq(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISap, MethodISapPowerReq, TransactionISapPowerReq)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISap, MethodISapPowerReq, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -292,6 +272,14 @@ func (p *SapProxy) ResetSimReq(
 	ctx context.Context,
 	serial int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISap, MethodISapResetSimReq, binder.MethodMetadata{Code: TransactionISapResetSimReq, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISap+"."+MethodISapResetSimReq, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISap+"."+MethodISapResetSimReq, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -299,19 +287,13 @@ func (p *SapProxy) ResetSimReq(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISap)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISap, MethodISapResetSimReq)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(serial)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISap+"."+MethodISapResetSimReq, _di, _err)
 				}
 			case 0:
@@ -319,13 +301,7 @@ func (p *SapProxy) ResetSimReq(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISap, MethodISapResetSimReq, TransactionISapResetSimReq)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISap, MethodISapResetSimReq, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -341,33 +317,35 @@ func (p *SapProxy) SetCallback(
 	ctx context.Context,
 	sapCallback ISapCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISap, MethodISapSetCallback, binder.MethodMetadata{Code: TransactionISapSetCallback, Signature: []string{"Landroid/hardware/radio/sap/ISapCallback;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISap+"."+MethodISapSetCallback, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/radio/sap/ISapCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISap+"."+MethodISapSetCallback, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISap+"."+MethodISapSetCallback, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISap)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISap, MethodISapSetCallback)
-	_compiledDescs := []string{
-		"Landroid/hardware/radio/sap/ISapCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(sapCallback), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISap+"."+MethodISapSetCallback, _di, _err)
 				}
 			case 0:
@@ -377,13 +355,7 @@ func (p *SapProxy) SetCallback(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISap, MethodISapSetCallback, TransactionISapSetCallback)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISap, MethodISapSetCallback, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -400,6 +372,14 @@ func (p *SapProxy) SetTransferProtocolReq(
 	serial int32,
 	transferProtocol SapTransferProtocol,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISap, MethodISapSetTransferProtocolReq, binder.MethodMetadata{Code: TransactionISapSetTransferProtocolReq, Signature: []string{"I", "I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISap+"."+MethodISapSetTransferProtocolReq, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISap+"."+MethodISapSetTransferProtocolReq, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -407,21 +387,14 @@ func (p *SapProxy) SetTransferProtocolReq(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISap)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISap, MethodISapSetTransferProtocolReq)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(serial)
 		_data.WriteInt32(int32(transferProtocol))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISap+"."+MethodISapSetTransferProtocolReq, _di, _err)
 				}
 			case 0:
@@ -431,13 +404,7 @@ func (p *SapProxy) SetTransferProtocolReq(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISap, MethodISapSetTransferProtocolReq, TransactionISapSetTransferProtocolReq)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISap, MethodISapSetTransferProtocolReq, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -453,6 +420,14 @@ func (p *SapProxy) TransferAtrReq(
 	ctx context.Context,
 	serial int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISap, MethodISapTransferAtrReq, binder.MethodMetadata{Code: TransactionISapTransferAtrReq, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISap+"."+MethodISapTransferAtrReq, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISap+"."+MethodISapTransferAtrReq, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -460,19 +435,13 @@ func (p *SapProxy) TransferAtrReq(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISap)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISap, MethodISapTransferAtrReq)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(serial)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISap+"."+MethodISapTransferAtrReq, _di, _err)
 				}
 			case 0:
@@ -480,13 +449,7 @@ func (p *SapProxy) TransferAtrReq(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISap, MethodISapTransferAtrReq, TransactionISapTransferAtrReq)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISap, MethodISapTransferAtrReq, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -502,6 +465,14 @@ func (p *SapProxy) TransferCardReaderStatusReq(
 	ctx context.Context,
 	serial int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISap, MethodISapTransferCardReaderStatusReq, binder.MethodMetadata{Code: TransactionISapTransferCardReaderStatusReq, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISap+"."+MethodISapTransferCardReaderStatusReq, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISap+"."+MethodISapTransferCardReaderStatusReq, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -509,19 +480,13 @@ func (p *SapProxy) TransferCardReaderStatusReq(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISap)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISap, MethodISapTransferCardReaderStatusReq)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(serial)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISap+"."+MethodISapTransferCardReaderStatusReq, _di, _err)
 				}
 			case 0:
@@ -529,13 +494,7 @@ func (p *SapProxy) TransferCardReaderStatusReq(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISap, MethodISapTransferCardReaderStatusReq, TransactionISapTransferCardReaderStatusReq)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISap, MethodISapTransferCardReaderStatusReq, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -555,9 +514,47 @@ type SapStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SapStub)(nil)
+var _ binder.MethodResolver = (*SapStub)(nil)
 
 func (s *SapStub) Descriptor() string {
 	return DescriptorISap
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SapStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISap {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISap, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISapApduReq:
+		return binder.MethodMetadata{Code: TransactionISapApduReq, Signature: []string{"I", "I", "[B"}}, nil
+	case MethodISapConnectReq:
+		return binder.MethodMetadata{Code: TransactionISapConnectReq, Signature: []string{"I", "I"}}, nil
+	case MethodISapDisconnectReq:
+		return binder.MethodMetadata{Code: TransactionISapDisconnectReq, Signature: []string{"I"}}, nil
+	case MethodISapPowerReq:
+		return binder.MethodMetadata{Code: TransactionISapPowerReq, Signature: []string{"I", "Z"}}, nil
+	case MethodISapResetSimReq:
+		return binder.MethodMetadata{Code: TransactionISapResetSimReq, Signature: []string{"I"}}, nil
+	case MethodISapSetCallback:
+		return binder.MethodMetadata{Code: TransactionISapSetCallback, Signature: []string{"Landroid/hardware/radio/sap/ISapCallback;"}}, nil
+	case MethodISapSetTransferProtocolReq:
+		return binder.MethodMetadata{Code: TransactionISapSetTransferProtocolReq, Signature: []string{"I", "I"}}, nil
+	case MethodISapTransferAtrReq:
+		return binder.MethodMetadata{Code: TransactionISapTransferAtrReq, Signature: []string{"I"}}, nil
+	case MethodISapTransferCardReaderStatusReq:
+		return binder.MethodMetadata{Code: TransactionISapTransferCardReaderStatusReq, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SapStub) OnTransaction(

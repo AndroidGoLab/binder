@@ -60,6 +60,14 @@ func (p *ConfigurableProxy) Config(
 	inParams Params,
 	mayBlock bool,
 ) (_result IConfigurableConfigResult, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIConfigurable, MethodIConfigurableConfig, binder.MethodMetadata{Code: TransactionIConfigurableConfig, Signature: []string{"Landroid/hardware/media/c2/Params;", "Z"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIConfigurable+"."+MethodIConfigurableConfig, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/media/c2/Params;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIConfigurable+"."+MethodIConfigurableConfig, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -67,24 +75,17 @@ func (p *ConfigurableProxy) Config(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIConfigurable)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConfigurable, MethodIConfigurableConfig)
-	_compiledDescs := []string{
-		"Landroid/hardware/media/c2/Params;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := inParams.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteBool(mayBlock)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConfigurable+"."+MethodIConfigurableConfig, _di, _err)
 				}
 			case 0:
@@ -97,13 +98,7 @@ func (p *ConfigurableProxy) Config(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIConfigurable, MethodIConfigurableConfig, TransactionIConfigurableConfig)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConfigurable, MethodIConfigurableConfig, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -139,6 +134,14 @@ func (p *ConfigurableProxy) Config(
 func (p *ConfigurableProxy) GetId(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIConfigurable, MethodIConfigurableGetId, binder.MethodMetadata{Code: TransactionIConfigurableGetId, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIConfigurable+"."+MethodIConfigurableGetId, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIConfigurable+"."+MethodIConfigurableGetId, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -146,13 +149,18 @@ func (p *ConfigurableProxy) GetId(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIConfigurable)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIConfigurable, MethodIConfigurableGetId, TransactionIConfigurableGetId)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConfigurable, MethodIConfigurableGetId, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConfigurable+"."+MethodIConfigurableGetId, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -183,6 +191,14 @@ func (p *ConfigurableProxy) GetId(
 func (p *ConfigurableProxy) GetName(
 	ctx context.Context,
 ) (_result string, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIConfigurable, MethodIConfigurableGetName, binder.MethodMetadata{Code: TransactionIConfigurableGetName, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIConfigurable+"."+MethodIConfigurableGetName, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIConfigurable+"."+MethodIConfigurableGetName, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -190,13 +206,18 @@ func (p *ConfigurableProxy) GetName(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIConfigurable)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIConfigurable, MethodIConfigurableGetName, TransactionIConfigurableGetName)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConfigurable, MethodIConfigurableGetName, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConfigurable+"."+MethodIConfigurableGetName, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -229,6 +250,14 @@ func (p *ConfigurableProxy) Query(
 	indices []int32,
 	mayBlock bool,
 ) (_result IConfigurableQueryResult, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIConfigurable, MethodIConfigurableQuery, binder.MethodMetadata{Code: TransactionIConfigurableQuery, Signature: []string{"[I", "Z"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIConfigurable+"."+MethodIConfigurableQuery, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIConfigurable+"."+MethodIConfigurableQuery, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -236,13 +265,7 @@ func (p *ConfigurableProxy) Query(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIConfigurable)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConfigurable, MethodIConfigurableQuery)
-	_compiledDescs := []string{
-		"[I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		{
 			_data.WriteInt32(int32(len(indices)))
 			for _, _item := range indices {
@@ -251,11 +274,10 @@ func (p *ConfigurableProxy) Query(
 		}
 		_data.WriteBool(mayBlock)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConfigurable+"."+MethodIConfigurableQuery, _di, _err)
 				}
 			case 0:
@@ -270,13 +292,7 @@ func (p *ConfigurableProxy) Query(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIConfigurable, MethodIConfigurableQuery, TransactionIConfigurableQuery)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConfigurable, MethodIConfigurableQuery, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -314,6 +330,14 @@ func (p *ConfigurableProxy) QuerySupportedParams(
 	start int32,
 	count int32,
 ) (_result []ParamDescriptor, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIConfigurable, MethodIConfigurableQuerySupportedParams, binder.MethodMetadata{Code: TransactionIConfigurableQuerySupportedParams, Signature: []string{"I", "I"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIConfigurable+"."+MethodIConfigurableQuerySupportedParams, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIConfigurable+"."+MethodIConfigurableQuerySupportedParams, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -321,21 +345,14 @@ func (p *ConfigurableProxy) QuerySupportedParams(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIConfigurable)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConfigurable, MethodIConfigurableQuerySupportedParams)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(start)
 		_data.WriteInt32(count)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConfigurable+"."+MethodIConfigurableQuerySupportedParams, _di, _err)
 				}
 			case 0:
@@ -345,13 +362,7 @@ func (p *ConfigurableProxy) QuerySupportedParams(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIConfigurable, MethodIConfigurableQuerySupportedParams, TransactionIConfigurableQuerySupportedParams)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConfigurable, MethodIConfigurableQuerySupportedParams, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -402,6 +413,14 @@ func (p *ConfigurableProxy) QuerySupportedValues(
 	inFields []FieldSupportedValuesQuery,
 	mayBlock bool,
 ) (_result IConfigurableQuerySupportedValuesResult, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIConfigurable, MethodIConfigurableQuerySupportedValues, binder.MethodMetadata{Code: TransactionIConfigurableQuerySupportedValues, Signature: []string{"[Landroid/hardware/media/c2/FieldSupportedValuesQuery;", "Z"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIConfigurable+"."+MethodIConfigurableQuerySupportedValues, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[Landroid/hardware/media/c2/FieldSupportedValuesQuery;", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIConfigurable+"."+MethodIConfigurableQuerySupportedValues, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -409,13 +428,7 @@ func (p *ConfigurableProxy) QuerySupportedValues(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIConfigurable)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConfigurable, MethodIConfigurableQuerySupportedValues)
-	_compiledDescs := []string{
-		"[Landroid/hardware/media/c2/FieldSupportedValuesQuery;",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		{
 			_data.WriteInt32(int32(len(inFields)))
 			for _, _item := range inFields {
@@ -427,11 +440,10 @@ func (p *ConfigurableProxy) QuerySupportedValues(
 		}
 		_data.WriteBool(mayBlock)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIConfigurable+"."+MethodIConfigurableQuerySupportedValues, _di, _err)
 				}
 			case 0:
@@ -449,13 +461,7 @@ func (p *ConfigurableProxy) QuerySupportedValues(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIConfigurable, MethodIConfigurableQuerySupportedValues, TransactionIConfigurableQuerySupportedValues)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIConfigurable, MethodIConfigurableQuerySupportedValues, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -496,9 +502,41 @@ type ConfigurableStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ConfigurableStub)(nil)
+var _ binder.MethodResolver = (*ConfigurableStub)(nil)
 
 func (s *ConfigurableStub) Descriptor() string {
 	return DescriptorIConfigurable
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ConfigurableStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIConfigurable {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIConfigurable, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIConfigurableConfig:
+		return binder.MethodMetadata{Code: TransactionIConfigurableConfig, Signature: []string{"Landroid/hardware/media/c2/Params;", "Z"}}, nil
+	case MethodIConfigurableGetId:
+		return binder.MethodMetadata{Code: TransactionIConfigurableGetId, Signature: []string{}}, nil
+	case MethodIConfigurableGetName:
+		return binder.MethodMetadata{Code: TransactionIConfigurableGetName, Signature: []string{}}, nil
+	case MethodIConfigurableQuery:
+		return binder.MethodMetadata{Code: TransactionIConfigurableQuery, Signature: []string{"[I", "Z"}}, nil
+	case MethodIConfigurableQuerySupportedParams:
+		return binder.MethodMetadata{Code: TransactionIConfigurableQuerySupportedParams, Signature: []string{"I", "I"}}, nil
+	case MethodIConfigurableQuerySupportedValues:
+		return binder.MethodMetadata{Code: TransactionIConfigurableQuerySupportedValues, Signature: []string{"[Landroid/hardware/media/c2/FieldSupportedValuesQuery;", "Z"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ConfigurableStub) OnTransaction(

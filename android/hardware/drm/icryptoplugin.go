@@ -59,6 +59,14 @@ func (p *CryptoPluginProxy) Decrypt(
 	ctx context.Context,
 	args DecryptArgs,
 ) (_result int32, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICryptoPlugin, MethodICryptoPluginDecrypt, binder.MethodMetadata{Code: TransactionICryptoPluginDecrypt, Signature: []string{"Landroid/hardware/drm/DecryptArgs;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorICryptoPlugin+"."+MethodICryptoPluginDecrypt, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/drm/DecryptArgs;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorICryptoPlugin+"."+MethodICryptoPluginDecrypt, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -66,22 +74,16 @@ func (p *CryptoPluginProxy) Decrypt(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICryptoPlugin)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICryptoPlugin, MethodICryptoPluginDecrypt)
-	_compiledDescs := []string{
-		"Landroid/hardware/drm/DecryptArgs;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := args.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICryptoPlugin+"."+MethodICryptoPluginDecrypt, _di, _err)
 				}
 			case 0:
@@ -92,13 +94,7 @@ func (p *CryptoPluginProxy) Decrypt(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICryptoPlugin, MethodICryptoPluginDecrypt, TransactionICryptoPluginDecrypt)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICryptoPlugin, MethodICryptoPluginDecrypt, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -129,6 +125,14 @@ func (p *CryptoPluginProxy) Decrypt(
 func (p *CryptoPluginProxy) GetLogMessages(
 	ctx context.Context,
 ) (_result []LogMessage, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICryptoPlugin, MethodICryptoPluginGetLogMessages, binder.MethodMetadata{Code: TransactionICryptoPluginGetLogMessages, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorICryptoPlugin+"."+MethodICryptoPluginGetLogMessages, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorICryptoPlugin+"."+MethodICryptoPluginGetLogMessages, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -136,13 +140,18 @@ func (p *CryptoPluginProxy) GetLogMessages(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICryptoPlugin)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICryptoPlugin, MethodICryptoPluginGetLogMessages, TransactionICryptoPluginGetLogMessages)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICryptoPlugin, MethodICryptoPluginGetLogMessages, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICryptoPlugin+"."+MethodICryptoPluginGetLogMessages, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -193,6 +202,14 @@ func (p *CryptoPluginProxy) NotifyResolution(
 	width int32,
 	height int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICryptoPlugin, MethodICryptoPluginNotifyResolution, binder.MethodMetadata{Code: TransactionICryptoPluginNotifyResolution, Signature: []string{"I", "I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICryptoPlugin+"."+MethodICryptoPluginNotifyResolution, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICryptoPlugin+"."+MethodICryptoPluginNotifyResolution, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -200,21 +217,14 @@ func (p *CryptoPluginProxy) NotifyResolution(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICryptoPlugin)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICryptoPlugin, MethodICryptoPluginNotifyResolution)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(width)
 		_data.WriteInt32(height)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICryptoPlugin+"."+MethodICryptoPluginNotifyResolution, _di, _err)
 				}
 			case 0:
@@ -224,13 +234,7 @@ func (p *CryptoPluginProxy) NotifyResolution(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICryptoPlugin, MethodICryptoPluginNotifyResolution, TransactionICryptoPluginNotifyResolution)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICryptoPlugin, MethodICryptoPluginNotifyResolution, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -257,6 +261,14 @@ func (p *CryptoPluginProxy) RequiresSecureDecoderComponent(
 	ctx context.Context,
 	mime string,
 ) (_result bool, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICryptoPlugin, MethodICryptoPluginRequiresSecureDecoderComponent, binder.MethodMetadata{Code: TransactionICryptoPluginRequiresSecureDecoderComponent, Signature: []string{"Ljava/lang/String;"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorICryptoPlugin+"."+MethodICryptoPluginRequiresSecureDecoderComponent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorICryptoPlugin+"."+MethodICryptoPluginRequiresSecureDecoderComponent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -264,19 +276,13 @@ func (p *CryptoPluginProxy) RequiresSecureDecoderComponent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICryptoPlugin)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICryptoPlugin, MethodICryptoPluginRequiresSecureDecoderComponent)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(mime)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICryptoPlugin+"."+MethodICryptoPluginRequiresSecureDecoderComponent, _di, _err)
 				}
 			case 0:
@@ -284,13 +290,7 @@ func (p *CryptoPluginProxy) RequiresSecureDecoderComponent(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICryptoPlugin, MethodICryptoPluginRequiresSecureDecoderComponent, TransactionICryptoPluginRequiresSecureDecoderComponent)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICryptoPlugin, MethodICryptoPluginRequiresSecureDecoderComponent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -322,6 +322,14 @@ func (p *CryptoPluginProxy) SetMediaDrmSession(
 	ctx context.Context,
 	sessionId []byte,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICryptoPlugin, MethodICryptoPluginSetMediaDrmSession, binder.MethodMetadata{Code: TransactionICryptoPluginSetMediaDrmSession, Signature: []string{"[B"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICryptoPlugin+"."+MethodICryptoPluginSetMediaDrmSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICryptoPlugin+"."+MethodICryptoPluginSetMediaDrmSession, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -329,23 +337,17 @@ func (p *CryptoPluginProxy) SetMediaDrmSession(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICryptoPlugin)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICryptoPlugin, MethodICryptoPluginSetMediaDrmSession)
-	_compiledDescs := []string{
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if sessionId == nil {
 			_data.WriteInt32(0)
 		} else {
 			_data.WriteByteArray(sessionId)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICryptoPlugin+"."+MethodICryptoPluginSetMediaDrmSession, _di, _err)
 				}
 			case 0:
@@ -357,13 +359,7 @@ func (p *CryptoPluginProxy) SetMediaDrmSession(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICryptoPlugin, MethodICryptoPluginSetMediaDrmSession, TransactionICryptoPluginSetMediaDrmSession)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICryptoPlugin, MethodICryptoPluginSetMediaDrmSession, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -390,6 +386,14 @@ func (p *CryptoPluginProxy) SetSharedBufferBase(
 	ctx context.Context,
 	base SharedBuffer,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICryptoPlugin, MethodICryptoPluginSetSharedBufferBase, binder.MethodMetadata{Code: TransactionICryptoPluginSetSharedBufferBase, Signature: []string{"Landroid/hardware/drm/SharedBuffer;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICryptoPlugin+"."+MethodICryptoPluginSetSharedBufferBase, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/drm/SharedBuffer;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICryptoPlugin+"."+MethodICryptoPluginSetSharedBufferBase, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -397,22 +401,16 @@ func (p *CryptoPluginProxy) SetSharedBufferBase(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICryptoPlugin)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICryptoPlugin, MethodICryptoPluginSetSharedBufferBase)
-	_compiledDescs := []string{
-		"Landroid/hardware/drm/SharedBuffer;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := base.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICryptoPlugin+"."+MethodICryptoPluginSetSharedBufferBase, _di, _err)
 				}
 			case 0:
@@ -423,13 +421,7 @@ func (p *CryptoPluginProxy) SetSharedBufferBase(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICryptoPlugin, MethodICryptoPluginSetSharedBufferBase, TransactionICryptoPluginSetSharedBufferBase)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICryptoPlugin, MethodICryptoPluginSetSharedBufferBase, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -460,9 +452,41 @@ type CryptoPluginStub struct {
 }
 
 var _ binder.TransactionReceiver = (*CryptoPluginStub)(nil)
+var _ binder.MethodResolver = (*CryptoPluginStub)(nil)
 
 func (s *CryptoPluginStub) Descriptor() string {
 	return DescriptorICryptoPlugin
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*CryptoPluginStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorICryptoPlugin {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorICryptoPlugin, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodICryptoPluginDecrypt:
+		return binder.MethodMetadata{Code: TransactionICryptoPluginDecrypt, Signature: []string{"Landroid/hardware/drm/DecryptArgs;"}}, nil
+	case MethodICryptoPluginGetLogMessages:
+		return binder.MethodMetadata{Code: TransactionICryptoPluginGetLogMessages, Signature: []string{}}, nil
+	case MethodICryptoPluginNotifyResolution:
+		return binder.MethodMetadata{Code: TransactionICryptoPluginNotifyResolution, Signature: []string{"I", "I"}}, nil
+	case MethodICryptoPluginRequiresSecureDecoderComponent:
+		return binder.MethodMetadata{Code: TransactionICryptoPluginRequiresSecureDecoderComponent, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodICryptoPluginSetMediaDrmSession:
+		return binder.MethodMetadata{Code: TransactionICryptoPluginSetMediaDrmSession, Signature: []string{"[B"}}, nil
+	case MethodICryptoPluginSetSharedBufferBase:
+		return binder.MethodMetadata{Code: TransactionICryptoPluginSetSharedBufferBase, Signature: []string{"Landroid/hardware/drm/SharedBuffer;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *CryptoPluginStub) OnTransaction(

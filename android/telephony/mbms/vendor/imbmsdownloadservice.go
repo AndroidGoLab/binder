@@ -85,35 +85,36 @@ func (p *MbmsDownloadServiceProxy) Initialize(
 	subId int32,
 	listener mbms.IMbmsDownloadSessionCallback,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceInitialize)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceInitialize, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/telephony/mbms/IMbmsDownloadSessionCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceInitialize, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceInitialize, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIMbmsDownloadService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceInitialize)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/telephony/mbms/IMbmsDownloadSessionCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(subId)
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceInitialize, _di, _err)
 				}
 			case 0:
@@ -125,13 +126,7 @@ func (p *MbmsDownloadServiceProxy) Initialize(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceInitialize)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceInitialize, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -172,6 +167,14 @@ func (p *MbmsDownloadServiceProxy) RequestUpdateFileServices(
 	subId int32,
 	serviceClasses []string,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceRequestUpdateFileServices)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceRequestUpdateFileServices, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceRequestUpdateFileServices, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -179,13 +182,7 @@ func (p *MbmsDownloadServiceProxy) RequestUpdateFileServices(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMbmsDownloadService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceRequestUpdateFileServices)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(subId)
 		if serviceClasses == nil {
 			_data.WriteInt32(-1)
@@ -196,11 +193,10 @@ func (p *MbmsDownloadServiceProxy) RequestUpdateFileServices(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceRequestUpdateFileServices, _di, _err)
 				}
 			case 0:
@@ -217,13 +213,7 @@ func (p *MbmsDownloadServiceProxy) RequestUpdateFileServices(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceRequestUpdateFileServices)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceRequestUpdateFileServices, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -256,6 +246,14 @@ func (p *MbmsDownloadServiceProxy) SetTempFileRootDirectory(
 	subId int32,
 	rootDirectoryPath string,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceSetTempFileRootDirectory)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceSetTempFileRootDirectory, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceSetTempFileRootDirectory, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -263,21 +261,14 @@ func (p *MbmsDownloadServiceProxy) SetTempFileRootDirectory(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMbmsDownloadService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceSetTempFileRootDirectory)
-	_compiledDescs := []string{
-		"I",
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(subId)
 		_data.WriteString16(rootDirectoryPath)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceSetTempFileRootDirectory, _di, _err)
 				}
 			case 0:
@@ -287,13 +278,7 @@ func (p *MbmsDownloadServiceProxy) SetTempFileRootDirectory(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceSetTempFileRootDirectory)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceSetTempFileRootDirectory, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -326,6 +311,14 @@ func (p *MbmsDownloadServiceProxy) AddServiceAnnouncement(
 	subId int32,
 	contents []byte,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceAddServiceAnnouncement)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceAddServiceAnnouncement, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceAddServiceAnnouncement, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -333,21 +326,14 @@ func (p *MbmsDownloadServiceProxy) AddServiceAnnouncement(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMbmsDownloadService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceAddServiceAnnouncement)
-	_compiledDescs := []string{
-		"I",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(subId)
 		_data.WriteByteArray(contents)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceAddServiceAnnouncement, _di, _err)
 				}
 			case 0:
@@ -357,13 +343,7 @@ func (p *MbmsDownloadServiceProxy) AddServiceAnnouncement(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceAddServiceAnnouncement)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceAddServiceAnnouncement, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -395,6 +375,14 @@ func (p *MbmsDownloadServiceProxy) Download(
 	ctx context.Context,
 	downloadRequest mbms.DownloadRequest,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceDownload)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceDownload, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/mbms/DownloadRequest;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceDownload, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -402,22 +390,16 @@ func (p *MbmsDownloadServiceProxy) Download(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMbmsDownloadService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceDownload)
-	_compiledDescs := []string{
-		"Landroid/telephony/mbms/DownloadRequest;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := downloadRequest.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceDownload, _di, _err)
 				}
 			case 0:
@@ -428,13 +410,7 @@ func (p *MbmsDownloadServiceProxy) Download(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceDownload)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceDownload, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -467,25 +443,27 @@ func (p *MbmsDownloadServiceProxy) AddStatusListener(
 	downloadRequest mbms.DownloadRequest,
 	listener mbms.IDownloadStatusListener,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceAddStatusListener)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceAddStatusListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/mbms/DownloadRequest;", "Landroid/telephony/mbms/IDownloadStatusListener;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceAddStatusListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceAddStatusListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIMbmsDownloadService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceAddStatusListener)
-	_compiledDescs := []string{
-		"Landroid/telephony/mbms/DownloadRequest;",
-		"Landroid/telephony/mbms/IDownloadStatusListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := downloadRequest.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -494,11 +472,10 @@ func (p *MbmsDownloadServiceProxy) AddStatusListener(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceAddStatusListener, _di, _err)
 				}
 			case 0:
@@ -513,13 +490,7 @@ func (p *MbmsDownloadServiceProxy) AddStatusListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceAddStatusListener)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceAddStatusListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -560,25 +531,27 @@ func (p *MbmsDownloadServiceProxy) RemoveStatusListener(
 	downloadRequest mbms.DownloadRequest,
 	listener mbms.IDownloadStatusListener,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceRemoveStatusListener)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceRemoveStatusListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/mbms/DownloadRequest;", "Landroid/telephony/mbms/IDownloadStatusListener;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceRemoveStatusListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceRemoveStatusListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIMbmsDownloadService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceRemoveStatusListener)
-	_compiledDescs := []string{
-		"Landroid/telephony/mbms/DownloadRequest;",
-		"Landroid/telephony/mbms/IDownloadStatusListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := downloadRequest.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -587,11 +560,10 @@ func (p *MbmsDownloadServiceProxy) RemoveStatusListener(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceRemoveStatusListener, _di, _err)
 				}
 			case 0:
@@ -606,13 +578,7 @@ func (p *MbmsDownloadServiceProxy) RemoveStatusListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceRemoveStatusListener)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceRemoveStatusListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -653,25 +619,27 @@ func (p *MbmsDownloadServiceProxy) AddProgressListener(
 	downloadRequest mbms.DownloadRequest,
 	listener mbms.IDownloadProgressListener,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceAddProgressListener)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceAddProgressListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/mbms/DownloadRequest;", "Landroid/telephony/mbms/IDownloadProgressListener;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceAddProgressListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceAddProgressListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIMbmsDownloadService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceAddProgressListener)
-	_compiledDescs := []string{
-		"Landroid/telephony/mbms/DownloadRequest;",
-		"Landroid/telephony/mbms/IDownloadProgressListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := downloadRequest.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -680,11 +648,10 @@ func (p *MbmsDownloadServiceProxy) AddProgressListener(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceAddProgressListener, _di, _err)
 				}
 			case 0:
@@ -699,13 +666,7 @@ func (p *MbmsDownloadServiceProxy) AddProgressListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceAddProgressListener)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceAddProgressListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -746,25 +707,27 @@ func (p *MbmsDownloadServiceProxy) RemoveProgressListener(
 	downloadRequest mbms.DownloadRequest,
 	listener mbms.IDownloadProgressListener,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceRemoveProgressListener)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceRemoveProgressListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/mbms/DownloadRequest;", "Landroid/telephony/mbms/IDownloadProgressListener;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceRemoveProgressListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceRemoveProgressListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIMbmsDownloadService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceRemoveProgressListener)
-	_compiledDescs := []string{
-		"Landroid/telephony/mbms/DownloadRequest;",
-		"Landroid/telephony/mbms/IDownloadProgressListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := downloadRequest.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -773,11 +736,10 @@ func (p *MbmsDownloadServiceProxy) RemoveProgressListener(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceRemoveProgressListener, _di, _err)
 				}
 			case 0:
@@ -792,13 +754,7 @@ func (p *MbmsDownloadServiceProxy) RemoveProgressListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceRemoveProgressListener)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceRemoveProgressListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -838,6 +794,14 @@ func (p *MbmsDownloadServiceProxy) ListPendingDownloads(
 	ctx context.Context,
 	subscriptionId int32,
 ) (_result []mbms.DownloadRequest, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceListPendingDownloads)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceListPendingDownloads, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceListPendingDownloads, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -845,19 +809,13 @@ func (p *MbmsDownloadServiceProxy) ListPendingDownloads(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMbmsDownloadService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceListPendingDownloads)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(subscriptionId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceListPendingDownloads, _di, _err)
 				}
 			case 0:
@@ -865,13 +823,7 @@ func (p *MbmsDownloadServiceProxy) ListPendingDownloads(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceListPendingDownloads)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceListPendingDownloads, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -921,6 +873,14 @@ func (p *MbmsDownloadServiceProxy) CancelDownload(
 	ctx context.Context,
 	downloadRequest mbms.DownloadRequest,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceCancelDownload)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceCancelDownload, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/mbms/DownloadRequest;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceCancelDownload, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -928,22 +888,16 @@ func (p *MbmsDownloadServiceProxy) CancelDownload(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMbmsDownloadService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceCancelDownload)
-	_compiledDescs := []string{
-		"Landroid/telephony/mbms/DownloadRequest;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := downloadRequest.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceCancelDownload, _di, _err)
 				}
 			case 0:
@@ -954,13 +908,7 @@ func (p *MbmsDownloadServiceProxy) CancelDownload(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceCancelDownload)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceCancelDownload, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -993,25 +941,27 @@ func (p *MbmsDownloadServiceProxy) RequestDownloadState(
 	downloadRequest mbms.DownloadRequest,
 	fileInfo mbms.FileInfo,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceRequestDownloadState)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceRequestDownloadState, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/mbms/DownloadRequest;", "Landroid/telephony/mbms/FileInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceRequestDownloadState, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceRequestDownloadState, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIMbmsDownloadService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceRequestDownloadState)
-	_compiledDescs := []string{
-		"Landroid/telephony/mbms/DownloadRequest;",
-		"Landroid/telephony/mbms/FileInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := downloadRequest.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -1021,11 +971,10 @@ func (p *MbmsDownloadServiceProxy) RequestDownloadState(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceRequestDownloadState, _di, _err)
 				}
 			case 0:
@@ -1041,13 +990,7 @@ func (p *MbmsDownloadServiceProxy) RequestDownloadState(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceRequestDownloadState)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceRequestDownloadState, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1087,6 +1030,14 @@ func (p *MbmsDownloadServiceProxy) ResetDownloadKnowledge(
 	ctx context.Context,
 	downloadRequest mbms.DownloadRequest,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceResetDownloadKnowledge)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceResetDownloadKnowledge, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/telephony/mbms/DownloadRequest;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceResetDownloadKnowledge, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1094,22 +1045,16 @@ func (p *MbmsDownloadServiceProxy) ResetDownloadKnowledge(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMbmsDownloadService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceResetDownloadKnowledge)
-	_compiledDescs := []string{
-		"Landroid/telephony/mbms/DownloadRequest;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := downloadRequest.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceResetDownloadKnowledge, _di, _err)
 				}
 			case 0:
@@ -1120,13 +1065,7 @@ func (p *MbmsDownloadServiceProxy) ResetDownloadKnowledge(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceResetDownloadKnowledge)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceResetDownloadKnowledge, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1158,6 +1097,14 @@ func (p *MbmsDownloadServiceProxy) Dispose(
 	ctx context.Context,
 	subId int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceDispose)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceDispose, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceDispose, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1165,19 +1112,13 @@ func (p *MbmsDownloadServiceProxy) Dispose(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIMbmsDownloadService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceDispose)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(subId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIMbmsDownloadService+"."+MethodIMbmsDownloadServiceDispose, _di, _err)
 				}
 			case 0:
@@ -1185,13 +1126,7 @@ func (p *MbmsDownloadServiceProxy) Dispose(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceDispose)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceDispose, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1222,9 +1157,57 @@ type MbmsDownloadServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*MbmsDownloadServiceStub)(nil)
+var _ binder.MethodResolver = (*MbmsDownloadServiceStub)(nil)
 
 func (s *MbmsDownloadServiceStub) Descriptor() string {
 	return DescriptorIMbmsDownloadService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*MbmsDownloadServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIMbmsDownloadService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIMbmsDownloadService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIMbmsDownloadServiceInitialize:
+		return binder.MethodMetadata{Code: TransactionIMbmsDownloadServiceInitialize, Signature: []string{"I", "Landroid/telephony/mbms/IMbmsDownloadSessionCallback;"}}, nil
+	case MethodIMbmsDownloadServiceRequestUpdateFileServices:
+		return binder.MethodMetadata{Code: TransactionIMbmsDownloadServiceRequestUpdateFileServices, Signature: []string{"I", "Ljava/util/List;"}}, nil
+	case MethodIMbmsDownloadServiceSetTempFileRootDirectory:
+		return binder.MethodMetadata{Code: TransactionIMbmsDownloadServiceSetTempFileRootDirectory, Signature: []string{"I", "Ljava/lang/String;"}}, nil
+	case MethodIMbmsDownloadServiceAddServiceAnnouncement:
+		return binder.MethodMetadata{Code: TransactionIMbmsDownloadServiceAddServiceAnnouncement, Signature: []string{"I", "[B"}}, nil
+	case MethodIMbmsDownloadServiceDownload:
+		return binder.MethodMetadata{Code: TransactionIMbmsDownloadServiceDownload, Signature: []string{"Landroid/telephony/mbms/DownloadRequest;"}}, nil
+	case MethodIMbmsDownloadServiceAddStatusListener:
+		return binder.MethodMetadata{Code: TransactionIMbmsDownloadServiceAddStatusListener, Signature: []string{"Landroid/telephony/mbms/DownloadRequest;", "Landroid/telephony/mbms/IDownloadStatusListener;"}}, nil
+	case MethodIMbmsDownloadServiceRemoveStatusListener:
+		return binder.MethodMetadata{Code: TransactionIMbmsDownloadServiceRemoveStatusListener, Signature: []string{"Landroid/telephony/mbms/DownloadRequest;", "Landroid/telephony/mbms/IDownloadStatusListener;"}}, nil
+	case MethodIMbmsDownloadServiceAddProgressListener:
+		return binder.MethodMetadata{Code: TransactionIMbmsDownloadServiceAddProgressListener, Signature: []string{"Landroid/telephony/mbms/DownloadRequest;", "Landroid/telephony/mbms/IDownloadProgressListener;"}}, nil
+	case MethodIMbmsDownloadServiceRemoveProgressListener:
+		return binder.MethodMetadata{Code: TransactionIMbmsDownloadServiceRemoveProgressListener, Signature: []string{"Landroid/telephony/mbms/DownloadRequest;", "Landroid/telephony/mbms/IDownloadProgressListener;"}}, nil
+	case MethodIMbmsDownloadServiceListPendingDownloads:
+		return binder.MethodMetadata{Code: TransactionIMbmsDownloadServiceListPendingDownloads, Signature: []string{"I"}}, nil
+	case MethodIMbmsDownloadServiceCancelDownload:
+		return binder.MethodMetadata{Code: TransactionIMbmsDownloadServiceCancelDownload, Signature: []string{"Landroid/telephony/mbms/DownloadRequest;"}}, nil
+	case MethodIMbmsDownloadServiceRequestDownloadState:
+		return binder.MethodMetadata{Code: TransactionIMbmsDownloadServiceRequestDownloadState, Signature: []string{"Landroid/telephony/mbms/DownloadRequest;", "Landroid/telephony/mbms/FileInfo;"}}, nil
+	case MethodIMbmsDownloadServiceResetDownloadKnowledge:
+		return binder.MethodMetadata{Code: TransactionIMbmsDownloadServiceResetDownloadKnowledge, Signature: []string{"Landroid/telephony/mbms/DownloadRequest;"}}, nil
+	case MethodIMbmsDownloadServiceDispose:
+		return binder.MethodMetadata{Code: TransactionIMbmsDownloadServiceDispose, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *MbmsDownloadServiceStub) OnTransaction(

@@ -44,33 +44,35 @@ func (p *InputFlingerRustIInputFlingerRustBootstrapCallbackProxy) OnProvideInput
 	ctx context.Context,
 	inputFlingerRust IInputFlingerRust,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIInputFlingerRustIInputFlingerRustBootstrapCallback, MethodIInputFlingerRustIInputFlingerRustBootstrapCallbackOnProvideInputFlingerRust)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIInputFlingerRustIInputFlingerRustBootstrapCallback+"."+MethodIInputFlingerRustIInputFlingerRustBootstrapCallbackOnProvideInputFlingerRust, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Lcom/android/server/inputflinger/IInputFlingerRust;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIInputFlingerRustIInputFlingerRustBootstrapCallback+"."+MethodIInputFlingerRustIInputFlingerRustBootstrapCallbackOnProvideInputFlingerRust, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIInputFlingerRustIInputFlingerRustBootstrapCallback+"."+MethodIInputFlingerRustIInputFlingerRustBootstrapCallbackOnProvideInputFlingerRust, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIInputFlingerRustIInputFlingerRustBootstrapCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputFlingerRustIInputFlingerRustBootstrapCallback, MethodIInputFlingerRustIInputFlingerRustBootstrapCallbackOnProvideInputFlingerRust)
-	_compiledDescs := []string{
-		"Lcom/android/server/inputflinger/IInputFlingerRust;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(inputFlingerRust), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIInputFlingerRustIInputFlingerRustBootstrapCallback+"."+MethodIInputFlingerRustIInputFlingerRustBootstrapCallbackOnProvideInputFlingerRust, _di, _err)
 				}
 			case 0:
@@ -80,13 +82,7 @@ func (p *InputFlingerRustIInputFlingerRustBootstrapCallbackProxy) OnProvideInput
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIInputFlingerRustIInputFlingerRustBootstrapCallback, MethodIInputFlingerRustIInputFlingerRustBootstrapCallbackOnProvideInputFlingerRust)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIInputFlingerRustIInputFlingerRustBootstrapCallback, MethodIInputFlingerRustIInputFlingerRustBootstrapCallbackOnProvideInputFlingerRust, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -125,9 +121,31 @@ type InputFlingerRustIInputFlingerRustBootstrapCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*InputFlingerRustIInputFlingerRustBootstrapCallbackStub)(nil)
+var _ binder.MethodResolver = (*InputFlingerRustIInputFlingerRustBootstrapCallbackStub)(nil)
 
 func (s *InputFlingerRustIInputFlingerRustBootstrapCallbackStub) Descriptor() string {
 	return DescriptorIInputFlingerRustIInputFlingerRustBootstrapCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*InputFlingerRustIInputFlingerRustBootstrapCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIInputFlingerRustIInputFlingerRustBootstrapCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIInputFlingerRustIInputFlingerRustBootstrapCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIInputFlingerRustIInputFlingerRustBootstrapCallbackOnProvideInputFlingerRust:
+		return binder.MethodMetadata{Code: TransactionIInputFlingerRustIInputFlingerRustBootstrapCallbackOnProvideInputFlingerRust, Signature: []string{"Lcom/android/server/inputflinger/IInputFlingerRust;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *InputFlingerRustIInputFlingerRustBootstrapCallbackStub) OnTransaction(

@@ -46,6 +46,14 @@ func (p *ListNotificationsCallbackProxy) OnComplete(
 	resultCode int32,
 	notifications []telephonyEuicc.EuiccNotification,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIListNotificationsCallback, MethodIListNotificationsCallbackOnComplete)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIListNotificationsCallback+"."+MethodIListNotificationsCallbackOnComplete, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "[Landroid/telephony/euicc/EuiccNotification;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIListNotificationsCallback+"."+MethodIListNotificationsCallbackOnComplete, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -53,13 +61,7 @@ func (p *ListNotificationsCallbackProxy) OnComplete(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIListNotificationsCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIListNotificationsCallback, MethodIListNotificationsCallbackOnComplete)
-	_compiledDescs := []string{
-		"I",
-		"[Landroid/telephony/euicc/EuiccNotification;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(resultCode)
 		if notifications == nil {
 			_data.WriteInt32(-1)
@@ -73,11 +75,10 @@ func (p *ListNotificationsCallbackProxy) OnComplete(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIListNotificationsCallback+"."+MethodIListNotificationsCallbackOnComplete, _di, _err)
 				}
 			case 0:
@@ -97,13 +98,7 @@ func (p *ListNotificationsCallbackProxy) OnComplete(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIListNotificationsCallback, MethodIListNotificationsCallbackOnComplete)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIListNotificationsCallback, MethodIListNotificationsCallbackOnComplete, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -123,9 +118,31 @@ type ListNotificationsCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ListNotificationsCallbackStub)(nil)
+var _ binder.MethodResolver = (*ListNotificationsCallbackStub)(nil)
 
 func (s *ListNotificationsCallbackStub) Descriptor() string {
 	return DescriptorIListNotificationsCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ListNotificationsCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIListNotificationsCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIListNotificationsCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIListNotificationsCallbackOnComplete:
+		return binder.MethodMetadata{Code: TransactionIListNotificationsCallbackOnComplete, Signature: []string{"I", "[Landroid/telephony/euicc/EuiccNotification;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ListNotificationsCallbackStub) OnTransaction(

@@ -47,6 +47,14 @@ func (p *SensorsCallbackProxy) OnDynamicSensorsConnected(
 	ctx context.Context,
 	sensorInfos []SensorInfo,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISensorsCallback, MethodISensorsCallbackOnDynamicSensorsConnected, binder.MethodMetadata{Code: TransactionISensorsCallbackOnDynamicSensorsConnected, Signature: []string{"[Landroid/hardware/sensors/SensorInfo;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISensorsCallback+"."+MethodISensorsCallbackOnDynamicSensorsConnected, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[Landroid/hardware/sensors/SensorInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISensorsCallback+"."+MethodISensorsCallbackOnDynamicSensorsConnected, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -54,12 +62,7 @@ func (p *SensorsCallbackProxy) OnDynamicSensorsConnected(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISensorsCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISensorsCallback, MethodISensorsCallbackOnDynamicSensorsConnected)
-	_compiledDescs := []string{
-		"[Landroid/hardware/sensors/SensorInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		{
 			_data.WriteInt32(int32(len(sensorInfos)))
 			for _, _item := range sensorInfos {
@@ -70,11 +73,10 @@ func (p *SensorsCallbackProxy) OnDynamicSensorsConnected(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISensorsCallback+"."+MethodISensorsCallbackOnDynamicSensorsConnected, _di, _err)
 				}
 			case 0:
@@ -90,13 +92,7 @@ func (p *SensorsCallbackProxy) OnDynamicSensorsConnected(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISensorsCallback, MethodISensorsCallbackOnDynamicSensorsConnected, TransactionISensorsCallbackOnDynamicSensorsConnected)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISensorsCallback, MethodISensorsCallbackOnDynamicSensorsConnected, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -123,6 +119,14 @@ func (p *SensorsCallbackProxy) OnDynamicSensorsDisconnected(
 	ctx context.Context,
 	sensorHandles []int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISensorsCallback, MethodISensorsCallbackOnDynamicSensorsDisconnected, binder.MethodMetadata{Code: TransactionISensorsCallbackOnDynamicSensorsDisconnected, Signature: []string{"[I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISensorsCallback+"."+MethodISensorsCallbackOnDynamicSensorsDisconnected, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISensorsCallback+"."+MethodISensorsCallbackOnDynamicSensorsDisconnected, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -130,12 +134,7 @@ func (p *SensorsCallbackProxy) OnDynamicSensorsDisconnected(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISensorsCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISensorsCallback, MethodISensorsCallbackOnDynamicSensorsDisconnected)
-	_compiledDescs := []string{
-		"[I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		{
 			_data.WriteInt32(int32(len(sensorHandles)))
 			for _, _item := range sensorHandles {
@@ -143,11 +142,10 @@ func (p *SensorsCallbackProxy) OnDynamicSensorsDisconnected(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISensorsCallback+"."+MethodISensorsCallbackOnDynamicSensorsDisconnected, _di, _err)
 				}
 			case 0:
@@ -160,13 +158,7 @@ func (p *SensorsCallbackProxy) OnDynamicSensorsDisconnected(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISensorsCallback, MethodISensorsCallbackOnDynamicSensorsDisconnected, TransactionISensorsCallbackOnDynamicSensorsDisconnected)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISensorsCallback, MethodISensorsCallbackOnDynamicSensorsDisconnected, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -197,9 +189,33 @@ type SensorsCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SensorsCallbackStub)(nil)
+var _ binder.MethodResolver = (*SensorsCallbackStub)(nil)
 
 func (s *SensorsCallbackStub) Descriptor() string {
 	return DescriptorISensorsCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SensorsCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISensorsCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISensorsCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISensorsCallbackOnDynamicSensorsConnected:
+		return binder.MethodMetadata{Code: TransactionISensorsCallbackOnDynamicSensorsConnected, Signature: []string{"[Landroid/hardware/sensors/SensorInfo;"}}, nil
+	case MethodISensorsCallbackOnDynamicSensorsDisconnected:
+		return binder.MethodMetadata{Code: TransactionISensorsCallbackOnDynamicSensorsDisconnected, Signature: []string{"[I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SensorsCallbackStub) OnTransaction(

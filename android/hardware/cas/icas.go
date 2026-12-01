@@ -77,6 +77,14 @@ func (p *CasProxy) CloseSession(
 	ctx context.Context,
 	sessionId []byte,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICas, MethodICasCloseSession, binder.MethodMetadata{Code: TransactionICasCloseSession, Signature: []string{"[B"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICas+"."+MethodICasCloseSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICas+"."+MethodICasCloseSession, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -84,23 +92,17 @@ func (p *CasProxy) CloseSession(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICas)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICas, MethodICasCloseSession)
-	_compiledDescs := []string{
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if sessionId == nil {
 			_data.WriteInt32(0)
 		} else {
 			_data.WriteByteArray(sessionId)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICas+"."+MethodICasCloseSession, _di, _err)
 				}
 			case 0:
@@ -112,13 +114,7 @@ func (p *CasProxy) CloseSession(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICas, MethodICasCloseSession, TransactionICasCloseSession)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICas, MethodICasCloseSession, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -144,6 +140,14 @@ func (p *CasProxy) CloseSession(
 func (p *CasProxy) OpenSessionDefault(
 	ctx context.Context,
 ) (_result []byte, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICas, MethodICasOpenSessionDefault, binder.MethodMetadata{Code: TransactionICasOpenSessionDefault, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorICas+"."+MethodICasOpenSessionDefault, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorICas+"."+MethodICasOpenSessionDefault, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -151,13 +155,18 @@ func (p *CasProxy) OpenSessionDefault(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICas)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICas, MethodICasOpenSessionDefault, TransactionICasOpenSessionDefault)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICas, MethodICasOpenSessionDefault, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICas+"."+MethodICasOpenSessionDefault, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -190,6 +199,14 @@ func (p *CasProxy) OpenSession(
 	intent SessionIntent,
 	mode ScramblingMode,
 ) (_result []byte, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICas, MethodICasOpenSession, binder.MethodMetadata{Code: TransactionICasOpenSession, Signature: []string{"I", "I"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorICas+"."+MethodICasOpenSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorICas+"."+MethodICasOpenSession, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -197,21 +214,14 @@ func (p *CasProxy) OpenSession(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICas)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICas, MethodICasOpenSession)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(int32(intent))
 		_data.WriteInt32(int32(mode))
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorICas+"."+MethodICasOpenSession, _di, _err)
 				}
 			case 0:
@@ -221,13 +231,7 @@ func (p *CasProxy) OpenSession(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICas, MethodICasOpenSession, TransactionICasOpenSession)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorICas, MethodICasOpenSession, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -260,6 +264,14 @@ func (p *CasProxy) ProcessEcm(
 	sessionId []byte,
 	ecm []byte,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICas, MethodICasProcessEcm, binder.MethodMetadata{Code: TransactionICasProcessEcm, Signature: []string{"[B", "[B"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICas+"."+MethodICasProcessEcm, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICas+"."+MethodICasProcessEcm, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -267,13 +279,7 @@ func (p *CasProxy) ProcessEcm(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICas)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICas, MethodICasProcessEcm)
-	_compiledDescs := []string{
-		"[B",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if sessionId == nil {
 			_data.WriteInt32(0)
 		} else {
@@ -285,11 +291,10 @@ func (p *CasProxy) ProcessEcm(
 			_data.WriteByteArray(ecm)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICas+"."+MethodICasProcessEcm, _di, _err)
 				}
 			case 0:
@@ -307,13 +312,7 @@ func (p *CasProxy) ProcessEcm(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICas, MethodICasProcessEcm, TransactionICasProcessEcm)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICas, MethodICasProcessEcm, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -340,6 +339,14 @@ func (p *CasProxy) ProcessEmm(
 	ctx context.Context,
 	emm []byte,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICas, MethodICasProcessEmm, binder.MethodMetadata{Code: TransactionICasProcessEmm, Signature: []string{"[B"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICas+"."+MethodICasProcessEmm, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICas+"."+MethodICasProcessEmm, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -347,23 +354,17 @@ func (p *CasProxy) ProcessEmm(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICas)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICas, MethodICasProcessEmm)
-	_compiledDescs := []string{
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if emm == nil {
 			_data.WriteInt32(0)
 		} else {
 			_data.WriteByteArray(emm)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICas+"."+MethodICasProcessEmm, _di, _err)
 				}
 			case 0:
@@ -375,13 +376,7 @@ func (p *CasProxy) ProcessEmm(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICas, MethodICasProcessEmm, TransactionICasProcessEmm)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICas, MethodICasProcessEmm, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -408,6 +403,14 @@ func (p *CasProxy) Provision(
 	ctx context.Context,
 	provisionString string,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICas, MethodICasProvision, binder.MethodMetadata{Code: TransactionICasProvision, Signature: []string{"Ljava/lang/String;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICas+"."+MethodICasProvision, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICas+"."+MethodICasProvision, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -415,19 +418,13 @@ func (p *CasProxy) Provision(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICas)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICas, MethodICasProvision)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(provisionString)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICas+"."+MethodICasProvision, _di, _err)
 				}
 			case 0:
@@ -435,13 +432,7 @@ func (p *CasProxy) Provision(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICas, MethodICasProvision, TransactionICasProvision)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICas, MethodICasProvision, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -469,6 +460,14 @@ func (p *CasProxy) RefreshEntitlements(
 	refreshType int32,
 	refreshData []byte,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICas, MethodICasRefreshEntitlements, binder.MethodMetadata{Code: TransactionICasRefreshEntitlements, Signature: []string{"I", "[B"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICas+"."+MethodICasRefreshEntitlements, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICas+"."+MethodICasRefreshEntitlements, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -476,13 +475,7 @@ func (p *CasProxy) RefreshEntitlements(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICas)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICas, MethodICasRefreshEntitlements)
-	_compiledDescs := []string{
-		"I",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(refreshType)
 		if refreshData == nil {
 			_data.WriteInt32(0)
@@ -490,11 +483,10 @@ func (p *CasProxy) RefreshEntitlements(
 			_data.WriteByteArray(refreshData)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICas+"."+MethodICasRefreshEntitlements, _di, _err)
 				}
 			case 0:
@@ -508,13 +500,7 @@ func (p *CasProxy) RefreshEntitlements(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICas, MethodICasRefreshEntitlements, TransactionICasRefreshEntitlements)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICas, MethodICasRefreshEntitlements, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -540,6 +526,14 @@ func (p *CasProxy) RefreshEntitlements(
 func (p *CasProxy) Release(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICas, MethodICasRelease, binder.MethodMetadata{Code: TransactionICasRelease, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICas+"."+MethodICasRelease, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICas+"."+MethodICasRelease, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -547,13 +541,18 @@ func (p *CasProxy) Release(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICas)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICas, MethodICasRelease, TransactionICasRelease)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICas, MethodICasRelease, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICas+"."+MethodICasRelease, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -582,6 +581,14 @@ func (p *CasProxy) SendEvent(
 	arg int32,
 	eventData []byte,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICas, MethodICasSendEvent, binder.MethodMetadata{Code: TransactionICasSendEvent, Signature: []string{"I", "I", "[B"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICas+"."+MethodICasSendEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICas+"."+MethodICasSendEvent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -589,14 +596,7 @@ func (p *CasProxy) SendEvent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICas)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICas, MethodICasSendEvent)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(event)
 		_data.WriteInt32(arg)
 		if eventData == nil {
@@ -605,11 +605,10 @@ func (p *CasProxy) SendEvent(
 			_data.WriteByteArray(eventData)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICas+"."+MethodICasSendEvent, _di, _err)
 				}
 			case 0:
@@ -625,13 +624,7 @@ func (p *CasProxy) SendEvent(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICas, MethodICasSendEvent, TransactionICasSendEvent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICas, MethodICasSendEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -661,6 +654,14 @@ func (p *CasProxy) SendSessionEvent(
 	arg int32,
 	eventData []byte,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICas, MethodICasSendSessionEvent, binder.MethodMetadata{Code: TransactionICasSendSessionEvent, Signature: []string{"[B", "I", "I", "[B"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICas+"."+MethodICasSendSessionEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "I", "I", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICas+"."+MethodICasSendSessionEvent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -668,15 +669,7 @@ func (p *CasProxy) SendSessionEvent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICas)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICas, MethodICasSendSessionEvent)
-	_compiledDescs := []string{
-		"[B",
-		"I",
-		"I",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if sessionId == nil {
 			_data.WriteInt32(0)
 		} else {
@@ -690,11 +683,10 @@ func (p *CasProxy) SendSessionEvent(
 			_data.WriteByteArray(eventData)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICas+"."+MethodICasSendSessionEvent, _di, _err)
 				}
 			case 0:
@@ -716,13 +708,7 @@ func (p *CasProxy) SendSessionEvent(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICas, MethodICasSendSessionEvent, TransactionICasSendSessionEvent)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICas, MethodICasSendSessionEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -749,6 +735,14 @@ func (p *CasProxy) SetPrivateData(
 	ctx context.Context,
 	pvtData []byte,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICas, MethodICasSetPrivateData, binder.MethodMetadata{Code: TransactionICasSetPrivateData, Signature: []string{"[B"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICas+"."+MethodICasSetPrivateData, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICas+"."+MethodICasSetPrivateData, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -756,23 +750,17 @@ func (p *CasProxy) SetPrivateData(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICas)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICas, MethodICasSetPrivateData)
-	_compiledDescs := []string{
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if pvtData == nil {
 			_data.WriteInt32(0)
 		} else {
 			_data.WriteByteArray(pvtData)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICas+"."+MethodICasSetPrivateData, _di, _err)
 				}
 			case 0:
@@ -784,13 +772,7 @@ func (p *CasProxy) SetPrivateData(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICas, MethodICasSetPrivateData, TransactionICasSetPrivateData)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICas, MethodICasSetPrivateData, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -818,6 +800,14 @@ func (p *CasProxy) SetSessionPrivateData(
 	sessionId []byte,
 	pvtData []byte,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorICas, MethodICasSetSessionPrivateData, binder.MethodMetadata{Code: TransactionICasSetSessionPrivateData, Signature: []string{"[B", "[B"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICas+"."+MethodICasSetSessionPrivateData, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICas+"."+MethodICasSetSessionPrivateData, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -825,13 +815,7 @@ func (p *CasProxy) SetSessionPrivateData(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICas)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICas, MethodICasSetSessionPrivateData)
-	_compiledDescs := []string{
-		"[B",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if sessionId == nil {
 			_data.WriteInt32(0)
 		} else {
@@ -843,11 +827,10 @@ func (p *CasProxy) SetSessionPrivateData(
 			_data.WriteByteArray(pvtData)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICas+"."+MethodICasSetSessionPrivateData, _di, _err)
 				}
 			case 0:
@@ -865,13 +848,7 @@ func (p *CasProxy) SetSessionPrivateData(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorICas, MethodICasSetSessionPrivateData, TransactionICasSetSessionPrivateData)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICas, MethodICasSetSessionPrivateData, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -902,9 +879,53 @@ type CasStub struct {
 }
 
 var _ binder.TransactionReceiver = (*CasStub)(nil)
+var _ binder.MethodResolver = (*CasStub)(nil)
 
 func (s *CasStub) Descriptor() string {
 	return DescriptorICas
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*CasStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorICas {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorICas, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodICasCloseSession:
+		return binder.MethodMetadata{Code: TransactionICasCloseSession, Signature: []string{"[B"}}, nil
+	case MethodICasOpenSessionDefault:
+		return binder.MethodMetadata{Code: TransactionICasOpenSessionDefault, Signature: []string{}}, nil
+	case MethodICasOpenSession:
+		return binder.MethodMetadata{Code: TransactionICasOpenSession, Signature: []string{"I", "I"}}, nil
+	case MethodICasProcessEcm:
+		return binder.MethodMetadata{Code: TransactionICasProcessEcm, Signature: []string{"[B", "[B"}}, nil
+	case MethodICasProcessEmm:
+		return binder.MethodMetadata{Code: TransactionICasProcessEmm, Signature: []string{"[B"}}, nil
+	case MethodICasProvision:
+		return binder.MethodMetadata{Code: TransactionICasProvision, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodICasRefreshEntitlements:
+		return binder.MethodMetadata{Code: TransactionICasRefreshEntitlements, Signature: []string{"I", "[B"}}, nil
+	case MethodICasRelease:
+		return binder.MethodMetadata{Code: TransactionICasRelease, Signature: []string{}}, nil
+	case MethodICasSendEvent:
+		return binder.MethodMetadata{Code: TransactionICasSendEvent, Signature: []string{"I", "I", "[B"}}, nil
+	case MethodICasSendSessionEvent:
+		return binder.MethodMetadata{Code: TransactionICasSendSessionEvent, Signature: []string{"[B", "I", "I", "[B"}}, nil
+	case MethodICasSetPrivateData:
+		return binder.MethodMetadata{Code: TransactionICasSetPrivateData, Signature: []string{"[B"}}, nil
+	case MethodICasSetSessionPrivateData:
+		return binder.MethodMetadata{Code: TransactionICasSetSessionPrivateData, Signature: []string{"[B", "[B"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *CasStub) OnTransaction(

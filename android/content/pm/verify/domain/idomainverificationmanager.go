@@ -68,6 +68,14 @@ var _ IDomainVerificationManager = (*DomainVerificationManagerProxy)(nil)
 func (p *DomainVerificationManagerProxy) QueryValidVerificationPackageNames(
 	ctx context.Context,
 ) (_result []string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerQueryValidVerificationPackageNames)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerQueryValidVerificationPackageNames, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerQueryValidVerificationPackageNames, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -75,13 +83,18 @@ func (p *DomainVerificationManagerProxy) QueryValidVerificationPackageNames(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDomainVerificationManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerQueryValidVerificationPackageNames)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerQueryValidVerificationPackageNames, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerQueryValidVerificationPackageNames, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -126,6 +139,14 @@ func (p *DomainVerificationManagerProxy) GetDomainVerificationInfo(
 	ctx context.Context,
 	packageName string,
 ) (_result DomainVerificationInfo, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerGetDomainVerificationInfo)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetDomainVerificationInfo, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetDomainVerificationInfo, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -133,19 +154,13 @@ func (p *DomainVerificationManagerProxy) GetDomainVerificationInfo(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDomainVerificationManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerGetDomainVerificationInfo)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetDomainVerificationInfo, _di, _err)
 				}
 			case 0:
@@ -153,13 +168,7 @@ func (p *DomainVerificationManagerProxy) GetDomainVerificationInfo(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerGetDomainVerificationInfo)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerGetDomainVerificationInfo, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -196,6 +205,14 @@ func (p *DomainVerificationManagerProxy) GetDomainVerificationUserState(
 	ctx context.Context,
 	packageName string,
 ) (_result DomainVerificationUserState, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerGetDomainVerificationUserState)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetDomainVerificationUserState, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetDomainVerificationUserState, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -204,21 +221,14 @@ func (p *DomainVerificationManagerProxy) GetDomainVerificationUserState(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDomainVerificationManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerGetDomainVerificationUserState)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetDomainVerificationUserState, _di, _err)
 				}
 			case 0:
@@ -228,13 +238,7 @@ func (p *DomainVerificationManagerProxy) GetDomainVerificationUserState(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerGetDomainVerificationUserState)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerGetDomainVerificationUserState, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -271,6 +275,14 @@ func (p *DomainVerificationManagerProxy) GetOwnersForDomain(
 	ctx context.Context,
 	domain string,
 ) (_result []DomainOwner, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerGetOwnersForDomain)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetOwnersForDomain, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetOwnersForDomain, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -279,21 +291,14 @@ func (p *DomainVerificationManagerProxy) GetOwnersForDomain(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDomainVerificationManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerGetOwnersForDomain)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(domain)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetOwnersForDomain, _di, _err)
 				}
 			case 0:
@@ -303,13 +308,7 @@ func (p *DomainVerificationManagerProxy) GetOwnersForDomain(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerGetOwnersForDomain)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerGetOwnersForDomain, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -361,6 +360,14 @@ func (p *DomainVerificationManagerProxy) SetDomainVerificationStatus(
 	domains DomainSet,
 	state int32,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerSetDomainVerificationStatus)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerSetDomainVerificationStatus, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/content/pm/verify/domain/DomainSet;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerSetDomainVerificationStatus, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -368,14 +375,7 @@ func (p *DomainVerificationManagerProxy) SetDomainVerificationStatus(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDomainVerificationManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerSetDomainVerificationStatus)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/content/pm/verify/domain/DomainSet;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(domainSetId)
 		_data.WriteInt32(1)
 		if _err := domains.MarshalParcel(ctx, _data); _err != nil {
@@ -383,11 +383,10 @@ func (p *DomainVerificationManagerProxy) SetDomainVerificationStatus(
 		}
 		_data.WriteInt32(state)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerSetDomainVerificationStatus, _di, _err)
 				}
 			case 0:
@@ -402,13 +401,7 @@ func (p *DomainVerificationManagerProxy) SetDomainVerificationStatus(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerSetDomainVerificationStatus)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerSetDomainVerificationStatus, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -441,6 +434,14 @@ func (p *DomainVerificationManagerProxy) SetDomainVerificationLinkHandlingAllowe
 	packageName string,
 	allowed bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerSetDomainVerificationLinkHandlingAllowed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerSetDomainVerificationLinkHandlingAllowed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Z", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerSetDomainVerificationLinkHandlingAllowed, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -449,23 +450,15 @@ func (p *DomainVerificationManagerProxy) SetDomainVerificationLinkHandlingAllowe
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDomainVerificationManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerSetDomainVerificationLinkHandlingAllowed)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Z",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteBool(allowed)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerSetDomainVerificationLinkHandlingAllowed, _di, _err)
 				}
 			case 0:
@@ -477,13 +470,7 @@ func (p *DomainVerificationManagerProxy) SetDomainVerificationLinkHandlingAllowe
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerSetDomainVerificationLinkHandlingAllowed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerSetDomainVerificationLinkHandlingAllowed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -512,6 +499,14 @@ func (p *DomainVerificationManagerProxy) SetDomainVerificationUserSelection(
 	domains DomainSet,
 	enabled bool,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerSetDomainVerificationUserSelection)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerSetDomainVerificationUserSelection, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/content/pm/verify/domain/DomainSet;", "Z", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerSetDomainVerificationUserSelection, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -520,15 +515,7 @@ func (p *DomainVerificationManagerProxy) SetDomainVerificationUserSelection(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIDomainVerificationManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerSetDomainVerificationUserSelection)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/content/pm/verify/domain/DomainSet;",
-		"Z",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(domainSetId)
 		_data.WriteInt32(1)
 		if _err := domains.MarshalParcel(ctx, _data); _err != nil {
@@ -537,11 +524,10 @@ func (p *DomainVerificationManagerProxy) SetDomainVerificationUserSelection(
 		_data.WriteBool(enabled)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerSetDomainVerificationUserSelection, _di, _err)
 				}
 			case 0:
@@ -558,13 +544,7 @@ func (p *DomainVerificationManagerProxy) SetDomainVerificationUserSelection(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerSetDomainVerificationUserSelection)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerSetDomainVerificationUserSelection, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -597,36 +577,37 @@ func (p *DomainVerificationManagerProxy) SetUriRelativeFilterGroups(
 	packageName string,
 	domainToGroupsBundle os.Bundle,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerSetUriRelativeFilterGroups)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerSetUriRelativeFilterGroups, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/os/Bundle;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerSetUriRelativeFilterGroups, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerSetUriRelativeFilterGroups, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIDomainVerificationManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerSetUriRelativeFilterGroups)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/os/Bundle;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
 		if _err := domainToGroupsBundle.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerSetUriRelativeFilterGroups, _di, _err)
 				}
 			case 0:
@@ -639,13 +620,7 @@ func (p *DomainVerificationManagerProxy) SetUriRelativeFilterGroups(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerSetUriRelativeFilterGroups)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerSetUriRelativeFilterGroups, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -681,25 +656,27 @@ func (p *DomainVerificationManagerProxy) GetUriRelativeFilterGroups(
 	packageName string,
 	domains []string,
 ) (_result os.Bundle, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerGetUriRelativeFilterGroups)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetUriRelativeFilterGroups, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetUriRelativeFilterGroups, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetUriRelativeFilterGroups, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIDomainVerificationManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerGetUriRelativeFilterGroups)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		if domains == nil {
 			_data.WriteInt32(-1)
@@ -710,11 +687,10 @@ func (p *DomainVerificationManagerProxy) GetUriRelativeFilterGroups(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIDomainVerificationManager+"."+MethodIDomainVerificationManagerGetUriRelativeFilterGroups, _di, _err)
 				}
 			case 0:
@@ -731,13 +707,7 @@ func (p *DomainVerificationManagerProxy) GetUriRelativeFilterGroups(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerGetUriRelativeFilterGroups)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIDomainVerificationManager, MethodIDomainVerificationManagerGetUriRelativeFilterGroups, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -786,9 +756,47 @@ type DomainVerificationManagerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*DomainVerificationManagerStub)(nil)
+var _ binder.MethodResolver = (*DomainVerificationManagerStub)(nil)
 
 func (s *DomainVerificationManagerStub) Descriptor() string {
 	return DescriptorIDomainVerificationManager
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*DomainVerificationManagerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIDomainVerificationManager {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIDomainVerificationManager, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIDomainVerificationManagerQueryValidVerificationPackageNames:
+		return binder.MethodMetadata{Code: TransactionIDomainVerificationManagerQueryValidVerificationPackageNames, Signature: []string{}}, nil
+	case MethodIDomainVerificationManagerGetDomainVerificationInfo:
+		return binder.MethodMetadata{Code: TransactionIDomainVerificationManagerGetDomainVerificationInfo, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIDomainVerificationManagerGetDomainVerificationUserState:
+		return binder.MethodMetadata{Code: TransactionIDomainVerificationManagerGetDomainVerificationUserState, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIDomainVerificationManagerGetOwnersForDomain:
+		return binder.MethodMetadata{Code: TransactionIDomainVerificationManagerGetOwnersForDomain, Signature: []string{"Ljava/lang/String;", "I"}}, nil
+	case MethodIDomainVerificationManagerSetDomainVerificationStatus:
+		return binder.MethodMetadata{Code: TransactionIDomainVerificationManagerSetDomainVerificationStatus, Signature: []string{"Ljava/lang/String;", "Landroid/content/pm/verify/domain/DomainSet;", "I"}}, nil
+	case MethodIDomainVerificationManagerSetDomainVerificationLinkHandlingAllowed:
+		return binder.MethodMetadata{Code: TransactionIDomainVerificationManagerSetDomainVerificationLinkHandlingAllowed, Signature: []string{"Ljava/lang/String;", "Z", "I"}}, nil
+	case MethodIDomainVerificationManagerSetDomainVerificationUserSelection:
+		return binder.MethodMetadata{Code: TransactionIDomainVerificationManagerSetDomainVerificationUserSelection, Signature: []string{"Ljava/lang/String;", "Landroid/content/pm/verify/domain/DomainSet;", "Z", "I"}}, nil
+	case MethodIDomainVerificationManagerSetUriRelativeFilterGroups:
+		return binder.MethodMetadata{Code: TransactionIDomainVerificationManagerSetUriRelativeFilterGroups, Signature: []string{"Ljava/lang/String;", "Landroid/os/Bundle;"}}, nil
+	case MethodIDomainVerificationManagerGetUriRelativeFilterGroups:
+		return binder.MethodMetadata{Code: TransactionIDomainVerificationManagerGetUriRelativeFilterGroups, Signature: []string{"Ljava/lang/String;", "Ljava/util/List;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *DomainVerificationManagerStub) OnTransaction(

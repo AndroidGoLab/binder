@@ -44,6 +44,14 @@ func (p *ActivityRecognitionHardwareSinkProxy) OnActivityChanged(
 	ctx context.Context,
 	event ActivityChangedEvent,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIActivityRecognitionHardwareSink, MethodIActivityRecognitionHardwareSinkOnActivityChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIActivityRecognitionHardwareSink+"."+MethodIActivityRecognitionHardwareSinkOnActivityChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/location/ActivityChangedEvent;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIActivityRecognitionHardwareSink+"."+MethodIActivityRecognitionHardwareSinkOnActivityChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -51,22 +59,16 @@ func (p *ActivityRecognitionHardwareSinkProxy) OnActivityChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIActivityRecognitionHardwareSink)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityRecognitionHardwareSink, MethodIActivityRecognitionHardwareSinkOnActivityChanged)
-	_compiledDescs := []string{
-		"Landroid/hardware/location/ActivityChangedEvent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIActivityRecognitionHardwareSink+"."+MethodIActivityRecognitionHardwareSinkOnActivityChanged, _di, _err)
 				}
 			case 0:
@@ -77,13 +79,7 @@ func (p *ActivityRecognitionHardwareSinkProxy) OnActivityChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIActivityRecognitionHardwareSink, MethodIActivityRecognitionHardwareSinkOnActivityChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIActivityRecognitionHardwareSink, MethodIActivityRecognitionHardwareSinkOnActivityChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -114,9 +110,31 @@ type ActivityRecognitionHardwareSinkStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ActivityRecognitionHardwareSinkStub)(nil)
+var _ binder.MethodResolver = (*ActivityRecognitionHardwareSinkStub)(nil)
 
 func (s *ActivityRecognitionHardwareSinkStub) Descriptor() string {
 	return DescriptorIActivityRecognitionHardwareSink
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ActivityRecognitionHardwareSinkStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIActivityRecognitionHardwareSink {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIActivityRecognitionHardwareSink, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIActivityRecognitionHardwareSinkOnActivityChanged:
+		return binder.MethodMetadata{Code: TransactionIActivityRecognitionHardwareSinkOnActivityChanged, Signature: []string{"Landroid/hardware/location/ActivityChangedEvent;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ActivityRecognitionHardwareSinkStub) OnTransaction(

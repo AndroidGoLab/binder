@@ -43,6 +43,14 @@ var _ IScreenCaptureObserver = (*ScreenCaptureObserverProxy)(nil)
 func (p *ScreenCaptureObserverProxy) OnScreenCaptured(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIScreenCaptureObserver, MethodIScreenCaptureObserverOnScreenCaptured)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIScreenCaptureObserver+"."+MethodIScreenCaptureObserverOnScreenCaptured, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIScreenCaptureObserver+"."+MethodIScreenCaptureObserverOnScreenCaptured, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -50,13 +58,18 @@ func (p *ScreenCaptureObserverProxy) OnScreenCaptured(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIScreenCaptureObserver)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIScreenCaptureObserver, MethodIScreenCaptureObserverOnScreenCaptured)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIScreenCaptureObserver, MethodIScreenCaptureObserverOnScreenCaptured, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIScreenCaptureObserver+"."+MethodIScreenCaptureObserverOnScreenCaptured, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -76,9 +89,31 @@ type ScreenCaptureObserverStub struct {
 }
 
 var _ binder.TransactionReceiver = (*ScreenCaptureObserverStub)(nil)
+var _ binder.MethodResolver = (*ScreenCaptureObserverStub)(nil)
 
 func (s *ScreenCaptureObserverStub) Descriptor() string {
 	return DescriptorIScreenCaptureObserver
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*ScreenCaptureObserverStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIScreenCaptureObserver {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIScreenCaptureObserver, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIScreenCaptureObserverOnScreenCaptured:
+		return binder.MethodMetadata{Code: TransactionIScreenCaptureObserverOnScreenCaptured, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *ScreenCaptureObserverStub) OnTransaction(

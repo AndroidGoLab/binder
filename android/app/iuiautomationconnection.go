@@ -106,35 +106,36 @@ func (p *UiAutomationConnectionProxy) Connect(
 	client types.IAccessibilityServiceClient,
 	flags int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionConnect)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionConnect, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/accessibilityservice/IAccessibilityServiceClient;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionConnect, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionConnect, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionConnect)
-	_compiledDescs := []string{
-		"Landroid/accessibilityservice/IAccessibilityServiceClient;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(flags)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionConnect, _di, _err)
 				}
 			case 0:
@@ -146,13 +147,7 @@ func (p *UiAutomationConnectionProxy) Connect(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionConnect)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionConnect, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -186,6 +181,14 @@ func (p *UiAutomationConnectionProxy) Connect(
 func (p *UiAutomationConnectionProxy) Disconnect(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionDisconnect)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionDisconnect, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionDisconnect, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -193,13 +196,18 @@ func (p *UiAutomationConnectionProxy) Disconnect(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionDisconnect)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionDisconnect, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionDisconnect, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -228,6 +236,14 @@ func (p *UiAutomationConnectionProxy) InjectInputEvent(
 	sync bool,
 	waitForAnimations bool,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionInjectInputEvent)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionInjectInputEvent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/InputEvent;", "Z", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionInjectInputEvent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -235,14 +251,7 @@ func (p *UiAutomationConnectionProxy) InjectInputEvent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionInjectInputEvent)
-	_compiledDescs := []string{
-		"Landroid/view/InputEvent;",
-		"Z",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -250,11 +259,10 @@ func (p *UiAutomationConnectionProxy) InjectInputEvent(
 		_data.WriteBool(sync)
 		_data.WriteBool(waitForAnimations)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionInjectInputEvent, _di, _err)
 				}
 			case 0:
@@ -269,13 +277,7 @@ func (p *UiAutomationConnectionProxy) InjectInputEvent(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionInjectInputEvent)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionInjectInputEvent, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -307,6 +309,14 @@ func (p *UiAutomationConnectionProxy) InjectInputEventToInputFilter(
 	ctx context.Context,
 	event view.InputEvent,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionInjectInputEventToInputFilter)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionInjectInputEventToInputFilter, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/InputEvent;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionInjectInputEventToInputFilter, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -314,22 +324,16 @@ func (p *UiAutomationConnectionProxy) InjectInputEventToInputFilter(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionInjectInputEventToInputFilter)
-	_compiledDescs := []string{
-		"Landroid/view/InputEvent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionInjectInputEventToInputFilter, _di, _err)
 				}
 			case 0:
@@ -340,13 +344,7 @@ func (p *UiAutomationConnectionProxy) InjectInputEventToInputFilter(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionInjectInputEventToInputFilter)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionInjectInputEventToInputFilter, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -373,6 +371,14 @@ func (p *UiAutomationConnectionProxy) SyncInputTransactions(
 	ctx context.Context,
 	waitForAnimations bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionSyncInputTransactions)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionSyncInputTransactions, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionSyncInputTransactions, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -380,19 +386,13 @@ func (p *UiAutomationConnectionProxy) SyncInputTransactions(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionSyncInputTransactions)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(waitForAnimations)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionSyncInputTransactions, _di, _err)
 				}
 			case 0:
@@ -400,13 +400,7 @@ func (p *UiAutomationConnectionProxy) SyncInputTransactions(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionSyncInputTransactions)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionSyncInputTransactions, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -433,6 +427,14 @@ func (p *UiAutomationConnectionProxy) SetRotation(
 	ctx context.Context,
 	rotation int32,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionSetRotation)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionSetRotation, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionSetRotation, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -440,19 +442,13 @@ func (p *UiAutomationConnectionProxy) SetRotation(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionSetRotation)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(rotation)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionSetRotation, _di, _err)
 				}
 			case 0:
@@ -460,13 +456,7 @@ func (p *UiAutomationConnectionProxy) SetRotation(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionSetRotation)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionSetRotation, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -499,6 +489,14 @@ func (p *UiAutomationConnectionProxy) TakeScreenshot(
 	crop graphics.Rect,
 	listener window.ScreenCaptureScreenCaptureListener,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionTakeScreenshot)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionTakeScreenshot, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/graphics/Rect;", "Landroid/window/ScreenCapture$ScreenCaptureListener;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionTakeScreenshot, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -506,13 +504,7 @@ func (p *UiAutomationConnectionProxy) TakeScreenshot(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionTakeScreenshot)
-	_compiledDescs := []string{
-		"Landroid/graphics/Rect;",
-		"Landroid/window/ScreenCapture$ScreenCaptureListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := crop.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -522,11 +514,10 @@ func (p *UiAutomationConnectionProxy) TakeScreenshot(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionTakeScreenshot, _di, _err)
 				}
 			case 0:
@@ -542,13 +533,7 @@ func (p *UiAutomationConnectionProxy) TakeScreenshot(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionTakeScreenshot)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionTakeScreenshot, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -581,6 +566,14 @@ func (p *UiAutomationConnectionProxy) TakeSurfaceControlScreenshot(
 	surfaceControl view.SurfaceControl,
 	listener window.ScreenCaptureScreenCaptureListener,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionTakeSurfaceControlScreenshot)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionTakeSurfaceControlScreenshot, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/view/SurfaceControl;", "Landroid/window/ScreenCapture$ScreenCaptureListener;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionTakeSurfaceControlScreenshot, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -588,13 +581,7 @@ func (p *UiAutomationConnectionProxy) TakeSurfaceControlScreenshot(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionTakeSurfaceControlScreenshot)
-	_compiledDescs := []string{
-		"Landroid/view/SurfaceControl;",
-		"Landroid/window/ScreenCapture$ScreenCaptureListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := surfaceControl.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -604,11 +591,10 @@ func (p *UiAutomationConnectionProxy) TakeSurfaceControlScreenshot(
 			return _result, _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionTakeSurfaceControlScreenshot, _di, _err)
 				}
 			case 0:
@@ -624,13 +610,7 @@ func (p *UiAutomationConnectionProxy) TakeSurfaceControlScreenshot(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionTakeSurfaceControlScreenshot)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionTakeSurfaceControlScreenshot, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -662,6 +642,14 @@ func (p *UiAutomationConnectionProxy) ClearWindowContentFrameStats(
 	ctx context.Context,
 	windowId int32,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionClearWindowContentFrameStats)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionClearWindowContentFrameStats, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionClearWindowContentFrameStats, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -669,19 +657,13 @@ func (p *UiAutomationConnectionProxy) ClearWindowContentFrameStats(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionClearWindowContentFrameStats)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(windowId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionClearWindowContentFrameStats, _di, _err)
 				}
 			case 0:
@@ -689,13 +671,7 @@ func (p *UiAutomationConnectionProxy) ClearWindowContentFrameStats(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionClearWindowContentFrameStats)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionClearWindowContentFrameStats, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -727,6 +703,14 @@ func (p *UiAutomationConnectionProxy) GetWindowContentFrameStats(
 	ctx context.Context,
 	windowId int32,
 ) (_result view.WindowContentFrameStats, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionGetWindowContentFrameStats)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetWindowContentFrameStats, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetWindowContentFrameStats, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -734,19 +718,13 @@ func (p *UiAutomationConnectionProxy) GetWindowContentFrameStats(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionGetWindowContentFrameStats)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(windowId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetWindowContentFrameStats, _di, _err)
 				}
 			case 0:
@@ -754,13 +732,7 @@ func (p *UiAutomationConnectionProxy) GetWindowContentFrameStats(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionGetWindowContentFrameStats)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionGetWindowContentFrameStats, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -796,6 +768,14 @@ func (p *UiAutomationConnectionProxy) GetWindowContentFrameStats(
 func (p *UiAutomationConnectionProxy) ClearWindowAnimationFrameStats(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionClearWindowAnimationFrameStats)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionClearWindowAnimationFrameStats, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionClearWindowAnimationFrameStats, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -803,13 +783,18 @@ func (p *UiAutomationConnectionProxy) ClearWindowAnimationFrameStats(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionClearWindowAnimationFrameStats)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionClearWindowAnimationFrameStats, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionClearWindowAnimationFrameStats, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -835,6 +820,14 @@ func (p *UiAutomationConnectionProxy) ClearWindowAnimationFrameStats(
 func (p *UiAutomationConnectionProxy) GetWindowAnimationFrameStats(
 	ctx context.Context,
 ) (_result view.WindowAnimationFrameStats, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionGetWindowAnimationFrameStats)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetWindowAnimationFrameStats, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetWindowAnimationFrameStats, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -842,13 +835,18 @@ func (p *UiAutomationConnectionProxy) GetWindowAnimationFrameStats(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionGetWindowAnimationFrameStats)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionGetWindowAnimationFrameStats, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetWindowAnimationFrameStats, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -887,6 +885,14 @@ func (p *UiAutomationConnectionProxy) ExecuteShellCommand(
 	sink int32,
 	source int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionExecuteShellCommand)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionExecuteShellCommand, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/os/ParcelFileDescriptor;", "Landroid/os/ParcelFileDescriptor;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionExecuteShellCommand, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -894,23 +900,15 @@ func (p *UiAutomationConnectionProxy) ExecuteShellCommand(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionExecuteShellCommand)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/os/ParcelFileDescriptor;",
-		"Landroid/os/ParcelFileDescriptor;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(command)
 		_data.WriteParcelFileDescriptor(sink)
 		_data.WriteParcelFileDescriptor(source)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionExecuteShellCommand, _di, _err)
 				}
 			case 0:
@@ -922,13 +920,7 @@ func (p *UiAutomationConnectionProxy) ExecuteShellCommand(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionExecuteShellCommand)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionExecuteShellCommand, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -956,6 +948,14 @@ func (p *UiAutomationConnectionProxy) GrantRuntimePermission(
 	packageName string,
 	permission string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionGrantRuntimePermission)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGrantRuntimePermission, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGrantRuntimePermission, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -964,23 +964,15 @@ func (p *UiAutomationConnectionProxy) GrantRuntimePermission(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionGrantRuntimePermission)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteString16(permission)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGrantRuntimePermission, _di, _err)
 				}
 			case 0:
@@ -992,13 +984,7 @@ func (p *UiAutomationConnectionProxy) GrantRuntimePermission(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionGrantRuntimePermission)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionGrantRuntimePermission, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1026,6 +1012,14 @@ func (p *UiAutomationConnectionProxy) RevokeRuntimePermission(
 	packageName string,
 	permission string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionRevokeRuntimePermission)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionRevokeRuntimePermission, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Ljava/lang/String;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionRevokeRuntimePermission, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1034,23 +1028,15 @@ func (p *UiAutomationConnectionProxy) RevokeRuntimePermission(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionRevokeRuntimePermission)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Ljava/lang/String;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 		_data.WriteString16(permission)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionRevokeRuntimePermission, _di, _err)
 				}
 			case 0:
@@ -1062,13 +1048,7 @@ func (p *UiAutomationConnectionProxy) RevokeRuntimePermission(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionRevokeRuntimePermission)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionRevokeRuntimePermission, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1096,6 +1076,14 @@ func (p *UiAutomationConnectionProxy) AdoptShellPermissionIdentity(
 	uid int32,
 	permissions []string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionAdoptShellPermissionIdentity)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionAdoptShellPermissionIdentity, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "[Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionAdoptShellPermissionIdentity, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1103,13 +1091,7 @@ func (p *UiAutomationConnectionProxy) AdoptShellPermissionIdentity(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionAdoptShellPermissionIdentity)
-	_compiledDescs := []string{
-		"I",
-		"[Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(uid)
 		if permissions == nil {
 			_data.WriteInt32(-1)
@@ -1120,11 +1102,10 @@ func (p *UiAutomationConnectionProxy) AdoptShellPermissionIdentity(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionAdoptShellPermissionIdentity, _di, _err)
 				}
 			case 0:
@@ -1141,13 +1122,7 @@ func (p *UiAutomationConnectionProxy) AdoptShellPermissionIdentity(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionAdoptShellPermissionIdentity)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionAdoptShellPermissionIdentity, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1173,6 +1148,14 @@ func (p *UiAutomationConnectionProxy) AdoptShellPermissionIdentity(
 func (p *UiAutomationConnectionProxy) DropShellPermissionIdentity(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionDropShellPermissionIdentity)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionDropShellPermissionIdentity, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionDropShellPermissionIdentity, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1180,13 +1163,18 @@ func (p *UiAutomationConnectionProxy) DropShellPermissionIdentity(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionDropShellPermissionIdentity)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionDropShellPermissionIdentity, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionDropShellPermissionIdentity, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1212,6 +1200,14 @@ func (p *UiAutomationConnectionProxy) DropShellPermissionIdentity(
 func (p *UiAutomationConnectionProxy) Shutdown(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionShutdown)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionShutdown, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionShutdown, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1219,13 +1215,18 @@ func (p *UiAutomationConnectionProxy) Shutdown(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionShutdown)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionShutdown, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionShutdown, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1244,6 +1245,14 @@ func (p *UiAutomationConnectionProxy) ExecuteShellCommandWithStderr(
 	source int32,
 	stderrSink int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionExecuteShellCommandWithStderr)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionExecuteShellCommandWithStderr, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;", "Landroid/os/ParcelFileDescriptor;", "Landroid/os/ParcelFileDescriptor;", "Landroid/os/ParcelFileDescriptor;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionExecuteShellCommandWithStderr, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1251,25 +1260,16 @@ func (p *UiAutomationConnectionProxy) ExecuteShellCommandWithStderr(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionExecuteShellCommandWithStderr)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-		"Landroid/os/ParcelFileDescriptor;",
-		"Landroid/os/ParcelFileDescriptor;",
-		"Landroid/os/ParcelFileDescriptor;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(command)
 		_data.WriteParcelFileDescriptor(sink)
 		_data.WriteParcelFileDescriptor(source)
 		_data.WriteParcelFileDescriptor(stderrSink)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionExecuteShellCommandWithStderr, _di, _err)
 				}
 			case 0:
@@ -1283,13 +1283,7 @@ func (p *UiAutomationConnectionProxy) ExecuteShellCommandWithStderr(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionExecuteShellCommandWithStderr)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionExecuteShellCommandWithStderr, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1315,6 +1309,14 @@ func (p *UiAutomationConnectionProxy) ExecuteShellCommandWithStderr(
 func (p *UiAutomationConnectionProxy) GetAdoptedShellPermissions(
 	ctx context.Context,
 ) (_result []string, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionGetAdoptedShellPermissions)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetAdoptedShellPermissions, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetAdoptedShellPermissions, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1322,13 +1324,18 @@ func (p *UiAutomationConnectionProxy) GetAdoptedShellPermissions(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionGetAdoptedShellPermissions)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionGetAdoptedShellPermissions, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIUiAutomationConnection+"."+MethodIUiAutomationConnectionGetAdoptedShellPermissions, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1377,9 +1384,69 @@ type UiAutomationConnectionStub struct {
 }
 
 var _ binder.TransactionReceiver = (*UiAutomationConnectionStub)(nil)
+var _ binder.MethodResolver = (*UiAutomationConnectionStub)(nil)
 
 func (s *UiAutomationConnectionStub) Descriptor() string {
 	return DescriptorIUiAutomationConnection
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*UiAutomationConnectionStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIUiAutomationConnection {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIUiAutomationConnection, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIUiAutomationConnectionConnect:
+		return binder.MethodMetadata{Code: TransactionIUiAutomationConnectionConnect, Signature: []string{"Landroid/accessibilityservice/IAccessibilityServiceClient;", "I"}}, nil
+	case MethodIUiAutomationConnectionDisconnect:
+		return binder.MethodMetadata{Code: TransactionIUiAutomationConnectionDisconnect, Signature: []string{}}, nil
+	case MethodIUiAutomationConnectionInjectInputEvent:
+		return binder.MethodMetadata{Code: TransactionIUiAutomationConnectionInjectInputEvent, Signature: []string{"Landroid/view/InputEvent;", "Z", "Z"}}, nil
+	case MethodIUiAutomationConnectionInjectInputEventToInputFilter:
+		return binder.MethodMetadata{Code: TransactionIUiAutomationConnectionInjectInputEventToInputFilter, Signature: []string{"Landroid/view/InputEvent;"}}, nil
+	case MethodIUiAutomationConnectionSyncInputTransactions:
+		return binder.MethodMetadata{Code: TransactionIUiAutomationConnectionSyncInputTransactions, Signature: []string{"Z"}}, nil
+	case MethodIUiAutomationConnectionSetRotation:
+		return binder.MethodMetadata{Code: TransactionIUiAutomationConnectionSetRotation, Signature: []string{"I"}}, nil
+	case MethodIUiAutomationConnectionTakeScreenshot:
+		return binder.MethodMetadata{Code: TransactionIUiAutomationConnectionTakeScreenshot, Signature: []string{"Landroid/graphics/Rect;", "Landroid/window/ScreenCapture$ScreenCaptureListener;"}}, nil
+	case MethodIUiAutomationConnectionTakeSurfaceControlScreenshot:
+		return binder.MethodMetadata{Code: TransactionIUiAutomationConnectionTakeSurfaceControlScreenshot, Signature: []string{"Landroid/view/SurfaceControl;", "Landroid/window/ScreenCapture$ScreenCaptureListener;"}}, nil
+	case MethodIUiAutomationConnectionClearWindowContentFrameStats:
+		return binder.MethodMetadata{Code: TransactionIUiAutomationConnectionClearWindowContentFrameStats, Signature: []string{"I"}}, nil
+	case MethodIUiAutomationConnectionGetWindowContentFrameStats:
+		return binder.MethodMetadata{Code: TransactionIUiAutomationConnectionGetWindowContentFrameStats, Signature: []string{"I"}}, nil
+	case MethodIUiAutomationConnectionClearWindowAnimationFrameStats:
+		return binder.MethodMetadata{Code: TransactionIUiAutomationConnectionClearWindowAnimationFrameStats, Signature: []string{}}, nil
+	case MethodIUiAutomationConnectionGetWindowAnimationFrameStats:
+		return binder.MethodMetadata{Code: TransactionIUiAutomationConnectionGetWindowAnimationFrameStats, Signature: []string{}}, nil
+	case MethodIUiAutomationConnectionExecuteShellCommand:
+		return binder.MethodMetadata{Code: TransactionIUiAutomationConnectionExecuteShellCommand, Signature: []string{"Ljava/lang/String;", "Landroid/os/ParcelFileDescriptor;", "Landroid/os/ParcelFileDescriptor;"}}, nil
+	case MethodIUiAutomationConnectionGrantRuntimePermission:
+		return binder.MethodMetadata{Code: TransactionIUiAutomationConnectionGrantRuntimePermission, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "I"}}, nil
+	case MethodIUiAutomationConnectionRevokeRuntimePermission:
+		return binder.MethodMetadata{Code: TransactionIUiAutomationConnectionRevokeRuntimePermission, Signature: []string{"Ljava/lang/String;", "Ljava/lang/String;", "I"}}, nil
+	case MethodIUiAutomationConnectionAdoptShellPermissionIdentity:
+		return binder.MethodMetadata{Code: TransactionIUiAutomationConnectionAdoptShellPermissionIdentity, Signature: []string{"I", "[Ljava/lang/String;"}}, nil
+	case MethodIUiAutomationConnectionDropShellPermissionIdentity:
+		return binder.MethodMetadata{Code: TransactionIUiAutomationConnectionDropShellPermissionIdentity, Signature: []string{}}, nil
+	case MethodIUiAutomationConnectionShutdown:
+		return binder.MethodMetadata{Code: TransactionIUiAutomationConnectionShutdown, Signature: []string{}}, nil
+	case MethodIUiAutomationConnectionExecuteShellCommandWithStderr:
+		return binder.MethodMetadata{Code: TransactionIUiAutomationConnectionExecuteShellCommandWithStderr, Signature: []string{"Ljava/lang/String;", "Landroid/os/ParcelFileDescriptor;", "Landroid/os/ParcelFileDescriptor;", "Landroid/os/ParcelFileDescriptor;"}}, nil
+	case MethodIUiAutomationConnectionGetAdoptedShellPermissions:
+		return binder.MethodMetadata{Code: TransactionIUiAutomationConnectionGetAdoptedShellPermissions, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *UiAutomationConnectionStub) OnTransaction(

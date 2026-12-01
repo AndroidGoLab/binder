@@ -14,28 +14,27 @@ import (
 func TestResolveCodeUnknownDescriptor(t *testing.T) {
 	ctx := context.Background()
 	tr := &Transport{
-		table: VersionTable{
+		supplemental: VersionTable{
 			"android.app.IFoo": {"doThing": binder.FirstCallTransaction + 3},
 		},
-		ScannedJARs: map[string]bool{},
 	}
 
-	_, err := tr.ResolveCode(ctx, "android.hardware.power.stats.IPowerStats", "getEnergyMeterInfo")
+	_, err := tr.ResolveMethod(ctx, "android.hardware.power.stats.IPowerStats", "getEnergyMeterInfo")
 	require.ErrorIs(t, err, binder.ErrUnknownDescriptor)
 
-	_, err = tr.ResolveCode(ctx, "android.app.IFoo", "missing")
+	_, err = tr.ResolveMethod(ctx, "android.app.IFoo", "missing")
 	require.Error(t, err)
 	require.NotErrorIs(t, err, binder.ErrUnknownDescriptor)
 
 	remote := binder.NewProxyBinder(tr, binder.CallerIdentity{}, 1)
-	code, err := binder.ResolveCodeOrCompiled(ctx, remote, "android.hardware.power.stats.IPowerStats", "getEnergyMeterInfo", binder.FirstCallTransaction+4)
+	meta, err := binder.ResolveMethodOrCompiled(ctx, remote, "android.hardware.power.stats.IPowerStats", "getEnergyMeterInfo", binder.MethodMetadata{Code: binder.FirstCallTransaction + 4})
 	require.NoError(t, err)
-	require.Equal(t, binder.FirstCallTransaction+4, code)
+	require.Equal(t, binder.FirstCallTransaction+4, meta.Code)
 
-	code, err = binder.ResolveCodeOrCompiled(ctx, remote, "android.app.IFoo", "doThing", binder.FirstCallTransaction+9)
+	meta, err = binder.ResolveMethodOrCompiled(ctx, remote, "android.app.IFoo", "doThing", binder.MethodMetadata{Code: binder.FirstCallTransaction + 9})
 	require.NoError(t, err)
-	require.Equal(t, binder.FirstCallTransaction+3, code)
+	require.Equal(t, binder.FirstCallTransaction+3, meta.Code)
 
-	_, err = binder.ResolveCodeOrCompiled(ctx, remote, "android.app.IFoo", "missing", binder.FirstCallTransaction+9)
+	_, err = binder.ResolveMethodOrCompiled(ctx, remote, "android.app.IFoo", "missing", binder.MethodMetadata{Code: binder.FirstCallTransaction + 9})
 	require.Error(t, err)
 }

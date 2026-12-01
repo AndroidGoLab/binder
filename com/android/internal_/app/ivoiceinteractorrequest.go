@@ -43,6 +43,14 @@ var _ IVoiceInteractorRequest = (*VoiceInteractorRequestProxy)(nil)
 func (p *VoiceInteractorRequestProxy) Cancel(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIVoiceInteractorRequest, MethodIVoiceInteractorRequestCancel)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIVoiceInteractorRequest+"."+MethodIVoiceInteractorRequestCancel, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIVoiceInteractorRequest+"."+MethodIVoiceInteractorRequestCancel, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -50,13 +58,18 @@ func (p *VoiceInteractorRequestProxy) Cancel(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractorRequest)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVoiceInteractorRequest, MethodIVoiceInteractorRequestCancel)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIVoiceInteractorRequest, MethodIVoiceInteractorRequestCancel, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIVoiceInteractorRequest+"."+MethodIVoiceInteractorRequestCancel, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -87,9 +100,31 @@ type VoiceInteractorRequestStub struct {
 }
 
 var _ binder.TransactionReceiver = (*VoiceInteractorRequestStub)(nil)
+var _ binder.MethodResolver = (*VoiceInteractorRequestStub)(nil)
 
 func (s *VoiceInteractorRequestStub) Descriptor() string {
 	return DescriptorIVoiceInteractorRequest
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*VoiceInteractorRequestStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIVoiceInteractorRequest {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIVoiceInteractorRequest, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIVoiceInteractorRequestCancel:
+		return binder.MethodMetadata{Code: TransactionIVoiceInteractorRequestCancel, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *VoiceInteractorRequestStub) OnTransaction(

@@ -99,6 +99,14 @@ func (p *NsdManagerCallbackProxy) OnDiscoverServicesStarted(
 	if discoveryRequest != nil {
 		return fmt.Errorf("android.net.nsd.DiscoveryRequest discoveryRequest: %w", parcel.ErrIncompleteCodec)
 	}
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnDiscoverServicesStarted)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnDiscoverServicesStarted, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/net/nsd/DiscoveryRequest;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnDiscoverServicesStarted, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -106,21 +114,14 @@ func (p *NsdManagerCallbackProxy) OnDiscoverServicesStarted(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINsdManagerCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnDiscoverServicesStarted)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/net/nsd/DiscoveryRequest;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(listenerKey)
 		_data.WriteInt32(0)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnDiscoverServicesStarted, _di, _err)
 				}
 			case 0:
@@ -130,13 +131,7 @@ func (p *NsdManagerCallbackProxy) OnDiscoverServicesStarted(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnDiscoverServicesStarted)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnDiscoverServicesStarted, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -153,6 +148,14 @@ func (p *NsdManagerCallbackProxy) OnDiscoverServicesFailed(
 	listenerKey int32,
 	error_ int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnDiscoverServicesFailed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnDiscoverServicesFailed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnDiscoverServicesFailed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -160,21 +163,14 @@ func (p *NsdManagerCallbackProxy) OnDiscoverServicesFailed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINsdManagerCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnDiscoverServicesFailed)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(listenerKey)
 		_data.WriteInt32(error_)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnDiscoverServicesFailed, _di, _err)
 				}
 			case 0:
@@ -184,13 +180,7 @@ func (p *NsdManagerCallbackProxy) OnDiscoverServicesFailed(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnDiscoverServicesFailed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnDiscoverServicesFailed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -210,6 +200,14 @@ func (p *NsdManagerCallbackProxy) OnServiceFound(
 	if info != nil {
 		return fmt.Errorf("android.net.nsd.NsdServiceInfo info: %w", parcel.ErrIncompleteCodec)
 	}
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnServiceFound)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnServiceFound, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/net/nsd/NsdServiceInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnServiceFound, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -217,21 +215,14 @@ func (p *NsdManagerCallbackProxy) OnServiceFound(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINsdManagerCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnServiceFound)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/net/nsd/NsdServiceInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(listenerKey)
 		_data.WriteInt32(0)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnServiceFound, _di, _err)
 				}
 			case 0:
@@ -241,13 +232,7 @@ func (p *NsdManagerCallbackProxy) OnServiceFound(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnServiceFound)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnServiceFound, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -267,6 +252,14 @@ func (p *NsdManagerCallbackProxy) OnServiceLost(
 	if info != nil {
 		return fmt.Errorf("android.net.nsd.NsdServiceInfo info: %w", parcel.ErrIncompleteCodec)
 	}
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnServiceLost)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnServiceLost, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/net/nsd/NsdServiceInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnServiceLost, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -274,21 +267,14 @@ func (p *NsdManagerCallbackProxy) OnServiceLost(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINsdManagerCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnServiceLost)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/net/nsd/NsdServiceInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(listenerKey)
 		_data.WriteInt32(0)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnServiceLost, _di, _err)
 				}
 			case 0:
@@ -298,13 +284,7 @@ func (p *NsdManagerCallbackProxy) OnServiceLost(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnServiceLost)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnServiceLost, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -321,6 +301,14 @@ func (p *NsdManagerCallbackProxy) OnStopDiscoveryFailed(
 	listenerKey int32,
 	error_ int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnStopDiscoveryFailed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnStopDiscoveryFailed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnStopDiscoveryFailed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -328,21 +316,14 @@ func (p *NsdManagerCallbackProxy) OnStopDiscoveryFailed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINsdManagerCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnStopDiscoveryFailed)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(listenerKey)
 		_data.WriteInt32(error_)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnStopDiscoveryFailed, _di, _err)
 				}
 			case 0:
@@ -352,13 +333,7 @@ func (p *NsdManagerCallbackProxy) OnStopDiscoveryFailed(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnStopDiscoveryFailed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnStopDiscoveryFailed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -374,6 +349,14 @@ func (p *NsdManagerCallbackProxy) OnStopDiscoverySucceeded(
 	ctx context.Context,
 	listenerKey int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnStopDiscoverySucceeded)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnStopDiscoverySucceeded, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnStopDiscoverySucceeded, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -381,19 +364,13 @@ func (p *NsdManagerCallbackProxy) OnStopDiscoverySucceeded(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINsdManagerCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnStopDiscoverySucceeded)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(listenerKey)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnStopDiscoverySucceeded, _di, _err)
 				}
 			case 0:
@@ -401,13 +378,7 @@ func (p *NsdManagerCallbackProxy) OnStopDiscoverySucceeded(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnStopDiscoverySucceeded)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnStopDiscoverySucceeded, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -424,6 +395,14 @@ func (p *NsdManagerCallbackProxy) OnRegisterServiceFailed(
 	listenerKey int32,
 	error_ int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnRegisterServiceFailed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnRegisterServiceFailed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnRegisterServiceFailed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -431,21 +410,14 @@ func (p *NsdManagerCallbackProxy) OnRegisterServiceFailed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINsdManagerCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnRegisterServiceFailed)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(listenerKey)
 		_data.WriteInt32(error_)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnRegisterServiceFailed, _di, _err)
 				}
 			case 0:
@@ -455,13 +427,7 @@ func (p *NsdManagerCallbackProxy) OnRegisterServiceFailed(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnRegisterServiceFailed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnRegisterServiceFailed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -481,6 +447,14 @@ func (p *NsdManagerCallbackProxy) OnRegisterServiceSucceeded(
 	if info != nil {
 		return fmt.Errorf("android.net.nsd.NsdServiceInfo info: %w", parcel.ErrIncompleteCodec)
 	}
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnRegisterServiceSucceeded)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnRegisterServiceSucceeded, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/net/nsd/NsdServiceInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnRegisterServiceSucceeded, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -488,21 +462,14 @@ func (p *NsdManagerCallbackProxy) OnRegisterServiceSucceeded(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINsdManagerCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnRegisterServiceSucceeded)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/net/nsd/NsdServiceInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(listenerKey)
 		_data.WriteInt32(0)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnRegisterServiceSucceeded, _di, _err)
 				}
 			case 0:
@@ -512,13 +479,7 @@ func (p *NsdManagerCallbackProxy) OnRegisterServiceSucceeded(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnRegisterServiceSucceeded)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnRegisterServiceSucceeded, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -535,6 +496,14 @@ func (p *NsdManagerCallbackProxy) OnUnregisterServiceFailed(
 	listenerKey int32,
 	error_ int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnUnregisterServiceFailed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnUnregisterServiceFailed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnUnregisterServiceFailed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -542,21 +511,14 @@ func (p *NsdManagerCallbackProxy) OnUnregisterServiceFailed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINsdManagerCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnUnregisterServiceFailed)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(listenerKey)
 		_data.WriteInt32(error_)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnUnregisterServiceFailed, _di, _err)
 				}
 			case 0:
@@ -566,13 +528,7 @@ func (p *NsdManagerCallbackProxy) OnUnregisterServiceFailed(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnUnregisterServiceFailed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnUnregisterServiceFailed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -588,6 +544,14 @@ func (p *NsdManagerCallbackProxy) OnUnregisterServiceSucceeded(
 	ctx context.Context,
 	listenerKey int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnUnregisterServiceSucceeded)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnUnregisterServiceSucceeded, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnUnregisterServiceSucceeded, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -595,19 +559,13 @@ func (p *NsdManagerCallbackProxy) OnUnregisterServiceSucceeded(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINsdManagerCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnUnregisterServiceSucceeded)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(listenerKey)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnUnregisterServiceSucceeded, _di, _err)
 				}
 			case 0:
@@ -615,13 +573,7 @@ func (p *NsdManagerCallbackProxy) OnUnregisterServiceSucceeded(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnUnregisterServiceSucceeded)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnUnregisterServiceSucceeded, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -638,6 +590,14 @@ func (p *NsdManagerCallbackProxy) OnResolveServiceFailed(
 	listenerKey int32,
 	error_ int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnResolveServiceFailed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnResolveServiceFailed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnResolveServiceFailed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -645,21 +605,14 @@ func (p *NsdManagerCallbackProxy) OnResolveServiceFailed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINsdManagerCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnResolveServiceFailed)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(listenerKey)
 		_data.WriteInt32(error_)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnResolveServiceFailed, _di, _err)
 				}
 			case 0:
@@ -669,13 +622,7 @@ func (p *NsdManagerCallbackProxy) OnResolveServiceFailed(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnResolveServiceFailed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnResolveServiceFailed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -695,6 +642,14 @@ func (p *NsdManagerCallbackProxy) OnResolveServiceSucceeded(
 	if info != nil {
 		return fmt.Errorf("android.net.nsd.NsdServiceInfo info: %w", parcel.ErrIncompleteCodec)
 	}
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnResolveServiceSucceeded)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnResolveServiceSucceeded, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/net/nsd/NsdServiceInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnResolveServiceSucceeded, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -702,21 +657,14 @@ func (p *NsdManagerCallbackProxy) OnResolveServiceSucceeded(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINsdManagerCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnResolveServiceSucceeded)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/net/nsd/NsdServiceInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(listenerKey)
 		_data.WriteInt32(0)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnResolveServiceSucceeded, _di, _err)
 				}
 			case 0:
@@ -726,13 +674,7 @@ func (p *NsdManagerCallbackProxy) OnResolveServiceSucceeded(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnResolveServiceSucceeded)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnResolveServiceSucceeded, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -749,6 +691,14 @@ func (p *NsdManagerCallbackProxy) OnStopResolutionFailed(
 	listenerKey int32,
 	error_ int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnStopResolutionFailed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnStopResolutionFailed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnStopResolutionFailed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -756,21 +706,14 @@ func (p *NsdManagerCallbackProxy) OnStopResolutionFailed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINsdManagerCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnStopResolutionFailed)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(listenerKey)
 		_data.WriteInt32(error_)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnStopResolutionFailed, _di, _err)
 				}
 			case 0:
@@ -780,13 +723,7 @@ func (p *NsdManagerCallbackProxy) OnStopResolutionFailed(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnStopResolutionFailed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnStopResolutionFailed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -802,6 +739,14 @@ func (p *NsdManagerCallbackProxy) OnStopResolutionSucceeded(
 	ctx context.Context,
 	listenerKey int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnStopResolutionSucceeded)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnStopResolutionSucceeded, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnStopResolutionSucceeded, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -809,19 +754,13 @@ func (p *NsdManagerCallbackProxy) OnStopResolutionSucceeded(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINsdManagerCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnStopResolutionSucceeded)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(listenerKey)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnStopResolutionSucceeded, _di, _err)
 				}
 			case 0:
@@ -829,13 +768,7 @@ func (p *NsdManagerCallbackProxy) OnStopResolutionSucceeded(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnStopResolutionSucceeded)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnStopResolutionSucceeded, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -852,6 +785,14 @@ func (p *NsdManagerCallbackProxy) OnServiceInfoCallbackRegistrationFailed(
 	listenerKey int32,
 	error_ int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnServiceInfoCallbackRegistrationFailed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnServiceInfoCallbackRegistrationFailed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnServiceInfoCallbackRegistrationFailed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -859,21 +800,14 @@ func (p *NsdManagerCallbackProxy) OnServiceInfoCallbackRegistrationFailed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINsdManagerCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnServiceInfoCallbackRegistrationFailed)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(listenerKey)
 		_data.WriteInt32(error_)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnServiceInfoCallbackRegistrationFailed, _di, _err)
 				}
 			case 0:
@@ -883,13 +817,7 @@ func (p *NsdManagerCallbackProxy) OnServiceInfoCallbackRegistrationFailed(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnServiceInfoCallbackRegistrationFailed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnServiceInfoCallbackRegistrationFailed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -909,6 +837,14 @@ func (p *NsdManagerCallbackProxy) OnServiceUpdated(
 	if info != nil {
 		return fmt.Errorf("android.net.nsd.NsdServiceInfo info: %w", parcel.ErrIncompleteCodec)
 	}
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnServiceUpdated)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnServiceUpdated, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "Landroid/net/nsd/NsdServiceInfo;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnServiceUpdated, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -916,21 +852,14 @@ func (p *NsdManagerCallbackProxy) OnServiceUpdated(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINsdManagerCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnServiceUpdated)
-	_compiledDescs := []string{
-		"I",
-		"Landroid/net/nsd/NsdServiceInfo;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(listenerKey)
 		_data.WriteInt32(0)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnServiceUpdated, _di, _err)
 				}
 			case 0:
@@ -940,13 +869,7 @@ func (p *NsdManagerCallbackProxy) OnServiceUpdated(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnServiceUpdated)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnServiceUpdated, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -962,6 +885,14 @@ func (p *NsdManagerCallbackProxy) OnServiceUpdatedLost(
 	ctx context.Context,
 	listenerKey int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnServiceUpdatedLost)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnServiceUpdatedLost, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnServiceUpdatedLost, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -969,19 +900,13 @@ func (p *NsdManagerCallbackProxy) OnServiceUpdatedLost(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINsdManagerCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnServiceUpdatedLost)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(listenerKey)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnServiceUpdatedLost, _di, _err)
 				}
 			case 0:
@@ -989,13 +914,7 @@ func (p *NsdManagerCallbackProxy) OnServiceUpdatedLost(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnServiceUpdatedLost)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnServiceUpdatedLost, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1011,6 +930,14 @@ func (p *NsdManagerCallbackProxy) OnServiceInfoCallbackUnregistered(
 	ctx context.Context,
 	listenerKey int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnServiceInfoCallbackUnregistered)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnServiceInfoCallbackUnregistered, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnServiceInfoCallbackUnregistered, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1018,19 +945,13 @@ func (p *NsdManagerCallbackProxy) OnServiceInfoCallbackUnregistered(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorINsdManagerCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnServiceInfoCallbackUnregistered)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(listenerKey)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorINsdManagerCallback+"."+MethodINsdManagerCallbackOnServiceInfoCallbackUnregistered, _di, _err)
 				}
 			case 0:
@@ -1038,13 +959,7 @@ func (p *NsdManagerCallbackProxy) OnServiceInfoCallbackUnregistered(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnServiceInfoCallbackUnregistered)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorINsdManagerCallback, MethodINsdManagerCallbackOnServiceInfoCallbackUnregistered, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1064,9 +979,65 @@ type NsdManagerCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*NsdManagerCallbackStub)(nil)
+var _ binder.MethodResolver = (*NsdManagerCallbackStub)(nil)
 
 func (s *NsdManagerCallbackStub) Descriptor() string {
 	return DescriptorINsdManagerCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*NsdManagerCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorINsdManagerCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorINsdManagerCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodINsdManagerCallbackOnDiscoverServicesStarted:
+		return binder.MethodMetadata{Code: TransactionINsdManagerCallbackOnDiscoverServicesStarted, Signature: []string{"I", "Landroid/net/nsd/DiscoveryRequest;"}}, nil
+	case MethodINsdManagerCallbackOnDiscoverServicesFailed:
+		return binder.MethodMetadata{Code: TransactionINsdManagerCallbackOnDiscoverServicesFailed, Signature: []string{"I", "I"}}, nil
+	case MethodINsdManagerCallbackOnServiceFound:
+		return binder.MethodMetadata{Code: TransactionINsdManagerCallbackOnServiceFound, Signature: []string{"I", "Landroid/net/nsd/NsdServiceInfo;"}}, nil
+	case MethodINsdManagerCallbackOnServiceLost:
+		return binder.MethodMetadata{Code: TransactionINsdManagerCallbackOnServiceLost, Signature: []string{"I", "Landroid/net/nsd/NsdServiceInfo;"}}, nil
+	case MethodINsdManagerCallbackOnStopDiscoveryFailed:
+		return binder.MethodMetadata{Code: TransactionINsdManagerCallbackOnStopDiscoveryFailed, Signature: []string{"I", "I"}}, nil
+	case MethodINsdManagerCallbackOnStopDiscoverySucceeded:
+		return binder.MethodMetadata{Code: TransactionINsdManagerCallbackOnStopDiscoverySucceeded, Signature: []string{"I"}}, nil
+	case MethodINsdManagerCallbackOnRegisterServiceFailed:
+		return binder.MethodMetadata{Code: TransactionINsdManagerCallbackOnRegisterServiceFailed, Signature: []string{"I", "I"}}, nil
+	case MethodINsdManagerCallbackOnRegisterServiceSucceeded:
+		return binder.MethodMetadata{Code: TransactionINsdManagerCallbackOnRegisterServiceSucceeded, Signature: []string{"I", "Landroid/net/nsd/NsdServiceInfo;"}}, nil
+	case MethodINsdManagerCallbackOnUnregisterServiceFailed:
+		return binder.MethodMetadata{Code: TransactionINsdManagerCallbackOnUnregisterServiceFailed, Signature: []string{"I", "I"}}, nil
+	case MethodINsdManagerCallbackOnUnregisterServiceSucceeded:
+		return binder.MethodMetadata{Code: TransactionINsdManagerCallbackOnUnregisterServiceSucceeded, Signature: []string{"I"}}, nil
+	case MethodINsdManagerCallbackOnResolveServiceFailed:
+		return binder.MethodMetadata{Code: TransactionINsdManagerCallbackOnResolveServiceFailed, Signature: []string{"I", "I"}}, nil
+	case MethodINsdManagerCallbackOnResolveServiceSucceeded:
+		return binder.MethodMetadata{Code: TransactionINsdManagerCallbackOnResolveServiceSucceeded, Signature: []string{"I", "Landroid/net/nsd/NsdServiceInfo;"}}, nil
+	case MethodINsdManagerCallbackOnStopResolutionFailed:
+		return binder.MethodMetadata{Code: TransactionINsdManagerCallbackOnStopResolutionFailed, Signature: []string{"I", "I"}}, nil
+	case MethodINsdManagerCallbackOnStopResolutionSucceeded:
+		return binder.MethodMetadata{Code: TransactionINsdManagerCallbackOnStopResolutionSucceeded, Signature: []string{"I"}}, nil
+	case MethodINsdManagerCallbackOnServiceInfoCallbackRegistrationFailed:
+		return binder.MethodMetadata{Code: TransactionINsdManagerCallbackOnServiceInfoCallbackRegistrationFailed, Signature: []string{"I", "I"}}, nil
+	case MethodINsdManagerCallbackOnServiceUpdated:
+		return binder.MethodMetadata{Code: TransactionINsdManagerCallbackOnServiceUpdated, Signature: []string{"I", "Landroid/net/nsd/NsdServiceInfo;"}}, nil
+	case MethodINsdManagerCallbackOnServiceUpdatedLost:
+		return binder.MethodMetadata{Code: TransactionINsdManagerCallbackOnServiceUpdatedLost, Signature: []string{"I"}}, nil
+	case MethodINsdManagerCallbackOnServiceInfoCallbackUnregistered:
+		return binder.MethodMetadata{Code: TransactionINsdManagerCallbackOnServiceInfoCallbackUnregistered, Signature: []string{"I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *NsdManagerCallbackStub) OnTransaction(

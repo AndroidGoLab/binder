@@ -55,27 +55,27 @@ func (p *AmbientContextDetectionServiceProxy) StartDetection(
 	detectionResultCallback os.RemoteCallback,
 	statusCallback os.RemoteCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAmbientContextDetectionService, MethodIAmbientContextDetectionServiceStartDetection)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAmbientContextDetectionService+"."+MethodIAmbientContextDetectionServiceStartDetection, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/app/ambientcontext/AmbientContextEventRequest;", "Ljava/lang/String;", "Landroid/os/RemoteCallback;", "Landroid/os/RemoteCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAmbientContextDetectionService+"."+MethodIAmbientContextDetectionServiceStartDetection, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAmbientContextDetectionService+"."+MethodIAmbientContextDetectionServiceStartDetection, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAmbientContextDetectionService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAmbientContextDetectionService, MethodIAmbientContextDetectionServiceStartDetection)
-	_compiledDescs := []string{
-		"Landroid/app/ambientcontext/AmbientContextEventRequest;",
-		"Ljava/lang/String;",
-		"Landroid/os/RemoteCallback;",
-		"Landroid/os/RemoteCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -90,11 +90,10 @@ func (p *AmbientContextDetectionServiceProxy) StartDetection(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAmbientContextDetectionService+"."+MethodIAmbientContextDetectionServiceStartDetection, _di, _err)
 				}
 			case 0:
@@ -117,13 +116,7 @@ func (p *AmbientContextDetectionServiceProxy) StartDetection(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAmbientContextDetectionService, MethodIAmbientContextDetectionServiceStartDetection)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAmbientContextDetectionService, MethodIAmbientContextDetectionServiceStartDetection, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -139,6 +132,14 @@ func (p *AmbientContextDetectionServiceProxy) StopDetection(
 	ctx context.Context,
 	packageName string,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAmbientContextDetectionService, MethodIAmbientContextDetectionServiceStopDetection)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAmbientContextDetectionService+"."+MethodIAmbientContextDetectionServiceStopDetection, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAmbientContextDetectionService+"."+MethodIAmbientContextDetectionServiceStopDetection, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -146,19 +147,13 @@ func (p *AmbientContextDetectionServiceProxy) StopDetection(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIAmbientContextDetectionService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAmbientContextDetectionService, MethodIAmbientContextDetectionServiceStopDetection)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAmbientContextDetectionService+"."+MethodIAmbientContextDetectionServiceStopDetection, _di, _err)
 				}
 			case 0:
@@ -166,13 +161,7 @@ func (p *AmbientContextDetectionServiceProxy) StopDetection(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAmbientContextDetectionService, MethodIAmbientContextDetectionServiceStopDetection)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAmbientContextDetectionService, MethodIAmbientContextDetectionServiceStopDetection, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -190,26 +179,27 @@ func (p *AmbientContextDetectionServiceProxy) QueryServiceStatus(
 	packageName string,
 	callback os.RemoteCallback,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIAmbientContextDetectionService, MethodIAmbientContextDetectionServiceQueryServiceStatus)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIAmbientContextDetectionService+"."+MethodIAmbientContextDetectionServiceQueryServiceStatus, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[I", "Ljava/lang/String;", "Landroid/os/RemoteCallback;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIAmbientContextDetectionService+"."+MethodIAmbientContextDetectionServiceQueryServiceStatus, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIAmbientContextDetectionService+"."+MethodIAmbientContextDetectionServiceQueryServiceStatus, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIAmbientContextDetectionService)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAmbientContextDetectionService, MethodIAmbientContextDetectionServiceQueryServiceStatus)
-	_compiledDescs := []string{
-		"[I",
-		"Ljava/lang/String;",
-		"Landroid/os/RemoteCallback;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if eventTypes == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -224,11 +214,10 @@ func (p *AmbientContextDetectionServiceProxy) QueryServiceStatus(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIAmbientContextDetectionService+"."+MethodIAmbientContextDetectionServiceQueryServiceStatus, _di, _err)
 				}
 			case 0:
@@ -250,13 +239,7 @@ func (p *AmbientContextDetectionServiceProxy) QueryServiceStatus(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIAmbientContextDetectionService, MethodIAmbientContextDetectionServiceQueryServiceStatus)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIAmbientContextDetectionService, MethodIAmbientContextDetectionServiceQueryServiceStatus, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -276,9 +259,35 @@ type AmbientContextDetectionServiceStub struct {
 }
 
 var _ binder.TransactionReceiver = (*AmbientContextDetectionServiceStub)(nil)
+var _ binder.MethodResolver = (*AmbientContextDetectionServiceStub)(nil)
 
 func (s *AmbientContextDetectionServiceStub) Descriptor() string {
 	return DescriptorIAmbientContextDetectionService
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*AmbientContextDetectionServiceStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIAmbientContextDetectionService {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIAmbientContextDetectionService, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIAmbientContextDetectionServiceStartDetection:
+		return binder.MethodMetadata{Code: TransactionIAmbientContextDetectionServiceStartDetection, Signature: []string{"Landroid/app/ambientcontext/AmbientContextEventRequest;", "Ljava/lang/String;", "Landroid/os/RemoteCallback;", "Landroid/os/RemoteCallback;"}}, nil
+	case MethodIAmbientContextDetectionServiceStopDetection:
+		return binder.MethodMetadata{Code: TransactionIAmbientContextDetectionServiceStopDetection, Signature: []string{"Ljava/lang/String;"}}, nil
+	case MethodIAmbientContextDetectionServiceQueryServiceStatus:
+		return binder.MethodMetadata{Code: TransactionIAmbientContextDetectionServiceQueryServiceStatus, Signature: []string{"[I", "Ljava/lang/String;", "Landroid/os/RemoteCallback;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *AmbientContextDetectionServiceStub) OnTransaction(

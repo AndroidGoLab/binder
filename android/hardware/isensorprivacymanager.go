@@ -90,6 +90,14 @@ func (p *SensorPrivacyManagerProxy) SupportsSensorToggle(
 	toggleType int32,
 	sensor int32,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSupportsSensorToggle)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSupportsSensorToggle, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSupportsSensorToggle, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -97,21 +105,14 @@ func (p *SensorPrivacyManagerProxy) SupportsSensorToggle(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISensorPrivacyManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSupportsSensorToggle)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(toggleType)
 		_data.WriteInt32(sensor)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSupportsSensorToggle, _di, _err)
 				}
 			case 0:
@@ -121,13 +122,7 @@ func (p *SensorPrivacyManagerProxy) SupportsSensorToggle(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSupportsSensorToggle)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSupportsSensorToggle, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -159,33 +154,35 @@ func (p *SensorPrivacyManagerProxy) AddSensorPrivacyListener(
 	ctx context.Context,
 	listener ISensorPrivacyListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerAddSensorPrivacyListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerAddSensorPrivacyListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/ISensorPrivacyListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerAddSensorPrivacyListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerAddSensorPrivacyListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISensorPrivacyManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerAddSensorPrivacyListener)
-	_compiledDescs := []string{
-		"Landroid/hardware/ISensorPrivacyListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerAddSensorPrivacyListener, _di, _err)
 				}
 			case 0:
@@ -195,13 +192,7 @@ func (p *SensorPrivacyManagerProxy) AddSensorPrivacyListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerAddSensorPrivacyListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerAddSensorPrivacyListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -236,33 +227,35 @@ func (p *SensorPrivacyManagerProxy) AddToggleSensorPrivacyListener(
 	ctx context.Context,
 	listener ISensorPrivacyListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerAddToggleSensorPrivacyListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerAddToggleSensorPrivacyListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/ISensorPrivacyListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerAddToggleSensorPrivacyListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerAddToggleSensorPrivacyListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISensorPrivacyManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerAddToggleSensorPrivacyListener)
-	_compiledDescs := []string{
-		"Landroid/hardware/ISensorPrivacyListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerAddToggleSensorPrivacyListener, _di, _err)
 				}
 			case 0:
@@ -272,13 +265,7 @@ func (p *SensorPrivacyManagerProxy) AddToggleSensorPrivacyListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerAddToggleSensorPrivacyListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerAddToggleSensorPrivacyListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -313,33 +300,35 @@ func (p *SensorPrivacyManagerProxy) RemoveSensorPrivacyListener(
 	ctx context.Context,
 	listener ISensorPrivacyListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerRemoveSensorPrivacyListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerRemoveSensorPrivacyListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/ISensorPrivacyListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerRemoveSensorPrivacyListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerRemoveSensorPrivacyListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISensorPrivacyManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerRemoveSensorPrivacyListener)
-	_compiledDescs := []string{
-		"Landroid/hardware/ISensorPrivacyListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerRemoveSensorPrivacyListener, _di, _err)
 				}
 			case 0:
@@ -349,13 +338,7 @@ func (p *SensorPrivacyManagerProxy) RemoveSensorPrivacyListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerRemoveSensorPrivacyListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerRemoveSensorPrivacyListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -390,33 +373,35 @@ func (p *SensorPrivacyManagerProxy) RemoveToggleSensorPrivacyListener(
 	ctx context.Context,
 	listener ISensorPrivacyListener,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerRemoveToggleSensorPrivacyListener)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerRemoveToggleSensorPrivacyListener, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/ISensorPrivacyListener;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerRemoveToggleSensorPrivacyListener, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerRemoveToggleSensorPrivacyListener, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorISensorPrivacyManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerRemoveToggleSensorPrivacyListener)
-	_compiledDescs := []string{
-		"Landroid/hardware/ISensorPrivacyListener;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerRemoveToggleSensorPrivacyListener, _di, _err)
 				}
 			case 0:
@@ -426,13 +411,7 @@ func (p *SensorPrivacyManagerProxy) RemoveToggleSensorPrivacyListener(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerRemoveToggleSensorPrivacyListener)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerRemoveToggleSensorPrivacyListener, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -466,6 +445,14 @@ func (p *SensorPrivacyManagerProxy) RemoveToggleSensorPrivacyListener(
 func (p *SensorPrivacyManagerProxy) IsSensorPrivacyEnabled(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerIsSensorPrivacyEnabled)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerIsSensorPrivacyEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerIsSensorPrivacyEnabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -473,13 +460,18 @@ func (p *SensorPrivacyManagerProxy) IsSensorPrivacyEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISensorPrivacyManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerIsSensorPrivacyEnabled)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerIsSensorPrivacyEnabled, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerIsSensorPrivacyEnabled, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -511,6 +503,14 @@ func (p *SensorPrivacyManagerProxy) IsCombinedToggleSensorPrivacyEnabled(
 	ctx context.Context,
 	sensor int32,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerIsCombinedToggleSensorPrivacyEnabled)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerIsCombinedToggleSensorPrivacyEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerIsCombinedToggleSensorPrivacyEnabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -518,19 +518,13 @@ func (p *SensorPrivacyManagerProxy) IsCombinedToggleSensorPrivacyEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISensorPrivacyManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerIsCombinedToggleSensorPrivacyEnabled)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(sensor)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerIsCombinedToggleSensorPrivacyEnabled, _di, _err)
 				}
 			case 0:
@@ -538,13 +532,7 @@ func (p *SensorPrivacyManagerProxy) IsCombinedToggleSensorPrivacyEnabled(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerIsCombinedToggleSensorPrivacyEnabled)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerIsCombinedToggleSensorPrivacyEnabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -577,6 +565,14 @@ func (p *SensorPrivacyManagerProxy) IsToggleSensorPrivacyEnabled(
 	toggleType int32,
 	sensor int32,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerIsToggleSensorPrivacyEnabled)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerIsToggleSensorPrivacyEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerIsToggleSensorPrivacyEnabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -584,21 +580,14 @@ func (p *SensorPrivacyManagerProxy) IsToggleSensorPrivacyEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISensorPrivacyManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerIsToggleSensorPrivacyEnabled)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(toggleType)
 		_data.WriteInt32(sensor)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerIsToggleSensorPrivacyEnabled, _di, _err)
 				}
 			case 0:
@@ -608,13 +597,7 @@ func (p *SensorPrivacyManagerProxy) IsToggleSensorPrivacyEnabled(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerIsToggleSensorPrivacyEnabled)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerIsToggleSensorPrivacyEnabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -646,6 +629,14 @@ func (p *SensorPrivacyManagerProxy) SetSensorPrivacy(
 	ctx context.Context,
 	enable bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetSensorPrivacy)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetSensorPrivacy, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetSensorPrivacy, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -653,19 +644,13 @@ func (p *SensorPrivacyManagerProxy) SetSensorPrivacy(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISensorPrivacyManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetSensorPrivacy)
-	_compiledDescs := []string{
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteBool(enable)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetSensorPrivacy, _di, _err)
 				}
 			case 0:
@@ -673,13 +658,7 @@ func (p *SensorPrivacyManagerProxy) SetSensorPrivacy(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetSensorPrivacy)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetSensorPrivacy, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -708,6 +687,14 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacy(
 	sensor int32,
 	enable bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetToggleSensorPrivacy)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetToggleSensorPrivacy, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetToggleSensorPrivacy, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -716,25 +703,16 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacy(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISensorPrivacyManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetToggleSensorPrivacy)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(source)
 		_data.WriteInt32(sensor)
 		_data.WriteBool(enable)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetToggleSensorPrivacy, _di, _err)
 				}
 			case 0:
@@ -748,13 +726,7 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacy(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetToggleSensorPrivacy)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetToggleSensorPrivacy, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -783,6 +755,14 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacyForProfileGroup(
 	sensor int32,
 	enable bool,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetToggleSensorPrivacyForProfileGroup)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetToggleSensorPrivacyForProfileGroup, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "I", "Z"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetToggleSensorPrivacyForProfileGroup, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -791,25 +771,16 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacyForProfileGroup(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISensorPrivacyManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetToggleSensorPrivacyForProfileGroup)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"I",
-		"Z",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(source)
 		_data.WriteInt32(sensor)
 		_data.WriteBool(enable)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetToggleSensorPrivacyForProfileGroup, _di, _err)
 				}
 			case 0:
@@ -823,13 +794,7 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacyForProfileGroup(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetToggleSensorPrivacyForProfileGroup)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetToggleSensorPrivacyForProfileGroup, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -855,6 +820,14 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacyForProfileGroup(
 func (p *SensorPrivacyManagerProxy) GetCameraPrivacyAllowlist(
 	ctx context.Context,
 ) (_result []CameraPrivacyAllowlistEntry, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerGetCameraPrivacyAllowlist)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerGetCameraPrivacyAllowlist, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerGetCameraPrivacyAllowlist, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -862,13 +835,18 @@ func (p *SensorPrivacyManagerProxy) GetCameraPrivacyAllowlist(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISensorPrivacyManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerGetCameraPrivacyAllowlist)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerGetCameraPrivacyAllowlist, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerGetCameraPrivacyAllowlist, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -919,6 +897,14 @@ func (p *SensorPrivacyManagerProxy) GetToggleSensorPrivacyState(
 	toggleType int32,
 	sensor int32,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerGetToggleSensorPrivacyState)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerGetToggleSensorPrivacyState, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerGetToggleSensorPrivacyState, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -926,21 +912,14 @@ func (p *SensorPrivacyManagerProxy) GetToggleSensorPrivacyState(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISensorPrivacyManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerGetToggleSensorPrivacyState)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(toggleType)
 		_data.WriteInt32(sensor)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerGetToggleSensorPrivacyState, _di, _err)
 				}
 			case 0:
@@ -950,13 +929,7 @@ func (p *SensorPrivacyManagerProxy) GetToggleSensorPrivacyState(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerGetToggleSensorPrivacyState)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerGetToggleSensorPrivacyState, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -990,6 +963,14 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacyState(
 	sensor int32,
 	state int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetToggleSensorPrivacyState)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetToggleSensorPrivacyState, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetToggleSensorPrivacyState, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -998,25 +979,16 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacyState(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISensorPrivacyManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetToggleSensorPrivacyState)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(source)
 		_data.WriteInt32(sensor)
 		_data.WriteInt32(state)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetToggleSensorPrivacyState, _di, _err)
 				}
 			case 0:
@@ -1030,13 +1002,7 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacyState(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetToggleSensorPrivacyState)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetToggleSensorPrivacyState, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1065,6 +1031,14 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacyStateForProfileGroup(
 	sensor int32,
 	state int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetToggleSensorPrivacyStateForProfileGroup)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetToggleSensorPrivacyStateForProfileGroup, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetToggleSensorPrivacyStateForProfileGroup, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -1073,25 +1047,16 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacyStateForProfileGroup(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISensorPrivacyManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetToggleSensorPrivacyStateForProfileGroup)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(source)
 		_data.WriteInt32(sensor)
 		_data.WriteInt32(state)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerSetToggleSensorPrivacyStateForProfileGroup, _di, _err)
 				}
 			case 0:
@@ -1105,13 +1070,7 @@ func (p *SensorPrivacyManagerProxy) SetToggleSensorPrivacyStateForProfileGroup(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetToggleSensorPrivacyStateForProfileGroup)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerSetToggleSensorPrivacyStateForProfileGroup, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1138,6 +1097,14 @@ func (p *SensorPrivacyManagerProxy) IsCameraPrivacyEnabled(
 	ctx context.Context,
 	packageName string,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerIsCameraPrivacyEnabled)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerIsCameraPrivacyEnabled, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Ljava/lang/String;"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerIsCameraPrivacyEnabled, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -1145,19 +1112,13 @@ func (p *SensorPrivacyManagerProxy) IsCameraPrivacyEnabled(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISensorPrivacyManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerIsCameraPrivacyEnabled)
-	_compiledDescs := []string{
-		"Ljava/lang/String;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteString16(packageName)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISensorPrivacyManager+"."+MethodISensorPrivacyManagerIsCameraPrivacyEnabled, _di, _err)
 				}
 			case 0:
@@ -1165,13 +1126,7 @@ func (p *SensorPrivacyManagerProxy) IsCameraPrivacyEnabled(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerIsCameraPrivacyEnabled)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISensorPrivacyManager, MethodISensorPrivacyManagerIsCameraPrivacyEnabled, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -1207,9 +1162,61 @@ type SensorPrivacyManagerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SensorPrivacyManagerStub)(nil)
+var _ binder.MethodResolver = (*SensorPrivacyManagerStub)(nil)
 
 func (s *SensorPrivacyManagerStub) Descriptor() string {
 	return DescriptorISensorPrivacyManager
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SensorPrivacyManagerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISensorPrivacyManager {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISensorPrivacyManager, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISensorPrivacyManagerSupportsSensorToggle:
+		return binder.MethodMetadata{Code: TransactionISensorPrivacyManagerSupportsSensorToggle, Signature: []string{"I", "I"}}, nil
+	case MethodISensorPrivacyManagerAddSensorPrivacyListener:
+		return binder.MethodMetadata{Code: TransactionISensorPrivacyManagerAddSensorPrivacyListener, Signature: []string{"Landroid/hardware/ISensorPrivacyListener;"}}, nil
+	case MethodISensorPrivacyManagerAddToggleSensorPrivacyListener:
+		return binder.MethodMetadata{Code: TransactionISensorPrivacyManagerAddToggleSensorPrivacyListener, Signature: []string{"Landroid/hardware/ISensorPrivacyListener;"}}, nil
+	case MethodISensorPrivacyManagerRemoveSensorPrivacyListener:
+		return binder.MethodMetadata{Code: TransactionISensorPrivacyManagerRemoveSensorPrivacyListener, Signature: []string{"Landroid/hardware/ISensorPrivacyListener;"}}, nil
+	case MethodISensorPrivacyManagerRemoveToggleSensorPrivacyListener:
+		return binder.MethodMetadata{Code: TransactionISensorPrivacyManagerRemoveToggleSensorPrivacyListener, Signature: []string{"Landroid/hardware/ISensorPrivacyListener;"}}, nil
+	case MethodISensorPrivacyManagerIsSensorPrivacyEnabled:
+		return binder.MethodMetadata{Code: TransactionISensorPrivacyManagerIsSensorPrivacyEnabled, Signature: []string{}}, nil
+	case MethodISensorPrivacyManagerIsCombinedToggleSensorPrivacyEnabled:
+		return binder.MethodMetadata{Code: TransactionISensorPrivacyManagerIsCombinedToggleSensorPrivacyEnabled, Signature: []string{"I"}}, nil
+	case MethodISensorPrivacyManagerIsToggleSensorPrivacyEnabled:
+		return binder.MethodMetadata{Code: TransactionISensorPrivacyManagerIsToggleSensorPrivacyEnabled, Signature: []string{"I", "I"}}, nil
+	case MethodISensorPrivacyManagerSetSensorPrivacy:
+		return binder.MethodMetadata{Code: TransactionISensorPrivacyManagerSetSensorPrivacy, Signature: []string{"Z"}}, nil
+	case MethodISensorPrivacyManagerSetToggleSensorPrivacy:
+		return binder.MethodMetadata{Code: TransactionISensorPrivacyManagerSetToggleSensorPrivacy, Signature: []string{"I", "I", "I", "Z"}}, nil
+	case MethodISensorPrivacyManagerSetToggleSensorPrivacyForProfileGroup:
+		return binder.MethodMetadata{Code: TransactionISensorPrivacyManagerSetToggleSensorPrivacyForProfileGroup, Signature: []string{"I", "I", "I", "Z"}}, nil
+	case MethodISensorPrivacyManagerGetCameraPrivacyAllowlist:
+		return binder.MethodMetadata{Code: TransactionISensorPrivacyManagerGetCameraPrivacyAllowlist, Signature: []string{}}, nil
+	case MethodISensorPrivacyManagerGetToggleSensorPrivacyState:
+		return binder.MethodMetadata{Code: TransactionISensorPrivacyManagerGetToggleSensorPrivacyState, Signature: []string{"I", "I"}}, nil
+	case MethodISensorPrivacyManagerSetToggleSensorPrivacyState:
+		return binder.MethodMetadata{Code: TransactionISensorPrivacyManagerSetToggleSensorPrivacyState, Signature: []string{"I", "I", "I", "I"}}, nil
+	case MethodISensorPrivacyManagerSetToggleSensorPrivacyStateForProfileGroup:
+		return binder.MethodMetadata{Code: TransactionISensorPrivacyManagerSetToggleSensorPrivacyStateForProfileGroup, Signature: []string{"I", "I", "I", "I"}}, nil
+	case MethodISensorPrivacyManagerIsCameraPrivacyEnabled:
+		return binder.MethodMetadata{Code: TransactionISensorPrivacyManagerIsCameraPrivacyEnabled, Signature: []string{"Ljava/lang/String;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SensorPrivacyManagerStub) OnTransaction(

@@ -48,6 +48,14 @@ func (p *HdrLayerInfoListenerProxy) OnHdrLayerInfoChanged(
 	flags int32,
 	maxDesiredHdrSdrRatio float32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIHdrLayerInfoListener, MethodIHdrLayerInfoListenerOnHdrLayerInfoChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIHdrLayerInfoListener+"."+MethodIHdrLayerInfoListenerOnHdrLayerInfoChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "I", "I", "F"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIHdrLayerInfoListener+"."+MethodIHdrLayerInfoListenerOnHdrLayerInfoChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -55,27 +63,17 @@ func (p *HdrLayerInfoListenerProxy) OnHdrLayerInfoChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIHdrLayerInfoListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHdrLayerInfoListener, MethodIHdrLayerInfoListenerOnHdrLayerInfoChanged)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"I",
-		"I",
-		"F",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(numberOfHdrLayers)
 		_data.WriteInt32(maxW)
 		_data.WriteInt32(maxH)
 		_data.WriteInt32(flags)
 		_data.WriteFloat32(maxDesiredHdrSdrRatio)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIHdrLayerInfoListener+"."+MethodIHdrLayerInfoListenerOnHdrLayerInfoChanged, _di, _err)
 				}
 			case 0:
@@ -91,13 +89,7 @@ func (p *HdrLayerInfoListenerProxy) OnHdrLayerInfoChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIHdrLayerInfoListener, MethodIHdrLayerInfoListenerOnHdrLayerInfoChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIHdrLayerInfoListener, MethodIHdrLayerInfoListenerOnHdrLayerInfoChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -117,9 +109,31 @@ type HdrLayerInfoListenerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*HdrLayerInfoListenerStub)(nil)
+var _ binder.MethodResolver = (*HdrLayerInfoListenerStub)(nil)
 
 func (s *HdrLayerInfoListenerStub) Descriptor() string {
 	return DescriptorIHdrLayerInfoListener
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*HdrLayerInfoListenerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIHdrLayerInfoListener {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIHdrLayerInfoListener, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIHdrLayerInfoListenerOnHdrLayerInfoChanged:
+		return binder.MethodMetadata{Code: TransactionIHdrLayerInfoListenerOnHdrLayerInfoChanged, Signature: []string{"I", "I", "I", "I", "F"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *HdrLayerInfoListenerStub) OnTransaction(

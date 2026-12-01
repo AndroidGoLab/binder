@@ -56,6 +56,14 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationStarted(
 	ctx context.Context,
 	requestReason int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorAuthenticationStateListener, MethodAuthenticationStateListenerOnAuthenticationStarted)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorAuthenticationStateListener+"."+MethodAuthenticationStateListenerOnAuthenticationStarted, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorAuthenticationStateListener+"."+MethodAuthenticationStateListenerOnAuthenticationStarted, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -63,19 +71,13 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationStarted(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorAuthenticationStateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorAuthenticationStateListener, MethodAuthenticationStateListenerOnAuthenticationStarted)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(requestReason)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorAuthenticationStateListener+"."+MethodAuthenticationStateListenerOnAuthenticationStarted, _di, _err)
 				}
 			case 0:
@@ -83,13 +85,7 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationStarted(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorAuthenticationStateListener, MethodAuthenticationStateListenerOnAuthenticationStarted)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorAuthenticationStateListener, MethodAuthenticationStateListenerOnAuthenticationStarted, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -104,6 +100,14 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationStarted(
 func (p *AuthenticationStateListenerProxy) OnAuthenticationStopped(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorAuthenticationStateListener, MethodAuthenticationStateListenerOnAuthenticationStopped)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorAuthenticationStateListener+"."+MethodAuthenticationStateListenerOnAuthenticationStopped, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorAuthenticationStateListener+"."+MethodAuthenticationStateListenerOnAuthenticationStopped, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -111,13 +115,18 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationStopped(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorAuthenticationStateListener)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorAuthenticationStateListener, MethodAuthenticationStateListenerOnAuthenticationStopped)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorAuthenticationStateListener, MethodAuthenticationStateListenerOnAuthenticationStopped, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorAuthenticationStateListener+"."+MethodAuthenticationStateListenerOnAuthenticationStopped, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -133,6 +142,14 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationSucceeded(
 	ctx context.Context,
 	requestReason int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorAuthenticationStateListener, MethodAuthenticationStateListenerOnAuthenticationSucceeded)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorAuthenticationStateListener+"."+MethodAuthenticationStateListenerOnAuthenticationSucceeded, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorAuthenticationStateListener+"."+MethodAuthenticationStateListenerOnAuthenticationSucceeded, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -141,21 +158,14 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationSucceeded(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorAuthenticationStateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorAuthenticationStateListener, MethodAuthenticationStateListenerOnAuthenticationSucceeded)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(requestReason)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorAuthenticationStateListener+"."+MethodAuthenticationStateListenerOnAuthenticationSucceeded, _di, _err)
 				}
 			case 0:
@@ -165,13 +175,7 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationSucceeded(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorAuthenticationStateListener, MethodAuthenticationStateListenerOnAuthenticationSucceeded)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorAuthenticationStateListener, MethodAuthenticationStateListenerOnAuthenticationSucceeded, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -187,6 +191,14 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationFailed(
 	ctx context.Context,
 	requestReason int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorAuthenticationStateListener, MethodAuthenticationStateListenerOnAuthenticationFailed)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorAuthenticationStateListener+"."+MethodAuthenticationStateListenerOnAuthenticationFailed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorAuthenticationStateListener+"."+MethodAuthenticationStateListenerOnAuthenticationFailed, _err)
+	}
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer func() {
@@ -195,21 +207,14 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationFailed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorAuthenticationStateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorAuthenticationStateListener, MethodAuthenticationStateListenerOnAuthenticationFailed)
-	_compiledDescs := []string{
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(requestReason)
 		_data.WriteInt32(_identity.UserID)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorAuthenticationStateListener+"."+MethodAuthenticationStateListenerOnAuthenticationFailed, _di, _err)
 				}
 			case 0:
@@ -219,13 +224,7 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationFailed(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorAuthenticationStateListener, MethodAuthenticationStateListenerOnAuthenticationFailed)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorAuthenticationStateListener, MethodAuthenticationStateListenerOnAuthenticationFailed, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -243,6 +242,14 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationAcquired(
 	requestReason int32,
 	acquiredInfo int32,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorAuthenticationStateListener, MethodAuthenticationStateListenerOnAuthenticationAcquired)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorAuthenticationStateListener+"."+MethodAuthenticationStateListenerOnAuthenticationAcquired, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/biometrics/BiometricSourceType;", "I", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorAuthenticationStateListener+"."+MethodAuthenticationStateListenerOnAuthenticationAcquired, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -250,14 +257,7 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationAcquired(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorAuthenticationStateListener)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorAuthenticationStateListener, MethodAuthenticationStateListenerOnAuthenticationAcquired)
-	_compiledDescs := []string{
-		"Landroid/hardware/biometrics/BiometricSourceType;",
-		"I",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := biometricSourceType.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -265,11 +265,10 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationAcquired(
 		_data.WriteInt32(requestReason)
 		_data.WriteInt32(acquiredInfo)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorAuthenticationStateListener+"."+MethodAuthenticationStateListenerOnAuthenticationAcquired, _di, _err)
 				}
 			case 0:
@@ -284,13 +283,7 @@ func (p *AuthenticationStateListenerProxy) OnAuthenticationAcquired(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorAuthenticationStateListener, MethodAuthenticationStateListenerOnAuthenticationAcquired)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorAuthenticationStateListener, MethodAuthenticationStateListenerOnAuthenticationAcquired, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -310,9 +303,39 @@ type AuthenticationStateListenerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*AuthenticationStateListenerStub)(nil)
+var _ binder.MethodResolver = (*AuthenticationStateListenerStub)(nil)
 
 func (s *AuthenticationStateListenerStub) Descriptor() string {
 	return DescriptorAuthenticationStateListener
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*AuthenticationStateListenerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorAuthenticationStateListener {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorAuthenticationStateListener, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodAuthenticationStateListenerOnAuthenticationStarted:
+		return binder.MethodMetadata{Code: TransactionAuthenticationStateListenerOnAuthenticationStarted, Signature: []string{"I"}}, nil
+	case MethodAuthenticationStateListenerOnAuthenticationStopped:
+		return binder.MethodMetadata{Code: TransactionAuthenticationStateListenerOnAuthenticationStopped, Signature: []string{}}, nil
+	case MethodAuthenticationStateListenerOnAuthenticationSucceeded:
+		return binder.MethodMetadata{Code: TransactionAuthenticationStateListenerOnAuthenticationSucceeded, Signature: []string{"I", "I"}}, nil
+	case MethodAuthenticationStateListenerOnAuthenticationFailed:
+		return binder.MethodMetadata{Code: TransactionAuthenticationStateListenerOnAuthenticationFailed, Signature: []string{"I", "I"}}, nil
+	case MethodAuthenticationStateListenerOnAuthenticationAcquired:
+		return binder.MethodMetadata{Code: TransactionAuthenticationStateListenerOnAuthenticationAcquired, Signature: []string{"Landroid/hardware/biometrics/BiometricSourceType;", "I", "I"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *AuthenticationStateListenerStub) OnTransaction(

@@ -52,7 +52,7 @@ func TestNilArrayByServerBackend(t *testing.T) {
 	} {
 		src, err := GenerateInterface(iface.decl, "example", "example."+iface.decl.IntfName, opts...)
 		require.NoError(t, err)
-		require.Equal(t, iface.compiled, strings.Contains(string(src), "ResolveCodeOrCompiled"), iface.decl.IntfName)
+		require.Equal(t, iface.compiled, strings.Contains(string(src), "ResolveMethodOrCompiled"), iface.decl.IntfName)
 		require.NoError(t, os.WriteFile(filepath.Join(dir, strings.ToLower(iface.decl.IntfName)+".go"), src, 0o644))
 	}
 	src, err := GenerateParcelable(item, "example", "example.Item", opts...)
@@ -88,6 +88,9 @@ func (*tailTransport) ResolveCode(context.Context, string, string) (binder.Trans
 }
 
 func (*tailTransport) ResolveMethodSignature(context.Context, string, string) []string { return nil }
+func (*tailTransport) ResolveMethod(context.Context, binder.Descriptor, binder.MethodName) (binder.MethodMetadata, error) {
+	return binder.MethodMetadata{Code: binder.FirstCallTransaction}, nil
+}
 
 func (t *tailTransport) Transact(_ context.Context, _ uint32, _ binder.TransactionCode, _ binder.TransactionFlags, data *parcel.Parcel) (*parcel.Parcel, error) {
 	t.request = append([]byte(nil), data.Data()...)

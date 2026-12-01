@@ -54,6 +54,14 @@ func (p *BurstProxy) ExecuteSynchronously(
 	deadlineNs int64,
 	loopTimeoutDurationNs int64,
 ) (_result ExecutionResult, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBurst, MethodIBurstExecuteSynchronously, binder.MethodMetadata{Code: TransactionIBurstExecuteSynchronously, Signature: []string{"Landroid/hardware/neuralnetworks/Request;", "[J", "Z", "J", "J"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBurst+"."+MethodIBurstExecuteSynchronously, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/neuralnetworks/Request;", "[J", "Z", "J", "J"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBurst+"."+MethodIBurstExecuteSynchronously, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -61,16 +69,7 @@ func (p *BurstProxy) ExecuteSynchronously(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBurst)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBurst, MethodIBurstExecuteSynchronously)
-	_compiledDescs := []string{
-		"Landroid/hardware/neuralnetworks/Request;",
-		"[J",
-		"Z",
-		"J",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -85,11 +84,10 @@ func (p *BurstProxy) ExecuteSynchronously(
 		_data.WriteInt64(deadlineNs)
 		_data.WriteInt64(loopTimeoutDurationNs)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBurst+"."+MethodIBurstExecuteSynchronously, _di, _err)
 				}
 			case 0:
@@ -113,13 +111,7 @@ func (p *BurstProxy) ExecuteSynchronously(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBurst, MethodIBurstExecuteSynchronously, TransactionIBurstExecuteSynchronously)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBurst, MethodIBurstExecuteSynchronously, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -156,6 +148,14 @@ func (p *BurstProxy) ReleaseMemoryResource(
 	ctx context.Context,
 	memoryIdentifierToken int64,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBurst, MethodIBurstReleaseMemoryResource, binder.MethodMetadata{Code: TransactionIBurstReleaseMemoryResource, Signature: []string{"J"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBurst+"."+MethodIBurstReleaseMemoryResource, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBurst+"."+MethodIBurstReleaseMemoryResource, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -163,19 +163,13 @@ func (p *BurstProxy) ReleaseMemoryResource(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBurst)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBurst, MethodIBurstReleaseMemoryResource)
-	_compiledDescs := []string{
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(memoryIdentifierToken)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBurst+"."+MethodIBurstReleaseMemoryResource, _di, _err)
 				}
 			case 0:
@@ -183,13 +177,7 @@ func (p *BurstProxy) ReleaseMemoryResource(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBurst, MethodIBurstReleaseMemoryResource, TransactionIBurstReleaseMemoryResource)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBurst, MethodIBurstReleaseMemoryResource, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -219,6 +207,14 @@ func (p *BurstProxy) ExecuteSynchronouslyWithConfig(
 	config ExecutionConfig,
 	deadlineNs int64,
 ) (_result ExecutionResult, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIBurst, MethodIBurstExecuteSynchronouslyWithConfig, binder.MethodMetadata{Code: TransactionIBurstExecuteSynchronouslyWithConfig, Signature: []string{"Landroid/hardware/neuralnetworks/Request;", "[J", "Landroid/hardware/neuralnetworks/ExecutionConfig;", "J"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIBurst+"."+MethodIBurstExecuteSynchronouslyWithConfig, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/neuralnetworks/Request;", "[J", "Landroid/hardware/neuralnetworks/ExecutionConfig;", "J"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIBurst+"."+MethodIBurstExecuteSynchronouslyWithConfig, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -226,15 +222,7 @@ func (p *BurstProxy) ExecuteSynchronouslyWithConfig(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBurst)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBurst, MethodIBurstExecuteSynchronouslyWithConfig)
-	_compiledDescs := []string{
-		"Landroid/hardware/neuralnetworks/Request;",
-		"[J",
-		"Landroid/hardware/neuralnetworks/ExecutionConfig;",
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
@@ -251,11 +239,10 @@ func (p *BurstProxy) ExecuteSynchronouslyWithConfig(
 		}
 		_data.WriteInt64(deadlineNs)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIBurst+"."+MethodIBurstExecuteSynchronouslyWithConfig, _di, _err)
 				}
 			case 0:
@@ -280,13 +267,7 @@ func (p *BurstProxy) ExecuteSynchronouslyWithConfig(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIBurst, MethodIBurstExecuteSynchronouslyWithConfig, TransactionIBurstExecuteSynchronouslyWithConfig)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIBurst, MethodIBurstExecuteSynchronouslyWithConfig, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -327,9 +308,35 @@ type BurstStub struct {
 }
 
 var _ binder.TransactionReceiver = (*BurstStub)(nil)
+var _ binder.MethodResolver = (*BurstStub)(nil)
 
 func (s *BurstStub) Descriptor() string {
 	return DescriptorIBurst
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*BurstStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIBurst {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIBurst, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIBurstExecuteSynchronously:
+		return binder.MethodMetadata{Code: TransactionIBurstExecuteSynchronously, Signature: []string{"Landroid/hardware/neuralnetworks/Request;", "[J", "Z", "J", "J"}}, nil
+	case MethodIBurstReleaseMemoryResource:
+		return binder.MethodMetadata{Code: TransactionIBurstReleaseMemoryResource, Signature: []string{"J"}}, nil
+	case MethodIBurstExecuteSynchronouslyWithConfig:
+		return binder.MethodMetadata{Code: TransactionIBurstExecuteSynchronouslyWithConfig, Signature: []string{"Landroid/hardware/neuralnetworks/Request;", "[J", "Landroid/hardware/neuralnetworks/ExecutionConfig;", "J"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *BurstStub) OnTransaction(

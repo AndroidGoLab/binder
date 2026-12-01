@@ -49,6 +49,14 @@ func (p *SoundDoseIHalSoundDoseCallbackProxy) OnMomentaryExposureWarning(
 	currentDbA float32,
 	audioDevice common.AudioDevice,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISoundDoseIHalSoundDoseCallback, MethodISoundDoseIHalSoundDoseCallbackOnMomentaryExposureWarning, binder.MethodMetadata{Code: TransactionISoundDoseIHalSoundDoseCallbackOnMomentaryExposureWarning, Signature: []string{"F", "Landroid/media/audio/common/AudioDevice;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISoundDoseIHalSoundDoseCallback+"."+MethodISoundDoseIHalSoundDoseCallbackOnMomentaryExposureWarning, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"F", "Landroid/media/audio/common/AudioDevice;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISoundDoseIHalSoundDoseCallback+"."+MethodISoundDoseIHalSoundDoseCallbackOnMomentaryExposureWarning, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -56,24 +64,17 @@ func (p *SoundDoseIHalSoundDoseCallbackProxy) OnMomentaryExposureWarning(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISoundDoseIHalSoundDoseCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundDoseIHalSoundDoseCallback, MethodISoundDoseIHalSoundDoseCallbackOnMomentaryExposureWarning)
-	_compiledDescs := []string{
-		"F",
-		"Landroid/media/audio/common/AudioDevice;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteFloat32(currentDbA)
 		_data.WriteInt32(1)
 		if _err := audioDevice.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundDoseIHalSoundDoseCallback+"."+MethodISoundDoseIHalSoundDoseCallbackOnMomentaryExposureWarning, _di, _err)
 				}
 			case 0:
@@ -86,13 +87,7 @@ func (p *SoundDoseIHalSoundDoseCallbackProxy) OnMomentaryExposureWarning(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISoundDoseIHalSoundDoseCallback, MethodISoundDoseIHalSoundDoseCallbackOnMomentaryExposureWarning, TransactionISoundDoseIHalSoundDoseCallbackOnMomentaryExposureWarning)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundDoseIHalSoundDoseCallback, MethodISoundDoseIHalSoundDoseCallbackOnMomentaryExposureWarning, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -109,6 +104,14 @@ func (p *SoundDoseIHalSoundDoseCallbackProxy) OnNewMelValues(
 	melRecord ISoundDoseIHalSoundDoseCallbackMelRecord,
 	audioDevice common.AudioDevice,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISoundDoseIHalSoundDoseCallback, MethodISoundDoseIHalSoundDoseCallbackOnNewMelValues, binder.MethodMetadata{Code: TransactionISoundDoseIHalSoundDoseCallbackOnNewMelValues, Signature: []string{"Landroid/hardware/audio/core/sounddose/ISoundDose$IHalSoundDoseCallback$MelRecord;", "Landroid/media/audio/common/AudioDevice;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISoundDoseIHalSoundDoseCallback+"."+MethodISoundDoseIHalSoundDoseCallbackOnNewMelValues, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/hardware/audio/core/sounddose/ISoundDose$IHalSoundDoseCallback$MelRecord;", "Landroid/media/audio/common/AudioDevice;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISoundDoseIHalSoundDoseCallback+"."+MethodISoundDoseIHalSoundDoseCallbackOnNewMelValues, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -116,13 +119,7 @@ func (p *SoundDoseIHalSoundDoseCallbackProxy) OnNewMelValues(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISoundDoseIHalSoundDoseCallback)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundDoseIHalSoundDoseCallback, MethodISoundDoseIHalSoundDoseCallbackOnNewMelValues)
-	_compiledDescs := []string{
-		"Landroid/hardware/audio/core/sounddose/ISoundDose$IHalSoundDoseCallback$MelRecord;",
-		"Landroid/media/audio/common/AudioDevice;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(1)
 		if _err := melRecord.MarshalParcel(ctx, _data); _err != nil {
 			return _err
@@ -132,11 +129,10 @@ func (p *SoundDoseIHalSoundDoseCallbackProxy) OnNewMelValues(
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISoundDoseIHalSoundDoseCallback+"."+MethodISoundDoseIHalSoundDoseCallbackOnNewMelValues, _di, _err)
 				}
 			case 0:
@@ -152,13 +148,7 @@ func (p *SoundDoseIHalSoundDoseCallbackProxy) OnNewMelValues(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISoundDoseIHalSoundDoseCallback, MethodISoundDoseIHalSoundDoseCallbackOnNewMelValues, TransactionISoundDoseIHalSoundDoseCallbackOnNewMelValues)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISoundDoseIHalSoundDoseCallback, MethodISoundDoseIHalSoundDoseCallbackOnNewMelValues, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -178,9 +168,33 @@ type SoundDoseIHalSoundDoseCallbackStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SoundDoseIHalSoundDoseCallbackStub)(nil)
+var _ binder.MethodResolver = (*SoundDoseIHalSoundDoseCallbackStub)(nil)
 
 func (s *SoundDoseIHalSoundDoseCallbackStub) Descriptor() string {
 	return DescriptorISoundDoseIHalSoundDoseCallback
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SoundDoseIHalSoundDoseCallbackStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISoundDoseIHalSoundDoseCallback {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISoundDoseIHalSoundDoseCallback, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISoundDoseIHalSoundDoseCallbackOnMomentaryExposureWarning:
+		return binder.MethodMetadata{Code: TransactionISoundDoseIHalSoundDoseCallbackOnMomentaryExposureWarning, Signature: []string{"F", "Landroid/media/audio/common/AudioDevice;"}}, nil
+	case MethodISoundDoseIHalSoundDoseCallbackOnNewMelValues:
+		return binder.MethodMetadata{Code: TransactionISoundDoseIHalSoundDoseCallbackOnNewMelValues, Signature: []string{"Landroid/hardware/audio/core/sounddose/ISoundDose$IHalSoundDoseCallback$MelRecord;", "Landroid/media/audio/common/AudioDevice;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SoundDoseIHalSoundDoseCallbackStub) OnTransaction(

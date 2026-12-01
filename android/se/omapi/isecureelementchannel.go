@@ -58,6 +58,14 @@ var _ ISecureElementChannel = (*SecureElementChannelProxy)(nil)
 func (p *SecureElementChannelProxy) Close(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISecureElementChannel, MethodISecureElementChannelClose, binder.MethodMetadata{Code: TransactionISecureElementChannelClose, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISecureElementChannel+"."+MethodISecureElementChannelClose, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISecureElementChannel+"."+MethodISecureElementChannelClose, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -65,13 +73,18 @@ func (p *SecureElementChannelProxy) Close(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISecureElementChannel)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecureElementChannel, MethodISecureElementChannelClose, TransactionISecureElementChannelClose)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementChannel, MethodISecureElementChannelClose, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISecureElementChannel+"."+MethodISecureElementChannelClose, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -97,6 +110,14 @@ func (p *SecureElementChannelProxy) Close(
 func (p *SecureElementChannelProxy) IsClosed(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISecureElementChannel, MethodISecureElementChannelIsClosed, binder.MethodMetadata{Code: TransactionISecureElementChannelIsClosed, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISecureElementChannel+"."+MethodISecureElementChannelIsClosed, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISecureElementChannel+"."+MethodISecureElementChannelIsClosed, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -104,13 +125,18 @@ func (p *SecureElementChannelProxy) IsClosed(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISecureElementChannel)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecureElementChannel, MethodISecureElementChannelIsClosed, TransactionISecureElementChannelIsClosed)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementChannel, MethodISecureElementChannelIsClosed, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISecureElementChannel+"."+MethodISecureElementChannelIsClosed, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -141,6 +167,14 @@ func (p *SecureElementChannelProxy) IsClosed(
 func (p *SecureElementChannelProxy) IsBasicChannel(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISecureElementChannel, MethodISecureElementChannelIsBasicChannel, binder.MethodMetadata{Code: TransactionISecureElementChannelIsBasicChannel, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISecureElementChannel+"."+MethodISecureElementChannelIsBasicChannel, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISecureElementChannel+"."+MethodISecureElementChannelIsBasicChannel, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -148,13 +182,18 @@ func (p *SecureElementChannelProxy) IsBasicChannel(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISecureElementChannel)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecureElementChannel, MethodISecureElementChannelIsBasicChannel, TransactionISecureElementChannelIsBasicChannel)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementChannel, MethodISecureElementChannelIsBasicChannel, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISecureElementChannel+"."+MethodISecureElementChannelIsBasicChannel, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -185,6 +224,14 @@ func (p *SecureElementChannelProxy) IsBasicChannel(
 func (p *SecureElementChannelProxy) GetSelectResponse(
 	ctx context.Context,
 ) (_result []byte, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISecureElementChannel, MethodISecureElementChannelGetSelectResponse, binder.MethodMetadata{Code: TransactionISecureElementChannelGetSelectResponse, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISecureElementChannel+"."+MethodISecureElementChannelGetSelectResponse, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISecureElementChannel+"."+MethodISecureElementChannelGetSelectResponse, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -192,13 +239,18 @@ func (p *SecureElementChannelProxy) GetSelectResponse(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISecureElementChannel)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecureElementChannel, MethodISecureElementChannelGetSelectResponse, TransactionISecureElementChannelGetSelectResponse)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementChannel, MethodISecureElementChannelGetSelectResponse, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISecureElementChannel+"."+MethodISecureElementChannelGetSelectResponse, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -230,6 +282,14 @@ func (p *SecureElementChannelProxy) Transmit(
 	ctx context.Context,
 	command []byte,
 ) (_result []byte, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISecureElementChannel, MethodISecureElementChannelTransmit, binder.MethodMetadata{Code: TransactionISecureElementChannelTransmit, Signature: []string{"[B"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISecureElementChannel+"."+MethodISecureElementChannelTransmit, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[B"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISecureElementChannel+"."+MethodISecureElementChannelTransmit, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -237,23 +297,17 @@ func (p *SecureElementChannelProxy) Transmit(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISecureElementChannel)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISecureElementChannel, MethodISecureElementChannelTransmit)
-	_compiledDescs := []string{
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if command == nil {
 			_data.WriteInt32(0)
 		} else {
 			_data.WriteByteArray(command)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISecureElementChannel+"."+MethodISecureElementChannelTransmit, _di, _err)
 				}
 			case 0:
@@ -265,13 +319,7 @@ func (p *SecureElementChannelProxy) Transmit(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecureElementChannel, MethodISecureElementChannelTransmit, TransactionISecureElementChannelTransmit)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementChannel, MethodISecureElementChannelTransmit, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -302,6 +350,14 @@ func (p *SecureElementChannelProxy) Transmit(
 func (p *SecureElementChannelProxy) SelectNext(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISecureElementChannel, MethodISecureElementChannelSelectNext, binder.MethodMetadata{Code: TransactionISecureElementChannelSelectNext, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISecureElementChannel+"."+MethodISecureElementChannelSelectNext, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISecureElementChannel+"."+MethodISecureElementChannelSelectNext, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -309,13 +365,18 @@ func (p *SecureElementChannelProxy) SelectNext(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISecureElementChannel)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISecureElementChannel, MethodISecureElementChannelSelectNext, TransactionISecureElementChannelSelectNext)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISecureElementChannel, MethodISecureElementChannelSelectNext, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISecureElementChannel+"."+MethodISecureElementChannelSelectNext, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -351,9 +412,41 @@ type SecureElementChannelStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SecureElementChannelStub)(nil)
+var _ binder.MethodResolver = (*SecureElementChannelStub)(nil)
 
 func (s *SecureElementChannelStub) Descriptor() string {
 	return DescriptorISecureElementChannel
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SecureElementChannelStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISecureElementChannel {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISecureElementChannel, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISecureElementChannelClose:
+		return binder.MethodMetadata{Code: TransactionISecureElementChannelClose, Signature: []string{}}, nil
+	case MethodISecureElementChannelIsClosed:
+		return binder.MethodMetadata{Code: TransactionISecureElementChannelIsClosed, Signature: []string{}}, nil
+	case MethodISecureElementChannelIsBasicChannel:
+		return binder.MethodMetadata{Code: TransactionISecureElementChannelIsBasicChannel, Signature: []string{}}, nil
+	case MethodISecureElementChannelGetSelectResponse:
+		return binder.MethodMetadata{Code: TransactionISecureElementChannelGetSelectResponse, Signature: []string{}}, nil
+	case MethodISecureElementChannelTransmit:
+		return binder.MethodMetadata{Code: TransactionISecureElementChannelTransmit, Signature: []string{"[B"}}, nil
+	case MethodISecureElementChannelSelectNext:
+		return binder.MethodMetadata{Code: TransactionISecureElementChannelSelectNext, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SecureElementChannelStub) OnTransaction(

@@ -89,6 +89,14 @@ var _ IWifiScannerImpl = (*WifiScannerImplProxy)(nil)
 func (p *WifiScannerImplProxy) GetScanResults(
 	ctx context.Context,
 ) (_result []NativeScanResult, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplGetScanResults)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplGetScanResults, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplGetScanResults, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -96,13 +104,18 @@ func (p *WifiScannerImplProxy) GetScanResults(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiScannerImpl)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplGetScanResults)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiScannerImpl, MethodIWifiScannerImplGetScanResults, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplGetScanResults, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -141,6 +154,14 @@ func (p *WifiScannerImplProxy) GetScanResults(
 func (p *WifiScannerImplProxy) GetPnoScanResults(
 	ctx context.Context,
 ) (_result []NativeScanResult, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplGetPnoScanResults)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplGetPnoScanResults, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplGetPnoScanResults, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -148,13 +169,18 @@ func (p *WifiScannerImplProxy) GetPnoScanResults(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiScannerImpl)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplGetPnoScanResults)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiScannerImpl, MethodIWifiScannerImplGetPnoScanResults, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplGetPnoScanResults, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -193,6 +219,14 @@ func (p *WifiScannerImplProxy) GetPnoScanResults(
 func (p *WifiScannerImplProxy) GetMaxSsidsPerScan(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplGetMaxSsidsPerScan)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplGetMaxSsidsPerScan, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplGetMaxSsidsPerScan, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -200,13 +234,18 @@ func (p *WifiScannerImplProxy) GetMaxSsidsPerScan(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiScannerImpl)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplGetMaxSsidsPerScan)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiScannerImpl, MethodIWifiScannerImplGetMaxSsidsPerScan, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplGetMaxSsidsPerScan, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -238,35 +277,45 @@ func (p *WifiScannerImplProxy) Scan(
 	ctx context.Context,
 	scanSettings *SingleScanSettings,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplScan)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplScan, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/wifi/nl80211/SingleScanSettings;"}, _method.Signature, true)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplScan, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplScan, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIWifiScannerImpl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplScan)
-	_compiledDescs := []string{
-		"Landroid/net/wifi/nl80211/SingleScanSettings;",
+	if _paramMap == nil {
+		if _err := writeRequiredScannerSettings(_data, scanSettings); _err != nil {
+			return _result, _err
+		}
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplScan, _di, _err)
+				}
+			case 0:
+				if _err := writeRequiredScannerSettings(_data, scanSettings); _err != nil {
+					return _result, _err
+				}
+			}
+		}
 	}
-	if _sig != nil && !binder.SignatureMatches(_compiledDescs, _sig) {
-		return _result, fmt.Errorf("scan: incompatible native scanner signature")
-	}
-	if _err := writeRequiredScannerSettings(_data, scanSettings); _err != nil {
-		return _result, _err
-	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplScan)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiScannerImpl, MethodIWifiScannerImplScan, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -306,35 +355,45 @@ func (p *WifiScannerImplProxy) ScanRequest(
 	ctx context.Context,
 	scanSettings *SingleScanSettings,
 ) (_result int32, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplScanRequest)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplScanRequest, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/wifi/nl80211/SingleScanSettings;"}, _method.Signature, true)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplScanRequest, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplScanRequest, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIWifiScannerImpl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplScanRequest)
-	_compiledDescs := []string{
-		"Landroid/net/wifi/nl80211/SingleScanSettings;",
+	if _paramMap == nil {
+		if _err := writeRequiredScannerSettings(_data, scanSettings); _err != nil {
+			return _result, _err
+		}
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplScanRequest, _di, _err)
+				}
+			case 0:
+				if _err := writeRequiredScannerSettings(_data, scanSettings); _err != nil {
+					return _result, _err
+				}
+			}
+		}
 	}
-	if _sig != nil && !binder.SignatureMatches(_compiledDescs, _sig) {
-		return _result, fmt.Errorf("scanRequest: incompatible native scanner signature")
-	}
-	if _err := writeRequiredScannerSettings(_data, scanSettings); _err != nil {
-		return _result, _err
-	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplScanRequest)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiScannerImpl, MethodIWifiScannerImplScanRequest, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -374,33 +433,35 @@ func (p *WifiScannerImplProxy) SubscribeScanEvents(
 	ctx context.Context,
 	handler IScanEvent,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplSubscribeScanEvents)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplSubscribeScanEvents, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/wifi/nl80211/IScanEvent;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplSubscribeScanEvents, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplSubscribeScanEvents, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIWifiScannerImpl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplSubscribeScanEvents)
-	_compiledDescs := []string{
-		"Landroid/net/wifi/nl80211/IScanEvent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(handler), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplSubscribeScanEvents, _di, _err)
 				}
 			case 0:
@@ -410,13 +471,7 @@ func (p *WifiScannerImplProxy) SubscribeScanEvents(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplSubscribeScanEvents)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiScannerImpl, MethodIWifiScannerImplSubscribeScanEvents, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -431,6 +486,14 @@ func (p *WifiScannerImplProxy) SubscribeScanEvents(
 func (p *WifiScannerImplProxy) UnsubscribeScanEvents(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplUnsubscribeScanEvents)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplUnsubscribeScanEvents, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplUnsubscribeScanEvents, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -438,13 +501,18 @@ func (p *WifiScannerImplProxy) UnsubscribeScanEvents(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiScannerImpl)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplUnsubscribeScanEvents)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiScannerImpl, MethodIWifiScannerImplUnsubscribeScanEvents, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplUnsubscribeScanEvents, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -460,33 +528,35 @@ func (p *WifiScannerImplProxy) SubscribePnoScanEvents(
 	ctx context.Context,
 	handler IPnoScanEvent,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplSubscribePnoScanEvents)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplSubscribePnoScanEvents, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/wifi/nl80211/IPnoScanEvent;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplSubscribePnoScanEvents, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplSubscribePnoScanEvents, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIWifiScannerImpl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplSubscribePnoScanEvents)
-	_compiledDescs := []string{
-		"Landroid/net/wifi/nl80211/IPnoScanEvent;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(handler), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplSubscribePnoScanEvents, _di, _err)
 				}
 			case 0:
@@ -496,13 +566,7 @@ func (p *WifiScannerImplProxy) SubscribePnoScanEvents(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplSubscribePnoScanEvents)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiScannerImpl, MethodIWifiScannerImplSubscribePnoScanEvents, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -517,6 +581,14 @@ func (p *WifiScannerImplProxy) SubscribePnoScanEvents(
 func (p *WifiScannerImplProxy) UnsubscribePnoScanEvents(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplUnsubscribePnoScanEvents)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplUnsubscribePnoScanEvents, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplUnsubscribePnoScanEvents, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -524,13 +596,18 @@ func (p *WifiScannerImplProxy) UnsubscribePnoScanEvents(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiScannerImpl)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplUnsubscribePnoScanEvents)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiScannerImpl, MethodIWifiScannerImplUnsubscribePnoScanEvents, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplUnsubscribePnoScanEvents, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -546,35 +623,45 @@ func (p *WifiScannerImplProxy) StartPnoScan(
 	ctx context.Context,
 	pnoSettings *PnoSettings,
 ) (_result bool, _err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplStartPnoScan)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplStartPnoScan, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/net/wifi/nl80211/PnoSettings;"}, _method.Signature, true)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplStartPnoScan, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplStartPnoScan, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorIWifiScannerImpl)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplStartPnoScan)
-	_compiledDescs := []string{
-		"Landroid/net/wifi/nl80211/PnoSettings;",
+	if _paramMap == nil {
+		if _err := writeRequiredScannerSettings(_data, pnoSettings); _err != nil {
+			return _result, _err
+		}
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplStartPnoScan, _di, _err)
+				}
+			case 0:
+				if _err := writeRequiredScannerSettings(_data, pnoSettings); _err != nil {
+					return _result, _err
+				}
+			}
+		}
 	}
-	if _sig != nil && !binder.SignatureMatches(_compiledDescs, _sig) {
-		return _result, fmt.Errorf("startPnoScan: incompatible native scanner signature")
-	}
-	if _err := writeRequiredScannerSettings(_data, pnoSettings); _err != nil {
-		return _result, _err
-	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplStartPnoScan)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiScannerImpl, MethodIWifiScannerImplStartPnoScan, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -613,6 +700,14 @@ func (p *WifiScannerImplProxy) StartPnoScan(
 func (p *WifiScannerImplProxy) StopPnoScan(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplStopPnoScan)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplStopPnoScan, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplStopPnoScan, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -620,13 +715,18 @@ func (p *WifiScannerImplProxy) StopPnoScan(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiScannerImpl)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplStopPnoScan)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiScannerImpl, MethodIWifiScannerImplStopPnoScan, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplStopPnoScan, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -657,6 +757,14 @@ func (p *WifiScannerImplProxy) StopPnoScan(
 func (p *WifiScannerImplProxy) AbortScan(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplAbortScan)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplAbortScan, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplAbortScan, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -664,13 +772,18 @@ func (p *WifiScannerImplProxy) AbortScan(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIWifiScannerImpl)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplAbortScan)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIWifiScannerImpl, MethodIWifiScannerImplAbortScan, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIWifiScannerImpl+"."+MethodIWifiScannerImplAbortScan, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -701,9 +814,53 @@ type WifiScannerImplStub struct {
 }
 
 var _ binder.TransactionReceiver = (*WifiScannerImplStub)(nil)
+var _ binder.MethodResolver = (*WifiScannerImplStub)(nil)
 
 func (s *WifiScannerImplStub) Descriptor() string {
 	return DescriptorIWifiScannerImpl
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*WifiScannerImplStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIWifiScannerImpl {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIWifiScannerImpl, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIWifiScannerImplGetScanResults:
+		return binder.MethodMetadata{Code: TransactionIWifiScannerImplGetScanResults, Signature: []string{}}, nil
+	case MethodIWifiScannerImplGetPnoScanResults:
+		return binder.MethodMetadata{Code: TransactionIWifiScannerImplGetPnoScanResults, Signature: []string{}}, nil
+	case MethodIWifiScannerImplGetMaxSsidsPerScan:
+		return binder.MethodMetadata{Code: TransactionIWifiScannerImplGetMaxSsidsPerScan, Signature: []string{}}, nil
+	case MethodIWifiScannerImplScan:
+		return binder.MethodMetadata{Code: TransactionIWifiScannerImplScan, Signature: []string{"Landroid/net/wifi/nl80211/SingleScanSettings;"}}, nil
+	case MethodIWifiScannerImplScanRequest:
+		return binder.MethodMetadata{Code: TransactionIWifiScannerImplScanRequest, Signature: []string{"Landroid/net/wifi/nl80211/SingleScanSettings;"}}, nil
+	case MethodIWifiScannerImplSubscribeScanEvents:
+		return binder.MethodMetadata{Code: TransactionIWifiScannerImplSubscribeScanEvents, Signature: []string{"Landroid/net/wifi/nl80211/IScanEvent;"}}, nil
+	case MethodIWifiScannerImplUnsubscribeScanEvents:
+		return binder.MethodMetadata{Code: TransactionIWifiScannerImplUnsubscribeScanEvents, Signature: []string{}}, nil
+	case MethodIWifiScannerImplSubscribePnoScanEvents:
+		return binder.MethodMetadata{Code: TransactionIWifiScannerImplSubscribePnoScanEvents, Signature: []string{"Landroid/net/wifi/nl80211/IPnoScanEvent;"}}, nil
+	case MethodIWifiScannerImplUnsubscribePnoScanEvents:
+		return binder.MethodMetadata{Code: TransactionIWifiScannerImplUnsubscribePnoScanEvents, Signature: []string{}}, nil
+	case MethodIWifiScannerImplStartPnoScan:
+		return binder.MethodMetadata{Code: TransactionIWifiScannerImplStartPnoScan, Signature: []string{"Landroid/net/wifi/nl80211/PnoSettings;"}}, nil
+	case MethodIWifiScannerImplStopPnoScan:
+		return binder.MethodMetadata{Code: TransactionIWifiScannerImplStopPnoScan, Signature: []string{}}, nil
+	case MethodIWifiScannerImplAbortScan:
+		return binder.MethodMetadata{Code: TransactionIWifiScannerImplAbortScan, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *WifiScannerImplStub) OnTransaction(

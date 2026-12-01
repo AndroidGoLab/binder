@@ -60,6 +60,14 @@ var _ IGatekeeper = (*GatekeeperProxy)(nil)
 func (p *GatekeeperProxy) DeleteAllUsers(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIGatekeeper, MethodIGatekeeperDeleteAllUsers, binder.MethodMetadata{Code: TransactionIGatekeeperDeleteAllUsers, Signature: []string{}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGatekeeper+"."+MethodIGatekeeperDeleteAllUsers, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGatekeeper+"."+MethodIGatekeeperDeleteAllUsers, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -67,13 +75,18 @@ func (p *GatekeeperProxy) DeleteAllUsers(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGatekeeper)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGatekeeper, MethodIGatekeeperDeleteAllUsers, TransactionIGatekeeperDeleteAllUsers)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGatekeeper, MethodIGatekeeperDeleteAllUsers, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGatekeeper+"."+MethodIGatekeeperDeleteAllUsers, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -100,6 +113,14 @@ func (p *GatekeeperProxy) DeleteUser(
 	ctx context.Context,
 	uid int32,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIGatekeeper, MethodIGatekeeperDeleteUser, binder.MethodMetadata{Code: TransactionIGatekeeperDeleteUser, Signature: []string{"I"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIGatekeeper+"."+MethodIGatekeeperDeleteUser, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIGatekeeper+"."+MethodIGatekeeperDeleteUser, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -107,19 +128,13 @@ func (p *GatekeeperProxy) DeleteUser(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGatekeeper)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGatekeeper, MethodIGatekeeperDeleteUser)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(uid)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIGatekeeper+"."+MethodIGatekeeperDeleteUser, _di, _err)
 				}
 			case 0:
@@ -127,13 +142,7 @@ func (p *GatekeeperProxy) DeleteUser(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGatekeeper, MethodIGatekeeperDeleteUser, TransactionIGatekeeperDeleteUser)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIGatekeeper, MethodIGatekeeperDeleteUser, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -163,6 +172,14 @@ func (p *GatekeeperProxy) Enroll(
 	currentPassword []byte,
 	desiredPassword []byte,
 ) (_result GatekeeperEnrollResponse, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIGatekeeper, MethodIGatekeeperEnroll, binder.MethodMetadata{Code: TransactionIGatekeeperEnroll, Signature: []string{"I", "[B", "[B", "[B"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGatekeeper+"."+MethodIGatekeeperEnroll, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "[B", "[B", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIGatekeeper+"."+MethodIGatekeeperEnroll, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -170,15 +187,7 @@ func (p *GatekeeperProxy) Enroll(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGatekeeper)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGatekeeper, MethodIGatekeeperEnroll)
-	_compiledDescs := []string{
-		"I",
-		"[B",
-		"[B",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(uid)
 		if currentPasswordHandle == nil {
 			_data.WriteInt32(0)
@@ -196,11 +205,10 @@ func (p *GatekeeperProxy) Enroll(
 			_data.WriteByteArray(desiredPassword)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGatekeeper+"."+MethodIGatekeeperEnroll, _di, _err)
 				}
 			case 0:
@@ -226,13 +234,7 @@ func (p *GatekeeperProxy) Enroll(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGatekeeper, MethodIGatekeeperEnroll, TransactionIGatekeeperEnroll)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGatekeeper, MethodIGatekeeperEnroll, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -272,6 +274,14 @@ func (p *GatekeeperProxy) Verify(
 	enrolledPasswordHandle []byte,
 	providedPassword []byte,
 ) (_result GatekeeperVerifyResponse, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorIGatekeeper, MethodIGatekeeperVerify, binder.MethodMetadata{Code: TransactionIGatekeeperVerify, Signature: []string{"I", "J", "[B", "[B"}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorIGatekeeper+"."+MethodIGatekeeperVerify, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "J", "[B", "[B"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorIGatekeeper+"."+MethodIGatekeeperVerify, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -279,15 +289,7 @@ func (p *GatekeeperProxy) Verify(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIGatekeeper)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGatekeeper, MethodIGatekeeperVerify)
-	_compiledDescs := []string{
-		"I",
-		"J",
-		"[B",
-		"[B",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(uid)
 		_data.WriteInt64(challenge)
 		if enrolledPasswordHandle == nil {
@@ -301,11 +303,10 @@ func (p *GatekeeperProxy) Verify(
 			_data.WriteByteArray(providedPassword)
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorIGatekeeper+"."+MethodIGatekeeperVerify, _di, _err)
 				}
 			case 0:
@@ -327,13 +328,7 @@ func (p *GatekeeperProxy) Verify(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorIGatekeeper, MethodIGatekeeperVerify, TransactionIGatekeeperVerify)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorIGatekeeper, MethodIGatekeeperVerify, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -374,9 +369,37 @@ type GatekeeperStub struct {
 }
 
 var _ binder.TransactionReceiver = (*GatekeeperStub)(nil)
+var _ binder.MethodResolver = (*GatekeeperStub)(nil)
 
 func (s *GatekeeperStub) Descriptor() string {
 	return DescriptorIGatekeeper
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*GatekeeperStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIGatekeeper {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIGatekeeper, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIGatekeeperDeleteAllUsers:
+		return binder.MethodMetadata{Code: TransactionIGatekeeperDeleteAllUsers, Signature: []string{}}, nil
+	case MethodIGatekeeperDeleteUser:
+		return binder.MethodMetadata{Code: TransactionIGatekeeperDeleteUser, Signature: []string{"I"}}, nil
+	case MethodIGatekeeperEnroll:
+		return binder.MethodMetadata{Code: TransactionIGatekeeperEnroll, Signature: []string{"I", "[B", "[B", "[B"}}, nil
+	case MethodIGatekeeperVerify:
+		return binder.MethodMetadata{Code: TransactionIGatekeeperVerify, Signature: []string{"I", "J", "[B", "[B"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *GatekeeperStub) OnTransaction(

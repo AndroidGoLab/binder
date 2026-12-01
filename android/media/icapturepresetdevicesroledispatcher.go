@@ -46,6 +46,14 @@ func (p *CapturePresetDevicesRoleDispatcherProxy) DispatchDevicesRoleChanged(
 	role int32,
 	devices []AudioDeviceAttributes,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorICapturePresetDevicesRoleDispatcher, MethodICapturePresetDevicesRoleDispatcherDispatchDevicesRoleChanged)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorICapturePresetDevicesRoleDispatcher+"."+MethodICapturePresetDevicesRoleDispatcherDispatchDevicesRoleChanged, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I", "I", "Ljava/util/List;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorICapturePresetDevicesRoleDispatcher+"."+MethodICapturePresetDevicesRoleDispatcherDispatchDevicesRoleChanged, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -53,14 +61,7 @@ func (p *CapturePresetDevicesRoleDispatcherProxy) DispatchDevicesRoleChanged(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorICapturePresetDevicesRoleDispatcher)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICapturePresetDevicesRoleDispatcher, MethodICapturePresetDevicesRoleDispatcherDispatchDevicesRoleChanged)
-	_compiledDescs := []string{
-		"I",
-		"I",
-		"Ljava/util/List;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(capturePreset)
 		_data.WriteInt32(role)
 		if devices == nil {
@@ -75,11 +76,10 @@ func (p *CapturePresetDevicesRoleDispatcherProxy) DispatchDevicesRoleChanged(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorICapturePresetDevicesRoleDispatcher+"."+MethodICapturePresetDevicesRoleDispatcherDispatchDevicesRoleChanged, _di, _err)
 				}
 			case 0:
@@ -101,13 +101,7 @@ func (p *CapturePresetDevicesRoleDispatcherProxy) DispatchDevicesRoleChanged(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorICapturePresetDevicesRoleDispatcher, MethodICapturePresetDevicesRoleDispatcherDispatchDevicesRoleChanged)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorICapturePresetDevicesRoleDispatcher, MethodICapturePresetDevicesRoleDispatcherDispatchDevicesRoleChanged, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -127,9 +121,31 @@ type CapturePresetDevicesRoleDispatcherStub struct {
 }
 
 var _ binder.TransactionReceiver = (*CapturePresetDevicesRoleDispatcherStub)(nil)
+var _ binder.MethodResolver = (*CapturePresetDevicesRoleDispatcherStub)(nil)
 
 func (s *CapturePresetDevicesRoleDispatcherStub) Descriptor() string {
 	return DescriptorICapturePresetDevicesRoleDispatcher
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*CapturePresetDevicesRoleDispatcherStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorICapturePresetDevicesRoleDispatcher {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorICapturePresetDevicesRoleDispatcher, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodICapturePresetDevicesRoleDispatcherDispatchDevicesRoleChanged:
+		return binder.MethodMetadata{Code: TransactionICapturePresetDevicesRoleDispatcherDispatchDevicesRoleChanged, Signature: []string{"I", "I", "Ljava/util/List;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *CapturePresetDevicesRoleDispatcherStub) OnTransaction(

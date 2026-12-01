@@ -55,6 +55,14 @@ var _ ILightsManager = (*LightsManagerProxy)(nil)
 func (p *LightsManagerProxy) GetLights(
 	ctx context.Context,
 ) (_result []Light, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILightsManager, MethodILightsManagerGetLights)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILightsManager+"."+MethodILightsManagerGetLights, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILightsManager+"."+MethodILightsManagerGetLights, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -62,13 +70,18 @@ func (p *LightsManagerProxy) GetLights(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILightsManager)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILightsManager, MethodILightsManagerGetLights)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILightsManager, MethodILightsManagerGetLights, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILightsManager+"."+MethodILightsManagerGetLights, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -118,6 +131,14 @@ func (p *LightsManagerProxy) GetLightState(
 	ctx context.Context,
 	lightId int32,
 ) (_result LightState, _err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILightsManager, MethodILightsManagerGetLightState)
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorILightsManager+"."+MethodILightsManagerGetLightState, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"I"}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorILightsManager+"."+MethodILightsManagerGetLightState, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -125,19 +146,13 @@ func (p *LightsManagerProxy) GetLightState(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorILightsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILightsManager, MethodILightsManagerGetLightState)
-	_compiledDescs := []string{
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt32(lightId)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorILightsManager+"."+MethodILightsManagerGetLightState, _di, _err)
 				}
 			case 0:
@@ -145,13 +160,7 @@ func (p *LightsManagerProxy) GetLightState(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILightsManager, MethodILightsManagerGetLightState)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorILightsManager, MethodILightsManagerGetLightState, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -189,35 +198,36 @@ func (p *LightsManagerProxy) OpenSession(
 	sessionToken binder.IBinder,
 	priority int32,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILightsManager, MethodILightsManagerOpenSession)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILightsManager+"."+MethodILightsManagerOpenSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "I"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILightsManager+"."+MethodILightsManagerOpenSession, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILightsManager+"."+MethodILightsManagerOpenSession, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorILightsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILightsManager, MethodILightsManagerOpenSession)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"I",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(priority)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILightsManager+"."+MethodILightsManagerOpenSession, _di, _err)
 				}
 			case 0:
@@ -229,13 +239,7 @@ func (p *LightsManagerProxy) OpenSession(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILightsManager, MethodILightsManagerOpenSession)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILightsManager, MethodILightsManagerOpenSession, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -270,33 +274,35 @@ func (p *LightsManagerProxy) CloseSession(
 	ctx context.Context,
 	sessionToken binder.IBinder,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILightsManager, MethodILightsManagerCloseSession)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILightsManager+"."+MethodILightsManagerCloseSession, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILightsManager+"."+MethodILightsManagerCloseSession, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILightsManager+"."+MethodILightsManagerCloseSession, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorILightsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILightsManager, MethodILightsManagerCloseSession)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILightsManager+"."+MethodILightsManagerCloseSession, _di, _err)
 				}
 			case 0:
@@ -306,13 +312,7 @@ func (p *LightsManagerProxy) CloseSession(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILightsManager, MethodILightsManagerCloseSession)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILightsManager, MethodILightsManagerCloseSession, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -349,26 +349,27 @@ func (p *LightsManagerProxy) SetLightStates(
 	lightIds []int32,
 	states []LightState,
 ) (_err error) {
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorILightsManager, MethodILightsManagerSetLightStates)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorILightsManager+"."+MethodILightsManagerSetLightStates, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"Landroid/os/IBinder;", "[I", "[Landroid/hardware/lights/LightState;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorILightsManager+"."+MethodILightsManagerSetLightStates, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
 			binder.ReportParcelRecycleError(ctx, &_err, DescriptorILightsManager+"."+MethodILightsManagerSetLightStates, "request", _cleanupErr)
 		}
 	}()
-	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
 	_data.SetTargetAPILevel(_capabilities.APILevel)
 	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
 	_data.SetWireFeatures(_capabilities.WireFeatures)
 	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	_data.WriteInterfaceToken(DescriptorILightsManager)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILightsManager, MethodILightsManagerSetLightStates)
-	_compiledDescs := []string{
-		"Landroid/os/IBinder;",
-		"[I",
-		"[Landroid/hardware/lights/LightState;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
 			return _err
 		}
@@ -392,11 +393,10 @@ func (p *LightsManagerProxy) SetLightStates(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorILightsManager+"."+MethodILightsManagerSetLightStates, _di, _err)
 				}
 			case 0:
@@ -427,13 +427,7 @@ func (p *LightsManagerProxy) SetLightStates(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorILightsManager, MethodILightsManagerSetLightStates)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorILightsManager, MethodILightsManagerSetLightStates, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -472,9 +466,39 @@ type LightsManagerStub struct {
 }
 
 var _ binder.TransactionReceiver = (*LightsManagerStub)(nil)
+var _ binder.MethodResolver = (*LightsManagerStub)(nil)
 
 func (s *LightsManagerStub) Descriptor() string {
 	return DescriptorILightsManager
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*LightsManagerStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorILightsManager {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorILightsManager, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodILightsManagerGetLights:
+		return binder.MethodMetadata{Code: TransactionILightsManagerGetLights, Signature: []string{}}, nil
+	case MethodILightsManagerGetLightState:
+		return binder.MethodMetadata{Code: TransactionILightsManagerGetLightState, Signature: []string{"I"}}, nil
+	case MethodILightsManagerOpenSession:
+		return binder.MethodMetadata{Code: TransactionILightsManagerOpenSession, Signature: []string{"Landroid/os/IBinder;", "I"}}, nil
+	case MethodILightsManagerCloseSession:
+		return binder.MethodMetadata{Code: TransactionILightsManagerCloseSession, Signature: []string{"Landroid/os/IBinder;"}}, nil
+	case MethodILightsManagerSetLightStates:
+		return binder.MethodMetadata{Code: TransactionILightsManagerSetLightStates, Signature: []string{"Landroid/os/IBinder;", "[I", "[Landroid/hardware/lights/LightState;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *LightsManagerStub) OnTransaction(

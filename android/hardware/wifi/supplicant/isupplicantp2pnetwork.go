@@ -70,6 +70,14 @@ var _ ISupplicantP2pNetwork = (*SupplicantP2pNetworkProxy)(nil)
 func (p *SupplicantP2pNetworkProxy) GetBssid(
 	ctx context.Context,
 ) (_result []byte, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkGetBssid, binder.MethodMetadata{Code: TransactionISupplicantP2pNetworkGetBssid, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetBssid, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetBssid, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -77,13 +85,18 @@ func (p *SupplicantP2pNetworkProxy) GetBssid(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pNetwork)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkGetBssid, TransactionISupplicantP2pNetworkGetBssid)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkGetBssid, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetBssid, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -114,6 +127,14 @@ func (p *SupplicantP2pNetworkProxy) GetBssid(
 func (p *SupplicantP2pNetworkProxy) GetClientList(
 	ctx context.Context,
 ) (_result []MacAddress, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkGetClientList, binder.MethodMetadata{Code: TransactionISupplicantP2pNetworkGetClientList, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetClientList, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetClientList, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -121,13 +142,18 @@ func (p *SupplicantP2pNetworkProxy) GetClientList(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pNetwork)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkGetClientList, TransactionISupplicantP2pNetworkGetClientList)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkGetClientList, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetClientList, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -176,6 +202,14 @@ func (p *SupplicantP2pNetworkProxy) GetClientList(
 func (p *SupplicantP2pNetworkProxy) GetId(
 	ctx context.Context,
 ) (_result int32, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkGetId, binder.MethodMetadata{Code: TransactionISupplicantP2pNetworkGetId, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetId, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetId, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -183,13 +217,18 @@ func (p *SupplicantP2pNetworkProxy) GetId(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pNetwork)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkGetId, TransactionISupplicantP2pNetworkGetId)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkGetId, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetId, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -220,6 +259,14 @@ func (p *SupplicantP2pNetworkProxy) GetId(
 func (p *SupplicantP2pNetworkProxy) GetInterfaceName(
 	ctx context.Context,
 ) (_result string, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkGetInterfaceName, binder.MethodMetadata{Code: TransactionISupplicantP2pNetworkGetInterfaceName, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetInterfaceName, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetInterfaceName, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -227,13 +274,18 @@ func (p *SupplicantP2pNetworkProxy) GetInterfaceName(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pNetwork)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkGetInterfaceName, TransactionISupplicantP2pNetworkGetInterfaceName)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkGetInterfaceName, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetInterfaceName, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -264,6 +316,14 @@ func (p *SupplicantP2pNetworkProxy) GetInterfaceName(
 func (p *SupplicantP2pNetworkProxy) GetSsid(
 	ctx context.Context,
 ) (_result []byte, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkGetSsid, binder.MethodMetadata{Code: TransactionISupplicantP2pNetworkGetSsid, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetSsid, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetSsid, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -271,13 +331,18 @@ func (p *SupplicantP2pNetworkProxy) GetSsid(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pNetwork)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkGetSsid, TransactionISupplicantP2pNetworkGetSsid)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkGetSsid, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetSsid, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -308,6 +373,14 @@ func (p *SupplicantP2pNetworkProxy) GetSsid(
 func (p *SupplicantP2pNetworkProxy) GetType(
 	ctx context.Context,
 ) (_result IfaceType, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkGetType, binder.MethodMetadata{Code: TransactionISupplicantP2pNetworkGetType, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetType, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetType, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -315,13 +388,18 @@ func (p *SupplicantP2pNetworkProxy) GetType(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pNetwork)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkGetType, TransactionISupplicantP2pNetworkGetType)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkGetType, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkGetType, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -353,6 +431,14 @@ func (p *SupplicantP2pNetworkProxy) GetType(
 func (p *SupplicantP2pNetworkProxy) IsCurrent(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkIsCurrent, binder.MethodMetadata{Code: TransactionISupplicantP2pNetworkIsCurrent, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkIsCurrent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkIsCurrent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -360,13 +446,18 @@ func (p *SupplicantP2pNetworkProxy) IsCurrent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pNetwork)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkIsCurrent, TransactionISupplicantP2pNetworkIsCurrent)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkIsCurrent, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkIsCurrent, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -397,6 +488,14 @@ func (p *SupplicantP2pNetworkProxy) IsCurrent(
 func (p *SupplicantP2pNetworkProxy) IsGroupOwner(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkIsGroupOwner, binder.MethodMetadata{Code: TransactionISupplicantP2pNetworkIsGroupOwner, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkIsGroupOwner, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkIsGroupOwner, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -404,13 +503,18 @@ func (p *SupplicantP2pNetworkProxy) IsGroupOwner(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pNetwork)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkIsGroupOwner, TransactionISupplicantP2pNetworkIsGroupOwner)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkIsGroupOwner, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkIsGroupOwner, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -441,6 +545,14 @@ func (p *SupplicantP2pNetworkProxy) IsGroupOwner(
 func (p *SupplicantP2pNetworkProxy) IsPersistent(
 	ctx context.Context,
 ) (_result bool, _err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkIsPersistent, binder.MethodMetadata{Code: TransactionISupplicantP2pNetworkIsPersistent, Signature: []string{}})
+	if _err != nil {
+		return _result, fmt.Errorf("resolving %s: %w", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkIsPersistent, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return _result, fmt.Errorf("%s: %w", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkIsPersistent, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -448,13 +560,18 @@ func (p *SupplicantP2pNetworkProxy) IsPersistent(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pNetwork)
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkIsPersistent, TransactionISupplicantP2pNetworkIsPersistent)
-	if _err != nil {
-		return _result, fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkIsPersistent, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return _result, fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkIsPersistent, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -486,6 +603,14 @@ func (p *SupplicantP2pNetworkProxy) SetClientList(
 	ctx context.Context,
 	clients []MacAddress,
 ) (_err error) {
+	_method, _err := binder.ResolveMethodOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkSetClientList, binder.MethodMetadata{Code: TransactionISupplicantP2pNetworkSetClientList, Signature: []string{"[Landroid/hardware/wifi/supplicant/MacAddress;"}})
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkSetClientList, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"[Landroid/hardware/wifi/supplicant/MacAddress;"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkSetClientList, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -493,12 +618,7 @@ func (p *SupplicantP2pNetworkProxy) SetClientList(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pNetwork)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkSetClientList)
-	_compiledDescs := []string{
-		"[Landroid/hardware/wifi/supplicant/MacAddress;",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		{
 			_data.WriteInt32(int32(len(clients)))
 			for _, _item := range clients {
@@ -509,11 +629,10 @@ func (p *SupplicantP2pNetworkProxy) SetClientList(
 			}
 		}
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorISupplicantP2pNetwork+"."+MethodISupplicantP2pNetworkSetClientList, _di, _err)
 				}
 			case 0:
@@ -529,13 +648,7 @@ func (p *SupplicantP2pNetworkProxy) SetClientList(
 			}
 		}
 	}
-
-	_code, _err := binder.ResolveCodeOrCompiled(ctx, p.Remote, DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkSetClientList, TransactionISupplicantP2pNetworkSetClientList)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorISupplicantP2pNetwork, MethodISupplicantP2pNetworkSetClientList, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, 0, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, 0, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -566,9 +679,49 @@ type SupplicantP2pNetworkStub struct {
 }
 
 var _ binder.TransactionReceiver = (*SupplicantP2pNetworkStub)(nil)
+var _ binder.MethodResolver = (*SupplicantP2pNetworkStub)(nil)
 
 func (s *SupplicantP2pNetworkStub) Descriptor() string {
 	return DescriptorISupplicantP2pNetwork
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*SupplicantP2pNetworkStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorISupplicantP2pNetwork {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorISupplicantP2pNetwork, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodISupplicantP2pNetworkGetBssid:
+		return binder.MethodMetadata{Code: TransactionISupplicantP2pNetworkGetBssid, Signature: []string{}}, nil
+	case MethodISupplicantP2pNetworkGetClientList:
+		return binder.MethodMetadata{Code: TransactionISupplicantP2pNetworkGetClientList, Signature: []string{}}, nil
+	case MethodISupplicantP2pNetworkGetId:
+		return binder.MethodMetadata{Code: TransactionISupplicantP2pNetworkGetId, Signature: []string{}}, nil
+	case MethodISupplicantP2pNetworkGetInterfaceName:
+		return binder.MethodMetadata{Code: TransactionISupplicantP2pNetworkGetInterfaceName, Signature: []string{}}, nil
+	case MethodISupplicantP2pNetworkGetSsid:
+		return binder.MethodMetadata{Code: TransactionISupplicantP2pNetworkGetSsid, Signature: []string{}}, nil
+	case MethodISupplicantP2pNetworkGetType:
+		return binder.MethodMetadata{Code: TransactionISupplicantP2pNetworkGetType, Signature: []string{}}, nil
+	case MethodISupplicantP2pNetworkIsCurrent:
+		return binder.MethodMetadata{Code: TransactionISupplicantP2pNetworkIsCurrent, Signature: []string{}}, nil
+	case MethodISupplicantP2pNetworkIsGroupOwner:
+		return binder.MethodMetadata{Code: TransactionISupplicantP2pNetworkIsGroupOwner, Signature: []string{}}, nil
+	case MethodISupplicantP2pNetworkIsPersistent:
+		return binder.MethodMetadata{Code: TransactionISupplicantP2pNetworkIsPersistent, Signature: []string{}}, nil
+	case MethodISupplicantP2pNetworkSetClientList:
+		return binder.MethodMetadata{Code: TransactionISupplicantP2pNetworkSetClientList, Signature: []string{"[Landroid/hardware/wifi/supplicant/MacAddress;"}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *SupplicantP2pNetworkStub) OnTransaction(

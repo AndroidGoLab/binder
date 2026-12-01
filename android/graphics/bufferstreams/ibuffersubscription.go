@@ -47,6 +47,14 @@ func (p *BufferSubscriptionProxy) Request(
 	ctx context.Context,
 	n int64,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBufferSubscription, MethodIBufferSubscriptionRequest)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBufferSubscription+"."+MethodIBufferSubscriptionRequest, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{"J"}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBufferSubscription+"."+MethodIBufferSubscriptionRequest, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -54,19 +62,13 @@ func (p *BufferSubscriptionProxy) Request(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBufferSubscription)
-	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBufferSubscription, MethodIBufferSubscriptionRequest)
-	_compiledDescs := []string{
-		"J",
-	}
-	var _paramMap []int
-	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+	if _paramMap == nil {
 		_data.WriteInt64(n)
 	} else {
-		_paramMap = binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _di, _pi := range _paramMap {
 			switch _pi {
 			case -1:
-				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _sig[_di]); _err != nil {
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
 					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBufferSubscription+"."+MethodIBufferSubscriptionRequest, _di, _err)
 				}
 			case 0:
@@ -74,13 +76,7 @@ func (p *BufferSubscriptionProxy) Request(
 			}
 		}
 	}
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBufferSubscription, MethodIBufferSubscriptionRequest)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBufferSubscription, MethodIBufferSubscriptionRequest, _err)
-	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -95,6 +91,14 @@ func (p *BufferSubscriptionProxy) Request(
 func (p *BufferSubscriptionProxy) Cancel(
 	ctx context.Context,
 ) (_err error) {
+	_method, _err := p.Remote.ResolveMethod(ctx, DescriptorIBufferSubscription, MethodIBufferSubscriptionCancel)
+	if _err != nil {
+		return fmt.Errorf("resolving %s: %w", DescriptorIBufferSubscription+"."+MethodIBufferSubscriptionCancel, _err)
+	}
+	_paramMap, _err := binder.PlanMethodParameters([]string{}, _method.Signature, false)
+	if _err != nil {
+		return fmt.Errorf("%s: %w", DescriptorIBufferSubscription+"."+MethodIBufferSubscriptionCancel, _err)
+	}
 	_data := parcel.New()
 	defer func() {
 		if _cleanupErr := _data.Recycle(); _cleanupErr != nil {
@@ -102,13 +106,18 @@ func (p *BufferSubscriptionProxy) Cancel(
 		}
 	}()
 	_data.WriteInterfaceToken(DescriptorIBufferSubscription)
-
-	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIBufferSubscription, MethodIBufferSubscriptionCancel)
-	if _err != nil {
-		return fmt.Errorf("resolving %s.%s: %w", DescriptorIBufferSubscription, MethodIBufferSubscriptionCancel, _err)
+	if _paramMap == nil {
+	} else {
+		for _di, _pi := range _paramMap {
+			switch _pi {
+			case -1:
+				if _err := binder.WriteDeviceOnlyDefault(ctx, _data, _method.Signature[_di]); _err != nil {
+					return fmt.Errorf("%s: device parameter %d: %w", DescriptorIBufferSubscription+"."+MethodIBufferSubscriptionCancel, _di, _err)
+				}
+			}
+		}
 	}
-
-	_reply, _err := p.Remote.Transact(ctx, _code, binder.FlagOneway, _data)
+	_reply, _err := p.Remote.Transact(ctx, _method.Code, binder.FlagOneway, _data)
 	_replyOwned := _reply != nil && _reply != _data
 	if _replyOwned {
 		defer func() {
@@ -128,9 +137,33 @@ type BufferSubscriptionStub struct {
 }
 
 var _ binder.TransactionReceiver = (*BufferSubscriptionStub)(nil)
+var _ binder.MethodResolver = (*BufferSubscriptionStub)(nil)
 
 func (s *BufferSubscriptionStub) Descriptor() string {
 	return DescriptorIBufferSubscription
+}
+
+// ResolveMethod returns metadata from this receiver's compiled dispatch.
+//
+// Example: resolve a same-process proxy call against this receiver's AIDL declaration.
+func (*BufferSubscriptionStub) ResolveMethod(
+	ctx context.Context,
+	descriptor binder.Descriptor,
+	method binder.MethodName,
+) (binder.MethodMetadata, error) {
+	if err := ctx.Err(); err != nil {
+		return binder.MethodMetadata{}, err
+	}
+	if descriptor != DescriptorIBufferSubscription {
+		return binder.MethodMetadata{}, fmt.Errorf("local receiver %s cannot dispatch descriptor %s: %w", DescriptorIBufferSubscription, descriptor, binder.ErrUnknownMethod)
+	}
+	switch method {
+	case MethodIBufferSubscriptionRequest:
+		return binder.MethodMetadata{Code: TransactionIBufferSubscriptionRequest, Signature: []string{"J"}}, nil
+	case MethodIBufferSubscriptionCancel:
+		return binder.MethodMetadata{Code: TransactionIBufferSubscriptionCancel, Signature: []string{}}, nil
+	}
+	return binder.MethodMetadata{}, fmt.Errorf("%s.%s: %w", descriptor, method, binder.ErrUnknownMethod)
 }
 
 func (s *BufferSubscriptionStub) OnTransaction(
